@@ -1,8 +1,10 @@
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
-import { profileActorArgs, validateProfilePatch, type ProfileEditorContext, type ProfileIdentityType } from "../../profile-editor/model/profileEditor";
+import { profileActorArgs, profileUuid, validateProfilePatch, type ProfileEditorContext, type ProfileIdentityType } from "../../profile-editor/model/profileEditor";
 import { parseLocationSuggestions, LocationLookupFailure, type LocationLookupRequest, type LocationLookupError } from "../../../shared/location/lookupSession";
 import { parseProfileLocationSnapshot, profileLocationFailure, profileLocationMatches, ProfileLocationError,
   type ProfileLocationSave, type ProfileLocationFailureKind } from "../model/profileLocation";
+import { normalizeBusinessAddressText } from "../../../entities/location/model/businessAddress";
+import { parseBusinessAddressSuggestions, type BusinessAddressLookupRequest } from "../model/businessAddressLookup";
 
 const knownErrors: readonly ProfileLocationFailureKind[] = ["authChanged", "actorChanged", "forbidden", "conflict", "invalid", "unknown", "selectionExpired", "unavailable", "rateLimited"];
 const safeHeaders = { "Content-Type": "application/json", Accept: "application/json" };
@@ -35,7 +37,7 @@ async function responseJson(response: Response): Promise<unknown> {
   } catch { throw new ProfileLocationError("unknown"); }
   finally { void reader.cancel().catch(() => {}); }
 }
-async function post(action: "suggest" | "save", body: object, context: ProfileEditorContext, signal: AbortSignal): Promise<unknown> {
+async function post(action: "suggest" | "save-v3" | "address-suggest", body: object, context: ProfileEditorContext, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(`/api/v2/profile-location/${action}`, { method: "POST", credentials: "same-origin", cache: "no-store", redirect: "error",
     headers: { ...safeHeaders, Authorization: `Bearer ${context.accessToken}` }, body: JSON.stringify(body), signal });
   const value = await responseJson(response);
@@ -49,7 +51,7 @@ async function post(action: "suggest" | "save", body: object, context: ProfileEd
 }
 export async function readProfileLocation(context: ProfileEditorContext) {
   return withinRequest(context, async signal => {
-    const { data, error } = await supabaseBrowserClient.rpc("get_my_profile_editor_v2", profileActorArgs(context))
+    const { data, error } = await supabaseBrowserClient.rpc("get_my_profile_editor_v3", profileActorArgs(context))
       .setHeader("Authorization", `Bearer ${context.accessToken}`).abortSignal(signal);
     if (error) throw profileLocationFailure(error);
     return parseProfileLocationSnapshot(data, context);
@@ -60,8 +62,8 @@ export async function saveProfileLocation(context: ProfileEditorContext, revisio
     const checked = validateProfilePatch(save.profile, identityType);
     if (!checked.patch) throw new ProfileLocationError("invalid");
     const normalized = { ...save, profile: checked.patch };
-    const value = await post("save", { user_id: context.userId, identity_id: context.identityId,
-      expected_revision: revision, patch: checked.patch, location: save.command }, context, signal);
+    const value = await post("save-v3", { user_id: context.userId, identity_id: context.identityId,
+      expected_revision: revision, patch: checked.patch, location: save.command, address_point: save.addressCommand }, context, signal);
     const saved = parseProfileLocationSnapshot(value, context);
     if (saved.profile.identity_type !== identityType || saved.profile.revision === null || saved.profile.revision === revision
       || !profileLocationMatches(saved, normalized)) throw new ProfileLocationError("unknown");
@@ -80,5 +82,16 @@ export async function suggestProfileLocation(context: ProfileEditorContext, requ
       ? kind as LocationLookupError : "unknown");
   }
 }
-export const profileLocationClient = { read: readProfileLocation, save: saveProfileLocation };
+export async function suggestBusinessAddress(context: ProfileEditorContext, request: BusinessAddressLookupRequest) {
+  return withinRequest(context, async signal => {
+    const addressText = normalizeBusinessAddressText(request.addressText);
+    if (!addressText || (request.expectedRevision !== null && !profileUuid(request.expectedRevision))
+      || !["keep", "select"].includes(request.location.action)) throw new ProfileLocationError("invalid");
+    return parseBusinessAddressSuggestions(await post("address-suggest", {
+      user_id: context.userId, identity_id: context.identityId, expected_revision: request.expectedRevision,
+      address_text: addressText, location: request.location, language: request.language,
+    }, context, signal), request.expectedLocation.country_code, addressText);
+  }, request.signal);
+}
+export const profileLocationClient = { read: readProfileLocation, save: saveProfileLocation, suggestAddress: suggestBusinessAddress };
 export type ProfileLocationClient = typeof profileLocationClient;

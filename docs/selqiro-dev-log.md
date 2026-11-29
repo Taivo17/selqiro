@@ -3045,3 +3045,20 @@ Järgmine samm on sama ASUKOHT-1 kontrolli raport. Seejärel valmib ühine
 kohavalik ja aktiivse profiili salvestusleping, sealhulgas vajalik
 aktiivse konto kontroll. Ülejäänud asukohaetappe ega konto tööd paralleelselt
 ei alustata. Täpne jätkamisjuhis on CURRENT_STATE.json-ist genereeritud.
+
+
+## 29.11.2026 — GitHubi ühendus, avaliku kaardi vastuvõtt ja ettevõtte aadressipunkt
+
+- GitHubi ühendus töötab. Värske hoidla lugemine ja kloon kinnitasid main-HEAD-i ae2f51c8528ffcd5642c19b90cbc43d3d246bce4, puu 423de219e15148d88f42ba88b2a08bd95c1d3828 ja 2529 lähtefaili. See ei asenda kasutaja Maci praeguse tööpuu kontrolli.
+- ASUKOHT-1B kaart on vastu võetud: 28.11 raport kinnitab ühe SQL rakendamise, pärast-COMMIT kinnituse, eraldi verify ja commit/push-i; kasutaja lisas sama commiti Ready / Production pildi ning kinnitas „kaart on olemas”. Kõigi varasemate kontrollide läbimist sellest ei tuletata.
+- Kasutaja järgmine konkreetne soov on ettevõtte täpne aadress avaliku profiili enda kaardil. Üks aktiivne töö on ASUKOHT-1C. Kinnitatud asula/piirkonna SelectedLocation jääb samaks; eraldi BusinessAddressPoint lubatakse ainult ettevõttele teadliku valikuna.
+- Ettevõtte vorm: Leia aadress kaardil → vali tulemus → markeriga eelvaade → Kasuta seda punkti → senine profiili salvestus. Pakkuja vormindatud aadress ei asenda omaniku teksti. Eraisiku juhtnuppe ei lisata.
+- Serveri riigi- ja kohafiltriga aadressiotsing kasutab senist Geoapify võtit ja ühist päringueelarvet. Tõend seob aktiivse konto/profiili, revisioni, kogu piirkonna ja aadressiteksti. V3 salvestus delegeerib V2/V1-le ühes tehingus ja ühe revisioniga; vana V2 liides säilib.
+- Uus privaatne SQL-skeem hoiab punkti ning aeguvat valmistatud valikut. Vana kliendi aadressimuudatus või kogu piirkonnapunkti muutus eemaldab aegunud täpse punkti. Avalik v2 read säilitab kanoonilise profiili konto/blokeeringukontrollid ning väljastab täpse punkti ainult business/exact korral; peidetud asukoha koordinaadid ei välju.
+- 145/145 sihitud rakenduskontrolli, 37/37 PostgreSQL 17.6 native kontrollrühma ning 6/6 range SQL-kinnituse parseri rühma läbisid. CAS/rollback/õigused/vanad kliendid on kontrollitud sünteetiliste kontodega eraldatud andmebaasis; server peatati. Sõltumatu ristkihtide lähtekoodi ülevaatus ei leidnud blokeerivaid lepinguvigu.
+- Range TypeScript ja pärast lähtekoodi külmutamist tehtud värske Next 16.4.6 production-build läbisid; allikate enne/pärast räsid kattusid. Puhta keskkonna esimene katse peatus puuduva avaliku Supabase seadistuse tõttu, lõplik kontroll kasutas sünteetilist .invalid URL-i ja avalikku näidisvõtit. Rakenduse sõltuvusi/lukufaili ei muudetud.
+- 9/9 päris Chromium 158.0.8127.0 kasutusjuhtu läbisid. Konto/RPC/HTTP olid sünteetilised; välised kaardipäringud katkestati, mistõttu päris Geoapify vaste ja kaardipaanid ei ole kohaliku kontrolliga kinnitatud. Töölaua/mobiili kuvatõmmised üle vaadatud; 390px juures puudub horisontaalne ülevool. Esimese katse testi-lokatori viga säilitati ning parandati ainult testis.
+- Uue uuendaja 22/22 sihitud kontrolli läbisid. Säilivad täpse lähtealuse, tööpuu/indexi, sõltuvuste, remote'i, vana raportiahela ja SQL-kinnituse piirid. Neli lugemislukku säilitavad kaheksa varasemat raportikoopiat. Eelmise uuendaja 49 kontrolli on ajalooline tõend, mitte uuesti tehtud katse.
+- Uus pakett: selqiro-ettevotte-aadressipunkt-20261129. Kavandatud commit: Show confirmed business address point on public profile map. Uus Maci raport, SQL rakendamine, commit/push, Vercel Ready / Production ja päris aadressi kasutuskontroll on veel ootel.
+- Seisukirje, sellest genereeritud üleandmine, HOSTED_PORTAL ja uus täpne paigaldus-/vastuvõtujuhend on samas muudatuses. Vana ae2f51c üleandmise kolm faili säilivad bait-baidilt koos räsidega. Vanu väljastatud pakette ei muudeta ega korrata.
+- Järgneb ASUKOHT-2 ainult selle sammu vastuvõtu järel. Vanu kuulutusi ei täideta; otsingukoht ei muuda profiili põhiasukohta ning käsitsi muudetud või taastatud mustand on eeltäitest ülimuslik. Konto kustutamise tervik ja muud pausil teemad säilivad.

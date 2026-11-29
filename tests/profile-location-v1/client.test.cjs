@@ -16,12 +16,12 @@ const choice = overrides => ({location: place(), proof: 'synthetic.signed.choice
 const patch = overrides => ({display_name: 'Minu profiil', bio: '', website_url: '', country: 'Estonia', city: 'Paide',
   address_text: '', location_visibility: 'city', ...overrides});
 const snapshot = (extra = {}, location = place()) => ({profile: {...patch(), user_id: U, identity_id: I, identity_type: 'private', revision: R,
-  slug: 'minu-profiil', ...extra}, location});
+  slug: 'minu-profiil', ...extra}, location, address_point: null});
 const context = overrides => ({...actor, accessToken: 'synthetic.expected.account', signal: new AbortController().signal, ...overrides});
 const response = (value, status = 200) => new Response(JSON.stringify(value), {status, headers: {'content-type': 'application/json'}});
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-test('v2 envelope is exact, actor-bound, private and keeps valid zero coordinates', () => {
+test('v3 envelope is exact, actor-bound, private and keeps valid zero coordinates', () => {
   const value = snapshot({}, place({latitude: 0, longitude: 0}));
   assert.deepEqual(domain.parseProfileLocationSnapshot(value, actor), value);
   assert.deepEqual(domain.parseProfileLocationSnapshot(snapshot({country: 'Eesti', city: 'Vana sisestus'}, null), actor).location, null);
@@ -50,7 +50,7 @@ function fixture(options = {}) {
     save: async (ctx, revision, save, type) => {
       writes.push({ctx, revision, save, type});
       if (options.save) return options.save(ctx, revision, save, type);
-      saved = {profile: {...saved.profile, ...save.profile, revision: NEXT}, location: save.expectedLocation}; return saved;
+      saved = {profile: {...saved.profile, ...save.profile, revision: NEXT}, location: save.expectedLocation, address_point: save.expectedAddress}; return saved;
     },
   };
   const session = new ProfileLocationSession({actor, initial: saved, client, context: () => live, confirmed: () => confirmed++});
@@ -184,10 +184,10 @@ function apiFixture(readValue = snapshot()) {
   const api = loader({'src/shared/supabase/browserClient.ts': {supabaseBrowserClient: supabase}})('src/features/profile-editor-v2/api/profileLocationClient.ts');
   return {api, requests};
 }
-test('v2 owner read pins the captured token and uses only the v2 RPC', async () => {
+test('v3 owner read pins the captured token and uses only the v3 RPC', async () => {
   const f = apiFixture(); const result = await f.api.readProfileLocation(context());
   assert.equal(result.profile.identity_id, I); assert.equal(f.requests.length, 1);
-  assert.match(f.requests[0].url, /\/rest\/v1\/rpc\/get_my_profile_editor_v2$/);
+  assert.match(f.requests[0].url, /\/rest\/v1\/rpc\/get_my_profile_editor_v3$/);
   assert.equal(f.requests[0].headers.get('authorization'), 'Bearer synthetic.expected.account');
   assert.deepEqual(f.requests[0].body, {p_expected_user_id: U, p_expected_identity_id: I});
 });
@@ -195,16 +195,16 @@ test('actual save transport sends canonical patch plus opaque proof and validate
   const original = global.fetch, requests = [], f = apiFixture();
   global.fetch = async (url, init) => {requests.push({url, init, body: JSON.parse(init.body)}); return response(snapshot({revision: NEXT}));};
   try {
-    const save = {profile: patch(), command: {action: 'select', proof: choice().proof}, expectedLocation: place()};
+    const save = {profile: patch(), command: {action: 'select', proof: choice().proof}, expectedLocation: place(), addressCommand: {action: 'keep'}, expectedAddress: null};
     assert.equal((await f.api.saveProfileLocation(context(), R, save, 'private')).profile.revision, NEXT);
-    assert.equal(requests.length, 1); assert.equal(requests[0].url, '/api/v2/profile-location/save');
+    assert.equal(requests.length, 1); assert.equal(requests[0].url, '/api/v2/profile-location/save-v3');
     assert.equal(requests[0].init.headers.Authorization, 'Bearer synthetic.expected.account');
-    assert.deepEqual(requests[0].body, {user_id: U, identity_id: I, expected_revision: R, patch: patch(), location: save.command});
+    assert.deepEqual(requests[0].body, {user_id: U, identity_id: I, expected_revision: R, patch: patch(), location: save.command, address_point: {action: 'keep'}});
     assert.equal('latitude' in requests[0].body.location, false);
   } finally {global.fetch = original;}
 });
 test('wrong canonical point, unknown fields or unchanged revision acknowledgements are uncertain', async () => {
-  const original = global.fetch, f = apiFixture(), save = {profile: patch(), command: {action: 'keep'}, expectedLocation: place()};
+  const original = global.fetch, f = apiFixture(), save = {profile: patch(), command: {action: 'keep'}, expectedLocation: place(), addressCommand: {action: 'keep'}, expectedAddress: null};
   try {
     for (const value of [snapshot(), snapshot({revision: NEXT}, place({source_id: 'other'})), {...snapshot({revision: NEXT}), extra: true}]) {
       let calls = 0; global.fetch = async () => {++calls; return response(value);};
@@ -213,7 +213,7 @@ test('wrong canonical point, unknown fields or unchanged revision acknowledgemen
   } finally {global.fetch = original;}
 });
 test('safe errors map without exposing raw response detail and no mutation retry occurs', async () => {
-  const original = global.fetch, f = apiFixture(), save = {profile: patch(), command: {action: 'keep'}, expectedLocation: place()};
+  const original = global.fetch, f = apiFixture(), save = {profile: patch(), command: {action: 'keep'}, expectedLocation: place(), addressCommand: {action: 'keep'}, expectedAddress: null};
   try {
     for (const kind of ['selectionExpired', 'forbidden', 'conflict', 'rateLimited', 'unknown']) {
       let calls = 0; global.fetch = async () => {++calls; return response({error: kind}, 400);};

@@ -18,8 +18,8 @@ const business = new URLSearchParams(location.search).get("kind") === "business"
 const profile = {user_id: U, identity_id: I, identity_type: business ? "business" : "private", revision: "44444444-4444-4444-8444-444444444444",
   slug: "test-profile", display_name: "Näidisprofiil", bio: "", website_url: "", country: business ? "Estonia" : "Eesti", city: "Paide",
   address_text: business ? "Vana tänav 1" : "", location_visibility: business ? "exact" : "city"};
-const snapshots = new Map([[I, {profile, location: business ? places.EE : null}], [OTHER, {profile: {...profile, identity_id: OTHER,
-  display_name: "Teine profiil", identity_type: "private", address_text: "", location_visibility: "city", country: "Finland", city: "Helsinki"}, location: places.FI}]]);
+const snapshots = new Map([[I, {profile, location: business ? places.EE : null, address_point: null}], [OTHER, {profile: {...profile, identity_id: OTHER,
+  display_name: "Teine profiil", identity_type: "private", address_text: "", location_visibility: "city", country: "Finland", city: "Helsinki"}, location: places.FI, address_point: null}]]);
 let generation = 1, version = 5, controller = new AbortController();
 let currentActor = Object.freeze({expectedUserId: U, expectedIdentityId: I, accessToken: "synthetic.profile.user", generation, signal: controller.signal});
 const listeners = new Set();
@@ -39,7 +39,7 @@ export const fixture = {requests: [], saves: [], reads: [], language: "et", slow
       abortSignal(value) {signal = value; return this;},
       then(yes, no) {return new Promise(resolve => setTimeout(() => {
         read.aborted = !!signal?.aborted;
-        resolve(name === "get_my_profile_editor_v2" && args.p_expected_user_id === U
+        resolve(name === "get_my_profile_editor_v3" && args.p_expected_user_id === U
           ? {data: structuredClone(snapshots.get(args.p_expected_identity_id)), error: null}
           : {data: null, error: {code: "42501", message: "PROFILE_EDITOR_FORBIDDEN"}});
       }, 30)).then(yes, no);}};
@@ -62,7 +62,7 @@ window.fetch = async (url, init) => {
     const location = places[body.country_code];
     return json({suggestions: location ? [{location, proof: `synthetic.${body.country_code}.choice`, expires_at: 4102444800}] : []});
   }
-  if (!entry.url.endsWith("/save")) return json({error: "invalid"}, 400);
+  if (!entry.url.endsWith("/save-v3")) return json({error: "invalid"}, 400);
   const saved = snapshots.get(body.identity_id);
   if (saved.profile.revision !== body.expected_revision) return json({error: "conflict"}, 409);
   let location = saved.location;
@@ -72,7 +72,7 @@ window.fetch = async (url, init) => {
     return json({error: "invalid"}, 400);
   if (body.location.action === "clear" && (body.patch.country || body.patch.city)) return json({error: "invalid"}, 400);
   await new Promise(resolve => setTimeout(resolve, 50));
-  const next = {profile: {...saved.profile, ...body.patch, revision: `55555555-5555-4555-8555-${String(++version).padStart(12, "0")}`}, location};
+  const next = {profile: {...saved.profile, ...body.patch, revision: `55555555-5555-4555-8555-${String(++version).padStart(12, "0")}`}, location, address_point: null};
   snapshots.set(body.identity_id, next); fixture.saves.push(structuredClone(body));
   return json(next);
 };

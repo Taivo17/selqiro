@@ -1,0 +1,849 @@
+{
+  "format": "selqiro-business-address-point-expected-contract-v1",
+  "baseline_sha256": "7359b8a159861487da1bc4a2b7c7183bfbc4f6f6e82b0d5e9ebf8bce165636ef",
+  "preserved_baseline_facts": {
+    "map_base": "23dabb9075381f629643b9742bce7d0995e5bd55987f51d7d5f0bb93399e7d8b",
+    "profile_map": "a0697562b1f517c838816498556c89e3c8258c8c0dbfbef023c56663ddb35b39"
+  },
+  "release_sha256": "9148c4ca1c4eb71c5da102c26a5d06e39b69373514df4d10ba732a7c1bdae2b2",
+  "contract_sha256": "2fa51234da0c70e2f33584c2815885789cbbb9c40a576ca2e3740f279a18225e",
+  "accepted_report_sha256": "45cd2f685c15f2b09a160810f104d77fbdd304e6a6e14e9df59a33faa7f2dd80",
+  "accepted_source_commit": "ae2f51c8528ffcd5642c19b90cbc43d3d246bce4",
+  "accepted_evidence_boundary": "Uploaded 2026-11-28 map installation receipt; no new live database observation.",
+  "new_catalog": {
+    "counts": {
+      "tables": 2,
+      "columns": 12,
+      "schemas": 1,
+      "policies": 0,
+      "functions": 8,
+      "relations": 5,
+      "constraints": 11,
+      "table_triggers": 0
+    },
+    "format": "selqiro-business-address-point-catalog-v1",
+    "schema": {
+      "name": "profile_address_private",
+      "owner": "postgres",
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "effective": [
+        {
+          "role": "anon",
+          "usage": false,
+          "create": false
+        },
+        {
+          "role": "authenticated",
+          "usage": false,
+          "create": false
+        },
+        {
+          "role": "service_role",
+          "usage": false,
+          "create": false
+        }
+      ]
+    },
+    "tables": [
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "profile_address_private.points",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "bound_location",
+            "type": "jsonb",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "point",
+            "type": "jsonb",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "selected_at",
+            "type": "timestamp with time zone",
+            "default": "clock_timestamp()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "points_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX points_pkey ON profile_address_private.points USING btree (identity_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "business_address_point_location_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES profile_location_private.profile_locations(identity_id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "c",
+            "name": "business_address_point_valid",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (profile_address_private.valid_binding(bound_location, point))"
+          },
+          {
+            "kind": "f",
+            "name": "points_identity_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identity_profiles(identity_id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "p",
+            "name": "points_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (identity_id)"
+          },
+          {
+            "kind": "c",
+            "name": "points_selected_at_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(selected_at))"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "profile_address_private.selections",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "selection_id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "expected_revision",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "bound_location",
+            "type": "jsonb",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "point",
+            "type": "jsonb",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": "clock_timestamp()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "business_address_selections_owner_expiry",
+            "ready": true,
+            "valid": true,
+            "unique": false,
+            "primary": false,
+            "definition": "CREATE INDEX business_address_selections_owner_expiry ON profile_address_private.selections USING btree (user_id, expires_at)"
+          },
+          {
+            "name": "selections_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX selections_pkey ON profile_address_private.selections USING btree (selection_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "c",
+            "name": "business_address_selection_valid",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (profile_address_private.valid_binding(bound_location, point))"
+          },
+          {
+            "kind": "c",
+            "name": "selections_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(expires_at) AND expires_at > created_at AND expires_at <= (created_at + '00:15:00'::interval))"
+          },
+          {
+            "kind": "c",
+            "name": "selections_created_at_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(created_at))"
+          },
+          {
+            "kind": "f",
+            "name": "selections_identity_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "p",
+            "name": "selections_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (selection_id)"
+          },
+          {
+            "kind": "f",
+            "name": "selections_user_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "kind": "f",
+        "name": "profile_address_private.invalidate_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "35ea9b23d964a20625b9cc8326b7524c190246bfc3f9071b6983211efbac83cb",
+        "definition_sha256": "7295343e8bb6bc96271b701bceddf93ebb3851a35ce11d83d2796cf1006d7b95"
+      },
+      {
+        "kind": "f",
+        "name": "profile_address_private.invalidate_text()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "35ea9b23d964a20625b9cc8326b7524c190246bfc3f9071b6983211efbac83cb",
+        "definition_sha256": "ccadf60fb5143f1692b20c8b14ccb8137f50864349dd6f2d1d4f3d4f350862d6"
+      },
+      {
+        "kind": "f",
+        "name": "profile_address_private.read_point(uuid,jsonb,text)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": "p_identity_id uuid, p_location jsonb, p_address_text text",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "s",
+        "body_sha256": "ec21251ad4b65218d87e578bf2c249effb1bd70588a57bd712f7cdeb9bc93b92",
+        "definition_sha256": "a40841950c5853b899389b231bec0deefd8db27acd5733a0759109441e82de26"
+      },
+      {
+        "kind": "f",
+        "name": "profile_address_private.valid_binding(jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "boolean",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_location jsonb, p_point jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "i",
+        "body_sha256": "6ee4e0293a00316dc5345576b04fa77006dce3a2fb750ff165c72b04cb078b35",
+        "definition_sha256": "d2754140e5efca157a9ea2eaa0ad95febd5f1e2829c8fff32b1c6ba5c68fa1d1"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_profile_editor_v3(uuid,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "d88384d79a433ae222d20545fd19726c234d0eb769793348d894c38397b6cdb5",
+        "definition_sha256": "e4333efd82a33f48842c92416682f8c9c485e30e2b7ec8e2e3204b0cb6f264a8"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_public_profile_location_v2(uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "anon",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_identity_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": true
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "s",
+        "body_sha256": "57a4cd2095eef30d3b9b1aae579506220544990e811633ea7dcab7a4cea10221",
+        "definition_sha256": "a13f12f6ca23662cc91ea5651bb498bee75c6268e2b86fdc14114a3dbb3f10d6"
+      },
+      {
+        "kind": "f",
+        "name": "public.prepare_profile_address_point_v1(uuid,uuid,uuid,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "service_role",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_expected_revision uuid, p_location jsonb, p_point jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": true
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "9f7838fe5fd610abe5ab51a72bae0da1a5335b4b053ed3874ecb947b76037908",
+        "definition_sha256": "9392955e903e53c938ec0d90e6c04203d60f92401f4ed44904f60d031c7877a4"
+      },
+      {
+        "kind": "f",
+        "name": "public.save_my_profile_editor_v3(uuid,uuid,uuid,jsonb,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_expected_revision uuid, p_patch jsonb, p_location_command jsonb, p_address_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "0edee1db2d67baf753d30f9f3789775678bc548e94033f9f4af55c5e3a1b91c6",
+        "definition_sha256": "c78f1fe3f31846450dc1316c687e7f2b19b9bcda9504ee78fb201a1173f01dee"
+      }
+    ],
+    "invalidation_triggers": [
+      {
+        "name": "business_address_location_changed_v1",
+        "enabled": "O",
+        "function": "profile_address_private.invalidate_location()",
+        "relation": "profile_location_private.profile_locations",
+        "definition": "CREATE TRIGGER business_address_location_changed_v1 AFTER UPDATE OF location ON profile_location_private.profile_locations FOR EACH ROW WHEN ((old.location IS DISTINCT FROM new.location)) EXECUTE FUNCTION profile_address_private.invalidate_location()"
+      },
+      {
+        "name": "business_address_text_changed_v1",
+        "enabled": "O",
+        "function": "profile_address_private.invalidate_text()",
+        "relation": "public.identity_profiles",
+        "definition": "CREATE TRIGGER business_address_text_changed_v1 AFTER UPDATE OF address_text ON public.identity_profiles FOR EACH ROW WHEN ((old.address_text IS DISTINCT FROM new.address_text)) EXECUTE FUNCTION profile_address_private.invalidate_text()"
+      }
+    ]
+  },
+  "sql_sha256": {
+    "baseline-query.sql": "70e48303a65a748da10f6c47b6e369b77d70e5434faba0ac4b5040111f567ecd",
+    "new-catalog-query.sql": "b76ecd80fef62e4a271f95ab86fd394553da0aa981a22a2a52351050c56626fb",
+    "changes.sql": "9148c4ca1c4eb71c5da102c26a5d06e39b69373514df4d10ba732a7c1bdae2b2",
+    "preflight.sql": "aaa0108cdee1b1419cc694b03e5911bd1d79977cb743e5c90a05140e9116a376",
+    "apply.sql": "1b01001c468bfa01118a0aa3d429948bb0a6f8a30f405cc53187a03a37610f63",
+    "verify.sql": "0332f7c50bf2e154443770cbcd39da9866753c2f3292110364c47bee6c4fc79f",
+    "execution-prerequisite.sql": "24cc5021274bdf15f772175f1f7ccfade1e91de6bc645626fac1f579203527b9",
+    "sql_contract.py": "4ab4259083cf012a7693f848634ef4f55d92aa8917c79cede1647f52e0e186cd"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "selqiro-preserved-continuity-v1",
+  "base_commit": "ae2f51c8528ffcd5642c19b90cbc43d3d246bce4",
+  "files": {
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 13189,
+      "sha256": "23f886697d0ceca93c45bc4593ec13272b3e706da0d88eb7ebc693de7c78aae3"
+    },
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 13242,
+      "sha256": "b23c19c68e9bd2ed0fa53542439711643cb5c77499c3d15ae42da87154b5890c"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 1800,
+      "sha256": "f40a689e2c4b2066da398779a29d6bcfc21888f94e30136f5d8f960e9376bfa2"
+    }
+  },
+  "meaning": "Historical pre-install handoff preserved byte-for-byte. Later user receipt and screenshot accepted its deployment; these old NEXT commands are not active."
+}

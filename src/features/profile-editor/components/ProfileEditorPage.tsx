@@ -6,6 +6,7 @@ import { profileEditorV2Messages } from "../../profile-editor-v2/i18n/messages";
 import { PROFILE_LIMITS, type ProfileEditorField } from "../model/profileEditor";
 import { useProfileEditorV2 } from "../../profile-editor-v2/model/useProfileEditorV2";
 import CountryPlaceSelector from "../../../shared/location/CountryPlaceSelector";
+import BusinessAddressPicker from "../../profile-editor-v2/components/BusinessAddressPicker";
 import { useProfileMediaEditor } from "../../profile-media/model/useProfileMediaEditor";
 import ProfileMediaEditor from "../../profile-media/components/ProfileMediaEditor";
 
@@ -127,6 +128,7 @@ export default function ProfileEditorPage() {
         </div>
         {business ? textField("address_text", "address", "addressHelp", view.draft.location_visibility === "exact") : null}
         {business && view.draft.location_visibility === "exact" ? <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t("exactNotice")}</p> : null}
+        <BusinessAddressPicker view={view} session={session} disabled={disabled}/>
       </section>
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" disabled={disabled || (!view.dirty && view.saved.revision !== null)}

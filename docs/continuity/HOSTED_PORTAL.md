@@ -1,35 +1,39 @@
-# Praegune järgmine samm: ASUKOHT-1B avaliku profiili kaart
+# Praegune järgmine samm: ASUKOHT-1C ettevõtte aadressipunkt
 
-28.11.2026. ASUKOHT-1 asukohavalik ja salvestamine on vastu võetud:
-commit `af78c7b`, uus paigaldusraport, sama versiooni Ready / Production
-ning kasutaja toimimise kinnitus. Kasutaja palus nüüd avaliku profiili
-kaardi tööle panna. Uue kaardimuudatuse tootmise vastuvõtt on veel ootel.
+29.11.2026. Profiili piirkonna kaart on vastu võetud: commit `ae2f51c`,
+Maci raport, sama versiooni Ready / Production pilt ja kasutaja toimimise
+kinnitus. GitHubi ühendus töötab; uus lugemine kinnitas sama `main`-haru.
 
-1. Paki uus `selqiro-profiili-kaart-20261128.zip` Downloads-kaustas lahti
-   ja käivita üks kord:
+Kasutaja palus ettevõtte täpse aadressi ka profiili enda kaardil leitavaks teha.
+Uus täiendus lisab aadressiotsingu, markeriga eelvaate ja teadliku valiku
+senise profiilivormi sisse. Üks salvestus seob profiiliteksti, põhiasukoha ja
+täpse punkti. Eraisikule jääb asula/piirkonna täpsus.
+
+Paki uus `selqiro-ettevotte-aadressipunkt-20261129.zip` Downloads-kaustas
+lahti ning käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-profiili-kaart-20261128/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-ettevotte-aadressipunkt-20261129/uuenda.py" --publish
 ```
 
-2. Saada lõpus näidatud uus JSON-raport. Pärast raporti kontrolli peab sama
-   uus commit olema Vercelis **Ready / Production** ning profiilis tuleb
-   kontrollida kaardi laadimist, liigutamist/suumimist ning nähtavuse valikuid.
+Saada lõpus näidatud uus JSON-raport. Uuendaja kontrollib enne kirjutusi
+tegelikku lähtealust ning tööpuud, teeb fookustestid ja värske build'i,
+kontrollib SQL-i eel- ja järelseisu ning alles seejärel teeb commit/push-i.
 
-Täpne juhend: [Avaliku profiili kaardi kasutuselevõtt](PROFILE_MAP_INSTALL_20261128.et.md).
-Uut API võtit ega asukoha uuesti salvestamist pole vaja. Kaart näitab
-kinnitatud asulat või piirkonda; ettevõtte avaliku aadressi jaoks on
-eraldi Google Mapsi aadressiotsingu link. Peidetud asukohal kaarti pole.
+Täpne juhend ja kasutuskontroll:
+[Ettevõtte aadressipunkti kasutuselevõtt](BUSINESS_ADDRESS_POINT_INSTALL_20261129.et.md).
+Sama uus commit peab olema Vercelis **Ready / Production**. Päris aadressi
+leidmine, salvestuse taasavamine ja avaliku markeriga kaart tuleb kontrollida
+selle versiooni peal. Uut API võtit ega teenusekontot ei ole vaja.
 
-Pärast selle kaardi vastuvõttu algab ASUKOHT-2: uue
-kuulutuse, teenuse ja tööpakkumise asukoht ning algväärtus profiilist.
-Seejärel ASUKOHT-3: lähimad pakkumised valitud riigi piires; viimaks
-ASUKOHT-4: ajutine teenusekoht. Vanade pakkumiste asukohti automaatselt ei täideta.
+Ettevalmistatud kood, Maci paigaldus, andmebaasimuudatus, GitHubi push ja
+tootmise vastuvõtt on eraldi seisud. Eelmise kaardipaketi käsku ei korrata.
+Peatumisel säilib sama töö ning lahendatakse selle käigu raporti konkreetne põhjus.
 
-Konto kustutamise tervik on pooleli ja pausil. Asukoha pakett ei aktiveeri
-konto sulgemist, taastamist ega lõppkustutust.
+Pärast ASUKOHT-1C vastuvõttu jätkub ASUKOHT-2: uue kuulutuse, teenuse ja
+tööpakkumise ühekordne asukoha eeltäide aktiivsest profiilist. Järgnevad
+riigipiiriga kaugusotsing ja ajutine teenusekoht. Vanade pakkumiste asukohti
+automaatselt ei täideta. Konto kustutamise tervik on pooleli ja pausil.
 
-Peatumisel säilib sama töö. Saada selle käigu raport ning lahenda konkreetne
-põhjus. Vanu pakette, kinnitamata kirjutusi ega ajalooliste NEXT/CURRENT
-pealkirjade käske uuesti ei käivitata. Tööseis on CURRENT_STATE.json ja
-sellest genereeritud docs/99_V2_HANDOFF_NEXT_CHAT.md failis.
+Autoriteetne seis on `CURRENT_STATE.json`; loetav üleandmine genereeritakse
+sellest faili `docs/99_V2_HANDOFF_NEXT_CHAT.md`.

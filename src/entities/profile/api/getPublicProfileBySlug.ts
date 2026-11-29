@@ -2,7 +2,8 @@ import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
 import type { PublicProfile } from "../model/types";
 import { publicBusinessAddress, publicProfileWebsite } from "../model/publicProfileFields";
 import { getPublicProfileMedia } from "./getPublicProfileMedia";
-import { getPublicProfileLocation } from "./getPublicProfileLocation";
+import { getPublicProfileMap } from "./getPublicProfileMap";
+import { matchingPublicBusinessPoint } from "../model/publicProfileMap";
 import { DEFAULT_COVER_FIT } from "../../../shared/profile-media/coverFit";
 
 type PublicProfileRpcRow = {
@@ -68,6 +69,7 @@ export function mapPublicProfile(row: PublicProfileRpcRow, fallbackSlug: string)
     locationVisibility: row.location_visibility === "hidden" || row.location_visibility === "city" || row.location_visibility === "exact"
       ? row.location_visibility : null,
     mapLocation: null,
+    businessMapPoint: null,
     websiteUrl: publicProfileWebsite(row.website_url),
     businessAddress: publicBusinessAddress(row),
   };
@@ -97,7 +99,7 @@ export async function getPublicProfileBySlug(
   const profile = mapPublicProfile(row, slug);
   if (!profile.identityId) return profile;
   const [mediaResult, locationResult] = await Promise.allSettled([
-    getPublicProfileMedia(profile.identityId), getPublicProfileLocation(profile.identityId),
+    getPublicProfileMedia(profile.identityId), getPublicProfileMap(profile.identityId),
   ]);
   // Either guarded reader can discover that the profile became unavailable
   // after the initial lookup. A transport failure is a different condition.
@@ -111,7 +113,9 @@ export async function getPublicProfileBySlug(
   // move to an earlier city/country label or use legacy, unconfirmed lat/lng.
   const mapLocation = visible && location && location.place_name === profile.city
     && location.country_name === profile.country ? location : null;
-  return {...profile, mapLocation,
+  const businessMapPoint = matchingPublicBusinessPoint(
+    locationResult.status === "fulfilled" ? locationResult.value?.address_point : null, {...profile, mapLocation});
+  return {...profile, mapLocation, businessMapPoint,
     avatarUrl: media ? media.avatar_url : profile.avatarUrl,
     bannerUrl: media ? media.banner_url
       : profile.bannerUrl?.includes("/managed-profile-v1/") ? null : profile.bannerUrl,

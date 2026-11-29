@@ -4,13 +4,14 @@ import { assertDisposableDatabase } from "../listing-publication/journey/localIn
 import type { MessageMediaFetch } from "../messaging-media/transport";
 import { LocationError, locationFail } from "./errors";
 import { createLocationService } from "./service";
+import { createBusinessAddressService } from "./addressService";
 
 const headers = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cross-Origin-Resource-Policy": "same-origin"};
 const reply = (body: unknown, status = 200) => Response.json(body, {status, headers});
-async function body(request: Request, signal: AbortSignal): Promise<unknown> {
+async function body(request: Request, signal: AbortSignal, maximum = 32768): Promise<unknown> {
   if (!request.body || request.headers.get("content-type")?.split(";")[0].trim() !== "application/json") return locationFail("invalid");
   const declared = request.headers.get("content-length");
-  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > 32768)) return locationFail("invalid");
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > maximum)) return locationFail("invalid");
   const reader = request.body.getReader(), chunks: Uint8Array[] = [];
   const abort = () => { void reader.cancel().catch(() => {}); };
   signal.addEventListener("abort", abort, {once: true});
@@ -18,7 +19,7 @@ async function body(request: Request, signal: AbortSignal): Promise<unknown> {
   try {
     while (true) {
       const part = await reader.read(); if (signal.aborted) return locationFail("unknown"); if (part.done) break;
-      size += part.value.byteLength; if (size > 32768) return locationFail("invalid"); chunks.push(part.value.slice());
+      size += part.value.byteLength; if (size > maximum) return locationFail("invalid"); chunks.push(part.value.slice());
     }
     if (declared !== null && Number(declared) !== size) return locationFail("invalid");
     const bytes = new Uint8Array(size); let offset = 0;
@@ -31,13 +32,15 @@ async function assertEnvironment(config: PublicationRuntimeConfig, signal: Abort
   if (!isHostedPublicationRuntime(config)) await assertDisposableDatabase(config, signal, fetcher);
 }
 type Options = {fetcher?: MessageMediaFetch; service?: ReturnType<typeof createLocationService>;
+  addressService?: ReturnType<typeof createBusinessAddressService>;
   environmentGuard?: typeof assertEnvironment; deadlineMs?: number};
 export function createProfileLocationHandler(config: PublicationRuntimeConfig, apiKey: string | null, options: Options = {}) {
   const fetcher = options.fetcher ?? fetch, service = options.service ?? createLocationService(config, apiKey, {fetcher});
+  const addressService = options.addressService ?? createBusinessAddressService(config, apiKey, {fetcher});
   const guard = options.environmentGuard ?? assertEnvironment, deadlineMs = options.deadlineMs ?? 25000;
   if (!Number.isSafeInteger(deadlineMs) || deadlineMs < 1 || deadlineMs > 25000) return locationFail("unknown");
   return async (request: Request, action: string): Promise<Response> => {
-    if (action !== "suggest" && action !== "save") return reply({error: "unavailable"}, 404);
+    if (action !== "suggest" && action !== "save" && action !== "address-suggest" && action !== "save-v3") return reply({error: "unavailable"}, 404);
     if (request.method !== "POST") return reply({error: "invalid"}, 405);
     if (request.headers.get("origin") !== config.appOrigin || request.headers.get("host") !== new URL(config.appOrigin).host) return reply({error: "forbidden"}, 403);
     const authorization = request.headers.get("authorization") ?? "";
@@ -50,9 +53,12 @@ export function createProfileLocationHandler(config: PublicationRuntimeConfig, a
     const timer = setTimeout(abort, deadlineMs);
     try {
       const operation = async () => {
-        const value = await body(request, controller.signal);
+        const extended = action === "address-suggest" || action === "save-v3";
+        const value = await body(request, controller.signal, extended ? 65536 : 32768);
         await guard(config, controller.signal, fetcher);
         if (controller.signal.aborted) return locationFail("unknown");
+        if (action === "address-suggest") return addressService.suggest(authorization.slice(7), value, controller.signal);
+        if (action === "save-v3") return addressService.save(authorization.slice(7), value, controller.signal);
         return service[action](authorization.slice(7), value, controller.signal);
       };
       const result = await Promise.race([operation(), deadline]);

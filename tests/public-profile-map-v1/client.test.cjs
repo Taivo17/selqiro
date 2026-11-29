@@ -138,10 +138,12 @@ function readerFixture({card = rpcCard(), media = rpcMedia(), location = envelop
       calls.push({name, args});
       if (name === 'get_store_by_slug') return Promise.resolve({data: card ? [card] : [], error: null});
       const value = name === 'get_public_profile_media_v1' ? media : location;
-      assert.ok(['get_public_profile_media_v1', 'get_public_profile_location_v1'].includes(name));
+      assert.ok(['get_public_profile_media_v1', 'get_public_profile_location_v2'].includes(name));
       return {abortSignal(signal) {
         assert.ok(signal instanceof AbortSignal);
-        return typeof value === 'function' ? value() : Promise.resolve({data: value,
+        const v2 = reply => reply && typeof reply === 'object' && !Array.isArray(reply) ? {...reply, address_point: null} : reply;
+        return typeof value === 'function' ? value().then(result => ({...result,
+          data: name === 'get_public_profile_location_v2' ? v2(result.data) : result.data})) : Promise.resolve({data: name === 'get_public_profile_location_v2' ? v2(value) : value,
           error: name === 'get_public_profile_media_v1' ? mediaError : locationError});
       }};
     },
@@ -153,7 +155,7 @@ function readerFixture({card = rpcCard(), media = rpcMedia(), location = envelop
 scenario('public profile starts bounded media and map reads together and joins only the matching locality', async () => {
   const a = deferred(), b = deferred(), f = readerFixture({media: () => a.promise, location: () => b.promise});
   let settled = false; const pending = f.read().then(value => {settled = true; return value;}); await tick();
-  assert.deepEqual(f.calls.map(row => row.name), ['get_store_by_slug', 'get_public_profile_media_v1', 'get_public_profile_location_v1']);
+  assert.deepEqual(f.calls.map(row => row.name), ['get_store_by_slug', 'get_public_profile_media_v1', 'get_public_profile_location_v2']);
   assert.equal(settled, false); b.resolve({data: envelope(), error: null}); await tick(); assert.equal(settled, false);
   a.resolve({data: rpcMedia(), error: null}); const result = await pending;
   assert.deepEqual(result.mapLocation, place()); assert.equal(result.locationVisibility, 'city');

@@ -1,0 +1,91 @@
+{
+  "format": "selqiro-business-address-point-api-v1",
+  "phase": "ASUKOHT-1C",
+  "point_keys": [
+    "country_code",
+    "address_text",
+    "formatted_address",
+    "latitude",
+    "longitude",
+    "source",
+    "source_id",
+    "source_kind"
+  ],
+  "source": "geoapify",
+  "source_kind": [
+    "building",
+    "amenity"
+  ],
+  "public_point_keys": [
+    "country_code",
+    "address_text",
+    "formatted_address",
+    "latitude",
+    "longitude"
+  ],
+  "owner_envelope_keys": [
+    "profile",
+    "location",
+    "address_point"
+  ],
+  "public_envelope_keys": [
+    "identity_id",
+    "location",
+    "address_point"
+  ],
+  "public_functions": {
+    "prepare_profile_address_point_v1": [
+      "p_expected_user_id",
+      "p_expected_identity_id",
+      "p_expected_revision",
+      "p_location",
+      "p_point"
+    ],
+    "get_my_profile_editor_v3": [
+      "p_expected_user_id",
+      "p_expected_identity_id"
+    ],
+    "save_my_profile_editor_v3": [
+      "p_expected_user_id",
+      "p_expected_identity_id",
+      "p_expected_revision",
+      "p_patch",
+      "p_location_command",
+      "p_address_command"
+    ],
+    "get_public_profile_location_v2": [
+      "p_identity_id"
+    ]
+  },
+  "service_only": [
+    "prepare_profile_address_point_v1"
+  ],
+  "authenticated_only": [
+    "get_my_profile_editor_v3",
+    "save_my_profile_editor_v3"
+  ],
+  "public_read": [
+    "get_public_profile_location_v2"
+  ],
+  "commands": [
+    {
+      "action": "keep"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "select",
+      "selection_id": "uuid"
+    }
+  ],
+  "selection_ttl_seconds": 900,
+  "address_selection_active_limit_per_user": 20,
+  "lookup_budget": "existing reserve_profile_location_lookup_v1 shared with coarse suggestions",
+  "save_delegation": "save_my_profile_editor_v2 exactly once; v1/v2 bodies and grants unchanged",
+  "binding": "entire canonical coarse JSON and normalized typed address; prepared expected profile revision",
+  "public_eligibility": "canonical get_store_by_slug result with exact identity, business and exact visibility",
+  "no_backfill": true,
+  "legacy_lat_lng_unchanged": true,
+  "account_closure": false
+}

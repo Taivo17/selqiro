@@ -47,9 +47,9 @@ function fixture({profile = [card()], profileError = null, decoration = media(),
         assert.ok(signal instanceof AbortSignal); assert.equal(signal.aborted, false);
         return Promise.resolve({data: decoration, error: mediaError});
       }};
-      if (name === 'get_public_profile_location_v1') return {abortSignal(signal) {
+      if (name === 'get_public_profile_location_v2') return {abortSignal(signal) {
         assert.ok(signal instanceof AbortSignal); assert.equal(signal.aborted, false);
-        return Promise.resolve({data: {identity_id: I, location: null}, error: null});
+        return Promise.resolve({data: {identity_id: I, location: null, address_point: null}, error: null});
       }};
       throw new Error('Unexpected public RPC: ' + name);
     }};
@@ -59,7 +59,7 @@ function fixture({profile = [card()], profileError = null, decoration = media(),
 }
 const expectedReads = [{name: 'get_store_by_slug', args: {store_slug_input: SLUG}},
   {name: 'get_public_profile_media_v1', args: {p_identity_id: I}},
-  {name: 'get_public_profile_location_v1', args: {p_identity_id: I}}];
+  {name: 'get_public_profile_location_v2', args: {p_identity_id: I}}];
 
 scenario('empty canonical result stops before media, offers, raw tables or private account reads', async () => {
   for (const profile of [[], null]) {

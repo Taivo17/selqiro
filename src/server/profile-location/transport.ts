@@ -16,7 +16,8 @@ export function createLocationTransport(config: MessageMediaConfig, fetcher: Mes
       if (!row || typeof row !== "object" || Array.isArray(row) || (row as {id?: unknown}).id !== userId) return locationFail("authChanged");
     },
     async rpc(name: string, args: object, token: string | null, signal: AbortSignal): Promise<unknown> {
-      if (!["get_my_profile_editor_v2", "save_my_profile_editor_v2", "prepare_profile_location_v1", "reserve_profile_location_lookup_v1"].includes(name)) return locationFail("unknown");
+      if (!["get_my_profile_editor_v2", "save_my_profile_editor_v2", "prepare_profile_location_v1", "reserve_profile_location_lookup_v1",
+        "get_my_profile_editor_v3", "save_my_profile_editor_v3", "prepare_profile_address_point_v1"].includes(name)) return locationFail("unknown");
       if (signal.aborted) return locationFail("unknown");
       const credential = token ?? config.serviceKey;
       const result = await boundedMediaFetch(fetcher, origin + "/rest/v1/rpc/" + name, {method: "POST",
