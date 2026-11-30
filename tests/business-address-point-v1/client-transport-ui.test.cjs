@@ -110,5 +110,5 @@ test('selected candidate shows its precise marker and requires a distinct Use ac
 test('saved point and selected but unsaved point have distinct English status text', async () => {
   assert.match(render(fixture({initial: snapshot({}, locality(), point())}), 'en'), /This address point is saved on your profile/);
   const f = fixture(); await f.session.findAddress('en'); f.session.previewAddress(choice().proof); f.session.selectAddress();
-  assert.match(render(f, 'en'), /Point selected. Save the profile to publish it/); assert.equal(f.writes.length, 0);
+  assert.match(render(f, 'en'), /Map point selected, but not saved yet\. Select “Save changes” at the bottom of the page\./); assert.equal(f.writes.length, 0);
 });

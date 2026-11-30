@@ -111,13 +111,13 @@ async function choosePlace(name) {
 }
 async function preview(expectedAddress = "Pärnu mnt 35 Paide") {
   await find().click();
-  const candidate = page.getByRole("button", {name: new RegExp(`^${expectedAddress},`)});
+  const candidate = page.getByRole("button", {name: new RegExp(`^Näita kaardil: ${expectedAddress},`)});
   await candidate.waitFor(); await candidate.click(); await usePoint().waitFor();
   const url = new URL(await iframe().getAttribute("src"));
   assert.equal(url.origin, "https://www.openstreetmap.org"); assert.ok(url.searchParams.has("marker"));
   return url;
 }
-async function select(expectedAddress) {await preview(expectedAddress); await usePoint().click(); await page.getByText("Punkt on valitud. Avaldamiseks salvesta profiil.", {exact: true}).waitFor();}
+async function select(expectedAddress) {await preview(expectedAddress); await usePoint().click(); await page.getByText("Kaardipunkt on valitud, kuid veel salvestamata. Vajuta lehe all „Salvesta muudatused”.", {exact: true}).waitFor();}
 async function saved(count) {
   await page.waitForFunction(value => window.__businessAddress.saves.length === value, count);
   await page.getByText("Profiil salvestatud.", {exact: true}).waitFor();
@@ -191,7 +191,7 @@ try {
   await ready(); await page.evaluate(() => {window.__businessAddress.slowAddress = true;}); await find().click();
   await page.waitForFunction(() => window.__businessAddress.requests.length === 1); await address().fill("Muudetud aadress 2");
   await page.waitForTimeout(1300); assert.equal(await iframe().count(), 0); assert.equal(await usePoint().count(), 0);
-  assert.equal(await page.getByRole("button", {name: /^Pärnu mnt 35 Paide,/}).count(), 0);
+  assert.equal(await page.getByRole("button", {name: /^Näita kaardil: Pärnu mnt 35 Paide,/}).count(), 0);
   await find().click(); await page.waitForFunction(() => window.__businessAddress.requests.length === 2);
   await page.evaluate(() => window.__businessAddress.switchActor()); await page.getByText("Teine profiil", {exact: true}).waitFor();
   await page.waitForTimeout(1300); assert.equal(await address().count(), 0); assert.equal(await iframe().count(), 0);

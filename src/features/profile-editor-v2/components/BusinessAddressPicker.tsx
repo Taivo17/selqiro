@@ -5,7 +5,9 @@ import { profileEditorV2Messages } from "../i18n/messages";
 import { expectedProfileAddress } from "../model/profileLocation";
 import { canFindBusinessAddress, type ProfileLocationSession, type ProfileLocationView } from "../model/profileLocationSession";
 
-const button = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-default disabled:opacity-50";
+const buttonBase = "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-default disabled:opacity-50";
+const button = `${buttonBase} border-neutral-300 bg-white text-neutral-900 hover:border-emerald-700`;
+const primaryButton = `${buttonBase} border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800`;
 type Props = {view: ProfileLocationView; session: ProfileLocationSession; disabled: boolean};
 
 export default function BusinessAddressPicker({view, session, disabled}: Props) {
@@ -33,24 +35,29 @@ export default function BusinessAddressPicker({view, session, disabled}: Props) 
       {lookup.suggestions.length ? <div>
         <p className="text-sm font-semibold">{t("addressPointResults")}</p>
         <ul className="mt-2 space-y-2">
-          {lookup.suggestions.map(choice => <li key={choice.proof}>
-            <button type="button" disabled={disabled} aria-pressed={lookup.candidate?.proof === choice.proof}
-              onClick={() => session.previewAddress(choice.proof)}
-              className="min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 py-3 text-left text-sm leading-6 text-neutral-950 hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-700 aria-pressed:border-emerald-700 aria-pressed:bg-emerald-50 disabled:opacity-50">
+          {lookup.suggestions.map(choice => <li key={choice.proof}
+            className={`flex min-w-0 flex-col gap-3 rounded-xl border p-3 sm:flex-row sm:items-center ${lookup.candidate?.proof === choice.proof ? "border-emerald-700 bg-emerald-50" : "border-neutral-300 bg-white"}`}>
+            <p className="min-w-0 flex-1 break-words text-sm leading-6 text-neutral-950">
               {choice.point.formatted_address}
+            </p>
+            <button type="button" disabled={disabled} aria-pressed={lookup.candidate?.proof === choice.proof}
+              aria-label={`${t("addressPointShow")}: ${choice.point.formatted_address}`}
+              onClick={() => session.previewAddress(choice.proof)}
+              className={`${button} shrink-0 self-start sm:self-center`}>
+              {t("addressPointShow")}
             </button>
           </li>)}
         </ul>
       </div> : null}
       {map && preview ? <div className="space-y-3">
-        <p className="text-sm font-semibold">{t(lookup.candidate ? "addressPointPreview" : view.addressDraft.mode === "select" ? "addressPointSelected" : "addressPointSaved")}</p>
+        <p role="status" className="text-sm font-semibold">{t(lookup.candidate ? "addressPointPreview" : view.addressDraft.mode === "select" ? "addressPointSelected" : "addressPointSaved")}</p>
         <p className="break-words text-sm text-neutral-700">{preview.formatted_address}</p>
         <iframe title={t("addressPointMapTitle")} src={map.embed} loading="lazy" referrerPolicy="no-referrer"
           sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           className="h-64 w-full rounded-xl border border-neutral-300 bg-white"/>
         <div className="flex flex-wrap items-center gap-3">
           {lookup.candidate ? <button type="button" disabled={disabled} onClick={() => session.selectAddress()}
-            className={`${button} border-emerald-700 text-emerald-900`}>{t("addressPointUse")}</button> : null}
+            className={primaryButton}>{t("addressPointUse")}</button> : null}
           <a href={map.larger} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">{t("addressPointLarger")}</a>
           {selected ? <button type="button" disabled={disabled} onClick={() => session.clearAddressPoint()} className={button}>{t("addressPointRemove")}</button> : null}
         </div>
