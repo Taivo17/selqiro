@@ -61,7 +61,7 @@ scenario('public publisher badge accepts only actual private or business values 
 scenario('private and business editor pages both render an enabled real form with appropriate initial choice',()=>{
   for(const type of ['private','business']){
     const identity={id:I,type,displayName:'My public name',avatarUrl:null,slug:'my-public-name'};
-    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
+    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{getActor:()=>actor}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
     const html=renderToStaticMarkup(React.createElement(l(F+'components/JobEditorPage.tsx').default));
     assert.match(html,/<form/);assert.doesNotMatch(html,/<fieldset disabled/);assert.doesNotMatch(html,/vali ettevõtte identiteet/);
     assert.match(html,new RegExp('name="job-purpose" checked="" value="'+(type==='private'?'task':'employment')+'"'));

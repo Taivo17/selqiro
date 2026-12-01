@@ -17,6 +17,9 @@ export function useListingCreateDraft(entry: ListingCreateDraftEntry, canEdit: (
     return {
       setContentType: setter("contentType"), setTitle: setter("title"), setDescription: setter("description"),
       setFiles: setter("files"), setOrdinaryFields: setter("ordinaryFields"), setHorseOfferType: setter("horseOfferType"),
+      setOrdinaryLocation: (value: ListingCreateDraft["ordinaryLocation"]) => {
+        if (live.current && allowed.current()) entry.changeOrdinaryLocation(snapshot.generation, value);
+      },
       setHorseOfferFields: setter("horseOfferFields"), setHorseOfferUseFields: setter("horseOfferUseFields"),
       setHorseOfferDisclosureFields: setter("horseOfferDisclosureFields"), setHorseOfferPriceFields: setter("horseOfferPriceFields"),
       setHorseOfferLocationFields: setter("horseOfferLocationFields"),

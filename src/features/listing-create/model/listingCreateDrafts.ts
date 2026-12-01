@@ -1,6 +1,8 @@
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
 import { HorseDraftSession, type HorseDraftSessionApi } from "./horseDraftSession";
 import { createListingCreateDraft, type ListingCreateDraft } from "./listingCreateDraft";
+import { prefillOfferLocation, restoredOfferLocationDraft, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
+import type { LocationSuggestion } from "../../../entities/location/model/location";
 
 type Snapshot = Readonly<{ value: ListingCreateDraft; generation: number; submittedRequestKey: string | null }>;
 
@@ -25,7 +27,32 @@ export class ListingCreateDraftEntry {
     if (this.closed || generation !== this.snapshot.generation) return;
     const current = this.snapshot.value;
     const next = typeof value === "function" ? value(current[key]) : value;
-    this.set({ ...this.snapshot, value: { ...current, [key]: next } });
+    let ordinaryLocation = current.ordinaryLocation;
+    if (key === "ordinaryFields") {
+      const fields = next as ListingCreateDraft["ordinaryFields"];
+      if (fields.country !== current.ordinaryFields.country || fields.city !== current.ordinaryFields.city)
+        ordinaryLocation = restoredOfferLocationDraft(null, {country: fields.country, city: fields.city});
+    }
+    this.set({ ...this.snapshot, value: { ...current, ordinaryLocation, [key]: next } });
+  }
+  changeOrdinaryLocation(generation: number, location: OfferLocationDraft) {
+    if (this.closed || generation !== this.snapshot.generation) return;
+    const current = this.snapshot.value;
+    this.set({...this.snapshot, value: {...current, ordinaryLocation: location,
+      ordinaryFields: {...current.ordinaryFields, country: location.countryQuery, city: location.placeQuery}}});
+  }
+  prefillOrdinaryLocation(generation: number, suggestion: LocationSuggestion | null) {
+    if (this.closed || generation !== this.snapshot.generation || this.snapshot.value.ordinaryLocation.initialized) return;
+    const current = this.snapshot.value;
+    if (current.ordinaryFields.country || current.ordinaryFields.city) {
+      this.suppressOrdinaryLocationPrefill(generation); return;
+    }
+    this.changeOrdinaryLocation(generation, prefillOfferLocation(current.ordinaryLocation, suggestion));
+  }
+  suppressOrdinaryLocationPrefill(generation: number) {
+    if (this.closed || generation !== this.snapshot.generation || this.snapshot.value.ordinaryLocation.initialized) return;
+    const fields = this.snapshot.value.ordinaryFields;
+    this.changeOrdinaryLocation(generation, restoredOfferLocationDraft(null, {country: fields.country, city: fields.city}));
   }
   markSubmitted(requestKey: string, value = this.snapshot.value) {
     if (this.closed) return;
@@ -44,7 +71,7 @@ export class ListingCreateDraftEntry {
     const fresh = createListingCreateDraft();
     this.set({ ...this.snapshot, submittedRequestKey: null, generation: this.snapshot.generation + 1,
       value: ordinary ? { ...this.snapshot.value, title: fresh.title, description: fresh.description,
-        files: fresh.files, ordinaryFields: fresh.ordinaryFields } : this.snapshot.value });
+        files: fresh.files, ordinaryFields: fresh.ordinaryFields, ordinaryLocation: fresh.ordinaryLocation } : this.snapshot.value });
     return true;
   }
   finishHorse(requestKey: string, published: boolean) {

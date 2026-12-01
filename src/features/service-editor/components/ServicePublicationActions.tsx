@@ -13,6 +13,7 @@ const messages: Record<string, ServiceMessageKey> = {
   checkDetails: "invalidFields", checkImages: "photoError", samePhotos: "samePhotos", imageRejected: "photoError", imageUnavailable: "photoError",
   conflict: "conflict", contextChanged: "contextChanged", policiesChanged: "policyChanged", policiesRequired: "policyNeeded", rejected: "saveError",
   limited: "limited", storageLimited: "limited", busyElsewhere: "busyElsewhere", unknown: "unknown", cancelled: "cancelled", resume: "resume",
+  locationExpired: "locationExpired", reselectLocation: "reselectLocationHelp",
 };
 export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit}: {
   session: ServicePublicationSession | null; view: ServicePublicationView; ready: boolean; canSubmit: boolean; publish: boolean;
@@ -28,6 +29,7 @@ export default function ServicePublicationActions({session, view, ready, canSubm
       <summary className="cursor-pointer font-bold">{t("pendingDetails")}</summary>
       <p className="mt-3 break-words font-bold">{view.intent.content.title}</p>
       {view.intent.content.description ? <p className="mt-2 whitespace-pre-wrap break-words text-sm">{view.intent.content.description}</p> : null}
+      <p className="mt-2 text-sm">{t("locationHeading")}: {[view.intent.content.city, view.intent.content.country].filter(Boolean).join(", ") || t("locationMissing")}</p>
       <p className="mt-2 text-sm">{t("photoCount", {count: view.intent.gallery.length})}</p>
       <p className="mt-3 text-sm text-neutral-600">{t("revisePending")}</p>
     </details> : null}
@@ -37,7 +39,8 @@ export default function ServicePublicationActions({session, view, ready, canSubm
       {view.phase === "editing" ? <button type="button" disabled={!ready || !session || !canSubmit} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={onSubmit}>{t(publish ? "publish" : "save")}</button> : null}
       {recovery ? <><button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.inspect()}>{t("checkResult")}</button>
         {resumable ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.resume(files)}>{t("continue")}</button> : null}
-        <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.cancel()}>{t("cancel")}</button></> : null}
+        {view.message === "locationExpired" ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.reselectLocation()}>{t("reselectLocation")}</button>
+          : <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.cancel()}>{t("cancel")}</button>}</> : null}
       {view.phase === "closed" ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.reset(() => setFiles([]))}>{t("returnForm")}</button> : null}
     </div>
   </section>;

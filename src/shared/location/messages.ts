@@ -11,8 +11,10 @@ export const locationMessages = {
     rateLimited: "Place search is busy. Wait a moment and try again.",
     accountChanged: "Check the profile you are acting as before searching again.", retry: "Try again",
     clear: "Remove location", restore: "Restore saved location", removed: "Location will be removed when you save.",
+    offerEmpty: "This offer has no confirmed location yet.",
     addressReset: "The city or area changed, so the previous business address was cleared. You can enter a new address if needed.",
     stageHelp: "Save the country and city or area for this profile. Existing offers keep their own locations.",
+    offerHelp: "This is the location of this offer. You can change the place copied from your profile; your profile location stays the same.",
     attribution: "Place suggestions by", attributionAnd: "and", noMatch: "Choose a matching result from the list.",
   },
   et: {
@@ -27,8 +29,10 @@ export const locationMessages = {
     rateLimited: "Asukohaotsing on hetkel hõivatud. Oota veidi ja proovi uuesti.",
     accountChanged: "Enne uuesti otsimist kontrolli, millise profiili nimel tegutsed.", retry: "Proovi uuesti",
     clear: "Eemalda asukoht", restore: "Taasta salvestatud asukoht", removed: "Asukoht eemaldatakse muudatuste salvestamisel.",
+    offerEmpty: "Sellel pakkumisel pole veel kinnitatud asukohta.",
     addressReset: "Linn või piirkond muutus, seega eemaldasime varasema ettevõtte aadressi. Soovi korral saad sisestada uue aadressi.",
     stageHelp: "Salvesta selle profiili riik ja linn või piirkond. Olemasolevate pakkumiste asukohad jäävad samaks.",
+    offerHelp: "See on selle pakkumise asukoht. Võid profiilist võetud kohta muuta; profiili põhiasukoht jääb samaks.",
     attribution: "Asukohasoovitused:", attributionAnd: "ja", noMatch: "Vali pakutud loetelust sobiv tulemus.",
   },
 } as const;

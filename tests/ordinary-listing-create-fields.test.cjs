@@ -26,10 +26,20 @@ function realm() {
     assert.ok(file.startsWith(root + path.sep));
     if(rel==='src/shared/i18n/V2LanguageProvider.tsx')return {useV2Translation:catalog=>({language,t:(key,params)=>load('lib/i18n/useTranslation.ts').getCatalogTranslation(language,catalog,key,params)})};
     if(rel==='src/shared/config/v2Integration.ts')return {v2IntegrationEnabled:()=>false};
+    // The actual shared location control and effects have their own DOM/browser
+    // coverage. This retained render harness still forbids runtime lookups.
+    if(rel==='src/shared/location/OfferLocationFields.tsx')return {__esModule:true,default:props=>({type:'OfferLocationFields',props})};
+    if(rel==='src/shared/location/offerLocationClient.ts')return {readOfferLocationDefault:()=>assert.fail('Synthetic field render must not request a location')};
+    if(rel==='src/features/horse-publication/model/useHorsePublication.ts')return {useHorsePublication:(...args)=>{
+      calls.horse.push(json(args.slice(0,3)));return {session:null,view:{phase:'editing'}};
+    }};
+    if(rel==='src/features/horse-publication/components/HorsePublicationAction.tsx')return {__esModule:true,default:props=>({type:'HorsePublicationAction',props})};
     if (rel === M+'useHorseOfferDraftSave.ts') return {useHorseOfferDraftSave:(user, input)=>{ calls.horse.push(json([user,input])); return {typeLocked:false}; }};
     if (rel.startsWith(C) && mocks.has(path.basename(rel,'.tsx'))) return {__esModule:true,default:props=>({type:path.basename(rel,'.tsx'),props})};
     assert.ok(rel.startsWith('lib/i18n/') || rel==='src/shared/i18n/marketplaceMessages.ts' || rel.startsWith(M) || rel.startsWith(C) || rel.startsWith('lib/categories') || rel.startsWith('lib/categoryFields')
       || rel==='lib/geography/countries.ts' || rel.startsWith('src/entities/listing/model/')
+      || rel.startsWith('src/entities/location/model/')
+      || rel==='src/features/horse-publication/model/horsePublicationMessages.ts'
       || rel==='src/shared/currency/listingCurrencies.generated.ts' || rel.startsWith('src/entities/horse-offer/model/'), rel);
     if (cache.has(file)) return cache.get(file).exports;
     const module={exports:{}}; cache.set(file,module);
@@ -142,7 +152,7 @@ for(const [extra,title,description] of [
  [{},'ab\0','Description'],[{},'Valid','bad\ud800'],[{detailValues:{power:'bad\0'}},'Valid','Description'],
  [{detailValues:{engine:'a'.repeat(161)}},'Valid','Description'],[{detailValues:{power:'a'.repeat(1001)}},'Valid','Description'],
  [{country:'a'.repeat(121)},'Valid','Description'],[{city:'a'.repeat(161)},'Valid','Description'],
-]) test('input rejects bad field set '+JSON.stringify(extra).slice(0,48)+' '+title.slice(0,12)+' '+description.slice(0,12),()=>{
+]) test('input rejects bad field set '+JSON.stringify(extra).slice(0,48)+' '+JSON.stringify(title.slice(0,12))+' '+JSON.stringify(description.slice(0,12)),()=>{
  assert.throws(()=>prepare(draft(extra),title,description));
 });
 test('preparing input never mutates source draft or raw user prose',()=>{
@@ -198,13 +208,19 @@ test('ordinary form has no legacy CTA or paid category-helper card; controlled h
  nodes(tree,n=>n.props.id==='ordinary-price-amount')[0].props.onChange({target:{value:'250'}});
  tree=render();get('ListingCreateContentTypeSelector').props.onChange('horse_offer');tree=render();
  assert.equal(nodes(tree,n=>n.props['data-ordinary-listing-fields']!==undefined).length,0);
- assert.ok(get('ListingCreateAiAnalysisCard'));assert.equal(get('ListingCreateTextFields').props.title.value,'Original text');
+ // Accepted HEAD already uses the horse publication journey; the old AI and
+ // draft-save controls were removed before this location change.
+ assert.equal(get('ListingCreateAiAnalysisCard'),undefined);assert.equal(get('ListingCreateTextFields').props.title.value,'Original text');
  get('HorseOfferTypeSelector').props.onChange('wanted');tree=render();
- assert.equal(get('HorseOfferPriceFields').props.offerType,'wanted');assert.ok(get('HorseOfferDraftSaveAction'));assert.ok(get('HorseOfferPublicationGate'));
+ assert.equal(get('HorseOfferPriceFields').props.offerType,'wanted');assert.equal(get('HorseOfferDraftSaveAction'),undefined);assert.ok(get('HorseOfferPublicationGate'));
+ assert.ok(get('HorsePublicationAction'));assert.equal(get('HorsePublicationAction').props.canSubmit,false);
+ assert.equal(get('HorsePublicationAction').props.session,null);
+ assert.ok(!JSON.stringify(get('HorseOfferPriceFields').props.value).includes('250'));
  assert.ok(!JSON.stringify(h.calls.horse.at(-1)).includes('250'));
  get('ListingCreateContentTypeSelector').props.onChange('listing');tree=render();
  assert.equal(nodes(tree,n=>n.props.id==='ordinary-price-amount')[0].props.value,'250');
  assert.equal(get('ListingCreateTextFields').props.title.value,'Original text');assert.equal(h.calls.horse.at(-1)[1],null);
+ assert.deepEqual(h.calls.horse.at(-1)[0],actor);
 });
 test('strict actual pure-model typecheck; no declarations replacing implementation',()=>{
  const options={strict:true,noEmit:true,target:ts.ScriptTarget.ES2017,module:ts.ModuleKind.CommonJS,

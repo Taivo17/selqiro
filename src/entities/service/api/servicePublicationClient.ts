@@ -5,12 +5,14 @@ import { serviceOwnerPageHttp } from "./serviceOwnerPageHttp";
 import type { PublicationActor } from "../../listing/model/publicationJourney";
 import { isUploadUuid } from "../../listing/model/privatePublicationUpload";
 import { measurePhotoTask, type PhotoPerformanceStage } from "../../listing/model/photoPerformance";
-import { bindServiceActivityReceipt, bindServiceOwnerPage, bindServiceOwnerSnapshot, isServiceRevision } from "../model/servicePublication";
+import { bindServiceActivityReceipt, bindServiceOwnerPage, isServiceRevision } from "../model/servicePublication";
+import { bindServiceOwnerLocationEnvelope } from "../model/serviceOfferLocation";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read", "owner-list", "owner-set-status",
-  "owner-activity-read", "owner-activity-list", "activity-read", "activity-renew"]);
+  "owner-activity-read", "owner-activity-list", "activity-read", "activity-renew", "prepare-with-location", "owner-read-with-location"]);
 const stages: Record<string, PhotoPerformanceStage> = { prepare: "prepare", status: "status", publish: "publish",
-  "image-prepare": "image_prepare", "image-verify": "image_verify", "owner-read": "gallery" };
+  "image-prepare": "image_prepare", "image-verify": "image_verify", "owner-read": "gallery",
+  "prepare-with-location": "prepare", "owner-read-with-location": "gallery" };
 async function actorSession(actor: PublicationActor, signal: AbortSignal) {
   if (!v2IntegrationEnabled() || signal.aborted || !isUploadUuid(actor.userId) || !isUploadUuid(actor.identityId)) throw new Error("context_changed");
   const { data, error } = await supabaseBrowserClient.auth.getSession();
@@ -30,6 +32,7 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
   const result = await (stages[action] ? measurePhotoTask(stages[action], work) : work());
   if (result.status === 200) return result.json;
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
+  if (failure?.error === "location_expired") throw new Error("location_expired");
   if (failure?.error === "policy_changed") throw new Error("policies_changed");
   if (failure?.error === "capacity") throw new Error(failure.message === "publication_retained_bytes_limit" ? "storage_limited" : "temporarily_limited");
   if (failure && typeof failure.code === "string" && ["40001", "42501", "22023", "23514", "55000"].includes(failure.code)) {
@@ -43,7 +46,7 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
 }
 export async function readServiceOwner(actor: PublicationActor, serviceId: string, signal: AbortSignal) {
   if (!isUploadUuid(serviceId)) throw new Error("details_invalid");
-  return bindServiceOwnerSnapshot(await servicePublicationRequest(actor, "owner-read", {
+  return bindServiceOwnerLocationEnvelope(await servicePublicationRequest(actor, "owner-read-with-location", {
     expectedUserId: actor.userId, expectedIdentityId: actor.identityId, serviceId,
   }, signal), actor, serviceId);
 }

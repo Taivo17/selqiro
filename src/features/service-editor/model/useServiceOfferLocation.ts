@@ -1,0 +1,70 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
+import type { ServiceOwnerSnapshot } from "../../../entities/service/model/servicePublication";
+import type { ServicePublicationSession, ServicePublicationView } from "../../../entities/service/model/servicePublicationSession";
+import { hasServiceOfferLocation } from "../../../entities/service/model/serviceOfferLocation";
+import { changeOfferLocationPlace, clearOfferLocation, newOfferLocationDraft, offerLocationDirty,
+  offerLocationContextFailure, prefillOfferLocation, restoredOfferLocationDraft, selectOfferLocation, validOfferLocationDraft,
+  type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
+import { readOfferLocationDefault } from "../../../shared/location/offerLocationClient";
+
+type Context = {actor: PublicationActor | null; serviceId: string | null; active: boolean; canAct: () => boolean;
+  retry?: () => void; snapshot: ServiceOwnerSnapshot | null; session: ServicePublicationSession | null; view: ServicePublicationView};
+export function useServiceOfferLocation({actor, serviceId, active, canAct, retry, snapshot, session, view}: Context) {
+  const [draft, setDraft] = useState<OfferLocationDraft>(newOfferLocationDraft);
+  const recovered = useRef<string | null>(null);
+  const [contextFailure, setContextFailure] = useState(false);
+  const [defaultUnavailable, setDefaultUnavailable] = useState(false);
+  const userId = actor?.userId, identityId = actor?.identityId;
+  useEffect(() => {
+    if (!snapshot || !Object.hasOwn(snapshot, "location")) return;
+    // Same atomic owner read as the editable content. A later profile change
+    // has no subscription and cannot replace this independent service location.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDraft(restoredOfferLocationDraft(snapshot.location ?? null,
+      {country: snapshot.service.country ?? "", city: snapshot.service.city ?? ""}));
+  }, [snapshot]);
+  useEffect(() => {
+    if (!view.intent) return;
+    const intent = view.intent;
+    if (view.recoveryDraft && recovered.current !== intent.requestKey && (!serviceId || snapshot && Object.hasOwn(snapshot, "location")) && hasServiceOfferLocation(intent)
+      && intent.location.action === "select") {
+      recovered.current = intent.requestKey;
+      const suggestion = intent.location.selection;
+      setDraft(current => changeOfferLocationPlace(selectOfferLocation(current, suggestion), suggestion.location.place_name));
+      return;
+    }
+    if (serviceId) return;
+    // An inspected pending operation always precedes a new-draft default.
+    // Its immutable session command remains authoritative on resume.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDraft(current => {
+      if (current.initialized) return current;
+      if (hasServiceOfferLocation(intent)) {
+        if (intent.location.action === "select") return selectOfferLocation(current, intent.location.selection);
+        return clearOfferLocation(current);
+      }
+      const legacy = restoredOfferLocationDraft(null, {country: intent.content.country ?? "", city: intent.content.city ?? ""});
+      return legacy.countryQuery || legacy.placeQuery ? changeOfferLocationPlace(legacy, legacy.placeQuery) : clearOfferLocation(legacy);
+    });
+  }, [serviceId, snapshot, view.intent, view.recoveryDraft]);
+  useEffect(() => {
+    if (serviceId || !userId || !identityId || !active || !session || view.phase !== "editing" || view.intent || draft.initialized || contextFailure) return;
+    const controller = new AbortController(); let live = true;
+    void readOfferLocationDefault({userId, identityId}, "service", controller.signal).then(selection => {
+      if (live && !controller.signal.aborted && canAct()) setDraft(current => prefillOfferLocation(current, selection));
+    }).catch(error => {
+      if (!live || controller.signal.aborted || !canAct()) return;
+      if (offerLocationContextFailure(error)) {setContextFailure(true); return;}
+      setDefaultUnavailable(true); setDraft(current => prefillOfferLocation(current, null));
+    });
+    return () => {live = false; controller.abort();};
+  }, [serviceId, userId, identityId, active, session, view.phase, view.intent, draft.initialized, contextFailure, canAct]);
+  const change = (next: OfferLocationDraft) => {
+    if (active && canAct() && !contextFailure) {setDraft(next); setDefaultUnavailable(false);}
+  };
+  const retryContext = () => {if (contextFailure) {setContextFailure(false); retry?.();}};
+  return {draft, change, dirty: offerLocationDirty(draft), valid: !contextFailure && validOfferLocationDraft(draft),
+    defaultUnavailable, contextFailure, retryContext};
+}

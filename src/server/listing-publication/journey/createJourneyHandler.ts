@@ -1,4 +1,6 @@
 import { bindPrepareListingPublicationCommand } from "../attempts/prepareInput";
+import { prepareListingWithLocationArgs, listingLocationExpired, listingLocationProofExpired,
+  listingLocationSqlExpired } from "../attempts/prepareWithLocation";
 import { createFinalListingService } from "../final/finalizeListing";
 import { isId, receipt, type FinalReceipt } from "../final/finalContract";
 import { isUploadUuid, uploadRecord } from "../../../entities/listing/model/privatePublicationUpload";
@@ -24,7 +26,7 @@ const ownerActions = {
   "owner-images-primary": {name: "set_my_managed_listing_primary_image_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id", "p_expected_revision", "p_ordinal"]},
   "owner-images-remove": {name: "remove_my_managed_listing_image_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id", "p_expected_revision", "p_ordinal"]},
 } as const;
-const actions = new Set(["prepare", "status", "cancel", "image-prepare", "image-verify", "publish", "remove", "cleanup", "owner-status", ...Object.keys(ownerActions)]);
+const actions = new Set(["prepare", "prepare-with-location", "status", "cancel", "image-prepare", "image-verify", "publish", "remove", "cleanup", "owner-status", ...Object.keys(ownerActions)]);
 const response = (value: unknown, status = 200) => Response.json(value, {status,
   headers: {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}});
 async function readBody(req: Request) {
@@ -173,9 +175,11 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         if ([400,404,409,422].includes(r.status)) throw new Error("refused");
         if (r.status !== 200) throw new Error("outcome_unknown"); return r.json;
       };
-      if (action === "prepare") {
-        const args = bindPrepareListingPublicationCommand(input as Parameters<typeof bindPrepareListingPublicationCommand>[0]);
-        const callPrepare = () => privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/prepare_my_listing_publication_v1",
+      if (action === "prepare" || action === "prepare-with-location") {
+        const args = action === "prepare" ? bindPrepareListingPublicationCommand(input as Parameters<typeof bindPrepareListingPublicationCommand>[0])
+          : await prepareListingWithLocationArgs(c, token, input, request.signal, fetcher);
+        const name = action === "prepare" ? "prepare_my_listing_publication_v1" : "prepare_my_listing_publication_with_location_v1";
+        const callPrepare = () => privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/" + name,
           { method: "POST", headers, body: JSON.stringify(args) }, { signal: request.signal, responseBytes: 65536,
             readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
         let prepared = await callPrepare();
@@ -187,6 +191,8 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
             expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) prepared = await callPrepare();
         }
         if (prepared.status === 200) return response(prepared.json);
+        if (action === "prepare-with-location" && listingLocationSqlExpired(prepared.json))
+          return response(listingLocationExpired, 409);
         if (isPublicationCapacityError(prepared.json))
           return response({ error: "owner_contract", code: prepared.json.code, message: prepared.json.message }, 409);
         if (prepared.status === 401 || prepared.status === 403) throw new Error("unauthorized");
@@ -227,6 +233,7 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
       }
       return response({error: "not_found"}, 404);
     } catch (error) {
+      if (action === "prepare-with-location" && listingLocationProofExpired(error)) return reply(listingLocationExpired, 409);
       const code = error && typeof error === "object" && "code" in error ? String(error.code)
         : error instanceof Error ? error.message : "outcome_unknown";
       if (code === "integration_unverified") return reply({error: "integration_unverified"}, 503);

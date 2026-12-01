@@ -1,0 +1,108 @@
+{
+  "format": "selqiro_address_picker_acceptance_v1",
+  "accepted_on": "2026-11-30",
+  "timezone": "Europe/Tallinn",
+  "work_item": "ASUKOHT-1C-UX",
+  "status": "production_user_accepted",
+  "repository": "https://github.com/Taivo17/selqiro",
+  "branch": "main",
+  "commit": "9b338fa7bf1a8c72732a68cc91591872dd84a640",
+  "tree": "e250c191270a6a0ea8388928bf5e0bb56f6ea6c8",
+  "commit_subject": "Clarify business address map selection and save steps",
+  "report": {
+    "filename": "selqiro-aadressivaliku-selgitus-20261130-raport-20261130-121457-cb0929c80d37.json",
+    "bytes": 1178630,
+    "sha256": "1bb499756e47cc7d47a0bbe938a0c465b0d7eec1f827aafdcf36e3c562bb05d6",
+    "stage": "complete",
+    "handoff": "passed",
+    "build": "passed",
+    "tests": "not_required_ui_only",
+    "push": "verified",
+    "database": "not_performed",
+    "database_apply_count": 0,
+    "prior_report_copies_preserved": 10,
+    "installed_paths": [
+      "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+      "docs/continuity/ADDRESS_PICKER_CLARITY_20261130.et.md",
+      "docs/continuity/CURRENT_STATE.json",
+      "docs/continuity/HOSTED_PORTAL.md",
+      "docs/selqiro-dev-log.md",
+      "src/features/profile-editor-v2/components/BusinessAddressPicker.tsx",
+      "src/features/profile-editor-v2/i18n/messages.ts",
+      "tests/business-address-point-v1/browser-smoke.mjs",
+      "tests/business-address-point-v1/client-transport-ui.test.cjs"
+    ]
+  },
+  "release": {
+    "filename": "selqiro-aadressivaliku-selgitus-20261130.zip",
+    "sha256": "74c14b1428a6d501c6dd67473d399dc3cdfe0a4b077e70452650c039907d6c34",
+    "manifest_sha256": "2ce520d2a29f46608a0754e6a9a7d88da44aa573acc74519c2971616d9ff25de",
+    "all_nine_payload_files_match_commit": true
+  },
+  "fresh_github_read": {
+    "date": "2026-11-30",
+    "main_matches_accepted_commit": true,
+    "evidence": [
+      "GitHub connector branches/main read",
+      "git fetch origin main"
+    ]
+  },
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-11-30 at 12.15.36.png",
+      "bytes": 512041,
+      "sha256": "597aabf2f5bc60a9da75197eb982d214242d29da9cfbd89ca6fd46d9a1db47ba",
+      "observation": "Vercel: 9b338fa, main, Ready / Production."
+    },
+    {
+      "filename": "Screenshot 2026-11-30 at 12.18.25.png",
+      "bytes": 270134,
+      "sha256": "88ff7a27ce8fd540cd5553db5a8635e1d77918f06a2200e05c82414120981634",
+      "observation": "New address result Pärnu 3 and separate Näita kaardil button."
+    },
+    {
+      "filename": "Screenshot 2026-11-30 at 12.18.43.png",
+      "bytes": 556587,
+      "sha256": "ea220d9b7a8f3175e1f2a66e8da277cbe6caf7a4b9e769eb5919bd158f268cb5",
+      "observation": "Selected result, map preview and green Kasuta seda punkti button."
+    },
+    {
+      "filename": "Screenshot 2026-11-30 at 12.19.09.png",
+      "bytes": 537813,
+      "sha256": "4168e2b3ba06debb7fb3d60b4bc5c9ed80b1e4294d407a1acf887dabcc1beed9",
+      "observation": "Selected point explicitly marked unsaved; profile Save available."
+    },
+    {
+      "filename": "Screenshot 2026-11-30 at 12.19.24.png",
+      "bytes": 508781,
+      "sha256": "f29d68d35eb40d2fdcf2bdc7354c097a162cc24d70a12b0e91c6aca33c6d2663",
+      "observation": "Address point explicitly shown as saved in the profile."
+    },
+    {
+      "filename": "Screenshot 2026-11-30 at 12.19.53.png",
+      "bytes": 612181,
+      "sha256": "8909cf61802620e7d4ae504afb8027fbd837a1fc3560fdbc10ea8f573cb4d80f",
+      "observation": "Public profile shows new address and corresponding map marker."
+    }
+  ],
+  "screenshot_time_basis": "User filename timestamps interpreted in Europe/Tallinn; image observations are supplied evidence, not a new assistant browser session.",
+  "user_confirmation": "nüüd on arusaadav, proovisin uue aadressiga, sai salvestatud",
+  "verified_user_flow": [
+    "address_search_result",
+    "explicit_show_on_map",
+    "map_preview",
+    "use_this_point",
+    "unsaved_state",
+    "profile_save",
+    "saved_state",
+    "updated_public_address_and_marker"
+  ],
+  "evidence_limits": [
+    "Vercel status is user screenshot evidence; report itself says READY_NOT_CHECKED.",
+    "No new production hidden-location test inferred.",
+    "No installer, build, application test or SQL replay during acceptance.",
+    "Acceptance documentation is prepared locally; no documentation commit/push or Mac write performed."
+  ],
+  "next_work_item": "ASUKOHT-2",
+  "next_action": "Read existing new listing/service/job draft creation and restoration flows; prepare once-only active-profile coarse-location prefill preserving manual/restored/pending-publication values."
+}

@@ -1,18 +1,21 @@
-import { completePublicationImage, publicationImageUploadOrigin, type PublicationImageJournal } from "../../../entities/listing/api/completePublicationImage";
+import { completePublicationImage, publicationImageUploadOrigin } from "../../../entities/listing/api/completePublicationImage";
 import type { ListingCreationInput } from "../../../entities/listing/model/listingCreationInput";
-import { PRIVATE_UPLOAD, isUploadUuid, uploadRecord } from "../../../entities/listing/model/privatePublicationUpload";
+import { PRIVATE_UPLOAD, uploadRecord } from "../../../entities/listing/model/privatePublicationUpload";
 import { publicationJourney, publicationSnapshot, type PublicationActor, type PublicationSnapshot } from "../../../entities/listing/model/publicationJourney";
 import { receipt, type FinalReceipt } from "../../../server/listing-publication/final/finalContract";
 import { bindPrepareListingPublicationCommand } from "../../../server/listing-publication/attempts/prepareInput";
-import {bindFilePreparations, preparePublicationFile, preparedImageDescriptor, preparationMatchesUpload,
+import {preparePublicationFile, preparedImageDescriptor, preparationMatchesUpload,
   restorePublicationFile, type PrepareListingPhoto, type PublicationFilePreparation} from "../../../entities/listing/model/publicationFilePreparation";
 import {measurePhotoTask} from "../../../entities/listing/model/photoPerformance";
+import type { OfferLocationCommand } from "../../../entities/location/model/offerLocation";
+import { captureListingOfferLocation } from "../../../entities/listing/model/listingOfferLocationCommand";
+import { bindOrdinaryPublicationJournal, locationPreparationRejected, publicationImageJournal, type JourneyJournal } from "./ordinaryPublicationJournal";
+export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
 export type PublicationView = Readonly<{
   phase: "editing" | "busy" | "resume" | "needs_files" | "unknown" | "needs_attention" | "published" | "closed";
   message: string; messageParams?: Readonly<Record<string, string | number>>; snapshot: PublicationSnapshot | null; receipt: FinalReceipt | null;
 }>;
-export type JourneyJournal = PublicationImageJournal & {preparation?: readonly PublicationFilePreparation[]};
 export type PublicationSessionDeps = {
   actor: PublicationActor; projectOrigin: string;
   /** Trusted application configuration, never an origin learned from an upload response. */
@@ -48,14 +51,17 @@ export class OrdinaryPublicationSession {
   private checkGeneration(g: number) { if (g !== this.generation || this.abort.signal.aborted) throw new Error("context_changed"); }
   private args(j: JourneyJournal) { return {expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey}; }
   private journal(): JourneyJournal {
-    const j = this.deps.readJournal(); if (!j || j.version !== 1 || !isUploadUuid(j.requestKey)
-      || !Array.isArray(j.dispatched) || j.dispatched.length > 10 || !j.dispatched.every(isUploadUuid)
-      || new Set(j.dispatched).size !== j.dispatched.length) throw new Error("journal_missing");
-    return Object.hasOwn(j, "preparation") ? {...j, preparation: bindFilePreparations(j.preparation)} : j;
+    return bindOrdinaryPublicationJournal(this.deps.readJournal());
+  }
+  rejectedLocationCommand(): OfferLocationCommand | null {
+    const saved = this.deps.readJournal();
+    if (!saved || saved.version !== 2) return null;
+    const journal = bindOrdinaryPublicationJournal(saved);
+    return journal.version === 2 && locationPreparationRejected(journal) ? journal.locationCommand : null;
   }
   private hasIntent(): boolean {
     if (this.remoteIntent) return true;
-    try { return this.deps.readJournal() !== null; } catch { return true; }
+    try { const journal = this.deps.readJournal(); return journal !== null && !locationPreparationRejected(bindOrdinaryPublicationJournal(journal)); } catch { return true; }
   }
   private captureFiles(selected: readonly Blob[]): Blob[] {
     if (selected.length > 10) throw new Error("images_invalid");
@@ -84,7 +90,7 @@ export class OrdinaryPublicationSession {
         const code = error instanceof Error ? error.message : "outcome_unknown";
         if (!this.hasIntent()) {
           this.files.clear();
-          this.change({phase: "editing", message: "prepareFailed"});
+          this.change({phase: "editing", message: code === "offer_location_expired" ? "locationSelectionExpired" : "prepareFailed"});
           return;
         }
         this.change({phase: code === "files_required" ? "needs_files" : ["needs_attention", "image_rejected", "image_processor_unavailable", "photo_preparation_changed"].includes(code) ? "needs_attention" : "unknown",
@@ -111,22 +117,35 @@ export class OrdinaryPublicationSession {
     if (!result.snapshot) throw new Error("outcome_unknown"); return result.snapshot;
   }
   inspect(): Promise<void> {
-    if (!this.deps.readJournal()) { this.change(initial()); return Promise.resolve(); }
+    const saved = this.deps.readJournal();
+    if (!saved) { this.change(initial()); return Promise.resolve(); }
+    if (saved.version === 2) {
+      try { if (locationPreparationRejected(this.journal())) {
+        this.change({...initial(), message: "locationSelectionExpired"}); return Promise.resolve();
+      } } catch { /* A malformed journal follows the existing uncertain recovery path. */ }
+    }
     return this.run(async g => { const snapshot = await this.status(g, this.journal());
       if (snapshot) this.change({phase: "resume", message: "attemptFound"}); });
   }
-  start(listing: ListingCreationInput, selected: readonly Blob[], onIntentCreated?: (requestKey: string) => void): Promise<void> {
+  start(listing: ListingCreationInput, selected: readonly Blob[], onIntentCreated?: (requestKey: string) => void,
+    locationCommand?: OfferLocationCommand): Promise<void> {
     if (this.operation) return this.operation;
     // Capture at the user action boundary, before even the cross-tab lock awaits.
     // A caller may replace or mutate its form state while another tab holds it.
     let j: JourneyJournal, capturedListing: ListingCreationInput, captured: Blob[];
     try {
-      j = {version: 1, requestKey: this.deps.uuid(), dispatched: []};
+      j = locationCommand === undefined ? {version: 1, requestKey: this.deps.uuid(), dispatched: []}
+        : {version: 2, requestKey: this.deps.uuid(), dispatched: [], locationCommand: captureListingOfferLocation(locationCommand)};
       capturedListing = bindPrepareListingPublicationCommand({...this.args(j), listing, images: []}).p_input;
       captured = this.captureFiles(selected);
-    } catch { return this.captureFailed(); }
+    } catch (error) {
+      if (error instanceof Error && error.message === "offer_location_expired" && !this.hasIntent()) {
+        this.change({phase: "editing", message: "locationSelectionExpired"}); return Promise.resolve();
+      }
+      return this.captureFailed();
+    }
     return this.run(async g => {
-      if (this.deps.readJournal()) { const s = await this.status(g, this.journal());
+      if (this.deps.readJournal() && !locationPreparationRejected(this.journal())) { const s = await this.status(g, this.journal());
         if (s) this.change({phase: "resume", message: "identityAttemptOpen"}); return; }
       const images = [], preparation: PublicationFilePreparation[] = [];
       for (const bytes of captured) {
@@ -138,10 +157,24 @@ export class OrdinaryPublicationSession {
       }
       j = {...j, preparation};
       const bound = bindPrepareListingPublicationCommand({...this.args(j), listing: capturedListing, images});
-      this.deps.writeJournal(j); // Persist BEFORE first prepare; no content, filenames or capability URLs.
+      if (j.version === 2) captureListingOfferLocation(j.locationCommand);
+      this.deps.writeJournal(j); // Persist before dispatch. v2 adds only the captured coarse location command.
       this.remoteIntent = true;
       onIntentCreated?.(j.requestKey);
-      const value = await this.deps.request("prepare", {...this.args(j), listing: bound.p_input, images: bound.p_images}, this.abort.signal);
+      let value: unknown;
+      try {
+        value = await this.deps.request(j.version === 2 ? "prepare-with-location" : "prepare",
+          {...this.args(j), listing: bound.p_input, images: bound.p_images,
+            ...(j.version === 2 ? {locationCommand: j.locationCommand} : {})}, this.abort.signal);
+      } catch (error) {
+        if (j.version !== 2 || !(error instanceof Error) || error.message !== "offer_location_expired") throw error;
+        this.checkGeneration(g);
+        const latest = this.journal();
+        if (latest.version !== 2 || latest.requestKey !== j.requestKey) throw new Error("context_changed");
+        this.deps.writeJournal({...latest, prepareRejected: "offer_location_expired"});
+        this.remoteIntent = false; this.files.clear();
+        this.change({...initial(), message: "locationSelectionExpired"}); return;
+      }
       this.checkGeneration(g);
       const s = publicationSnapshot(value, this.deps.actor, j.requestKey); this.change({snapshot: s});
       await this.complete(g, j, s);
@@ -180,7 +213,7 @@ export class OrdinaryPublicationSession {
       this.change({message: "checkingImage", messageParams: {number: slot.ordinal + 1, count: s.slots.length}});
       await completePublicationImage({actor: this.deps.actor, attemptId: s.attempt_id,
         requestKey: journal.requestKey, slot, uploadOrigin: this.uploadOrigin, signal: this.abort.signal}, {
-        readJournal: () => this.journal(), writeJournal: value => {
+        readJournal: () => publicationImageJournal(this.journal()), writeJournal: value => {
           const latest = this.journal(); if (latest.requestKey !== value.requestKey) throw new Error("context_changed");
           this.deps.writeJournal({...latest, dispatched: value.dispatched});
         },

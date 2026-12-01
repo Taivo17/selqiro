@@ -1,49 +1,50 @@
-# Praegune järgmine samm: aadressivaliku selgitus
+# ASUKOHT-2 — jätk pärast eelseisu võrdluse parandust
 
-30.11.2026. Ettevõtte aadressipunkti funktsioon on vastu võetud commitis
-`36a83f4f360c5dede2a436dbe3f88b7d8644d084`: Maci raport kinnitab kontrollid,
-SQL-i ja push-i; sama commiti Ready / Production pilt on olemas. Kasutaja
-viis 30.11 kell 10.36–10.38 kuvatõmmist ja kinnitus näitavad punkti
-salvestumist ning täpset markerit avalikul profiilil.
+01.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`;
+loetav üleandmine genereeritakse sellest faili `docs/99_V2_HANDOFF_NEXT_CHAT.md`.
 
-Otsingutulemuse rida nägi välja nagu tavaline tekst. Aktiivne väike
-ASUKOHT-1C parandus teeb aadressi kõrval nähtavaks nupu **Näita kaardil**,
-tõstab eelvaates esile **Kasuta seda punkti** ning juhatab valitud punkti
-juurest lehe **Salvesta muudatused** nupuni. Valimise ja salvestamise
-andmeleping jääb samaks.
+## Tegelik seis
 
-Uus `selqiro-aadressivaliku-selgitus-20261130.zip` on kohalikult ette
-valmistatud ja kontrollitud: 11 sihitud rakenduskontrolli, värske build
-koos TypeScriptiga, 9 brauserijuhtu ning 11 uuendajakontrolli läbisid.
-Lõpliku ZIP-i tervikluse tulemus lisatakse väljastamise paketitõendisse.
-Laadi pakett alla, paki see Downloads-kaustas lahti ning käivita:
+Ettevõtte aadressipunkt ja selgem valik/salvestamine on vastu võetud commitis
+`9b338fa7bf1a8c72732a68cc91591872dd84a640` (Ready / Production ja kasutaja
+vastuvõtt). Varasemaid profiili või kaardi paigaldajaid ei korrata.
+
+ASUKOHT-2 114 faili on Macis paigaldatud. 01.12 läbisid 555 sihitud kontrolli,
+üleandmise kontroll ja värske build. Järgnenud andmebaasi lugemiskontroll peatus
+enne SQL rakendamist ning commit/push-i. 12.03 diagnostika kinnitas säilinud
+allikad, indexi, sõltuvused, kontrollilogid ja build’i ning leidis ainult
+kuulutuse/teenuse võrdluskataloogi testbaasist pärinenud erinevused.
+
+## Üks järgmine tegevus
+
+Kasuta ainult uut `selqiro-pakkumiste-asukoha-jatk-20261201.zip` paketti.
+Pärast Downloads-kausta lahtipakkimist käivita üks kord:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-aadressivaliku-selgitus-20261130/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-pakkumiste-asukoha-jatk-20261201/jatka.py" --publish
 ```
 
-Uuendaja kontrollib tegelikku lähtealust, tööpuud/indexit, remote’i ja
-vastu võetud raportit, lisab piiratud lähtekoodimuudatuse, kontrollib
-üleandmise kooskõla ning teeb värske build’i ja commit/push-i. Sihitud
-rakendustestid tehakse ettevalmistuses; Maci uuendaja neid, brauserikatseid
-ega SQL-i ei käivita.
-Saada lõpus **SAADA SEE FAIL:** järel näidatud uus JSON-raport.
+Jätk kontrollib päris Maci/Giti seisu ja mõlema viimase käigu täpseid raporteid.
+See parandab sama 114-failise muudatuse sees SQL-i võrdlusaluse ja dokumendid.
+Rakendus, testid ja tegelik uus SQL-teostus säilivad bait-baidilt. Läbinud 555
+rakenduskontrolli ja build’i ei korrata; muudetud üleandmist kontrollitakse.
 
-Sama uus commit peab olema Vercelis **Ready / Production**. Seejärel
-kontrolli lehel selget **Näita kaardil → Kasuta seda punkti → Salvesta
-muudatused** kasutusteed. Täpne juhend:
-[aadressivaliku selgitus](ADDRESS_PICKER_CLARITY_20261130.et.md).
+Järgneb värske range andmebaasi eelseisukontroll, üks SQL-tehing koos kontrolliga
+enne COMMIT-i, päris pärast-COMMIT kinnitus ja sõltumatu järelkontroll. Ainult
+kinnitatud käik teeb commit/push-i. Kavandatud pealkiri on **Copy confirmed
+profile location into new offer drafts**.
 
-Uue paranduse Maci paigaldus, commit/push ja tootmises vastuvõtt on ootel.
-Lõpetatud 29.11 aadressipunkti- ega 28.11 kaardipaketi käsku ei korrata.
-Peidetud asukoha eraldi tootmiskäiku ei kinnita praegused kasutajapildid;
-varasemad kohalikud privaatsuskontrollid säilivad oma tõendipiiriga.
+Saada real **SAADA SEE FAIL** näidatud uus JSON-raport. Finder valib täpselt selle
+uue faili. Peatumisel säilivad tehtud sammud ja päevikud; ära korda ühtegi
+paigaldajat ega SQL-i. Kui raportit ei tekkinud, saada `PEATATUD`-rida.
 
-Pärast selle väikese paranduse vastuvõttu jätkub **ASUKOHT-2**: uue
-kuulutuse, teenuse ja tööpakkumise ühekordne asukoha eeltäide aktiivsest
-profiilist. Käsitsi valitud ja taastatud mustandi asukoht säilib. Vanade
-pakkumiste asukohti automaatselt ei täideta. Konto kustutamise tervik
-on pooleli ja pausil.
+## Pärast kinnitatud raportit
 
-Autoriteetne seis on `CURRENT_STATE.json`; loetav üleandmine genereeritakse
-sellest faili `docs/99_V2_HANDOFF_NEXT_CHAT.md`.
+Kontrolli sama uue commit’i Verceli Ready / Production olekut ja tee kolme vormi
+vastuvõtt juhise `OFFER_LOCATION_INSTALL_20261130.et.md` järgi. Uue mustandi
+algkoht pärineb aktiivsest profiilist; käsitsi muudetud koht ning taastatud
+mustand säilivad. Pakkumise koht ei liigu profiili hilisema muutmise tõttu.
+
+ASUKOHT-2 tootmise vastuvõtt on selle seisukirje koostamisel ootel. Vanu pakkumisi
+ei täideta, hobuste töövoogu ei muudeta. ASUKOHT-3, ASUKOHT-4 ning konto
+kustutamine järgnevad oma järjekorras.

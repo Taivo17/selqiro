@@ -151,7 +151,7 @@ run('actual service editor keeps title/photo drafts after category save and cate
   };
   const h = runtime(fixture, {...options(), modules});
   try {
-    context.snapshot = h.load('src/entities/service/model/servicePublication.ts').bindServiceOwnerSnapshot(ownerRow(), actor, ids.offer);
+    context.snapshot = {...h.load('src/entities/service/model/servicePublication.ts').bindServiceOwnerSnapshot(ownerRow(), actor, ids.offer),location:null};
     const Editor = h.load('src/features/service-editor/components/ServiceEditor.tsx').default;
     await h.render({userId: ids.user, serviceId: ids.offer}, Editor);
     const input = Array.from(h.container.querySelectorAll('[data-service-store-categories] button')).find(element => element.textContent.includes('Tools'));

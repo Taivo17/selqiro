@@ -41,11 +41,13 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
   const [, setContextVersion] = useState(0);
   const [contextError, setContextError] = useState<string | null>(null);
   const [contextRequest, setContextRequest] = useState(0);
+  const contextFailure = useRef<(expected: PublicationActor) => void>(() => {});
   const enabled = v2IntegrationEnabled();
   const canAct = useCallback((expected: PublicationActor) => ready.current && sameActor(owner.current, expected)
     && !identityChangePending(userId), [userId]);
   const ownsForm = useCallback((expected: PublicationActor) => sameActor(owner.current, expected)
     && !identityChangePending(userId), [userId]);
+  const rejectContext = useCallback((expected: PublicationActor) => contextFailure.current(expected), []);
 
   useEffect(() => {
     let alive = true, accountClosed = false, readVersion = 0;
@@ -57,6 +59,11 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       // changed, so always repaint the wrapper that hides the previous actor.
       setContextVersion(value => value + 1);
     };
+    const reject = (expected: PublicationActor) => {
+      if (!alive || accountClosed || !sameActor(owner.current, expected)) return;
+      ++readVersion; suspend(); setContextError("identityUnavailable");
+    };
+    contextFailure.current = reject;
     const refresh = (hard = false) => {
       if (!alive || accountClosed) return;
       if (hard) suspend();
@@ -118,12 +125,13 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
     refresh();
     return () => {
       alive = false; ++readVersion; ++epoch.current; ready.current = false; owner.current = null;
+      if (contextFailure.current === reject) contextFailure.current = () => {};
       session.current?.invalidate(); session.current = null; callbacksRef.current.suspend?.();
       window.removeEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, changing);
       window.removeEventListener(ACTIVE_IDENTITY_CHANGED_EVENT, changed);
       window.removeEventListener("storage", storage); window.removeEventListener("focus", focus); auth.unsubscribe();
     };
   }, [enabled, userId, contextRequest]);
-  return {enabled, actor, view, contextReady, contextError, session, epoch, canAct, ownsForm,
+  return {enabled, actor, view, contextReady, contextError, session, epoch, canAct, ownsForm, rejectContext,
     retryContext: () => { if (contextError) setContextRequest(value => value + 1); }};
 }

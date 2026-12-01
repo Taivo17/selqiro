@@ -12,9 +12,13 @@ import { createServiceCleanupPass } from "./settleServiceCleanup";
 import { createAccountSourceCompletion } from "../listing-publication/journey/completeAccountSource";
 import { bindServicePrepare, bindServiceOwnerSnapshot, bindServiceOwnerPage, bindServiceActivityReceipt } from "../../entities/service/model/servicePublication";
 import { bindServiceValidityCommand, bindServiceValidityResponse, serviceValidityActions } from "./serviceActivityBindings";
+import { bindServicePrepareWithLocation, bindServiceOwnerLocationEnvelope } from "../../entities/service/model/serviceOfferLocation";
+import { prepareOfferLocationCommand } from "../offer-location/selection";
+import { LocationError } from "../profile-location/errors";
+import { parseOfferLocationCommand } from "../../entities/location/model/offerLocation";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "owner-read", "image-prepare", "image-verify",
-  "owner-list", "owner-set-status", ...serviceValidityActions]);
+  "owner-list", "owner-set-status", "prepare-with-location", "owner-read-with-location", ...serviceValidityActions]);
 const receiptKeys = ["schema_version", "content_type", "state", "actor_user_id", "identity_id", "request_key",
   "attempt_id", "service_id", "edit_revision", "publication_event_id", "slots"];
 const uuid = (v: unknown): v is string => typeof v === "string" && v.length === 36 && isUploadUuid(v);
@@ -50,10 +54,11 @@ function bind(action: string, input: Record<string, unknown>): { name: string; a
   if (!uuid(input.expectedUserId) || !uuid(input.expectedIdentityId)) throw new Error("input");
   const validity = bindServiceValidityCommand(action, input);
   if (validity) return validity;
-  if (action === "owner-read") {
+  if (action === "owner-read" || action === "owner-read-with-location") {
     uploadRecord(input, ["expectedUserId", "expectedIdentityId", "serviceId"]);
     if (!uuid(input.serviceId)) throw new Error("input");
-    return { name: "get_my_service_publication_snapshot_v1", args: { ...actor, p_service_id: input.serviceId } };
+    return { name: action === "owner-read" ? "get_my_service_publication_snapshot_v1" : "get_my_service_publication_with_location_v1",
+      args: { ...actor, p_service_id: input.serviceId } };
   }
   if (action === "owner-list") {
     uploadRecord(input, ["expectedUserId", "expectedIdentityId", "resultLimit", "resultOffset"]);
@@ -70,11 +75,13 @@ function bind(action: string, input: Record<string, unknown>): { name: string; a
       p_expected_revision: input.expectedRevision, p_expected_status: input.expectedStatus, p_status: input.status } };
   }
   if (!uuid(input.requestKey)) throw new Error("input");
-  if (action === "prepare") {
+  if (action === "prepare" || action === "prepare-with-location") {
     let command;
-    try { command = bindServicePrepare(input, { userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId) }, input.serviceId as string | null); }
+    try { command = (action === "prepare" ? bindServicePrepare : bindServicePrepareWithLocation)(input,
+      { userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId) }, input.serviceId as string | null); }
     catch { throw new Error("input"); }
-    return { name: "prepare_my_service_publication_v1", args: { ...actor, p_request_key: command.requestKey,
+    return { name: action === "prepare" ? "prepare_my_service_publication_v1" : "prepare_my_service_publication_with_location_v1",
+      args: { ...actor, p_request_key: command.requestKey,
       p_service_id: command.serviceId, p_expected_revision: command.expectedRevision, p_content: command.content,
       p_gallery: command.gallery, p_policy_snapshot: command.policySnapshot } };
   }
@@ -137,6 +144,7 @@ export function boundServiceReceipt(value: unknown, input: Record<string, unknow
 function safeDatabaseError(value: unknown): { error: string; code?: string; message?: string } | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const r = value as Record<string, unknown>;
+  if (r.code === "22023" && r.message === "LOCATION_SELECTION_EXPIRED") return {error: "location_expired"};
   if (isPublicationCapacityError(r)) return { error: "capacity", code: r.code, message: r.message };
   if (r.code === "40001") return { error: "conflict", code: "40001",
     message: r.message === "service_activity_conflict" ? "service_activity_conflict" : "service_edit_conflict" };
@@ -177,6 +185,11 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       const bound = image ? null : bind(action, input);
       await timePublicationStage(timing.record, "gate", () =>
         assertPublicationActor(config, token, input.expectedUserId, request.signal, fetcher));
+      if (action === "prepare-with-location" && bound) {
+        bound.args.p_location_command = await prepareOfferLocationCommand(config, token,
+          {userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId)}, "service",
+          String(input.requestKey), parseOfferLocationCommand(input.location), request.signal, {fetcher});
+      }
       const ownerPage = action === "owner-list" || action === "owner-activity-list";
       const rpc = async (name: string, args: object) => (ownerPage ? serviceOwnerPageHttp : privateUploadHttp)(fetcher,
         config.projectOrigin + "/rest/v1/rpc/" + name, {
@@ -202,7 +215,7 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       if (!bound) throw new Error("input");
       const callBound = () => timePublicationStage(timing.record, "owner_rpc", () => rpc(bound.name, bound.args));
       let call = await callBound();
-      if (action === "prepare" && call.status !== 200 && completeSources && isPublicationCapacityError(call.json)
+      if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && completeSources && isPublicationCapacityError(call.json)
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.
         // A confirmed SOURCE completion permits one retry of these same arguments.
@@ -219,6 +232,10 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
         bindServiceOwnerSnapshot(call.json, actor, String(input.serviceId));
         return reply(call.json);
       }
+      if (action === "owner-read-with-location") {
+        bindServiceOwnerLocationEnvelope(call.json, actor, String(input.serviceId));
+        return reply(call.json);
+      }
       if (action === "owner-list") {
         bindServiceOwnerPage(call.json, actor, Number(input.resultOffset), Number(input.resultLimit));
         return reply(call.json);
@@ -228,7 +245,7 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
           input.expectedStatus as "published" | "archived", input.status as "published" | "archived");
         return reply(call.json);
       }
-      const saved = boundServiceReceipt(call.json, input, action);
+      const saved = boundServiceReceipt(call.json, input, action === "prepare-with-location" ? "prepare" : action);
       if (afterResponse && saved.state === "published" && uuid(saved.attempt_id)
         && ["publish", "status"].includes(action)) {
         const scope = { expectedUserId: String(saved.actor_user_id), expectedIdentityId: String(saved.identity_id),
@@ -242,6 +259,14 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       }
       return reply(saved);
     } catch (error) {
+      if (error instanceof LocationError) {
+        if (error.code === "selectionExpired") return reply({error: "location_expired"}, 409);
+        if (["authChanged", "actorChanged", "forbidden"].includes(error.code)) return reply({error: "context_changed"}, 403);
+        if (error.code === "invalid") return reply({error: "refused"}, 409);
+        if (error.code === "conflict") return reply({error: "conflict", code: "40001"}, 409);
+        if (error.code === "rateLimited") return reply({error: "temporarily_limited"}, 429);
+        return reply({error: "outcome_unknown"}, 503);
+      }
       const code = error && typeof error === "object" && "code" in error ? String(error.code)
         : error instanceof Error ? error.message : "outcome_unknown";
       if (["integration_unverified", "unavailable"].includes(code)) return reply({ error: code }, 503);

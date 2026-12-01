@@ -1,4 +1,5 @@
 import type { PublicationActor } from "../../listing/model/publicationJourney";
+import type { OfferLocationCommand } from "../../location/model/offerLocation";
 export type JobActor = PublicationActor;
 export const JOB_CATEGORIES = ["administration", "agriculture", "construction", "customer_service", "education", "engineering", "finance", "healthcare", "hospitality", "information_technology", "logistics", "manufacturing", "sales_marketing", "other"] as const;
 export const JOB_WORKPLACES = ["on_site", "remote", "hybrid"] as const;
@@ -43,7 +44,7 @@ export type JobPolicy = Readonly<{documentId: string; version: string; contentHa
 export type ShownJobPolicy = Readonly<Pick<JobPolicy, "documentId" | "version" | "contentHash"> & {accepted: true}>;
 export type JobOperation = "save" | "publish" | "status" | "renew";
 export type JobRequest =
-  | Readonly<{operation: "save"; input: Readonly<{job_id: string | null; expected_revision: string | null; content: JobContent; policy_snapshot: readonly ShownJobPolicy[]}>}>
+  | Readonly<{operation: "save"; input: Readonly<{job_id: string | null; expected_revision: string | null; content: JobContent; policy_snapshot: readonly ShownJobPolicy[]; location?: OfferLocationCommand}>}>
   | Readonly<{operation: "publish"; input: Readonly<{job_id: string; expected_revision: string; policy_snapshot: readonly ShownJobPolicy[]}>}>
   | Readonly<{operation: "status"; input: Readonly<{job_id: string; expected_revision: string; expected_status: JobStatus; status: JobStatus}>}>
   | Readonly<{operation: "renew"; input: Readonly<{job_id: string; expected_revision: string; expected_active_until: string}>}>;
@@ -52,5 +53,5 @@ export type JobMutation = Readonly<{schema_version: 1; actor_user_id: string; id
   operation: JobOperation; job: OwnerJob; changed: boolean}>;
 export type JobReceipt = Readonly<{schema_version: 1; actor_user_id: string; identity_id: string; request_key: string;
   found: boolean; operation: JobOperation | null; request: JobRequest["input"] | null; result: JobMutation | null}>;
-export type JobFailure = "invalid" | "forbidden" | "conflict" | "policy" | "renewal" | "profile" | "unknown";
+export type JobFailure = "invalid" | "forbidden" | "conflict" | "policy" | "renewal" | "profile" | "selectionExpired" | "unknown";
 export class JobError extends Error { constructor(readonly kind: JobFailure) {super("job_" + kind); this.name = "JobError";} }

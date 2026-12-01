@@ -10,9 +10,12 @@ import { buildOrdinaryListingInput } from "../model/ordinaryListingInput";
 import type { OrdinaryListingFieldState } from "../model/ordinaryListingFields";
 import { awaitPublicationReadiness, type useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
+import { offerLocationCommand, type OfferLocationCommand, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
+import { captureListingOfferLocation } from "../../../entities/listing/model/listingOfferLocationCommand";
 
 type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: OrdinaryListingFieldState;
   title: string; description: string; files: readonly File[]; onNew: (requestKey: string) => void;
+  location?: OfferLocationDraft;
   onCaptureSubmission: () => (requestKey: string) => void;
   onSubmittingChange: (submitting: boolean) => void};
 
@@ -27,7 +30,7 @@ function policySnapshot(policies: readonly PublicationPolicyStatus[]): string {
   return JSON.stringify(policies.map(p => [p.policyKey, p.policyDocumentId, p.policyVersion, p.contentHash]).sort());
 }
 
-export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, onNew, onCaptureSubmission, onSubmittingChange}: Props) {
+export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, location, onNew, onCaptureSubmission, onSubmittingChange}: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const [policies, setPolicies] = useState<PublicationPolicyStatus[] | null>(null);
@@ -62,11 +65,18 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     if (submission.current || busy || !ready || c.contextError || !c.actor || !policies || !c.session.current) return;
     const epoch = c.epoch.current, session = c.session.current, actor = c.actor;
     setMessage(null);
-    let input;
+    let input, capturedLocation: OfferLocationCommand | undefined;
     // Keep the selected bytes from this click across policy acceptance awaits.
     const capturedFiles = files.map(file => file.slice(0, file.size, "application/octet-stream"));
     const markSubmitted = onCaptureSubmission();
-    try { if (!resume) input = buildOrdinaryListingInput(fields, title, description); }
+    try { if (!resume) {
+      if (location) {
+        if (location.mode !== "select" || !location.selection) throw new Error("locationSelect");
+        try { capturedLocation = captureListingOfferLocation(offerLocationCommand(location)); }
+        catch (error) { throw new Error(error instanceof Error && error.message === "offer_location_expired" ? "locationSelectionExpired" : "locationSelect"); }
+      }
+      input = buildOrdinaryListingInput(fields, title, description);
+    } }
     catch (error) { setMessage(error instanceof Error ? error.message : "checkForm"); return; }
     // Block a second click synchronously, before React renders the busy state.
     const operation = {};
@@ -106,7 +116,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         }
       }
       setMessage(null);
-      if (resume) await session.resume(capturedFiles); else if (input) await session.start(input, capturedFiles, markSubmitted);
+      if (resume) await session.resume(capturedFiles); else if (input) await session.start(input, capturedFiles, markSubmitted, capturedLocation);
     } catch {
       if (current()) {
         setPolicies(null); setChecked(false); setPolicyState("loading");
@@ -153,6 +163,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     {c.view.snapshot?.payload && c.view.phase !== "editing" ? <div className="rounded-2xl bg-neutral-50 p-4">
       <p className="text-xs text-neutral-600">{t("savedPublicationDetails")}</p>
       <p className="font-bold">{c.view.snapshot.payload.basics.title}</p>
+      <p className="text-sm">{[c.view.snapshot.payload.location.city, c.view.snapshot.payload.location.country].filter(Boolean).join(", ")}</p>
       <p className="text-sm">{c.view.snapshot.payload.price.kind === "fixed"
         ? `${c.view.snapshot.payload.price.amount} ${c.view.snapshot.payload.price.currency}`
         : {free: t("priceFree"), negotiable: t("priceByAgreement"), unspecified: t("priceNotSpecified")}[c.view.snapshot.payload.price.kind]}</p>

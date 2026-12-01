@@ -1,4 +1,5 @@
 import type { PublicationActor, PublicationSlot } from "../../listing/model/publicationJourney";
+import type { SelectedLocation } from "../../location/model/location";
 import { isUploadUuid, uploadRecord } from "../../listing/model/privatePublicationUpload";
 import { SERVICE_PRICE_TYPES, SERVICE_STATUSES, SERVICE_PRICE_MAX, type Service, type ServicePriceType, type ServiceStatus } from "./types";
 
@@ -30,6 +31,7 @@ export type ServicePublicationImage = Readonly<{
 export type ServiceOwnerSnapshot = Readonly<{
   service: Service; editRevision: string; images: readonly ServicePublicationImage[];
   policySnapshot: readonly Readonly<{ documentId: string; version: string; contentHash: string }>[];
+  location?: SelectedLocation | null;
 }>;
 export type ServiceOwnerPage = Readonly<{
   items: readonly ServiceOwnerSnapshot[]; totalCount: string; hasMore: boolean;

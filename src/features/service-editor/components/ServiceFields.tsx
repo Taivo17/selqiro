@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { serviceEditorMessages } from "../model/serviceEditorMessages";
 import type { ServiceEditorForm } from "../model/serviceEditorForm";
@@ -11,8 +11,9 @@ const panel = "rounded-[28px] border border-black/5 bg-white p-5 shadow-sm sm:p-
 const input = "mt-2 min-h-12 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 disabled:bg-neutral-50 disabled:text-neutral-500";
 const label = "block text-sm font-bold text-neutral-700";
 
-export default function ServiceFields({form, original, disabled, onChange}: {
+export default function ServiceFields({form, original, disabled, onChange, locationSlot}: {
   form: ServiceEditorForm; original?: Service | null; disabled: boolean; onChange: (next: ServiceEditorForm) => void;
+  locationSlot?: ReactNode;
 }) {
   const {language, t} = useV2Translation(serviceEditorMessages), categories = useServiceCategories();
   const tree = useMemo(() => buildServiceCategoryTree(categories.categories), [categories.categories]);
@@ -88,10 +89,10 @@ export default function ServiceFields({form, original, disabled, onChange}: {
     </section>
     <section className={panel}>
       <h2 className="text-2xl font-black">{t("locationHeading")}</h2><p className="mt-2 text-sm leading-6 text-neutral-600">{t("locationHelp")}</p>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      {locationSlot ? <div className="mt-5">{locationSlot}</div> : <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className={label}>{t("country")}<input name="service-country" maxLength={120} autoComplete="country-name" value={form.country} className={input} onChange={event => change("country", event.target.value)} /></label>
         <label className={label}>{t("city")}<input name="service-city" maxLength={160} value={form.city} className={input} onChange={event => change("city", event.target.value)} /></label>
-      </div>
+      </div>}
       <label className={`${label} mt-4`}>{t("location")}<input name="service-location" maxLength={300} value={form.location} className={input} onChange={event => change("location", event.target.value)} /></label>
     </section>
   </fieldset>;

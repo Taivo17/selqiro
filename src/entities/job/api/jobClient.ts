@@ -3,6 +3,8 @@ import { jobRecord,jobRevision,jobUuid } from "../model/jobContent";
 import { parseJobIntent } from "../model/jobIntent";
 import { parseJobCategories, parseJobCursor, parseJobMutation, parseJobPage, parseJobPolicies, parseJobReceipt, parseOwnerJob, parsePublicJob } from "../model/jobParsers";
 import { JobError, type JobActor, type JobIntent, type JobSearch, type OwnerJobCursor, type OwnerJobPage, type PublicJobCursor, type PublicJobPage, type ProfileJobPage } from "../model/types";
+import { hasJobLocation, parseJobLocationReceipt, parseOwnerJobWithLocation } from "../model/jobLocation";
+import { writeJobWithLocation } from "./jobLocationClient";
 
 function failure(error: unknown): JobError {
   const detail = error as {code?: string;message?: string} | null, code = detail?.code;
@@ -72,6 +74,10 @@ export async function getOwnerJob(actor: JobActor, jobId: string, signal: AbortS
   if (!jobUuid(jobId)) throw new JobError("invalid");
   return parseOwnerJob(await rpc("get_my_job_v1", {...actorArgs(actor), p_job_id: jobId}, signal), actor, jobId);
 }
+export async function getOwnerJobWithLocation(actor: JobActor, jobId: string, signal: AbortSignal) {
+  if (!jobUuid(jobId)) throw new JobError("invalid");
+  return parseOwnerJobWithLocation(await rpc("get_my_job_with_location_v2", {...actorArgs(actor), p_job_id: jobId}, signal), actor, jobId);
+}
 export async function getOwnerJobs(actor: JobActor, cursor: OwnerJobCursor | null, signal: AbortSignal, limit = 24): Promise<OwnerJobPage> {
   parseJobCursor(cursor, true);
   return await rpc("get_my_jobs_v1", {...actorArgs(actor), p_result_limit: limit, p_cursor: cursor}, signal,
@@ -94,17 +100,19 @@ export async function getProfileJobs(slug: string, identityId: string, cursor: P
   return parseJobPage(await rpc("get_public_profile_jobs_v1", {p_seller_slug: slug, p_result_limit: limit, p_cursor: cursor}, signal), limit, {kind: "profile", slug, identityId}, cursor) as ProfileJobPage;
 }
 /** Each write is one dispatch. A lost response is resolved by the separate read-only receipt call. */
-export async function writeJob(value: JobIntent, signal: AbortSignal) {
+export async function writeJob(value: JobIntent, signal: AbortSignal, token: string | null = null) {
   const intent = parseJobIntent(value, value.actor), base = {...actorArgs(intent.actor), p_request_key: intent.requestKey};
+  if (hasJobLocation(intent)) return writeJobWithLocation(intent, signal, token);
   const names = {save: "save_my_job_v1", publish: "publish_my_job_v1", status: "set_my_job_status_v1", renew: "renew_my_job_activity_v1"};
   const args = Object.fromEntries(Object.entries(intent.input).map(([key, field]) => ["p_" + key, field]));
   return parseJobMutation(await rpc(names[intent.operation], {...base, ...args}, signal), intent);
 }
 export async function readJobReceipt(value: JobIntent, signal: AbortSignal) {
   const intent = parseJobIntent(value, value.actor);
-  return parseJobReceipt(await rpc("get_my_job_request_v1", {...actorArgs(intent.actor), p_request_key: intent.requestKey}, signal), intent);
+  const valueRead = await rpc("get_my_job_request_v1", {...actorArgs(intent.actor), p_request_key: intent.requestKey}, signal);
+  return hasJobLocation(intent) ? parseJobLocationReceipt(valueRead, intent) : parseJobReceipt(valueRead, intent);
 }
-export const jobClient = {write: writeJob, receipt: readJobReceipt, owner: getOwnerJob};
+export const jobClient = {write: writeJob, receipt: readJobReceipt, owner: getOwnerJob, ownerLocation: getOwnerJobWithLocation};
 export type JobContactCommand = Readonly<{actor: JobActor;requestKey: string;jobId: string}>;
 export async function contactJob(command: JobContactCommand,signal: AbortSignal): Promise<string> {
   if (!jobUuid(command.requestKey) || !jobUuid(command.jobId)) throw new JobError("invalid");

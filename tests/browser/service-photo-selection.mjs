@@ -48,7 +48,7 @@ const mockSources = {
   "src/entities/listing/api/getListingActivityActor.ts": `import {fixture} from 'selqiro-browser-fixture';export const getListingActivityActor=()=>fixture.readActor();`,
   "src/shared/supabase/browserClient.ts": `import {fixture} from 'selqiro-browser-fixture';export const supabaseBrowserClient={auth:{onAuthStateChange:fn=>fixture.authSubscribe(fn)}};`,
   "src/entities/service/api/servicePublicationClient.ts": `import {fixture} from 'selqiro-browser-fixture';import {bindServiceOwnerSnapshot} from '${root}/src/entities/service/model/servicePublication.ts';
-   const owner=()=>bindServiceOwnerSnapshot(fixture.rawOwner,fixture.actor,fixture.serviceId);
+   const owner=()=>({...bindServiceOwnerSnapshot(fixture.rawOwner,fixture.actor,fixture.serviceId),location:null});
    export const readServiceOwner=async()=>{fixture.requests.push('owner-read');return owner();};
    export const listServiceOwners=async()=>{fixture.requests.push('owner-list');return{items:[owner()],totalCount:'1',nextOffset:null};};
    export const servicePublicationRequest=async(_actor,action)=>{fixture.requests.push(action);throw Error('Unexpected publication request');};
@@ -57,6 +57,7 @@ const mockSources = {
   "src/entities/listing/api/publicationJourneyClient.ts": `export const putPublicationPart=async()=>{throw Error('Selecting a photo must not upload it');};`,
   "src/entities/listing/model/listingPhotoPreparation.ts": `export const prepareListingPhoto=async()=>{throw Error('Selecting a photo must not start upload preparation');};`,
   "src/features/service-editor/model/useServicePolicy.ts": `import {fixture} from 'selqiro-browser-fixture';export const useServicePolicy=()=>fixture.policy;`,
+  "src/shared/location/offerLocationClient.ts": `export const readOfferLocationDefault=async()=>null;export const suggestOfferLocation=async()=>[];`,
   "src/features/listing-conversation/model/useConversationActor.ts": `import {fixture} from 'selqiro-browser-fixture';export const useConversationActor=()=>fixture.conversationActor;`,
   "src/entities/service/api/getPublicServices.ts": `import {fixture} from 'selqiro-browser-fixture';export const getPublicServices=async()=>[fixture.publicService];`,
   "src/entities/service-category/api/getServiceCategories.ts": `import {fixture} from 'selqiro-browser-fixture';export const getServiceCategories=async()=>fixture.categories;`,

@@ -4,14 +4,14 @@ import { listingCreateMessages, translateListingCreateMessage } from "../model/l
 import { ORDINARY_CONDITIONS, type OrdinaryListingFieldState } from "../model/ordinaryListingFields";
 import OrdinaryListingCategoryFields from "./OrdinaryListingCategoryFields";
 import OrdinaryListingPriceFields from "./OrdinaryListingPriceFields";
-import OrdinaryListingLocationFields from "./OrdinaryListingLocationFields";
+import OrdinaryListingLocationFields, {type OrdinaryLocationControl} from "./OrdinaryListingLocationFields";
 import OrdinaryListingDetailFields from "./OrdinaryListingDetailFields";
 import OrdinaryListingPreview from "./OrdinaryListingPreview";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 
 type Props = { value: OrdinaryListingFieldState; onChange: (value: OrdinaryListingFieldState) => void;
-  title: string; description: string };
-export default function OrdinaryListingFields({ value, onChange, title, description }: Props) {
+  title: string; description: string; location?: OrdinaryLocationControl };
+export default function OrdinaryListingFields({ value, onChange, title, description, location }: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   return (
@@ -28,7 +28,7 @@ export default function OrdinaryListingFields({ value, onChange, title, descript
         </select>
       </section>
       <OrdinaryListingPriceFields value={value} onChange={onChange} />
-      <OrdinaryListingLocationFields value={value} onChange={onChange} />
+      <OrdinaryListingLocationFields value={value} onChange={onChange} location={location} />
       <OrdinaryListingDetailFields value={value} onChange={onChange} />
       {!v2IntegrationEnabled() && <OrdinaryListingPreview value={value} title={title} description={description} />}
     </div>

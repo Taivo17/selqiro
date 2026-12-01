@@ -4,6 +4,7 @@ import { listingCreateMessages, translateListingCreateMessage } from "../model/l
 import { useState } from "react";
 import type { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { useListingCreateDraft } from "../model/useListingCreateDraft";
+import { useOrdinaryListingLocation } from "../model/useOrdinaryListingLocation";
 import type { ListingCreateDraftEntry } from "../model/listingCreateDrafts";
 import { buildHorseOfferDraftSaveInput } from "../model/horseOfferDraftSave";
 import { useHorsePublication } from "../../horse-publication/model/useHorsePublication";
@@ -33,7 +34,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const [publicationSubmitting, setPublicationSubmitting] = useState(false);
-  const { ordinaryFields, setOrdinaryFields, contentType, setContentType, horseOfferType, setHorseOfferType,
+  const { ordinaryFields, setOrdinaryFields, ordinaryLocation, setOrdinaryLocation, contentType, setContentType, horseOfferType, setHorseOfferType,
     horseOfferFields, setHorseOfferFields, horseOfferUseFields, setHorseOfferUseFields,
     horseOfferDisclosureFields, setHorseOfferDisclosureFields, horseOfferPriceFields, setHorseOfferPriceFields,
     horseOfferLocationFields, setHorseOfferLocationFields, horseOfferPublicationConfirmations, setHorseOfferPublicationConfirmations,
@@ -52,6 +53,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const horseMode =
     liveAnimalCapability?.species ===
     LIVE_ANIMAL_SPECIES.horse;
+  useOrdinaryListingLocation(entry, publication, !horseMode);
 
   const textGuidance =
     getListingCreateTextGuidance(
@@ -153,7 +155,9 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       {(!publication.enabled || horseMode || publication.view.phase === "editing") ? <ListingCreateImageFields files={files} setFiles={setFiles} /> : null}
 
       {!horseMode ? <OrdinaryListingFields value={ordinaryFields} onChange={setOrdinaryFields}
-        title={title.value} description={description.value} /> : null}
+        title={title.value} description={description.value} location={publication.enabled
+          ? {actor: entry.actor, draft: ordinaryLocation, onChange: setOrdinaryLocation,
+            disabled: publicationSubmitting || !publication.contextReady} : undefined} /> : null}
 
       {horseMode && horseOfferType ? (
         <HorseOfferBasicFields
@@ -303,7 +307,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       {!horseMode && publication.enabled && ["needs_files", "resume"].includes(publication.view.phase)
         ? <fieldset disabled={publicationSubmitting || !publication.contextReady}><ListingCreateImageFields files={files} setFiles={setFiles} /></fieldset> : null}
       {!horseMode ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}
-        description={description.value} files={files} onSubmittingChange={setPublicationSubmitting}
+        description={description.value} files={files} location={ordinaryLocation} onSubmittingChange={setPublicationSubmitting}
         onCaptureSubmission={() => entry.captureSubmission()} onNew={requestKey => { entry.finishOrdinary(requestKey); }} /> : null}
     </div>
   );

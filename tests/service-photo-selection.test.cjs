@@ -46,13 +46,17 @@ function harness({create=false,language='et'}={}){
     'src/entities/listing/api/getListingActivityActor.ts':{getListingActivityActor:()=>{actorReads++;return actorGates.shift()?.promise??Promise.resolve({...actor});}},
     'src/shared/supabase/browserClient.ts':{supabaseBrowserClient:{auth:{onAuthStateChange(fn){authCallback=fn;return{data:{subscription:{unsubscribe(){authCallback=null;}}}};}}}},
     'src/entities/service/api/servicePublicationClient.ts':{
-      readServiceOwner:async(bound,id)=>{requests.push({action:'owner-read',actor:bound,id});return bindOwner(rawOwner,bound,id);},
+      readServiceOwner:async(bound,id)=>{requests.push({action:'owner-read',actor:bound,id});return {...bindOwner(rawOwner,bound,id),location:null};},
       servicePublicationRequest:async(_actor,action)=>{requests.push({action});throw Error('No publication is requested in this selection test');},
     },
     'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart:()=>assert.fail('Selecting a photo must not upload it')},
     'src/entities/listing/model/listingPhotoPreparation.ts':{prepareListingPhoto:()=>assert.fail('Selecting a photo must not prepare it for upload')},
     'src/shared/config/v2Integration.ts':{publicationUploadOrigin:()=>undefined},
     'src/features/service-editor/model/useServicePolicy.ts':{useServicePolicy:()=>policy},
+    'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>null},
+    'src/shared/location/OfferLocationFields.tsx':{__esModule:true,default:()=>null},
+    'src/features/service-activity/components/ServiceActivityCard.tsx':{__esModule:true,default:()=>null},
+    'src/features/service-editor/components/ServiceStoreCategoryCard.tsx':{__esModule:true,default:()=>null},
     'src/features/service-editor/components/ServicePolicyGate.tsx':{__esModule:true,default:()=>null},
     'src/features/service-editor/components/ServiceFields.tsx':{__esModule:true,default:({form,disabled,onChange})=>jsx('input',{
       name:'service-title',value:form.title,disabled,onChange:event=>onChange({...form,title:event.target.value})})},

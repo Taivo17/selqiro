@@ -1,5 +1,6 @@
 import { jobRecord, jobRevision, jobTimestamp, jobUuid, parseJobContent } from "./jobContent";
 import { JOB_STATUSES, JobError, type JobActor, type JobIntent, type ShownJobPolicy } from "./types";
+import { parseOfferLocationCommand } from "../../location/model/offerLocation";
 export function parseShownJobPolicies(value: unknown): readonly ShownJobPolicy[] {
   if (!Array.isArray(value) || value.length > 20) throw new JobError("invalid");
   const ids = new Set<string>();
@@ -12,7 +13,8 @@ export function parseShownJobPolicies(value: unknown): readonly ShownJobPolicy[]
 export function parseJobIntent(value: unknown, expected: JobActor): JobIntent {
   const r = jobRecord(value, ["actor", "requestKey", "operation", "input"]), actor = jobRecord(r.actor, ["userId", "identityId"]);
   if (!jobUuid(expected.userId) || !jobUuid(expected.identityId) || actor.userId !== expected.userId || actor.identityId !== expected.identityId || !jobUuid(r.requestKey)) throw new JobError("forbidden");
-  const fields = r.operation === "save" ? ["job_id", "expected_revision", "content", "policy_snapshot"]
+  const raw = jobRecord(r.input);
+  const fields = r.operation === "save" ? ["job_id", "expected_revision", "content", "policy_snapshot", ...(Object.hasOwn(raw, "location") ? ["location"] : [])]
     : r.operation === "publish" ? ["job_id", "expected_revision", "policy_snapshot"]
     : r.operation === "status" ? ["job_id", "expected_revision", "expected_status", "status"]
     : r.operation === "renew" ? ["job_id", "expected_revision", "expected_active_until"] : null;
@@ -21,6 +23,9 @@ export function parseJobIntent(value: unknown, expected: JobActor): JobIntent {
   if (r.operation === "save" && input.job_id === null ? input.expected_revision !== null
     : !jobUuid(input.job_id) || !jobRevision(input.expected_revision)) throw new JobError("invalid");
   if (r.operation === "save") input.content = parseJobContent(input.content);
+  if (r.operation === "save" && Object.hasOwn(input, "location")) {
+    try {input.location = parseOfferLocationCommand(input.location);} catch {throw new JobError("invalid");}
+  }
   if (r.operation === "save" || r.operation === "publish") input.policy_snapshot = parseShownJobPolicies(input.policy_snapshot);
   if (r.operation === "status" && (!JOB_STATUSES.includes(input.expected_status as never) || !JOB_STATUSES.includes(input.status as never)
     || input.expected_status === "draft" || input.status === "draft")) throw new JobError("invalid");

@@ -1,0 +1,1875 @@
+{
+  "format": "selqiro-offer-location-expected-contract-v1",
+  "baseline_sha256": "d726340e836f76e51ef6675aee50e67eebce66cd829206e3efa40d5049dc4a49",
+  "release_sha256": "8afeb05614e11863fb5343dd661a064604cbfe86814d4e134ba66ffd74270725",
+  "contract_sha256": "16825b9eb0f05f843608979221646d4350eb2f839dcd91f315fbd217021efcc4",
+  "baseline_facts": {
+    "profile_base": "7359b8a159861487da1bc4a2b7c7183bfbc4f6f6e82b0d5e9ebf8bce165636ef",
+    "profile_address": "2fa51234da0c70e2f33584c2815885789cbbb9c40a576ca2e3740f279a18225e",
+    "jobs": "ea5bf0a1995e4d720dfdfa1e3c4945b3114f3d697901460e2748ac9a134e0590",
+    "offers": "07280b2334a099e830e5ebeb305fe28ce567e530a274a5cfa9948e338e2df060"
+  },
+  "accepted_source_commit": "9b338fa7bf1a8c72732a68cc91591872dd84a640",
+  "evidence_boundary": "The 1 December read-only hosted metadata report identified fixture-only identity/trigger differences. The finite correction is derived from hash-pinned accepted source and must equal the observed catalog. No other metadata drift is accepted. The installer still checks the exact baseline before and after the single transaction.",
+  "accepted_receipts_sha256": {
+    "address": "f05cf7a631b50bf17047256f62c585a06abf8c7107a5244c47fa13581fcced92",
+    "clarity": "1bb499756e47cc7d47a0bbe938a0c465b0d7eec1f827aafdcf36e3c562bb05d6"
+  },
+  "new_catalog": {
+    "counts": {
+      "tables": 6,
+      "columns": 17,
+      "schemas": 1,
+      "policies": 0,
+      "functions": 17,
+      "relations": 15,
+      "constraints": 24,
+      "table_triggers": 2
+    },
+    "format": "selqiro-offer-location-catalog-v1",
+    "schema": {
+      "name": "offer_location_private",
+      "owner": "postgres",
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "effective": [
+        {
+          "role": "anon",
+          "usage": false,
+          "create": false
+        },
+        {
+          "role": "authenticated",
+          "usage": false,
+          "create": false
+        },
+        {
+          "role": "service_role",
+          "usage": false,
+          "create": false
+        }
+      ]
+    },
+    "tables": [
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.command_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "offer_kind",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "request_key",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "location",
+            "type": "jsonb",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": "clock_timestamp()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "command_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX command_locations_pkey ON offer_location_private.command_locations USING btree (binding_id)"
+          },
+          {
+            "name": "command_locations_user_id_offer_kind_request_key_key",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": false,
+            "definition": "CREATE UNIQUE INDEX command_locations_user_id_offer_kind_request_key_key ON offer_location_private.command_locations USING btree (user_id, offer_kind, request_key)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "c",
+            "name": "command_locations_created_at_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(created_at))"
+          },
+          {
+            "kind": "f",
+            "name": "command_locations_identity_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "c",
+            "name": "command_locations_location_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (location IS NULL OR profile_location_private.valid_location(location))"
+          },
+          {
+            "kind": "c",
+            "name": "command_locations_offer_kind_check",
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (offer_kind = ANY (ARRAY['listing'::text, 'service'::text, 'job'::text]))"
+          },
+          {
+            "kind": "p",
+            "name": "command_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (binding_id)"
+          },
+          {
+            "kind": "f",
+            "name": "command_locations_user_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "u",
+            "name": "command_locations_user_id_offer_kind_request_key_key",
+            "validated": true,
+            "deferrable": false,
+            "definition": "UNIQUE (user_id, offer_kind, request_key)"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.job_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "job_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "job_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX job_locations_pkey ON offer_location_private.job_locations USING btree (job_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "job_locations_binding_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "f",
+            "name": "job_locations_job_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (job_id) REFERENCES public.jobs(id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "p",
+            "name": "job_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (job_id)"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.listing_attempt_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "attempt_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "listing_attempt_locations_binding_id_key",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": false,
+            "definition": "CREATE UNIQUE INDEX listing_attempt_locations_binding_id_key ON offer_location_private.listing_attempt_locations USING btree (binding_id)"
+          },
+          {
+            "name": "listing_attempt_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX listing_attempt_locations_pkey ON offer_location_private.listing_attempt_locations USING btree (attempt_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "listing_attempt_locations_attempt_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (attempt_id) REFERENCES listing_publication_private.attempts(id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "f",
+            "name": "listing_attempt_locations_binding_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "u",
+            "name": "listing_attempt_locations_binding_id_key",
+            "validated": true,
+            "deferrable": false,
+            "definition": "UNIQUE (binding_id)"
+          },
+          {
+            "kind": "p",
+            "name": "listing_attempt_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (attempt_id)"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.listing_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "listing_id",
+            "type": "bigint",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "listing_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX listing_locations_pkey ON offer_location_private.listing_locations USING btree (listing_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "listing_locations_binding_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "f",
+            "name": "listing_locations_listing_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE"
+          },
+          {
+            "kind": "p",
+            "name": "listing_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (listing_id)"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.service_command_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "attempt_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "service_command_locations_binding_id_key",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": false,
+            "definition": "CREATE UNIQUE INDEX service_command_locations_binding_id_key ON offer_location_private.service_command_locations USING btree (binding_id)"
+          },
+          {
+            "name": "service_command_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX service_command_locations_pkey ON offer_location_private.service_command_locations USING btree (attempt_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "service_command_locations_attempt_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (attempt_id) REFERENCES service_publication_private.commands(attempt_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "f",
+            "name": "service_command_locations_binding_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "u",
+            "name": "service_command_locations_binding_id_key",
+            "validated": true,
+            "deferrable": false,
+            "definition": "UNIQUE (binding_id)"
+          },
+          {
+            "kind": "p",
+            "name": "service_command_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (attempt_id)"
+          }
+        ]
+      },
+      {
+        "rls": true,
+        "kind": "r",
+        "name": "offer_location_private.service_locations",
+        "owner": "postgres",
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "columns": [
+          {
+            "acl": null,
+            "name": "service_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "binding_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "service_locations_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX service_locations_pkey ON offer_location_private.service_locations USING btree (service_id)"
+          }
+        ],
+        "effective": [
+          {
+            "role": "anon",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "authenticated",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          },
+          {
+            "role": "service_role",
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "trigger": false,
+            "maintain": false,
+            "truncate": false,
+            "references": false
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "kind": "f",
+            "name": "service_locations_binding_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT"
+          },
+          {
+            "kind": "p",
+            "name": "service_locations_pkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (service_id)"
+          },
+          {
+            "kind": "f",
+            "name": "service_locations_service_id_fkey",
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (service_id) REFERENCES public.services(id) ON DELETE CASCADE"
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "name": "attach_offer_location",
+        "enabled": "O",
+        "function": "offer_location_private.attach_listing_location()",
+        "relation": "listing_publication_private.publications",
+        "definition": "CREATE TRIGGER attach_offer_location AFTER INSERT ON listing_publication_private.publications FOR EACH ROW EXECUTE FUNCTION offer_location_private.attach_listing_location()"
+      },
+      {
+        "name": "attach_offer_location",
+        "enabled": "O",
+        "function": "offer_location_private.attach_service_location()",
+        "relation": "service_publication_private.commands",
+        "definition": "CREATE TRIGGER attach_offer_location AFTER UPDATE OF state ON service_publication_private.commands FOR EACH ROW WHEN (((old.state = 'prepared'::text) AND (new.state = 'published'::text))) EXECUTE FUNCTION offer_location_private.attach_service_location()"
+      },
+      {
+        "name": "invalidate_offer_location",
+        "enabled": "O",
+        "function": "offer_location_private.invalidate_listing_location()",
+        "relation": "public.listings",
+        "definition": "CREATE TRIGGER invalidate_offer_location AFTER UPDATE OF country, city, listing_lat, listing_lng ON public.listings FOR EACH ROW WHEN (((old.country IS DISTINCT FROM new.country) OR (old.city IS DISTINCT FROM new.city) OR (old.listing_lat IS DISTINCT FROM new.listing_lat) OR (old.listing_lng IS DISTINCT FROM new.listing_lng))) EXECUTE FUNCTION offer_location_private.invalidate_listing_location()"
+      },
+      {
+        "name": "invalidate_offer_location",
+        "enabled": "O",
+        "function": "offer_location_private.invalidate_service_location()",
+        "relation": "public.services",
+        "definition": "CREATE TRIGGER invalidate_offer_location AFTER UPDATE OF country, city, service_lat, service_lng ON public.services FOR EACH ROW WHEN (((old.country IS DISTINCT FROM new.country) OR (old.city IS DISTINCT FROM new.city) OR (old.service_lat IS DISTINCT FROM new.service_lat) OR (old.service_lng IS DISTINCT FROM new.service_lng))) EXECUTE FUNCTION offer_location_private.invalidate_service_location()"
+      },
+      {
+        "name": "job_location_text_changed_v1",
+        "enabled": "O",
+        "function": "offer_location_private.invalidate_job_location()",
+        "relation": "public.jobs",
+        "definition": "CREATE TRIGGER job_location_text_changed_v1 AFTER UPDATE OF country_code, city, location_label ON public.jobs FOR EACH ROW WHEN (((old.country_code IS DISTINCT FROM new.country_code) OR (old.city IS DISTINCT FROM new.city) OR (old.location_label IS DISTINCT FROM new.location_label))) EXECUTE FUNCTION offer_location_private.invalidate_job_location()"
+      },
+      {
+        "name": "offer_location_binding_immutable",
+        "enabled": "O",
+        "function": "offer_location_private.protect_binding()",
+        "relation": "offer_location_private.command_locations",
+        "definition": "CREATE TRIGGER offer_location_binding_immutable BEFORE UPDATE ON offer_location_private.command_locations FOR EACH ROW EXECUTE FUNCTION offer_location_private.protect_binding()"
+      },
+      {
+        "name": "service_location_command_immutable",
+        "enabled": "O",
+        "function": "offer_location_private.protect_service_location_command()",
+        "relation": "offer_location_private.service_command_locations",
+        "definition": "CREATE TRIGGER service_location_command_immutable BEFORE DELETE OR UPDATE ON offer_location_private.service_command_locations FOR EACH ROW EXECUTE FUNCTION offer_location_private.protect_service_location_command()"
+      }
+    ],
+    "functions": [
+      {
+        "kind": "f",
+        "name": "offer_location_private.attach_listing_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "7c731fa5569cc9b1b7477044ea9f8a022a8d8497119a393d872d2e5ad89935a4",
+        "definition_sha256": "924e7661a8924b10ec68d6e6cc1a94bf4c52d77b82dfbd22fb0953d508a4864f"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.attach_service_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "a9424d8bd67e9d9082e3d1f905fc35e33ffa5e5dab913cd5a7e6e630ccadc930",
+        "definition_sha256": "b166719f0ae4904e75708a69a6ec7a6ccfc181ff4496051bd629dfde175036c5"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.bind_location(uuid,uuid,text,uuid,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "uuid",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_user uuid, p_identity uuid, p_kind text, p_request uuid, p_location jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "04e871629296c2293f54139ee39bbd1b19971e07eadcb12cf0a78199751f3d87",
+        "definition_sha256": "a7c504c39332f852fd903584d930af2891011b52054ed71571ab91eb1cf6645f"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.consume_selection(uuid,uuid,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "void",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_user uuid, p_identity uuid, p_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "35fff987587686ea0b9a3a6f77a01f4defd3f83181e8109fd7d4378c6525c897",
+        "definition_sha256": "9fe32a86648c47c39c8184e72a8b6a53aaef5dc694d2e151d7a5c207d544553c"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.invalidate_job_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "cbc3c4c262021f0de71fddcaa55d27b52ac64f87efaedb35e274928d4dde345b",
+        "definition_sha256": "d360802f0a75f2ed8cd44f8faee4f655ff7418d6f6edae57a73c4e92b48d5eda"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.invalidate_listing_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "add0270dc2b268227a6c8e1083f7be27760bb4bf53d80f6880e8c824b85d5906",
+        "definition_sha256": "deb97a2a1251a2b36495ba10d78bf1c82a7238a6d7477d951a70e24e2d228dcd"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.invalidate_service_location()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "9815bb31c6b3cdaf553292eda433702b60fd5400d1981dfc97841757f3d328bf",
+        "definition_sha256": "214d5edb893973cee8527e02cd7fa7e0e25242781aa4775b1f3a194cb88b5523"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.protect_binding()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "ec2eb716e8f258715ecc9da85e85f68851c30bdc5d1bf8783e85aaaeef9704bc",
+        "definition_sha256": "92879ebfeef359263cad64ebc2af7439d7ec62a88008a6afd719cd716b271c85"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.protect_service_location_command()",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "trigger",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "558aa138ce547b291d2ab1e9c4fd7b7e05b20771dae218340a86785347621670",
+        "definition_sha256": "dae1b98d7293ebdf063fc4cab8ba354651ed648070ea0373ce39cbff9fa8d936"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.resolve_location(uuid,uuid,text,uuid,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_user uuid, p_identity uuid, p_kind text, p_request uuid, p_command jsonb, p_current jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "8d0b65f97c33e39949d01ec7387aa5fed8dfad6e5486276914f3e50a5c09ebec",
+        "definition_sha256": "5eb473b4e12abd68059b62cf78931c13c7dd2ca1f2d510c60e73e4f3bae8dc4f"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_job_with_location_v2(uuid,uuid,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_job_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "6022053a987b19995c339ddbac70c5c6f8a45c6abc1739aa24838a18983b8adb",
+        "definition_sha256": "e60c97f54b92c302f11eb6249355010ac0804f358b03ebbd3d3ffe580180ee76"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_offer_location_binding_v1(uuid,uuid,text,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_offer_kind text, p_request_key uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "310648f0ae5b62f369e64744b6f75a679a03120b22067345bf28aa69fa33ed47",
+        "definition_sha256": "bd4edd690891c520c8e2a2b920d5089b2740c32f39e891d15afa07444668e83f"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_offer_location_default_v1(uuid,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "c59e1b8bad8abada505fc20c32b88467349b55183bee2805dd9bff6496fa8851",
+        "definition_sha256": "db69a657eb3b461a50b74c4172b9b5a5182a17cc06d43a79e4c6390274560ea1"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_service_publication_with_location_v1(uuid,uuid,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "10afa9d10834d70f27e9228209e88b3ae1f0aae2f744b13762928d1e566e4483",
+        "definition_sha256": "b50f7f79d4c1bd6ee3ef122699874db20364d85e6e406a2700d8ef498f3b8746"
+      },
+      {
+        "kind": "f",
+        "name": "public.prepare_my_listing_publication_with_location_v1(uuid,uuid,uuid,jsonb,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_request_key uuid, p_input jsonb, p_images jsonb, p_location_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "a08969d0067c2a53d1d349507baf2907a90542dbbc7da80887c8b949c1ee165d",
+        "definition_sha256": "0af9bbb81c0c5dbb23a04d10af919d8aedc114b0ef1907de7b772c02a0628066"
+      },
+      {
+        "kind": "f",
+        "name": "public.prepare_my_service_publication_with_location_v1(uuid,uuid,uuid,uuid,text,jsonb,jsonb,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_request_key uuid, p_service_id uuid, p_expected_revision text, p_content jsonb, p_gallery jsonb, p_policy_snapshot jsonb, p_location_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "37db9679146ed80da743aa4b20f8956434a7b90a9dac1d240346d68be462dcc4",
+        "definition_sha256": "6e5f7c07de1b249d48c0507dfbfb072ea9911a9381f1ae7be6e6da0d954d3a78"
+      },
+      {
+        "kind": "f",
+        "name": "public.save_my_job_with_location_v2(uuid,uuid,uuid,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_expected_user_id uuid, p_expected_identity_id uuid, p_request_key uuid, p_request jsonb, p_location_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "4295134fb2a9e0ab9c47650b684021bbeea4ee36e7eea49dced84d37f940a005",
+        "definition_sha256": "7a1a14efffdd5b8dae20c40ba59390cd1bfed3f2fb12b722695526a3f921e6fd"
+      }
+    ]
+  },
+  "sql_sha256": {
+    "01_common.sql": "d755470df4b5e871fcc1793b9545965099713340e4e61908562c1f1a3ade5f19",
+    "02_listing.sql": "47ba3e224d910177b4e9cf61348100a80b5d72af5376ea8ddfea591e35b7a460",
+    "03_service.sql": "1873ec3ca0f9e4d2025b2cfb84a5c7a3ab8af2f886f2ccab4ce606240a9e4723",
+    "04_job.sql": "164a76fd780346154d6ab84d66b36dbc9fafd3265d749d9e009ef967e47f6ad7",
+    "changes.sql": "8afeb05614e11863fb5343dd661a064604cbfe86814d4e134ba66ffd74270725",
+    "baseline-query.sql": "33b862d59d155967956cdd962d47b485706cf165bf597b5e4f6f7481332902e8",
+    "dependency-query.sql": "25a7b97be2cb611586fa2a95ea999dc654bc1c6c1e60178b3fe61babdc4b2fee",
+    "dependency-sources.json": "383e85e4ea05a4736ca403d29321906b4640243f97ed04412ef28a870842f6ad",
+    "dependency-expected.json": "4dfb87fe8c06aedc8d61b0adc802dd68d370157b7e276775717bae3476fa36f6",
+    "job-baseline-query.sql": "4c2a2ab633db3fd263f571072b820dfc4feb3ba8cf458827a7816fc403012947",
+    "job-baseline-expected.json": "360e668342a160fa76528965c5e1b823ca81301d14d477887a98d00142a59fa2",
+    "job-baseline-source-pins.json": "d71c3da75ee4120a035e367429e9ed6c8657b962a70cba1bc9030fd0a8cc0ad9",
+    "new-catalog-query.sql": "1f1e57e0b1442f8f435efb2284dc096c4c4ef2bbd35046033cabbb89b2ca07e1",
+    "execution-prerequisite.sql": "80176f08afb34f16b3ad6dcdc447685891bd77295439647266260d3c1356c5e4",
+    "preflight.sql": "3bf2b9f1b3fbfef33a5e2e05e6c139bdb9ab45ac938406fe4de0bbe94e05969c",
+    "apply.sql": "e337f17671f3ba3d374410c087dcb96734fa21d97e62f912a728920b81965e60",
+    "verify.sql": "d323032fed7768cdd6a475d3eff2b6cb682e371fe0bffe27410dee989d0766fa",
+    "sql_contract.py": "384b087e96de86dd45044ac634e37e5ce8a2596cc74fe44a2c85103f323988dc"
+  },
+  "baseline_review": {
+    "format": "selqiro-offer-location-reviewed-baseline-v1",
+    "diagnostic_report_sha256": "d8bbece0ef34a80306a456b03325887e1e2543ae81277b51b5a5935cdd61b2f6",
+    "accepted_source_commit": "9b338fa7bf1a8c72732a68cc91591872dd84a640",
+    "original_expected_contract_sha256": "ebabe77a40dcb9fd1012fe600223369b19b1408dab06e85f0136d526ca1b4dec",
+    "original_fixture_offers_sha256": "062240a82f8bbab1d7f075eb7ce96c6d90bdd9151f89b85659d98f2393d088b3",
+    "reviewed_offers_sha256": "07280b2334a099e830e5ebeb305fe28ce567e530a274a5cfa9948e338e2df060",
+    "source_sha256": {
+      "supabase/migrations/20260722173530_baseline_20260722.sql": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "supabase/labs/listing-publication-final-v1/04_guards.sql": "93191132d611d040059ecf764e9aee9db96b626236326e8140bad9ff412e2d81",
+      "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+      "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062"
+    },
+    "delta": [
+      "public.listings.id identity: empty to d (BY DEFAULT)",
+      "fixture_price_guard to retained trg_listing_price_guard_v2",
+      "include retained final_attempt_no_truncate",
+      "include retained trg_listing_price_truncate_guard_v2",
+      "include retained trg_update_listing_search_vector"
+    ],
+    "unchanged": "All 53 requested functions, 10 keys, 3 roles, 35 other columns and 11 common triggers; all query bodies, mutation SQL and new-object contract."
+  }
+}

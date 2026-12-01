@@ -4,22 +4,30 @@ import { bindFilePreparations, preparePublicationFile, preparationMatchesUpload,
 import type { PublicationActor } from "../../listing/model/publicationJourney";
 import { isUploadUuid } from "../../listing/model/privatePublicationUpload";
 import { measurePhotoTask } from "../../listing/model/photoPerformance";
-import { bindServiceOwnerSnapshot, bindServicePrepare, bindServicePublicationResult, type ServicePolicySnapshot,
+import { bindServiceOwnerSnapshot, bindServicePublicationResult, type ServicePolicySnapshot,
   type ServicePrepareCommand, type ServicePublicationResult, type ServiceGalleryIntent, type ServicePublicationContent, type ServiceOwnerSnapshot } from "./servicePublication";
+import { bindServiceExpectedLocation, bindServiceOwnerLocationEnvelope, bindServicePublicationIntent,
+  hasServiceOfferLocation, type ServicePublicationIntent } from "./serviceOfferLocation";
+import { sameSelectedLocation, type SelectedLocation } from "../../location/model/location";
+import type { OfferLocationCommand } from "../../location/model/offerLocation";
 
 export type ServiceSelectedImage = Readonly<{imageId: string; isPrimary: boolean} | {file: Blob; isPrimary: boolean}>;
 export type ServicePublicationStart = Readonly<{
   content: ServicePublicationContent; expectedRevision: string | null;
   gallery: readonly ServiceSelectedImage[];
   policySnapshot: readonly ServicePolicySnapshot[];
+  location?: OfferLocationCommand; expectedLocation?: SelectedLocation | null;
 }>;
 export type ServicePublicationJournal = PublicationImageJournal & {
-  command: ServicePrepareCommand; attemptId: string | null; preparation: readonly PublicationFilePreparation[];
+  command: ServicePublicationIntent; attemptId: string | null; preparation: readonly PublicationFilePreparation[];
+  expectedLocation?: SelectedLocation | null;
+  locationRecovery?: "rejected" | "editing";
 };
 export type ServicePublicationPhase = "editing" | "busy" | "resume" | "needs_files" | "unknown" | "needs_attention" | "published" | "closed";
 export type ServicePublicationView = Readonly<{
   phase: ServicePublicationPhase; message: string; result: ServicePublicationResult | null;
-  confirmed: ServiceOwnerSnapshot | null; currentImage: number | null; intent: ServicePrepareCommand | null;
+  confirmed: ServiceOwnerSnapshot | null; currentImage: number | null; intent: ServicePublicationIntent | null;
+  recoveryDraft?: boolean;
 }>;
 export type ServicePublicationDeps = {
   actor: PublicationActor; serviceId: string | null; projectOrigin: string; storageOrigin?: string;
@@ -83,13 +91,37 @@ export class ServicePublicationSession {
     if (!j || j.version !== 1 || !isUploadUuid(j.requestKey) || (j.attemptId !== null && !isUploadUuid(j.attemptId))
       || !Array.isArray(j.dispatched) || j.dispatched.length > 10 || !j.dispatched.every(isUploadUuid)
       || new Set(j.dispatched).size !== j.dispatched.length) throw new Error("journal_missing");
-    const command = bindServicePrepare(j.command, this.deps.actor, this.deps.serviceId);
+    const command = bindServicePublicationIntent(j.command, this.deps.actor, this.deps.serviceId);
     if (command.requestKey !== j.requestKey) throw new Error("journal_missing");
+    const expectedLocation = hasServiceOfferLocation(command) ? bindServiceExpectedLocation(command, j.expectedLocation) : undefined;
+    if (!hasServiceOfferLocation(command) && Object.hasOwn(j, "expectedLocation")) throw new Error("journal_missing");
+    if (Object.hasOwn(j, "locationRecovery") && (!hasServiceOfferLocation(command) || command.location.action !== "select"
+      || !["rejected", "editing"].includes(j.locationRecovery!))) throw new Error("journal_missing");
     const preparation = bindFilePreparations(j.preparation);
     const images = command.gallery.filter(image => "clientFileId" in image);
     if (preparation.length !== images.length || images.some(image => !("clientFileId" in image)
       || !preparation.some(p => preparationMatchesUpload(p, image.clientFileId, image.byteLength, image.sha256)))) throw new Error("journal_missing");
-    return {...j, command, preparation};
+    return {...j, command, preparation, ...(hasServiceOfferLocation(command) ? {expectedLocation} : {})};
+  }
+  private async prepare(j: ServicePublicationJournal) {
+    try {
+      return await this.deps.request(hasServiceOfferLocation(j.command) ? "prepare-with-location" : "prepare", j.command, this.abort.signal);
+    } catch (error) {
+      if (error instanceof Error && error.message === "location_expired" && hasServiceOfferLocation(j.command)
+        && j.command.location.action === "select" && !j.attemptId && !j.dispatched.length) {
+        this.check(); const latest = this.journal();
+        if (latest.requestKey !== j.requestKey || JSON.stringify(latest.command) !== JSON.stringify(j.command)) throw new Error("context_changed");
+        this.deps.writeJournal({...latest, locationRecovery: "rejected"});
+      }
+      throw error;
+    }
+  }
+  private recovery(j: ServicePublicationJournal, result: ServicePublicationResult): boolean {
+    if (!j.locationRecovery || !["not_found", "cancelled"].includes(result.state)) return false;
+    if (j.locationRecovery === "editing" && result.state === "cancelled")
+      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "reselectLocation"});
+    else this.change({phase: "needs_attention", intent: j.command, message: "locationExpired"});
+    return true;
   }
   private hasJournal() { try { return this.deps.readJournal() !== null; } catch { return true; } }
   private scope(j: ServicePublicationJournal) { return {expectedUserId: this.deps.actor.userId,
@@ -103,13 +135,15 @@ export class ServicePublicationSession {
     }
     this.change({result, intent: j.command});
     if (result.state === "published") {
-      const data = await this.deps.request("owner-read", {expectedUserId: this.deps.actor.userId,
+      const withLocation = hasServiceOfferLocation(j.command);
+      const data = await this.deps.request(withLocation ? "owner-read-with-location" : "owner-read", {expectedUserId: this.deps.actor.userId,
         expectedIdentityId: this.deps.actor.identityId, serviceId: result.service_id}, this.abort.signal);
       this.check();
-      const confirmed = bindServiceOwnerSnapshot(data, this.deps.actor, result.service_id!);
+      const confirmed = (withLocation ? bindServiceOwnerLocationEnvelope : bindServiceOwnerSnapshot)(data, this.deps.actor, result.service_id!);
       if (!confirmed || BigInt(confirmed.editRevision) < BigInt(result.edit_revision!)) throw new Error("outcome_unknown");
       const later = BigInt(confirmed.editRevision) > BigInt(result.edit_revision!);
-      if (!later && !servicePublicationReadbackMatches(j.command, result, confirmed)) throw new Error("outcome_unknown");
+      if (!later && (!servicePublicationReadbackMatches(j.command, result, confirmed)
+        || withLocation && !sameSelectedLocation(j.expectedLocation ?? null, confirmed.location ?? null))) throw new Error("outcome_unknown");
       this.terminal = j.requestKey;
       this.change({phase: "published", message: later ? "changedAfterSave" : j.command.serviceId ? "changesSaved" : "published",
         confirmed, currentImage: null});
@@ -131,9 +165,10 @@ export class ServicePublicationSession {
         image_processor_unavailable: "imageUnavailable", photo_preparation_changed: "samePhotos",
         revision_conflict: "conflict", details_rejected: "rejected", context_changed: "contextChanged",
         temporarily_limited: "limited", storage_limited: "storageLimited", policies_changed: "policiesChanged", busy_elsewhere: "busyElsewhere",
-        policies_required: "policiesRequired", details_invalid: "checkDetails", images_invalid: "checkImages"};
+        policies_required: "policiesRequired", details_invalid: "checkDetails", images_invalid: "checkImages",
+        location_expired: "locationExpired"};
       const phase = !this.hasJournal() ? "editing" : code === "files_required" ? "needs_files"
-        : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "policies_changed"].includes(code)
+        : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "policies_changed", "location_expired"].includes(code)
           ? "needs_attention" : "unknown";
       this.change({phase, message: messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
     });
@@ -150,7 +185,7 @@ export class ServicePublicationSession {
     return this.run(async () => {
       const j = this.journal();
       const result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
-      if (["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"});
+      if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"});
     });
   };
   start(input: ServicePublicationStart, onIntentCreated?: (key: string) => void): Promise<void> {
@@ -169,8 +204,11 @@ export class ServicePublicationSession {
     return this.run(async () => {
       if (this.hasJournal()) {
         const j = this.journal(), result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
-        if (["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
+        if (j.locationRecovery !== "editing" || result.state !== "cancelled") {
+          if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
+        }
       }
+      this.change({phase: "busy", message: "checking"});
       const requestKey = this.deps.uuid(), preparation: PublicationFilePreparation[] = [], gallery: ServiceGalleryIntent[] = [];
       for (const image of captured.gallery) {
         if ("imageId" in image) { gallery.push(image); continue; }
@@ -180,14 +218,16 @@ export class ServicePublicationSession {
         gallery.push({clientFileId: prepared.preparation.clientFileId, byteLength: prepared.preparation.uploadBytes,
           sha256: prepared.preparation.uploadSha256, isPrimary: image.isPrimary});
       }
-      const command = bindServicePrepare({expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId,
+      const command = bindServicePublicationIntent({expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId,
         requestKey, serviceId: this.deps.serviceId, expectedRevision: captured.expectedRevision,
-        content: captured.content, gallery, policySnapshot: captured.policySnapshot}, this.deps.actor, this.deps.serviceId);
-      const j: ServicePublicationJournal = {version: 1, requestKey, dispatched: [], command, attemptId: null, preparation};
+        content: captured.content, gallery, policySnapshot: captured.policySnapshot,
+        ...(Object.hasOwn(captured, "location") ? {location: captured.location} : {})}, this.deps.actor, this.deps.serviceId);
+      const j: ServicePublicationJournal = {version: 1, requestKey, dispatched: [], command, attemptId: null, preparation,
+        ...(hasServiceOfferLocation(command) ? {expectedLocation: bindServiceExpectedLocation(command, captured.expectedLocation)} : {})};
       this.deps.writeJournal(j); // Exact content/policies and byte proofs BEFORE any server mutation.
-      this.change({intent: j.command});
+      this.change({intent: j.command, recoveryDraft: false});
       onIntentCreated?.(requestKey); this.check();
-      const result = await this.readResult(await this.deps.request("prepare", command, this.abort.signal), j);
+      const result = await this.readResult(await this.prepare(j), j);
       if (result.state === "prepared") await this.complete(this.journal(), result);
     }, true);
   }
@@ -203,10 +243,11 @@ export class ServicePublicationSession {
     return this.run(async () => {
       let j = this.journal();
       let result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
+      if (this.recovery(j, result)) return;
       if (result.state === "not_found") {
         // Same immutable request; cancelled intents have durable tombstones and
         // cannot be resurrected by this explicit reconciliation path.
-        result = await this.readResult(await this.deps.request("prepare", j.command, this.abort.signal), j);
+        result = await this.readResult(await this.prepare(j), j);
       }
       if (result.state !== "prepared") return;
       j = this.journal();
@@ -238,6 +279,20 @@ export class ServicePublicationSession {
     this.change({message: "confirming", currentImage: null});
     await this.readResult(await this.deps.request("publish", this.scope(this.journal()), this.abort.signal), this.journal());
   }
+  /** Only a definitive expired first prepare can become an editable draft.
+   * A durable server cancellation fences every late replay of that old key. The
+   * local command remains until a fresh intent replaces it, including remounts. */
+  reselectLocation = (): Promise<void> => this.run(async () => {
+    const j = this.journal();
+    if (!j.locationRecovery) throw new Error("context_changed");
+    const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
+    if (result.state === "published") return;
+    if (result.state !== "cancelled") throw new Error("outcome_unknown");
+    const latest = this.journal();
+    if (latest.requestKey !== j.requestKey || JSON.stringify(latest.command) !== JSON.stringify(j.command)) throw new Error("context_changed");
+    this.deps.writeJournal({...latest, locationRecovery: "editing"}); this.terminal = null;
+    this.recovery({...latest, locationRecovery: "editing"}, result);
+  });
   cancel = (): Promise<void> => this.run(async () => {
     const j = this.journal();
     const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);

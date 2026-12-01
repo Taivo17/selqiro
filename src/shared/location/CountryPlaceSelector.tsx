@@ -8,7 +8,7 @@ import { locationMessages } from "./messages";
 
 export type CountryPlaceValue = Readonly<{ countryCode: string | null; countryQuery: string; placeQuery: string;
   mode: "keep" | "editing" | "select" | "clear"; selection: LocationSuggestion | null }>;
-type Props = { value: CountryPlaceValue; savedLocation: SelectedLocation | null; disabled: boolean; actorKey: string; invalid?: boolean;
+type Props = { value: CountryPlaceValue; savedLocation: SelectedLocation | null; disabled: boolean; actorKey: string; invalid?: boolean; context?: "profile" | "offer"; canRestore?: boolean;
   addressReset?: boolean; lookup: LocationLookup; onCountryInput: (text: string) => void; onCountrySelect: (code: string, name: string) => void;
   onPlaceInput: (text: string) => void; onSelect: (value: LocationSuggestion) => void; onClear: () => void; onRestore: () => void };
 const inputClass = "mt-2 w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-950 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 disabled:bg-neutral-50 disabled:text-neutral-600 aria-invalid:border-red-600";
@@ -71,7 +71,7 @@ export default function CountryPlaceSelector(props: Props) {
     : state.key === key && state.status === "ready" && !suggestions.length ? t("noPlaces")
     : placeOpen && props.value.mode === "editing" && Array.from(locationQuery(props.value.placeQuery)).length < 2 ? t("minimum") : "";
   return <div className="space-y-4">
-    <p className="text-sm leading-6 text-neutral-600">{t("stageHelp")}</p>
+    <p className="text-sm leading-6 text-neutral-600">{t(props.context === "offer" ? "offerHelp" : "stageHelp")}</p>
     <div className="grid gap-5 sm:grid-cols-2">
       <div ref={countryRoot} className="relative" onBlur={event => {if (!countryRoot.current?.contains(event.relatedTarget as Node | null)) setCountryOpen(false);}}>
         <label htmlFor={countryId} className="text-sm font-bold">{t("country")}</label>
@@ -118,13 +118,13 @@ export default function CountryPlaceSelector(props: Props) {
     {selected ? <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-950">
       <p role="status" className="font-semibold">{t("selected", {place: locationLabel(selected)})}</p><p className="mt-1">{t("approximate")}</p>
     </div> : props.value.mode === "keep" && (props.value.countryQuery || props.value.placeQuery) ? <p className="text-sm text-neutral-600">{t("legacy")}</p>
-      : props.value.mode === "clear" ? <p role="status" className="text-sm text-neutral-600">{t("removed")}</p> : null}
+      : props.value.mode === "clear" ? <p role="status" className="text-sm text-neutral-600">{t(props.context === "offer" && props.canRestore === false ? "offerEmpty" : "removed")}</p> : null}
     {props.invalid ? <p role="alert" className="text-sm font-semibold text-red-700">{t("choosePlace")}</p> : null}
     {props.addressReset ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{t("addressReset")}</p> : null}
     <div className="flex flex-wrap gap-2">
       <button type="button" disabled={props.disabled || props.value.mode === "clear"} onClick={() => {props.onClear(); setCountryOpen(false); setPlaceOpen(false);}}
         className={actionClass}>{t("clear")}</button>
-      {props.value.mode !== "keep" ? <button type="button" disabled={props.disabled} onClick={() => {props.onRestore(); setCountryOpen(false); setPlaceOpen(false);}}
+      {props.value.mode !== "keep" && props.canRestore !== false ? <button type="button" disabled={props.disabled} onClick={() => {props.onRestore(); setCountryOpen(false); setPlaceOpen(false);}}
         className={actionClass}>{t("restore")}</button> : null}
     </div>
     <p className="text-xs text-neutral-500">{t("attribution")} <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer" className="underline">Geoapify</a> {t("attributionAnd")} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">© OpenStreetMap contributors</a>.</p>

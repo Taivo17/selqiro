@@ -4,10 +4,11 @@ import { privateUploadHttp } from "./privateUploadHttp";
 import type { PublicationActor } from "../model/publicationJourney";
 import { isPublicationCapacityError } from "../model/publicationCapacity";
 import {measurePhotoTask, type PhotoPerformanceStage} from "../model/photoPerformance";
+import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCommand";
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
-    case "prepare": case "owner-images-add-prepare": return "prepare";
+    case "prepare": case "prepare-with-location": case "owner-images-add-prepare": return "prepare";
     case "image-prepare": return "image_prepare";
     case "image-verify": return "image_verify";
     case "status": case "owner-images-add-status": return "status";
@@ -26,9 +27,11 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
   const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: 120000, responseBytes: 65536,
-    ...(action.startsWith("owner-") ? {readErrorStatuses: [403, 409]} : {})});
+    ...(action.startsWith("owner-") || action === "prepare-with-location" ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());
+  if (action === "prepare-with-location" && r.status === 409 && isListingLocationExpiryResponse(r.json))
+    throw new Error("offer_location_expired");
   if ((r.status === 403 || r.status === 409) && action.startsWith("owner-") && r.json && typeof r.json === "object") {
     const error = r.json as Record<string, unknown>;
     if (error.error === "owner_contract" && typeof error.code === "string" && typeof error.message === "string"

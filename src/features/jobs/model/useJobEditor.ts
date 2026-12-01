@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getActiveIdentity } from "../../../entities/identity/api/getActiveIdentity";
 import type { IdentitySummary } from "../../../entities/identity/model/types";
-import { getJobPolicies, getOwnerJob } from "../../../entities/job/api/jobClient";
+import { getJobPolicies, getOwnerJobWithLocation } from "../../../entities/job/api/jobClient";
 import { jobUuid } from "../../../entities/job/model/jobContent";
 import type { JobPolicy } from "../../../entities/job/model/types";
 import { useConversationActor } from "../../listing-conversation/model/useConversationActor";
@@ -44,14 +44,14 @@ export function useJobEditor(scope: string) {
           const pair = {userId: actor.expectedUserId,identityId: actor.expectedIdentityId};
           const session = new JobSession({actor: pair,scope,store: browserJobPendingStore(pair,scope),
             canAct: () => {const now = current.current.actor; return permitted.current && !!now && current.current.isCurrent(now) && now.expectedUserId === pair.userId && now.expectedIdentityId === pair.identityId;},
-            signal: () => current.current.actor?.signal ?? null});
+            signal: () => current.current.actor?.signal ?? null, token: () => current.current.actor?.accessToken ?? null});
           binding.current = {key,session}; setBound(binding.current);
         }
         const session = binding.current!.session;
         const [policies,job] = await Promise.all([getJobPolicies({userId: actor.expectedUserId,identityId: actor.expectedIdentityId},actor.signal),
-          !session.getSnapshot().job && session.getJobId() ? getOwnerJob({userId: actor.expectedUserId,identityId: actor.expectedIdentityId},session.getJobId()!,actor.signal) : Promise.resolve(null)]);
+          !session.getSnapshot().job && session.getJobId() ? getOwnerJobWithLocation({userId: actor.expectedUserId,identityId: actor.expectedIdentityId},session.getJobId()!,actor.signal) : Promise.resolve(null)]);
         if (!stillCurrent()) return;
-        if (job) session.adopt(job);
+        if (job) session.adopt(job.job, job.location);
         permitted.current = true; setResource({key,identity,policies,loading: false,error: false});
       } catch {if (stillCurrent()) setResource({key,identity: null,policies: [],loading: false,error: true});}
     })();

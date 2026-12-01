@@ -28,7 +28,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   useCallback(fn,deps){return react.useMemo(()=>fn,deps);},
  };
  const context={actor,active:true,ready:true,snapshot:null,canAct:()=>permitted,
-  adopt(next){adopted.push(next);context.snapshot=next;needsRender=true;},reload(){context.snapshot=bindSnapshot(row,actor,S);needsRender=true;},retry(){}};
+  adopt(next){adopted.push(next);context.snapshot=next;needsRender=true;},reload(){context.snapshot={...bindSnapshot(row,actor,S),location:null};needsRender=true;},retry(){}};
  const window={addEventListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);},removeEventListener(name,fn){events.get(name)?.delete(fn);},confirm(){return true;}};
  const navigator={locks:{async request(_key,_options,work){if(lockHeld)return work(null);lockHeld=true;try{return await work({name:_key});}finally{lockHeld=false;}}}};
  const router={replace:href=>routes.push(href)};
@@ -37,8 +37,9 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  const request=async(_actor,action,body,signal)=>{
   assert.deepEqual(plain(_actor),actor);requests.push({action,body:plain(body)});if(signal.aborted)throw Error('context_changed');
   if(action==='owner-read'){if(failedRead)throw Error('outcome_unknown');return plain(row);}
+  if(action==='owner-read-with-location'){if(failedRead)throw Error('outcome_unknown');return {snapshot:plain(row),location:null};}
   if(action==='status')return plain(results.get(body.requestKey));
-  if(action==='prepare'){if(!create&&body.expectedRevision!==row.edit_revision)throw Error('revision_conflict');const result=receipt(body,'prepared',uuid(),create?'1':row.edit_revision);results.set(body.requestKey,result);return plain(result);}
+  if(action==='prepare'||action==='prepare-with-location'){if(!create&&body.expectedRevision!==row.edit_revision)throw Error('revision_conflict');const result=receipt(body,'prepared',uuid(),create?'1':row.edit_revision);results.set(body.requestKey,result);return plain(result);}
   if(action==='publish'){
    const command=JSON.parse(storage.get(key)).command,previous=results.get(body.requestKey);
    if(!create)assert.equal(command.expectedRevision,row.edit_revision);
@@ -53,6 +54,8 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  const overrides={
   'src/features/service-editor/model/useServiceOwnerContext.ts':{useServiceOwnerContext:()=>context},
   'src/features/service-editor/model/useServicePolicy.ts':{useServicePolicy:()=>policy},
+  'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>null},
+  'src/shared/location/OfferLocationFields.tsx':{__esModule:true,default:()=>null},
   'src/entities/service/api/servicePublicationClient.ts':{servicePublicationRequest:request},
   'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart(){assert.fail('No new photo in fixture');}},
   'src/entities/listing/model/listingPhotoPreparation.ts':{prepareListingPhoto(){assert.fail('No new photo in fixture');}},
@@ -89,15 +92,27 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   const attemptId=uuid();row={...row,content:{...row.content,title},edit_revision:String(BigInt(row.edit_revision)+BigInt(1))};
   results.set(command.requestKey,receipt(command,'published',attemptId,row.edit_revision));storage.set(key,JSON.stringify({version:1,requestKey:command.requestKey,command,attemptId,dispatched:[],preparation:[]}));return command;
  };
- context.snapshot=create?null:bindSnapshot(row,actor,S);
- if(completed){seedCompleted('Verified latest title');if(!staleInitialRead)context.snapshot=bindSnapshot(row,actor,S);}
+ context.snapshot=create?null:{...bindSnapshot(row,actor,S),location:null};
+ if(completed){seedCompleted('Verified latest title');if(!staleInitialRead)context.snapshot={...bindSnapshot(row,actor,S),location:null};}
  const Editor=load('src/features/service-editor/components/ServiceEditor.tsx').default;
  const componentNode=type=>walk(tree).find(node=>node.type===type);
  function render(){let count=0;while(needsRender){assert.ok(++count<40,'render settles');needsRender=false;cursor=0;pendingEffects=[];tree=Editor({userId:U,serviceId:create?null:S});
   const fields=componentNode(Fields),action=componentNode(Action);frames.push({disabled:fields?.props.disabled,title:fields?.props.form.title,revision:context.snapshot?.editRevision,phase:action?.props.view.phase,hasSession:!!action?.props.session});
   const effects=pendingEffects;pendingEffects=[];effects.forEach(effect=>effect());}}
  async function flush(){let idle=0;for(let n=0;n<80&&idle<3;n++){render();await tick();if(needsRender)idle=0;else idle++;}render();}
- return {flush,context,requests,adopted,frames,storage,key,routes,
+ const seedLocationRecovery=()=>{
+  const location={country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'Tartumaa',latitude:58.38,longitude:26.72,
+   precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'};
+  const content={...buildServiceContent(serviceEditorForm(bindSnapshot(row,actor,S).service),create?null:S),
+   title:'Restored unfinished service',description:'Retained unsaved description',city:'Tartu'};
+  const command={expectedUserId:U,expectedIdentityId:I,requestKey:uuid(),serviceId:create?null:S,
+   expectedRevision:create?null:row.edit_revision,content,gallery:[],policySnapshot:policies,
+   location:{action:'select',selection:{location,proof:'expired.fixture',expires_at:1800000000}}};
+  results.set(command.requestKey,{...receipt(command,'cancelled',null,null),service_id:null});
+  storage.set(key,JSON.stringify({version:1,requestKey:command.requestKey,command,attemptId:null,dispatched:[],preparation:[],
+   expectedLocation:location,locationRecovery:'editing'}));return command;
+ };
+ return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,
   get action(){return componentNode(Action);},get fields(){return componentNode(Fields);},get row(){return row;},
   get activity(){return componentNode(Activity);},get gallery(){return componentNode(Gallery);},get categories(){return componentNode(Categories);},
   async change(patch){assert.equal(componentNode(Fields).props.disabled,false);componentNode(Fields).props.onChange({...componentNode(Fields).props.form,...patch});await flush();},
@@ -118,7 +133,7 @@ test('two consecutive saves adopt fresh revisions and keep a paused service paus
  assert.equal(h.row.status,'archived');assert.equal(h.fields.props.disabled,false);assert.equal(h.context.snapshot.editRevision,'13');assert.equal(h.action.props.canSubmit,false);assert.equal(h.action.props.view.message,'changesSaved');assert.equal(h.storage.has(h.key),false);
  await h.change({title:'Second saved edit'});assert.equal(h.action.props.view.message,'');await h.save();
  assert.equal(h.fields.props.form.title,'Second saved edit');assert.equal(h.context.snapshot.editRevision,'14');assert.equal(h.row.status,'archived');assert.equal(h.action.key,'form');
- const writes=h.requests.filter(r=>r.action==='prepare').map(r=>r.body);assert.equal(writes.length,2);assert.equal(writes[0].expectedRevision,'12');assert.equal(writes[1].expectedRevision,'13');assert.notEqual(writes[0].requestKey,writes[1].requestKey);
+ const writes=h.requests.filter(r=>r.action==='prepare-with-location').map(r=>r.body);assert.equal(writes.length,2);assert.equal(writes[0].expectedRevision,'12');assert.equal(writes[1].expectedRevision,'13');assert.notEqual(writes[0].requestKey,writes[1].requestKey);
  assert.ok(writes.every(w=>w.policySnapshot.length===1&&!Object.hasOwn(w,'confirmations')));h.close();
 });
 test('completed historical save opens its verified snapshot immediately, without Edit Again',async()=>{
@@ -129,7 +144,7 @@ test('completed historical save opens its verified snapshot immediately, without
 test('foreign completion preserves unsaved text and blocks save until explicit reload',async()=>{
  const h=harness();await h.flush();await h.change({title:'My unsaved edit'});await h.foreignSave('Other tab saved title');
  assert.equal(h.fields.props.form.title,'My unsaved edit');assert.equal(h.context.snapshot.editRevision,'12');assert.equal(h.action.props.canSubmit,false);assert.equal(h.action.props.view.message,'savedElsewhere');
- await h.save();assert.equal(h.requests.some(r=>r.action==='prepare'),false);await h.reload();assert.equal(h.fields.props.form.title,'Other tab saved title');assert.equal(h.context.snapshot.editRevision,'13');
+ await h.save();assert.equal(h.requests.some(r=>r.action==='prepare-with-location'),false);await h.reload();assert.equal(h.fields.props.form.title,'Other tab saved title');assert.equal(h.context.snapshot.editRevision,'13');
  await h.change({title:'Fresh edit'});await h.save();assert.equal(h.row.content.title,'Fresh edit');assert.equal(h.context.snapshot.editRevision,'14');h.close();
 });
 test('unknown historical save cannot unlock fields until confirmed owner readback',async()=>{
@@ -143,11 +158,11 @@ test('old unpublished service publishes using the same editor and then saves nor
 test('new service publishes once and hands off to its canonical owner edit route',async()=>{
  const h=harness({create:true});await h.flush();await h.change({title:'Created service',category:'vehicle_machinery'});await h.save();
  assert.deepEqual(h.routes,[`/v2/my-area/services/${S}/edit`],JSON.stringify({phase:h.action?.props.view.phase,message:h.action?.props.view.message,calls:h.requests.map(r=>r.action)}));assert.equal(h.row.status,'published');assert.equal(h.storage.has(h.key),false);assert.equal(h.action.props.canSubmit,false);
- await h.save();assert.equal(h.requests.filter(r=>r.action==='prepare').length,1);h.close();
+ await h.save();assert.equal(h.requests.filter(r=>r.action==='prepare-with-location').length,1);h.close();
 });
 test('identity invalidation hides the owner form and prevents further writes',async()=>{
  const h=harness();await h.flush();await h.change({title:'Unsaved owner text'});const priorAction=h.action;await h.revoke();assert.equal(h.fields,undefined);priorAction.props.onSubmit();await h.flush();
- assert.equal(h.requests.some(r=>r.action==='prepare'||r.action==='publish'),false);h.close();
+ assert.equal(h.requests.some(r=>r.action==='prepare-with-location'||r.action==='publish'),false);h.close();
 });
 
 for(const status of ['published','archived'])test(status+': unrelated text edits retain legacy missing category and amount',async()=>{
@@ -169,4 +184,14 @@ test('independent activity busy/read feedback preserves unsaved title, local pho
  assert.equal(f.fields.props.form.title,'Unsaved owner title');assert.equal(f.gallery.props.photos[0],photo);
  assert.equal(f.activity.props.pendingChanges,true);assert.equal(f.adopted.length,0);
  assert.equal(f.requests.some(call=>call.action==='publish'),false);
+});
+
+for(const create of [true,false])test((create?'create':'edit')+': remounted expired recovery restores captured text and waits for deliberate place selection',async()=>{
+ const h=harness({create});try{
+  const command=h.seedLocationRecovery();await h.flush();assert.equal(h.action.props.view.phase,'editing');
+  assert.equal(h.fields.props.disabled,false);assert.equal(h.fields.props.form.title,'Restored unfinished service');
+  assert.equal(h.fields.props.form.description,'Retained unsaved description');assert.equal(h.fields.props.form.city,'Tartu');
+  assert.equal(h.action.props.canSubmit,false);assert.equal(h.requests.filter(r=>r.action==='prepare-with-location').length,0);
+  const retained=JSON.parse(h.storage.get(h.key));assert.equal(retained.locationRecovery,'editing');assert.deepEqual(retained.command,command);
+ }finally{h.close()}
 });

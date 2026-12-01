@@ -12,8 +12,15 @@ export function serviceEditorForm(service?: Service | null): ServiceEditorForm {
     title: service?.title ?? "", description: service?.description ?? "",
     category: service?.category ?? "", subcategory: service?.subcategory ?? "",
     priceType: service?.priceType ?? "contact", priceAmount: service?.priceAmount == null ? "" : String(service.priceAmount),
-    currency: service?.currency ?? "EUR", country: service ? service.country ?? "" : "Estonia", city: service?.city ?? "", location: service?.location ?? "",
+    currency: service?.currency ?? "EUR", country: service?.country ?? "", city: service?.city ?? "", location: service?.location ?? "",
   };
+}
+
+export function restoredServiceEditorForm(content: ServicePublicationContent): ServiceEditorForm {
+  return {title: content.title, description: content.description ?? "", category: content.category ?? "",
+    subcategory: content.subcategory ?? "", priceType: content.priceType,
+    priceAmount: content.priceAmount == null ? "" : String(content.priceAmount), currency: content.currency,
+    country: content.country ?? "", city: content.city ?? "", location: content.location ?? ""};
 }
 
 export function serviceEditorDirty(before: ServiceEditorForm, after: ServiceEditorForm): boolean {

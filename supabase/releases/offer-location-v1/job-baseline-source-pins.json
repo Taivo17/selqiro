@@ -1,0 +1,28 @@
+{
+  "format": "selqiro.offer-location.job-baseline-source-pins.v1",
+  "source_contract": "account-job-write-fence-v1 expected-contract.json: base.schema + base.tables + sorted(base.dependencies + after.functions) + after.helper_app_denied",
+  "source_commit": "9b338fa7bf1a8c72732a68cc91591872dd84a640",
+  "evidence": "Derived solely from accepted source/catalog pins; this file is not fresh hosted metadata or a production verification.",
+  "scope": {
+    "schema": "jobs_private",
+    "tables": [
+      "jobs_private.categories",
+      "jobs_private.requests",
+      "public.jobs"
+    ],
+    "function_count": 27
+  },
+  "excluded_trigger": {
+    "relation": "public.jobs",
+    "name": "job_location_text_changed_v1",
+    "target_checked_by": "supabase/releases/offer-location-v1/new-catalog-query.sql"
+  },
+  "sha256": {
+    "supabase/releases/account-job-write-fence-v1/catalog-query.sql": "86609dfa791bc36d45fa1d2e6ecbb78b10e526bac59ae1d21b2b5b79ead5e629",
+    "supabase/releases/account-job-write-fence-v1/expected-contract.json": "195d742cf44245a4a417e8912a59d5dee8e737ac8d48e2fd93ee6ca10c8c6f30",
+    "supabase/releases/account-job-write-fence-v1/account-availability.sql": "414146879ef910d1c59b1eac3e11d0ae95a59208d62ec6a1c6955de497d11f5d",
+    "supabase/releases/account-job-write-fence-v1/mutate.sql": "8ff15ac856b39f631efc1932360d3712f2642d73a58d945a9f13bd11300b3561",
+    "supabase/releases/offer-location-v1/job-baseline-query.sql": "4c2a2ab633db3fd263f571072b820dfc4feb3ba8cf458827a7816fc403012947",
+    "supabase/releases/offer-location-v1/job-baseline-expected.json": "360e668342a160fa76528965c5e1b823ca81301d14d477887a98d00142a59fa2"
+  }
+}

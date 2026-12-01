@@ -3,15 +3,31 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const USER='71000000-0000-0000-0000-000000000001',IDENTITY='72000000-0000-0000-0000-000000000002';
+const root=path.resolve(__dirname,'..'),modelCache=new Map();
+const pureFiles=new Set([
+  'src/entities/listing/model/publicationCapacity.ts','src/entities/listing/model/photoPerformance.ts',
+  'src/entities/listing/model/listingOfferLocationCommand.ts','src/entities/listing/model/privatePublicationUpload.ts',
+  'src/entities/listing/model/listingPriceInput.ts','src/entities/location/model/offerLocation.ts',
+  'src/entities/location/model/location.ts','src/entities/location/model/countries.ts',
+  'src/entities/location/model/countries.generated.ts','src/server/listing-publication/attempts/prepareInput.ts',
+  'src/features/listing-create/model/imageSelection.ts','src/shared/currency/listingCurrencies.generated.ts',
+]);
 const build=filename=>ts.transpileModule(fs.readFileSync(filename,'utf8'),{fileName:filename,
   compilerOptions:{target:ts.ScriptTarget.ES2017,module:ts.ModuleKind.CommonJS}}).outputText;
-function loadModel(name){
-  const module={exports:{}};
-  vm.runInNewContext(build(path.resolve(__dirname,'../src/entities/listing/model/'+name+'.ts')),
-    {module,exports:module.exports},{timeout:1000});
+function loadPure(file){
+  const rel=path.relative(root,file).split(path.sep).join('/');
+  if(rel==='src/shared/config/v2Integration.ts')return {localPublicationOrigin:()=>false};
+  assert.ok(pureFiles.has(rel),'Only retained pure source dependencies: '+rel);
+  if(modelCache.has(file))return modelCache.get(file).exports;
+  const module={exports:{}};modelCache.set(file,module);
+  vm.runInNewContext(build(file),{module,exports:module.exports,Object,Array,Error,Reflect,JSON,Number,TextEncoder,Set,Map,Date,
+    require:spec=>{assert.ok(spec.startsWith('.'),'No runtime service allowed: '+spec);
+      return loadPure(path.resolve(path.dirname(file),spec+'.ts'));}}, {timeout:1000});
   return module.exports;
 }
+const loadModel=name=>loadPure(path.resolve(root,'src/entities/listing/model/'+name+'.ts'));
 const capacity=loadModel('publicationCapacity'),timing=loadModel('photoPerformance');
+const locationCommand=loadModel('listingOfferLocationCommand');
 function client(response){
   const calls=[],api={exports:{}};
   const dependencies={
@@ -20,6 +36,7 @@ function client(response){
     '../../../shared/config/v2Integration':{v2IntegrationEnabled:()=>true},
     '../model/publicationCapacity':capacity,
     '../model/photoPerformance':timing,
+    '../model/listingOfferLocationCommand':locationCommand,
     './privateUploadHttp':{privateUploadHttp:async(fetcher,url,init,options)=>{
       calls.push({url,init,options});return response;
     }},
