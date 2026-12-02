@@ -77,6 +77,19 @@ test('actor suspension ignores late default and failure permits a manual explici
  failed.change(draft=>failed.model.selectOfferLocation(draft,selection));await failed.flush();
  assert.equal(failed.view.defaultUnavailable,false);assert.equal(failed.view.draft.placeQuery,'Paide');assert.equal(failed.requests.length,1);failed.unmount();
 });
+test('a failed untouched default can be retried without reopening the new service',async()=>{
+ const f=harness();await f.flush();f.requests[0].reject(Error('temporary read failure'));await f.flush();
+ assert.equal(f.view.defaultUnavailable,true);f.view.retryDefault();await f.flush();assert.equal(f.requests.length,2);
+ f.requests[1].resolve(selection);await f.flush();assert.equal(f.view.defaultUnavailable,false);assert.equal(f.view.draft.placeQuery,'Paide');f.unmount();
+});
+for(const choice of ['manual','clear','text'])test('default retry never overwrites '+choice+' including a stale button handler',async()=>{
+ const f=harness();await f.flush();f.requests[0].reject(Error('temporary read failure'));await f.flush();const staleRetry=f.view.retryDefault;
+ f.view.retryDefault();await f.flush();assert.equal(f.requests.length,2);
+ f.change(draft=>choice==='clear'?f.model.clearOfferLocation(draft):choice==='text'?f.model.changeOfferLocationPlace(draft,'Tartu'):
+  f.model.selectOfferLocation(draft,{...selection,location:{...location,place_name:'Tartu'}}));
+ staleRetry();f.requests[1].resolve(selection);await f.flush();
+ assert.equal(f.view.draft.placeQuery,choice==='clear'?'':'Tartu');assert.equal(f.requests.length,2);f.unmount();
+});
 
 test('expired recovery remount restores the captured place as requiring deliberate reselect, without profile default',async()=>{
  const intent={requestKey:'aaaaaaaa-aaaa-4aaa-8aaa-111111111111',location:{action:'select',selection},content:{country:'Estonia',city:'Paide'}};

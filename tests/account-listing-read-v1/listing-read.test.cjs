@@ -54,7 +54,7 @@ const horse = () => ({...card(), content_type: 'horse_offer', content_id: J, off
   price: {kind: 'contact', amount: null, currency: 'EUR', period: null}, category: 'horses', subcategory: 'sale',
   condition: null, image_url: null, seller_type: 'business'});
 const page = extra => ({schema_version: 1, content_scope: 'marketplace', sort: 'newest', items: [], total_count: '0',
-  result_limit: 24, result_offset: 0, has_more: false, next_offset: null, window_limit_reached: false, ...extra});
+  result_limit: 30, result_offset: 0, has_more: false, next_offset: null, window_limit_reached: false, ...extra});
 const detailItem = extra => ({...card(), description: 'Public description', title_truncated: false, description_truncated: false,
   images: [{id: P, thumb_url: managed, medium_url: null, original_url: null, is_primary: true, sort_order: 0}],
   images_has_more: false, details: [{key: 'manufacturer', label: 'Manufacturer', value: 'Example'}], details_truncated: false,
@@ -64,7 +64,7 @@ function detail(extra) {const item = detailItem(extra); delete item.description_
 const unavailable = () => ({schema_version: 1, content_scope: 'public_ordinary_listing_detail', requested_id: ID, item: null});
 const searchInput = extra => ({query: '', category: '', subcategory: '', detailCategory: '', condition: '', location: '', offset: 0, ...extra});
 const searchArgs = (offset = 0, query = '', location = '') => ({p_search_query: query, p_category: null, p_subcategory: null,
-  p_detail_category: null, p_condition: null, p_location_query: location, p_result_limit: 24, p_result_offset: offset});
+  p_detail_category: null, p_condition: null, p_location_query: location, p_result_limit: 30, p_result_offset: offset});
 function fixture(rpcName, data, error = null) {
   const calls = [], signals = [];
   const denied = name => {calls.push({name}); throw new Error('Unexpected reader access: ' + name);};

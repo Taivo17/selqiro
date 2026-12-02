@@ -59,6 +59,14 @@ export class OrdinaryPublicationSession {
     const journal = bindOrdinaryPublicationJournal(saved);
     return journal.version === 2 && locationPreparationRejected(journal) ? journal.locationCommand : null;
   }
+  /** A known rejected preparation can be edited without deleting its recovery journal. */
+  rejectedLocationRequestKey(): string | null {
+    if (this.abort.signal.aborted || this.operation || this.view.phase !== "editing") return null;
+    try {
+      const journal = this.journal();
+      return locationPreparationRejected(journal) ? journal.requestKey : null;
+    } catch { return null; }
+  }
   private hasIntent(): boolean {
     if (this.remoteIntent) return true;
     try { const journal = this.deps.readJournal(); return journal !== null && !locationPreparationRejected(bindOrdinaryPublicationJournal(journal)); } catch { return true; }

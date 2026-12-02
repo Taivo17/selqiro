@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useScrollBatchTrigger } from "../../../src/shared/discovery/useScrollBatchTrigger";
 import { useMemo, type MouseEvent } from "react";
 import V2DiscoveryTypeSwitcher from "../../../src/features/v2-shell/components/V2DiscoveryTypeSwitcher";
 import { useV2Translation } from "../../../src/shared/i18n/V2LanguageProvider";
@@ -16,6 +17,7 @@ export default function V2ServicesPage() {
   const {language, t} = useV2Translation(serviceEditorMessages), categories = useServiceCategories();
   const tree = useMemo(() => buildServiceCategoryTree(categories.categories), [categories.categories]);
   const {filters: {query, category, subcategory, city}, results, change, clear, remember} = useServiceDiscoveryView();
+  const grid = useScrollBatchTrigger(results.page?.items.length ?? 0, !!results.page?.hasMore && !results.loading && !results.error, () => {void results.loadMore();});
   const categoryLabel = (code: string | null) => {const item = categories.categories.find(value => value.code === code); return item ? language === "et" ? item.labelEt : item.labelEn : code;};
   const children = tree.childrenByParent.get(category) ?? [];
   const rememberCard = (event: MouseEvent<HTMLAnchorElement>, serviceId: string) => {
@@ -51,7 +53,7 @@ export default function V2ServicesPage() {
         <p className="mt-2 text-neutral-600">{t("emptyPublicHelp")}</p><button type="button" className="mt-4 min-h-11 rounded-full border px-5 font-bold" onClick={clear}>{t("clearFilters")}</button></div> : null}
       {results.firstOffset > 0 ? <div className="mb-5"><button type="button" disabled={results.loading}
         onClick={() => void results.loadPrevious()} className="min-h-12 rounded-full border border-teal-300 bg-white px-6 py-3 font-bold disabled:opacity-50">{t("earlierResults")}</button></div> : null}
-      <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div ref={grid} className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {results.page?.items.map(service => <ServiceDiscoveryCard key={service.id} service={service}
           categoryLabel={[categoryLabel(service.category), categoryLabel(service.subcategory)].filter(Boolean).join(" › ")} onRemember={rememberCard} />)}
       </div>

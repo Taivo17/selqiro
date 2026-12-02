@@ -9,6 +9,9 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 }).outputText, filename);
 const {ListingCreateDrafts} = require('../../src/features/listing-create/model/listingCreateDrafts.ts');
 const {OrdinaryPublicationSession} = require('../../src/features/listing-create/model/ordinaryPublicationSession.ts');
+const {useOrdinaryListingCurrency} = require('../../src/features/listing-create/model/useOrdinaryListingCurrency.ts');
+const React = require('react');
+const {renderToStaticMarkup} = require('react-dom/server');
 const {bindOrdinaryPublicationJournal, publicationImageJournal} = require('../../src/features/listing-create/model/ordinaryPublicationJournal.ts');
 const {selectOfferLocation, clearOfferLocation} = require('../../src/entities/location/model/offerLocation.ts');
 const {bindPrepareListingWithLocationCommand, isListingLocationExpiryResponse} = require('../../src/entities/listing/model/listingOfferLocationCommand.ts');
@@ -65,6 +68,16 @@ function harness(options = {}) {
   };
   h.session = () => new OrdinaryPublicationSession(h.deps);
   return h;
+}
+function currencyChoice(entry, session) {
+  let choose;
+  function CurrencyControl() {
+    choose = useOrdinaryListingCurrency(entry, {contextReady: true, canAct: () => true, ownsForm: () => true,
+      view: session.view, session: {current: session}}, true);
+    return null;
+  }
+  renderToStaticMarkup(React.createElement(CurrencyControl));
+  return choose;
 }
 
 test('one profile default is copied into an ordinary draft; later profile changes cannot move it', () => {
@@ -183,6 +196,57 @@ test('definite server expiry retires only v2 preparation; explicit new selection
   await restored.start(input('Tartu'), [], undefined, command(selection('Tartu')));
   assert.equal(restored.view.phase, 'published'); assert.notEqual(h.journal.requestKey, firstKey);
   assert.equal(Object.hasOwn(h.journal, 'prepareRejected'), false);
+});
+test('known location rejection permits a new currency choice only for the exact submitted request', async () => {
+  let reject = true;
+  const h = harness({request: action => {if (action === 'prepare-with-location' && reject) {reject = false; throw Error('offer_location_expired');}}});
+  const entry = cache().forActor(actor(A)), session = h.session();
+  entry.change(0, 'ordinaryFields', fields => ({...fields, currencyInput: 'EUR', amountInput: '12'}));
+  const listing = {...input(), price: {kind: 'fixed', amount: '12', currency: 'EUR'}};
+  await session.start(listing, [], entry.captureSubmission(), command(selection()));
+  assert.equal(session.view.phase, 'editing');
+  const journal = copy(h.journal), key = entry.getSnapshot().submittedRequestKey;
+  assert.equal(session.rejectedLocationRequestKey(), key);
+  assert.equal(entry.chooseOrdinaryCurrency(0, 'USD'), false);
+  assert.equal(entry.chooseOrdinaryCurrency(0, 'USD', B), false);
+  currencyChoice(entry, session)('USD');
+  assert.equal(entry.getSnapshot().value.ordinaryFields.currencyInput, 'USD');
+  assert.equal(entry.getSnapshot().submittedRequestKey, key, 'manual choice retains submission evidence');
+  assert.deepEqual(h.journal, journal, 'manual choice never clears or replaces the journal');
+  assert.equal(h.calls[0].body.listing.price.currency, 'EUR', 'the rejected captured command stays immutable');
+  const newer = cache().forActor(actor(A)); newer.captureSubmission()(B);
+  currencyChoice(newer, session)('JPY');
+  assert.equal(newer.getSnapshot().value.ordinaryFields.currencyInput, '', 'an older rejection cannot unlock another request');
+  await session.start({...listing, price: {...listing.price, currency: 'USD'}}, [], entry.captureSubmission(), command(selection('Tartu')));
+  assert.equal(session.view.phase, 'published'); assert.notEqual(h.journal.requestKey, key);
+  assert.equal(h.pending.payload.price.currency, 'USD');
+});
+test('busy and unknown preparation keep currency blocked even through an older editing callback', async () => {
+  const pending = deferred();
+  const h = harness({request: async action => {
+    if (action === 'prepare-with-location') {await pending.promise; throw Error('outcome_unknown');}
+  }}), session = h.session(), entry = cache().forActor(actor(A));
+  entry.change(0, 'ordinaryFields', fields => ({...fields, currencyInput: 'EUR'}));
+  const choose = currencyChoice(entry, session);
+  const work = session.start(input(), [], entry.captureSubmission(), command(selection()));
+  assert.equal(session.view.phase, 'busy'); assert.equal(session.rejectedLocationRequestKey(), null);
+  choose('USD'); assert.equal(entry.getSnapshot().value.ordinaryFields.currencyInput, 'EUR');
+  pending.resolve(); await work;
+  assert.equal(session.view.phase, 'unknown'); assert.equal(session.rejectedLocationRequestKey(), null);
+  choose('JPY'); currencyChoice(entry, session)('USD');
+  assert.equal(entry.getSnapshot().value.ordinaryFields.currencyInput, 'EUR');
+  assert.equal(Object.hasOwn(h.journal, 'prepareRejected'), false);
+});
+test('currency recovery rejects malformed journal evidence and an invalidated session', () => {
+  const h = harness(), session = h.session();
+  const journal = {version: 2, requestKey: ATTEMPT, dispatched: [], locationCommand: command(selection()),
+    prepareRejected: 'offer_location_expired'};
+  h.journal = copy(journal); assert.equal(session.rejectedLocationRequestKey(), ATTEMPT);
+  for (const invalid of [{...journal, dispatched: [A]}, {...journal, prepareRejected: 'outcome_unknown'},
+    {...journal, unexpected: true}, {...journal, requestKey: 'invalid'}]) {
+    h.journal = invalid; assert.equal(session.rejectedLocationRequestKey(), null);
+  }
+  h.journal = copy(journal); session.invalidate(); assert.equal(session.rejectedLocationRequestKey(), null);
 });
 test('expiry classification rejects uncertain/malformed replies and v1 never gains a location field', () => {
   assert(isListingLocationExpiryResponse({error: 'offer_location', code: 'offer_location_expired', prepared: false}));

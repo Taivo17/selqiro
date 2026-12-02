@@ -1,0 +1,260 @@
+{
+  "format": "selqiro-listing-details-dependencies-v1",
+  "columns": [
+    {
+      "acl": null,
+      "name": "category",
+      "type": "text",
+      "default": "'general'::text",
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "details",
+      "type": "jsonb",
+      "default": "'{}'::jsonb",
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "engine",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "manufacturer",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "oem_number",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "part_number",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "search_text",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "subcategory",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "updated_by_user_id",
+      "type": "uuid",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "vehicle_brand",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "vehicle_model",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    {
+      "acl": null,
+      "name": "vehicle_year",
+      "type": "text",
+      "default": null,
+      "present": true,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    }
+  ],
+  "functions": [
+    {
+      "kind": "f",
+      "name": "public.listing_basics_search_text_v1(public.listings)",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "result": "text",
+      "strict": false,
+      "definer": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": "p_row public.listings",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false
+        },
+        {
+          "role": "service_role",
+          "execute": false
+        }
+      ],
+      "leakproof": false,
+      "volatility": "i",
+      "body_sha256": "ee6646c84bfd7d40a40ca9f17747c598926eff02385fdc3eb8446c751ee07d17",
+      "definition_sha256": "485cc8d6f1dcde2d102900468824c9608a3cb20a4ecbc3cd24f6b3f406d9b8cf"
+    },
+    {
+      "kind": "f",
+      "name": "public.lock_my_listing_basics_v1(text,uuid,boolean)",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "result": "public.listings",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": "p_listing_id text, p_expected_identity_id uuid, p_for_update boolean",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false
+        },
+        {
+          "role": "service_role",
+          "execute": false
+        }
+      ],
+      "leakproof": false,
+      "volatility": "v",
+      "body_sha256": "3f60f7bed3ef662581a45bbc82e41617acae354d28abdfb5ceb8b46246c7a2b5",
+      "definition_sha256": "ed77e4a57f532ed767e93cf3f324b451e5029e4193118b5faca10358452c7158"
+    },
+    {
+      "kind": "f",
+      "name": "public.public_listing_detail_field_spec_v1(text[])",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "grants": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "result": "jsonb",
+      "strict": false,
+      "definer": false,
+      "language": "sql",
+      "parallel": "s",
+      "arguments": "p_path text[]",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false
+        },
+        {
+          "role": "service_role",
+          "execute": false
+        }
+      ],
+      "leakproof": false,
+      "volatility": "i",
+      "body_sha256": "487debd57adedd2c778eae2dd15427b96382caaec20e8a65e223d1db348c70b8",
+      "definition_sha256": "86c9111e0a33ad665e7142bba64ea825d12046f7865a3278c6c929211b29dbc9"
+    }
+  ],
+  "function_count": 3
+}

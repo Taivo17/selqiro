@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { searchPublicServices, SERVICE_SEARCH_PAGE_SIZE } from "../../../entities/service/api/getPublicService";
+import { readDiscoveryPage } from "../../../shared/discovery/readDiscoveryPage";
 import type { PublicServicePage, ServiceSearchInput } from "../../../entities/service/model/publicService";
 import { readPublicServiceWindow } from "./readPublicServiceWindow";
 
@@ -16,12 +17,12 @@ export function usePublicServiceSearch(input: ServiceSearchInput, options: {
   const targetOffset = Math.min(restoreOffset, offsetValue(options.targetOffset)), restorationKey = options.restorationKey ?? "";
   const inputKey = JSON.stringify(input), key = `${options.audience ?? "public"}|${inputKey}`;
   const version = useRef(0), abort = useRef<AbortController | null>(null), live = useRef(false);
-  const current = useRef<State>(empty(key));
+  const current = useRef<State>(empty(key)), failedPage = useRef<"previous" | "next" | null>(null);
   const [state, setState] = useState<State>(() => empty(key)), [retryNumber, setRetryNumber] = useState(0);
   const set = useCallback((value: State) => {current.current = value; setState(value);}, []);
   useEffect(() => {
     if (!enabled) return;
-    live.current = true;
+    live.current = true; failedPage.current = null;
     const ticket = ++version.current;
     abort.current?.abort(); const controller = new AbortController(); abort.current = controller;
     const isCurrent = () => live.current && ticket === version.current && !controller.signal.aborted;
@@ -30,10 +31,11 @@ export function usePublicServiceSearch(input: ServiceSearchInput, options: {
     set(empty(key));
     const timer = window.setTimeout(() => {void (async () => {
       try {
-        const result = await readPublicServiceWindow(JSON.parse(inputKey) as ServiceSearchInput,
-          restoreOffset, targetOffset, controller.signal, isCurrent);
+        const result = await readDiscoveryPage(() => readPublicServiceWindow(JSON.parse(inputKey) as ServiceSearchInput,
+          restoreOffset, targetOffset, controller.signal, isCurrent), controller.signal);
         if (isCurrent()) set({key, ...result, loading: false, error: false});
       } catch {if (isCurrent()) set({...empty(key), loading: false, error: true});}
+      finally {controller.abort();}
     })();}, 250);
     return () => {live.current = false; version.current += 1; controller.abort(); window.clearTimeout(timer);};
   }, [key, inputKey, retryNumber, set, enabled, restoreOffset, targetOffset, restorationKey]);
@@ -45,10 +47,13 @@ export function usePublicServiceSearch(input: ServiceSearchInput, options: {
       || (direction === "previous" ? before.firstOffset === 0 : !before.page.hasMore)) return;
     const ticket = ++version.current;
     abort.current?.abort(); const controller = new AbortController(); abort.current = controller;
+    failedPage.current = direction;
     set({...before, loading: true, error: false});
     try {
-      const page = await searchPublicServices(JSON.parse(inputKey) as ServiceSearchInput, offset, controller.signal);
+      const page = await readDiscoveryPage(() => searchPublicServices(JSON.parse(inputKey) as ServiceSearchInput, offset, controller.signal), controller.signal);
       if (!live.current || ticket !== version.current || controller.signal.aborted) return;
+      if (direction === "next" && page.nextOffset !== null && page.nextOffset <= offset) throw new Error("service_page_did_not_advance");
+      failedPage.current = null;
       const origins = new Map(before.origins), extra = page.items.filter(item => !origins.has(item.id));
       for (const item of extra) origins.set(item.id, offset);
       const items = direction === "previous" ? [...extra, ...before.page.items] : [...before.page.items, ...extra];
@@ -56,8 +61,9 @@ export function usePublicServiceSearch(input: ServiceSearchInput, options: {
       set({key, page: {...(direction === "previous" ? before.page : page), items}, origins,
         firstOffset: direction === "previous" ? offset : before.firstOffset, loading: false, error: false});
     } catch {if (live.current && ticket === version.current && !controller.signal.aborted) set({...before, loading: false, error: true});}
+    finally {controller.abort();}
   }, [key, inputKey, set, enabled]);
   const visible = enabled && state.key === key ? state : empty(key);
   return {...visible, serviceOffset: (id: string) => visible.origins.get(id) ?? visible.firstOffset,
-    loadMore: () => loadPage("next"), loadPrevious: () => loadPage("previous"), retry: () => setRetryNumber(value => value + 1)};
+    loadMore: () => loadPage("next"), loadPrevious: () => loadPage("previous"), retry: () => {if (current.current.page && failedPage.current) void loadPage(failedPage.current); else setRetryNumber(value => value + 1);}};
 }

@@ -1,0 +1,251 @@
+{
+  "format": "selqiro-listing-details-location-expected-v1",
+  "accepted_source_commit": "8ff620783c73a57d48eb9631282a2d00c140b605",
+  "baseline_sha256": "48d07f09b567cc5b3867632b7a2ce7c0c041e247772191ca7950c23c0342f018",
+  "release_sha256": "2d83829f138ed757420cb5623954815a05b6d700b2e5eb27ceb552fc24fb186e",
+  "contract_sha256": "82f7e40dbad2c7c706654cb7b571f9aedd31bbd1d197bd153a3a0eeb7d8ac255",
+  "baseline_facts": {
+    "accepted_offer_baseline": "d726340e836f76e51ef6675aee50e67eebce66cd829206e3efa40d5049dc4a49",
+    "accepted_offer_contract": "16825b9eb0f05f843608979221646d4350eb2f839dcd91f315fbd217021efcc4",
+    "listing_edit_dependencies": "18179a4cf7dc321403d70f1cd1eee444fa874268ea32a1f07f383f93f17b2f1d"
+  },
+  "new_catalog": {
+    "format": "selqiro-listing-details-catalog-v1",
+    "functions": [
+      {
+        "kind": "f",
+        "name": "offer_location_private.apply_listing_detail_changes_v1(public.listings,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "public.listings",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_row public.listings, p_changes jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "11e529becdba2b2c1121688cd657c3765c5a098e43531dd32a0e3e4abdcfdc59",
+        "definition_sha256": "ebb706bc971f749576fc0e1b26aab306c09d6a3f2fe0f6d160e2ab28d287b1e3"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.listing_details_snapshot_v1(public.listings)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_row public.listings",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "7e4d5c4b4b51d854bea1ed66f4c55155860fd8c4d7531beeeef50f8fc1197b23",
+        "definition_sha256": "6f4930337355aed491c318f098858ceebd0737270a389812559f523f732b3a43"
+      },
+      {
+        "kind": "f",
+        "name": "offer_location_private.lock_listing_details_v1(text,uuid,uuid,boolean)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "public.listings",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_listing_id text, p_identity uuid, p_actor uuid, p_write boolean",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "f9c07202ab3e15a14a055557037b8b8afc967b504465f5cfd90db72474082be2",
+        "definition_sha256": "36f36b61f0a6fa40de965246dbe71473f089a645e43c999a75b4dd9f4602d664"
+      },
+      {
+        "kind": "f",
+        "name": "public.get_my_listing_details_v1(text,uuid,uuid)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_listing_id text, p_expected_identity_id uuid, p_expected_actor_id uuid",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "2f168762515e38d890834fd2bae77d2e588c1350a22f0d691b9a3c0b279dad1b",
+        "definition_sha256": "333b42fa8aff99d9a899e0db7b5c7a08c076fd05f4b03be56e4a656e6c0d8a11"
+      },
+      {
+        "kind": "f",
+        "name": "public.save_my_listing_details_v1(text,uuid,uuid,uuid,text,jsonb,jsonb)",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog",
+          "lock_timeout=2s"
+        ],
+        "grants": [
+          {
+            "grantee": "authenticated",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantor": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": "p_listing_id text, p_expected_identity_id uuid, p_expected_actor_id uuid, p_request_key uuid, p_expected_baseline text, p_detail_changes jsonb, p_location_command jsonb",
+        "effective": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": true
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ],
+        "leakproof": false,
+        "volatility": "v",
+        "body_sha256": "28f70fd4317dd03dc2f0a77effd7769e0e4481723493f8e763989d11fd29e1ce",
+        "definition_sha256": "378b5d01bf4899be3d7905fd5344e199b9f25aceb0e78694d9bf1b4a616e529e"
+      }
+    ],
+    "function_count": 5
+  },
+  "sql_sha256": {
+    "changes.sql": "2d83829f138ed757420cb5623954815a05b6d700b2e5eb27ceb552fc24fb186e",
+    "baseline-query.sql": "453497f36a5c0102fe1471c2e41535b920cb14d7a43f932c9b11cab177981fa5",
+    "retained-offer-query.sql": "5ef7d255e9bcf7ccbeb0472f1f00a4645fae892f327d642f377e4fdabda6dd6f",
+    "dependency-query.sql": "b835d2777e8f284c92ab920c727d7c1782f4b8f70cacb9471f30ec41fe6c8736",
+    "new-catalog-query.sql": "787d90762c91924097ba58271fa210aac3dad3698e32e407e87375fb91c98cde",
+    "execution-prerequisite.sql": "91a013f8d3237ad56c1bc712634cef55cb1c24e3fbb6691e3b2cfcf24c952ef4",
+    "preflight.sql": "2ab275b70875c686211f789b1acf25b87d6948eed78b1919b389ce92d0c5b6ed",
+    "apply.sql": "73c582873f52167e509c6c8fced97a9913ea79ea80831004b2f3186e7ae5cc88",
+    "verify.sql": "7d371715334484d04d009b1f700e02d5a3ab4f8600e50ecaf5fbfdb8cacbb350",
+    "sql_contract.py": "cd94d93d31448b22d4c2c791253f4c911eed0e9777b0b5d90d29502d9ebb4a8a"
+  },
+  "accepted_source_sha256": {
+    "supabase/migrations/20260722173530_baseline_20260722.sql": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+    "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+    "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql": "d19bf23e0746e8e6ba6750f4c235135fbaa9cff3b3f184e05a87433c10eaad78"
+  },
+  "evidence_boundary": "Native PostgreSQL 17.6 catalog of exact retained declarations plus new additive functions. Hosted installation must verify all prerequisite and new-object hashes before publication. No existing function, table or user row is changed by the installation."
+}

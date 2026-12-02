@@ -19,14 +19,14 @@ const command=selection=>({expectedUserId:U,expectedIdentityId:I,requestKey:R,se
  policySnapshot:[{documentId:P,version:'1',contentHash:'a'.repeat(64),accepted:true}],location:{action:'select',selection}});
 const receipt={schema_version:1,content_type:'service',actor_user_id:U,identity_id:I,request_key:R,state:'prepared',attempt_id:A,
  service_id:S,edit_revision:'1',publication_event_id:null,slots:[]};
-function setup({existing=null,owner=null,writeFailure=null}={}){
+function setup({existing=null,owner=null,writeFailure=null,ownerFailures=[]}={}){
  const calls=[],fetcher=async(url,init)=>{
   const name=url.split('/').at(-1),args=JSON.parse(init.body);calls.push({name,args,authorization:new Headers(init.headers).get('authorization')});
   if(name==='assert_selqiro_disposable_v2')return Response.json({scope:'disposable-v2',run_id:RUN});
   if(name==='get_my_offer_location_binding_v1')return Response.json({found:existing!==null,location:existing});
   if(name==='prepare_profile_location_v1')return Response.json({selection_id:TICKET});
   if(name==='prepare_my_service_publication_with_location_v1')return writeFailure?Response.json(writeFailure,{status:400}):Response.json(receipt);
-  if(name==='get_my_service_publication_with_location_v1')return Response.json(owner);
+  if(name==='get_my_service_publication_with_location_v1')return ownerFailures.length?Response.json(ownerFailures.shift(),{status:500}):Response.json(owner);
   throw Error('Unexpected remote '+name);
  };
  const handle=createServicePublicationRequestHandler(config,{prepare:async()=>assert.fail('No images'),verify:async()=>assert.fail('No images')},fetcher);
@@ -82,4 +82,20 @@ test('typed service owner read accepts only the bound legacy snapshot and matchi
 test('ticket expiry at the SQL boundary is also a bounded expiry response without retry',async()=>{
  const f=setup({writeFailure:{code:'22023',message:'LOCATION_SELECTION_EXPIRED'}}),r=await f.request('prepare-with-location',command(proof()));
  assert.equal(r.status,409);assert.deepEqual(await r.json(),{error:'location_expired'});assert.equal(f.calls.filter(x=>x.name==='prepare_my_service_publication_with_location_v1').length,1);
+});
+test('a service owner read can recover after a short lock; two failures and actor refusals stop',async()=>{
+ const body={expectedUserId:U,expectedIdentityId:I,serviceId:S};
+ const lock={code:'55P03',message:'temporary lock'};
+ const wire={snapshot:null,location:null};
+ const recovered=setup({owner:wire,ownerFailures:[lock]}),response=await recovered.request('owner-read-with-location',body);
+ assert.equal(response.status,200);assert.deepEqual(await response.json(),wire);
+ const calls=recovered.calls.filter(x=>x.name==='get_my_service_publication_with_location_v1');assert.equal(calls.length,2);assert.deepEqual(calls[0],calls[1]);
+ const failed=setup({ownerFailures:[lock,lock]}),failure=await failed.request('owner-read-with-location',body);assert.equal(failure.status,503);
+ assert.equal(failed.calls.filter(x=>x.name==='get_my_service_publication_with_location_v1').length,2);
+ const denied=setup({ownerFailures:[{code:'42501',message:'actor changed'}]}),denial=await denied.request('owner-read-with-location',body);assert.equal(denial.status,403);
+ assert.equal(denied.calls.filter(x=>x.name==='get_my_service_publication_with_location_v1').length,1);
+});
+test('a locked service prepare is never automatically retried',async()=>{
+ const f=setup({writeFailure:{code:'55P03',message:'temporary lock'}}),r=await f.request('prepare-with-location',command(proof()));
+ assert.equal(r.status,503);assert.equal(f.calls.filter(x=>x.name==='prepare_my_service_publication_with_location_v1').length,1);
 });

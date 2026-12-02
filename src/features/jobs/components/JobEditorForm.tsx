@@ -51,7 +51,8 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
       {categories.error ? <div role="alert" className={jobPanel}><p>{t("loadError")}</p><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
       <JobFields form={form} change={(key,value) => {setForm(previous => changeJobFormField(previous,key,value)); setInvalid(false);}} categories={categories.items} disabled={!editable || categories.loading || categories.error}
         locationFields={<><OfferLocationFields kind="job" actor={session.getActor()} draft={location.draft} disabled={!editable} invalid={invalid} onChange={next => {location.change(next); setInvalid(false);}}/>
-          {location.defaultError ? <p role="status" className="mt-3 text-sm text-neutral-600">{t("locationDefaultError")}</p> : null}</>}/>
+          {location.defaultError ? <div className="mt-3 text-sm text-neutral-600"><p role="status">{t("locationDefaultError")}</p>
+            <button type="button" disabled={!editable} className={`${jobSecondary} mt-3`} onClick={location.retryDefault}>{t("locationDefaultRetry")}</button></div> : null}</>}/>
       <section className={jobPanel}>
         <h2 className="text-xl font-black">{t("policyHeading")}</h2>
         {policies.map(policy => <details key={`${policy.documentId}:${policy.contentHash}`} className="mt-4 rounded-2xl border border-neutral-200 p-4"><summary className="cursor-pointer font-bold">{policy.title}</summary><div className="mt-3 max-h-72 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-6">{policy.body}</div></details>)}

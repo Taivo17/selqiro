@@ -106,6 +106,25 @@ try {
   await page.waitForFunction(() => window.__jobLocationHook.snapshot.draft.placeQuery === "Tartu");
   assert.equal((await snapshot()).defaultError, false); record("Unavailable default still allows an explicit manual location");
 
+  await ready(); await page.evaluate(() => window.__jobLocationHook.reject("unavailable"));
+  await page.waitForFunction(() => window.__jobLocationHook.snapshot.defaultError);
+  await page.evaluate(() => window.__jobLocationHook.hook.retryDefault());
+  await page.waitForFunction(() => window.__jobLocationHook.requests.length === 3);
+  await page.evaluate(() => window.__jobLocationHook.resolve("Paide"));
+  await page.waitForFunction(() => window.__jobLocationHook.snapshot.draft.placeQuery === "Paide");
+  assert.equal((await snapshot()).defaultError, false);
+  record("An untouched failed default can be retried without reopening the JOB form");
+
+  await ready(); await page.evaluate(() => window.__jobLocationHook.reject("unavailable"));
+  await page.waitForFunction(() => window.__jobLocationHook.snapshot.defaultError);
+  await page.evaluate(() => {window.__jobLocationHook.staleRetry = window.__jobLocationHook.hook.retryDefault; window.__jobLocationHook.hook.retryDefault();});
+  await page.waitForFunction(() => window.__jobLocationHook.requests.length === 3);
+  await page.evaluate(() => {window.__jobLocationHook.manual("Tartu"); window.__jobLocationHook.staleRetry(); window.__jobLocationHook.resolve("Paide");});
+  await page.waitForFunction(() => window.__jobLocationHook.snapshot.draft.placeQuery === "Tartu");
+  assert.equal((await snapshot()).draft.selection.location.place_name, "Tartu");
+  assert.equal(await page.evaluate(() => window.__jobLocationHook.requests.length), 3);
+  record("Manual location beats a retried default and a stale retry callback");
+
   await ready("?form=1");
   await page.getByRole("button", {name: "Kontrolli profiili uuesti", exact: true}).waitFor();
   assert.equal(await page.getByRole("combobox", {name: "Riik", exact: true}).isDisabled(), true);

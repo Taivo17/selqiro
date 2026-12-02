@@ -113,6 +113,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
    expectedLocation:location,locationRecovery:'editing'}));return command;
  };
  return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,
+  get recoveryIsBeforeFields(){const nodes=walk(tree);return nodes.indexOf(componentNode(Action))<nodes.indexOf(componentNode(Fields));},
   get action(){return componentNode(Action);},get fields(){return componentNode(Fields);},get row(){return row;},
   get activity(){return componentNode(Activity);},get gallery(){return componentNode(Gallery);},get categories(){return componentNode(Categories);},
   async change(patch){assert.equal(componentNode(Fields).props.disabled,false);componentNode(Fields).props.onChange({...componentNode(Fields).props.form,...patch});await flush();},
@@ -149,7 +150,16 @@ test('foreign completion preserves unsaved text and blocks save until explicit r
 });
 test('unknown historical save cannot unlock fields until confirmed owner readback',async()=>{
  const h=harness({completed:true,failedRead:true});await h.flush();assert.equal(h.fields.props.disabled,true);assert.equal(h.action.props.view.phase,'unknown');assert.ok(h.storage.has(h.key));
+ assert.equal(h.action.props.view.message,'publishedReadUnavailable');assert.equal(h.recoveryIsBeforeFields,true);
  await h.recoverRead();assert.equal(h.fields.props.disabled,false);assert.equal(h.fields.props.form.title,'Verified latest title');assert.equal(h.storage.has(h.key),false);assert.equal(h.requests.some(r=>r.action==='publish'),false);h.close();
+});
+test('new service with a committed receipt and failed owner read explains recovery above fields and never publishes twice',async()=>{
+ const h=harness({create:true,failedRead:true});await h.flush();await h.change({title:'Created service',category:'vehicle_machinery'});await h.save();
+ assert.equal(h.row.status,'published');assert.equal(h.fields.props.disabled,true);assert.equal(h.action.props.view.message,'publishedReadUnavailable');
+ assert.equal(h.recoveryIsBeforeFields,true);assert.ok(h.storage.has(h.key));assert.deepEqual(h.routes,[]);
+ await h.save();assert.equal(h.requests.filter(r=>r.action==='publish').length,1);
+ await h.recoverRead();assert.deepEqual(h.routes,[`/v2/my-area/services/${S}/edit`]);
+ assert.equal(h.requests.filter(r=>r.action==='prepare-with-location').length,1);assert.equal(h.requests.filter(r=>r.action==='publish').length,1);h.close();
 });
 test('old unpublished service publishes using the same editor and then saves normally',async()=>{
  const h=harness({status:'draft'});await h.flush();assert.equal(h.action.props.publish,true);assert.equal(h.action.props.canSubmit,true);await h.save();assert.equal(h.row.status,'published');assert.equal(h.action.props.publish,false);

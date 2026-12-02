@@ -48,8 +48,14 @@ export function useJobEditor(scope: string) {
           binding.current = {key,session}; setBound(binding.current);
         }
         const session = binding.current!.session;
-        const [policies,job] = await Promise.all([getJobPolicies({userId: actor.expectedUserId,identityId: actor.expectedIdentityId},actor.signal),
-          !session.getSnapshot().job && session.getJobId() ? getOwnerJobWithLocation({userId: actor.expectedUserId,identityId: actor.expectedIdentityId},session.getJobId()!,actor.signal) : Promise.resolve(null)]);
+        // These authorized reads can acquire the same owner rows. Finish the
+        // policy read before opening an existing job, so initialization cannot
+        // compete with itself for the active identity's locks.
+        const pair = {userId: actor.expectedUserId, identityId: actor.expectedIdentityId};
+        const policies = await getJobPolicies(pair, actor.signal);
+        if (!stillCurrent()) return;
+        const job = !session.getSnapshot().job && session.getJobId()
+          ? await getOwnerJobWithLocation(pair, session.getJobId()!, actor.signal) : null;
         if (!stillCurrent()) return;
         if (job) session.adopt(job.job, job.location);
         permitted.current = true; setResource({key,identity,policies,loading: false,error: false});

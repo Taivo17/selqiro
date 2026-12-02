@@ -13,17 +13,19 @@ import { useRef, type MouseEvent } from "react";
 import type { PublicSearchCard } from "../../../entities/listing/model/publicSearchResponse";
 import { publicCategoryPath } from "../../../entities/listing/model/publicSearch";
 import { saveListingReturnContext } from "../../listing-navigation/model/listingReturnContext";
+import { saveSearchReturnWindow, type SearchReturnWindow } from "../model/searchReturnWindow";
 import { horsePriceDisplay } from "../../../entities/horse-offer/model/publicHorse";
 
-export default function SearchResultCard({item}: {item: PublicSearchCard}) {
+export default function SearchResultCard({item, returnWindow}: {item: PublicSearchCard; returnWindow?: SearchReturnWindow}) {
   const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
 
   const ref = useRef<HTMLElement>(null);
   function remember(event: MouseEvent<HTMLAnchorElement>) {
     if (item.contentType === "horse_offer") return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-    saveListingReturnContext({source: "products", listingId: item.id,
+    const context = saveListingReturnContext({source: "products", listingId: item.id,
       cardViewportTop: ref.current?.getBoundingClientRect().top || 0});
+    if (returnWindow) saveSearchReturnWindow(context, returnWindow);
   }
   const category = publicCategoryPath({category: item.category || "", subcategory: item.subcategory || "",
     detailCategory: item.detailCategory || ""}, uiLanguage);

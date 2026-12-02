@@ -1,17 +1,22 @@
 import { PRIVATE_UPLOAD, PrivateUploadError, uploadFail } from "../model/privatePublicationUpload";
 export type UploadFetch = (url: string, init: RequestInit) => Promise<Response>;
+/** A complete owner detail projection can exceed the normal 64 KiB receipt. */
+export const LISTING_DETAILS_RESPONSE_BYTES = 512 * 1024;
 /** Bounded response/deadline, no retries and no remote error text in exceptions.
  * Aborting local I/O is NOT proof of rollback, missing object or revoked capability. */
 export async function privateUploadHttp(fetcher: UploadFetch, url: string, init: RequestInit, options: {
   signal?: AbortSignal; timeoutMs?: number; responseBytes?: number;
+  responseProfile?: "listing-details";
   /** Explicit structured-error opt-in. The caller must allowlist safe fields;
    * the same byte/deadline/JSON limits apply and errors never become exceptions. */
   readErrorStatuses?: readonly number[];
 } = {}): Promise<{ status: number; json: unknown }> {
   const timeoutMs = options.timeoutMs ?? PRIVATE_UPLOAD.rpcTimeoutMs;
   const max = options.responseBytes ?? PRIVATE_UPLOAD.maxResponseBytes;
+  const ceiling = options.responseProfile === "listing-details" ? LISTING_DETAILS_RESPONSE_BYTES : 65536;
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > PRIVATE_UPLOAD.uploadTimeoutMs ||
-      !Number.isSafeInteger(max) || max < 1 || max > 65536) return uploadFail("configuration");
+      !Number.isSafeInteger(max) || max < 1 || max > ceiling ||
+      options.responseProfile !== undefined && options.responseProfile !== "listing-details") return uploadFail("configuration");
   if (options.readErrorStatuses !== undefined && (!Array.isArray(options.readErrorStatuses)
       || options.readErrorStatuses.length > 8 || options.readErrorStatuses.some(status =>
         !Number.isInteger(status) || status < 400 || status > 599))) return uploadFail("configuration");

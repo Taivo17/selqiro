@@ -5,6 +5,7 @@ import { parseJobCategories, parseJobCursor, parseJobMutation, parseJobPage, par
 import { JobError, type JobActor, type JobIntent, type JobSearch, type OwnerJobCursor, type OwnerJobPage, type PublicJobCursor, type PublicJobPage, type ProfileJobPage } from "../model/types";
 import { hasJobLocation, parseJobLocationReceipt, parseOwnerJobWithLocation } from "../model/jobLocation";
 import { writeJobWithLocation } from "./jobLocationClient";
+import { waitForReadRetry } from "../../../shared/async/waitForReadRetry";
 
 function failure(error: unknown): JobError {
   const detail = error as {code?: string;message?: string} | null, code = detail?.code;
@@ -36,7 +37,7 @@ function abortedRequest(error: unknown, status?: number): boolean {
   return detail?.name === "AbortError" || detail?.code === "ABORT_ERR"
     || status === 0 && !!detail?.message?.startsWith("AbortError:");
 }
-async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: (value: unknown) => OwnerJobPage): Promise<unknown> {
+async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: (value: unknown) => unknown): Promise<unknown> {
   if (signal.aborted) throw new JobError("forbidden");
   let timedOut = false;
   const controller = new AbortController(), abort = () => controller.abort();
@@ -68,15 +69,29 @@ const actorArgs = (actor: JobActor) => {
   if (!jobUuid(actor.userId) || !jobUuid(actor.identityId)) throw new JobError("forbidden");
   return {p_expected_user_id: actor.userId, p_expected_identity_id: actor.identityId};
 };
+/** Editor initialization has the same transient read boundary as My Jobs. Both
+ * attempts retain one actor and validate the envelope before accepting it. */
+async function editorRead<T>(name: string, args: object, signal: AbortSignal, parse: (value: unknown) => T): Promise<T> {
+  const read = () => rpc(name, args, signal, parse) as Promise<T>;
+  try {return await read();}
+  catch (error) {
+    if (signal.aborted || !isRetryableOwnerJobReadError(error)) throw error;
+    await waitForReadRetry(signal);
+    return read();
+  }
+}
 export async function getJobCategories(signal: AbortSignal) {return parseJobCategories(await rpc("get_job_categories_v1", {}, signal));}
-export async function getJobPolicies(actor: JobActor, signal: AbortSignal) {return parseJobPolicies(await rpc("get_my_job_policies_v1", actorArgs(actor), signal), actor);}
+export async function getJobPolicies(actor: JobActor, signal: AbortSignal) {
+  return editorRead("get_my_job_policies_v1", actorArgs(actor), signal, value => parseJobPolicies(value, actor));
+}
 export async function getOwnerJob(actor: JobActor, jobId: string, signal: AbortSignal) {
   if (!jobUuid(jobId)) throw new JobError("invalid");
   return parseOwnerJob(await rpc("get_my_job_v1", {...actorArgs(actor), p_job_id: jobId}, signal), actor, jobId);
 }
 export async function getOwnerJobWithLocation(actor: JobActor, jobId: string, signal: AbortSignal) {
   if (!jobUuid(jobId)) throw new JobError("invalid");
-  return parseOwnerJobWithLocation(await rpc("get_my_job_with_location_v2", {...actorArgs(actor), p_job_id: jobId}, signal), actor, jobId);
+  return editorRead("get_my_job_with_location_v2", {...actorArgs(actor), p_job_id: jobId}, signal,
+    value => parseOwnerJobWithLocation(value, actor, jobId));
 }
 export async function getOwnerJobs(actor: JobActor, cursor: OwnerJobCursor | null, signal: AbortSignal, limit = 24): Promise<OwnerJobPage> {
   parseJobCursor(cursor, true);

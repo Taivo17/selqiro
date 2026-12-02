@@ -163,9 +163,9 @@ scenario('service restoration stops after an aborted or stale first page without
   for (const cancel of ['abort', 'generation']) {
     const controller = new AbortController(), pending = F.deferred(), f = fixture(() => pending.promise, remember);
     let current = true;
-    const reading = f.window(searchInput(), 24, 24, controller.signal, () => current);
+    const reading = f.window(searchInput(), 30, 30, controller.signal, () => current);
     await F.tick(); if (cancel === 'abort') controller.abort(); else current = false;
-    pending.resolve({data: searchPage(Array.from({length: 24}, (_, index) => F.uniqueService(index)), {total: 48}), error: null});
+    pending.resolve({data: searchPage(Array.from({length: 30}, (_, index) => F.uniqueService(index)), {total: 60, limit: 30}), error: null});
     await assert.rejects(reading, /^Error: service_search_cancelled$/); assert.equal(f.calls.length, 1);
   }
 });

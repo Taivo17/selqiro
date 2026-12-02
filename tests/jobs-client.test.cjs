@@ -192,7 +192,7 @@ scenario('job discovery exposes an honest empty state, enabled navigation and En
   for(const lang of ['en','et','fr']) {
     const l=load({'src/shared/i18n/V2LanguageProvider.tsx':language(lang),[feature+'model/useJobCategories.ts']:{useJobCategories:()=>({items:[],loading:false,error:false,reload(){}})},
       [feature+'model/useJobSearchUrl.ts']:{useJobSearchUrl:()=>({search:EMPTY_JOB_SEARCH,change(){}})},
-      [feature+'model/usePublicJobs.ts']:{usePublicJobs:()=>({page:{items:[],has_more:false},loading:false,error:false,canPrevious:false,reset(){},reload(){},next(){},previous(){}})}});
+      [feature+'model/useJobDiscovery.ts']:{useJobDiscovery:()=>({page:{items:[],has_more:false},loading:false,loadingMore:false,error:false,reload(){},retry(){},loadMore(){}})}});
     const html=renderToStaticMarkup(React.createElement(l(feature+'components/JobDiscoveryPage.tsx').default));
     assert.match(html,/href="\/v2\/jobs" aria-current="page"/);assert.match(html,/href="\/v2\/my-area\/jobs\/new"/);
     assert.match(html,lang==='et'?/Tööpakkumisi veel pole\./:/There are no job opportunities yet\./);
@@ -223,7 +223,7 @@ scenario('filtered empty state includes a direct clear action and its form is re
   const selected={...EMPTY_JOB_SEARCH,query:'Mechanic',countryCode:'FI',workplaceType:'remote'};
   const l=load({'src/shared/i18n/V2LanguageProvider.tsx':language('en'),[feature+'model/useJobCategories.ts']:{useJobCategories:()=>({items:[],loading:false,error:false,reload(){}})},
     [feature+'model/useJobSearchUrl.ts']:{useJobSearchUrl:()=>({search:selected,change(){}})},
-    [feature+'model/usePublicJobs.ts']:{usePublicJobs:()=>({page:{items:[],has_more:false},loading:false,error:false,canPrevious:false,reset(){},reload(){},next(){},previous(){}})}});
+    [feature+'model/useJobDiscovery.ts']:{useJobDiscovery:()=>({page:{items:[],has_more:false},loading:false,loadingMore:false,error:false,reload(){},retry(){},loadMore(){}})}});
   const html=renderToStaticMarkup(React.createElement(l(feature+'components/JobDiscoveryPage.tsx').default));
   assert.match(html,/value="Mechanic"/);assert.match(html,/value="FI" selected=""/);assert.match(html,/value="remote" selected=""/);
   assert.match(html,/<\/form>.*No jobs match this search\..*<button[^>]*>Clear filters<\/button>/s);

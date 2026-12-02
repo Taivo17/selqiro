@@ -14,6 +14,7 @@ type Context = {actor: PublicationActor | null; serviceId: string | null; active
 export function useServiceOfferLocation({actor, serviceId, active, canAct, retry, snapshot, session, view}: Context) {
   const [draft, setDraft] = useState<OfferLocationDraft>(newOfferLocationDraft);
   const recovered = useRef<string | null>(null);
+  const manuallyChosen = useRef(false);
   const [contextFailure, setContextFailure] = useState(false);
   const [defaultUnavailable, setDefaultUnavailable] = useState(false);
   const userId = actor?.userId, identityId = actor?.identityId;
@@ -62,9 +63,14 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
     return () => {live = false; controller.abort();};
   }, [serviceId, userId, identityId, active, session, view.phase, view.intent, draft.initialized, contextFailure, canAct]);
   const change = (next: OfferLocationDraft) => {
-    if (active && canAct() && !contextFailure) {setDraft(next); setDefaultUnavailable(false);}
+    if (active && canAct() && !contextFailure) {manuallyChosen.current = true; setDraft(next); setDefaultUnavailable(false);}
   };
   const retryContext = () => {if (contextFailure) {setContextFailure(false); retry?.();}};
+  const retryDefault = () => {
+    if (!defaultUnavailable || manuallyChosen.current || serviceId || !active || !canAct()
+      || contextFailure || view.phase !== "editing" || view.intent) return;
+    setDefaultUnavailable(false); setDraft(newOfferLocationDraft());
+  };
   return {draft, change, dirty: offerLocationDirty(draft), valid: !contextFailure && validOfferLocationDraft(draft),
-    defaultUnavailable, contextFailure, retryContext};
+    defaultUnavailable, contextFailure, retryContext, retryDefault};
 }

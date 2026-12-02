@@ -3,6 +3,7 @@ import { HorseDraftSession, type HorseDraftSessionApi } from "./horseDraftSessio
 import { createListingCreateDraft, type ListingCreateDraft } from "./listingCreateDraft";
 import { prefillOfferLocation, restoredOfferLocationDraft, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
 import type { LocationSuggestion } from "../../../entities/location/model/location";
+import { getListingCurrency } from "../../../shared/currency/listingCurrencies.generated";
 
 type Snapshot = Readonly<{ value: ListingCreateDraft; generation: number; submittedRequestKey: string | null }>;
 
@@ -11,6 +12,7 @@ export class ListingCreateDraftEntry {
   private listeners = new Set<() => void>();
   private closed = false;
   private submittedValue: ListingCreateDraft | null = null;
+  private currencyInitialized = false;
   readonly horseSession: HorseDraftSession;
   constructor(readonly actor: PublicationActor, api: HorseDraftSessionApi) {
     this.horseSession = new HorseDraftSession(actor.userId, api, actor.identityId);
@@ -30,10 +32,33 @@ export class ListingCreateDraftEntry {
     let ordinaryLocation = current.ordinaryLocation;
     if (key === "ordinaryFields") {
       const fields = next as ListingCreateDraft["ordinaryFields"];
+      if (fields.currencyInput !== current.ordinaryFields.currencyInput || fields.priceKind !== current.ordinaryFields.priceKind)
+        this.currencyInitialized = true;
       if (fields.country !== current.ordinaryFields.country || fields.city !== current.ordinaryFields.city)
         ordinaryLocation = restoredOfferLocationDraft(null, {country: fields.country, city: fields.city});
     }
     this.set({ ...this.snapshot, value: { ...current, ordinaryLocation, [key]: next } });
+  }
+  prefillOrdinaryCurrency(generation: number, currency: string) {
+    if (this.closed || generation !== this.snapshot.generation || this.currencyInitialized) return;
+    this.currencyInitialized = true;
+    const current = this.snapshot.value;
+    if (this.snapshot.submittedRequestKey || current.ordinaryFields.currencyInput
+      || current.ordinaryFields.priceKind !== "fixed" || !getListingCurrency(currency)) return;
+    this.set({...this.snapshot, value: {...current,
+      ordinaryFields: {...current.ordinaryFields, currencyInput: currency}}});
+  }
+  /** Only the owning session's verified rejection may unlock its exact submitted draft. */
+  chooseOrdinaryCurrency(generation: number, currency: string, rejectedRequestKey: string | null = null): boolean {
+    if (this.closed || generation !== this.snapshot.generation
+      || (this.snapshot.submittedRequestKey !== null && this.snapshot.submittedRequestKey !== rejectedRequestKey)
+      || this.snapshot.value.ordinaryFields.priceKind !== "fixed"
+      || (currency !== "" && !getListingCurrency(currency))) return false;
+    this.currencyInitialized = true;
+    const current = this.snapshot.value;
+    this.set({...this.snapshot, value: {...current,
+      ordinaryFields: {...current.ordinaryFields, currencyInput: currency}}});
+    return true;
   }
   changeOrdinaryLocation(generation: number, location: OfferLocationDraft) {
     if (this.closed || generation !== this.snapshot.generation) return;
@@ -69,6 +94,7 @@ export class ListingCreateDraftEntry {
     const ordinary = this.snapshot.value.contentType === "listing" && this.snapshot.value === this.submittedValue;
     this.submittedValue = null;
     const fresh = createListingCreateDraft();
+    if (ordinary) this.currencyInitialized = false;
     this.set({ ...this.snapshot, submittedRequestKey: null, generation: this.snapshot.generation + 1,
       value: ordinary ? { ...this.snapshot.value, title: fresh.title, description: fresh.description,
         files: fresh.files, ordinaryFields: fresh.ordinaryFields, ordinaryLocation: fresh.ordinaryLocation } : this.snapshot.value });
@@ -79,6 +105,7 @@ export class ListingCreateDraftEntry {
     const owned = this.snapshot.value.contentType === "horse_offer" && this.snapshot.value === this.submittedValue;
     this.submittedValue = null;
     const fresh = createListingCreateDraft();
+    if (published && owned) this.currencyInitialized = false;
     this.set({...this.snapshot, submittedRequestKey: null, generation: this.snapshot.generation + 1,
       value: published && owned ? {...fresh, contentType: "horse_offer", horseOfferType: this.snapshot.value.horseOfferType} : this.snapshot.value});
     return true;

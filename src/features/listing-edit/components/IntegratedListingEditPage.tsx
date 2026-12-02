@@ -16,6 +16,7 @@ import ManagedListingImagePicker from "./ManagedListingImagePicker";
 import ManagedListingPhotoAdd from "./ManagedListingPhotoAdd";
 import RetiredListingImageCleanup from "./RetiredListingImageCleanup";
 import ManagedListingStoreCategoryCard from "./ManagedListingStoreCategoryCard";
+import ManagedListingDetailsCard from "./ManagedListingDetailsCard";
 
 function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; listingId: string; blocked: boolean}) {
   const { language, t } = useV2Translation(listingEditMessages);
@@ -105,6 +106,8 @@ export default function IntegratedListingEditPage({listingId}: {listingId: strin
     {owner.loading ? <p role="status">{t("checkingListing")}</p> : null}
     {owner.receipt?.state === "published" && owner.actor ? <>
       <BoundEditor key={`${owner.actor.userId}:${owner.actor.identityId}:${listingId}`} actor={owner.actor} listingId={listingId} blocked={blocked} />
+      <ManagedListingDetailsCard key={`details:${owner.actor.userId}:${owner.actor.identityId}:${listingId}`}
+        actor={owner.actor} listingId={listingId} blocked={blocked} />
       <ManagedListingImagePicker actor={owner.actor} gallery={owner.gallery} fallbackImages={owner.images}
         preloadingImage={owner.preloadingImage}
         blocked={blocked} error={owner.imageError} message={owner.imageMessage} busyOrdinal={owner.primaryBusyOrdinal}

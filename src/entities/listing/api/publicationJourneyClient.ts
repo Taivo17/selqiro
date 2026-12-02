@@ -1,6 +1,6 @@
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
-import { privateUploadHttp } from "./privateUploadHttp";
+import { LISTING_DETAILS_RESPONSE_BYTES, privateUploadHttp } from "./privateUploadHttp";
 import type { PublicationActor } from "../model/publicationJourney";
 import { isPublicationCapacityError } from "../model/publicationCapacity";
 import {measurePhotoTask, type PhotoPerformanceStage} from "../model/photoPerformance";
@@ -27,6 +27,8 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
   const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: 120000, responseBytes: 65536,
+    ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
+      ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
     ...(action.startsWith("owner-") || action === "prepare-with-location" ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());

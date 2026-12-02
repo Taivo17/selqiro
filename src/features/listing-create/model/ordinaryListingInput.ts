@@ -1,6 +1,7 @@
 import { normalizeListingEditableBasics } from "../../../entities/listing/model/listingEditCommand";
 import { normalizeListingPriceForm } from "../../../entities/listing/model/listingPriceInput";
 import type { ListingCreationInput } from "../../../entities/listing/model/listingCreationInput";
+import { LISTING_ATTRIBUTE_KEYS, listingDetailMaxLength } from "../../../entities/listing/model/listingDetailFields";
 import { ordinaryCategoryIsComplete, ordinaryDetailFields, type OrdinaryListingFieldState } from "./ordinaryListingFields";
 
 export class OrdinaryListingInputError extends Error {
@@ -16,10 +17,10 @@ function text(value: unknown, limit: number): value is string {
     const n = ch.codePointAt(0)!; return n < 0xd800 || n > 0xdfff;
   });
 }
-const ATTRIBUTES = ["manufacturer", "part_number", "oem_number", "vehicle_brand", "vehicle_model", "vehicle_year", "engine"] as const;
+const ATTRIBUTES = LISTING_ATTRIBUTE_KEYS;
 const ATTR_SET: ReadonlySet<string> = new Set(ATTRIBUTES);
 export function ordinaryDetailMaxLength(key: string): number {
-  return key === "vehicle_year" ? 20 : ATTR_SET.has(key) ? 160 : 1000;
+  return listingDetailMaxLength(key);
 }
 /** PostgreSQL jsonb text includes spaces between object/array members and after colons.
  * Only this bounded strings/nulls/arrays/objects input is accepted; no Number(amount). */

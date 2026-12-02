@@ -16,6 +16,7 @@ import { bindServicePrepareWithLocation, bindServiceOwnerLocationEnvelope } from
 import { prepareOfferLocationCommand } from "../offer-location/selection";
 import { LocationError } from "../profile-location/errors";
 import { parseOfferLocationCommand } from "../../entities/location/model/offerLocation";
+import { waitForReadRetry } from "../../shared/async/waitForReadRetry";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "owner-read", "image-prepare", "image-verify",
   "owner-list", "owner-set-status", "prepare-with-location", "owner-read-with-location", ...serviceValidityActions]);
@@ -215,6 +216,14 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       if (!bound) throw new Error("input");
       const callBound = () => timePublicationStage(timing.record, "owner_rpc", () => rpc(bound.name, bound.args));
       let call = await callBound();
+      // The confirmed owner read may briefly wait behind publication cleanup.
+      // Retry only this explicit database lock timeout, never a write, refused
+      // actor, malformed response or a different command.
+      if (["owner-read", "owner-read-with-location"].includes(action) && call.status !== 200
+        && call.json && typeof call.json === "object" && "code" in call.json && call.json.code === "55P03") {
+        await waitForReadRetry(request.signal);
+        call = await callBound();
+      }
       if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && completeSources && isPublicationCapacityError(call.json)
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.

@@ -9,7 +9,8 @@ import { restoreJobLocationDraft } from "./jobLocationDraft";
 export function useJobOfferLocation(session: JobSession, view: JobSessionView, enabled: boolean) {
   const [draft, setDraft] = useState<OfferLocationDraft>(newOfferLocationDraft), [defaultError, setDefaultError] = useState(false);
   const [contextError, setContextError] = useState(false);
-  const initialized = useRef(false), completed = useRef(view.completion), contextBlocked = useRef(false);
+  const [retryNumber, setRetryNumber] = useState(0);
+  const initialized = useRef(false), completed = useRef(view.completion), contextBlocked = useRef(false), manuallyChosen = useRef(false);
   useEffect(() => {
     if (!enabled) {
       // An actor/policy recheck must finish before this refused context can retry.
@@ -31,7 +32,7 @@ export function useJobOfferLocation(session: JobSession, view: JobSessionView, e
         if (offerLocationContextFailure(error)) {
           contextBlocked.current = true; setContextError(true); setDefaultError(false);
         } else {
-          setDraft(previous => prefillOfferLocation(previous, null)); setDefaultError(true); setContextError(false);
+          setDraft(previous => prefillOfferLocation(previous, null)); setDefaultError(!manuallyChosen.current); setContextError(false);
         }
       });
       // Initialization commits only on completion or a manual choice. React's
@@ -42,9 +43,14 @@ export function useJobOfferLocation(session: JobSession, view: JobSessionView, e
       setDraft(restoreJobLocationDraft(view.location ?? null, view.job?.content, first ? view.pending : null));
       setDefaultError(false); setContextError(false);
     }
-  }, [enabled, session, view.completion, view.job, view.location, view.pending]);
-  return {draft, defaultError, contextError, change: (next: OfferLocationDraft) => {
+  }, [enabled, session, view.completion, view.job, view.location, view.pending, retryNumber]);
+  const retryDefault = () => {
+    if (!enabled || !defaultError || manuallyChosen.current || contextBlocked.current || contextError
+      || view.phase !== "editing" || !session.canPrefillLocation()) return;
+    initialized.current = false; setDraft(newOfferLocationDraft()); setDefaultError(false); setRetryNumber(value => value + 1);
+  };
+  return {draft, defaultError, contextError, retryDefault, change: (next: OfferLocationDraft) => {
     if (!enabled || contextBlocked.current || contextError) return;
-    initialized.current = true; setDraft(next); setDefaultError(false);
+    manuallyChosen.current = true; initialized.current = true; setDraft(next); setDefaultError(false);
   }};
 }

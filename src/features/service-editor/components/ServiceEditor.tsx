@@ -127,25 +127,30 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
   const publish = !serviceId || context.snapshot?.service.status === "draft";
   const view = phase === "editing" && dirty && ["changesSaved", "changedAfterSave", "published"].includes(publication.view.message)
     ? {...publication.view, message: ""} : publication.view;
+  const publicationActions = <ServicePublicationActions key={publication.view.intent?.requestKey ?? "form"}
+    session={session} view={view} ready={context.ready} publish={publish} error={error}
+    canSubmit={editable && offerLocation.valid && !recoveryPhotos && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit} />;
   return <div className="mx-auto min-w-0 max-w-5xl space-y-6 pb-8" data-service-editor-id={serviceId ?? "create"} data-service-editor-mode={editable ? "editing" : "read-only"}>
     <header><Link href="/v2/my-area#my-area-services" onClick={leave} className="inline-flex min-h-11 items-center font-bold underline">{t("myArea")}</Link>
       <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{t(serviceId ? "editService" : "addService")}</h1>
       <p className="mt-3 leading-7 text-neutral-600">{t(serviceId ? "editHelp" : "createHelp")}</p></header>
     {!context.active || serviceId && !context.snapshot ? <section className="rounded-3xl border border-teal-200 bg-white p-6"><p role={context.error ? "alert" : "status"}>{t(context.error && context.error in serviceEditorMessages.en ? context.error as ServiceMessageKey : "loading")}</p>
       {context.error ? <button type="button" className={`${button} mt-4`} onClick={context.retry}>{t("retry")}</button> : null}</section> : <>
+      {phase !== "editing" ? publicationActions : null}
       {offerLocation.contextFailure ? <section role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
         <p>{t("locationContextFailure")}</p><button type="button" className={`${button} mt-3`} onClick={offerLocation.retryContext}>{t("retry")}</button>
       </section> : null}
       <ServiceFields form={form} original={context.snapshot?.service} disabled={!editable}
         locationSlot={context.actor ? <><OfferLocationFields kind="service" actor={context.actor} draft={offerLocation.draft}
           disabled={!editable} invalid={error === "invalidFields"} onChange={next => {if (editable) {offerLocation.change(next); setError(null);}}} />
-          {offerLocation.defaultUnavailable ? <p role="status" className="mt-3 text-sm text-neutral-600">{t("locationDefaultUnavailable")}</p> : null}</> : undefined}
+          {offerLocation.defaultUnavailable ? <div className="mt-3 text-sm text-neutral-600"><p role="status">{t("locationDefaultUnavailable")}</p>
+            <button type="button" disabled={!editable} className={`${button} mt-3`} onClick={offerLocation.retryDefault}>{t("locationDefaultRetry")}</button></div> : null}</> : undefined}
         onChange={next => {if (editable && context.canAct()) {setForm(next); setError(null);}}} />
       <ServiceGalleryEditor title={form.title} photos={photos} actor={context.actor} disabled={!editable} onChange={next => {if (editable && context.canAct()) {setPhotos(next); setError(null);}}} />
       {recoveryPhotos ? <p role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">{t("recoveryPhotos")}
         <button type="button" disabled={!editable} className={`${button} ml-3`} onClick={() => setRecoveryPhotos(false)}>{t("photosReviewed")}</button></p> : null}
       <ServicePolicyGate policy={policy} disabled={!editable || !context.ready} />
-      <ServicePublicationActions key={publication.view.intent?.requestKey ?? "form"} session={session} view={view} ready={context.ready} publish={publish} error={error} canSubmit={editable && offerLocation.valid && !recoveryPhotos && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit} />
+      {phase === "editing" ? publicationActions : null}
     </>}
     {/* Keep the independent category draft mounted during a same-owner context read failure.
         Identity/auth events retire its hook; a temporary owner retry only hides and blocks it. */}

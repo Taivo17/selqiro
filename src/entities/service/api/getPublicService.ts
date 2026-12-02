@@ -1,3 +1,4 @@
+import { DISCOVERY_BATCH_SIZE } from "../../../shared/discovery/discoveryConstants";
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
 import { parsePublicService, parsePublicServicePage, serviceUuid, type ServiceSearchInput } from "../model/publicService";
 
@@ -8,7 +9,7 @@ export async function getPublicService(serviceId: string, signal: AbortSignal) {
   return parsePublicService(data, serviceId);
 }
 
-export const SERVICE_SEARCH_PAGE_SIZE = 24;
+export const SERVICE_SEARCH_PAGE_SIZE = DISCOVERY_BATCH_SIZE;
 export async function searchPublicServices(input: ServiceSearchInput, offset: number, signal: AbortSignal, limit = SERVICE_SEARCH_PAGE_SIZE) {
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100
     || input.query.length > 200 || (input.category?.length ?? 0) > 120 || (input.subcategory?.length ?? 0) > 160

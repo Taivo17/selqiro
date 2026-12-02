@@ -9,8 +9,9 @@ const kinds: readonly { value: ListingPriceKind; label: string }[] = [
   { value: "fixed", label: "priceFixed" }, { value: "free", label: "priceFree" },
   { value: "negotiable", label: "priceNegotiable" }, { value: "unspecified", label: "priceUnspecified" },
 ];
-type Props = { value: OrdinaryListingFieldState; onChange: (value: OrdinaryListingFieldState) => void };
-export default function OrdinaryListingPriceFields({ value, onChange }: Props) {
+type Props = { value: OrdinaryListingFieldState; onChange: (value: OrdinaryListingFieldState) => void;
+  onCurrencyChange?: (currency: string) => void };
+export default function OrdinaryListingPriceFields({ value, onChange, onCurrencyChange }: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const fixed = value.priceKind === "fixed";
@@ -20,7 +21,7 @@ export default function OrdinaryListingPriceFields({ value, onChange }: Props) {
     preview = price.kind === "fixed" ? `${language === "et" ? price.amount.replace(".", ",") : price.amount} ${price.currency}`
       : translateListingCreateMessage(language, kinds.find(kind => kind.value === price.kind)?.label);
   } catch (error) {
-    if (value.amountInput || value.currencyInput) problem = error instanceof Error ? error.message : "checkPrice";
+    if (value.amountInput) problem = error instanceof Error ? error.message : "checkPrice";
   }
   const currency = getListingCurrency(value.currencyInput);
   return (
@@ -40,7 +41,8 @@ export default function OrdinaryListingPriceFields({ value, onChange }: Props) {
             className="mt-2 block w-full rounded-xl border border-neutral-200 bg-white p-3 text-base font-normal focus-visible:outline-2 focus-visible:outline-offset-2" />
         </label>
         <label className="block min-w-0 text-sm font-bold" htmlFor="ordinary-price-currency">{t("currency")}<select id="ordinary-price-currency" value={value.currencyInput}
-            onChange={event => onChange({ ...value, currencyInput: event.target.value })}
+            onChange={event => onCurrencyChange ? onCurrencyChange(event.target.value)
+              : onChange({ ...value, currencyInput: event.target.value })}
             aria-describedby="ordinary-price-help ordinary-price-preview"
             className="mt-2 block w-full min-w-0 rounded-xl border border-neutral-200 bg-white p-3 text-base font-normal focus-visible:outline-2 focus-visible:outline-offset-2">
             <option value="">{t("chooseCurrency")}</option>

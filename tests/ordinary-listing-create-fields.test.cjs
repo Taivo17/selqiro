@@ -107,6 +107,11 @@ test('huge amount stays exact; country never sets or changes currency',()=>{
  assert.equal(out.price.amount,'999999999999999999.999');assert.equal(out.price.currency,'KWD');
  assert.throws(()=>prepare(draft({currencyInput:''})));
 });
+test('a remembered currency with an untouched empty amount shows guidance, not an input error',()=>{
+ const view=realm().render('OrdinaryListingPriceFields',{value:draft({amountInput:'',currencyInput:'EUR'}),onChange:()=>{}});
+ assert.equal(nodes(view,n=>n.props['data-price-problem']!==undefined).length,0);
+ assert.ok(text(view).includes('Sisesta summa'));
+});
 for(const [kind,label] of [['free','Tasuta'],['negotiable','Hind kokkuleppel'],['unspecified','Hinda ei lisa']]) test('explicit '+kind+' is not zero or an inferred currency',()=>{
  const state=m.selectOrdinaryPriceKind(draft(),kind);const out=prepare(state);
  assert.deepEqual(json(out.price),{kind,amount:null,currency:null});

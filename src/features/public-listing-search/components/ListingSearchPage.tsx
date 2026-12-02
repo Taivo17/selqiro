@@ -86,10 +86,10 @@ export default function ListingSearchPage() {
       <span className="ml-auto text-neutral-500">{t("newest_first")}</span>
     </div>
     <section ref={resultRef} className={`${getOfferSectionClass("listing")} p-3 pt-5 sm:p-6`} style={{scrollMarginTop: headerHeight + 88}}>
-      <SearchResults page={url.error ? null : data.page} loading={loading && !url.error} error={url.error || error}
-        offset={url.input.offset} onRetry={audience.error ? audience.refresh : data.retry}
+      <SearchResults page={url.error ? null : data.page} loading={loading && !url.error} loadingMore={data.loadingMore} error={url.error || error}
+        offset={url.input.offset} onLoadMore={() => {void data.loadMore();}} onRetry={audience.error ? audience.refresh : data.retry}
         onReset={() => {moveToResults.current = true; url.replace({...EMPTY_PUBLIC_SEARCH});}}
-        onPage={offset => {moveToResults.current = true; url.goToOffset(offset);}} />
+        onPage={offset => {moveToResults.current = true; if (offset === url.input.offset) void data.reload(); else url.goToOffset(offset);}} />
     </section>
     {open ? <SearchFilters input={url.input} onChange={change} onClear={clearFilters} onClose={() => setOpen(false)} /> : null}
   </div>;

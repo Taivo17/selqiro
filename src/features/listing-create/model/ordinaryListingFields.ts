@@ -1,5 +1,6 @@
 import { CATEGORY_TREE } from "../../../../lib/categories";
-import { getCategoryFields, type CategoryField } from "../../../../lib/categoryFields";
+import type { CategoryField } from "../../../../lib/categoryFields";
+import { listingDetailFields } from "../../../entities/listing/model/listingDetailFields";
 import type { ListingPriceKind } from "../../../entities/listing/model/listingPriceInput";
 
 export type OrdinaryCategoryNode = Readonly<{
@@ -46,8 +47,7 @@ export function ordinaryCategoryIsComplete(path: readonly string[]): boolean {
 
 /** Existing registry, with the common condition shown only once in basic fields. */
 export function ordinaryDetailFields(path: readonly string[]): readonly CategoryField[] {
-  if (!ordinaryCategoryIsComplete(path)) return [];
-  return getCategoryFields(path[path.length - 1]).filter(field => field.key !== "condition");
+  return listingDetailFields(path);
 }
 
 /** The caller confirms discarding entered details before invoking this reducer. */

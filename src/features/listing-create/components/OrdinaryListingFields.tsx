@@ -10,8 +10,8 @@ import OrdinaryListingPreview from "./OrdinaryListingPreview";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 
 type Props = { value: OrdinaryListingFieldState; onChange: (value: OrdinaryListingFieldState) => void;
-  title: string; description: string; location?: OrdinaryLocationControl };
-export default function OrdinaryListingFields({ value, onChange, title, description, location }: Props) {
+  title: string; description: string; location?: OrdinaryLocationControl; onCurrencyChange?: (currency: string) => void };
+export default function OrdinaryListingFields({ value, onChange, title, description, location, onCurrencyChange }: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   return (
@@ -27,7 +27,7 @@ export default function OrdinaryListingFields({ value, onChange, title, descript
           {ORDINARY_CONDITIONS.map(option => <option key={option.value} value={option.value}>{t(({ new: "conditionNew", used: "conditionUsed", damaged: "conditionDamaged" } as const)[option.value])}</option>)}
         </select>
       </section>
-      <OrdinaryListingPriceFields value={value} onChange={onChange} />
+      <OrdinaryListingPriceFields value={value} onChange={onChange} onCurrencyChange={onCurrencyChange} />
       <OrdinaryListingLocationFields value={value} onChange={onChange} location={location} />
       <OrdinaryListingDetailFields value={value} onChange={onChange} />
       {!v2IntegrationEnabled() && <OrdinaryListingPreview value={value} title={title} description={description} />}

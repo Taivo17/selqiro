@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { useListingCreateDraft } from "../model/useListingCreateDraft";
 import { useOrdinaryListingLocation } from "../model/useOrdinaryListingLocation";
+import { useOrdinaryListingCurrency } from "../model/useOrdinaryListingCurrency";
 import type { ListingCreateDraftEntry } from "../model/listingCreateDrafts";
 import { buildHorseOfferDraftSaveInput } from "../model/horseOfferDraftSave";
 import { useHorsePublication } from "../../horse-publication/model/useHorsePublication";
@@ -54,6 +55,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
     liveAnimalCapability?.species ===
     LIVE_ANIMAL_SPECIES.horse;
   useOrdinaryListingLocation(entry, publication, !horseMode);
+  const chooseCurrency = useOrdinaryListingCurrency(entry, publication, !horseMode);
 
   const textGuidance =
     getListingCreateTextGuidance(
@@ -154,7 +156,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
 
       {(!publication.enabled || horseMode || publication.view.phase === "editing") ? <ListingCreateImageFields files={files} setFiles={setFiles} /> : null}
 
-      {!horseMode ? <OrdinaryListingFields value={ordinaryFields} onChange={setOrdinaryFields}
+      {!horseMode ? <OrdinaryListingFields value={ordinaryFields} onChange={setOrdinaryFields} onCurrencyChange={chooseCurrency}
         title={title.value} description={description.value} location={publication.enabled
           ? {actor: entry.actor, draft: ordinaryLocation, onChange: setOrdinaryLocation,
             disabled: publicationSubmitting || !publication.contextReady} : undefined} /> : null}

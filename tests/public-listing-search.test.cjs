@@ -25,7 +25,7 @@ function browser() {
 function realm(options={}) {
   const cache=new Map(), calls=[], effects=[];
   const hooks=options.hooks||{useState:v=>[typeof v==='function'?v():v,()=>{}],useRef:v=>({current:v}),
-    useMemo:f=>f(),useEffect:f=>effects.push(f),Suspense:p=>p.children};
+    useMemo:f=>f(),useCallback:f=>f,useSyncExternalStore:(_,get)=>get(),useEffect:f=>effects.push(f),Suspense:p=>p.children};
   function load(relative) {
     const file=path.resolve(root,relative), name=path.relative(root,file).split(path.sep).join('/');
     assert.ok(file.startsWith(root+path.sep));
@@ -69,9 +69,9 @@ function item(id='1') {return {content_type:'listing',content_id:id,title:'Audi 
   condition:'used',country:'Eesti',city:'Paide',image_url:'https://example.invalid/1.jpg',seller_name:'Avaldaja',seller_slug:'seller',
   seller_avatar_url:null,seller_type:'private',created_at:'2026-09-27T10:00:00+00:00'};}
 function page(offset=0,total='1') {
-  const n=BigInt(total),size=Math.max(0,Math.min(24,Number(n-BigInt(offset)))),more=n>BigInt(offset+24),cap=more&&offset+24>100000;
+  const n=BigInt(total),size=Math.max(0,Math.min(30,Number(n-BigInt(offset)))),more=n>BigInt(offset+30),cap=more&&offset+30>100000;
   return {schema_version:1,content_scope:'ordinary_listings',sort:'newest',items:Array.from({length:size},(_,i)=>item(String(offset+i+1))),
-    total_count:total,result_limit:24,result_offset:offset,has_more:more,next_offset:more&&!cap?offset+24:null,window_limit_reached:cap};
+    total_count:total,result_limit:30,result_offset:offset,has_more:more,next_offset:more&&!cap?offset+30:null,window_limit_reached:cap};
 }
 const pure=realm(), M=pure.load(model), P=pure.load(response);
 test('default search and canonical URL round-trip',()=>{
@@ -120,7 +120,7 @@ test('one RPC with exact filters/offset/signal, raw price preserved and no enric
   const r=realm(), c=new AbortController();const input={...M.EMPTY_PUBLIC_SEARCH,query:' Audi ',location:' Paide ',condition:'used'};
   const p=await r.load(api).searchPublicListings(input,c.signal);
   assert.equal(r.calls.length,1);assert.equal(r.calls[0].name,'search_public_listings_v1');assert.equal(r.calls[0].signal,c.signal);
-  assert.deepEqual(clone(r.calls[0].args),{p_search_query:'Audi',p_category:null,p_subcategory:null,p_detail_category:null,p_condition:'used',p_location_query:'Paide',p_result_limit:24,p_result_offset:0});
+  assert.deepEqual(clone(r.calls[0].args),{p_search_query:'Audi',p_category:null,p_subcategory:null,p_detail_category:null,p_condition:'used',p_location_query:'Paide',p_result_limit:30,p_result_offset:0});
   assert.equal(p.items[0].price,'5000 USD');
 });
 test('invalid input issues no RPC',async()=>{const r=realm();await assert.rejects(r.load(api).searchPublicListings({...M.EMPTY_PUBLIC_SEARCH,condition:'bad'},new AbortController().signal));assert.equal(r.calls.length,0);});
@@ -187,6 +187,7 @@ function host() {
    return [slots[i],v=>{slots[i]=typeof v==='function'?v(slots[i]):v}];},
   useRef(initial){const i=cursor++;if(!(i in slots))slots[i]={current:initial};return slots[i];},
   useEffect(fn,d){const i=cursor++;if(!deps[i]||d.some((v,j)=>!Object.is(v,deps[i][j]))){deps[i]=d;pending.push(()=>{cleanups[i]?.();cleanups[i]=fn();});}},
+  useSyncExternalStore(_,get){cursor++;return get();},
   useMemo(fn){cursor++;return fn();}};
  return {hooks,render(fn){cursor=0;const out=fn();pending.splice(0).forEach(f=>f());return out;},unmount(){cleanups.forEach(f=>f?.());}};
 }
@@ -354,7 +355,7 @@ test('URL state reaches the existing debounced RPC without waiting for the route
   result=draw();result.u.change({category:'vehicles',condition:'used'});draw();
   await pause(325);assert.equal(r.calls.length,1);
   assert.deepEqual(clone(r.calls[0].args),{p_search_query:'Audi',p_category:'vehicles',p_subcategory:null,
-    p_detail_category:null,p_condition:'used',p_location_query:'Paide',p_result_limit:24,p_result_offset:0});
+    p_detail_category:null,p_condition:'used',p_location_query:'Paide',p_result_limit:30,p_result_offset:0});
   assert.equal(b.routerSearch,'');assert.ok(draw().data.page);
   h.unmount();
 });

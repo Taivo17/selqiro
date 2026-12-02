@@ -1,3 +1,11 @@
+> **Praegune seis 01.12.2026:** ASUKOHT-2 on commitis `8ff6207` paigaldatud.
+> Järgmine töö on **PAKKUMISED-UX-1**. Praegune juhis on
+> [OFFER_FORMS_INSTALL_20261201.et.md](OFFER_FORMS_INSTALL_20261201.et.md)
+> ja selle faili lõpu uus sissekanne. Allolev vana ASUKOHT-2 jätkamisjuhis
+> säilib ajaloona; selle `jatka.py` käsku ei korrata.
+
+---
+
 # ASUKOHT-2 — jätk pärast eelseisu võrdluse parandust
 
 01.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`;
@@ -48,3 +56,44 @@ mustand säilivad. Pakkumise koht ei liigu profiili hilisema muutmise tõttu.
 ASUKOHT-2 tootmise vastuvõtt on selle seisukirje koostamisel ootel. Vanu pakkumisi
 ei täideta, hobuste töövoogu ei muudeta. ASUKOHT-3, ASUKOHT-4 ning konto
 kustutamine järgnevad oma järjekorras.
+
+
+## 01.12.2026 — praegune parandus PAKKUMISED-UX-1
+
+ASUKOHT-2 eduka jätku raport (2 049 800 baiti, SHA256
+`8f428058f606f3ef4dbb5d38a0212a9a0df9a5299ef34a8b2f4961eab069f8ba`)
+kinnitab commit’i `8ff620783c73a57d48eb9631282a2d00c140b605`, ühte SQL
+rakendamist koos pärast-COMMIT kinnituse ja sõltumatu järelkontrolliga ning
+push-i. Sama versiooni Ready / Production on kasutaja ekraanipildil.
+Rakendusteste/build’i jätk ei korranud: nende säilinud tõendid kontrolliti.
+
+Kolme vormi kasutuskontroll on osaline. Uus parandus lisab meelde jäetava
+valuuta, 30/25 kerimislaadimise kolmes avalikus otsingus, kuulutuse lisaväljade
+ja asukoha muutmisosa ning selgema teenuse/töö laadimise ja taastamise.
+Järgmise uue mustandi algkoht on endiselt aktiivse profiili linn/piirkond;
+eelmise pakkumise eraldi asukoht profiili ei muuda.
+
+Ettevalmistuse kontrollid läbinud uus pakett on
+`selqiro-pakkumiste-parandused-20261201.zip`. Selle üks käsk on:
+
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-pakkumiste-parandused-20261201/uuenda.py" --publish
+```
+
+Seda uut parandust ei ole veel Maci ega tootmisse paigaldatud. Ettevalmistuses
+läbisid 802 rakendustesti, 12 + 12 PostgreSQL-katset, 33 uuendaja kontrolli
+ja värske Next.js 16.4.6 build. Uus brauseri
+kasutuskontroll on keskkonna puuduva Chromiumi tõttu BLOCKED, 0 juhtu;
+browser PASS-i ei väideta.
+
+Uuendaja kontrollib uut täpset allikat, tööpuud/indexit, sõltuvusi ja
+raportiahelat. Uue SQL-i ühe rakendamise järel on enne commit/push-i vajalikud
+nii pärast-COMMIT kinnitus kui ka sõltumatu järelkontroll. Peatumisel saada
+selle käigu real **SAADA SEE FAIL** näidatud uus JSON-raport; kui raportit
+pole, saada **PEATATUD**-rida. Säilita olemasolevad failid ja päevikud.
+
+Sama uue commit’i Ready / Production järel järgi kuut vastuvõtusammu uues
+[paigaldusjuhises](OFFER_FORMS_INSTALL_20261201.et.md). Kinnitatud teenuse
+salvestusele järgnev lugemisviga vajab salvestatud tulemuse kontrolli,
+mitte sama teenuse uut avaldamist. ASUKOHT-3/4 ja konto kustutamine jäävad
+järjekorda. Autoriteetne seis on jätkuvalt `CURRENT_STATE.json`.

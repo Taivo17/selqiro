@@ -170,7 +170,11 @@ export class ServicePublicationSession {
       const phase = !this.hasJournal() ? "editing" : code === "files_required" ? "needs_files"
         : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "policies_changed", "location_expired"].includes(code)
           ? "needs_attention" : "unknown";
-      this.change({phase, message: messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
+      // The atomic receipt already proves publication. A following owner-read
+      // failure keeps the journal for reconciliation, but is not a failed save.
+      const readbackPending = this.view.result?.state === "published" && code !== "context_changed";
+      this.change({phase, message: readbackPending ? "publishedReadUnavailable"
+        : messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
     });
     this.operation = operation.finally(() => { this.operation = null; }); return this.operation;
   }

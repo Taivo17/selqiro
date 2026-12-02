@@ -1,3 +1,4 @@
+import { DISCOVERY_BATCH_SIZE } from "../../../shared/discovery/discoveryConstants";
 import type { Language } from "../../../../lib/i18n/translations";
 import { getCatalogTranslation, localeForLanguage } from "../../../../lib/i18n/useTranslation";
 import { listingPresentationMessages } from "../../../../lib/i18n/catalogs/listingPresentation";
@@ -6,7 +7,7 @@ import { CATEGORY_TREE, getCategoryLabel } from "../../../../lib/categories";
 import { horsePublicMessages } from "../../../../lib/i18n/catalogs/horsePublic";
 import { HORSE_TYPES } from "../../horse-offer/model/publicHorse";
 
-export const PUBLIC_SEARCH_PAGE_SIZE = 24;
+export const PUBLIC_SEARCH_PAGE_SIZE = DISCOVERY_BATCH_SIZE;
 export const PUBLIC_SEARCH_MAX_OFFSET = 100000;
 export type SearchCondition = "" | "new" | "used" | "damaged";
 export type PublicSearchFields = {
