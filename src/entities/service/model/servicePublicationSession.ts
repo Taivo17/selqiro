@@ -22,6 +22,7 @@ export type ServicePublicationJournal = PublicationImageJournal & {
   command: ServicePublicationIntent; attemptId: string | null; preparation: readonly PublicationFilePreparation[];
   expectedLocation?: SelectedLocation | null;
   locationRecovery?: "rejected" | "editing";
+  draftRecovery?: true;
 };
 export type ServicePublicationPhase = "editing" | "busy" | "resume" | "needs_files" | "unknown" | "needs_attention" | "published" | "closed";
 export type ServicePublicationView = Readonly<{
@@ -41,8 +42,8 @@ export type ServicePublicationDeps = {
 const initial = (): ServicePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
 
-/** A success message requires the committed service and its ordered gallery, not
- * merely a successful HTTP request or an uploaded private object. */
+/** An editable saved snapshot must match the committed content and gallery.
+ * Publication itself is already proved by the separately bound atomic receipt. */
 export function servicePublicationReadbackMatches(command: ServicePrepareCommand, result: ServicePublicationResult,
   snapshot: ServiceOwnerSnapshot): boolean {
   const statusMatches = command.serviceId === null ? snapshot.service.status === "published"
@@ -97,6 +98,7 @@ export class ServicePublicationSession {
     if (!hasServiceOfferLocation(command) && Object.hasOwn(j, "expectedLocation")) throw new Error("journal_missing");
     if (Object.hasOwn(j, "locationRecovery") && (!hasServiceOfferLocation(command) || command.location.action !== "select"
       || !["rejected", "editing"].includes(j.locationRecovery!))) throw new Error("journal_missing");
+    if (Object.hasOwn(j, "draftRecovery") && j.draftRecovery !== true) throw new Error("journal_missing");
     const preparation = bindFilePreparations(j.preparation);
     const images = command.gallery.filter(image => "clientFileId" in image);
     if (preparation.length !== images.length || images.some(image => !("clientFileId" in image)
@@ -117,6 +119,9 @@ export class ServicePublicationSession {
     }
   }
   private recovery(j: ServicePublicationJournal, result: ServicePublicationResult): boolean {
+    if (j.draftRecovery && result.state === "cancelled") {
+      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "draftRestored"}); return true;
+    }
     if (!j.locationRecovery || !["not_found", "cancelled"].includes(result.state)) return false;
     if (j.locationRecovery === "editing" && result.state === "cancelled")
       this.change({...initial(), intent: j.command, recoveryDraft: true, message: "reselectLocation"});
@@ -126,6 +131,17 @@ export class ServicePublicationSession {
   private hasJournal() { try { return this.deps.readJournal() !== null; } catch { return true; } }
   private scope(j: ServicePublicationJournal) { return {expectedUserId: this.deps.actor.userId,
     expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey, attemptId: j.attemptId}; }
+  private displayedIntent() {
+    const intent = this.view.intent;
+    return intent ? {requestKey: intent.requestKey, command: JSON.stringify(intent),
+      attemptId: this.view.result?.request_key === intent.requestKey ? this.view.result.attempt_id : null} : null;
+  }
+  private displayedJournal(expected: ReturnType<ServicePublicationSession["displayedIntent"]>) {
+    const j = this.journal();
+    if (!expected || j.requestKey !== expected.requestKey || JSON.stringify(j.command) !== expected.command
+      || expected.attemptId !== null && j.attemptId !== expected.attemptId) throw new Error("context_changed");
+    return j;
+  }
   private async readResult(value: unknown, j: ServicePublicationJournal) {
     this.check();
     const result = bindServicePublicationResult(value, j.command, j.attemptId);
@@ -133,8 +149,19 @@ export class ServicePublicationSession {
       const latest = this.journal(); if (latest.requestKey !== j.requestKey) throw new Error("context_changed");
       this.deps.writeJournal({...latest, attemptId: result.attempt_id});
     }
-    this.change({result, intent: j.command});
+    this.change({result, intent: j.command, confirmed: null});
     if (result.state === "published") {
+      // The exact actor/request/attempt-bound receipt proves the final commit.
+      // A separate display read must not turn it back into an unfinished write.
+      // Keep the journal until the user leaves this result or starts a new form.
+      this.terminal = j.requestKey;
+      if (j.command.serviceId === null) {
+        // A newly published service has no form to rebase. Its canonical edit
+        // page will load owner data when requested; that read is independent
+        // of this final publication receipt and must not hold the next form.
+        this.change({phase: "published", message: "published", currentImage: null});
+        return result;
+      }
       const withLocation = hasServiceOfferLocation(j.command);
       const data = await this.deps.request(withLocation ? "owner-read-with-location" : "owner-read", {expectedUserId: this.deps.actor.userId,
         expectedIdentityId: this.deps.actor.identityId, serviceId: result.service_id}, this.abort.signal);
@@ -144,7 +171,6 @@ export class ServicePublicationSession {
       const later = BigInt(confirmed.editRevision) > BigInt(result.edit_revision!);
       if (!later && (!servicePublicationReadbackMatches(j.command, result, confirmed)
         || withLocation && !sameSelectedLocation(j.expectedLocation ?? null, confirmed.location ?? null))) throw new Error("outcome_unknown");
-      this.terminal = j.requestKey;
       this.change({phase: "published", message: later ? "changedAfterSave" : j.command.serviceId ? "changesSaved" : "published",
         confirmed, currentImage: null});
     } else if (result.state === "cancelled") {
@@ -170,10 +196,11 @@ export class ServicePublicationSession {
       const phase = !this.hasJournal() ? "editing" : code === "files_required" ? "needs_files"
         : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "policies_changed", "location_expired"].includes(code)
           ? "needs_attention" : "unknown";
-      // The atomic receipt already proves publication. A following owner-read
-      // failure keeps the journal for reconciliation, but is not a failed save.
-      const readbackPending = this.view.result?.state === "published" && code !== "context_changed";
-      this.change({phase, message: readbackPending ? "publishedReadUnavailable"
+      // Owner readback is required before editing an existing service, but is
+      // not a condition for retiring a completed create and adding another one.
+      const readbackPending = this.view.result?.state === "published" && code !== "context_changed"
+        && this.terminal === this.view.intent?.requestKey;
+      this.change({phase: readbackPending ? "published" : phase, message: readbackPending ? "publishedReadUnavailable"
         : messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
     });
     this.operation = operation.finally(() => { this.operation = null; }); return this.operation;
@@ -183,11 +210,15 @@ export class ServicePublicationSession {
     if (!this.hasJournal()) {
       // Another tab may retire the same completed edit while its verified
       // snapshot is still being adopted here. Keep the handoff observable.
-      if (this.deps.serviceId && this.view.phase === "published" && this.view.confirmed) return Promise.resolve();
+      if (this.view.phase === "published" && (this.view.confirmed
+        || !this.deps.serviceId && this.view.result?.state === "published")) return Promise.resolve();
       this.change(initial()); return Promise.resolve();
     }
     return this.run(async () => {
       const j = this.journal();
+      if (this.view.intent?.requestKey !== j.requestKey) {
+        this.terminal = null; this.change({intent: j.command, result: null, confirmed: null, recoveryDraft: false});
+      }
       const result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
       if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"});
     });
@@ -208,7 +239,7 @@ export class ServicePublicationSession {
     return this.run(async () => {
       if (this.hasJournal()) {
         const j = this.journal(), result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
-        if (j.locationRecovery !== "editing" || result.state !== "cancelled") {
+        if (!(j.draftRecovery || j.locationRecovery === "editing") || result.state !== "cancelled") {
           if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
         }
       }
@@ -286,8 +317,10 @@ export class ServicePublicationSession {
   /** Only a definitive expired first prepare can become an editable draft.
    * A durable server cancellation fences every late replay of that old key. The
    * local command remains until a fresh intent replaces it, including remounts. */
-  reselectLocation = (): Promise<void> => this.run(async () => {
-    const j = this.journal();
+  reselectLocation = (): Promise<void> => {
+    const expected = this.displayedIntent();
+    return this.run(async () => {
+    const j = this.displayedJournal(expected);
     if (!j.locationRecovery) throw new Error("context_changed");
     const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
     if (result.state === "published") return;
@@ -296,12 +329,44 @@ export class ServicePublicationSession {
     if (latest.requestKey !== j.requestKey || JSON.stringify(latest.command) !== JSON.stringify(j.command)) throw new Error("context_changed");
     this.deps.writeJournal({...latest, locationRecovery: "editing"}); this.terminal = null;
     this.recovery({...latest, locationRecovery: "editing"}, result);
-  });
-  cancel = (): Promise<void> => this.run(async () => {
-    const j = this.journal();
+    });
+  };
+  /** Return an unfinished immutable command to an editable draft only after
+   * the server has durably fenced its old key against every late publication. */
+  revise = (): Promise<void> => {
+    const expected = this.displayedIntent();
+    return this.run(async () => {
+    const j = this.displayedJournal(expected);
+    // Remember the user's wish to continue this draft before cancellation is
+    // sent. If its reply is lost, a later cancelled status can still restore
+    // the original fields. This marker alone never unlocks an unknown write.
+    this.deps.writeJournal({...j, draftRecovery: true});
+    const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
+    if (result.state === "published") return;
+    if (result.state !== "cancelled") throw new Error("outcome_unknown");
+    const latest = this.journal();
+    if (latest.requestKey !== j.requestKey || JSON.stringify(latest.command) !== JSON.stringify(j.command)) throw new Error("context_changed");
+    this.terminal = null;
+    this.recovery({...latest, draftRecovery: true}, result);
+    });
+  };
+  cancel = (): Promise<void> => {
+    const expected = this.displayedIntent();
+    return this.run(async () => {
+    const j = this.displayedJournal(expected);
     const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
     if (!["cancelled", "published"].includes(result.state)) throw new Error("outcome_unknown");
-  });
+    });
+  };
+  /** Clearing a form cancels only its unfinished request. A publication that
+   * won the race stays visible as a saved result and is never deleted. */
+  discard = async (onReset?: (key: string) => void): Promise<void> => {
+    const expected = this.displayedIntent();
+    if (this.operation || !expected) return;
+    await this.cancel();
+    if (this.view.phase === "closed" && this.view.intent?.requestKey === expected.requestKey
+      && JSON.stringify(this.view.intent) === expected.command) await this.reset(onReset);
+  };
   /** The owner editor acknowledges the verified snapshot only after its form
    * and revision are ready together (or it has preserved an unrelated draft).
    * Published is emitted before run() releases its lock, so await that operation
@@ -331,10 +396,28 @@ export class ServicePublicationSession {
   };
   reset = (onReset?: (key: string) => void): Promise<void> => {
     if (this.operation || !this.terminal || !["published", "closed"].includes(this.view.phase)) return Promise.resolve();
-    const expected = this.terminal;
+    if (this.view.phase === "published" && this.deps.serviceId && !this.view.confirmed) return Promise.resolve();
+    const expected = this.terminal, intent = this.view.intent, result = this.view.result;
     return this.run(async () => {
-      const j = this.journal(); if (j.requestKey !== expected) throw new Error("context_changed");
-      this.deps.clearJournal(); this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
+      if (this.terminal !== expected || this.view.intent !== intent || this.view.result !== result || !intent || !result)
+        throw new Error("context_changed");
+      if (this.deps.readJournal() !== null) {
+        let j: ServicePublicationJournal;
+        try { j = this.journal(); }
+        catch (error) {
+          this.terminal = null; this.change({result: null, confirmed: null, intent: null, recoveryDraft: false}); throw error;
+        }
+        if (j.requestKey !== expected || j.attemptId !== result.attempt_id || JSON.stringify(j.command) !== JSON.stringify(intent)) {
+          // A newer tab owns this slot now. Inspect its exact request without
+          // cancelling it, clearing it or leaving an inert old success button.
+          this.terminal = null; this.change({intent: j.command, result: null, confirmed: null, recoveryDraft: false});
+          const current = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
+          if (!this.recovery(j, current) && ["prepared", "not_found"].includes(current.state)) this.change({phase: "resume", message: "resume"});
+          return;
+        }
+        this.deps.clearJournal();
+      }
+      this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
     });
   };
 }

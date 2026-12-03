@@ -36,7 +36,8 @@ export function useServicePublication(actor: PublicationActor | null, serviceId:
     // during render would leak its lock/storage lifecycle on abandoned renders.
     setSession(controller); setView(controller.getSnapshot()); void controller.inspect();
     const storage = (event: StorageEvent) => {if (event.key === key) void controller.inspect();};
-    const unload = (event: BeforeUnloadEvent) => {if (!["editing", "published", "closed"].includes(controller.getSnapshot().phase)) {event.preventDefault(); event.returnValue = "";}};
+    const unload = (event: BeforeUnloadEvent) => {const current = controller.getSnapshot();
+      if (current.result?.state !== "published" && !["editing", "published", "closed"].includes(current.phase)) {event.preventDefault(); event.returnValue = "";}};
     window.addEventListener("storage", storage); window.addEventListener("beforeunload", unload);
     return () => {live = false; unsubscribe(); controller.invalidate(); window.removeEventListener("storage", storage); window.removeEventListener("beforeunload", unload);};
   }, [userId, identityId, serviceId, active, canAct]);

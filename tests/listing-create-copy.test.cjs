@@ -37,6 +37,7 @@ function realm(initialLanguage="et"){
  M+'fieldProvenance.ts',M+'imageSelection.ts',M+'ordinaryListingFields.ts',M+'ordinaryListingInput.ts',
  'lib/categories.ts','lib/categoryFields.ts','src/entities/listing/model/listingPriceInput.ts',
  'src/entities/listing/model/listingEditCommand.ts','src/entities/listing/model/listingEditSnapshot.ts',
+ 'src/entities/listing/model/listingDetailFields.ts',
  'src/shared/currency/listingCurrencies.generated.ts']);
  function load(name){
   const file=path.resolve(root,name),rel=path.relative(root,file).split(path.sep).join('/');

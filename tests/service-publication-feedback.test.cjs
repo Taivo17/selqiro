@@ -14,6 +14,7 @@ function loader(language){
   const compiled=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   const local=name=>{
    if(['react','react/jsx-runtime'].includes(name))return require(name);
+   if(name==='next/link')return {__esModule:true,default:props=>React.createElement('a',props)};
    assert.ok(name.startsWith('.'));const base=path.resolve(path.dirname(file),name);
    return load(fs.existsSync(base+'.ts')?base+'.ts':base+'.tsx');
   };
@@ -22,16 +23,24 @@ function loader(language){
  }
  return load('src/features/service-editor/components/ServicePublicationActions.tsx').default;
 }
-const intent={content:{title:'Synthetic service',description:'Retained input',city:'Paide',country:'Eesti'},gallery:[]};
-for(const language of ['et','en'])test(language+': a committed publication offers only owner-read recovery, while unresolved publication retains resume/cancel',()=>{
- const Actions=loader(language),render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
- const committed=render({phase:'unknown',message:'publishedReadUnavailable',result:{state:'published'},intent});
- assert.match(committed,language==='et'?/Teenus on salvestatud\./:/The service has been saved\./);
- assert.match(committed,language==='et'?/Kontrolli salvestatud tulemust/:/Check saved result/);
+const S='33333333-3333-4333-8333-333333333333';
+const intent={serviceId:null,content:{title:'Synthetic service',description:'Retained input',city:'Paide',country:'Eesti'},gallery:[]};
+for(const language of ['et','en'])test(language+': committed create has saved result and next form; unfinished commands expose resume/edit/clear',()=>{
+ const Actions=loader(language),render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onNext(){},onClear(){}}));
+ const committed=render({phase:'published',message:'publishedReadUnavailable',result:{state:'published',service_id:S},intent});
+ assert.match(committed,language==='et'?/Sinu teenus on avaldatud\./:/Your service is published\./);
+ assert.match(committed,language==='et'?/Lisa uus teenus/:/Add another service/);
+ assert.match(committed,new RegExp('href="/v2/service/'+S+'"'));assert.match(committed,new RegExp('href="/v2/my-area/services/'+S+'/edit"'));
  assert.equal((committed.match(/<button\b/g)||[]).length,1);
- assert.doesNotMatch(committed,language==='et'?/Vali samad algfotod|>Jätka<|>Katkesta/:/Select the same photos|>Continue<|>Cancel/);
+ assert.doesNotMatch(committed,language==='et'?/Vali samad algfotod|Jätka muutmist|Tühjenda väljad|Kontrolli salvestatud tulemust/:/Select the same photos|Continue editing|Clear fields|Check saved result/);
  const unresolved=render({phase:'unknown',message:'unknown',result:{state:'prepared'},intent});
- assert.match(unresolved,language==='et'?/Väljad on eelmise salvestamise kontrollimise ajaks lukus/:/The fields are temporarily locked/);
- assert.match(unresolved,language==='et'?/>Jätka</:/>Continue</);
+ assert.match(unresolved,language==='et'?/Sul on pooleli teenuse lisamine/:/You have an unfinished service/);
+ assert.match(unresolved,language==='et'?/>Jätka muutmist</:/>Continue editing</);
+ assert.match(unresolved,language==='et'?/>Tühjenda väljad</:/>Clear fields</);
+ assert.match(unresolved,language==='et'?/>Lõpeta salvestamine</:/>Finish saving</);
  assert.equal((unresolved.match(/<button\b/g)||[]).length,4);
+ assert.doesNotMatch(unresolved,/<details|type="file"/);
+ const files=render({phase:'needs_files',message:'samePhotos',result:{state:'prepared'},intent});assert.match(files,/type="file"/);
+ const edit=render({phase:'published',message:'publishedReadUnavailable',result:{state:'published',service_id:S},intent:{...intent,serviceId:S}});
+ assert.match(edit,language==='et'?/Laadi muutmiseks/:/Load for editing/);assert.doesNotMatch(edit,language==='et'?/Lisa uus teenus/:/Add another service/);
 });

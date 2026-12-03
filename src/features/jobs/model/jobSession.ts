@@ -33,6 +33,8 @@ export class JobSession {
   }
   getSnapshot = () => this.view;
   getActor = () => this.options.actor;
+  canEditContent = () => this.live && this.options.canAct() && this.view.phase === "editing";
+  canRememberCurrency = () => this.canEditContent() && this.options.scope === "new" && !this.view.job;
   canPrefillLocation = () => this.live && this.options.canAct() && this.options.scope === "new" && !this.work && !this.view.job && this.view.phase === "editing";
   subscribe = (listener: () => void) => {this.listeners.add(listener); return () => {this.listeners.delete(listener);};};
   getJobId = () => this.work?.jobId ?? this.view.job?.job_id ?? (this.options.scope === "new" ? null : this.options.scope);

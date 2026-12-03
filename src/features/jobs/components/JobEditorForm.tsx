@@ -16,20 +16,26 @@ import OfferLocationFields from "../../../shared/location/OfferLocationFields";
 import { offerLocationCommand, offerLocationDirty } from "../../../entities/location/model/offerLocation";
 import { useJobOfferLocation } from "../model/useJobOfferLocation";
 import { jobFormWithLocation } from "../model/jobLocationDraft";
+import { readOfferCurrencyPreference, rememberOfferCurrency } from "../../../shared/currency/offerCurrencyPreference";
 type Props = {session: JobSession;view: JobSessionView;enabled: boolean;policies: readonly JobPolicy[];reloadPolicies: () => void;defaultTask?: boolean};
 export default function JobEditorForm({session,view,enabled,policies,reloadPolicies,defaultTask = false}: Props) {
   const {t} = useV2Translation(jobMessages), categories = useJobCategories();
   const location = useJobOfferLocation(session, view, enabled);
   const [form,setForm] = useState<JobForm>(() => emptyJobForm(defaultTask)), [accepted,setAccepted] = useState(false), [invalid,setInvalid] = useState(false);
-  const initialized = useRef(false), completed = useRef(view.completion), signature = JSON.stringify(policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash})));
+  const initialized = useRef(false), completed = useRef(view.completion), initialForm = useRef(emptyJobForm(defaultTask)), signature = JSON.stringify(policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash})));
   useEffect(() => {setAccepted(false);},[signature]);
   useEffect(() => {
     if (!enabled || initialized.current && completed.current === view.completion) return;
     const content = !initialized.current && view.pending?.operation === "save" ? view.pending.input.content : view.job?.content;
-    setForm(content ? jobToForm(content) : emptyJobForm(defaultTask)); initialized.current = true; completed.current = view.completion; setInvalid(false);
-  },[enabled,view.completion,view.job,view.pending,defaultTask]);
+    // The same fresh-draft guard as location defaults excludes saved and pending work.
+    const currency = !content && !initialized.current && !location.contextError && session.canPrefillLocation()
+      ? readOfferCurrencyPreference("job", session.getActor()) : "";
+    const next = content ? jobToForm(content) : {...emptyJobForm(defaultTask), salaryCurrency: currency};
+    if (!content) initialForm.current = next;
+    setForm(next); initialized.current = true; completed.current = view.completion; setInvalid(false);
+  },[enabled,view.completion,view.job,view.pending,defaultTask,session,location.contextError]);
   let dirty = form.title !== "" || form.description !== "";
-  try {dirty = !view.job || !sameJobValue(jobFormContent(jobFormWithLocation(form, location.draft)),view.job.content);} catch {dirty = Object.keys(form).some(key => form[key as keyof JobForm] !== (view.job ? jobToForm(view.job.content) : emptyJobForm(defaultTask))[key as keyof JobForm]);}
+  try {const current = jobFormContent(jobFormWithLocation(form, location.draft)); dirty = !view.job || !sameJobValue(current,view.job.content);} catch {dirty = Object.keys(form).some(key => form[key as keyof JobForm] !== (view.job ? jobToForm(view.job.content) : initialForm.current)[key as keyof JobForm]);}
   dirty = dirty || offerLocationDirty(location.draft);
   useEffect(() => {if (!dirty && !view.pending) return; const warn = (event: BeforeUnloadEvent) => {event.preventDefault(); event.returnValue = "";};
     window.addEventListener("beforeunload",warn); return () => window.removeEventListener("beforeunload",warn);
@@ -49,7 +55,11 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
       <button type="button" className={`${jobSecondary} mt-3`} disabled={!enabled} onClick={reloadPolicies}>{t("locationContextRecheck")}</button></section> : null}
     <form onSubmit={event => void submit(event)} className="min-w-0 space-y-6">
       {categories.error ? <div role="alert" className={jobPanel}><p>{t("loadError")}</p><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
-      <JobFields form={form} change={(key,value) => {setForm(previous => changeJobFormField(previous,key,value)); setInvalid(false);}} categories={categories.items} disabled={!editable || categories.loading || categories.error}
+      <JobFields form={form} change={(key,value) => {
+        if (!editable || categories.loading || categories.error || !session.canEditContent()) return;
+        setForm(previous => changeJobFormField(previous,key,value)); setInvalid(false);
+        if (key === "salaryCurrency" && session.canRememberCurrency()) rememberOfferCurrency("job", session.getActor(), value);
+      }} categories={categories.items} disabled={!editable || categories.loading || categories.error}
         locationFields={<><OfferLocationFields kind="job" actor={session.getActor()} draft={location.draft} disabled={!editable} invalid={invalid} onChange={next => {location.change(next); setInvalid(false);}}/>
           {location.defaultError ? <div className="mt-3 text-sm text-neutral-600"><p role="status">{t("locationDefaultError")}</p>
             <button type="button" disabled={!editable} className={`${jobSecondary} mt-3`} onClick={location.retryDefault}>{t("locationDefaultRetry")}</button></div> : null}</>}/>

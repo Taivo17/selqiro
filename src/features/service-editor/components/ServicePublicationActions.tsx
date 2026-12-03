@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import type { ServicePublicationSession, ServicePublicationView } from "../../../entities/service/model/servicePublicationSession";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
@@ -14,37 +15,47 @@ const messages: Record<string, ServiceMessageKey> = {
   conflict: "conflict", contextChanged: "contextChanged", policiesChanged: "policyChanged", policiesRequired: "policyNeeded", rejected: "saveError",
   limited: "limited", storageLimited: "limited", busyElsewhere: "busyElsewhere", unknown: "unknown", cancelled: "cancelled", resume: "resume",
   locationExpired: "locationExpired", reselectLocation: "reselectLocationHelp",
-  publishedReadUnavailable: "publishedReadUnavailable",
+  publishedReadUnavailable: "publishedReadUnavailable", draftRestored: "draftRestored",
 };
-export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit}: {
+export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, separateDraft = false}: {
   session: ServicePublicationSession | null; view: ServicePublicationView; ready: boolean; canSubmit: boolean; publish: boolean;
-  error: ServiceMessageKey | null; onSubmit: () => void;
+  error: ServiceMessageKey | null; onSubmit: () => void; onNext?: () => void; onClear?: () => void; separateDraft?: boolean;
 }) {
   const {t} = useV2Translation(serviceEditorMessages), picker = useRef<HTMLInputElement>(null), [files, setFiles] = useState<File[]>([]);
   const recovery = ["resume", "needs_files", "unknown", "needs_attention"].includes(view.phase);
   const committed = view.result?.state === "published";
+  const completedCreate = committed && view.intent?.serviceId === null;
   const resumable = !committed && ["resume", "needs_files", "unknown"].includes(view.phase);
-  const feedback = error || messages[view.message] || (view.phase === "busy" ? "saving" : null);
+  const feedback = completedCreate ? "published" : error || (view.message === "resume" ? null : messages[view.message]) || (view.phase === "busy" ? "saving" : null);
   return <section aria-busy={view.phase === "busy"} data-service-publication-phase={view.phase} className="rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
     {recovery && !committed ? <p className="mb-3 font-semibold">{t("previousSaveBlocked")}</p> : null}
     {feedback ? <p role={error || recovery ? "alert" : "status"} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
-    {recovery && view.intent ? <details className="mb-4 rounded-2xl border border-neutral-200 p-4">
-      <summary className="cursor-pointer font-bold">{t("pendingDetails")}</summary>
-      <p className="mt-3 break-words font-bold">{view.intent.content.title}</p>
-      {view.intent.content.description ? <p className="mt-2 whitespace-pre-wrap break-words text-sm">{view.intent.content.description}</p> : null}
+    {completedCreate && view.intent ? <div className="mb-4 rounded-2xl bg-neutral-50 p-4">
+      <p className="break-words font-bold">{view.intent.content.title}</p>
       <p className="mt-2 text-sm">{t("locationHeading")}: {[view.intent.content.city, view.intent.content.country].filter(Boolean).join(", ") || t("locationMissing")}</p>
       <p className="mt-2 text-sm">{t("photoCount", {count: view.intent.gallery.length})}</p>
-      {!committed ? <p className="mt-3 text-sm text-neutral-600">{t("revisePending")}</p> : null}
-    </details> : null}
-    {resumable ? <div className="mb-4"><input ref={picker} type="file" hidden multiple accept="image/jpeg,image/png,image/webp" onChange={event => {setFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = "";}} />
+      <p className="mt-3 text-sm text-neutral-600">{t("publishedNext")}</p>
+      {separateDraft ? <p className="mt-3 text-sm">{t("separateDraft")}</p> : null}
+    </div> : null}
+    {recovery && !committed && view.intent ? <p className="mb-4 text-sm text-neutral-600">{t("pendingFormShown")} {t("photoCount", {count: view.intent.gallery.length})}</p> : null}
+    {resumable && view.phase === "needs_files" ? <div className="mb-4"><input ref={picker} type="file" hidden multiple accept="image/jpeg,image/png,image/webp" onChange={event => {setFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = "";}} />
       <button type="button" disabled={!ready} className={button} onClick={() => picker.current?.click()}>{t("selectOriginals")}</button>{files.length ? <span className="ml-3 text-sm">{files.length}</span> : null}</div> : null}
     <div className="flex flex-wrap gap-3">
       {view.phase === "editing" ? <button type="button" disabled={!ready || !session || !canSubmit} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={onSubmit}>{t(publish ? "publish" : "save")}</button> : null}
-      {recovery ? <><button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.inspect()}>{t("checkResult")}</button>
-        {resumable ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.resume(files)}>{t("continue")}</button> : null}
-        {!committed ? view.message === "locationExpired" ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.reselectLocation()}>{t("reselectLocation")}</button>
-          : <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.cancel()}>{t("cancel")}</button> : null}</> : null}
-      {view.phase === "closed" ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.reset(() => setFiles([]))}>{t("returnForm")}</button> : null}
+      {completedCreate && view.result?.service_id ? <>
+        <Link className={button} href={`/v2/service/${view.result.service_id}`}>{t("viewPublic")}</Link>
+        <Link className={button} href={`/v2/my-area/services/${view.result.service_id}/edit`}>{t("editService")}</Link>
+        {onNext ? <button type="button" disabled={!ready || !session || view.phase === "busy"} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={onNext}>{t(separateDraft ? "continueNextService" : "nextService")}</button> : null}
+      </> : null}
+      {recovery && !committed ? <>
+        {resumable ? <button type="button" disabled={!ready || !session} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={() => void session?.resume(files)}>{t("finishSave")}</button> : null}
+        <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.revise()}>{t("continueEditing")}</button>
+        {onClear ? <button type="button" disabled={!ready || !session} className={button} onClick={onClear}>{t("clearFields")}</button> : null}
+        {view.phase === "unknown" ? <button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.inspect()}>{t("retry")}</button> : null}
+      </> : null}
+      {committed && !completedCreate && !view.confirmed ? <button type="button" disabled={!ready || !session || view.phase === "busy"} className={button} onClick={() => void session?.inspect()}>{t("loadForEditing")}</button> : null}
+      {view.phase === "closed" ? <><button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.revise()}>{t("continueEditing")}</button>
+        {onClear ? <button type="button" disabled={!ready || !session} className={button} onClick={onClear}>{t("clearFields")}</button> : null}</> : null}
     </div>
   </section>;
 }

@@ -1,0 +1,41 @@
+{
+  "format": "selqiro_offer_forms_acceptance_v1",
+  "recorded_on": "2026-12-02 Europe/Tallinn",
+  "accepted_commit": "332becf785c27886ad3cca061a2b5eefd37a0e97",
+  "parent_commit": "8ff620783c73a57d48eb9631282a2d00c140b605",
+  "accepted_tree": "3bdeb9b23b5ee7a7b13885caee27ebee73721d45",
+  "report": {
+    "file": "selqiro-pakkumiste-parandused-20261201-raport-20261202-113114-2e141068e80b.json",
+    "bytes": 1821426,
+    "sha256": "eba442615488b0617aa54a9fdea5cd8de17b40812e498c75da0fe76b7dcd55fd",
+    "outcome": "complete",
+    "tests_pass": 802,
+    "fresh_build_exit_code": 0,
+    "database_apply_count": 1,
+    "after_commit_ack": true,
+    "independent_verify": true,
+    "commit_push_verified": true
+  },
+  "deployment": {
+    "evidence": "User screenshot: same commit 332becf, Ready / Production",
+    "tool_live_verification": false
+  },
+  "user_confirmed": [
+    "Mercedes public extra fields are visible",
+    "Mercedes extra fields and own locality are editable",
+    "Ordinary listing currency persists for the next listing",
+    "Job creation succeeds",
+    "Job location prefill persists"
+  ],
+  "not_yet_user_verified": [
+    "30-result progressive search and preload near card 25; currently fewer than 30 offers"
+  ],
+  "remaining": [
+    "Service creation stays locked after a bound published result when owner readback fails, for both retained profiles",
+    "Pending service fields and next-create flow need clear recovery actions",
+    "Service and job explicit currency preferences are not yet retained",
+    "Ordinary publication waiting must explain when the page can be closed"
+  ],
+  "identity_boundary": "New accounts choose individual OR company. Existing test profiles and their content remain separate; no merge or delete.",
+  "evidence_boundary": "This record accepts the previous installation only. It does not claim that the 2026-12-02 follow-up code is installed, that hosted owner-read failure is diagnosed, or that more-than-30 browsing passed in production."
+}

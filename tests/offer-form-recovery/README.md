@@ -1,74 +1,86 @@
 # Offer form recovery regressions
 
-This change separates a confirmed service publication from failure to read its
-saved details, exposes retained-publication recovery above disabled fields, and
-allows an untouched failed profile-default lookup to be retried. Job editor
-initialization uses bounded read recovery already used for the owner's job list;
-its policy and existing-job reads run sequentially.
+## Current service behavior
+
+A strict actor/request/attempt-bound `published` receipt finishes a new service.
+The creation page shows the saved title and links to view, edit or add another
+service. It does not wait for a separate owner display read. The canonical edit
+page still needs a strictly parsed owner snapshot before enabling edits.
+
+A retained unfinished command appears in the form. “Continue editing” records
+that intent locally, then durably cancels the exact old request before allowing
+changes. A lost cancellation reply is reconciled from status on remount. “Clear
+fields” clears only after confirmed cancellation; if publication won that race,
+the saved service remains visible. Original photo files must be selected again
+when they are no longer available in browser memory. A published result can
+start a fresh form without another prepare or publish request.
+
+The journal remains scoped to user, active profile and service/create context.
+Cross-tab cancellation and reset compare the displayed immutable command and
+known attempt. A newer journal is reconciled without being cancelled or cleared.
+Removing a completed journal in another tab cannot turn its submitted fields into
+a fresh publishable copy. Unrelated local text, photos and an explicitly chosen
+location are preserved when another tab completes its own new service.
 
 ## Evidence boundaries
 
-The user's screenshots show disabled new-service fields, a service that is public
-while its edit page cannot load, and a job form that opens after refreshing. They
-do not expose HTTP responses or SQL error codes. Source inspection established
-that unresolved service journals lock fields while the old recovery controls
-were below the form; a bound `published` receipt could be followed by failed
-owner readback and generic save feedback; failed initial defaults had no direct
-retry. These paths are reproduced by the Node tests. `55P03` is a synthetic fault
-used to test a bounded recovery boundary, not a confirmed live diagnosis.
+The user screenshots establish that service creation can remain disabled after
+publication. They do not reveal the underlying failed owner-read response. Source
+inspection established the permanent-lock mechanism: the final publication
+receipt previously became terminal only after an independent owner read passed.
+That failure retained the completed create journal and blocked every new form.
 
-No deterministic strict-envelope mismatch was found between the retained service
-owner/location SQL functions and their TypeScript parsers. Inspected auth-state
-callbacks defer asynchronous auth/database work. The patch preserves those
-parsers, actor checks, immutable journals, and explicit write reconciliation.
-Only owner/default reads gain an extra attempt; denied or malformed responses and
-writes do not.
+The strict owner, publication receipt and location parsers remain unchanged.
+Actual local native PostgreSQL prepare/publish/owner responses with zero and two
+managed images passed those parsers during diagnosis, including the typed
+location envelope. This does not identify the original production read failure.
+No database changes, identity merges, live account writes or production checks
+are implied by these fixtures.
 
-## Automated checks
+## Focused automated checks
 
 From the repository root:
 
 ```sh
-node --require ./tests/offer-location-v1/server-only-test-marker.cjs --test \
-  tests/job-editor-read-recovery.test.cjs \
-  tests/job-owner-read-recovery.test.cjs \
-  tests/offer-location-v1/default-read-recovery.test.cjs \
-  tests/offer-location-v1/service-draft.test.cjs \
-  tests/offer-location-v1/job-default-retry.test.cjs \
-  tests/offer-location-v1/service-transport.test.cjs \
+node --test \
+  tests/service-publication-session.test.cjs \
   tests/offer-location-v1/service-session.test.cjs \
   tests/service-editor-flow.test.cjs \
-  tests/service-publication-feedback.test.cjs
+  tests/service-publication-feedback.test.cjs \
+  tests/offer-location-v1/service-draft.test.cjs
 ```
 
-The 87 checks cover identical-actor bounded retry, cancellation, terminal denials
-and malformed envelopes, single-dispatch writes, restored journals, publication
-acknowledgment followed by owner-read failure, no duplicate publication, manual
-location winning over a late or explicitly retried default, and Estonian/English
-recovery controls. The control-markup tests use actual React DOM server rendering.
-The hook/flow tests use deterministic effect scheduling, not a browser.
+The 102 checks cover publication without owner-read dependency, strict failed
+owner reads for existing edits, exact pending fields and currency, cancellation
+failure and lost reply, publication winning a cancellation race, duplicate
+prevention, cross-tab ownership, deliberate location clear/keep/reselection,
+fresh profile defaults and remembered service currency. Control-markup tests use
+actual React DOM server rendering. Hook and editor-flow tests use deterministic
+effect scheduling, not a browser.
 
 ## Browser fixtures
 
 ```sh
-SELQIRO_BROWSER_EXECUTABLE=/path/to/chromium node tests/offer-form-recovery/browser.mjs
-SELQIRO_BROWSER_EXECUTABLE=/path/to/chromium node tests/offer-location-v1/job-hook-browser.mjs
+SELQIRO_BROWSER_EXECUTABLE=/path/to/actual/chromium node tests/offer-form-recovery/browser.mjs
+SELQIRO_BROWSER_EXECUTABLE=/path/to/actual/chromium node tests/offer-location-v1/job-hook-browser.mjs
 ```
 
-The new fixture uses actual React StrictMode, ServiceEditor with its owner,
-publication and location hooks, and JobEditorPage/useJobEditor/form/API. Auth,
+The recovery fixture bundles actual React StrictMode, ServiceEditor with its
+owner/publication/location hooks and JobEditorPage/useJobEditor/form/API. Auth,
 remote HTTP, policy/category catalogs, photos and unrelated cards are synthetic.
-It blocks external network access. Intended cases are retained-operation recovery
-at the top of the service form, confirmed publication with failed readback and
-one publication dispatch, explicit profile retry, late default versus manual
-choice, and job form initialization after client navigation without refresh.
-The existing job hook browser fixture adds explicit retry and manual-priority
-cases.
+It blocks external network access. Service cases cover retained and newly
+published results, immediate next form, unfinished form restoration and clear,
+lost cancellation reply after remount, and publication winning the clear race.
+The existing profile-default and job navigation cases remain present.
 
-In the current execution environment the new fixture bundled successfully, but
-Chromium could not launch because its executable was absent. The parent agent's
-standard Playwright browser download was denied by the environment network
-boundary. The generated `report.json` therefore records `passed: false` and an
-empty cases list. No browser, visual, live-account or production PASS is claimed.
-These fixtures must run in an environment with an installed browser; deployment
-and the reported real account flows still require verification.
+For compilation without browser execution:
+
+```sh
+SELQIRO_FORM_RECOVERY_BUILD_ONLY=1 node tests/offer-form-recovery/browser.mjs
+```
+
+This produces `status: "COMPILED_ONLY"`, `passed: null` and an empty cases list.
+The current execution environment has a Chromium launcher but lacks the browser
+executable it launches. The updated fixture compiled successfully, but no
+browser, visual, live-account or production PASS is claimed. These browser
+fixtures and the reported real account flows still need an installed browser.

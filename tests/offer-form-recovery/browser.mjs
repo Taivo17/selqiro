@@ -60,6 +60,11 @@ const proof={format:'selqiro-offer-form-recovery-browser-v1',started_at:new Date
 for(const file of stats.compilation.fileDependencies)if(file.startsWith(root+path.sep)&&!file.includes(`${path.sep}node_modules${path.sep}`)&&(await stat(file)).isFile())proof.inputs.push({path:path.relative(root,file),sha256:sha(await readFile(file))});
 proof.harness_sha256=sha(await readFile(fileURLToPath(import.meta.url)));
 const js=await readFile(path.join(output,'app.js'));proof.bundle_sha256=sha(js);
+if(process.env.SELQIRO_FORM_RECOVERY_BUILD_ONLY==='1'){
+ proof.passed=null;proof.status='COMPILED_ONLY';proof.boundary+=' Browser execution was not performed; this is compilation evidence only.';
+ proof.finished_at=new Date().toISOString();await writeFile(path.join(output,'report.json'),JSON.stringify(proof,null,2)+'\n');
+ process.stdout.write('Compiled actual React recovery fixture; browser not executed.\n');process.exit(0);
+}
 const server=createServer((request,response)=>{
  if(request.url==='/app.js'){response.setHeader('content-type','application/javascript');response.end(js);}
  else {response.setHeader('content-type','text/html; charset=utf-8');response.end('<!doctype html><html lang="et"><head><meta charset="utf-8"><style>body{font-family:sans-serif;max-width:980px;margin:20px auto}section{margin:18px 0;padding:16px;border:1px solid #ddd}label{display:block;margin:12px 0}input,textarea,select{display:block;padding:8px}button{padding:10px;margin:5px}[hidden]{display:none!important}</style></head><body><div id="root"></div><script src="/app.js"></script></body></html>');}
@@ -79,36 +84,70 @@ try{
   return !!(actions.compareDocumentPosition(fields)&Node.DOCUMENT_POSITION_FOLLOWING);
  });
  await ready('retained');
- await page.getByText('Teenus on salvestatud. Salvestatud andmeid ei saanud muutmiseks laadida. Jätkamiseks kontrolli salvestatud tulemust.',{exact:true}).waitFor();
- assert.equal(await page.locator('input[name="service-title"]').isDisabled(),true);
- assert.equal(await aboveFields(),true);
+ await page.getByText('Sinu teenus on avaldatud.',{exact:true}).waitFor();
+ assert.equal(await page.locator('input[name="service-title"]').count(),0);
  assert.equal(await page.getByRole('button',{name:'Avalda',exact:true}).count(),0);
- assert.equal(await page.getByRole('button',{name:'Jätka',exact:true}).count(),0);
- await page.screenshot({path:path.join(output,'retained-recovery.png'),fullPage:true});
- await page.evaluate(()=>{window.__offerRecovery.ownerAvailable=true;});
- await page.getByRole('button',{name:'Kontrolli salvestatud tulemust',exact:true}).click();
- await page.waitForFunction(()=>window.__offerRecovery.routes.length===1);
- assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.filter(call=>call.action==='publish'||call.action.startsWith('prepare')).length),0);
- record('A retained published operation explains disabled fields at the top and recovers by reads only');
+ assert.equal(await page.getByRole('link',{name:'Vaata teenust',exact:true}).getAttribute('href'),'/v2/service/33333333-3333-4333-8333-333333333333');
+ assert.equal(await page.getByRole('button',{name:'Kontrolli salvestatud tulemust',exact:true}).count(),0);
+ await page.screenshot({path:path.join(output,'retained-saved-result.png'),fullPage:true});
+ const firstCalls=await page.evaluate(()=>window.__offerRecovery.calls.map(call=>call.action));assert.ok(firstCalls.every(action=>action==='status'));
+ await page.evaluate(()=>window.__offerRecovery.remount());
+ await page.getByText('Sinu teenus on avaldatud.',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Lisa uus teenus',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'');
+ assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.some(call=>call.action==='publish'||call.action.startsWith('prepare')||call.action.startsWith('owner-read'))),false);
+ record('A retained published create survives StrictMode remount, shows saved result and opens a fresh form with status reads only');
 
  await ready('create');
- await page.waitForFunction(()=>document.querySelector('[data-service-editor-mode="editing"]'));
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
  await page.locator('input[name="service-title"]').fill('Uus sünteetiline teenus');
  await page.locator('select[name="service-category"]').selectOption('vehicle_machinery');
  await page.getByRole('button',{name:'Avalda',exact:true}).click();
- await page.getByText('Teenus on salvestatud. Salvestatud andmeid ei saanud muutmiseks laadida. Jätkamiseks kontrolli salvestatud tulemust.',{exact:true}).waitFor();
- assert.equal(await aboveFields(),true);
- assert.equal(await page.locator('input[name="service-title"]').isDisabled(),true);
- await page.getByRole('button',{name:'Kontrolli salvestatud tulemust',exact:true}).click();
- await page.getByText('Teenus on salvestatud. Salvestatud andmeid ei saanud muutmiseks laadida. Jätkamiseks kontrolli salvestatud tulemust.',{exact:true}).waitFor();
- assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.filter(call=>call.action==='publish').length),1);
- assert.equal(await page.getByRole('button',{name:'Jätka',exact:true}).count(),0);
- await page.evaluate(()=>{window.__offerRecovery.ownerAvailable=true;});
- await page.getByRole('button',{name:'Kontrolli salvestatud tulemust',exact:true}).click();
- await page.waitForFunction(()=>window.__offerRecovery.routes.length===1);
+ await page.getByText('Sinu teenus on avaldatud.',{exact:true}).waitFor();
+ assert.equal(await page.locator('input[name="service-title"]').count(),0);
+ await page.evaluate(()=>window.__offerRecovery.remount());await page.getByText('Sinu teenus on avaldatud.',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Lisa uus teenus',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'');
  const calls=await page.evaluate(()=>window.__offerRecovery.calls.map(call=>call.action));
- assert.equal(calls.filter(action=>action==='prepare-with-location').length,1);assert.equal(calls.filter(action=>action==='publish').length,1);
- record('A new service publishes once, explains failed owner readback and reaches edit after read recovery');
+ assert.equal(calls.filter(action=>action==='prepare-with-location').length,1);assert.equal(calls.filter(action=>action==='publish').length,1);assert.equal(calls.some(action=>action.startsWith('owner-read')),false);
+ record('A new service publishes once, shows success without a display read and allows another service');
+
+ await ready('prepared');
+ await page.getByRole('button',{name:'Jätka muutmist',exact:true}).waitFor();
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'Pooleli olnud teenus');
+ assert.equal(await page.locator('input[name="service-title"]').isDisabled(),true);assert.equal(await aboveFields(),true);
+ await page.getByRole('button',{name:'Jätka muutmist',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'Pooleli olnud teenus');
+ await page.evaluate(()=>window.__offerRecovery.remount());
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'Pooleli olnud teenus');
+ await page.getByRole('button',{name:'Tühjenda väljad',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled')?.value==='');
+ assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.some(call=>call.action==='publish'||call.action.startsWith('prepare'))),false);
+ record('An unfinished request shows its exact fields, safely returns to editing across remount and can be cleared');
+
+ await ready('cancel-failed');await page.getByRole('button',{name:'Tühjenda väljad',exact:true}).click();
+ await page.getByRole('button',{name:'Proovi uuesti',exact:true}).waitFor();
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'Pooleli olnud teenus');assert.equal(await page.locator('input[name="service-title"]').isDisabled(),true);
+ await page.evaluate(()=>{window.__offerRecovery.cancelFails=false;});await page.getByRole('button',{name:'Tühjenda väljad',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled')?.value==='');
+ record('A failed cancellation preserves the pending values and clearing succeeds only after confirmation');
+
+ await ready('cancel-lost');await page.getByRole('button',{name:'Jätka muutmist',exact:true}).click();
+ await page.getByRole('button',{name:'Proovi uuesti',exact:true}).waitFor();
+ await page.evaluate(()=>window.__offerRecovery.remount());
+ await page.waitForFunction(()=>document.querySelector('input[name="service-title"]:enabled'));
+ assert.equal(await page.locator('input[name="service-title"]').inputValue(),'Pooleli olnud teenus');
+ assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.some(call=>call.action==='publish'||call.action.startsWith('prepare'))),false);
+ record('A lost cancellation reply recovers the requested editable draft from a cancelled status after remount');
+
+ await ready('publish-race');await page.getByRole('button',{name:'Tühjenda väljad',exact:true}).click();
+ await page.getByText('Sinu teenus on avaldatud.',{exact:true}).waitFor();assert.equal(await page.locator('input[name="service-title"]').count(),0);
+ assert.equal(await page.evaluate(()=>window.__offerRecovery.calls.some(call=>call.action==='publish'||call.action.startsWith('prepare'))),false);
+ record('A publication winning the cancellation race remains a saved service and is never deleted or duplicated');
 
  await ready('default');
  await page.getByRole('button',{name:'Laadi profiili asukoht uuesti',exact:true}).click();

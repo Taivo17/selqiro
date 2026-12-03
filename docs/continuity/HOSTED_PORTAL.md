@@ -1,8 +1,8 @@
-> **Praegune seis 01.12.2026:** ASUKOHT-2 on commitis `8ff6207` paigaldatud.
-> Järgmine töö on **PAKKUMISED-UX-1**. Praegune juhis on
-> [OFFER_FORMS_INSTALL_20261201.et.md](OFFER_FORMS_INSTALL_20261201.et.md)
-> ja selle faili lõpu uus sissekanne. Allolev vana ASUKOHT-2 jätkamisjuhis
-> säilib ajaloona; selle `jatka.py` käsku ei korrata.
+> **Praegune seis 02.12.2026:** PAKKUMISED-UX-1 on commitis `332becf` paigaldatud.
+> Järgmine töö on **TEENUS-TAAS-1**. Praegune juhis on
+> [SERVICE_FORM_RECOVERY_INSTALL_20261202.et.md](SERVICE_FORM_RECOVERY_INSTALL_20261202.et.md)
+> ja selle faili lõpu 02.12.2026 sissekanne. Allolevad vanad paigaldusjuhised
+> säilivad ajaloona; nende paigalduskäske ei korrata.
 
 ---
 
@@ -97,3 +97,54 @@ Sama uue commit’i Ready / Production järel järgi kuut vastuvõtusammu uues
 salvestusele järgnev lugemisviga vajab salvestatud tulemuse kontrolli,
 mitte sama teenuse uut avaldamist. ASUKOHT-3/4 ja konto kustutamine jäävad
 järjekorda. Autoriteetne seis on jätkuvalt `CURRENT_STATE.json`.
+
+
+## 02.12.2026 — praegune parandus TEENUS-TAAS-1
+
+PAKKUMISED-UX-1 täpne Maci raport (1 821 426 baiti, SHA256
+`eba442615488b0617aa54a9fdea5cd8de17b40812e498c75da0fe76b7dcd55fd`)
+kinnitab commit'i `332becf785c27886ad3cca061a2b5eefd37a0e97`, 802 läbinud
+testi, värsket build'i, üht kontrollitud SQL-i rakendamist ning commit/push-i.
+Sama versiooni Ready / Production on kasutaja ekraanipildil. Mersu lisaväljad,
+nende muutmine, kuulutuse valuutamälu ning tööpakkumise lisamine on kasutaja
+poolt vastu võetud. Üle 30 pakkumise tootmise kerimiskatse on veel ootel.
+
+Teenuse loomise lukustumine tuleb kinnitatud avaldamise ja sellele järgnenud
+muutmisandmete lugemise sidumisest. Uues voos piisab loomise lõpetamiseks
+samale käsule seotud serveri avaldamiskinnitusest. Järgneb teenuse kokkuvõte
+ning „Vaata teenust”, „Muuda teenust” ja „Lisa uus teenus”. Muutmisandmed
+loetakse alles muutmisvaate avamisel. Tootmise lugemisvea täpset põhjust
+selle paranduse ega eraldatud katsetega ei tõendata.
+
+Poolelioleva teenuse senised andmed kuvatakse vormis. „Jätka muutmist” ja
+„Tühjenda väljad” sulgevad esmalt sama avaldamiskatse ning peavad saama
+kinnituse. Kadunud vastus, teine vaheleht või vahepeal lõppenud avaldamine
+ei tohi kustutada teise käsu andmeid ega tekitada sama teenuse koopiat.
+Teenuste ja tööpakkumiste viimane valitud valuuta säilib sama brauseri
+kasutaja, profiili ja pakkumise tüübi piires. Taastatud või salvestatud
+pakkumise enda väärtused jäävad ülimuslikuks.
+
+Uus pakett on `selqiro-teenuse-vormi-taastamine-20261202.zip`. Üks käsk:
+
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-vormi-taastamine-20261202/uuenda.py" --publish
+```
+
+Uuendaja kontrollib täpset 332becf lähtealust, senist raportiahelat, tööpuud,
+sõltuvusi ning värskeid teste ja build'i. Uut SQL-i ei käivitata. Kontosid
+ja profiile ei ühendata. Arvuti võib sulgeda pärast lõplikku avaldamise
+kinnitust; „Kinnitan avaldamist” või „Avaldamine on pooleli” ajal ei lubata
+brauserist sõltumatut lõpetamist. Vastuseta jäänud päringu tulemus selgitatakse
+sama katse järgi järgmisel avamisel.
+
+Ettevalmistuse lõplikud kontrolliarvud ja tõendi piirid on failis
+`CURRENT_STATE.json`, logid paketi `proof/` ning `evidence/runner/` all.
+Töötavat Chromiumi ei olnud: Reacti brauserikatse kompileeriti, brauseris
+käivitatud juhte on 0. Uut Maci käiku ega tootmise vastuvõttu ei väideta.
+
+Saada uue käigu real **SAADA SEE FAIL:** näidatud uus JSON-raport. Sama uue
+commit'i Ready / Production järel kontrolli mõlema senise profiili lukust
+vabanemist, järgmist teenust, poolelioleva vormi taastamist/tühjendamist ja
+teenuste/tööde valuutavalikut. Kui eraldi muutmisvaate lugemine veel ei
+õnnestu, uuritakse seda järgmise konkreetse tõendi alusel. Konto kustutamise
+tervik ning ASUKOHT-3/4 jäävad oma senisesse tööjärjekorda.

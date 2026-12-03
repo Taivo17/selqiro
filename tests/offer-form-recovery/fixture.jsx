@@ -25,7 +25,7 @@ const receipt=(command,state)=>({schema_version:1,content_type:'service',actor_u
  state,attempt_id:A,service_id:S,edit_revision:'1',publication_event_id:state==='published'?E:null,slots:[]});
 const key=`selqiro:v2:service-publication:1:${U}:${I}:create`;
 const clone=value=>JSON.parse(JSON.stringify(value));
-export const fixture={actor,scenario,routes:[],calls:[],defaultRequests:[],jobCalls:[],ownerAvailable:false,
+export const fixture={actor,scenario,routes:[],calls:[],defaultRequests:[],jobCalls:[],ownerAvailable:false,cancelFails:scenario==='cancel-failed',cancelReplyLost:scenario==='cancel-lost',
  policy:{snapshot:policy,loading:false,error:false,refresh(){},policy:null},
  categories:[{code:'vehicle_machinery',parentCode:null,labelEt:'Autoteenused',labelEn:'Vehicle services',sortOrder:1}],
  router:{replace:href=>fixture.routes.push(href)},
@@ -45,6 +45,12 @@ export const fixture={actor,scenario,routes:[],calls:[],defaultRequests:[],jobCa
   if(action==='status')return clone(operations.get(body.requestKey).result);
   if(action==='prepare'||action==='prepare-with-location'){
    const result=receipt(body,'prepared');operations.set(body.requestKey,{command:clone(body),result});return clone(result);
+  }
+  if(action==='cancel'){
+   if(fixture.cancelFails)throw Error('outcome_unknown');
+   const operation=operations.get(body.requestKey);operation.result=operation.result.state==='published'||scenario==='publish-race'?receipt(operation.command,'published'):receipt(operation.command,'cancelled');
+   if(fixture.cancelReplyLost)throw Error('outcome_unknown');
+   return clone(operation.result);
   }
   if(action==='publish'){
    const operation=operations.get(body.requestKey),command=operation.command;
@@ -78,15 +84,16 @@ const sdk=createClient('https://job-form-fixture.invalid','synthetic-public-key'
 fixture.client={rpc:sdk.rpc.bind(sdk),auth:{onAuthStateChange(){return{data:{subscription:{unsubscribe(){}}}}}}};
 // Seed an unresolved prior operation exactly in the create scope: the same boundary
 // that locks the new form after a lost response. No operation is dispatched here.
-if(scenario==='retained'){
+if(['retained','prepared','cancel-failed','cancel-lost','publish-race'].includes(scenario)){
  const command={expectedUserId:U,expectedIdentityId:I,requestKey:R,serviceId:null,expectedRevision:null,content,gallery:[],policySnapshot:policy};
- operations.set(R,{command,result:receipt(command,'published')});
+ operations.set(R,{command,result:receipt(command,scenario==='retained'?'published':'prepared')});
  localStorage.setItem(key,JSON.stringify({version:1,requestKey:R,command,attemptId:A,dispatched:[],preparation:[]}));
 }else localStorage.removeItem(key);
 function App(){
- const [screen,setScreen]=useState(scenario==='job'?'home':'service');
+ const [screen,setScreen]=useState(scenario==='job'?'home':'service'),[generation,setGeneration]=useState(0);
+ fixture.remount=()=>setGeneration(value=>value+1);
  return screen==='home'?<button onClick={()=>setScreen('job')}>Ava tööpakkumise vorm</button>:
-  screen==='job'?<JobEditorPage/>:<ServiceEditor userId={U} serviceId={null}/>;
+  screen==='job'?<JobEditorPage/>:<ServiceEditor key={generation} userId={U} serviceId={null}/>;
 }
 window.__offerRecovery=fixture;
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);

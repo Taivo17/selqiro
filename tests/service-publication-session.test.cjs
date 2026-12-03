@@ -65,8 +65,8 @@ function fixture({edit=false,initialStatus='published'}={}) {
 }
 for(const mode of ['fixed','from','hourly','contact'])test(mode+': one Publish commits canonical service and two ordered verified photos',async()=>{
   const f=fixture(),value=input(false,mode);value.gallery=[{file:new Blob(['first image']),isPrimary:false},{file:new Blob(['second image']),isPrimary:true}];
-  await f.session.start(value);const view=f.session.getSnapshot();assert.equal(view.phase,'published');assert.equal(view.confirmed.service.id,S);
-  assert.equal(view.confirmed.service.priceType,mode);assert.equal(view.confirmed.images[1].isPrimary,true);
+  await f.session.start(value);const view=f.session.getSnapshot();assert.equal(view.phase,'published');assert.equal(view.result.service_id,S);assert.equal(view.confirmed,null);
+  assert.equal(f.store.stored.content.priceType,mode);assert.equal(f.store.stored.images[1].is_primary,true);assert.equal(f.calls.some(c=>c.action==='owner-read'),false);
   assert.equal(f.calls.filter(c=>c.action==='prepare').length,1);assert.equal(f.calls.filter(c=>c.action==='publish').length,1);assert.equal(f.calls.filter(c=>c.action==='put').length,2);
   assert.equal(f.store.command.serviceId,null);assert.equal(Object.hasOwn(f.store.command,'confirmations'),false);assert.equal(f.store.command.policySnapshot.length,1);
   assert.ok(f.calls.findIndex(c=>c.action==='persist')<f.calls.findIndex(c=>c.action==='prepare'));
@@ -145,10 +145,10 @@ test('another tab retiring the same terminal journal preserves verified form han
   const f=fixture({edit:true});await f.session.start(input(true));const confirmed=f.session.getSnapshot().confirmed;f.store.journal=null;
   await f.session.inspect();assert.equal(f.session.getSnapshot().confirmed,confirmed);await f.session.finishEdit(confirmed);assert.equal(f.session.getSnapshot().phase,'editing');
 });
-test('mismatched owner content/gallery cannot show successful publication at matching revision',async()=>{
+test('mismatched owner content/gallery never become an editable snapshot even when commit is proved',async()=>{
   for(const mutate of [r=>{r.content.title='Wrong title'},r=>{r.content.priceAmount='75.00'},r=>{r.images[0].url=`/api/v2/service-owner-media/${Q}/0`}]){
-    const f=fixture(),v=input();v.gallery=[{file:new Blob(['photo']),isPrimary:true}];f.hooks.afterPublish=async()=>mutate(f.store.stored);
-    await f.session.start(v);assert.equal(f.session.getSnapshot().phase,'unknown');assert.ok(f.store.journal);}
+    const f=fixture({edit:true}),v=input(true);v.gallery=[{file:new Blob(['photo']),isPrimary:true}];f.hooks.afterPublish=async()=>mutate(f.store.stored);
+    await f.session.start(v);assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.session.getSnapshot().confirmed,null);assert.equal(f.session.getSnapshot().message,'publishedReadUnavailable');assert.ok(f.store.journal);}
 });
 test('a later verified owner revision is acknowledged without falsely claiming it matches this save',async()=>{
   const f=fixture({edit:true});f.hooks.afterPublish=async()=>{f.store.stored.edit_revision='5';f.store.stored.content.title='Later owner edit'};
@@ -189,4 +189,66 @@ test('status receipt confirms exact published/archived transition and revision w
   assert.equal(bindServiceActivityReceipt(receipt,actor,S,'3','published','archived').status,'archived');
   for(const bad of [{...receipt,edit_revision:'5'},{...receipt,changed:false},{...receipt,status:'published'},{...receipt,active_until:'2027-02-06'}])
     assert.throws(()=>bindServiceActivityReceipt(bad,actor,S,'3','published','archived'));
+});
+
+test('completed create is proved by the bound receipt and never depends on a separate owner read',async()=>{
+ const f=fixture();f.hooks['owner-read']=()=>assert.fail('Create does not need an owner read');await f.session.start(input());
+ assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.session.getSnapshot().confirmed,null);
+ const key=f.store.journal.requestKey;let cleared=null;await f.session.reset(value=>{cleared=value});
+ assert.equal(cleared,key);assert.equal(f.store.journal,null);assert.equal(f.session.getSnapshot().phase,'editing');
+ assert.equal(f.calls.filter(c=>c.action==='publish').length,1);
+});
+test('a retained published create reconciles by status alone and stays saved when another tab retires it',async()=>{
+ const f=fixture();await f.session.start(input());const recovered=new Session(f.deps);f.calls.length=0;await recovered.inspect();
+ assert.deepEqual(f.calls.map(c=>c.action),['status']);assert.equal(recovered.getSnapshot().phase,'published');
+ f.store.journal=null;await recovered.inspect();assert.equal(recovered.getSnapshot().phase,'published');
+ let reset=false;await recovered.reset(()=>{reset=true});assert.equal(reset,true);assert.equal(recovered.getSnapshot().phase,'editing');
+ assert.deepEqual(f.calls.map(c=>c.action),['status']);
+});
+test('new form reset reconciles a newer pending request without cancelling, clearing or submitting it',async()=>{
+ const f=fixture();await f.session.start(input());const next=plain(f.store.journal);next.requestKey=Q;next.command.requestKey=Q;next.command.content.title='Newer unfinished service';
+ f.store.journal=next;f.store.result={...f.store.result,request_key:Q,state:'prepared',publication_event_id:null};f.calls.length=0;
+ let reset=false;await f.session.reset(()=>{reset=true});assert.equal(reset,false);assert.equal(f.session.getSnapshot().phase,'resume');
+ assert.equal(f.session.getSnapshot().intent.requestKey,Q);assert.equal(f.session.getSnapshot().intent.content.title,'Newer unfinished service');
+ assert.deepEqual(f.calls.map(c=>c.action),['status']);assert.deepEqual(f.store.journal,next);
+});
+for(const method of ['revise','discard','cancel','reselectLocation'])test(method+': a delayed action cannot cancel a different request placed in the journal',async()=>{
+ const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());
+ const gate=deferred();f.deps.withLock=async work=>{await gate.promise;return work()};f.calls.length=0;
+ const work=f.session[method]();const next=plain(f.store.journal);next.requestKey=Q;next.command.requestKey=Q;next.command.content.title='Another tab draft';f.store.journal=next;
+ gate.resolve();await work;assert.equal(f.calls.some(c=>c.action==='cancel'),false);assert.deepEqual(f.store.journal,next);
+ assert.equal(f.session.getSnapshot().message,'contextChanged');
+});
+test('revision restores exact pending command only after a durable cancellation and survives remount',async()=>{
+ const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());const original=plain(f.store.journal.command);
+ await f.session.revise();assert.equal(f.session.getSnapshot().phase,'editing');assert.equal(f.session.getSnapshot().recoveryDraft,true);
+ assert.deepEqual(f.session.getSnapshot().intent,original);assert.equal(f.store.journal.draftRecovery,true);assert.equal(f.store.result.state,'cancelled');
+ const next=new Session(f.deps);await next.inspect();assert.equal(next.getSnapshot().phase,'editing');assert.equal(next.getSnapshot().recoveryDraft,true);
+ delete f.hooks.publish;const changed=input();changed.content.title='Changed after safe cancellation';await next.start(changed);
+ assert.equal(next.getSnapshot().phase,'published');assert.notEqual(f.store.journal.requestKey,original.requestKey);assert.equal(f.store.command.content.title,changed.content.title);
+});
+for(const method of ['revise','discard'])test(method+': an unknown cancellation retains data and a publication winning the race is never cleared',async()=>{
+ const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());const before=plain(f.store.journal);
+ f.hooks.cancel=()=>{throw Error('outcome_unknown')};let reset=false;await f.session[method](()=>{reset=true});assert.deepEqual(f.store.journal,method==='revise'?{...before,draftRecovery:true}:before);assert.equal(reset,false);
+ f.hooks.cancel=()=>f.receipt('published');await f.session[method](()=>{reset=true});assert.equal(f.session.getSnapshot().phase,'published');
+ assert.equal(reset,false);assert.deepEqual(f.store.journal,method==='revise'?{...before,draftRecovery:true}:before);assert.equal(f.calls.some(c=>c.action==='owner-read'),false);
+});
+test('edit with failed owner read cannot retire its journal through the create reset path',async()=>{
+ const f=fixture({edit:true});f.hooks['owner-read']=()=>{throw Error('outcome_unknown')};await f.session.start(input(true));
+ assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.session.getSnapshot().confirmed,null);await f.session.reset();assert.ok(f.store.journal);
+});
+
+for(const field of ['request_key','attempt_id','identity_id','publication_event_id'])test('create does not accept a mismatched or incomplete published receipt: '+field,async()=>{
+ const f=fixture();f.hooks.publish=()=>({...f.receipt('published'),[field]:field==='publication_event_id'?null:Q});await f.session.start(input());
+ assert.equal(f.session.getSnapshot().phase,'unknown');assert.notEqual(f.session.getSnapshot().result?.state,'published');
+ await f.session.reset();assert.ok(f.store.journal);assert.equal(f.calls.some(c=>c.action==='owner-read'),false);
+});
+
+test('lost cancellation reply after Continue editing restores the durable command on remount',async()=>{
+ const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());const original=plain(f.store.journal.command);
+ f.hooks.cancel=()=>{assert.equal(f.store.journal.draftRecovery,true,'recovery intent must be durable before sending cancel');f.store.result=f.receipt('cancelled');throw Error('outcome_unknown')};
+ await f.session.revise();assert.equal(f.session.getSnapshot().phase,'unknown');assert.deepEqual(f.store.journal.command,original);
+ delete f.hooks.cancel;const restored=new Session(f.deps);f.calls.length=0;await restored.inspect();
+ assert.equal(restored.getSnapshot().phase,'editing');assert.equal(restored.getSnapshot().recoveryDraft,true);assert.deepEqual(restored.getSnapshot().intent,original);
+ assert.deepEqual(f.calls.map(c=>c.action),['status']);assert.ok(f.store.journal);
 });

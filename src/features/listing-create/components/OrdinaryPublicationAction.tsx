@@ -179,6 +179,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         onChange={e => setChecked(e.target.checked)} className="mt-1" />{t("acceptTerms")}</label> : null}
     </div> : null}
     <p role="status" aria-live="polite" className="text-sm">{translateListingCreateMessage(language, c.contextError || message || c.view.message, c.contextError || message ? undefined : c.view.messageParams)}</p>
+    {busy && !terminal ? <p className="text-sm text-neutral-600">{t("keepPublicationPageOpen")}</p> : null}
     {!terminal && c.contextError ? <button type="button" disabled={busy}
       className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
       onClick={c.retryContext}>{t("checkIdentity")}</button> : null}
@@ -193,9 +194,9 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       onClick={() => { void startNext(); }}>{t("addNextListing")}</button> : <div className="flex flex-wrap gap-3">
       {c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => { void submit(c.view.phase !== "editing"); }}
         className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
-        {busy ? t("pleaseWait") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
+        {busy ? t("publicationInProgress") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
       </button> : null}
-      {c.view.phase !== "editing" ? <button type="button" disabled={busy || !c.contextReady} className="rounded-full border px-5 py-3 font-bold"
+      {c.view.phase !== "editing" ? <button type="button" disabled={busy || !c.contextReady} className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
         onClick={() => { if (c.actor && c.canAct(c.actor)) setCancelOpen(true); }}>{t("cancelPublication")}</button> : null}
     </div>}
     {cancelOpen && !terminal ? <div role="alertdialog" aria-label={t("cancelThisPublication")} className="space-y-3 rounded-2xl border p-4">

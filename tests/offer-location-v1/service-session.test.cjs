@@ -20,13 +20,13 @@ function owner(command,revision='2'){
  content:{...copy(command.content),serviceId:S},images:[],policy_snapshot:[{document_id:P,version:'1',content_hash:'a'.repeat(64)}],
  created_at:time,updated_at:time,published_at:time,sort_order:0};
 }
-function fixture(){
+function fixture(edit=false){
  let journal=null,command=null,receipt=null,point=null,serial=0;
  const calls=[],hooks={},state={get journal(){return journal},set journal(v){journal=v},get point(){return point},set point(v){point=v}};
  const result=state=>({schema_version:1,content_type:'service',actor_user_id:U,identity_id:I,request_key:journal.requestKey,state,
   attempt_id:state==='not_found'?null:A,service_id:state==='not_found'?null:S,edit_revision:state==='not_found'?null:state==='published'?'2':'1',
   publication_event_id:state==='published'?E:null,slots:[]});
- const deps={actor,serviceId:null,projectOrigin:'https://abcdefghijklmnopqrst.supabase.co',readJournal:()=>journal&&copy(journal),
+ const deps={actor,serviceId:edit?S:null,projectOrigin:'https://abcdefghijklmnopqrst.supabase.co',readJournal:()=>journal&&copy(journal),
   writeJournal:value=>{journal=copy(value)},clearJournal:()=>{journal=null},withLock:async fn=>fn(),canAct:()=>true,
   uuid:()=>`aaaaaaaa-aaaa-4aaa-8aaa-${String(++serial).padStart(12,'0')}`,digest:async()=>assert.fail('No photos'),putPart:async()=>assert.fail('No uploads'),
   request:async(action,body)=>{calls.push({action,body:copy(body)});if(hooks[action]){const value=await hooks[action](body);if(value!==undefined)return value;}
@@ -42,20 +42,20 @@ function fixture(){
   }};
  return {session:new Session(deps),deps,state,calls,hooks};
 }
-test('new service location is outside unchanged v1 content and uses the explicit branch through confirmed readback',async()=>{
+test('new service publishes its captured location without waiting for a separate owner display read',async()=>{
  const f=fixture(),value=input();await f.session.start(value);const view=f.session.getSnapshot();
- assert.equal(view.phase,'published');assert.deepEqual(view.confirmed.location,location);
- assert.deepEqual(f.calls.map(x=>x.action),['prepare-with-location','publish','owner-read-with-location']);
+ assert.equal(view.phase,'published');assert.equal(view.confirmed,null);assert.deepEqual(f.state.point,location);
+ assert.deepEqual(f.calls.map(x=>x.action),['prepare-with-location','publish']);
  assert.deepEqual(f.state.journal.command.content,value.content);assert.deepEqual(f.state.journal.expectedLocation,location);
  assert.throws(()=>bindServicePrepare(f.state.journal.command,actor,null),'legacy prepare refuses an attached location');
  assert.deepEqual(bindServicePrepareWithLocation(f.state.journal.command,actor,null),f.state.journal.command);
 });
-test('legacy journal remains v1 and sends exactly its original prepare and owner-read branch',async()=>{
+test('legacy journal remains v1 and sends exactly its original prepare branch',async()=>{
  const f=fixture(),value=input();delete value.location;delete value.expectedLocation;
  f.hooks.prepare=()=>{throw Error('outcome_unknown')};await f.session.start(value);
  const original=copy(f.state.journal);delete f.hooks.prepare;
  const resumed=new Session(f.deps);await resumed.resume();assert.equal(resumed.getSnapshot().phase,'published');
- assert.deepEqual(f.calls.map(x=>x.action),['prepare','status','prepare','publish','owner-read']);
+ assert.deepEqual(f.calls.map(x=>x.action),['prepare','status','prepare','publish']);
  assert.deepEqual(f.calls[0].body,original.command);assert.deepEqual(f.calls[2].body,original.command);
  assert.equal(Object.hasOwn(f.state.journal,'expectedLocation'),false);assert.equal(Object.hasOwn(f.state.journal.command,'location'),false);
 });
@@ -64,8 +64,8 @@ test('lost prepare retries the exact new command and frozen point, without a pro
  await f.session.start(value);const before=copy(f.state.journal);value.location.selection.location.place_name='Paide';
  delete f.hooks['prepare-with-location'];const resumed=new Session(f.deps);await resumed.resume();
  assert.equal(resumed.getSnapshot().phase,'published');assert.deepEqual(f.calls[2].body,before.command);
- assert.deepEqual(resumed.getSnapshot().confirmed.location,location);
- assert.deepEqual(f.calls.map(x=>x.action),['prepare-with-location','status','prepare-with-location','publish','owner-read-with-location']);
+ assert.equal(resumed.getSnapshot().confirmed,null);assert.deepEqual(f.state.point,location);
+ assert.deepEqual(f.calls.map(x=>x.action),['prepare-with-location','status','prepare-with-location','publish']);
 });
 test('a prepared operation resumes after proof expiry without a second prepare',async()=>{
  const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());
@@ -80,18 +80,18 @@ test('known expiry before prepare preserves the exact journal until explicit can
  await f.session.cancel();assert.equal(f.session.getSnapshot().phase,'closed');assert.ok(f.state.journal);
  await f.session.reset();assert.equal(f.state.journal,null);
 });
-test('same-text different coordinates and a missing typed envelope cannot acknowledge success',async()=>{
+test('same-text different coordinates and a missing envelope never become editable owner data',async()=>{
  for(const bad of ['point','envelope']){
-  const f=fixture();f.hooks['owner-read-with-location']=()=>bad==='point'
+  const f=fixture(true),value=input();value.content.serviceId=S;value.expectedRevision='1';f.hooks['owner-read-with-location']=()=>bad==='point'
    ?{snapshot:owner(f.state.journal.command),location:{...location,latitude:59}}
    :owner(f.state.journal.command);
-  await f.session.start(input());assert.equal(f.session.getSnapshot().phase,'unknown');assert.ok(f.state.journal);
+  await f.session.start(value);assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.session.getSnapshot().confirmed,null);assert.equal(f.session.getSnapshot().message,'publishedReadUnavailable');assert.ok(f.state.journal);
  }
 });
 test('saved point keep and explicit clear require their captured readback point',async()=>{
- const keep=fixture();keep.state.point=copy(location);const kept=input();kept.location={action:'keep'};
+ const keep=fixture(true);keep.state.point=copy(location);const kept=input();kept.content.serviceId=S;kept.expectedRevision='1';kept.location={action:'keep'};
  await keep.session.start(kept);assert.equal(keep.session.getSnapshot().phase,'published');assert.deepEqual(keep.session.getSnapshot().confirmed.location,location);
- const clear=fixture();clear.state.point=copy(location);const cleared=input();cleared.location={action:'clear'};cleared.expectedLocation=null;
+ const clear=fixture(true);clear.state.point=copy(location);const cleared=input();cleared.content.serviceId=S;cleared.expectedRevision='1';cleared.location={action:'clear'};cleared.expectedLocation=null;
  cleared.content.country=null;cleared.content.city=null;await clear.session.start(cleared);
  assert.equal(clear.session.getSnapshot().phase,'published');assert.equal(clear.session.getSnapshot().confirmed.location,null);
 });

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
 import type { ServiceOwnerSnapshot } from "../../../entities/service/model/servicePublication";
 import type { ServicePublicationSession, ServicePublicationView } from "../../../entities/service/model/servicePublicationSession";
-import { hasServiceOfferLocation } from "../../../entities/service/model/serviceOfferLocation";
+import { hasServiceOfferLocation, type ServicePublicationIntent } from "../../../entities/service/model/serviceOfferLocation";
 import { changeOfferLocationPlace, clearOfferLocation, newOfferLocationDraft, offerLocationDirty,
   offerLocationContextFailure, prefillOfferLocation, restoredOfferLocationDraft, selectOfferLocation, validOfferLocationDraft,
   type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
@@ -11,10 +11,21 @@ import { readOfferLocationDefault } from "../../../shared/location/offerLocation
 
 type Context = {actor: PublicationActor | null; serviceId: string | null; active: boolean; canAct: () => boolean;
   retry?: () => void; snapshot: ServiceOwnerSnapshot | null; session: ServicePublicationSession | null; view: ServicePublicationView};
+function pendingLocation(intent: ServicePublicationIntent, snapshot: ServiceOwnerSnapshot | null): OfferLocationDraft {
+  if (hasServiceOfferLocation(intent)) {
+    if (intent.location.action === "select") return selectOfferLocation(newOfferLocationDraft(), intent.location.selection);
+    if (intent.location.action === "clear") return clearOfferLocation(newOfferLocationDraft());
+    return restoredOfferLocationDraft(snapshot?.location ?? null,
+      {country: intent.content.country ?? "", city: intent.content.city ?? ""});
+  }
+  const legacy = restoredOfferLocationDraft(null, {country: intent.content.country ?? "", city: intent.content.city ?? ""});
+  return legacy.countryQuery || legacy.placeQuery ? changeOfferLocationPlace(legacy, legacy.placeQuery) : clearOfferLocation(legacy);
+}
 export function useServiceOfferLocation({actor, serviceId, active, canAct, retry, snapshot, session, view}: Context) {
   const [draft, setDraft] = useState<OfferLocationDraft>(newOfferLocationDraft);
   const recovered = useRef<string | null>(null);
   const manuallyChosen = useRef(false);
+  const [manualChange, setManualChange] = useState(false);
   const [contextFailure, setContextFailure] = useState(false);
   const [defaultUnavailable, setDefaultUnavailable] = useState(false);
   const userId = actor?.userId, identityId = actor?.identityId;
@@ -29,11 +40,13 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
   useEffect(() => {
     if (!view.intent) return;
     const intent = view.intent;
-    if (view.recoveryDraft && recovered.current !== intent.requestKey && (!serviceId || snapshot && Object.hasOwn(snapshot, "location")) && hasServiceOfferLocation(intent)
-      && intent.location.action === "select") {
+    if (view.recoveryDraft && recovered.current !== intent.requestKey && (!serviceId || snapshot && Object.hasOwn(snapshot, "location"))) {
       recovered.current = intent.requestKey;
-      const suggestion = intent.location.selection;
-      setDraft(current => changeOfferLocationPlace(selectOfferLocation(current, suggestion), suggestion.location.place_name));
+      const restored = pendingLocation(intent, snapshot);
+      // A selected proof belongs to the cancelled request. Require a fresh
+      // choice for its replacement; an explicit clear remains a clear.
+      setDraft(hasServiceOfferLocation(intent) && intent.location.action === "select"
+        ? changeOfferLocationPlace(restored, restored.placeQuery) : restored);
       return;
     }
     if (serviceId) return;
@@ -42,12 +55,7 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDraft(current => {
       if (current.initialized) return current;
-      if (hasServiceOfferLocation(intent)) {
-        if (intent.location.action === "select") return selectOfferLocation(current, intent.location.selection);
-        return clearOfferLocation(current);
-      }
-      const legacy = restoredOfferLocationDraft(null, {country: intent.content.country ?? "", city: intent.content.city ?? ""});
-      return legacy.countryQuery || legacy.placeQuery ? changeOfferLocationPlace(legacy, legacy.placeQuery) : clearOfferLocation(legacy);
+      return pendingLocation(intent, snapshot);
     });
   }, [serviceId, snapshot, view.intent, view.recoveryDraft]);
   useEffect(() => {
@@ -63,7 +71,7 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
     return () => {live = false; controller.abort();};
   }, [serviceId, userId, identityId, active, session, view.phase, view.intent, draft.initialized, contextFailure, canAct]);
   const change = (next: OfferLocationDraft) => {
-    if (active && canAct() && !contextFailure) {manuallyChosen.current = true; setDraft(next); setDefaultUnavailable(false);}
+    if (active && canAct() && !contextFailure) {manuallyChosen.current = true; setManualChange(true); setDraft(next); setDefaultUnavailable(false);}
   };
   const retryContext = () => {if (contextFailure) {setContextFailure(false); retry?.();}};
   const retryDefault = () => {
@@ -71,6 +79,12 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
       || contextFailure || view.phase !== "editing" || view.intent) return;
     setDefaultUnavailable(false); setDraft(newOfferLocationDraft());
   };
-  return {draft, change, dirty: offerLocationDirty(draft), valid: !contextFailure && validOfferLocationDraft(draft),
-    defaultUnavailable, contextFailure, retryContext, retryDefault};
+  const reset = () => {
+    if (serviceId || !active || !canAct()) return;
+    manuallyChosen.current = false; setManualChange(false); recovered.current = null;
+    setDefaultUnavailable(false); setContextFailure(false); setDraft(newOfferLocationDraft());
+  };
+  const displayedDraft = view.phase !== "editing" && view.intent ? pendingLocation(view.intent, snapshot) : draft;
+  return {draft, displayedDraft, change, dirty: offerLocationDirty(draft), valid: !contextFailure && validOfferLocationDraft(draft),
+    manualChange, defaultUnavailable, contextFailure, retryContext, retryDefault, reset};
 }

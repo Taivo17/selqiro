@@ -118,3 +118,29 @@ for(const kind of ['authChanged','actorChanged','forbidden'])test(kind+': failed
  f.view.retryContext();await f.flush();assert.equal(retries,1);assert.equal(f.requests.length,2);
  f.requests[1].resolve(selection);await f.flush();assert.equal(f.view.contextFailure,false);assert.equal(f.view.valid,true);f.unmount();
 });
+
+for(const mode of ['clear','keep','legacy'])test('general recovery restores '+mode+' location intent rather than the owner baseline',async()=>{
+ for(const edit of [false,true]){
+  const base={location,service:{country:'Estonia',city:'Paide'}};
+  const intent={requestKey:'aaaaaaaa-aaaa-4aaa-8aaa-111111111111',content:mode==='clear'?{country:null,city:null}:mode==='legacy'?{country:'Finland',city:'Helsinki'}:{country:'Estonia',city:'Paide'},
+   ...(mode==='legacy'?{}:{location:{action:mode}})};
+  const f=harness({serviceId:edit?'33333333-3333-4333-8333-333333333333':null,snapshot:edit?base:null,
+   view:{phase:'editing',intent,recoveryDraft:true}});await f.flush();assert.equal(f.requests.length,0);
+  if(mode==='clear'){assert.equal(f.view.draft.mode,'clear');assert.equal(f.view.draft.placeQuery,'');assert.equal(f.view.valid,true);}
+  if(mode==='keep'){assert.equal(f.view.draft.mode,'keep');assert.equal(f.view.draft.placeQuery,'Paide');assert.equal(f.view.valid,true);}
+  if(mode==='legacy'){assert.equal(f.view.draft.mode,'editing');assert.equal(f.view.draft.placeQuery,'Helsinki');assert.equal(f.view.valid,false);}
+  f.unmount();
+ }
+});
+test('a pending location is displayed without replacing the unrelated local choice underneath',async()=>{
+ const f=harness();await f.flush();f.requests[0].resolve(selection);await f.flush();assert.equal(f.view.manualChange,false);
+ f.change(draft=>f.model.selectOfferLocation(draft,{...selection,location:{...location,place_name:'Tartu'}}));await f.flush();assert.equal(f.view.manualChange,true);
+ f.context.view={phase:'resume',intent:{requestKey:'aaaaaaaa-aaaa-4aaa-8aaa-111111111111',location:{action:'clear'},content:{country:null,city:null}}};f.rerender();await f.flush();
+ assert.equal(f.view.displayedDraft.mode,'clear');assert.equal(f.view.displayedDraft.placeQuery,'');assert.equal(f.view.draft.placeQuery,'Tartu');
+ f.context.view={phase:'editing',intent:null};f.rerender();await f.flush();assert.equal(f.view.displayedDraft.placeQuery,'Tartu');f.unmount();
+});
+test('starting a fresh service resets location once and lets the profile default load again',async()=>{
+ const f=harness();await f.flush();f.requests[0].resolve(selection);await f.flush();
+ f.change(draft=>f.model.clearOfferLocation(draft));await f.flush();assert.equal(f.view.manualChange,true);f.view.reset();await f.flush();
+ assert.equal(f.requests.length,2);assert.equal(f.view.manualChange,false);f.requests[1].resolve(selection);await f.flush();assert.equal(f.view.draft.placeQuery,'Paide');f.unmount();
+});

@@ -6,14 +6,15 @@ import type { ServiceEditorForm } from "../model/serviceEditorForm";
 import { useServiceCategories } from "../../service-category-selection/model/useServiceCategories";
 import { buildServiceCategoryTree } from "../../../entities/service-category/model/types";
 import type { Service, ServicePriceType } from "../../../entities/service/model/types";
+import { getListingCurrency, LISTING_CURRENCIES } from "../../../shared/currency/listingCurrencies.generated";
 
 const panel = "rounded-[28px] border border-black/5 bg-white p-5 shadow-sm sm:p-6";
 const input = "mt-2 min-h-12 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 disabled:bg-neutral-50 disabled:text-neutral-500";
 const label = "block text-sm font-bold text-neutral-700";
 
-export default function ServiceFields({form, original, disabled, onChange, locationSlot}: {
+export default function ServiceFields({form, original, disabled, onChange, onCurrencyChange, locationSlot}: {
   form: ServiceEditorForm; original?: Service | null; disabled: boolean; onChange: (next: ServiceEditorForm) => void;
-  locationSlot?: ReactNode;
+  onCurrencyChange?: (currency: string) => void; locationSlot?: ReactNode;
 }) {
   const {language, t} = useV2Translation(serviceEditorMessages), categories = useServiceCategories();
   const tree = useMemo(() => buildServiceCategoryTree(categories.categories), [categories.categories]);
@@ -79,8 +80,11 @@ export default function ServiceFields({form, original, disabled, onChange, locat
               onChange={event => change("priceAmount", event.target.value)} />
           </label>
           <label className={label}>{t("currency")}
-            <select name="service-currency" value={form.currency} className={input} onChange={event => change("currency", event.target.value)}>
-              <option value="EUR">EUR</option>{form.currency !== "EUR" ? <option value={form.currency}>{form.currency}</option> : null}
+            <select name="service-currency" value={form.currency} className={input} onChange={event => {
+              if (!disabled) {if (onCurrencyChange) onCurrencyChange(event.target.value); else change("currency", event.target.value);}
+            }}>
+              {!getListingCurrency(form.currency) ? <option value={form.currency}>{form.currency}</option> : null}
+              {LISTING_CURRENCIES.map(currency => <option key={currency.code} value={currency.code}>{currency.code} — {currency.name}</option>)}
             </select>
           </label>
         </> : null}
