@@ -399,3 +399,36 @@ test('clicking old Next reconciles a newer pending journal and exposes effective
   const writes=h.requests.filter(r=>r.action==='cancel'||r.action==='publish'||r.action.startsWith('prepare'));assert.equal(writes.length,2);
  }finally{h.close();}
 });
+
+for(const cached of [false,true])test('clearing a restored service immediately retires recovery feedback with '+(cached?'ten cached photos':'ten missing photos'),async()=>{
+ const h=harness({create:true});try{
+  h.storage.set(`selqiro:v2:service-currency:1:${U}:${I}`,'SEK');
+  h.seedPending('prepared','USD',10,cached);await h.flush();await h.action.props.session.inspect();await h.flush();await h.revise();
+  assert.equal(h.action.props.view.recoveryDraft,true);assert.ok(h.clearButton);
+  assert.equal(h.gallery.props.photos.length,cached?10:0);
+  await h.clear();
+  assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.description,'');
+  assert.equal(h.fields.props.form.currency,'SEK');assert.equal(h.fields.props.disabled,false);
+  assert.equal(h.gallery.props.photos.length,0);assert.equal(h.storage.has(h.key),false);
+  assert.equal(h.action.props.view.phase,'editing');assert.equal(h.action.props.view.intent,null);
+  assert.equal(h.action.props.view.message,'');assert.deepEqual(plain(h.action.props.view.restoredPhotos),[]);
+  assert.equal(h.action.props.view.photoStorageUnavailable,false);
+  assert.equal(h.action.props.view.recoveryDraft,false,'clearing resets session recovery state without a page reload');
+  assert.equal(h.clearButton,undefined);assert.equal(h.unsavedNotice,false);assert.equal(h.unloadBlocked,false);
+  assert.equal(h.requests.some(r=>r.action==='publish'||r.action.startsWith('prepare')),false);
+ }finally{h.close();}
+});
+
+test('clearing an expired location recovery immediately opens a clean form without stale recovery feedback',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection});try{
+  h.seedLocationRecovery();await h.flush();assert.equal(h.action.props.view.recoveryDraft,true);
+  assert.equal(h.fields.props.form.title,'Restored unfinished service');assert.ok(h.clearButton);
+  await h.clear();
+  assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.description,'');
+  assert.equal(h.locality.props.draft.placeQuery,'Paide');assert.equal(h.storage.has(h.key),false);
+  assert.equal(h.action.props.view.intent,null);assert.equal(h.action.props.view.message,'');
+  assert.equal(h.action.props.view.recoveryDraft,false,'clearing expired location recovery resets the same canonical view');
+  assert.equal(h.clearButton,undefined);assert.equal(h.unsavedNotice,false);assert.equal(h.unloadBlocked,false);
+  assert.equal(h.requests.some(r=>r.action==='publish'||r.action.startsWith('prepare')),false);
+ }finally{h.close();}
+});

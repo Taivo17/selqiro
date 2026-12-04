@@ -24,8 +24,9 @@ export async function readWebObjectBytes(fetcher: UploadFetch, url: string, head
     if(response.status === 404) { cancel(); return null; } // only NOT READY, never permission to remove/retry a write
     if(response.status===401 || response.status===403) { cancel(); return webFail("unauthorized"); }
     if(response.status===400 && response.headers.get("content-type")?.split(";")[0].trim()==="application/json" && response.body) {
-      // Native Storage 1.83.5's REST renderer sends its structured NoSuchKey/404
-      // as HTTP 400. Consume the real bounded response; never synthesize HTTP 404.
+      // Storage REST renders its structured missing-object/404 as HTTP 400,
+      // with or without the NoSuchKey code. Accept only those two exact bounded
+      // envelopes; never infer absence from a generic error or synthesize HTTP 404.
       const declared=response.headers.get("content-length"), encoding=response.headers.get("content-encoding");
       if((encoding!==null&&encoding!=="identity") || response.headers.has("content-range") ||
          (declared!==null&&(!/^[1-9][0-9]*$/.test(declared)||Number(declared)>1024))) {
@@ -41,9 +42,9 @@ export async function readWebObjectBytes(fetcher: UploadFetch, url: string, head
         }
         if(declared!==null&&size!==Number(declared)) return webFail("outcome_unknown");
         const error=JSON.parse(Buffer.concat(chunks,size).toString("utf8"));
-        if(error&&typeof error==="object"&&!Array.isArray(error)&&
-           Object.keys(error).sort().join(",")==="code,error,message,statusCode"&&
-           error.statusCode==="404"&&error.code==="NoSuchKey"&&error.error==="not_found"&&error.message==="Object not found") return null;
+        const keys=error&&typeof error==="object"&&!Array.isArray(error)?Object.keys(error).sort().join(","):"";
+        if((keys==="error,message,statusCode"||keys==="code,error,message,statusCode"&&error.code==="NoSuchKey")&&
+           error.statusCode==="404"&&error.error==="not_found"&&error.message==="Object not found") return null;
         return webFail("outcome_unknown");
       } finally { void reader.cancel().catch(()=>{}); }
     }

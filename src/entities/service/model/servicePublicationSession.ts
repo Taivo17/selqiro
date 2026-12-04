@@ -44,7 +44,7 @@ export type ServicePublicationDeps = {
   photoStore?: ServiceDraftPhotoStore;
 };
 const initial = (): ServicePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null,
-  restoredPhotos: [], photoStorageUnavailable: false});
+  recoveryDraft: false, restoredPhotos: [], photoStorageUnavailable: false});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
 
 /** An editable saved snapshot must match the committed content and gallery.

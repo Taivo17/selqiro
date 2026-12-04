@@ -1,0 +1,60 @@
+{
+  "accepted_completed_report_sha256": "c98b4b568b2c853a18e79393fd3eaa20786fa8002195b06ed46f2e9b70869cb2",
+  "accepted_package_manifest_sha256": "f1ba3c12c8564f8d290592b57ac626a90ca07925001c56cfd2c2d1dd63535a7e",
+  "commit": "88ad336195d1181366da64bf6bb632f312099a3a",
+  "database_installation": {
+    "cleanup_dispatched": false,
+    "complete_response_bytes": 352,
+    "contract_sha256": "6490c09757d787f593fcf1d2b2be67e69b9d451f60feddbaf2403adb04160a2e",
+    "dispatch_count": 1,
+    "http_status": 201,
+    "installation_verified_at_utc": "2026-12-04T15:47:07.888022Z",
+    "query_sha256": "ad15de773c3dbadd78e607798c454f5df158f93d1f2f5b9b01617dfb27160d39",
+    "worker_elapsed_seconds": 1.873,
+    "worker_stdout_bytes": 724,
+    "worker_stdout_sha256": "b1e974b174d352c14d36ddf182285ee48fcbab8d49aa509a75acff5c532a6f10"
+  },
+  "deployment": {
+    "commit_prefix": "88ad336",
+    "independent_live_deployment_query": false,
+    "production": true,
+    "ready": true,
+    "source": "latest user screenshot relayed in task"
+  },
+  "does_not_establish": [
+    "Current account storage capacity or physical cleanup.",
+    "Successful ten-photo publication.",
+    "Correct form reset after the new user reproduction."
+  ],
+  "format": "selqiro-service-retry-current-baseline-contract-v1",
+  "github_cross_check_file": "github-inventory-cross-check.json",
+  "github_cross_check_sha256": "348a4760bbab457089673fa8451e2760e386b04341ecfd655eddc5e5d7de964c",
+  "no_live_database_or_previous_checks_need_repeating_to_accept_this_baseline": true,
+  "parent": "d1ac589ea697df36f607d4d21e03a81e8dded271",
+  "relevant_hashes_file": "service-retry-relevant-hashes.json",
+  "relevant_hashes_sha256": "b8f8b8f76192a9135078461b515d9a056f4fe0c234b78be88e4ec2cdad2a6a2a",
+  "source_count": 2756,
+  "source_guard_boundary": "2756 tracked paths with exact modes/blob IDs/SHA256 at the accepted commit; a new updater must revalidate current local state before writing its own scope.",
+  "source_inventory_file": "current-baseline-inventory.json",
+  "source_inventory_sha256": "31b0290a76682435d69669fddd054c5bee7f88295a764ff7fb59e671137f01c6",
+  "status": "accepted",
+  "tree_oid": "893a3b1b2fc12a750be0af68222a3ed704307a80",
+  "current_work": "TEENUS-TAASKATSE-20261204",
+  "remaining_issues": [
+    "Restored-draft notice persists after field reset until refresh.",
+    "New ten-photo publication remains blocked by retained capacity and is absent publicly and in My Area.",
+    "Intermittent public image failures and user-observed slowness are not resolved by one successful observation."
+  ],
+  "preparation": {
+    "application_files": [
+      "src/entities/service/model/servicePublicationSession.ts",
+      "src/server/listing-publication/web/webObjectHttp.ts"
+    ],
+    "targeted_tests_passed": 49,
+    "combined_build_passed": true,
+    "build_proof_sha256": "66950ef3fc0874d5363ba0523e7caf37801e7e73cd447cfaf3f81ea9d2809794",
+    "deployed": false,
+    "ten_photo_publication_verified": false,
+    "new_diagnostic_query_sha256": "d3ec635dfa3a09fbbd649ac3d54790090ba8290fb2fd71a12a0a29139df29952"
+  }
+}

@@ -251,3 +251,25 @@ kustutamise ja värske puudumise kinnitama enne mahuarvestuse vabastamist.
 Sünteetilised PostgreSQL rolli-/tehingukatsed on paketi proof/sql tõendites.
 Uus Maci raport, Ready / Production ja päris kümne foto kasutuskatse on ootel.
 Avaliku pildi esialgse veavastuse põhjust see mahukoristus veel ei tõenda.
+
+
+## 04.12.2026 — taastamisteate ja failihoidla vastuse parandus
+
+88ad336 paigaldus on täpse 17.47.39 Maci raporti ja Ready / Production pildi
+alusel kinnitatud. Kasutaja järgnev kümne foto katse jäi siiski serveri
+ajutise fotomahu piirangu taha. Paigaldus ja kasutuse õnnestumine on eraldi.
+
+Tühjendamise järel alles jääva taastamisteate põhjus on korratud: algolekust
+puudus recoveryDraft:false. Teine kitsas parandus lisab listing-piltide
+lugejale sama täpse kolme väljaga puudumisvastuse toe, mis profile-media
+koristuses juba olemas oli. Nelja väljaga NoSuchKey vastus ja kõik senised
+piirid säilivad. HTTP puudumisvastus ei vabasta mahtu ilma SQL-kviitungita.
+Tootmise tegelikku vastusekuju ei ole täheldatud.
+
+49 sihitud rakendustesti ning üks ühine värske build läbisid. Täpne kogu
+praegune mahuarvestus vajab uut ühekordset lugemist. Uus lugemispakett on
+selqiro-teenuse-mahu-seis-20261204; see ei kirjuta andmeid. Rakenduse eraldi
+paranduspakett ja käsud on SERVICE_RETRY_INSTALL_20261204.et.md failis.
+
+Uut Maci paigaldust, kümne foto edu ega avaliku meedia kiiruse lahendatust
+ei väideta. Vanad kontrolli- ja paigalduskäsud on ajalugu, mitte uus samm.
