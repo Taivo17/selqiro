@@ -2,11 +2,13 @@ import {privateUploadHttp,type UploadFetch} from "../../../entities/listing/api/
 import {isUploadUuid} from "../../../entities/listing/model/privatePublicationUpload";
 import {readWebObjectBytes} from "../web/webObjectHttp";
 import {verifiedWebByteCache, type VerifiedWebByteCache, type VerifiedWebIdentity} from "../web/verifiedWebByteCache";
+import {isPublicMediaVariant, type PublicMediaVariant} from "../web/fixedMediaVariant";
+import {publicMediaVariantCache, type PublicMediaVariantCache} from "../web/publicMediaVariantCache";
 import {serviceConfig,type WorkerConfig} from "./cleanupOne";
 import {row,isHash,fail} from "./finalContract";
 export type ListingMediaFailure = Readonly<{
  stage: "binding_request" | "binding_response" | "binding_absent" | "object_read" | "object_integrity"
-  | "recheck_request" | "recheck_response" | "recheck_absent" | "binding_changed";
+  | "recheck_request" | "recheck_response" | "recheck_absent" | "binding_changed" | "variant";
  status: number;
  databaseCode?: string;
  transportCode?: "outcome_unknown" | "aborted" | "invalid_response" | "unauthorized";
@@ -27,25 +29,27 @@ const mediaContracts = {
  * byte read, including cache hits. No SOURCE, redirects or private URL disclosure. */
 export function createManagedMediaHandler(kind:ManagedMediaKind,config:WorkerConfig,fetcher:UploadFetch=fetch,
  owner?:ManagedMediaOwner,onFailure?:(failure:ListingMediaFailure)=>void,
- options: {cache?: VerifiedWebByteCache} = {}) {
+ options: {cache?: VerifiedWebByteCache; variant?: PublicMediaVariant; variants?: PublicMediaVariantCache} = {}) {
  const {origin,headers}=serviceConfig(config);
  if(kind!=="listing"&&kind!=="horse_offer"&&kind!=="service")return fail("input");
  const contract=mediaContracts[kind];
  const cache=options.cache??verifiedWebByteCache(fetcher);
+ const variant=options.variant,variants=variant?(options.variants??publicMediaVariantCache(fetcher)):undefined;
  if(owner&&(!isUploadUuid(owner.userId)||!isUploadUuid(owner.identityId)||!owner.accessToken||!owner.publicKey))return fail("input");
  return async function serve(attemptId:string,ordinalText:string,signal?:AbortSignal):Promise<Response> {
   const started=performance.now(),timings=new Map<string,number>();
   const duration=(start:number)=>Math.min(120_000,Math.max(0,Math.round(performance.now()-start)));
-  let failure:ListingMediaFailure|undefined,cacheState:"hit"|"miss"|"unused"="unused";
+  let failure:ListingMediaFailure|undefined,cacheState:"hit"|"miss"|"unused"="unused",variantCacheState:"hit"|"miss"|"unused"="unused";
   const timed=async<T>(name:string,work:()=>Promise<T>):Promise<T>=>{
    const begin=performance.now();try{return await work();}finally{timings.set(name,duration(begin));}
   };
   const out=(status:number,body:Uint8Array|null=null)=>new Response(body===null?null:new Uint8Array(body).buffer,{status,headers:{
    "Cache-Control":"private, no-store, max-age=0","Content-Type":body?"image/webp":"text/plain",
    "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Cross-Origin-Resource-Policy":"same-origin",
-   "Server-Timing":[...timings].map(([name,value])=>`${name};dur=${value}`).concat(`media;dur=${duration(started)}`,`media_cache;desc="${cacheState}"`).join(", "),
+   "Server-Timing":[...timings].map(([name,value])=>`${name};dur=${value}`).concat(`media;dur=${duration(started)}`,`media_cache;desc="${cacheState}"`,`variant_cache;desc="${variantCacheState}"`).join(", "),
    ...(status>=500&&failure?{"X-Selqiro-Media-Stage":failure.stage}:{})}});
   if(typeof attemptId!=="string"||attemptId.length!==36||!isUploadUuid(attemptId)||typeof ordinalText!=="string"||ordinalText.length!==1||!/^\d$/.test(ordinalText))return out(404);
+  if(variant!==undefined&&(!isPublicMediaVariant(variant)||owner))return out(400);
   const ordinal=Number(ordinalText);
   let stage:ListingMediaFailure["stage"]="binding_request",reported=false;
   const report=(value:ListingMediaFailure)=>{
@@ -80,7 +84,10 @@ export function createManagedMediaHandler(kind:ManagedMediaKind,config:WorkerCon
    if(signal?.aborted)return out(503);
    const identity:VerifiedWebIdentity={projectOrigin:origin,kind,audience:owner?"owner":"public",
     bucket:String(binding.bucket_id),path:String(binding.object_path),sha256:String(binding.sha256),bytes:Number(binding.bytes)};
-   let bytes=cache.get(identity);cacheState=bytes===null?"miss":"hit";
+   let bytes=variant&&variants?variants.get(identity,variant):null;
+   if(variant)variantCacheState=bytes===null?"miss":"hit";
+   if(bytes===null){
+   bytes=cache.get(identity);cacheState=bytes===null?"miss":"hit";
    if(bytes===null){
     stage="object_read";
     bytes=await timed("object",()=>readWebObjectBytes(fetcher,origin+"/storage/v1/object/authenticated/"+binding.bucket_id+"/"+binding.object_path,
@@ -90,6 +97,11 @@ export function createManagedMediaHandler(kind:ManagedMediaKind,config:WorkerCon
     const verified=bytes!==null&&cache.verifyAndStore(identity,bytes);
     timings.set("verify",duration(begin));
     if(bytes===null||!verified){report({stage:"object_integrity",status:503});return out(503);}
+   }
+   if(variant&&variants){
+    stage="variant";
+    bytes=await timed("variant",()=>variants.derive(identity,variant,bytes!,signal));
+   }
    }
    const after=await timed("recheck",()=>get(true));if(after===null)return out(404);
    if(Object.keys(binding).some(k=>binding[k]!==after[k])){report({stage:"binding_changed",status:503});return out(503);}

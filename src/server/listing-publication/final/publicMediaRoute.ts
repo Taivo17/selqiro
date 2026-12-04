@@ -3,6 +3,7 @@ import type { UploadFetch } from "../../../entities/listing/api/privateUploadHtt
 import { publicationRuntimeConfig, assertPublicationReadEnvironment, isHostedPublicationRuntime } from "../journey/integrationRuntime";
 import { publicReadContractDiagnostic } from "../journey/hostedPreviewReadiness";
 import { createManagedMediaHandler, type ManagedMediaKind, type ListingMediaFailure } from "./serveListingMedia";
+import { parsePublicMediaVariant } from "../web/fixedMediaVariant";
 
 type PublicMediaDiagnostic = Readonly<{ kind: ManagedMediaKind; stage: ListingMediaFailure["stage"] | "environment";
   status: number; elapsedMs?: number; databaseCode?: string; transportCode?: ListingMediaFailure["transportCode"] }>;
@@ -31,6 +32,8 @@ export async function publicMediaRoute(kind: ManagedMediaKind, request: Request,
   const params = await context.params;
   if (typeof params.attemptId !== "string" || params.attemptId.length !== 36 || !isUploadUuid(params.attemptId)
       || typeof params.ordinal !== "string" || params.ordinal.length !== 1 || !/^\d$/.test(params.ordinal)) return error(404);
+  const variant = parsePublicMediaVariant(request.url);
+  if (variant === null) return error(400);
   const config = publicationRuntimeConfig();
   if (!config) return error(404);
   if (isHostedPublicationRuntime(config) && request.headers.get("host") !== new URL(config.appOrigin).host) return error(403);
@@ -41,7 +44,7 @@ export async function publicMediaRoute(kind: ManagedMediaKind, request: Request,
     const response = await createManagedMediaHandler(kind, config, fetcher, undefined, failure => {
       // Missing/currently unavailable images are ordinary 404s, not server faults.
       if (failure.stage !== "binding_absent" && failure.stage !== "recheck_absent") report({ kind, ...failure });
-    })(params.attemptId, params.ordinal, request.signal);
+    }, { variant })(params.attemptId, params.ordinal, request.signal);
     return finish(response);
   } catch (failure) {
     report({ kind, stage: "environment", status: 503, elapsedMs: elapsed(), ...publicReadContractDiagnostic(failure) });

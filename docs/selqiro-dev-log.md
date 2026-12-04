@@ -1,3 +1,16 @@
+<!-- SELQIRO_PUBLIC_MEDIA_LOADING_READY_20261204 -->
+## 04.12.2026 — kümne fotoga teenus avaldatud; avaliku galerii laadimisparandus valmis paigaldamiseks
+
+`7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3` paigaldus on viimase Maci raporti ja Ready / Production kuvatõmmisega kinnitatud. Kasutaja kustutas poolelioleva vormi andmed ning avaldas Milline Vedu teenuse kümne fotoga. See on konkreetse avaldamise edu; anonüümseid vanu kontoridu ei seostata profiilinimedega ning vana ruumivabanemise täpset põhjust ei järeldata.
+
+Avalikus brauseris kordus puuduvate pisipiltide viga: teine suur foto avanes, kuid selle pisipilt jäi numbriks. Lähtekoodis jäi pisipildi veaseis suure foto edust sõltumatuks ning pisipildid küsisid täissuurusega WEB-faile. Parandus lisab eraldi pisipildi oleku ja piiratud taastumise, fikseeritud 256/768 px variandid ning ühise kolme taustalaadimise piiri. Valitud suur pilt ja suurendus ei oota taustajärjekorda. Värske nähtavuse/seose kontroll ning no-store säilivad igal vastusel; SQL-i, sõltuvusi ja Storage-faile ei muudeta.
+
+Eelmise vestluse pooleliolev töö taastati bait-baidilt. Säilitatud 22 galerii-, 7 kaardi- ja 13 serverikatset on läbitud, täielik Next 16.4.6 build samuti. Kõik 1087 build’i sisendräsi kontrolliti uues vestluses üle. Ka kõik 2775 alusfaili taastati GitHubi ja vastuvõetud inventuuriga kattuvate räsidena; puudunud 139 faili lisati olemasolevaid muutmata. Läbitud rakenduskatseid ega build’i ei korratud. Parandatud versiooni päris brauserikatse jäi keskkonnatõkke taha (puuduv kohalik brauseribinaar ja pilvebrauserile ligipääsmatu kohalik testserver); brauserijuhtumeid on 0, mitte PASS.
+
+Uus paigalduskandidaat on `selqiro-avalikud-pildid-20261204.zip`. Maci paigaldus, uus commit/push ja deployment on veel tegemata. Järgmine tegevus on täpne paigalduskäsk `docs/continuity/HOSTED_PORTAL.md` järgi, seejärel olemasoleva teenuse kõigi kümne pisipildi, noolte ja suurenduse kontroll uuel Ready / Production versioonil. Tänane tööjärg on `CURRENT_STATE.json`-is; eelnevate failide vanad käsud säilivad arhiivis.
+
+---
+
 <!-- SELQIRO_PROFILE_LOCATION_PREPARED_20261127 -->
 ## 27.11.2026 — asukoha metaandmed vastu võetud; profiili kohavalik ette valmistatud
 

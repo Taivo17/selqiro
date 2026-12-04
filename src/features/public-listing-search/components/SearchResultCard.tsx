@@ -16,11 +16,12 @@ import { saveListingReturnContext } from "../../listing-navigation/model/listing
 import { saveSearchReturnWindow, type SearchReturnWindow } from "../model/searchReturnWindow";
 import { horsePriceDisplay } from "../../../entities/horse-offer/model/publicHorse";
 import { usePublicImage } from "../../../shared/media/usePublicImage";
+import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 
 export default function SearchResultCard({item, returnWindow}: {item: PublicSearchCard; returnWindow?: SearchReturnWindow}) {
   const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
-  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(item.imageUrl, true);
+  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(publicMediaVariant(item.imageUrl, "card"), true);
 
   const ref = useRef<HTMLElement>(null);
   function remember(event: MouseEvent<HTMLAnchorElement>) {

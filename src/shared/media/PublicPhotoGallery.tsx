@@ -5,6 +5,7 @@ import { publicUiMessages } from "../../../lib/i18n/catalogs/publicUi";
 import { useV2Translation } from "../i18n/V2LanguageProvider";
 import { usePublicImage } from "./usePublicImage";
 import { PublicImageRetry, PublicImageStatus } from "./PublicImageStatus";
+import { PublicPhotoThumbnail } from "./PublicPhotoThumbnail";
 
 export type PublicGalleryPhoto = Readonly<{
   id: string;
@@ -53,9 +54,8 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
   const selectedIndex = Math.max(0, photos.findIndex(photo => photo.id === selectedId));
   const photo = photos[selectedIndex];
   const viewerOpen = expanded && !!photo;
-  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(photo?.src);
+  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, loaded: imageReady, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(photo?.src);
   const {ref: fullImageRef, key: fullImageKey, src: fullImageSource, failed: fullImageFailed, loading: fullImageLoading, onLoad: fullImageLoaded, onError: fullImageErrored, retry: fullImageRetry} = usePublicImage(viewerOpen ? photo.fullSrc || photo.src : null);
-  const [thumbnailErrors, setThumbnailErrors] = useState<ReadonlySet<string>>(() => new Set());
   const multiple = photos.length > 1;
   const navigationKey = JSON.stringify([photo?.id, photo?.src, photos.length]);
   const galleryNavigation = useGalleryNavigation(multiple && !viewerOpen, navigationKey);
@@ -195,23 +195,10 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
         </p>
         {multiple ? <div className="mt-4 flex max-w-full gap-3 overflow-x-auto overscroll-x-contain pb-3 pr-2"
           aria-label={t("gallery_thumbnails", { title })}>
-          {photos.map((item, index) => <button type="button" key={item.id} aria-label={t("show_image_of_count", { index: index + 1, count: photos.length })}
-            aria-pressed={index === selectedIndex} onClick={() => {
-              setSelectedId(item.id); galleryNavigation.reveal();
-              if (thumbnailErrors.has(item.thumbnailSrc || item.src)) setThumbnailErrors(previous => {
-                const next = new Set(previous); next.delete(item.thumbnailSrc || item.src); return next;
-              });
-            }}
-            className={"h-20 w-24 shrink-0 rounded-[18px] border-2 p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 md:w-28 "
-              + (index === selectedIndex ? "border-amber-500 bg-amber-50" : "border-transparent hover:border-neutral-300")}>
-            {thumbnailErrors.has(item.thumbnailSrc || item.src) ? <span className="flex h-full items-center justify-center rounded-[14px] bg-neutral-100 text-sm text-neutral-500">{index + 1}</span> :
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={item.thumbnailSrc || item.src} alt="" loading="lazy" decoding="async" draggable={false} referrerPolicy="no-referrer"
-                onError={() => setThumbnailErrors(previous => new Set([
-                  ...[...previous].filter(url => photos.some(photo => (photo.thumbnailSrc || photo.src) === url)), item.thumbnailSrc || item.src,
-                ]))}
-                className="h-full w-full rounded-[14px] object-cover object-[center_40%]" />}
-          </button>)}
+          {photos.map((item, index) => <PublicPhotoThumbnail key={JSON.stringify([item.id, item.src, item.thumbnailSrc])}
+            photo={item} index={index} count={photos.length} selected={index === selectedIndex}
+            mainImageReady={imageReady && photo.src === item.src}
+            onSelect={() => { setSelectedId(item.id); galleryNavigation.reveal(); }} />)}
         </div> : null}
       </> : <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[26px] bg-neutral-100 text-neutral-500">
         {t("no_image")}
@@ -235,7 +222,7 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
           onClick={event => { if (event.target === event.currentTarget && !suppressClickRef.current) closeViewer(); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={fullImageKey} ref={fullImageRef} src={fullImageSource} alt={t("image_alt", { title, index: selectedIndex + 1 })} draggable={false}
-            onLoad={fullImageLoaded} onError={fullImageErrored} decoding="async" referrerPolicy="no-referrer"
+            onLoad={fullImageLoaded} onError={fullImageErrored} decoding="async" fetchPriority="high" referrerPolicy="no-referrer"
             className={`max-h-full max-w-full select-none object-contain ${fullImageFailed ? "invisible" : ""}`} />
           <PublicImageStatus failed={fullImageFailed} loading={fullImageLoading} />
           {fullImageFailed ? <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-20">

@@ -8,6 +8,9 @@ import { publicUiMessages } from "../../../../lib/i18n/catalogs/publicUi";
 import { getPublicServiceImageUrl, type PublicService } from "../../../entities/service/model/public";
 import { serviceMediaUrl } from "../../../entities/service/model/publicService";
 import { isPlainServiceClick } from "../../service-navigation/model/serviceReturnContext";
+import { usePublicImage } from "../../../shared/media/usePublicImage";
+import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
+import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 
 function formatCurrency(
   amount: number,
@@ -158,22 +161,29 @@ export default function ServiceCard({
   const href = `/v2/service/${service.id}`;
   const image = service.images.find(image => image.isPrimary) ?? service.images[0];
   const imageUrl = serviceMediaUrl(image ? getPublicServiceImageUrl(image) : service.imageUrl);
+  const publicImage = usePublicImage(publicMediaVariant(imageUrl, "card"), true);
 
   return (
     <article ref={cardRef} data-service-card-id={service.id}
       className={[
-        "min-w-0 rounded-[24px] border border-black/5 bg-white p-3 shadow-sm",
+        "relative min-w-0 rounded-[24px] border border-black/5 bg-white p-3 shadow-sm",
         expanded
           ? "w-full"
           : "w-[250px] flex-none",
       ].join(" ")}
     >
-      <Link href={href} prefetch={false} onClick={remember} className="block overflow-hidden rounded-[20px] bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700" aria-label={service.title}>
-        {/* Already processed public media retains its canonical publication endpoint. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {imageUrl ? <img src={imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className={`w-full object-cover ${expanded ? "aspect-[4/3]" : "h-36"}`} />
+      <Link href={href} prefetch={false} onClick={remember} className="relative block overflow-hidden rounded-[20px] bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700" aria-label={service.title}>
+        {imageUrl ? <div className={expanded ? "aspect-[4/3]" : "h-36"}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={publicImage.key} ref={publicImage.ref} src={publicImage.src} alt="" decoding="async" referrerPolicy="no-referrer"
+            onLoad={publicImage.onLoad} onError={publicImage.onError} className={`h-full w-full object-cover ${publicImage.failed ? "invisible" : ""}`} />
+          <PublicImageStatus failed={publicImage.failed} loading={publicImage.loading} />
+        </div>
           : <span className="flex h-36 items-center justify-center text-sm text-neutral-500">{t("service")}</span>}
       </Link>
+      {publicImage.failed ? <div className={`pointer-events-none absolute inset-x-3 top-3 flex items-center justify-center pt-14 ${expanded ? "aspect-[4/3]" : "h-36"}`}>
+        <PublicImageRetry onRetry={publicImage.retry} />
+      </div> : null}
 
       <div className="mt-3 flex min-w-0 items-center justify-between gap-3">
         <span className="max-w-full truncate rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-700">

@@ -5,6 +5,7 @@ import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { serviceEditorMessages } from "../../service-editor/model/serviceEditorMessages";
 import { serviceLocationLabel, servicePriceLabel, type PublicServiceOffer } from "../../../entities/service/model/publicService";
 import { usePublicImage } from "../../../shared/media/usePublicImage";
+import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 
 export default function ServiceDiscoveryCard({service, categoryLabel, onRemember}: {
@@ -12,7 +13,7 @@ export default function ServiceDiscoveryCard({service, categoryLabel, onRemember
   onRemember: (event: MouseEvent<HTMLAnchorElement>, serviceId: string) => void;
 }) {
   const {language, t} = useV2Translation(serviceEditorMessages);
-  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(service.images[0]?.url, true);
+  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(publicMediaVariant(service.images[0]?.url, "card"), true);
   return <article data-service-card-id={service.id} className="relative min-w-0 rounded-[26px] border border-black/5 bg-white p-3 shadow-sm">
     <Link href={`/v2/service/${service.id}`} prefetch={false} onClick={event => onRemember(event, service.id)} aria-label={t("openService", {title: service.title})}
       className="group block rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">

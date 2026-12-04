@@ -1,0 +1,544 @@
+{
+  "format": "selqiro-public-media-loading-acceptance-v1",
+  "work_item": "AVALIKUD-PILDID-20261204",
+  "status": "prepared_for_mac_installation_browser_acceptance_pending",
+  "accepted_base": {
+    "commit": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+    "tree_oid": "2e64ac855318eedfa721fb1dc39573671665249c",
+    "source_count": 2775,
+    "inventory_sha256": "a08337f81423f98759d3861f80249e4c4d6c0182ee8eaa75d1e2081b4ceca83b",
+    "dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "mac_receipt": {
+      "format": "selqiro-service-cleanup-runtime-app-update-20261204-v1",
+      "scope": "service_cleanup_runtime_app",
+      "run_id": "715bec0138e57ffa512a2a63044627a5fd256f02be626cb4742e015177270fd7",
+      "sha256": "a0f85a7b03f6d170196be4c63eb64ab5c1aa6041730f4002cdfa9dede189bde2",
+      "bytes": 1643146,
+      "stage": "complete",
+      "base": "7d9d97a3ad718f232ad017745f399264fa1074cb",
+      "commit": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+      "push": "verified",
+      "build": "passed",
+      "finished_at_utc": "2026-12-04T19:11:43.556+00:00"
+    },
+    "offline_acceptance": {
+      "sha256": "5c283813a3412392871386facfdf614b4454be1a79274a5f35a28cd7e4fbd84a",
+      "bytes": 7750,
+      "checks_passed": 105,
+      "package_path": "proof/retained/acceptance/acceptance.json"
+    },
+    "mac_targeted_tests": 26,
+    "handoff": "passed",
+    "build": "passed",
+    "deployment": {
+      "commit_prefix": "7a716cf",
+      "independent_live_deployment_query": false,
+      "production": true,
+      "ready": true,
+      "source": "User supplied Screenshot 2026-12-04 at 22.15.54.png: matching 7a716cf main Ready / Production"
+    },
+    "github_observation": {
+      "sha256": "e0de972dae9f259624793ad024bf419b84390242e970bb57a1551e8d26aae91f",
+      "bytes": 1884,
+      "branch": "refs/heads/main",
+      "commit": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+      "tree_oid": "2e64ac855318eedfa721fb1dc39573671665249c",
+      "read_only": true,
+      "does_not_replace_fresh_mac_guards": true,
+      "package_path": "proof/retained/current-github-source.json"
+    }
+  },
+  "prior_functional_acceptance": {
+    "all_thumbnails_reliably_visible": false,
+    "identity_from_user": "Milline Vedu",
+    "new_service_title": "10 pildi test milline vedu",
+    "public_image_performance": "reported defective",
+    "public_results_visible": true,
+    "published_photo_count": 10
+  },
+  "public_read_baseline": {
+    "sha256": "206be4b5df579c601e98dc0cd7a94b1d45d6acd652303003df0f9ad980a79bc0",
+    "bytes": 6093,
+    "base_deployment": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+    "started_at_utc": "2026-12-04T19:49:04.578256+00:00",
+    "requests": 10,
+    "attempts_per_image": 1,
+    "parallel_limit": 4,
+    "automatic_retries": 0,
+    "all_http_200": true,
+    "content_type": "image/webp",
+    "total_response_bytes": 4637196,
+    "response_byte_range": [
+      109068,
+      837328
+    ],
+    "server_request_timing_ms_range": [
+      511,
+      1837
+    ],
+    "external_agent_wall_seconds_range": [
+      5.55,
+      8.53
+    ],
+    "external_wall_time_is_user_browser_latency": false,
+    "initial_http_failure_cause_proven": false,
+    "cache_control": "private, no-store, max-age=0",
+    "production_writes": 0,
+    "publication_identity_source": "Existing public Milline Vedu service; no private credentials",
+    "package_path": "proof/retained/live-read-baseline.json"
+  },
+  "confirmed_source_defects": [
+    "A failed thumbnail remained in thumbnailErrors after the same main image later succeeded.",
+    "Service thumbnails used canonical full WEB routes rather than a compact representation.",
+    "Viewport deferral did not bound simultaneous visible card/thumbnail requests."
+  ],
+  "changes": {
+    "thumbnail_edge": 256,
+    "card_edge": 768,
+    "background_image_concurrency": 3,
+    "selected_image_foreground_immediate": true,
+    "finite_thumbnail_recovery": true,
+    "native_variant_active": 2,
+    "native_variant_pending": 16,
+    "native_variant_wait_ms": 5000,
+    "native_variant_process_seconds": 5,
+    "derived_byte_cache": {
+      "bytes": 8388608,
+      "entries": 128,
+      "ttl_ms": 120000
+    },
+    "fresh_binding_and_final_recheck_on_every_response": true,
+    "http_no_store_preserved": true,
+    "arbitrary_transform_parameters_allowed": false,
+    "storage_variant_writes": 0,
+    "database_changes": 0,
+    "dependency_changes": 0
+  },
+  "preparation": {
+    "server": {
+      "sha256": "f2e2abb0f8af1edc76285b35dd5cdd4ab1b4bd0fffee4eb2503dd488fc99744a",
+      "bytes": 1529,
+      "status": "passed",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "command": [
+        "node",
+        "--conditions=react-server",
+        "--test",
+        "tests/public-media-loading-v1/server-variants.test.cjs"
+      ],
+      "ordered_tests": [
+        "only canonical or one fixed variant is accepted; malformed queries fail before any RPC",
+        "real native thumbnails and cards retain aspect ratio, reduce bytes and strip metadata",
+        "small and portrait WEB images are never enlarged or cropped",
+        "unverified or non-WEB bytes never enter the derived cache",
+        "derived cache detaches bytes and keys project, domain, path, digest, length and variant",
+        "derived cache has bounded bytes/entries, LRU eviction and non-sliding expiry",
+        "native work queue bounds active/waiting work and removes aborted queued work",
+        "aborting active native work keeps its permit until settlement; waiting work has a deadline",
+        "warm variant hits retain fresh binding and exact final recheck without Storage or conversion",
+        "withdrawal while a native conversion is pending never returns derived bytes",
+        "bad source integrity and aborted requests cannot seed or expose a variant",
+        "canonical public and owner reads still return the exact original bytes; owner variants are rejected",
+        "all three public route adapters serve fixed variants and recheck readiness on every response"
+      ],
+      "source_files": [
+        {
+          "path": "src/server/listing-publication/final/publicMediaRoute.ts",
+          "sha256": "cb3897482fd0e13b510129bfe31173029ed3fbab5e279450248cf2c1af42cecc",
+          "bytes": 3544
+        },
+        {
+          "path": "src/server/listing-publication/final/serveListingMedia.ts",
+          "sha256": "de51bc7dbd38982d2ff3c027388d8ecd81005c852f8d0110c759bc70d88843f3",
+          "bytes": 8653
+        },
+        {
+          "path": "src/server/listing-publication/web/fixedMediaVariant.ts",
+          "sha256": "7d07ed1ee945afec27cdce9a9598984539eeaac52bb93de0193fad4949c47008",
+          "bytes": 5962
+        },
+        {
+          "path": "src/server/listing-publication/web/publicMediaVariantCache.ts",
+          "sha256": "897eaff2e764d27fe1ae5d198ef46e66b11bf350f6674b6481c1bd3deec0f6d0",
+          "bytes": 5049
+        },
+        {
+          "path": "tests/public-media-loading-v1/server-variants.test.cjs",
+          "sha256": "604616c00bfeb472fa401b87b08e2d3b46aa5884742531cf353886e3f45e82d1",
+          "bytes": 18615
+        }
+      ],
+      "retained_runs": [
+        {
+          "sha256": "faab9c24ad82c9f8b82dac0e9de66bc2272c00564b0532a9f45bafddc3d32048",
+          "bytes": 1414,
+          "package_path": "proof/retained/server-review/server-tests-run1.log"
+        },
+        {
+          "sha256": "a1328380b3c390da6373f79dad8f84165b927c1b9c417c3889213553edb7dab9",
+          "bytes": 1415,
+          "package_path": "proof/retained/server-review/server-tests-run2.log"
+        }
+      ],
+      "package_path": "proof/retained/server-review/server-acceptance.json"
+    },
+    "cards": {
+      "sha256": "ae722e9f176420c97ab83640c7fadffccd69599e2618a1ffe958ed1e81d4c752",
+      "bytes": 339,
+      "status": "passed",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/public-media-loading-v1/cards.test.cjs"
+      ],
+      "ordered_tests": [
+        "fixed public sizes keep the same attempt, ordinal and media kind",
+        "sizing does not rewrite owner, signed, external, legacy or already sized sources",
+        "service discovery: compact deferred source and accessible independent retry",
+        "listing search: compact deferred source and accessible independent retry",
+        "profile listing: compact deferred source and accessible independent retry",
+        "profile service: compact deferred source and accessible independent retry",
+        "legacy listing cards keep their existing public image URL"
+      ],
+      "tap": {
+        "sha256": "a9b459753e34562f16bf68bf369f19f81e786bfbeab95af81153fb43c5dbcce5",
+        "bytes": 1614,
+        "package_path": "proof/retained/test-proof/cards.tap"
+      },
+      "earlier_test_boundary_failure": {
+        "sha256": "de105ac616a12d4764e5eac25d229f2e9826b46dd362efb6ea49c9839d3c275e",
+        "bytes": 346,
+        "package_path": "proof/retained/test-proof/cards-first-attempt.json"
+      },
+      "package_path": "proof/retained/test-proof/cards.json"
+    },
+    "gallery_client": {
+      "package_path": "proof/retained/gallery-review/frontend-acceptance.json",
+      "sha256": "b43df426ec7a327eb3d9e6958a560315df9805b91103233cf9a63113b9d68bdf",
+      "bytes": 14624,
+      "status": "passed_retained_source_verified",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "ordered_tests": [
+        "background demand keeps three active reads while all ten eventually complete",
+        "bounded backlog rejects overflow and queued/active cancellation is idempotent",
+        "synchronous completion drains a bounded queue without reentrant over-allocation",
+        "offscreen cards and horizontally clipped thumbnails have no source until observed",
+        "real image hooks share the three-slot lane and display all ten images",
+        "selected main and viewer reads start immediately despite a full background lane",
+        "a failed background image detaches before the next queued source starts",
+        "unmounting an active background image cancels its source before releasing its slot",
+        "unmounting a queued or unobserved image never starts it later",
+        "a stalled request fails after 65 seconds and the next request can finish",
+        "a queued deadline removes its demand rather than starting an obsolete request",
+        "late events from an earlier A cannot settle a new A after A -> B -> A",
+        "explicit retry preserves the exact URL and rejects an old element error",
+        "effect replay restores only the newly granted foreground source",
+        "effect replay releases and reacquires a background slot without leaving a blank image",
+        "a stale permitted ticket cannot bypass a full queue or settle its replacement after effect replay",
+        "failed thumbnail becomes a real image after its own main image succeeds",
+        "main-success recovery retries once per source; repeated failure remains explicitly retryable",
+        "a distinct legacy thumbnail URL is not recovered using another main URL",
+        "all ten thumbnail controls stay selectable and load as their strip positions become visible",
+        "thumbnail failure and retry labels use the existing Estonian image translations",
+        "switching a thumbnail source resets recovery and ignores the old failed element"
+      ],
+      "final_output": {
+        "package_path": "proof/retained/frontend-tests-run2.tap",
+        "sha256": "4c89b7b307178d1abe993a54cba96fe855a1c8d5e44a8a0676636d3c36b18ac1",
+        "bytes": 2226,
+        "format": "node_spec_not_tap"
+      },
+      "source_files": [
+        {
+          "path": "src/shared/media/PublicImageStatus.tsx",
+          "sha256": "29f1b94749b9fbd428de2c7f47d1bffb9dea40546b2acbd70d88efc6f1cf0089"
+        },
+        {
+          "path": "src/shared/media/PublicPhotoGallery.tsx",
+          "sha256": "512bdc7c74a1f81b6e262dafb8f3dbe69b29613ee96053e91af8627092386425"
+        },
+        {
+          "path": "src/shared/media/PublicPhotoThumbnail.tsx",
+          "sha256": "1297808133d98e884a4f88748514be5fd5d683c9ba75fd89e91f804518b746c2"
+        },
+        {
+          "path": "src/shared/media/publicImageDemand.ts",
+          "sha256": "12da7b5b980f63b00473ca8fd905b1f7bdb2b169b048881316944ea1074f0f09"
+        },
+        {
+          "path": "src/shared/media/publicMediaVariant.ts",
+          "sha256": "ad970da60279c9e1af3caab80a051808dc5ba99ff102c3efd82c1f7926ff69e1"
+        },
+        {
+          "path": "src/shared/media/usePublicImage.ts",
+          "sha256": "b9ab9fd258236cc2988a0c04fb20bf73b8ee7022b4f4e739ba06f90a97346219"
+        },
+        {
+          "path": "tests/public-media-loading-v1/frontend-runtime.cjs",
+          "sha256": "f21e7ee8a9a777c6934d971104f2073cf0f9415893ccec11316d51e1d3f0659a"
+        },
+        {
+          "path": "tests/public-media-loading-v1/frontend.test.cjs",
+          "sha256": "50585648cb4b5b0eac25970dd70fc46fe03d80485728503421c1948b75c621a4"
+        }
+      ],
+      "reexecuted_in_resumed_chat": false
+    },
+    "browser": {
+      "status": "environment_blocked",
+      "cases_executed": 0,
+      "fixture_compile": "passed",
+      "proof": {
+        "package_path": "proof/browser-review/result.json",
+        "sha256": "15577d1f616d0b3a509b48e2e0a73559799346c29c563e11f6bdbc478391cd79",
+        "bytes": 3042
+      },
+      "local_browser_binary_absent": true,
+      "cloud_browser_local_fixture": "connection_refused",
+      "policy_denied_error_tab_observation": true,
+      "no_workaround_attempted": true,
+      "local_fixture_server_stopped": true,
+      "limits": "The current production defect was observed. The unreleased fix has no completed real-browser cases; production acceptance remains a separate next step."
+    },
+    "fresh_build": {
+      "package_path": "proof/retained/build-proof/result.json",
+      "sha256": "e3cab231822c49d8de7d334ae4e8257e95c5338d141d61251852ba4c434c76c0",
+      "bytes": 136436,
+      "status": "passed_retained_source_verified",
+      "exit_code": 0,
+      "elapsed_seconds": 21.098,
+      "current_input_hashes_verified": 1087,
+      "synthetic_public_configuration": true,
+      "reexecuted_in_resumed_chat": false,
+      "stdout": {
+        "package_path": "proof/retained/build-proof/stdout.log",
+        "sha256": "7e0bb5c4046f187e96ad126d6e8df6146fafecac8507fe4fb0a6e2d5d8fee955",
+        "bytes": 2744
+      },
+      "stderr": {
+        "package_path": "proof/retained/build-proof/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "native_trace_proof": {
+        "package_path": "proof/retained/build-proof/native-traces.json",
+        "sha256": "ba7f0bf70929d6bbc1eace71d050ac5e8884eebc9fbd66ff5ebdf9881cfca813",
+        "bytes": 2563
+      }
+    },
+    "generated_handoff": {
+      "status": "passed",
+      "renderer": "scripts/continuity/render_current_handoff.py",
+      "method": "--write regenerates from the changed state and checks exact output; no application build or tests repeated",
+      "mac_fresh_check_still_required": true
+    },
+    "installer_receipt_interface": {
+      "sha256": "1cac102d59f937600820c57ca43b4ebadd1e41c15ff7ee1687ec5732735711d8",
+      "bytes": 1848,
+      "status": "passed",
+      "tests": 16,
+      "package_path": "proof/retained/installer-review/focused-proof.json"
+    },
+    "installer_two_stage_amendment": {
+      "sha256": "52123f771ecdbd604298cd9a7713d358a73748f9cc5319805ef390742e29d89b",
+      "bytes": 2004,
+      "status": "passed",
+      "tests": 4,
+      "package_path": "proof/retained/installer-review/two-stage-amendment.json"
+    },
+    "installer_independent_static_review": {
+      "sha256": "ca2ed77d8bade44ae8d03ba3819732d35faeffede64318bbf7397ab461f5e255",
+      "bytes": 4696,
+      "package_path": "proof/retained/server-review/INSTALLER_REVIEW.md"
+    },
+    "old_application_tests_build_updater_queries_repeated": false,
+    "new_installer_stage_names": [
+      "client_public_media",
+      "server_public_media"
+    ],
+    "client_command_has_react_server_condition": false,
+    "server_command_has_react_server_condition": true,
+    "total_distinct_application_cases": 42,
+    "resumed_source_review": {
+      "package_path": "proof/resumed-evidence-review.json",
+      "sha256": "9b8244521472341199e147e0a30d7744331b66122df443f2667fc61d30a27e03"
+    },
+    "independent_server_review": {
+      "package_path": "proof/independent-server-review.md",
+      "sha256": "9bee344f3d50a7a416a8ab7288379e9d6768ca92bb4fd44640ec58a9d2d54d95",
+      "release_blocking_findings": 0
+    },
+    "source_recovery": {
+      "package_path": "proof/source-recovery-completion.json",
+      "sha256": "813a64d6bb686a042f4af8b907ccc0ac00196c93f6efcfc7b34f0a7cf1e1f2d6",
+      "complete_base_paths": 2775,
+      "fetched_missing_paths": 139,
+      "existing_paths_preserved": true,
+      "fetched_files_executed": false
+    }
+  },
+  "new_mac_installation": {
+    "status": "not_run"
+  },
+  "new_deployment": {
+    "status": "not_deployed"
+  },
+  "new_live_acceptance": {
+    "status": "pending",
+    "existing_ten_photo_service_to_use": true
+  },
+  "continuity_archive": {
+    "base": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+    "archives": [
+      {
+        "source": "docs/continuity/CURRENT_STATE.json",
+        "archive": "docs/continuity/history/public-media-base-7a716cf-20261204/CURRENT_STATE.json",
+        "sha256": "740672f3fc9daf0859a4d42a8dc80f35bd95ccfd265d56fad66a2cc83befe5d5",
+        "bytes": 11543
+      },
+      {
+        "source": "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+        "archive": "docs/continuity/history/public-media-base-7a716cf-20261204/99_V2_HANDOFF_NEXT_CHAT.md",
+        "sha256": "ada5b91a2be1aa0d0a16d4a1ee5837f5e6b36543f91fa0b2106c6433ef5ceac9",
+        "bytes": 11617
+      },
+      {
+        "source": "docs/continuity/HOSTED_PORTAL.md",
+        "archive": "docs/continuity/history/public-media-base-7a716cf-20261204/HOSTED_PORTAL.md",
+        "sha256": "21455a963938a180ee5e79fe670ad3feb7136d45b919567acf9fca922a23c35a",
+        "bytes": 16100
+      }
+    ]
+  },
+  "limits": [
+    "The existing ten-photo publication succeeded; this does not prove which historical cleanup operation freed capacity.",
+    "Anonymous historical account indexes are not mapped to Milline Vedu or other profile names.",
+    "Public baseline HTTP success does not identify a prior failed request or measure the unreleased fix.",
+    "External agent wall time is not user-browser latency; no general site-wide performance success is claimed.",
+    "Smaller derived bytes do not bypass current public visibility and final binding checks.",
+    "Previous completed work remains preserved; new Mac/deployment/live acceptance is separate.",
+    "The new browser fixture compiled but no real browser cases ran because the environment could not launch or reach it.",
+    "All 1087 retained build inputs match the candidate. A later exact-source recovery completed all 2775 base paths; the deliverable remains a scoped 28-path package, not the whole repository.",
+    "Concurrent cold requests do not share in-flight Storage reads or conversions. Native and byte-cache limits are per process, not global scale guarantees.",
+    "Five seconds is the Sharp processing timeout and excludes waiting for a libuv worker; it is not an end-to-end HTTP deadline.",
+    "A background image stays eligible after its first intersection; scrolling it away does not cancel it. Source/revision change, timeout and unmount do."
+  ],
+  "fresh_github_tree_review": {
+    "on": "2026-12-04 Europe/Tallinn",
+    "read_only": true,
+    "branch": "main",
+    "commit": "7a716cfd3bb92404c3e5cd4c322a15fb9abed8e3",
+    "tree_oid": "2e64ac855318eedfa721fb1dc39573671665249c",
+    "all_2775_modes_and_blob_ids_match_accepted_inventory": true,
+    "not_a_fresh_mac_observation": true,
+    "last_main_read": {
+      "package_path": "proof/github-final-read.json",
+      "sha256": "567912991494cb9fbc06c5ecd9228df81983d11475129ab319ffda2200e94377"
+    }
+  },
+  "live_browser_baseline": {
+    "package_path": "proof/current-live-gallery-observation.json",
+    "sha256": "75706081e22c5986b6c26751cbd537fec1a6a729c6bc8a37f916dc8f21334450",
+    "observes_released_fix": false
+  },
+  "application_overlay": [
+    {
+      "path": "src/features/public-listing-search/components/SearchResultCard.tsx",
+      "sha256": "65646163b88f7d0be00a1b7cb1f15ce49d8c53b39085d5ce2c4a770be4d3c67f",
+      "bytes": 4667
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileListingCard.tsx",
+      "sha256": "b95b000af1624101c12220a29cedfafdd2a2ad1821a455a6833f4c934aea460f",
+      "bytes": 4265
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileServiceCard.tsx",
+      "sha256": "263d22f21233c7435a84bde00840978dcb6ee24352fda31986e0e47eb2bfc28a",
+      "bytes": 7230
+    },
+    {
+      "path": "src/features/service-detail/components/ServiceDiscoveryCard.tsx",
+      "sha256": "4f9a25ac5acbf2e5beb01c5e8074cc39b39235116fcf0fd5d31834466a272557",
+      "bytes": 3149
+    },
+    {
+      "path": "src/server/listing-publication/final/publicMediaRoute.ts",
+      "sha256": "cb3897482fd0e13b510129bfe31173029ed3fbab5e279450248cf2c1af42cecc",
+      "bytes": 3544
+    },
+    {
+      "path": "src/server/listing-publication/final/serveListingMedia.ts",
+      "sha256": "de51bc7dbd38982d2ff3c027388d8ecd81005c852f8d0110c759bc70d88843f3",
+      "bytes": 8653
+    },
+    {
+      "path": "src/server/listing-publication/web/fixedMediaVariant.ts",
+      "sha256": "7d07ed1ee945afec27cdce9a9598984539eeaac52bb93de0193fad4949c47008",
+      "bytes": 5962
+    },
+    {
+      "path": "src/server/listing-publication/web/publicMediaVariantCache.ts",
+      "sha256": "897eaff2e764d27fe1ae5d198ef46e66b11bf350f6674b6481c1bd3deec0f6d0",
+      "bytes": 5049
+    },
+    {
+      "path": "src/shared/media/PublicImageStatus.tsx",
+      "sha256": "29f1b94749b9fbd428de2c7f47d1bffb9dea40546b2acbd70d88efc6f1cf0089",
+      "bytes": 1385
+    },
+    {
+      "path": "src/shared/media/PublicPhotoGallery.tsx",
+      "sha256": "512bdc7c74a1f81b6e262dafb8f3dbe69b29613ee96053e91af8627092386425",
+      "bytes": 13213
+    },
+    {
+      "path": "src/shared/media/PublicPhotoThumbnail.tsx",
+      "sha256": "1297808133d98e884a4f88748514be5fd5d683c9ba75fd89e91f804518b746c2",
+      "bytes": 2946
+    },
+    {
+      "path": "src/shared/media/publicImageDemand.ts",
+      "sha256": "12da7b5b980f63b00473ca8fd905b1f7bdb2b169b048881316944ea1074f0f09",
+      "bytes": 2011
+    },
+    {
+      "path": "src/shared/media/publicMediaVariant.ts",
+      "sha256": "ad970da60279c9e1af3caab80a051808dc5ba99ff102c3efd82c1f7926ff69e1",
+      "bytes": 809
+    },
+    {
+      "path": "src/shared/media/usePublicImage.ts",
+      "sha256": "b9ab9fd258236cc2988a0c04fb20bf73b8ee7022b4f4e739ba06f90a97346219",
+      "bytes": 5923
+    },
+    {
+      "path": "tests/public-media-loading-v1/cards.test.cjs",
+      "sha256": "418f20a6390d089aeb365700fd9ac3824d8dbaaf732cf6647cd88b91ba6adc95",
+      "bytes": 5187
+    },
+    {
+      "path": "tests/public-media-loading-v1/frontend-runtime.cjs",
+      "sha256": "f21e7ee8a9a777c6934d971104f2073cf0f9415893ccec11316d51e1d3f0659a",
+      "bytes": 9552
+    },
+    {
+      "path": "tests/public-media-loading-v1/frontend.test.cjs",
+      "sha256": "50585648cb4b5b0eac25970dd70fc46fe03d80485728503421c1948b75c621a4",
+      "bytes": 14465
+    },
+    {
+      "path": "tests/public-media-loading-v1/server-variants.test.cjs",
+      "sha256": "604616c00bfeb472fa401b87b08e2d3b46aa5884742531cf353886e3f45e82d1",
+      "bytes": 18615
+    }
+  ]
+}
