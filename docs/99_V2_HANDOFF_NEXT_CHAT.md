@@ -1,46 +1,44 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 04.12.2026 Europe/Tallinn — 88ad336 paigaldus vastu võetud; kasutusviga kordus; TEENUS-TAASKATSE-20261204 ette valmistatud
+Seisukirje: 04.12.2026 Europe/Tallinn — 7d9d97a alus ning 20.27 puhastustingimuste lugemine vastu võetud; TEENUS-PUHASTUSE-KAIVITUS-20261204 ette valmistatud
 
 ## Praegune checkpoint
 
-88ad336 paigaldus, üks SQL-i rakendamine ja sama versiooni Ready / Production on kinnitatud. Kasutaja uus kümne fotoga teenus jäi serveri ajutise fotomahu piirangu taha ega ilmunud avalikku vaatesse või Minu alasse. Tühjendamise järel alles jääv taastamisteade on täpselt korratud ja parandatud. Eraldi on parandatud failihoidla ühe täpse puudumisvastuse töötlemine. Need rakenduse parandused on ette valmistatud ja testitud; nende uus Maci paigaldus, tegelik mahu vabanemine ning kümne foto avaldamine on veel kinnitamata. Praeguse kogu mahu ja koristuse tõrke eristamiseks on valmis uus ühekordne lugemiskontroll.
+7d9d97a rakenduse paigaldus ja sama versiooni Ready / Production on kinnitatud; kasutaja Milline Vedu teenus ei avaldu endiselt kümne fotoga. Uus 20.27 lugemine leidis kahe anonüümse konto vanima avaldatud tavakuulutuse SOURCE-faili puhastustingimused täidetuks, kuid ei käivitanud koristust. Kohalikus koodis on kinnitatud liiga range lease-aja kontrolli viga. Uus rakenduse parandus piirab konto koristuse kestust ja lisab sama päringu tulemuse allalaadimise. Uued sihitud katsed ja build on läbitud; selle paranduse Maci paigaldus ning tegelik mahu vabanemine ja teenuse avaldamine vajavad veel kinnitamist.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud alus:** 88ad336195d1181366da64bf6bb632f312099a3a; puu 893a3b1b2fc12a750be0af68222a3ed704307a80; 2756 faili. Täpne Maci raport: 1605617 baiti, SHA256 c98b4b568b2c853a18e79393fd3eaa20786fa8002195b06ed46f2e9b70869cb2. 107 testi, handoff ja build läbitud; üks SQL-i paigaldus; commit/push verified. Raport ja GitHubi kogu puu on sõltumatult kooskõlastatud.
-- **Paigaldus ja tegelik kasutus:** SQL-i kinnitus 04.12 kell 17.47.07 Tallinn tõendab kitsaste funktsioonide ja õiguste paigaldamist. cleanup_dispatched=false on paigaldaja oodatud tulemus, mitte hilisema koristuse veateade. Kasutaja järgnev 10 foto katse ebaõnnestus. Varasemat paigaldajat, selle SQL-i ega läbinud kontrollide ringi ei korrata.
-- **Vormi tühjendamine:** ServicePublicationSession.change ühendab vana ja uue oleku. Algolekust puudus recoveryDraft:false, mistõttu väli jäi pärast reset-i true. Lisatud eksplitsiitne false nullib teate koos vormiga; vana käsu tühistamise, uue vahelehe, valuuta ja fotode kaitsed säilivad.
-- **Failihoidla vastus:** webObjectHttp tunneb nüüd ära täpselt kaks senist bounded HTTP 400 puudumisvastust: kolm võtmevälja või sama vastus code=NoSuchKey väljaga. Vale kood, lisaväli, lubamatu sisu/maht, autoriseerimistõrge ja ebakindel tulemus jäävad veaks. Mahu vabastamine nõuab endiselt SQL-i sobivust, täpset kustutust, värsket lugemist ja seotud püsivat SQL-kviitungit. Tegelik tootmise vastusekuju ei ole teada.
-- **Kogu mahu uus lugemine:** selqiro-teenuse-mahu-seis-20261204 loeb ühe uue READ ONLY / ROLLBACK hetktõmmise. See võrdleb kogu arvestusloendurit kõigi harudega ning näitab koristuse sobivust, alles hoitud katsete tulemusi ja RPC õigusi. Vana 266 MiB kontorühma vahesumma ei olnud kogu saldo. 10 fotot reserveerivad 290 MiB 300 MiB piiri piires; vana arvestusse jääv maht peab olema kuni 10 MiB.
-- **Uus rakenduse pakett:** selqiro-teenuse-vormi-ja-failivastuse-parandus-20261204 muudab kaks rakenduse faili, kaks testifaili ja praeguse tööüleandmise. Täpne 88ad336 alus ja lõpetatud raport kontrollitakse enne kirjutusi. Uued sihitud kontrollid ja uus Maci build eelnevad commit/push-ile. See uuendaja ei käivita andmebaasi ega Storage toiminguid ega loe Supabase’i võtmehoidlakirjet.
+- **Täpne alus:** 7d9d97a3ad718f232ad017745f399264fa1074cb; puu 97c77eec4728a5e14de6d7cc786cd7e5945ac644; 2763 faili. Lõpetatud rakenduse raporti SHA256 on 6bd726fc309452b1e090f4830f44de4d8bf629d1eb9d781922c6a3730c193775. Uuendaja kontrollib kogu aluspuud, seniseid sõltuvusi ning mõlemat täpset varasemat päevikut enne kirjutusi.
+- **Uus tegelik lugemine:** Puhastuse põhjuse raport 1d743a226068c7f9fba8f96a92249eba52fddecc42924f2cc2d53f413c11b34c läbis 54 võrguühenduseta vastuvõtukontrolli. Kahel valitud SOURCE-failil on kõik 17 metaandmetingimust tõese väärtusega, cleanup_state=pending ja eligibility=true. Kontrollitud õigused on olemas; claim_execution_proven=false. Valim ei hõlma kogu järjekorda ega näita tootmise koristuskutse tegelikku tulemust.
+- **Kinnitatud koodiviga:** Konto koristuse vastus nõudis endiselt üle 55 sekundi kehtivat lease-aega. Viiesekundine RPC ja sama SQL-kutse teine sobivuskontroll võivad sellest ajast ära kulutada. Nii võis korrektne claim-vastus kliendis tagasi lükatud saada enne failitoimingut. See on lähtekoodis ja uues sünteetilises kontrollis kinnitatud; konkreetse tootmispäringu täpne etapp oli varem varjatud.
+- **Paranduse piir:** Üks konto koristuskäik saab 25 sekundi kogupiiri: 20 sekundit tööks ja viis lõpetamise kviitungiks. Claim-päring on kuni kümme sekundit, ülejäänud tööaja piires; selle konto tee nõuab üle 30 sekundi säilinud lease-aega. Üldise puhastustee 55 sekundi nõue, täpne muutumatu failiseos, kustutuse ja puudumise kontroll ning püsiv SQL-kviitung säilivad. SQL-i ega mahu käsitsi nullimist ei lisata.
+- **Raport ja mahupiir:** Teenuse salvestustõrke juurde lisandub range sama päringu piiratud raport, mis ei sisalda konto-, faili- ega muid identifikaatoreid. Varasem 266/0/25 MiB saldo on 19.47 ajalooline lugemine. Kontode anonüümseid järjekorranumbreid ei seostata Milline Vedu või teiste profiilinimedega. Kasutaja kinnitas, et ebaõnnestunud teenus loodi ainult Milline Vedu alt.
 
 ## Tegelik kohalik katse
 
-- 3 uut tühjendamise regressiooni ebaõnnestuvad algsel koodil ja läbivad parandatud koodil; koos 6 säiliva käitumise piiriga läbis 9/9 juhtu. Kasutatud on päris editori/hooki/sessioni koodi sünteetiliste Reacti/brauseri adapteritega; natiivset brauserikatset ei väideta.
-- 40/40 uue Storage-vastuse testi läbisid. Päris konto koristuse käik jõuab mõlema täpse vastusekujuga SOURCE järel terminalse WEB-ni; puuduv/refused/vale SQL-kviitung ei anna kinnitatud lõpetamist ega järgmist tööd. Auth/RPC/Storage vastused on sünteetilised, tootmist ei puudutatud.
-- Üks uus ühine Next.js 16.4.6 build läbis 20.019 sekundiga. 829 täpset aktiivset alusfaili, kaks rakenduse parandust, üheksa nõutud marsruuti ja allikate säilimine on build-proof tõendis. Sõltuvusi ei paigaldatud.
-- Uue lugemiskontrolli kuus eraldatud PostgreSQLi juhtumit, üheksa puhta tulemuse validaatori meetodit ja 13 võrguühenduseta käivitaja juhtu läbisid. Need on uue diagnostika kontrollid; varasemaid rakenduse/SQL-i täisteste ega paigaldust ei korratud.
+- Uue rakenduse paranduse sihitud katsetes läbis 26 juhtu. Täpsed käsud, juhtumid, lähtefailide räsi ja tulemused on SERVICE_CLEANUP_RUNTIME_ACCEPTANCE_20261204.json failis. Varasemaid kontrolliringe ei korratud.
+- Esimene uue muudatuse kohalik build peatus leheandmete kogumisel, sest ettevalmistuse keskkonnast puudus sünteetiline avalik Supabase’i seadistus. Kompileerimine ja tüübikontroll olid läbitud; peatuse tõendid säilivad. Sama rakenduse lähtekoodiga ja lisatud sünteetilise avaliku seadistusega järgmine Next.js 16.4.6 build läbis lõpuni. Sõltuvusi ei paigaldatud. Maci uuendaja kontrollib uue muudatuse sihitud teste, tööüleandmist ja värsket build’i enne commit/push-i.
+- Sünteetilised serveri ja kasutajaliidese katsed ei tõenda tootmises failikustutust, vaba mahtu ega teenuse nähtavust.
 
 ## Production / kasutajaliides
 
-- Viimane kinnitatud tootmisversioon on 88ad336. Uuem kood on selles seisukirjes ettevalmistus. Kümne foto teenuse avaldamise edukus ei ole tõendatud.
-- Kasutaja pildid eristavad vanema mustandi puuduvat brauserifotokoopiat ja uuema 10-fotose katse serveri mahutõrget. Hoiatusest ei saa järeldada, et arvuti ketas on täis. Uue katse täpseid serveri ridu ega HTTP-vastust pole veel loetud.
-- Eraldi anonüümses pilvebrauseris laadisid avaliku 16 teenusega lehe esimesed kuus pilti ja Puksiirabi kolm pilti. See üks vaatlus ei kinnita katkendliku tõrke kadumist ega laadimiskiiruse paranemist kasutaja Macis. Avaliku meedia kiirus jääb lahtiseks.
+- Viimane kinnitatud tootmisversioon on 7d9d97a. Uus käivituse parandus on ettevalmistatud, mitte selles üleandmises tootmisena kinnitatud.
+- 20.27 lugemine oli ainult READ ONLY / ROLLBACK. Kaks positiivset valimit ja õiguste kontroll ei tõenda, et Vercelis tehti claim, DELETE või püsiv lõpetamise kviitung.
+- Avalike piltide katkendlik laadimistõrge ja kasutaja kirjeldatud aeglus on endiselt eraldi lahtine kasutusprobleem.
 
 ## Üks järgmine töö
 
-Esmalt käivita uus selqiro-teenuse-mahu-seis-20261204/kontrolli.py ja saada real SAADA SEE FAIL näidatud JSON. See loeb täpse 88ad336 eelseisu. Seejärel paigalda eraldi kontrollitud rakenduse parandus INSTALL-juhise järgi. Uue versiooni Ready / Production järel kontrolli üht tühjendamist ilma refreshita ja sama poolelioleva teenuse tulemust. Kogu mahukoristuse järgmine otsus tehakse uue tegeliku saldo järgi; sama teenuse korduvat uut avaldamist ei kasutata diagnostika asemel.
+Paigalda üks uus selqiro-teenuse-puhastuse-kaivitus-20261204 pakett INSTALL-juhise käsuga. Saada selle lõpetatud JSON-raport ja sama commit’i Ready / Production kinnitus. Seejärel tee üks kontrollitud katse sama poolelioleva Milline Vedu teenusega; tõrke korral laadi alla vormis pakutud sama päringu raport. Edu nõuab teenuse nähtavust nii Minu alas kui ka avalikus vaates koos valitud fotodega.
 
-**Peatumisel:** Säilita uus raport, olemasolevad mustandid, lähtekood ja päevikud. Lugemiskatse ei kordu automaatselt ka teadmata tulemuse korral. Rakenduse paranduse katkenud commit/push jätkub ainult oma seotud tõendite järgi; varasemat SQL-i ei käivitata. Tegelikuks õnnestumiseks on vaja serveri kinnitust ja teenuse nähtavust Minu alas ning avalikus vaates.
+**Peatumisel:** Peatumisel säilita raport, pooleliolev vorm ja päevikud. Uuendaja ei korda varasemaid SQL-i päringuid, teste ega build’i. Uue katkenud kontrolli ebakindlat tulemust ei käsitleta õnnestumisena. Uus commit/push saab jätkuda ainult oma seotud tõendite põhjal; serveri mahtu ega faile käsitsi ei muudeta.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/SERVICE_RETRY_INSTALL_20261204.et.md — uus lugemine, rakenduse parandus ja vastuvõtt.
-- docs/architecture/service-retry-20261204.md — täpsed kaks parandust, kogu reservi arvestus ja tõendi piirid.
-- docs/continuity/SERVICE_RETRY_ACCEPTANCE_20261204.json — 88ad336 kinnitatud alus ning kasutaja jätkuv tõrge. history/service-retry-base-88ad336-20261204/ säilitab kolm eelmist üleandmisfaili bait-baidilt.
-- docs/architecture/terminal-upload-cleanup-20261204.md ja service-photos-loading-20261204.md — kehtivad varasemad lepingud. Konto kustutamine, ASUKOHT-3/4 ja Uudised jäävad senisesse tööjärjekorda.
+- docs/continuity/SERVICE_CLEANUP_RUNTIME_INSTALL_20261204.et.md — üks paigalduskäsk ning järgmise kasutuskatse vastuvõtt.
+- docs/architecture/service-cleanup-runtime-20261204.md — ajapiirid, lease-kontroll, nõutavad kustutuse tõendid ja piiratud raport.
+- docs/continuity/SERVICE_CLEANUP_RUNTIME_ACCEPTANCE_20261204.json — täpsed eelraportid ning uue ettevalmistuse katsed ja build.
+- docs/continuity/history/service-cleanup-runtime-base-7d9d97a-20261204/ — kolm eelmise üleandmise faili säilivad bait-baidilt. Konto sulgemine, asukoha järgmist etappi puudutavad tööd ja Uudised jäävad senisesse tööjärjekorda.
 
 ## Säilivad piirid
 
@@ -49,7 +47,7 @@ Esmalt käivita uus selqiro-teenuse-mahu-seis-20261204/kontrolli.py ja saada rea
 - E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.
 - Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.
 - AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.
-- Kasutaja prioriteet on riigipiiriga asukohaotsing. ASUKOHT-1/1B/1C, ASUKOHT-2, PAKKUMISED-UX-1, TEENUS-TAAS-1 ja TEENUS-OLEK-1 on paigaldatud. TEENUS-FOTO-1 on paigaldatud d1ac589. TEENUS-MAHT-KORISTUS-20261204 on paigaldatud 88ad336, kuid kasutuse vastuvõtt on pooleli. Aktiivne töö on TEENUS-TAASKATSE-20261204; avalike piltide algse tõrke põhjus on veel lahtine. Konto sulgemine, Uudised, esiletõstmine ja reklaamid jäävad pausile oma tööjärjes. Reklaamija ei ole kolmas kontotüüp.
+- Kasutaja prioriteet on riigipiiriga asukohaotsing. ASUKOHT-1/1B/1C, ASUKOHT-2, PAKKUMISED-UX-1, TEENUS-TAAS-1 ja TEENUS-OLEK-1 on paigaldatud. TEENUS-FOTO-1 on paigaldatud d1ac589. TEENUS-MAHT-KORISTUS-20261204 on paigaldatud 88ad336, kuid kasutuse vastuvõtt on pooleli. TEENUS-TAASKATSE-20261204 on paigaldatud 7d9d97a. Aktiivne töö on TEENUS-PUHASTUSE-KAIVITUS-20261204; avalike piltide algse tõrke põhjus on veel lahtine. Konto sulgemine, Uudised, esiletõstmine ja reklaamid jäävad pausile oma tööjärjes. Reklaamija ei ole kolmas kontotüüp.
 - Uudised koondab ainult kasutaja valitud jälgitavate poodide/profiilide sisu. Eraisiku ja ettevõtte tavapärane osalemine säilib. Uue kuulutuse avaldamist, olemasoleva muutmist/pikendamist ja eraldi teadet ei käsitleta automaatselt ühe ja sama uue sündmusena.
 - Uudiste lahendus peab olema serveris piiratud ja indekseeritud lehekülgedega. Kogu jälgimisnimekirja või kogu voo brauserisse laadimine ei ole uue V2 lahenduse alus. Suurt samaaegsust ei loeta tõendatuks väikese kasutustee ega ühe kliendi sünteetilise katse põhjal.
 - Uudiste 4 eelvaadet ja pakutud 7 päeva algvaade on teostusettepanekud. Vanemad perioodid jäävad kättesaadavaks. Nelja eelvaate nägemine ei märgi kõiki teisi kuulutusi loetuks; suur lisamiskogus ei tõrju poe eraldi teadet välja. Näidiskujunduses olevad poed, hinnad ja kogused on kujuteldavad.
@@ -64,9 +62,9 @@ Esmalt käivita uus selqiro-teenuse-mahu-seis-20261204/kontrolli.py ja saada rea
 
 ## Keskkond
 
-- Maci projekt /Users/taivo/selqiro; Git https://github.com/Taivo17/selqiro.git, main. Uue töö täpne alus 88ad336. Maci uuendaja kontrollib lähtekoha/indexi terviklikkust ning muudab ainult loetletud faile.
-- Next 16.4.6, React 19.2.4, Sharp 0.35.5 ja sõltuvused säilivad. Lugemispakett kasutab sama olemasolevat Supabase CLI ligipääsu ühe SQL READ ONLY päringu jaoks; rakenduse uuendaja ei loe Supabase’i võtmehoidlakirjet ega käivita SQL-i.
-- Ettevalmistus, sünteetilised katsed ja build toimusid eraldatud Linuxi keskkonnas. Avalikku lehte vaadati anonüümselt eraldi pilvebrauseris. Uue paranduse Maci installi ega tegelikku avaldamist nende põhjal ei väideta.
+- Maci projekt /Users/taivo/selqiro; Git https://github.com/Taivo17/selqiro.git, main. Uue töö täpne alus 7d9d97a. Muutuvad ainult seotud paketi loetletud failid.
+- Next 16.4.6, React 19.2.4 ja Sharp 0.35.5 koos seniste sõltuvuste ning native-baitidega säilivad. Uuendaja ei paigalda sõltuvusi ega loe Supabase’i ligipääsu.
+- Ettevalmistus toimus eraldatud keskkonnas. Uuendaja ise ei käivita SQL-i, Storage toiminguid ega konto koristust; uue rakenduse tegelik päring vajab eraldi vastuvõttu.
 
 ## Ajalugu (mitte praegused käsud)
 

@@ -1,0 +1,282 @@
+{
+  "format": "selqiro-service-cleanup-runtime-app-baseline-v1",
+  "status": "accepted",
+  "commit": "7d9d97a3ad718f232ad017745f399264fa1074cb",
+  "tree_oid": "97c77eec4728a5e14de6d7cc786cd7e5945ac644",
+  "source_count": 2763,
+  "inventory_sha256": "5cd80a8d73d688a21c235997d64aa07fb8640d8ec850343a66f810f5b665a56e",
+  "dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+  "application_receipt": {
+    "format": "selqiro-service-retry-app-update-20261204-v1",
+    "scope": "service_retry_app",
+    "run_id": "dbd5e423d876bcfa9160d0a69a3b0a33f81c77c64e88b25a973485b3812fe46a",
+    "sha256": "6bd726fc309452b1e090f4830f44de4d8bf629d1eb9d781922c6a3730c193775",
+    "bytes": 1515055,
+    "finished_at_utc": "2026-12-04T17:13:13.371+00:00"
+  },
+  "cause_receipt": {
+    "format": "selqiro-service-cleanup-cause-read-report-20261204-v1",
+    "scope": "service_cleanup_cause_read",
+    "run_id": "c3e8f96e61c1667a3df9a062640e067f31d8d60a4fc8fb4e9b8f61950f445d19",
+    "sha256": "1d743a226068c7f9fba8f96a92249eba52fddecc42924f2cc2d53f413c11b34c",
+    "bytes": 60956,
+    "finished_at_utc": "2026-12-04T18:27:35.944+00:00",
+    "observed_at": "2026-12-04T18:27:33.341561+00:00",
+    "query_sha256": "32523121b7dd200fd1273f60d95403090b16b81dec7e5e77e4807d1abf0b6ba0",
+    "offline_acceptance_checks": 54,
+    "offline_acceptance_sha256": "a0e042c8d63017b83d3802a9887c8f13864f8d302f3acefcf2b72a87abd6106e"
+  },
+  "limits": [
+    "Application-only update; no SQL, credential, Storage or provider action by the installer.",
+    "A completed diagnostic proves read observations, not cleanup execution or ten-photo publication.",
+    "Anonymous account indexes remain unmapped; the user identifies only Milline Vedu as the failed service identity.",
+    "Prior tests, build, capacity counters and cause query are not repeated. New changed inputs require their own targeted checks and build."
+  ],
+  "current_work": "TEENUS-PUHASTUSE-KAIVITUS-20261204",
+  "preparation": {
+    "format": "selqiro-service-cleanup-runtime-preparation-v1",
+    "status": "passed",
+    "base_commit": "7d9d97a3ad718f232ad017745f399264fa1074cb",
+    "application_payload": [
+      {
+        "path": "src/entities/listing/model/uploadCleanupReport.ts",
+        "before_sha256": null,
+        "after_sha256": "bf049503e7610813bdce6ff0ac1feb1894c7930917d6151300a5ae90a3671ca2",
+        "bytes": 7921
+      },
+      {
+        "path": "src/entities/service/api/servicePublicationClient.ts",
+        "before_sha256": "d927ed93cece8d1d32572fbdf145f5bb4c912297d28cdbf9d5c77135afe53a28",
+        "after_sha256": "6d774cd315f910a2d0bbf368e9efa676a912363712aa7c6d987e094955c994df",
+        "bytes": 8623
+      },
+      {
+        "path": "src/entities/service/model/serviceCleanupFailure.ts",
+        "before_sha256": null,
+        "after_sha256": "9f1692d041360c31781d9d5835ff110c25039d2904ded24142b0658c75ef98db",
+        "bytes": 895
+      },
+      {
+        "path": "src/entities/service/model/servicePublicationSession.ts",
+        "before_sha256": "bf18a8cd8b79ea0cca3257d4b816a44416a2223ff8265fcdc4cba8d4bf1701a1",
+        "after_sha256": "b7138ebd85e8e6e14ffb2c38e517d38fb426cef9a83a6f933b78f6c69a4ffe4d",
+        "bytes": 33653
+      },
+      {
+        "path": "src/features/service-editor/components/ServiceCleanupReport.tsx",
+        "before_sha256": null,
+        "after_sha256": "1b282668f829412a5e62afb93bca2cb17b21c5f5007f75198dbaea95cbc5956e",
+        "bytes": 898
+      },
+      {
+        "path": "src/features/service-editor/components/ServicePublicationActions.tsx",
+        "before_sha256": "43831a8528377c1a840cf8dbb53a2d26ca73151160dc811e93fbc863b42e4e83",
+        "after_sha256": "32d21f3213dd3c6ecfa6e9bf2f0a360174e9027583c3f8b8aeceb5d69ef3e529",
+        "bytes": 9055
+      },
+      {
+        "path": "src/features/service-editor/model/serviceEditorMessages.ts",
+        "before_sha256": "b713932f06c402a0643d6c8f03ec971c88f9d18876c8bd9a961d5aefa3dc1bda",
+        "after_sha256": "d1ba2143f3e803ba35afac994b992062466d5dc58051e57ed15a3f3a769a8240",
+        "bytes": 19969
+      },
+      {
+        "path": "src/server/listing-publication/final/cleanupOne.ts",
+        "before_sha256": "df5b5e3c94d1ff5feb17e2589626d4c9300520fbe4529d943e5cc59996971790",
+        "after_sha256": "14be8479b242a670badef44ebbb014678f21848d2a000433021d2ff461f24fcb",
+        "bytes": 10204
+      },
+      {
+        "path": "src/server/listing-publication/journey/completeAccountUpload.ts",
+        "before_sha256": "147a8cb08f0b5f2c80f28370bc8068f2a7dbc3042c348c3b4ec0634266e4186b",
+        "after_sha256": "8ee4b0043a39ed5ee52ae833ae1cb56dcbc91030603d884029c3a9a4b5c5dfe2",
+        "bytes": 11786
+      },
+      {
+        "path": "src/server/listing-publication/journey/uploadCleanupDiagnostics.ts",
+        "before_sha256": null,
+        "after_sha256": "78e79e5b0b99e0b662e0861f28e40393d74ffc682fbda05e4b50cbd004cc1ef3",
+        "bytes": 2334
+      },
+      {
+        "path": "src/server/service-publication/createServicePublicationHandler.ts",
+        "before_sha256": "04165b6bb042d40d4a07e68b5c5635bfc78c0f3694b09425d59cbdc677119d22",
+        "after_sha256": "83551e384d709445f78969233ed7b3fc0f4c37d16fe60d9274286a670accb042",
+        "bytes": 21226
+      },
+      {
+        "path": "tests/fixtures/upload-cleanup-runtime-report.json",
+        "before_sha256": null,
+        "after_sha256": "7f0f847503e850719e43f95c9cc389dc9a7a0a59f4d420ca9e3e33d811948140",
+        "bytes": 808
+      },
+      {
+        "path": "tests/service-cleanup-runtime-budget.test.cjs",
+        "before_sha256": null,
+        "after_sha256": "fe51d75493986d2a2d23b1735f97e7f39c8f19947577f1f868f64d79527ede5e",
+        "bytes": 19262
+      },
+      {
+        "path": "tests/service-publication-client.test.cjs",
+        "before_sha256": "e30eda73073825049c4362f370a61aae19f242e86dc145a88f916c74e293da5b",
+        "after_sha256": "d0f96e6d4a51405b99975c02e92ad3655bfe2f03b1f5d65a43b47c44619e19db",
+        "bytes": 5891
+      },
+      {
+        "path": "tests/service-publication-feedback.test.cjs",
+        "before_sha256": "09c847cc2cfc324eed0b89fc89f20479149bfb17039420fbdb531fa2796d88a7",
+        "after_sha256": "532e467e96e4b0be2702aa5862b2cb0acd76d533dcbcd8b70ae6b7f4464dd747",
+        "bytes": 9427
+      },
+      {
+        "path": "tests/service-publication-session.test.cjs",
+        "before_sha256": "9361e1ca72103098b2aa5c7970bdfd4fdde0eb8c373160becd7fc4c3a2866a39",
+        "after_sha256": "a88bfe6de8dc974fa43e6b04f21c28def3d7443a7d8430f8055a2efc09b83e2d",
+        "bytes": 40918
+      },
+      {
+        "path": "tests/upload-capacity-handlers.test.cjs",
+        "before_sha256": "2cd9a0ffe519f31c8307199f0b7ef8d334d84e74a88f03f94862bf26f8aeb2f6",
+        "after_sha256": "8b72b53e3c085496850b6cf0561cfc1ac9b03e5ff2e857fa8385e4768049c333",
+        "bytes": 22081
+      }
+    ],
+    "test_runs": [
+      {
+        "label": "server runtime budgets and bounded report",
+        "command": [
+          "node",
+          "--conditions=react-server",
+          "--test",
+          "tests/service-cleanup-runtime-budget.test.cjs"
+        ],
+        "exit_code": 0,
+        "pass": 13,
+        "fail": 0,
+        "proof_path": "execution-review/server-proof/report.json",
+        "proof_sha256": "e5d2dbf31509bf05157e16c06daf6d8b0b851804fa0337cce925d1458447a013",
+        "raw_output_sha256": "5295a23934c096c99ac9c4a7fae6facf9f62fa04967101aa90f87edd606c5b75",
+        "ordered_tests": [
+          "cleanup runtime: a seven-second claim keeps one immutable account and completes under the account lease budget",
+          "cleanup runtime: account leases reject 30 and 66 seconds while the generic worker still rejects 35 seconds",
+          "cleanup runtime: validated task scalars cannot change during exact deletion or the bound durable record",
+          "cleanup runtime: the twenty-second delete deadline reserves a live recorder without claiming absence",
+          "cleanup runtime: the twenty-second absence deadline reserves a live recorder without claiming absence",
+          "cleanup runtime: the hard twenty-five-second pass aborts an uncertain reserved recorder without replay or optimistic count",
+          "cleanup runtime: already-proved absence can record once after work stops and before the hard pass closes",
+          "cleanup runtime: claim deadline, unknown transport and SQL refusal stop with different finite evidence and no fallback",
+          "cleanup runtime: caller abort after the known claim cancels work and recording without a detached continuation",
+          "cleanup runtime: unknown delete, ambiguous absence and mismatched durable receipts cannot confirm deletion",
+          "cleanup runtime: literal empty SOURCE alone permits terminal WEB cleanup, while the SOURCE-only API stays narrow",
+          "cleanup runtime: observer exceptions do not change confirmed work and the pass retains its twenty-object ceiling",
+          "cleanup runtime: strict reports exclude private fields, accessors, invalid counters and uncontrolled error codes"
+        ]
+      },
+      {
+        "label": "client session and rendered recovery",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=^cleanup runtime:",
+          "tests/service-publication-client.test.cjs",
+          "tests/service-publication-session.test.cjs",
+          "tests/service-publication-feedback.test.cjs"
+        ],
+        "exit_code": 0,
+        "pass": 8,
+        "fail": 0,
+        "proof_path": "test-proof/client-session-render.json",
+        "proof_sha256": "2d2dc1ff35dd7ac350ac87c0f503f6987184474263b5748849c772e312fc48cb",
+        "stdout_sha256": "863f7e40a8afcad36aaf2779e2b7ca21ae6a57454bf1e9cc188a8dbb84ec3f4f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ordered_tests": [
+          "cleanup runtime: the real client preserves a validated cleanup report on one failed prepare",
+          "cleanup runtime: malformed reports and reports on unrelated actions never reach the caller",
+          "cleanup runtime: an unknown prepare outcome can carry safe cleanup evidence without resending",
+          "cleanup runtime: et recovery exposes an exact local report download and hides it after completion",
+          "cleanup runtime: en recovery exposes an exact local report download and hides it after completion",
+          "cleanup runtime: a failed prepare keeps ten photos and a local report without persisting diagnostics in the intent",
+          "cleanup runtime: another failed operation and invalid photo selection cannot display a stale cleanup report",
+          "cleanup runtime: inherited or accessor reports cannot be read from service errors"
+        ]
+      },
+      {
+        "label": "service prepare and capacity recovery",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "--conditions=react-server",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=^cleanup runtime:",
+          "tests/upload-capacity-handlers.test.cjs"
+        ],
+        "exit_code": 0,
+        "pass": 5,
+        "fail": 0,
+        "proof_path": "test-proof/handler-runtime.json",
+        "proof_sha256": "30370b16e655cfd9b95c84b1a3dd121220df7f1af5183a83f88d03917689449e",
+        "stdout_sha256": "61c3609cf689d7112c8ca24e994352b99204a67c4647e4a294e99f0c7038a7fe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ordered_tests": [
+          "cleanup runtime: a delayed but usable lease lets the exact ten-photo service prepare continue once",
+          "cleanup runtime: a refused claim reaches the service error report without keys identities or provider text",
+          "cleanup runtime: a lost cleanup receipt remains uncredited and reports the actual record stage",
+          "cleanup runtime: remaining quota after confirmed progress keeps a report and stops after the bound retry",
+          "cleanup runtime: a lost second prepare retains its cleanup evidence without a third write"
+        ]
+      }
+    ],
+    "build": {
+      "status": "passed",
+      "proof_path": "test-proof/configured-build.json",
+      "proof_sha256": "a8c5676449971d0c09f79b45b0f0d4202306591e557b8986805e0277adb1ed20"
+    },
+    "build_attempts": [
+      {
+        "status": "not_confirmed",
+        "reason": "local_configuration_stop",
+        "proof_path": "test-proof/build.json",
+        "proof_sha256": "9da144889c0111efa461a203e496278025977322bcc758e3da878480fefe88b9"
+      },
+      {
+        "status": "passed",
+        "proof_path": "test-proof/configured-build.json",
+        "proof_sha256": "a8c5676449971d0c09f79b45b0f0d4202306591e557b8986805e0277adb1ed20"
+      }
+    ],
+    "application_source_unchanged_between_build_attempts": true,
+    "old_application_tests_repeated": false,
+    "production_writes": 0,
+    "database_queries": 0,
+    "storage_operations": 0,
+    "runtime_review": {
+      "proof_path": "sql-review/runtime-review.json",
+      "proof_sha256": "fd80f3282d39eee12326aa67efbaebedfb30c7317726e152c30f958f8112f3f7"
+    },
+    "candidate_basis": {
+      "proof_path": "candidate-baseline.json",
+      "proof_sha256": "3a24a1455172ca4c50c8082cc22aa29e2a5a179a15bf09d6cf4df511655365fc",
+      "complete_app_sources": true,
+      "complete_git_checkout": false
+    },
+    "limits": [
+      "Preparation has no production credentials and does not prove real cleanup or ten-photo publication.",
+      "The first local build lacked required public Supabase configuration; the failed proof is retained. The final build used synthetic public configuration without source changes.",
+      "The authenticated-user quota is wider than one selected business; anonymous report indexes are not mapped to Milline Vedu.",
+      "Public page/image performance remains an open production acceptance issue."
+    ]
+  },
+  "preparation_evidence_sha256": "2dc17f9ec36bea63f79168ca69b7dc2e4225c6e087ea80edccc04d8005907a69",
+  "deployed": false,
+  "ten_photo_publication_verified": false,
+  "alias_business_mapping": null,
+  "user_reported_failed_identity": "Milline Vedu",
+  "scope": {
+    "application_only": true,
+    "database_queries": 0,
+    "database_writes": 0,
+    "supabase_credential_accesses": 0,
+    "storage_operations_by_installer": 0
+  }
+}

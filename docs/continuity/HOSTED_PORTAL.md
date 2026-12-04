@@ -273,3 +273,26 @@ paranduspakett ja käsud on SERVICE_RETRY_INSTALL_20261204.et.md failis.
 
 Uut Maci paigaldust, kümne foto edu ega avaliku meedia kiiruse lahendatust
 ei väideta. Vanad kontrolli- ja paigalduskäsud on ajalugu, mitte uus samm.
+
+
+## 04.12.2026 — konto fotopuhastuse käivituse piirid
+
+7d9d97a on vastu võetud. Kasutaja kinnitas, et ebaõnnestunud kümne fotoga
+teenus loodi Milline Vedu alt. Uus 20.27 lugemine kinnitas kahe valitud
+tavakuulutuse SOURCE-faili sobivust ja vajalikku kataloogiõigust. See ei
+käivitanud koristust ega seo anonüümseid kontonumbreid profiilinimedega.
+
+Kohalik kood lükkas konto koristuse claim-vastuse tagasi, kui 60 sekundi
+lease-ajast oli alles kuni 55 sekundit. Parandus lisab selle konto tee jaoks
+sobivad piiratud tööajad ja üle 30 sekundi jäägi nõude, säilitades üldise
+puhastuse 55 sekundi nõude ning täpse kustutuse/puudumise/kviitungi kontrollid.
+Teenuse salvestustõrke sama päringu raport on edaspidi vormist allalaaditav.
+
+Uus rakenduse pakett on ette valmistatud ja selle uued sihitud kontrollid
+läbitud. Esimene kohalik build peatus puuduva sünteetilise avaliku Supabase’i
+seadistuse tõttu leheandmete kogumisel. Sama rakenduse lähtekoodi järgmine
+build koos vajaliku sünteetilise seadistusega läbis lõpuni; mõlema katse
+tõendid säilivad. Maci paigalduse, tootmises tegeliku koristuse ning kümne foto
+avaldamise edu vajavad veel kinnitamist. Järgmised käsud ja vastuvõtt on
+SERVICE_CLEANUP_RUNTIME_INSTALL_20261204.et.md failis. Varasemaid
+diagnostikapäringuid ega vanu paigalduskäske ei korrata.

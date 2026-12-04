@@ -138,6 +138,48 @@ function fixture(domain, options={}) {
 }
 const prepareCalls=(f,domain)=>f.calls.filter(c=>c.name===domains[domain].rpc);
 const cleanupCalls=f=>f.calls.filter(c=>c.name==='claim_listing_account_source_cleanup_v1');
+test('cleanup runtime: a delayed but usable lease lets the exact ten-photo service prepare continue once',async()=>{
+  const command=service();command.gallery=Array.from({length:10},(_,n)=>({clientFileId:id(200+n),byteLength:123+n,sha256:HASH,isPrimary:n===4}));
+  let claims=0;
+  const f=fixture('service',{claim:()=>json(claims++===0?{schema_version:1,object_id:OBJECT,work_key:WORK,bucket_id:BUCKET,
+    object_path:SOURCE,try_count:1,lease_until_epoch:Math.floor(Date.now()/1000)+40}:null),
+    prepare:n=>n===1?json(quota,500):json(serviceReceipt('prepared',command.gallery))});
+  const result=await f.invoke(command);assert.equal(result.status,200);assert.equal(result.value.slots.length,10);
+  assert.equal(Object.hasOwn(result.value,'cleanupReport'),false,'a support observation must not change a publication receipt');
+  const prepares=prepareCalls(f,'service');assert.equal(prepares.length,2);assert.equal(prepares[0].raw,prepares[1].raw);
+  assert.deepEqual(prepares[0].body.p_gallery,command.gallery);assert.equal(f.calls.filter(c=>c.method==='DELETE').length,1);
+  assert.equal(f.calls.filter(c=>c.name==='record_listing_account_source_cleanup_v1').length,1);
+});
+test('cleanup runtime: a refused claim reaches the service error report without keys identities or provider text',async()=>{
+  const secret='private-provider-diagnostic';
+  const f=fixture('service',{claim:()=>json({code:'42501',message:secret,details:secret},403)});
+  const result=await f.invoke();assert.equal(result.status,409);assert.equal(result.value.error,'capacity');
+  const report=result.value.cleanupReport;assert.ok(report);assert.deepEqual(report.confirmed,{source:0,terminal:0,total:0});
+  assert.deepEqual(report.stop,{scope:'source',stage:'claim',outcome:'http_rejected'});
+  const event=report.events.find(e=>e.scope==='source'&&e.stage==='claim');assert.equal(event.httpStatus,403);assert.equal(event.sqlstate,'42501');
+  const text=JSON.stringify(report);for(const privateValue of [secret,USER,IDENTITY,ATTEMPT,SLOT,OBJECT,WORK,SOURCE,API,TOKEN])assert.ok(!text.includes(privateValue));
+  assert.equal(prepareCalls(f,'service').length,1);assert.equal(cleanupCalls(f).length,1);assert.equal(f.calls.some(c=>c.method==='DELETE'),false);
+});
+test('cleanup runtime: a lost cleanup receipt remains uncredited and reports the actual record stage',async()=>{
+  const f=fixture('service',{record:()=>{throw Error('private-record-transport-error');}}),result=await f.invoke();
+  assert.equal(result.status,409);assert.equal(result.value.cleanupReport.confirmed.total,0);
+  assert.equal(result.value.cleanupReport.stop.scope,'source');assert.equal(result.value.cleanupReport.stop.stage,'record');
+  assert.equal(result.value.cleanupReport.stop.outcome,'transport_unknown');
+  assert.equal(prepareCalls(f,'service').length,1);assert.equal(f.calls.filter(c=>c.method==='DELETE').length,1);
+  assert.equal(f.calls.filter(c=>c.name==='record_listing_account_source_cleanup_v1').length,1);
+  assert.equal(f.calls.filter(c=>c.name==='claim_listing_account_terminal_cleanup_v1').length,0);
+});
+test('cleanup runtime: remaining quota after confirmed progress keeps a report and stops after the bound retry',async()=>{
+  const f=fixture('service',{prepare:()=>json(quota,500)}),result=await f.invoke();assert.equal(result.status,409);
+  assert.equal(result.value.cleanupReport.confirmed.source,1);assert.equal(result.value.cleanupReport.confirmed.total,1);
+  assert.equal(prepareCalls(f,'service').length,2);assert.equal(cleanupCalls(f).length,2);
+});
+test('cleanup runtime: a lost second prepare retains its cleanup evidence without a third write',async()=>{
+  const f=fixture('service',{prepare:n=>{if(n===1)return json(quota,500);throw Error('private-prepare-transport-error');}});
+  const result=await f.invoke();assert.equal(result.status,503);assert.equal(result.value.error,'outcome_unknown');
+  assert.equal(result.value.cleanupReport.confirmed.total,1);assert.equal(prepareCalls(f,'service').length,2);
+  assert.ok(!JSON.stringify(result.value).includes('private-prepare-transport-error'));
+});
 for(const domain of Object.keys(domains)){
   test(domain+': exact known refusal and confirmed SOURCE completion permit exactly one identical prepare',async()=>{
     const f=fixture(domain); const result=await f.invoke(); assert.equal(result.status,200);

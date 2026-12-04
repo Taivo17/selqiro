@@ -72,6 +72,38 @@ function photoCache(){
     clear:async key=>{cleared.push(key);records.delete(key);},
   };
 }
+test('cleanup runtime: a failed prepare keeps ten photos and a local report without persisting diagnostics in the intent',async()=>{
+  const {serviceCleanupFailure}=require('../src/entities/service/model/serviceCleanupFailure.ts');
+  const report=require('./fixtures/upload-cleanup-runtime-report.json'),f=fixture(),cache=photoCache(),v=input();
+  f.deps.photoStore=cache;v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`retained runtime photo ${n}`]),isPrimary:n===4}));
+  f.hooks.prepare=async()=>{throw serviceCleanupFailure('retained_capacity',{cleanupReport:report});};
+  const session=new Session(f.deps);await session.start(v);
+  assert.equal(session.getSnapshot().phase,'unknown');assert.equal(session.getSnapshot().message,'storageLimited');
+  assert.deepEqual(session.getSnapshot().cleanupReport,report);assert.equal(session.getSnapshot().intent.gallery.length,10);
+  assert.equal(cache.records.get(f.store.journal.requestKey).length,10);
+  assert.equal(JSON.stringify(f.store.journal).includes('cleanupReport'),false);assert.equal(f.calls.filter(c=>c.action==='prepare').length,1);
+  assert.equal(f.calls.some(c=>c.action==='put'||c.action==='publish'),false);
+  await session.discard();assert.equal(session.getSnapshot().phase,'editing');assert.equal(session.getSnapshot().cleanupReport,null);
+  assert.equal(f.store.journal,null);session.invalidate();
+});
+test('cleanup runtime: another failed operation and invalid photo selection cannot display a stale cleanup report',async()=>{
+  const {serviceCleanupFailure}=require('../src/entities/service/model/serviceCleanupFailure.ts');
+  const report=require('./fixtures/upload-cleanup-runtime-report.json'),f=fixture();
+  f.hooks.prepare=async()=>{throw serviceCleanupFailure('retained_capacity',{cleanupReport:report});};
+  await f.session.start(input());assert.deepEqual(f.session.getSnapshot().cleanupReport,report);
+  await f.session.resume([new Blob([])]);assert.equal(f.session.getSnapshot().message,'checkImages');assert.equal(f.session.getSnapshot().cleanupReport,null);
+  await f.session.resume();assert.deepEqual(f.session.getSnapshot().cleanupReport,report);
+  f.hooks.status=async()=>{throw Error('context_changed');};await f.session.inspect();
+  assert.equal(f.session.getSnapshot().message,'contextChanged');assert.equal(f.session.getSnapshot().cleanupReport,null);f.session.invalidate();
+});
+test('cleanup runtime: inherited or accessor reports cannot be read from service errors',()=>{
+  const {readServiceCleanupReport}=require('../src/entities/service/model/serviceCleanupFailure.ts');
+  const report=require('./fixtures/upload-cleanup-runtime-report.json');let reads=0;
+  const accessor={get cleanupReport(){reads++;return report;}};
+  assert.equal(readServiceCleanupReport(accessor),null);assert.equal(reads,0);
+  assert.equal(readServiceCleanupReport(Object.create({cleanupReport:report})),null);
+  assert.equal(readServiceCleanupReport({cleanupReport:{...report,objectPath:'private-path'}}),null);
+});
 test('ten prepared photos survive a lost sixth PUT reply and reload without reselecting or re-uploading its bytes',async()=>{
   const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;
   v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`original ${n}: `+'source'.repeat(100)]),isPrimary:n===7}));

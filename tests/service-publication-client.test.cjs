@@ -4,6 +4,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const root=path.resolve(__dirname,'..'),U='11111111-1111-4111-8111-111111111111',I='22222222-2222-4222-8222-222222222222';
+const cleanupReportFixture=require('./fixtures/upload-cleanup-runtime-report.json');
 function client(response,{userId=U}={}){
   const cache=new Map(),calls=[];
   const fetcher=async(url,init)=>{calls.push({url,init});return Response.json(response.body,{status:response.status});};
@@ -23,6 +24,30 @@ function client(response,{userId=U}={}){
   }
   return {api:load('src/entities/service/api/servicePublicationClient.ts'),calls};
 }
+test('cleanup runtime: the real client preserves a validated cleanup report on one failed prepare',async()=>{
+  for(const action of ['prepare','prepare-with-location']){
+    const f=client({status:409,body:{error:'capacity',code:'54000',message:'publication_retained_bytes_limit',cleanupReport:cleanupReportFixture}});
+    await assert.rejects(f.api.servicePublicationRequest({userId:U,identityId:I},action,{requestKey:'unchanged'},new AbortController().signal),error=>{
+      assert.equal(error.message,'retained_capacity');assert.deepEqual(error.cleanupReport,cleanupReportFixture);return true;
+    });assert.equal(f.calls.length,1);
+  }
+});
+test('cleanup runtime: malformed reports and reports on unrelated actions never reach the caller',async()=>{
+  for(const [action,report]of [['prepare',{...cleanupReportFixture,token:'private-token'}],['owner-list',cleanupReportFixture],
+    ['prepare',{...cleanupReportFixture,events:[...cleanupReportFixture.events,{scope:'source',stage:'claim',outcome:'private-text',elapsedMs:1}]}]]){
+    const f=client({status:409,body:{error:'capacity',code:'54000',message:'publication_retained_bytes_limit',cleanupReport:report}});
+    await assert.rejects(f.api.servicePublicationRequest({userId:U,identityId:I},action,{},new AbortController().signal),error=>{
+      assert.equal(error.message,'retained_capacity');assert.equal(Object.hasOwn(error,'cleanupReport'),false);return true;
+    });assert.equal(f.calls.length,1);
+  }
+});
+test('cleanup runtime: an unknown prepare outcome can carry safe cleanup evidence without resending',async()=>{
+  const f=client({status:503,body:{error:'outcome_unknown',cleanupReport:cleanupReportFixture,message:'private-detail'}});
+  await assert.rejects(f.api.servicePublicationRequest({userId:U,identityId:I},'prepare',{},new AbortController().signal),error=>{
+    assert.equal(error.message,'outcome_unknown');assert.deepEqual(error.cleanupReport,cleanupReportFixture);
+    assert.ok(!JSON.stringify(error.cleanupReport).includes('private-detail'));return true;
+  });assert.equal(f.calls.length,1);
+});
 test('known allocator refusals remain distinct from transient HTTP 429 without resending the command',async()=>{
   for(const [message,expected]of [['publication_open_attempt_limit','open_attempts'],['publication_daily_attempt_limit','daily_attempts'],['publication_retained_bytes_limit','retained_capacity']]){
     const f=client({status:429,body:{error:'capacity',code:'54000',message}});

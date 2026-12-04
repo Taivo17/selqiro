@@ -11,6 +11,8 @@ import { bindServiceExpectedLocation, bindServiceOwnerLocationEnvelope, bindServ
 import { sameSelectedLocation, type SelectedLocation } from "../../location/model/location";
 import type { OfferLocationCommand } from "../../location/model/offerLocation";
 import type { ServiceDraftPhotoStore } from "../api/serviceDraftPhotoStore";
+import type { UploadCleanupReport } from "../../listing/model/uploadCleanupReport";
+import { readServiceCleanupReport } from "./serviceCleanupFailure";
 
 export type ServiceSelectedImage = Readonly<{imageId: string; isPrimary: boolean} | {file: Blob; isPrimary: boolean}>;
 export type ServicePublicationStart = Readonly<{
@@ -32,6 +34,7 @@ export type ServicePublicationView = Readonly<{
   recoveryDraft?: boolean;
   restoredPhotos?: readonly Readonly<{clientFileId: string; bytes: Blob}>[];
   photoStorageUnavailable?: boolean;
+  cleanupReport?: UploadCleanupReport | null;
 }>;
 export type ServicePublicationDeps = {
   actor: PublicationActor; serviceId: string | null; projectOrigin: string; storageOrigin?: string;
@@ -44,7 +47,7 @@ export type ServicePublicationDeps = {
   photoStore?: ServiceDraftPhotoStore;
 };
 const initial = (): ServicePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null,
-  recoveryDraft: false, restoredPhotos: [], photoStorageUnavailable: false});
+  recoveryDraft: false, restoredPhotos: [], photoStorageUnavailable: false, cleanupReport: null});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
 
 /** An editable saved snapshot must match the committed content and gallery.
@@ -245,7 +248,7 @@ export class ServicePublicationSession {
   private run(work: () => Promise<void>, total = false): Promise<void> {
     if (this.operation) return this.operation;
     if (this.abort.signal.aborted) return Promise.resolve();
-    this.change({phase: "busy", message: "checking", currentImage: null});
+    this.change({phase: "busy", message: "checking", currentImage: null, cleanupReport: null});
     const operation = Promise.resolve().then(() => this.deps.withLock(async () => {
       this.check(); await (total ? measurePhotoTask("total", work) : work());
     })).catch(error => {
@@ -266,7 +269,9 @@ export class ServicePublicationSession {
       const readbackPending = this.view.result?.state === "published" && code !== "context_changed"
         && this.terminal === this.view.intent?.requestKey;
       this.change({phase: readbackPending ? "published" : phase, message: readbackPending ? "publishedReadUnavailable"
-        : messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
+        : messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null,
+        cleanupReport: !readbackPending && ["retained_capacity", "outcome_unknown"].includes(code)
+          ? readServiceCleanupReport(error) : null});
     });
     this.operation = operation.finally(() => { this.operation = null; }); return this.operation;
   }
@@ -301,7 +306,7 @@ export class ServicePublicationSession {
       })};
       if (captured.gallery.length > 10 || captured.gallery.reduce((n, image) => n + ("file" in image ? image.file.size : 0), 0) > 100 * 1024 * 1024)
         throw new Error("images_invalid");
-    } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
+    } catch { this.change({message: "checkImages", cleanupReport: null}); return Promise.resolve(); }
     return this.run(async () => {
       let replacedJournal: ServicePublicationJournal | null = null;
       if (this.hasJournal()) {
@@ -348,7 +353,7 @@ export class ServicePublicationSession {
         return file.slice(0, file.size, file.type);
       });
       if (captured.length > 10) throw new Error("images_invalid");
-    } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
+    } catch { this.change({message: "checkImages", cleanupReport: null}); return Promise.resolve(); }
     return this.run(async () => {
       let j = this.journal();
       await this.restorePhotos(j);

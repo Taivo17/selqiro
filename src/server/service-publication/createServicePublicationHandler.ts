@@ -10,6 +10,8 @@ import type { AfterPublicationResponse } from "../listing-publication/journey/co
 import { copyWebCommand } from "../listing-publication/web/webImageContract";
 import { createServiceCleanupPass } from "./settleServiceCleanup";
 import { createAccountUploadCompletion } from "../listing-publication/journey/completeAccountUpload";
+import { createUnavailableUploadCleanupReport } from "../listing-publication/journey/uploadCleanupDiagnostics";
+import { parseUploadCleanupReport, type UploadCleanupReport } from "../../entities/listing/model/uploadCleanupReport";
 import { bindServicePrepare, bindServiceOwnerSnapshot, bindServiceOwnerPage, bindServiceActivityReceipt } from "../../entities/service/model/servicePublication";
 import { bindServiceValidityCommand, bindServiceValidityResponse, serviceValidityActions } from "./serviceActivityBindings";
 import { bindServicePrepareWithLocation, bindServiceOwnerLocationEnvelope } from "../../entities/service/model/serviceOfferLocation";
@@ -173,8 +175,13 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
     const authorization = request.headers.get("authorization") ?? "";
     if (!/^Bearer [A-Za-z0-9._-]{1,8192}$/.test(authorization)) return response({ error: "unauthorized" }, 401);
     const token = authorization.slice(7), timing = createPublicationTiming();
+    let cleanupReport: UploadCleanupReport | null = null;
     const reply = (value: unknown, status = 200) => {
-      const result = response(value, status);
+      // Include only this request's bounded observation on an unresolved save.
+      // A report never changes a receipt, authority decision or retry rule.
+      const error = value && typeof value === "object" && "error" in value ? value.error : null;
+      const result = response(status >= 400 && cleanupReport && typeof error === "string"
+        && !["context_changed", "unauthorized"].includes(error) ? { ...value as object, cleanupReport } : value, status);
       try { result.headers.set("Server-Timing", timing.header()); } catch { /* Timing is optional. */ }
       return result;
     };
@@ -224,12 +231,15 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
         await waitForReadRetry(request.signal);
         call = await callBound();
       }
-      if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && completeUploads && isPublicationCapacityError(call.json)
+      if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && isPublicationCapacityError(call.json)
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.
         // Confirmed upload cleanup permits one retry of these same arguments.
-        if (await completeUploads(token, { expectedUserId: String(input.expectedUserId),
-          expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) call = await callBound();
+        const completed = completeUploads ? await completeUploads(token, { expectedUserId: String(input.expectedUserId),
+          expectedIdentityId: String(input.expectedIdentityId) }, request.signal,
+          report => { cleanupReport = parseUploadCleanupReport(report); }) : 0;
+        if (!completeUploads) cleanupReport = createUnavailableUploadCleanupReport();
+        if (completed > 0) call = await callBound();
       }
       if (call.status !== 200) {
         const error = safeDatabaseError(call.json);

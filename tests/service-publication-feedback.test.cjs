@@ -25,6 +25,22 @@ function loader(language){
 }
 const S='33333333-3333-4333-8333-333333333333';
 const intent={serviceId:null,content:{title:'Synthetic service',description:'Retained input',city:'Paide',country:'Eesti'},gallery:[]};
+for(const language of ['et','en'])test('cleanup runtime: '+language+' recovery exposes an exact local report download and hides it after completion',()=>{
+ const {default:Actions,ServicePublicationProgress:Progress}=loader(language),report=require('./fixtures/upload-cleanup-runtime-report.json');
+ const view={phase:'unknown',message:'storageLimited',result:null,intent,cleanupReport:report};
+ const render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onClear(){}}));
+ const html=render(view),bottom=renderToStaticMarkup(React.createElement(Progress,{view}));
+ for(const body of [html,bottom]){
+  assert.match(body,language==='et'?/Laadi salvestamise veaaruanne alla/:/Download save error report/);
+  assert.match(body,/download="selqiro-teenuse-salvestamise-raport\.json"/);
+  const encoded=body.match(/href="data:application\/json;charset=utf-8,([^"]+)"/);assert.ok(encoded);
+  const payload=JSON.parse(decodeURIComponent(encoded[1]));assert.deepEqual(payload,report);
+  assert.ok(!JSON.stringify(payload).includes('Retained input'));assert.ok(!JSON.stringify(payload).includes('Synthetic service'));
+ }
+ assert.doesNotMatch(render({...view,phase:'busy'}),/download=/);
+ assert.doesNotMatch(render({...view,phase:'published',result:{state:'published',service_id:S}}),/download=/);
+ assert.doesNotMatch(render({...view,cleanupReport:{...report,token:'private-token'}}),/download=|private-token/);
+});
 for(const language of ['et','en'])test(language+': committed create has saved result and next form; unfinished commands expose resume/edit/clear',()=>{
  const Actions=loader(language).default,render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onNext(){},onClear(){}}));
  const committed=render({phase:'published',message:'publishedReadUnavailable',result:{state:'published',service_id:S},intent});

@@ -5,6 +5,7 @@ import type { ServicePublicationSession, ServicePublicationView } from "../../..
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { serviceEditorMessages, type ServiceMessageKey } from "../model/serviceEditorMessages";
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
+import ServiceCleanupReport from "./ServiceCleanupReport";
 
 const button = "min-h-12 rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-bold disabled:opacity-40";
 const messages: Record<string, ServiceMessageKey> = {
@@ -31,6 +32,7 @@ export function ServicePublicationProgress({view}: {view: ServicePublicationView
   return <section data-service-publication-progress={view.phase} className="rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
     <p role={recoveryPhase(view) ? "alert" : "status"} aria-atomic="true" className="text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p>
     {view.photoStorageUnavailable && view.result?.state !== "published" ? <p className="mt-3 text-sm text-amber-900">{t("photoStorageUnavailable")}</p> : null}
+    {!busy && view.result?.state !== "published" ? <ServiceCleanupReport report={view.cleanupReport} /> : null}
     {busy ? <p className="mt-2 text-sm text-neutral-600">{t("saveProgressHelp")}</p>
       : <a className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline" href="#service-publication-status">{t("saveStatusLink")}</a>}
   </section>;
@@ -51,6 +53,7 @@ export default function ServicePublicationActions({session, view, ready, canSubm
     {recovery && !committed ? <p className="mb-3 font-semibold">{t("previousSaveBlocked")}</p> : null}
     {feedback ? <p role={announceFeedback ? error || recovery ? "alert" : "status" : undefined} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
     {view.photoStorageUnavailable && !committed ? <p className="mb-4 text-sm text-amber-900">{t("photoStorageUnavailable")}</p> : null}
+    {!committed && view.phase !== "busy" ? <ServiceCleanupReport report={view.cleanupReport} /> : null}
     {view.phase === "editing" && photoReview ? <div role="alert" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
       <p>{t("recoveryPhotos")}</p><p className="mt-2 font-semibold">{t("photoReview", photoReview)}</p>
     </div> : null}

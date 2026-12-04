@@ -1,0 +1,40 @@
+{
+  "format": "selqiro-upload-cleanup-report-v1",
+  "release": "20261204-runtime-v1",
+  "startedAtUtc": "2026-12-04T18:30:00.000Z",
+  "finishedAtUtc": "2026-12-04T18:30:00.123Z",
+  "budgets": {
+    "passMs": 25000,
+    "workMs": 20000,
+    "claimMs": 10000,
+    "recordMs": 5000
+  },
+  "elapsedMs": 123,
+  "confirmed": {
+    "source": 0,
+    "terminal": 0,
+    "total": 0
+  },
+  "stop": {
+    "scope": "source",
+    "stage": "claim",
+    "outcome": "http_rejected"
+  },
+  "events": [
+    {
+      "scope": "account",
+      "stage": "authentication",
+      "outcome": "accepted",
+      "elapsedMs": 23,
+      "httpStatus": 200
+    },
+    {
+      "scope": "source",
+      "stage": "claim",
+      "outcome": "http_rejected",
+      "elapsedMs": 100,
+      "httpStatus": 403,
+      "sqlstate": "42501"
+    }
+  ]
+}
