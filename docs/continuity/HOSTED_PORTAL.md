@@ -1,3 +1,10 @@
+> **Praegune seis 04.12.2026:** `d1ac589` paigaldus ja edukas mahupäring on vastu võetud.
+> Aktiivne parandus on **TEENUS-MAHT-KORISTUS-20261204**.
+> Praegune juhis: [TERMINAL_UPLOAD_CLEANUP_INSTALL_20261204.et.md](TERMINAL_UPLOAD_CLEANUP_INSTALL_20261204.et.md).
+> Varasemad juhised ja käsud säilivad allpool ajaloona.
+
+---
+
 > **Praegune seis 03.12.2026:** TEENUS-TAAS-1 on commitis `6675479` vastu võetud.
 > Järgmine töö on **TEENUS-OLEK-1**. Praegune juhis on
 > [SERVICE_FORM_STATE_INSTALL_20261203.et.md](SERVICE_FORM_STATE_INSTALL_20261203.et.md)
@@ -222,3 +229,25 @@ Ettevalmistuse täpsed testid, build ja räsid on paketi `proof/` all. Kohaliku
 Chromiumi wrapper'i tegelik binaar puudub; natiivset IndexedDB brauserikatset
 ei ole läbinuna märgitud. Uut Maci paigaldust ega tootmise vastuvõttu ei
 väideta enne kasutaja uut raportit ja sama commit'i Ready / Production kontrolli.
+
+
+## 04.12.2026 — lõpetatud üleslaadimiste mahu taastamine
+
+TEENUS-FOTO-1 paigaldus `d1ac589` on täpse jätkuraporti ja sama versiooni
+Ready / Production pildi alusel vastu võetud. Uus mahupäring lõppes 16.57.12
+Tallinna aja järgi HTTP 201 täieliku vastusega. Päring ei muutnud andmeid.
+
+Kontol 1 on diagnoositud 150 MiB avaldatud SOURCE-reserveeringuid ja 116 MiB
+kustutatud tavakuulutuste lõpetatud SOURCE/WEB üleslaadimisi. Ainult esimese
+rühma koristamisest ei piisa kümne foto 290 MiB reserveeringu jaoks 300 MiB
+piiri korral. Uus kitsas leping lisab teise rühma automaatsesse taastamisteesse.
+
+Paigaldaja kontrollib täpset allikat ja läbib uued kontrollid, paigaldab ühe
+eelseisu/järelseisu kontrolliga SQL-tehingu ning avaldab kontrollitud koodi.
+Paigaldus ei kustuta Storage faile. Järgnev rakenduse töö peab iga objekti
+kustutamise ja värske puudumise kinnitama enne mahuarvestuse vabastamist.
+
+107 rakendustesti, 24 käivitaja katset ja värske Next.js build läbisid.
+Sünteetilised PostgreSQL rolli-/tehingukatsed on paketi proof/sql tõendites.
+Uus Maci raport, Ready / Production ja päris kümne foto kasutuskatse on ootel.
+Avaliku pildi esialgse veavastuse põhjust see mahukoristus veel ei tõenda.

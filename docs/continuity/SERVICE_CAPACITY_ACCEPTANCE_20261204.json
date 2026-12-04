@@ -1,0 +1,65 @@
+{
+  "format": "selqiro-service-capacity-accepted-read-v1",
+  "accepted_source_commit": "d1ac589ea697df36f607d4d21e03a81e8dded271",
+  "source_tree": "a652a2a849a63c74493e957967919770fd80ea5a",
+  "report_filename": "selqiro-teenuse-mahu-paring-20261204-raport-20261204-165719-704b3fa2aa90.json",
+  "report_bytes": 28469,
+  "report_sha256": "ea31a1a1e80dc6774a9b81b87d83dd36be1da8ebc4e196fe65dfb0cff4c64530",
+  "report_status": "complete",
+  "observed_at_utc": "2026-12-04T14:57:12.706194Z",
+  "read_attempts": 1,
+  "http_status": 201,
+  "http_body_complete": true,
+  "query_sha256": "8d17f31fefac79a3ab212db447592e74404903f77207cd1f15827de86681056e",
+  "accounts": [
+    {
+      "account_index": 1,
+      "actor_context": {
+        "profile_present": true,
+        "auth_user_available": true,
+        "account_state_active": true,
+        "active_identity_selected": true,
+        "active_identity_accessible": true
+      },
+      "published_source_objects": 6,
+      "published_source_reserved_bytes": 157286400,
+      "terminal_objects": 8,
+      "terminal_reserved_bytes": 121634816,
+      "included_reserved_bytes": 278921216
+    },
+    {
+      "account_index": 2,
+      "actor_context": {
+        "profile_present": true,
+        "auth_user_available": true,
+        "account_state_active": true,
+        "active_identity_selected": true,
+        "active_identity_accessible": true
+      },
+      "published_source_objects": 0,
+      "published_source_reserved_bytes": 0,
+      "terminal_objects": 0,
+      "terminal_reserved_bytes": 0,
+      "included_reserved_bytes": 0
+    },
+    {
+      "account_index": 3,
+      "actor_context": {
+        "profile_present": true,
+        "auth_user_available": true,
+        "account_state_active": true,
+        "active_identity_selected": true,
+        "active_identity_accessible": true
+      },
+      "published_source_objects": 3,
+      "published_source_reserved_bytes": 78643200,
+      "terminal_objects": 0,
+      "terminal_reserved_bytes": 0,
+      "included_reserved_bytes": 78643200
+    }
+  ],
+  "database_writes": 0,
+  "storage_operations": 0,
+  "interpretation": "Eligibility snapshot, not cleanup, full account balance or provider finality proof.",
+  "separate_public_image_failure_cause": "not established"
+}

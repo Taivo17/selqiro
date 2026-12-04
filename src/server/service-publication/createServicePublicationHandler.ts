@@ -9,7 +9,7 @@ import { createPublicationTiming, timePublicationStage } from "../listing-public
 import type { AfterPublicationResponse } from "../listing-publication/journey/completePublishedSource";
 import { copyWebCommand } from "../listing-publication/web/webImageContract";
 import { createServiceCleanupPass } from "./settleServiceCleanup";
-import { createAccountSourceCompletion } from "../listing-publication/journey/completeAccountSource";
+import { createAccountUploadCompletion } from "../listing-publication/journey/completeAccountUpload";
 import { bindServicePrepare, bindServiceOwnerSnapshot, bindServiceOwnerPage, bindServiceActivityReceipt } from "../../entities/service/model/servicePublication";
 import { bindServiceValidityCommand, bindServiceValidityResponse, serviceValidityActions } from "./serviceActivityBindings";
 import { bindServicePrepareWithLocation, bindServiceOwnerLocationEnvelope } from "../../entities/service/model/serviceOfferLocation";
@@ -164,7 +164,7 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
     images: Pick<MultipartPublicationImages, "prepare" | "verify">, fetcher: UploadFetch = fetch,
     afterResponse?: AfterPublicationResponse) {
   const cleanup = createServiceCleanupPass(config, fetcher);
-  const completeSources = isHostedPublicationRuntime(config) ? createAccountSourceCompletion(config, fetcher) : null;
+  const completeUploads = isHostedPublicationRuntime(config) ? createAccountUploadCompletion(config, fetcher) : null;
   return async (request: Request, action: string): Promise<Response> => {
     if (!actions.has(action)) return response({ error: "not_found" }, 404);
     if (request.method !== "POST") return response({ error: "method" }, 405);
@@ -224,11 +224,11 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
         await waitForReadRetry(request.signal);
         call = await callBound();
       }
-      if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && completeSources && isPublicationCapacityError(call.json)
+      if (["prepare", "prepare-with-location"].includes(action) && call.status !== 200 && completeUploads && isPublicationCapacityError(call.json)
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.
-        // A confirmed SOURCE completion permits one retry of these same arguments.
-        if (await completeSources(token, { expectedUserId: String(input.expectedUserId),
+        // Confirmed upload cleanup permits one retry of these same arguments.
+        if (await completeUploads(token, { expectedUserId: String(input.expectedUserId),
           expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) call = await callBound();
       }
       if (call.status !== 200) {
@@ -261,7 +261,7 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
           attemptId: saved.attempt_id, requestKey: String(saved.request_key) };
         try { afterResponse(async () => {
           await cleanup(token, scope);
-          if (completeSources) await completeSources(token, {
+          if (completeUploads) await completeUploads(token, {
             expectedUserId: scope.expectedUserId, expectedIdentityId: scope.expectedIdentityId,
           });
         }); } catch { /* The committed receipt and cleanup ledger remain valid. */ }

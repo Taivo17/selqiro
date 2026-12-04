@@ -12,7 +12,7 @@ import { isGalleryOrdinal, isGalleryRevision, photoAdditionActions, validatePhot
 import { createPublicationTiming, timePublicationStage } from "./publicationTiming";
 import { hasCommittedPhotoAppend,
   type AfterPublicationResponse } from "./completePublishedSource";
-import { createAccountSourceCompletion } from "./completeAccountSource";
+import { createAccountUploadCompletion } from "./completeAccountUpload";
 import { listingDetailsActions, prepareListingDetailsArgs, listingDetailsPreparationError } from "./listingDetailsContract";
 
 const ownerActions = {
@@ -84,11 +84,11 @@ function ownerContractError(value: unknown): {code: string; message: string} | n
 }
 /** The one application boundary for the closed integrated publication journey.
  * Unknown writes are never retried. Only a known capacity refusal may receive
- * one identical prepare after confirmed SOURCE completion; journals stay intact. */
+ * one identical prepare after confirmed upload cleanup; journals stay intact. */
 export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images: MultipartPublicationImages,
     fetcher: UploadFetch = fetch, afterResponse?: AfterPublicationResponse) {
   const final = createFinalListingService(c, fetcher);
-  const completeSources = isHostedPublicationRuntime(c) ? createAccountSourceCompletion(c, fetcher) : null;
+  const completeUploads = isHostedPublicationRuntime(c) ? createAccountUploadCompletion(c, fetcher) : null;
   async function refreshFinalReceipt(known: FinalReceipt, expectedUserId: unknown,
       headers: Record<string, string>, signal: AbortSignal): Promise<FinalReceipt> {
     const r = await privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/get_my_managed_listing_v2",
@@ -150,22 +150,22 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
               ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
             readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503]}));
         let r = await callOwner();
-        if (action === "owner-images-add-prepare" && r.status !== 200 && completeSources
+        if (action === "owner-images-add-prepare" && r.status !== 200 && completeUploads
           && isPublicationCapacityError(r.json) && r.json.message === "publication_retained_bytes_limit") {
           // This exact allocator exception rolled back before creating a child.
           // SQL rechecks all limits and the unchanged gallery revision on retry.
-          if (await completeSources(token, { expectedUserId: String(input.p_expected_user_id),
+          if (await completeUploads(token, { expectedUserId: String(input.p_expected_user_id),
             expectedIdentityId: String(input.p_expected_identity_id) }, request.signal) > 0) r = await callOwner();
         }
         if (r.status === 200) {
-          if (action === "owner-images-add-append" && completeSources && afterResponse
+          if (action === "owner-images-add-append" && completeUploads && afterResponse
             && hasCommittedPhotoAppend(r.json, input)) {
             const scope = { expectedUserId: String(input.p_expected_user_id),
               expectedIdentityId: String(input.p_expected_identity_id) };
             try { afterResponse(async () => {
               // The framework retains this bounded job after sending the ACK.
               // It has its own deadline and does not inherit request aborts.
-              await completeSources(token, scope);
+              await completeUploads(token, scope);
             }); } catch { /* Keep the committed append; the existing ledger retains its SOURCE. */ }
           }
           return reply(r.json);
@@ -190,11 +190,11 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
           { method: "POST", headers, body: JSON.stringify(args) }, { signal: request.signal, responseBytes: 65536,
             readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
         let prepared = await callPrepare();
-        if (prepared.status !== 200 && completeSources && isPublicationCapacityError(prepared.json)
+        if (prepared.status !== 200 && completeUploads && isPublicationCapacityError(prepared.json)
           && prepared.json.message === "publication_retained_bytes_limit") {
           // Only a definite allocator refusal permits one identical command.
           // Failed/lost replies never authorize replay or quota release.
-          if (await completeSources(token, { expectedUserId: String(input.expectedUserId),
+          if (await completeUploads(token, { expectedUserId: String(input.expectedUserId),
             expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) prepared = await callPrepare();
         }
         if (prepared.status === 200) return response(prepared.json);
@@ -223,10 +223,11 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
       if (action === "cleanup") return response(await settle(token, input, request.signal));
       if (action === "publish" || action === "remove") {
         const result = action === "publish" ? await final.publish(token, input, request.signal) : await final.remove(token, input, request.signal);
-        if (action === "publish" && result.state === "published" && completeSources && afterResponse) {
+        if (completeUploads && afterResponse && ((action === "publish" && result.state === "published")
+          || (action === "remove" && result.content_deleted))) {
           const scope = { expectedUserId: String(input.expectedUserId), expectedIdentityId: String(input.expectedIdentityId) };
-          try { afterResponse(async () => { await completeSources(token, scope); }); }
-          catch { /* Keep the committed receipt and durable SOURCE cleanup queue. */ }
+          try { afterResponse(async () => { await completeUploads(token, scope); }); }
+          catch { /* Keep the committed receipt and durable upload cleanup queue. */ }
         }
         // Content commit and file cleanup remain separately observable. A bounded
         // first cleanup pass is part of the user action, never a new publication.
