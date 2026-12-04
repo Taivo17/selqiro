@@ -10,6 +10,7 @@ import { bindServiceExpectedLocation, bindServiceOwnerLocationEnvelope, bindServ
   hasServiceOfferLocation, type ServicePublicationIntent } from "./serviceOfferLocation";
 import { sameSelectedLocation, type SelectedLocation } from "../../location/model/location";
 import type { OfferLocationCommand } from "../../location/model/offerLocation";
+import type { ServiceDraftPhotoStore } from "../api/serviceDraftPhotoStore";
 
 export type ServiceSelectedImage = Readonly<{imageId: string; isPrimary: boolean} | {file: Blob; isPrimary: boolean}>;
 export type ServicePublicationStart = Readonly<{
@@ -29,6 +30,8 @@ export type ServicePublicationView = Readonly<{
   phase: ServicePublicationPhase; message: string; result: ServicePublicationResult | null;
   confirmed: ServiceOwnerSnapshot | null; currentImage: number | null; intent: ServicePublicationIntent | null;
   recoveryDraft?: boolean;
+  restoredPhotos?: readonly Readonly<{clientFileId: string; bytes: Blob}>[];
+  photoStorageUnavailable?: boolean;
 }>;
 export type ServicePublicationDeps = {
   actor: PublicationActor; serviceId: string | null; projectOrigin: string; storageOrigin?: string;
@@ -38,8 +41,10 @@ export type ServicePublicationDeps = {
   putPart: (url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) => Promise<void>;
   uuid: () => string; digest: (bytes: Blob) => Promise<string>; preparePhoto?: PrepareListingPhoto;
   canAct: () => boolean;
+  photoStore?: ServiceDraftPhotoStore;
 };
-const initial = (): ServicePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null});
+const initial = (): ServicePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null,
+  restoredPhotos: [], photoStorageUnavailable: false});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
 
 /** An editable saved snapshot must match the committed content and gallery.
@@ -74,6 +79,7 @@ export class ServicePublicationSession {
   private operation: Promise<void> | null = null;
   private listeners = new Set<() => void>();
   private files = new Map<string, Blob>();
+  private filesRequest: string | null = null;
   private terminal: string | null = null;
   private readonly uploadOrigin: string;
   private view: ServicePublicationView = initial();
@@ -87,6 +93,61 @@ export class ServicePublicationSession {
     this.view = Object.freeze({...this.view, ...patch}); for (const fn of this.listeners) fn();
   }
   private check = () => { if (this.abort.signal.aborted || !this.deps.canAct()) throw new Error("context_changed"); };
+  private sameJournal(j: ServicePublicationJournal) {
+    this.check(); const latest = this.journal();
+    if (latest.requestKey !== j.requestKey || JSON.stringify(latest.command) !== JSON.stringify(j.command)) throw new Error("context_changed");
+  }
+  private photoViews(j: ServicePublicationJournal) {
+    return j.preparation.flatMap(proof => {
+      const bytes = this.filesRequest === j.requestKey ? this.files.get(proof.clientFileId) : undefined;
+      return bytes ? [Object.freeze({clientFileId: proof.clientFileId, bytes})] : [];
+    });
+  }
+  private async restorePhotos(j: ServicePublicationJournal) {
+    this.sameJournal(j);
+    if (this.filesRequest !== j.requestKey) {this.files.clear(); this.filesRequest = j.requestKey;}
+    let unavailable = false;
+    if (j.preparation.some(proof => !this.files.has(proof.clientFileId))) {
+      try {
+        if (!this.deps.photoStore) throw new Error("draft_photos_unavailable");
+        const photos = await this.deps.photoStore.read(j.requestKey); this.sameJournal(j);
+        if (!Array.isArray(photos) || photos.length > 10) throw new Error("draft_photos_unavailable");
+        for (const photo of photos) {
+          const proof = bindFilePreparations([photo.preparation])[0];
+          const expected = j.preparation.find(item => item.clientFileId === proof.clientFileId);
+          if (!expected || JSON.stringify(proof) !== JSON.stringify(expected) || !(photo.bytes instanceof Blob)
+            || photo.bytes.size !== expected.uploadBytes || this.files.has(proof.clientFileId)) continue;
+          // IndexedDB is a recovery cache, never a proof of selected bytes.
+          // The immutable journal hash binds every restored Blob again.
+          const hash = await this.deps.digest(photo.bytes); this.sameJournal(j);
+          if (hash === expected.uploadSha256) this.files.set(proof.clientFileId, photo.bytes);
+        }
+      } catch {this.sameJournal(j); unavailable = true;}
+    }
+    const restoredPhotos = this.photoViews(j);
+    this.change({restoredPhotos, photoStorageUnavailable: unavailable || restoredPhotos.length < j.preparation.length});
+  }
+  private async persistPhotos(j: ServicePublicationJournal) {
+    this.sameJournal(j);
+    const photos = j.preparation.flatMap(preparation => {
+      const bytes = this.filesRequest === j.requestKey ? this.files.get(preparation.clientFileId) : undefined;
+      return bytes ? [{preparation, bytes}] : [];
+    });
+    let unavailable = photos.length < j.preparation.length;
+    if (photos.length) {
+      try {
+        if (!this.deps.photoStore) throw new Error("draft_photos_unavailable");
+        await this.deps.photoStore.write(j.requestKey, photos);
+      } catch {unavailable = true;}
+    }
+    this.sameJournal(j); this.change({restoredPhotos: this.photoViews(j), photoStorageUnavailable: unavailable});
+  }
+  private async forgetPhotos(requestKey: string) {
+    // Only the exact retired request is removed, never an identity's whole
+    // cache. A local deletion failure cannot undo a proved server result.
+    try {await this.deps.photoStore?.clear(requestKey);} catch { /* Later cache writes prune expired records. */ }
+    this.check();
+  }
   private journal(): ServicePublicationJournal {
     const j = this.deps.readJournal();
     if (!j || j.version !== 1 || !isUploadUuid(j.requestKey) || (j.attemptId !== null && !isUploadUuid(j.attemptId))
@@ -120,11 +181,13 @@ export class ServicePublicationSession {
   }
   private recovery(j: ServicePublicationJournal, result: ServicePublicationResult): boolean {
     if (j.draftRecovery && result.state === "cancelled") {
-      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "draftRestored"}); return true;
+      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "draftRestored",
+        restoredPhotos: this.photoViews(j), photoStorageUnavailable: this.view.photoStorageUnavailable}); return true;
     }
     if (!j.locationRecovery || !["not_found", "cancelled"].includes(result.state)) return false;
     if (j.locationRecovery === "editing" && result.state === "cancelled")
-      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "reselectLocation"});
+      this.change({...initial(), intent: j.command, recoveryDraft: true, message: "reselectLocation",
+        restoredPhotos: this.photoViews(j), photoStorageUnavailable: this.view.photoStorageUnavailable});
     else this.change({phase: "needs_attention", intent: j.command, message: "locationExpired"});
     return true;
   }
@@ -155,6 +218,7 @@ export class ServicePublicationSession {
       // A separate display read must not turn it back into an unfinished write.
       // Keep the journal until the user leaves this result or starts a new form.
       this.terminal = j.requestKey;
+      await this.forgetPhotos(j.requestKey);
       if (j.command.serviceId === null) {
         // A newly published service has no form to rebase. Its canonical edit
         // page will load owner data when requested; that read is independent
@@ -190,7 +254,8 @@ export class ServicePublicationSession {
       const messages: Record<string, string> = {files_required: "samePhotos", image_rejected: "imageRejected",
         image_processor_unavailable: "imageUnavailable", photo_preparation_changed: "samePhotos",
         revision_conflict: "conflict", details_rejected: "rejected", context_changed: "contextChanged",
-        temporarily_limited: "limited", storage_limited: "storageLimited", policies_changed: "policiesChanged", busy_elsewhere: "busyElsewhere",
+        temporarily_limited: "limited", storage_limited: "storageLimited", open_attempts: "openAttemptsLimited",
+        daily_attempts: "dailyAttemptsLimited", retained_capacity: "storageLimited", policies_changed: "policiesChanged", busy_elsewhere: "busyElsewhere",
         policies_required: "policiesRequired", details_invalid: "checkDetails", images_invalid: "checkImages",
         location_expired: "locationExpired"};
       const phase = !this.hasJournal() ? "editing" : code === "files_required" ? "needs_files"
@@ -219,6 +284,7 @@ export class ServicePublicationSession {
       if (this.view.intent?.requestKey !== j.requestKey) {
         this.terminal = null; this.change({intent: j.command, result: null, confirmed: null, recoveryDraft: false});
       }
+      await this.restorePhotos(j);
       const result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
       if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"});
     });
@@ -237,19 +303,22 @@ export class ServicePublicationSession {
         throw new Error("images_invalid");
     } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
     return this.run(async () => {
+      let replacedJournal: ServicePublicationJournal | null = null;
       if (this.hasJournal()) {
         const j = this.journal(), result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
         if (!(j.draftRecovery || j.locationRecovery === "editing") || result.state !== "cancelled") {
           if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
         }
+        replacedJournal = j;
       }
       this.change({phase: "busy", message: "checking"});
       const requestKey = this.deps.uuid(), preparation: PublicationFilePreparation[] = [], gallery: ServiceGalleryIntent[] = [];
+      const preparedFiles = new Map<string, Blob>();
       for (const image of captured.gallery) {
         if ("imageId" in image) { gallery.push(image); continue; }
         this.change({message: "preparingPhotos"});
         const prepared = await preparePublicationFile(image.file, this.deps.uuid(), this.deps, {signal: this.abort.signal, checkContext: this.check});
-        this.check(); preparation.push(prepared.preparation); this.files.set(prepared.preparation.clientFileId, prepared.bytes);
+        this.check(); preparation.push(prepared.preparation); preparedFiles.set(prepared.preparation.clientFileId, prepared.bytes);
         gallery.push({clientFileId: prepared.preparation.clientFileId, byteLength: prepared.preparation.uploadBytes,
           sha256: prepared.preparation.uploadSha256, isPrimary: image.isPrimary});
       }
@@ -259,9 +328,14 @@ export class ServicePublicationSession {
         ...(Object.hasOwn(captured, "location") ? {location: captured.location} : {})}, this.deps.actor, this.deps.serviceId);
       const j: ServicePublicationJournal = {version: 1, requestKey, dispatched: [], command, attemptId: null, preparation,
         ...(hasServiceOfferLocation(command) ? {expectedLocation: bindServiceExpectedLocation(command, captured.expectedLocation)} : {})};
+      if (replacedJournal) this.sameJournal(replacedJournal);
+      else if (this.hasJournal()) throw new Error("context_changed");
       this.deps.writeJournal(j); // Exact content/policies and byte proofs BEFORE any server mutation.
+      this.files = preparedFiles; this.filesRequest = requestKey;
       this.change({intent: j.command, recoveryDraft: false});
       onIntentCreated?.(requestKey); this.check();
+      if (replacedJournal) await this.forgetPhotos(replacedJournal.requestKey);
+      await this.persistPhotos(j);
       const result = await this.readResult(await this.prepare(j), j);
       if (result.state === "prepared") await this.complete(this.journal(), result);
     }, true);
@@ -277,6 +351,7 @@ export class ServicePublicationSession {
     } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
     return this.run(async () => {
       let j = this.journal();
+      await this.restorePhotos(j);
       let result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
       if (this.recovery(j, result)) return;
       if (result.state === "not_found") {
@@ -296,6 +371,7 @@ export class ServicePublicationSession {
             {signal: this.abort.signal, checkContext: this.check}, hash)); this.check();
         }
       }
+      if (captured.length) await this.persistPhotos(j);
       await this.complete(j, result);
     }, true);
   };
@@ -322,6 +398,7 @@ export class ServicePublicationSession {
     return this.run(async () => {
     const j = this.displayedJournal(expected);
     if (!j.locationRecovery) throw new Error("context_changed");
+    await this.restorePhotos(j);
     const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
     if (result.state === "published") return;
     if (result.state !== "cancelled") throw new Error("outcome_unknown");
@@ -337,6 +414,7 @@ export class ServicePublicationSession {
     const expected = this.displayedIntent();
     return this.run(async () => {
     const j = this.displayedJournal(expected);
+    await this.restorePhotos(j);
     // Remember the user's wish to continue this draft before cancellation is
     // sent. If its reply is lost, a later cancelled status can still restore
     // the original fields. This marker alone never unlocks an unknown write.
@@ -390,7 +468,8 @@ export class ServicePublicationSession {
           || JSON.stringify(journal.command) !== JSON.stringify(intent)) throw new Error("context_changed");
         this.deps.clearJournal();
       }
-      this.files.clear(); this.terminal = null;
+      await this.forgetPhotos(expected);
+      this.files.clear(); this.filesRequest = null; this.terminal = null;
       this.change({...initial(), message});
     });
   };
@@ -411,13 +490,15 @@ export class ServicePublicationSession {
           // A newer tab owns this slot now. Inspect its exact request without
           // cancelling it, clearing it or leaving an inert old success button.
           this.terminal = null; this.change({intent: j.command, result: null, confirmed: null, recoveryDraft: false});
+          await this.restorePhotos(j);
           const current = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
           if (!this.recovery(j, current) && ["prepared", "not_found"].includes(current.state)) this.change({phase: "resume", message: "resume"});
           return;
         }
         this.deps.clearJournal();
       }
-      this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
+      await this.forgetPhotos(expected);
+      this.files.clear(); this.filesRequest = null; this.terminal = null; onReset?.(expected); this.change(initial());
     });
   };
 }

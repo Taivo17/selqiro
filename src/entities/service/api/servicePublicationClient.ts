@@ -7,6 +7,7 @@ import { isUploadUuid } from "../../listing/model/privatePublicationUpload";
 import { measurePhotoTask, type PhotoPerformanceStage } from "../../listing/model/photoPerformance";
 import { bindServiceActivityReceipt, bindServiceOwnerPage, isServiceRevision } from "../model/servicePublication";
 import { bindServiceOwnerLocationEnvelope } from "../model/serviceOfferLocation";
+import { publicationCapacityReason } from "../../listing/model/publicationCapacity";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read", "owner-list", "owner-set-status",
   "owner-activity-read", "owner-activity-list", "activity-read", "activity-renew", "prepare-with-location", "owner-read-with-location"]);
@@ -34,7 +35,7 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
   if (failure?.error === "location_expired") throw new Error("location_expired");
   if (failure?.error === "policy_changed") throw new Error("policies_changed");
-  if (failure?.error === "capacity") throw new Error(failure.message === "publication_retained_bytes_limit" ? "storage_limited" : "temporarily_limited");
+  if (failure?.error === "capacity") throw new Error(publicationCapacityReason(failure) ?? "outcome_unknown");
   if (failure && typeof failure.code === "string" && ["40001", "42501", "22023", "23514", "55000"].includes(failure.code)) {
     const error = new Error(failure.code === "40001" ? "revision_conflict" : failure.code === "42501" ? "context_changed" : "details_rejected");
     Object.assign(error, { code: failure.code }); throw error;

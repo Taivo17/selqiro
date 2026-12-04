@@ -64,3 +64,25 @@ for(const language of ['et','en'])test(language+': bottom publication feedback i
  assert.doesNotMatch(bottom,/<button\b|<input\b/);
  assert.equal(renderToStaticMarkup(React.createElement(Progress,{view:{phase:'editing',message:''}})),'');
 });
+for(const language of ['et','en'])test(language+': recovered photo counts and storage fallback are beside an enabled deliberate main action',()=>{
+ const Actions=loader(language).default;
+ for(const count of [0,1,10]){
+  const html=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{phase:'editing',message:'draftRestored',result:null,intent,photoStorageUnavailable:true},
+   ready:true,canSubmit:true,publish:true,error:null,onSubmit(){},photoReview:{previous:10,count}}));
+  assert.match(html,new RegExp(language==='et'?'Eelmises vormis oli 10 fotot.*valitud '+count:'previous draft had 10 photos.*selection has '+count));
+  assert.match(html,new RegExp(language==='et'?'Avalda '+count+' fotoga':'Publish with '+count+' photos'));
+  assert.doesNotMatch(html,/<button[^>]*\sdisabled[=> ]/);
+  assert.match(html,language==='et'?/salvestusruum võib olla täis või kättesaamatu/:/storage may be full or unavailable/);
+  assert.doesNotMatch(html,language==='et'?/Fotovalik on üle vaadatud/:/I have reviewed the photos/);
+ }
+});
+for(const language of ['et','en'])test(language+': allocator capacity reasons are distinct from request throttling and do not promise a short wait',()=>{
+ const Actions=loader(language).default,phrases=language==='et'
+  ?{storageLimited:/ajutine fotode salvestusruum on täis/,openAttemptsLimited:/liiga palju pooleliolevaid üleslaadimisi/,dailyAttemptsLimited:/viimase 24 tunni/,limited:/ajutiselt päringuid/}
+  :{storageLimited:/temporary photo storage is full/,openAttemptsLimited:/too many unfinished uploads/,dailyAttemptsLimited:/last 24 hours/,limited:/temporarily limiting requests/};
+ for(const [message,pattern]of Object.entries(phrases)){
+  const html=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{phase:'unknown',message,result:null,intent},ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
+  assert.match(html,pattern);
+  if(message!=='limited')assert.doesNotMatch(html,language==='et'?/Oota veidi/:/Wait a moment/);
+ }
+});

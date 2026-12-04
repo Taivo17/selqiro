@@ -35,11 +35,18 @@ export async function completePublicationImage(input: PublicationImageTransfer, 
   const {actor, attemptId, requestKey, slot, uploadOrigin, signal} = input;
   const cmd = {expectedUserId: actor.userId, expectedIdentityId: actor.identityId,
     attemptId, slotId: slot.slot_id, requestKey: slot.client_file_id};
-  const dispatched = deps.readJournal().dispatched.includes(slot.slot_id);
+  const journal = deps.readJournal();
+  if (journal.requestKey !== requestKey) throw new Error("context_changed");
+  const dispatched = journal.dispatched.includes(slot.slot_id);
+  // An undispatched image needs its captured bytes before asking for a timed
+  // grant. A restored journal alone must not start the grant's upload window.
+  // A dispatched PUT remains verify-only, including after a lost reply.
+  const bytes = dispatched ? undefined : deps.readBytes();
+  if (!dispatched && !bytes) throw new Error("files_required");
   let result = uploadRecord(await deps.request(dispatched ? "image-verify" : "image-prepare", cmd, signal));
   deps.checkContext();
   if (result.kind === "part" && !dispatched) {
-    const bytes = deps.readBytes(); if (!bytes) throw new Error("files_required");
+    if (!bytes) throw new Error("files_required");
     const u = uploadRecord(result.upload, ["url", "headers", "expiresAt", "expectedBytes", "sha256"]);
     const url = new URL(String(u.url));
     if (url.origin !== uploadOrigin || url.username || url.password || url.hash

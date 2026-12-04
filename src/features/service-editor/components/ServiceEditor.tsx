@@ -52,19 +52,26 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
       || serviceId && (!context.snapshot || formSnapshot !== context.snapshot)) return;
     recoveredRequest.current = intent.requestKey;
     // The cancelled request remains durable until its replacement is prepared.
-    // Restore text and kept-image order on reload; local Files remain in memory.
+    // Restore text and exact photo order only after the session has verified
+    // cached byte hashes and the old request's cancellation.
     setForm(restoredServiceEditorForm(intent.content)); setError(null);
     if (submittedRequest !== intent.requestKey) {
       // Adopt the external journal only once, after its cancellation is proved.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPhotos(intent.gallery.flatMap(item => {
-        if (!("imageId" in item)) return [];
+      const restored = intent.gallery.flatMap((item): ServiceEditorPhoto[] => {
+        if ("clientFileId" in item) {
+          const bytes = publication.view.restoredPhotos?.find(photo => photo.clientFileId === item.clientFileId)?.bytes;
+          return bytes ? [{key: item.clientFileId, file: bytes, isPrimary: item.isPrimary}] : [];
+        }
         const image = context.snapshot?.images.find(saved => saved.id === item.imageId);
         return image ? [{key: image.id, image, isPrimary: item.isPrimary}] : [];
-      }));
-      setRecoveryPhotos(intent.gallery.some(item => "clientFileId" in item));
+      });
+      // If the old primary is missing, show one current primary explicitly.
+      // Any reduced selection is still confirmed beside the publish action.
+      if (restored.length && !restored.some(photo => photo.isPrimary)) restored[0] = {...restored[0], isPrimary: true};
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPhotos(restored); setRecoveryPhotos(restored.length !== intent.gallery.length);
     }
-  }, [publication.view.recoveryDraft, publication.view.intent, serviceId, context.snapshot, formSnapshot, submittedRequest]);
+  }, [publication.view.recoveryDraft, publication.view.intent, publication.view.restoredPhotos, serviceId, context.snapshot, formSnapshot, submittedRequest]);
   const dirty = serviceEditorDirty(baseline, form) || serviceGalleryDirty(context.snapshot?.images ?? [], photos) || offerLocation.dirty;
   const phase = publication.view.phase, working = phase === "busy", session = publication.session;
   // Returning from a native file chooser starts a soft actor check before its
@@ -80,6 +87,15 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
   // draft in state so another tab's completion cannot overwrite it silently.
   const displayedForm = phase !== "editing" && publication.view.intent
     ? restoredServiceEditorForm(publication.view.intent.content) : form;
+  const displayedPhotos = phase !== "editing" && publication.view.intent
+    ? publication.view.intent.gallery.flatMap((item): ServiceEditorPhoto[] => {
+      if ("clientFileId" in item) {
+        const bytes = publication.view.restoredPhotos?.find(photo => photo.clientFileId === item.clientFileId)?.bytes;
+        return bytes ? [{key: item.clientFileId, file: bytes, isPrimary: item.isPrimary}] : [];
+      }
+      const image = context.snapshot?.images.find(saved => saved.id === item.imageId);
+      return image ? [{key: image.id, image, isPrimary: item.isPrimary}] : [];
+    }) : photos;
   const {active, canAct, snapshot, adopt} = context;
   useEffect(() => {
     const actor = context.actor;
@@ -138,14 +154,15 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
     void session?.reset(separateDraft ? () => setError(null) : resetForm);
   };
   const submit = () => {
-    if (!editable || activityBusy || !context.ready || !context.canAct() || !session || !policy.snapshot || requiresReload || recoveryPhotos || !offerLocation.valid) return;
+    if (!editable || activityBusy || !context.ready || !context.canAct() || !session || !policy.snapshot || requiresReload || !offerLocation.valid) return;
     setError(null);
     try {const content = buildServiceContent({...form, country: offerLocation.draft.countryQuery,
       city: offerLocation.draft.placeQuery}, serviceId, context.snapshot?.service);
+      if (recoveryPhotos && !window.confirm(t("photoReviewConfirm", {previous: publication.view.intent?.gallery.length ?? 0, count: photos.length}))) return;
       void session.start({content, expectedRevision: context.snapshot?.editRevision ?? null,
         gallery: photos.map(photo => photo.image ? {imageId: photo.image.id, isPrimary: photo.isPrimary} : {file: photo.file, isPrimary: photo.isPrimary}),
         policySnapshot: policy.snapshot, location: offerLocationCommand(offerLocation.draft),
-        expectedLocation: selectedOfferLocation(offerLocation.draft)}, key => {setSubmittedRequest(key);});
+        expectedLocation: selectedOfferLocation(offerLocation.draft)}, key => {setSubmittedRequest(key); setRecoveryPhotos(false);});
     } catch {setError("invalidFields");}
   };
   const publish = !serviceId || context.snapshot?.service.status === "draft";
@@ -153,7 +170,8 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
     ? {...publication.view, message: ""} : publication.view;
   const publicationActions = <ServicePublicationActions key={publication.view.intent?.requestKey ?? "form"}
     session={session} view={view} ready={context.ready} publish={publish} error={error}
-    canSubmit={editable && offerLocation.valid && !recoveryPhotos && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit}
+    canSubmit={editable && offerLocation.valid && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit}
+    photoReview={recoveryPhotos ? {previous: publication.view.intent?.gallery.length ?? 0, count: photos.length} : undefined}
     onNext={!serviceId ? nextService : undefined} onClear={!serviceId ? clearForm : undefined} separateDraft={separateDraft}
     announceFeedback={phase === "editing" || committedCreate} />;
   return <div className="mx-auto min-w-0 max-w-5xl space-y-6 pb-8" data-service-editor-id={serviceId ?? "create"} data-service-editor-mode={editable ? "editing" : "read-only"}>
@@ -181,9 +199,7 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
           setForm(current => ({...current, currency})); setError(null);
           if (!serviceId) {currencySeeded.current = `${context.actor.userId}:${context.actor.identityId}`; rememberOfferCurrency("service", context.actor, currency);}
         }}} />
-      <ServiceGalleryEditor title={displayedForm.title} photos={photos} actor={context.actor} disabled={!editable} onChange={next => {if (editable && context.canAct()) {setPhotos(next); setError(null);}}} />
-      {recoveryPhotos ? <p role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">{t("recoveryPhotos")}
-        <button type="button" disabled={!editable} className={`${button} ml-3`} onClick={() => setRecoveryPhotos(false)}>{t("photosReviewed")}</button></p> : null}
+      <ServiceGalleryEditor title={displayedForm.title} photos={displayedPhotos} actor={context.actor} disabled={!editable} onChange={next => {if (editable && context.canAct()) {setPhotos(next); setError(null);}}} />
       <ServicePolicyGate policy={policy} disabled={!editable || !context.ready} />
       {phase === "editing" ? publicationActions : <ServicePublicationProgress view={view} />}
       </> : null}

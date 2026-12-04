@@ -63,6 +63,114 @@ function fixture({edit=false,initialStatus='published'}={}) {
     }};
   return {session:new Session(deps),deps,store,calls,hooks,receipt,uploaded};
 }
+function photoCache(){
+  const records=new Map(),cleared=[];
+  return {records,cleared,
+    read:async key=>records.get(key)||[],
+    write:async(key,photos)=>{const merged=new Map((records.get(key)||[]).map(photo=>[photo.preparation.clientFileId,photo]));
+      for(const photo of photos)merged.set(photo.preparation.clientFileId,{preparation:plain(photo.preparation),bytes:photo.bytes});records.set(key,[...merged.values()]);},
+    clear:async key=>{cleared.push(key);records.delete(key);},
+  };
+}
+test('ten prepared photos survive a lost sixth PUT reply and reload without reselecting or re-uploading its bytes',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;
+  v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`original ${n}: `+'source'.repeat(100)]),isPrimary:n===7}));
+  let encoded=0;f.deps.preparePhoto=async()=>({recipe:'webp-2048-q90-v1',bytes:new Blob([`prepared ${++encoded}`])});
+  const first=new Session(f.deps);f.hooks.put=async()=>{if(f.calls.filter(c=>c.action==='put').length===6)throw Error('outcome_unknown');};
+  f.hooks.prepare=async()=>{assert.equal(cache.records.get(f.store.journal.requestKey).length,10,'all bytes durable before prepare');};
+  await first.start(v);assert.equal(first.getSnapshot().phase,'unknown');assert.equal(f.store.journal.dispatched.length,6);
+  const key=f.store.journal.requestKey,command=plain(f.store.journal.command);
+  assert.equal(cache.records.get(key).length,10);assert.ok(cache.records.get(key).every(photo=>photo.bytes.size===photo.preparation.uploadBytes));
+  first.invalidate();delete f.hooks.put;f.deps.preparePhoto=async()=>assert.fail('restored prepared bytes must not be re-encoded');
+  const reopened=new Session(f.deps);await reopened.inspect();
+  assert.equal(reopened.getSnapshot().phase,'resume');assert.equal(reopened.getSnapshot().restoredPhotos.length,10);
+  assert.equal(f.calls.filter(c=>c.action==='publish').length,0,'restoration does not publish by itself');
+  await reopened.resume();assert.equal(reopened.getSnapshot().phase,'published');
+  assert.deepEqual(f.store.command,command);assert.equal(f.store.stored.images.length,10);assert.equal(f.store.stored.images[7].is_primary,true);
+  assert.equal(f.calls.filter(c=>c.action==='prepare').length,1);assert.equal(f.calls.filter(c=>c.action==='put').length,10);
+  assert.equal(f.calls.filter(c=>c.action==='publish').length,1);assert.equal(cache.records.has(key),false);
+  assert.deepEqual(cache.cleared,[key]);assert.equal(encoded,10);
+});
+test('lost prepare reply retains all ten local photos and reconciles the exact immutable command after reload',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;
+  v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`photo ${n}`]),isPrimary:n===0}));
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await new Session(f.deps).start(v);
+  const command=plain(f.store.journal.command);delete f.hooks.prepare;
+  const reopened=new Session(f.deps);await reopened.resume();assert.equal(reopened.getSnapshot().phase,'published');
+  assert.deepEqual(f.store.command,command);assert.equal(f.calls.filter(c=>c.action==='put').length,10);
+  assert.deepEqual(f.calls.filter(c=>['prepare','status'].includes(c.action)).map(c=>c.action),['prepare','status','prepare']);
+});
+test('a persisted uncertain PUT with no observed object is verify-only even when its local bytes survived reload',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;v.gallery=[{file:new Blob(['photo']),isPrimary:true}];
+  let puts=0;f.deps.putPart=async()=>{puts++;throw Error('outcome_unknown');};
+  const first=new Session(f.deps);await first.start(v);assert.equal(f.store.journal.dispatched.length,1);first.invalidate();
+  const again=new Session(f.deps);await again.resume();await again.resume();
+  assert.equal(puts,1);assert.equal(f.calls.filter(c=>c.action==='image-prepare').length,1);
+  assert.equal(f.calls.filter(c=>c.action==='image-verify').length,2);assert.equal(f.calls.some(c=>c.action==='publish'),false);
+  assert.equal(cache.records.get(f.store.journal.requestKey).length,1);
+});
+test('missing undispatched bytes request no timed image grant and keep all ten intended photos for exact reselection',async()=>{
+  const f=fixture(),v=input();v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`photo ${n}`]),isPrimary:n===0}));
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await f.session.start(v);f.session.invalidate();delete f.hooks.prepare;
+  const reopened=new Session(f.deps);await reopened.resume();assert.equal(reopened.getSnapshot().phase,'needs_files');
+  assert.equal(reopened.getSnapshot().intent.gallery.length,10);assert.equal(f.calls.some(c=>c.action==='image-prepare'),false);
+  await reopened.resume(v.gallery.map(photo=>photo.file));assert.equal(reopened.getSnapshot().phase,'published');
+  assert.equal(f.calls.filter(c=>c.action==='put').length,10);
+});
+test('corrupted cached bytes cannot be uploaded under a journal hash; exact originals remain the recovery path',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;v.gallery=[{file:new Blob(['original']),isPrimary:true}];
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await new Session(f.deps).start(v);delete f.hooks.prepare;
+  const record=cache.records.get(f.store.journal.requestKey);record[0].bytes=new Blob(['tampered']);
+  const reopened=new Session(f.deps);await reopened.resume();assert.equal(reopened.getSnapshot().phase,'needs_files');
+  assert.equal(reopened.getSnapshot().restoredPhotos.length,0);assert.equal(f.calls.some(c=>c.action==='image-prepare'),false);
+  await reopened.resume([v.gallery[0].file]);assert.equal(reopened.getSnapshot().phase,'published');
+});
+test('photo persistence quota failure is visible but does not prevent publishing captured in-memory bytes',async()=>{
+  const f=fixture(),v=input();v.gallery=[{file:new Blob(['photo']),isPrimary:true}];
+  f.deps.photoStore={read:async()=>[],write:async()=>{throw Error('QuotaExceededError');},clear:async()=>{}};
+  const session=new Session(f.deps);f.hooks.prepare=async()=>{assert.equal(session.getSnapshot().photoStorageUnavailable,true);};
+  await session.start(v);assert.equal(session.getSnapshot().phase,'published');assert.equal(f.calls.filter(c=>c.action==='put').length,1);
+});
+test('a cache read failure followed by one reselected photo never replaces the other nine durable photos',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;
+  v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`photo ${n}`]),isPrimary:n===0}));
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await new Session(f.deps).start(v);delete f.hooks.prepare;
+  const read=cache.read;cache.read=async()=>{throw Error('temporary IndexedDB failure');};
+  const partial=new Session(f.deps);await partial.resume([v.gallery[0].file]);assert.equal(partial.getSnapshot().phase,'needs_files');
+  assert.equal(cache.records.get(f.store.journal.requestKey).length,10);cache.read=read;
+  const again=new Session(f.deps);await again.resume();assert.equal(again.getSnapshot().phase,'published');
+  assert.equal(f.calls.filter(c=>c.action==='put').length,10);assert.equal(f.calls.filter(c=>c.action==='publish').length,1);
+});
+test('verified cached photos also restore editable gallery after cancellation and a second reload',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;
+  v.gallery=Array.from({length:10},(_,n)=>({file:new Blob([`original ${n}`]),isPrimary:n===4}));
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await new Session(f.deps).start(v);delete f.hooks.prepare;
+  const reopened=new Session(f.deps);await reopened.inspect();await reopened.revise();
+  assert.equal(reopened.getSnapshot().phase,'editing');assert.equal(reopened.getSnapshot().restoredPhotos.length,10);
+  assert.equal(cache.cleared.length,0,'cancel to edit keeps recovery bytes');
+  const again=new Session(f.deps);await again.inspect();assert.equal(again.getSnapshot().phase,'editing');
+  assert.equal(again.getSnapshot().restoredPhotos.length,10);assert.equal(again.getSnapshot().intent.gallery[4].isPrimary,true);
+});
+test('identity change or a replacement journal during cache hashing cannot adopt old bytes or send any command',async()=>{
+  for(const mode of ['identity','request']){
+    const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;v.gallery=[{file:new Blob(['photo']),isPrimary:true}];
+    f.hooks.prepare=async()=>{throw Error('outcome_unknown');};await new Session(f.deps).start(v);delete f.hooks.prepare;
+    const gate=deferred(),started=deferred();f.deps.digest=async bytes=>{started.resolve();await gate.promise;return digest(bytes);};
+    const reopened=new Session(f.deps),pending=reopened.inspect();await started.promise;
+    if(mode==='identity')f.store.allowed=false;else{f.store.journal.requestKey=Q;f.store.journal.command.requestKey=Q;}
+    const count=f.calls.length;gate.resolve();await pending;
+    assert.equal(f.calls.length,count);assert.equal(reopened.getSnapshot().restoredPhotos.length,0);assert.equal(cache.cleared.length,0);
+  }
+});
+test('unknown cancellation and a newer journal never clear cached photos belonging to a different request',async()=>{
+  const f=fixture(),cache=photoCache(),v=input();f.deps.photoStore=cache;v.gallery=[{file:new Blob(['photo']),isPrimary:true}];
+  f.hooks.prepare=async()=>{throw Error('outcome_unknown');};const session=new Session(f.deps);await session.start(v);
+  const oldKey=f.store.journal.requestKey;f.hooks.cancel=async()=>{throw Error('outcome_unknown');};
+  await session.discard();assert.equal(cache.records.has(oldKey),true);assert.equal(cache.cleared.length,0);
+  delete f.hooks.cancel;await session.cancel();f.store.journal.requestKey=Q;f.store.journal.command.requestKey=Q;
+  f.store.result=null;await session.reset();assert.equal(cache.records.has(oldKey),true);assert.equal(cache.cleared.length,0);
+  assert.equal(f.store.journal.requestKey,Q);
+});
 for(const mode of ['fixed','from','hourly','contact'])test(mode+': one Publish commits canonical service and two ordered verified photos',async()=>{
   const f=fixture(),value=input(false,mode);value.gallery=[{file:new Blob(['first image']),isPrimary:false},{file:new Blob(['second image']),isPrimary:true}];
   await f.session.start(value);const view=f.session.getSnapshot();assert.equal(view.phase,'published');assert.equal(view.result.service_id,S);assert.equal(view.confirmed,null);

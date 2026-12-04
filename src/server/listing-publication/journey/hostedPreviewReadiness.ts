@@ -1,24 +1,49 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { privateUploadHttp, type UploadFetch } from "../../../entities/listing/api/privateUploadHttp";
-import { isUploadUuid } from "../../../entities/listing/model/privatePublicationUpload";
+import { isUploadUuid, PrivateUploadError } from "../../../entities/listing/model/privatePublicationUpload";
 import { HOSTED_PREVIEW_RELEASE_ID, HOSTED_PREVIEW_STORAGE_CONTRACT,
   type HostedPreviewCapability } from "../../../shared/config/hostedPreviewProtocol";
 import { isHostedPreviewConfig, type HostedPreviewConfig } from "./hostedPreviewConfig";
+import { createInFlightReadGroup } from "./inFlightRead";
 
 const readinessKeys = ["schema_version", "scope", "storage_contract", "cleanup_mode", "project_ref",
   "release_id", "instance_id", "enabled", "actor_user_id", "actor_allowed"].sort().join(",");
+const publicReadGroups = new WeakMap<UploadFetch, ReturnType<typeof createInFlightReadGroup>>();
+const diagnosticErrorStatuses = [400, 401, 403, 404, 409, 429, 500, 503] as const;
+class PublicReadContractFailure extends Error {
+  readonly databaseCode?: string;
+  constructor(readonly status: number, body: unknown) {
+    super("integration_unverified");
+    const code = body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>).code : null;
+    if (typeof code === "string" && /^(?:[0-9A-Z]{5}|PGRST[0-9]{3})$/.test(code)) this.databaseCode = code;
+  }
+}
+
+/** Extract only finite diagnostics from a public installed-contract read. Never
+ * forward upstream messages, hints, URLs or credentials to a log or response. */
+export function publicReadContractDiagnostic(error: unknown): Readonly<{ status?: number; databaseCode?: string;
+  transportCode?: "outcome_unknown" | "aborted" | "invalid_response" | "unauthorized" }> {
+  if (error instanceof PublicReadContractFailure) return { status: error.status,
+    ...(error.databaseCode ? { databaseCode: error.databaseCode } : {}) };
+  if (error instanceof PrivateUploadError && (error.code === "outcome_unknown" || error.code === "aborted"
+      || error.code === "invalid_response" || error.code === "unauthorized")) return { transportCode: error.code };
+  return {};
+}
 
 /** Decode the exact installed contract without treating a disabled write gate as
  * missing media authority. The returned flags still control every write path. */
 async function readHostedPreviewContract(c: HostedPreviewConfig, expectedUserId: string | null,
-    signal: AbortSignal | undefined, fetcher: UploadFetch): Promise<Readonly<{enabled: boolean; actorAllowed: boolean}>> {
+    signal: AbortSignal | undefined, fetcher: UploadFetch, publicDiagnostic = false): Promise<Readonly<{enabled: boolean; actorAllowed: boolean}>> {
   if (!isHostedPreviewConfig(c) || (expectedUserId !== null && !isUploadUuid(expectedUserId)))
     throw new Error("integration_unverified");
   const r = await privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/get_selqiro_hosted_preview_readiness_v1", {
     method: "POST", headers: {apikey: c.serviceKey, authorization: "Bearer " + c.serviceKey, "content-type": "application/json"},
     body: JSON.stringify({p_expected_project_ref: c.projectRef, p_expected_release_id: HOSTED_PREVIEW_RELEASE_ID,
       p_expected_instance_id: c.instanceId, p_expected_user_id: expectedUserId}),
-  }, {signal, responseBytes: 4096, timeoutMs: 10000});
+  }, {signal, responseBytes: 4096, timeoutMs: 10000,
+    ...(publicDiagnostic ? {readErrorStatuses: diagnosticErrorStatuses} : {})});
+  if (publicDiagnostic && r.status !== 200) throw new PublicReadContractFailure(r.status, r.json);
   if (r.status !== 200 || !r.json || typeof r.json !== "object" || Array.isArray(r.json))
     throw new Error("integration_unverified");
   const value = r.json as Record<string, unknown>;
@@ -36,7 +61,14 @@ async function readHostedPreviewContract(c: HostedPreviewConfig, expectedUserId:
  * still obtain a current public binding, verify its bytes/hash and recheck it. */
 export async function assertHostedPreviewReadContract(c: HostedPreviewConfig,
     signal?: AbortSignal, fetcher: UploadFetch = fetch): Promise<void> {
-  await readHostedPreviewContract(c, null, signal, fetcher);
+  if (!isHostedPreviewConfig(c)) throw new Error("integration_unverified");
+  let group = publicReadGroups.get(fetcher);
+  if (!group) { group = createInFlightReadGroup(); publicReadGroups.set(fetcher, group); }
+  const key = JSON.stringify([c.projectOrigin, c.projectRef, c.instanceId, c.appOrigin,
+    c.deploymentTarget, HOSTED_PREVIEW_RELEASE_ID, createHash("sha256").update(c.serviceKey).digest("hex")]);
+  // Only overlapping public installed-contract reads share work. No completed
+  // success survives, and actor/write readiness always takes its ordinary path.
+  await group(key, async sharedSignal => { await readHostedPreviewContract(c, null, sharedSignal, fetcher, true); }, signal);
 }
 
 /** Read the current release/instance marker on every application action. A valid

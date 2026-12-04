@@ -6,6 +6,7 @@ import { putPublicationPart } from "../../../entities/listing/api/publicationJou
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
 import { prepareListingPhoto } from "../../../entities/listing/model/listingPhotoPreparation";
 import { publicationUploadOrigin } from "../../../shared/config/v2Integration";
+import { createServiceDraftPhotoStore } from "../../../entities/service/api/serviceDraftPhotoStore";
 
 export const servicePublicationStorageKey = (actor: PublicationActor, serviceId: string | null) =>
   `selqiro:v2:service-publication:1:${actor.userId}:${actor.identityId}:${serviceId ?? "create"}`;
@@ -30,6 +31,7 @@ export function useServicePublication(actor: PublicationActor | null, serviceId:
       request: (action, body, signal) => servicePublicationRequest(bound, action, body, signal), putPart: putPublicationPart,
       uuid: () => crypto.randomUUID(), digest: async bytes => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await bytes.arrayBuffer()))).map(b => b.toString(16).padStart(2, "0")).join(""),
       preparePhoto: prepareListingPhoto, canAct: () => live && canAct(),
+      photoStore: createServiceDraftPhotoStore(bound, serviceId, {canAct: () => live && canAct()}),
     });
     const unsubscribe = controller.subscribe(() => {if (live) setView(controller.getSnapshot());});
     // Publish the newly subscribed controller only after commit; creating one

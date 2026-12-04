@@ -6,6 +6,44 @@ const {hookHarness} = require('./hook-harness.cjs');
 const publicServices = 'src/entities/service/api/getPublicService.ts', serviceHook = 'src/features/service-detail/model/usePublicServiceSearch.ts';
 const page = offset => ({items: Array.from({length: 30}, (_, i) => ({id: String(offset + i + 1)})), offset, limit: 30, totalCount: '90', hasMore: offset < 60, nextOffset: offset < 60 ? offset + 30 : null});
 
+test('service discovery starts its first page and filter changes without waiting for a typing timer', async () => {
+  const calls = []; let category = null;
+  const h = hookHarness({[publicServices]: {SERVICE_SEARCH_PAGE_SIZE: 30, searchPublicServices: async (input, offset) => {
+    calls.push({input, offset}); return page(offset);
+  }}});
+  const hook = h.load(serviceHook).usePublicServiceSearch;
+  h.mount(() => hook({query: '', category})); await h.flush();
+  assert.equal(calls.length, 1); assert.equal(h.current.page.items.length, 30);
+  category = 'transport'; h.rerender(); await h.flush();
+  assert.equal(calls.length, 2); assert.equal(calls[1].input.category, category);
+  h.fireTimers(); await h.flush(); assert.equal(calls.length, 2); h.close();
+});
+test('service discovery debounces changed text while clearing it starts immediately and retires the queued query', async () => {
+  const calls = []; let query = '';
+  const h = hookHarness({[publicServices]: {SERVICE_SEARCH_PAGE_SIZE: 30, searchPublicServices: async (input, offset) => {
+    calls.push(input.query); return page(offset);
+  }}});
+  const hook = h.load(serviceHook).usePublicServiceSearch;
+  h.mount(() => hook({query, category: null})); await h.flush();
+  query = 'v'; h.rerender(); query = 'vedu'; h.rerender(); await h.flush();
+  assert.deepEqual(calls, ['']); assert.equal(h.current.page, null);
+  h.fireTimers(); await h.flush(); assert.deepEqual(calls, ['', 'vedu']);
+  query = 'transport'; h.rerender(); query = ''; h.rerender(); await h.flush();
+  assert.deepEqual(calls, ['', 'vedu', '']); h.fireTimers(); await h.flush();
+  assert.deepEqual(calls, ['', 'vedu', '']); h.close();
+});
+test('service discovery retries an initial read failure immediately without a duplicate delayed request', async () => {
+  let calls = 0;
+  const h = hookHarness({[publicServices]: {SERVICE_SEARCH_PAGE_SIZE: 30, searchPublicServices: async (_, offset) => {
+    if (++calls === 1) throw Error('synthetic read failure'); return page(offset);
+  }}});
+  const hook = h.load(serviceHook).usePublicServiceSearch;
+  h.mount(() => hook({query: 'vedu', category: null})); await h.flush();
+  assert.equal(h.current.error, true); h.current.retry(); await h.flush();
+  assert.equal(calls, 2); assert.equal(h.current.error, false);
+  h.fireTimers(); await h.flush(); assert.equal(calls, 2); h.close();
+});
+
 test('actual service hook keeps rows on append error and retries the failed page without re-reading page zero', async () => {
   const calls = []; let fail = true;
   const h = hookHarness({[publicServices]: {SERVICE_SEARCH_PAGE_SIZE: 30, searchPublicServices: async (_, offset) => {

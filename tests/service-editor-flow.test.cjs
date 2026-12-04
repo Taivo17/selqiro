@@ -3,6 +3,7 @@
 // actor/read boundaries and remote operations are synthetic; no live data is used.
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
+const {createHash,webcrypto}=require('node:crypto');
 const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
 const U='11111111-1111-4111-8111-111111111111',I='22222222-2222-4222-8222-222222222222';
 const S='33333333-3333-4333-8333-333333333333',E='44444444-4444-4444-8444-444444444444',P='55555555-5555-4555-8555-555555555555';
@@ -17,7 +18,8 @@ function owner(status='archived'){return {schema_version:1,content_type:'service
 const walk=node=>Array.isArray(node)?node.flatMap(walk):node&&typeof node==='object'?[node,...walk(node.props?.children)]:[];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false,profileDefault=null,publishWait=null,failPublish=false}={}){
- const cells=[],events=new Map(),storage=new Map(),requests=[],adopted=[],frames=[],routes=[];
+ const cells=[],events=new Map(),storage=new Map(),requests=[],adopted=[],frames=[],routes=[],confirmations=[],photoRecords=new Map(),uploaded=new Set();
+ let confirmAllowed=true;
  let cursor=0,pendingEffects=[],needsRender=true,tree=null,serial=0,lockHeld=false,permitted=true,row=owner(status);
  if(legacy)row.content={...row.content,category:null,subcategory:null,priceType:'hourly',priceAmount:null};
  const results=new Map(),uuid=()=>`aaaaaaaa-aaaa-4aaa-8aaa-${String(++serial).padStart(12,'0')}`;
@@ -32,11 +34,13 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  };
  const context={actor,active:true,ready:true,snapshot:null,canAct:()=>permitted,
   adopt(next){adopted.push(next);context.snapshot=next;needsRender=true;},reload(){context.snapshot={...bindSnapshot(row,actor,S),location:null};needsRender=true;},retry(){}};
- const window={localStorage,addEventListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);},removeEventListener(name,fn){events.get(name)?.delete(fn);},confirm(){return true;}};
+ const window={localStorage,addEventListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);},removeEventListener(name,fn){events.get(name)?.delete(fn);},confirm(message){confirmations.push(message);return confirmAllowed;}};
  const navigator={locks:{async request(_key,_options,work){if(lockHeld)return work(null);lockHeld=true;try{return await work({name:_key});}finally{lockHeld=false;}}}};
  const router={replace:href=>routes.push(href)};
  const receipt=(command,state,attemptId,revision)=>({schema_version:1,content_type:'service',actor_user_id:U,identity_id:I,request_key:command.requestKey,
-  state,attempt_id:attemptId,service_id:S,edit_revision:revision,publication_event_id:state==='published'?E:null,slots:[]});
+  state,attempt_id:attemptId,service_id:S,edit_revision:revision,publication_event_id:state==='published'?E:null,
+  slots:command.gallery.flatMap((image,ordinal)=>image.clientFileId?[{slot_id:`bbbbbbbb-bbbb-4bbb-8bbb-${String(ordinal+1).padStart(12,'0')}`,
+    client_file_id:image.clientFileId,ordinal,expected_bytes:image.byteLength,expected_sha256:image.sha256}]:[])});
  const request=async(_actor,action,body,signal)=>{
   assert.deepEqual(plain(_actor),actor);requests.push({action,body:plain(body)});if(signal.aborted)throw Error('context_changed');
   if(action==='owner-read'){if(failedRead)throw Error('outcome_unknown');return plain(row);}
@@ -48,6 +52,13 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
    const cancelled={...current,state:'cancelled',publication_event_id:null};results.set(body.requestKey,cancelled);return plain(cancelled);
   }
   if(action==='prepare'||action==='prepare-with-location'){if(!create&&body.expectedRevision!==row.edit_revision)throw Error('revision_conflict');const result=receipt(body,'prepared',uuid(),create?'1':row.edit_revision);results.set(body.requestKey,result);return plain(result);}
+  if(action==='image-prepare'||action==='image-verify'){
+   const current=JSON.parse(storage.get(key)),result=results.get(current.requestKey),slot=result.slots.find(item=>item.slot_id===body.slotId);
+   if(uploaded.has(slot.slot_id))return {kind:'ready',receipt:{schema_version:1,attempt_id:result.attempt_id,slot_id:slot.slot_id,receipt_id:P,job_id:E,pipeline_version:'listing-web-v1'}};
+   assert.equal(action,'image-prepare');return {kind:'part',attemptId:result.attempt_id,slotId:slot.slot_id,upload:{
+    url:`https://abcdefghijklmnopqrst.supabase.co/storage/v1/s3/listing-publication-private/v1/${result.attempt_id}/${slot.slot_id}/source.upload?partNumber=1&uploadId=synthetic`,
+    headers:{'content-type':'application/octet-stream'},expiresAt:Date.now()+60000,expectedBytes:slot.expected_bytes,sha256:slot.expected_sha256}};
+  }
   if(action==='publish'){
    if(publishWait)await publishWait;
    if(failPublish)throw Error('outcome_unknown');
@@ -67,8 +78,9 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>profileDefault},
   'src/shared/location/OfferLocationFields.tsx':{__esModule:true,default:()=>null},
   'src/entities/service/api/servicePublicationClient.ts':{servicePublicationRequest:request},
-  'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart(){assert.fail('No new photo in fixture');}},
-  'src/entities/listing/model/listingPhotoPreparation.ts':{prepareListingPhoto(){assert.fail('No new photo in fixture');}},
+  'src/entities/service/api/serviceDraftPhotoStore.ts':{createServiceDraftPhotoStore:()=>({read:async key=>photoRecords.get(key)||[],write:async(key,photos)=>photoRecords.set(key,photos),clear:async key=>photoRecords.delete(key)})},
+  'src/entities/listing/api/publicationJourneyClient.ts':{async putPublicationPart(url){uploaded.add(new URL(url).pathname.split('/').at(-2));}},
+  'src/entities/listing/model/listingPhotoPreparation.ts':{async prepareListingPhoto(bytes){return {bytes,recipe:'original-v1'};}},
   'src/shared/config/v2Integration.ts':{publicationUploadOrigin:()=>undefined},
   'src/features/service-editor/components/ServiceFields.tsx':{__esModule:true,default:Fields},
   'src/features/service-editor/components/ServiceGalleryEditor.tsx':{__esModule:true,default:Gallery,serviceEditorPhotos:()=>[],serviceGalleryDirty:(_original,photos)=>photos.length>0},
@@ -81,7 +93,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  function load(name){
   const file=path.resolve(root,name),relative=path.relative(root,file).split(path.sep).join('/');assert.ok(file.startsWith(root+path.sep));
   if(Object.hasOwn(overrides,relative))return overrides[relative];
-  if(relative==='src/shared/i18n/V2LanguageProvider.tsx')return{useV2Translation:catalog=>({language,t:key=>catalog[language][key]})};
+  if(relative==='src/shared/i18n/V2LanguageProvider.tsx')return{useV2Translation:catalog=>({language,t:(key,params={})=>Object.entries(params).reduce((out,[name,value])=>out.replaceAll(`{${name}}`,String(value)),catalog[language][key])})};
   if(cache.has(file))return cache.get(file).exports;const module={exports:{}};cache.set(file,module);
   const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   const requireLocal=name=>{
@@ -91,7 +103,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
    assert.ok(name.startsWith('.'),'Unexpected dependency '+name);const resolved=path.resolve(path.dirname(file),name);return load(fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
   };
   vm.runInThisContext('(function(module,exports,require,window,navigator,localStorage,process,crypto){'+output.outputText+'\n})',{filename:file,timeout:2000})
-   (module,module.exports,requireLocal,window,navigator,localStorage,{env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{randomUUID:uuid});
+   (module,module.exports,requireLocal,window,navigator,localStorage,{env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{randomUUID:uuid,subtle:webcrypto.subtle});
   return module.exports;
  }
  const {bindServiceOwnerSnapshot:bindSnapshot,bindServicePrepare}=load('src/entities/service/model/servicePublication.ts');
@@ -122,14 +134,19 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   storage.set(key,JSON.stringify({version:1,requestKey:command.requestKey,command,attemptId:null,dispatched:[],preparation:[],
    expectedLocation:location,locationRecovery:'editing'}));return command;
  };
- const seedPending=(state='prepared',currency='USD')=>{
+ const seedPending=(state='prepared',currency='USD',photoCount=0,cached=false)=>{
   const content={...buildServiceContent(serviceEditorForm(bindSnapshot(row,actor,S).service),create?null:S),currency,title:'Pending service',description:'Retained exact values'};
-  const command=bindServicePrepare({expectedUserId:U,expectedIdentityId:I,requestKey:uuid(),serviceId:create?null:S,expectedRevision:create?null:row.edit_revision,content,gallery:[],policySnapshot:policies},actor,create?null:S);
+  const photos=Array.from({length:photoCount},(_,n)=>{const text='retained photo '+n,bytes=new Blob([text]),hash=createHash('sha256').update(text).digest('hex');
+   return {bytes,preparation:{version:1,clientFileId:uuid(),recipe:'original-v1',originalBytes:bytes.size,originalSha256:hash,uploadBytes:bytes.size,uploadSha256:hash}};});
+  const gallery=photos.map(({preparation:p},n)=>({clientFileId:p.clientFileId,byteLength:p.uploadBytes,sha256:p.uploadSha256,isPrimary:n===photoCount-1}));
+  const command=bindServicePrepare({expectedUserId:U,expectedIdentityId:I,requestKey:uuid(),serviceId:create?null:S,expectedRevision:create?null:row.edit_revision,content,gallery,policySnapshot:policies},actor,create?null:S);
   const attemptId=uuid();results.set(command.requestKey,receipt(command,state,attemptId,row.edit_revision));
-  storage.set(key,JSON.stringify({version:1,requestKey:command.requestKey,command,attemptId,dispatched:[],preparation:[]}));return command;
+  storage.set(key,JSON.stringify({version:1,requestKey:command.requestKey,command,attemptId,dispatched:[],preparation:photos.map(photo=>photo.preparation)}));
+  if(cached)photoRecords.set(command.requestKey,photos);return command;
  };
  const locality=()=>walk(componentNode(Fields)?.props.locationSlot).find(node=>node.props.kind==='service'&&node.props.draft);
- return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,seedPending,
+ return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,seedPending,confirmations,
+  confirm(value){confirmAllowed=value;},
   get locality(){return locality();},
   async chooseLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.selectOfferLocation(locality().props.draft,{location:{country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'',latitude:58.38,longitude:26.72,precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'},proof:'synthetic.proof',expires_at:2000000000}));await flush();},
   async clearLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.clearOfferLocation(locality().props.draft));await flush();},
@@ -294,6 +311,36 @@ test('remounted unfinished request displays exact fields before revision and sta
   assert.equal(h.action.props.view.recoveryDraft,true);assert.equal(JSON.parse(h.storage.get(h.key)).draftRecovery,true);
   assert.equal(h.requests.filter(r=>r.action==='publish').length,0);assert.deepEqual(h.requests.map(r=>r.action),['status','cancel']);
   await h.clear();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.disabled,false);assert.equal(h.storage.has(h.key),false);
+ }finally{h.close();}
+});
+for(const language of ['et','en'])test(language+': ten missing photos plus one replacement has an explicit counted publish choice, not a disabled hidden gate',async()=>{
+ const h=harness({create:true,language});try{
+  const command=h.seedPending('prepared','USD',10);await h.flush();await h.revise();await h.chooseLocation();
+  assert.equal(h.gallery.props.photos.length,0);assert.deepEqual(plain(h.action.props.photoReview),{previous:10,count:0});
+  h.gallery.props.onChange([{key:'replacement',file:new Blob(['replacement photo']),isPrimary:true}]);await h.flush();
+  assert.equal(h.action.props.canSubmit,true);assert.deepEqual(plain(h.action.props.photoReview),{previous:10,count:1});
+  h.confirm(false);const before=h.requests.length;await h.save();assert.equal(h.requests.length,before);
+  assert.equal(JSON.parse(h.storage.get(h.key)).requestKey,command.requestKey);
+  assert.match(h.confirmations.at(-1),language==='et'?/oli 10 fotot.*1 fotoga/:/had 10 photos.*1 photos/);
+  h.confirm(true);await h.save();if(h.action.props.view.phase==='busy'){await h.action.props.session.inspect();await h.flush();}
+  assert.equal(h.action.props.view.phase,'published');
+  const prepared=h.requests.filter(r=>r.action==='prepare-with-location');assert.equal(prepared.length,1);
+  assert.equal(prepared[0].body.gallery.length,1);assert.notEqual(prepared[0].body.requestKey,command.requestKey);
+  assert.equal(h.requests.filter(r=>r.action==='publish').length,1);
+ }finally{h.close();}
+});
+test('all ten verified cached photos restore to the editable gallery, preserving order and primary photo without a missing-file gate',async()=>{
+ const h=harness({create:true});try{
+  const command=h.seedPending('prepared','USD',10,true);await h.flush();await h.action.props.session.inspect();await h.flush();
+  assert.equal(h.gallery.props.disabled,true);assert.equal(h.gallery.props.photos.length,10,'verified cached previews are already visible before resuming');
+  await h.revise();
+  assert.equal(h.gallery.props.photos.length,10);assert.equal(h.gallery.props.photos[9].isPrimary,true);
+  assert.deepEqual(h.gallery.props.photos.map(photo=>photo.key),command.gallery.map(photo=>photo.clientFileId));
+  assert.equal(h.action.props.photoReview,undefined);assert.equal(h.action.props.view.photoStorageUnavailable,false);
+  await h.chooseLocation();assert.equal(h.action.props.canSubmit,true);
+  await h.save();if(h.action.props.view.phase==='busy'){await h.action.props.session.inspect();await h.flush();}
+  assert.equal(h.action.props.view.phase,'published');assert.equal(h.confirmations.length,0);
+  assert.equal(h.requests.find(r=>r.action==='prepare-with-location').body.gallery.length,10);
  }finally{h.close();}
 });
 test('clear with a failed cancellation preserves pending values and can be retried',async()=>{

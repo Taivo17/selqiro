@@ -187,3 +187,38 @@ Saada uue käigu real **SAADA SEE FAIL:** näidatud JSON-raport. Sama uue
 commit'i Ready / Production järel järgi uut paigaldusjuhist: mõlema profiili
 puhas vorm, üks tühjendamine pärast päris muudatust, nähtav edenemine ja
 „Lisa uus teenus”. Enne lõplikku serveri kinnitust hoia leht avatuna.
+
+
+## 04.12.2026 — praegune parandus TEENUS-FOTO-1
+
+TEENUS-OLEK-1 on vastu võetud commitis
+`db0871d8bbaf937296378a2d83f55722e3e5b0b1`. Täpne uus Maci raport kinnitab
+166/166 testi, värsket build'i ja kontrollitud push-i; kasutaja pilt sama
+Ready / Production versiooni. Vana ettevalmistuse NEXT-käsk on nüüd ajalugu.
+
+Kasutaja uus kümne fotoga teenuse tõrge eristatakse kolmest probleemist:
+puuduvate brauserifailide taastamine, väiksema fotovaliku kinnitamine ning
+serveri mahupiir. TEENUS-FOTO-1 lisab piiratud IndexedDB fototalletuse, täpselt
+sama päringu hash-kontrolliga taastamise ja avaldamisnupu juures nähtava
+fotode arvu. Kadunud algfaile tagasi ei lubata; kohaliku talletuse tõrge
+on nähtav. Täpne serverikinnitus jääb avaldamise edukuse piiriks.
+
+Avalikus teenusevaates kordusid anonüümses brauseris uuemate piltide tõrked.
+Uus kood vähendab korduva pildilugemise ja samaaegse lepingu kontrolli tööd,
+laeb kaardipildid vaatevälja lähedal ning pakub pildiveal uuesti laadimist.
+Värsked nähtavuse kontrollid säilivad. Esimese külma pildipäringu tõrke
+põhjus ja tootmise kiirendus pole veel tõendatud; uus piiratud diagnostika
+eristab päringu etappe.
+
+Praegune pakett on `selqiro-teenuse-fotod-ja-laadimine-20261204.zip`.
+Üks uus käsk ja kontroll on failis
+`SERVICE_PHOTOS_LOADING_INSTALL_20261204.et.md`. Uuendaja võib sama raporti
+jaoks teha ühe fikseeritud ainult lugemise koondpäringu. SQL-i paigaldamist,
+andmete muutmist ega Storage koristust selles paketis ei ole.
+Terminalsete üleslaadimiste mahureserveeringu vabastamine vajab tegelikku
+tulemust ja eraldi ohutut provider-finality lahendust.
+
+Ettevalmistuse täpsed testid, build ja räsid on paketi `proof/` all. Kohaliku
+Chromiumi wrapper'i tegelik binaar puudub; natiivset IndexedDB brauserikatset
+ei ole läbinuna märgitud. Uut Maci paigaldust ega tootmise vastuvõttu ei
+väideta enne kasutaja uut raportit ja sama commit'i Ready / Production kontrolli.

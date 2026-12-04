@@ -8,14 +8,14 @@ import { serviceEditorMessages } from "../model/serviceEditorMessages";
 import ServiceOwnerImage from "./ServiceOwnerImage";
 
 export type ServiceEditorPhoto = Readonly<{key: string; image: ServicePublicationImage; file?: never; isPrimary: boolean}
-  | {key: string; file: File; image?: never; isPrimary: boolean}>;
+  | {key: string; file: Blob; image?: never; isPrimary: boolean}>;
 export const serviceEditorPhotos = (images: readonly ServicePublicationImage[]): ServiceEditorPhoto[] => images.map(image => ({key: image.id, image, isPrimary: image.isPrimary}));
 export const serviceGalleryDirty = (images: readonly ServicePublicationImage[], photos: readonly ServiceEditorPhoto[]) =>
   images.length !== photos.length || photos.some((photo, index) => photo.file || photo.image?.id !== images[index]?.id || photo.isPrimary !== images[index]?.isPrimary);
 
 const button = "min-h-10 rounded-full border border-neutral-300 bg-white px-3 py-2 text-sm font-bold disabled:opacity-40";
-function LocalServicePhoto({file, alt}: {file: File; alt: string}) {
-  const [preview, setPreview] = useState<{file: File; url: string} | null>(null);
+function LocalServicePhoto({file, alt}: {file: Blob; alt: string}) {
+  const [preview, setPreview] = useState<{file: Blob; url: string} | null>(null);
   useEffect(() => {
     const url = URL.createObjectURL(file);
     // A Blob URL is an external browser resource. Create it after commit, show

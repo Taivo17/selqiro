@@ -1,0 +1,45 @@
+{
+  "format": "selqiro-service-form-state-acceptance-20261204-v1",
+  "accepted_commit": "db0871d8bbaf937296378a2d83f55722e3e5b0b1",
+  "accepted_tree": "9d292c2227599078999e41a917b7e4e31516750f",
+  "tracked_files": 2714,
+  "report": {
+    "file": "selqiro-teenuse-vormi-olek-20261203-raport-20261204-112859-30dad2732ae1.json",
+    "bytes": 1381471,
+    "sha256": "bf7b6d5ecaa5645676dd99bb9dba16bcb4050f05c6ae361fb6396ac3b6eded4a"
+  },
+  "reported_outcome": {
+    "format": "selqiro-service-form-state-update-20261203-v1",
+    "scope": "service_form_state",
+    "run_id": "acae43b7205f008f25e2db3089caf75310bf502f9ad43ebbbf27f3ecdae1c308",
+    "package_sha256": "acae43b7205f008f25e2db3089caf75310bf502f9ad43ebbbf27f3ecdae1c308",
+    "work_item": "TEENUS-OLEK-1",
+    "stage": "complete",
+    "started_at_utc": "2026-12-04T09:28:06.528+00:00",
+    "finished_at_utc": "2026-12-04T09:28:59.142+00:00",
+    "base": "66754795db9bd780272c301c07c62e9a50db583b",
+    "commit": "db0871d8bbaf937296378a2d83f55722e3e5b0b1",
+    "push": "verified",
+    "tests": "passed",
+    "handoff": "passed",
+    "build": "passed",
+    "source_published_at_utc": "2026-12-04T09:28:56.062+00:00",
+    "accepted_receipts_preserved": true,
+    "database": "not_performed",
+    "database_apply_count": 0,
+    "vercel": "READY_NOT_CHECKED"
+  },
+  "report_audit_sha256": "8dfc8e8c07569d841e47a354b0944d938b2217c93919b0b9d1967a59cf12386d",
+  "observed_timezone": "Europe/Tallinn",
+  "reported_local_interval": "2026-12-04 11:28:06–11:28:59",
+  "reported_tests": {
+    "pass": 166,
+    "fail": 0,
+    "skipped": 0
+  },
+  "vercel_evidence": "User supplied screenshot separately shows db0871d Ready / Production; installer itself reported READY_NOT_CHECKED.",
+  "user_observation": "Clean service form visible after db0871d. Ten-photo publication failed; source files absent after reopening, reduced selection publication disabled. Recent public service images intermittently fail; old image paths often work.",
+  "acceptance_boundary": "The exact installer report, full Git tree and supplied deployment screenshot accept the source installation, not functional success of ten-photo upload, quota cleanup, full public image reliability or production performance.",
+  "new_work_item": "TEENUS-FOTO-1",
+  "new_patch_deployed": false
+}

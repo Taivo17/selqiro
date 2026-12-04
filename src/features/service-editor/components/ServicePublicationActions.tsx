@@ -13,7 +13,8 @@ const messages: Record<string, ServiceMessageKey> = {
   changesSaved: "saved", changedAfterSave: "savedElsewhere", published: "published", savedElsewhere: "savedElsewhere",
   checkDetails: "invalidFields", checkImages: "photoError", samePhotos: "samePhotos", imageRejected: "photoError", imageUnavailable: "photoError",
   conflict: "conflict", contextChanged: "contextChanged", policiesChanged: "policyChanged", policiesRequired: "policyNeeded", rejected: "saveError",
-  limited: "limited", storageLimited: "limited", busyElsewhere: "busyElsewhere", unknown: "unknown", cancelled: "cancelled", resume: "resume",
+  limited: "limited", storageLimited: "storageLimited", openAttemptsLimited: "openAttemptsLimited", dailyAttemptsLimited: "dailyAttemptsLimited",
+  busyElsewhere: "busyElsewhere", unknown: "unknown", cancelled: "cancelled", resume: "resume",
   locationExpired: "locationExpired", reselectLocation: "reselectLocationHelp",
   publishedReadUnavailable: "publishedReadUnavailable", draftRestored: "draftRestored",
 };
@@ -29,14 +30,16 @@ export function ServicePublicationProgress({view}: {view: ServicePublicationView
   const busy = view.phase === "busy", feedback = feedbackMessage(view) ?? "resume";
   return <section data-service-publication-progress={view.phase} className="rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
     <p role={recoveryPhase(view) ? "alert" : "status"} aria-atomic="true" className="text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p>
+    {view.photoStorageUnavailable && view.result?.state !== "published" ? <p className="mt-3 text-sm text-amber-900">{t("photoStorageUnavailable")}</p> : null}
     {busy ? <p className="mt-2 text-sm text-neutral-600">{t("saveProgressHelp")}</p>
       : <a className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline" href="#service-publication-status">{t("saveStatusLink")}</a>}
   </section>;
 }
-export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, separateDraft = false, announceFeedback = true}: {
+export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, photoReview, separateDraft = false, announceFeedback = true}: {
   session: ServicePublicationSession | null; view: ServicePublicationView; ready: boolean; canSubmit: boolean; publish: boolean;
   error: ServiceMessageKey | null; onSubmit: () => void; onNext?: () => void; onClear?: () => void; separateDraft?: boolean;
   announceFeedback?: boolean;
+  photoReview?: Readonly<{previous: number; count: number}>;
 }) {
   const {t} = useV2Translation(serviceEditorMessages), picker = useRef<HTMLInputElement>(null), [files, setFiles] = useState<File[]>([]);
   const recovery = recoveryPhase(view);
@@ -47,6 +50,10 @@ export default function ServicePublicationActions({session, view, ready, canSubm
   return <section id="service-publication-status" tabIndex={-1} aria-busy={view.phase === "busy"} data-service-publication-phase={view.phase} className="scroll-mt-28 rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
     {recovery && !committed ? <p className="mb-3 font-semibold">{t("previousSaveBlocked")}</p> : null}
     {feedback ? <p role={announceFeedback ? error || recovery ? "alert" : "status" : undefined} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
+    {view.photoStorageUnavailable && !committed ? <p className="mb-4 text-sm text-amber-900">{t("photoStorageUnavailable")}</p> : null}
+    {view.phase === "editing" && photoReview ? <div role="alert" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
+      <p>{t("recoveryPhotos")}</p><p className="mt-2 font-semibold">{t("photoReview", photoReview)}</p>
+    </div> : null}
     {completedCreate && view.intent ? <div className="mb-4 rounded-2xl bg-neutral-50 p-4">
       <p className="break-words font-bold">{view.intent.content.title}</p>
       <p className="mt-2 text-sm">{t("locationHeading")}: {[view.intent.content.city, view.intent.content.country].filter(Boolean).join(", ") || t("locationMissing")}</p>
@@ -58,7 +65,8 @@ export default function ServicePublicationActions({session, view, ready, canSubm
     {resumable && view.phase === "needs_files" ? <div className="mb-4"><input ref={picker} type="file" hidden multiple accept="image/jpeg,image/png,image/webp" onChange={event => {setFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = "";}} />
       <button type="button" disabled={!ready} className={button} onClick={() => picker.current?.click()}>{t("selectOriginals")}</button>{files.length ? <span className="ml-3 text-sm">{files.length}</span> : null}</div> : null}
     <div className="flex flex-wrap gap-3">
-      {view.phase === "editing" ? <button type="button" disabled={!ready || !session || !canSubmit} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={onSubmit}>{t(publish ? "publish" : "save")}</button> : null}
+      {view.phase === "editing" ? <button type="button" disabled={!ready || !session || !canSubmit} className={`${offerButtonLayout} ${getOfferTheme("service").button}`} onClick={onSubmit}>
+        {photoReview ? t(publish ? "publishPhotoSelection" : "savePhotoSelection", {count: photoReview.count}) : t(publish ? "publish" : "save")}</button> : null}
       {completedCreate && view.result?.service_id ? <>
         <Link className={button} href={`/v2/service/${view.result.service_id}`}>{t("viewPublic")}</Link>
         <Link className={button} href={`/v2/my-area/services/${view.result.service_id}/edit`}>{t("editService")}</Link>

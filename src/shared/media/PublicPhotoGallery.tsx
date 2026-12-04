@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { publicUiMessages } from "../../../lib/i18n/catalogs/publicUi";
 import { useV2Translation } from "../i18n/V2LanguageProvider";
+import { usePublicImage } from "./usePublicImage";
+import { PublicImageRetry, PublicImageStatus } from "./PublicImageStatus";
 
 export type PublicGalleryPhoto = Readonly<{
   id: string;
@@ -51,6 +53,9 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
   const selectedIndex = Math.max(0, photos.findIndex(photo => photo.id === selectedId));
   const photo = photos[selectedIndex];
   const viewerOpen = expanded && !!photo;
+  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(photo?.src);
+  const {ref: fullImageRef, key: fullImageKey, src: fullImageSource, failed: fullImageFailed, loading: fullImageLoading, onLoad: fullImageLoaded, onError: fullImageErrored, retry: fullImageRetry} = usePublicImage(viewerOpen ? photo.fullSrc || photo.src : null);
+  const [thumbnailErrors, setThumbnailErrors] = useState<ReadonlySet<string>>(() => new Set());
   const multiple = photos.length > 1;
   const navigationKey = JSON.stringify([photo?.id, photo?.src, photos.length]);
   const galleryNavigation = useGalleryNavigation(multiple && !viewerOpen, navigationKey);
@@ -168,12 +173,18 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
               viewerNavigation.reveal();
               setExpanded(true);
             }}>
-            <img src={photo.src} alt={t("image_alt", { title, index: selectedIndex + 1 })} draggable={false}
-              className="aspect-[4/3] max-h-[620px] w-full select-none rounded-[26px] object-contain object-center" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img key={imageKey} ref={imageRef} src={imageSource} alt={t("image_alt", { title, index: selectedIndex + 1 })} draggable={false}
+              onLoad={imageLoaded} onError={imageErrored} decoding="async" fetchPriority="high" referrerPolicy="no-referrer"
+              className={`aspect-[4/3] max-h-[620px] w-full select-none rounded-[26px] object-contain object-center ${imageFailed ? "invisible" : ""}`} />
+            <PublicImageStatus failed={imageFailed} loading={imageLoading} />
             <span aria-hidden="true" className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-2 text-xs font-bold shadow-sm">
               {t("enlarge")}
             </span>
           </button>
+          {imageFailed ? <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-20">
+            <PublicImageRetry onRetry={imageRetry} />
+          </div> : null}
           {navigation()}
           {multiple ? <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-2 text-xs font-semibold text-white">
             {selectedIndex + 1} / {photos.length}
@@ -185,11 +196,21 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
         {multiple ? <div className="mt-4 flex max-w-full gap-3 overflow-x-auto overscroll-x-contain pb-3 pr-2"
           aria-label={t("gallery_thumbnails", { title })}>
           {photos.map((item, index) => <button type="button" key={item.id} aria-label={t("show_image_of_count", { index: index + 1, count: photos.length })}
-            aria-pressed={index === selectedIndex} onClick={() => { setSelectedId(item.id); galleryNavigation.reveal(); }}
+            aria-pressed={index === selectedIndex} onClick={() => {
+              setSelectedId(item.id); galleryNavigation.reveal();
+              if (thumbnailErrors.has(item.thumbnailSrc || item.src)) setThumbnailErrors(previous => {
+                const next = new Set(previous); next.delete(item.thumbnailSrc || item.src); return next;
+              });
+            }}
             className={"h-20 w-24 shrink-0 rounded-[18px] border-2 p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 md:w-28 "
               + (index === selectedIndex ? "border-amber-500 bg-amber-50" : "border-transparent hover:border-neutral-300")}>
-            <img src={item.thumbnailSrc || item.src} alt="" loading="lazy" draggable={false}
-              className="h-full w-full rounded-[14px] object-cover object-[center_40%]" />
+            {thumbnailErrors.has(item.thumbnailSrc || item.src) ? <span className="flex h-full items-center justify-center rounded-[14px] bg-neutral-100 text-sm text-neutral-500">{index + 1}</span> :
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={item.thumbnailSrc || item.src} alt="" loading="lazy" decoding="async" draggable={false} referrerPolicy="no-referrer"
+                onError={() => setThumbnailErrors(previous => new Set([
+                  ...[...previous].filter(url => photos.some(photo => (photo.thumbnailSrc || photo.src) === url)), item.thumbnailSrc || item.src,
+                ]))}
+                className="h-full w-full rounded-[14px] object-cover object-[center_40%]" />}
           </button>)}
         </div> : null}
       </> : <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[26px] bg-neutral-100 text-neutral-500">
@@ -212,8 +233,14 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
           onPointerMove={viewerNavigation.reveal}
           onPointerDown={startGesture} onPointerUp={finishGesture} onPointerCancel={cancelGesture}
           onClick={event => { if (event.target === event.currentTarget && !suppressClickRef.current) closeViewer(); }}>
-          <img src={photo.fullSrc || photo.src} alt={t("image_alt", { title, index: selectedIndex + 1 })} draggable={false}
-            className="max-h-full max-w-full select-none object-contain" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={fullImageKey} ref={fullImageRef} src={fullImageSource} alt={t("image_alt", { title, index: selectedIndex + 1 })} draggable={false}
+            onLoad={fullImageLoaded} onError={fullImageErrored} decoding="async" referrerPolicy="no-referrer"
+            className={`max-h-full max-w-full select-none object-contain ${fullImageFailed ? "invisible" : ""}`} />
+          <PublicImageStatus failed={fullImageFailed} loading={fullImageLoading} />
+          {fullImageFailed ? <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-20">
+            <PublicImageRetry onRetry={fullImageRetry} />
+          </div> : null}
           {navigation(true)}
         </div>
       </dialog> : null}
