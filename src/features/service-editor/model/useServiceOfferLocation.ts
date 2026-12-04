@@ -85,6 +85,10 @@ export function useServiceOfferLocation({actor, serviceId, active, canAct, retry
     setDefaultUnavailable(false); setContextFailure(false); setDraft(newOfferLocationDraft());
   };
   const displayedDraft = view.phase !== "editing" && view.intent ? pendingLocation(view.intent, snapshot) : draft;
-  return {draft, displayedDraft, change, dirty: offerLocationDirty(draft), valid: !contextFailure && validOfferLocationDraft(draft),
+  // A new service must submit its profile default as a selection, but loading
+  // that initial value is not a user edit. An explicit clear still is an edit,
+  // even when its empty values match the original wire-command baseline.
+  const dirty = serviceId ? offerLocationDirty(draft) : manualChange || !!view.intent && offerLocationDirty(draft);
+  return {draft, displayedDraft, change, dirty, valid: !contextFailure && validOfferLocationDraft(draft),
     manualChange, defaultUnavailable, contextFailure, retryContext, retryDefault, reset};
 }

@@ -21,12 +21,12 @@ function loader(language){
   vm.runInThisContext('(function(module,exports,require){'+compiled.outputText+'\n})',{filename:file})(module,module.exports,local);
   return module.exports;
  }
- return load('src/features/service-editor/components/ServicePublicationActions.tsx').default;
+ return load('src/features/service-editor/components/ServicePublicationActions.tsx');
 }
 const S='33333333-3333-4333-8333-333333333333';
 const intent={serviceId:null,content:{title:'Synthetic service',description:'Retained input',city:'Paide',country:'Eesti'},gallery:[]};
 for(const language of ['et','en'])test(language+': committed create has saved result and next form; unfinished commands expose resume/edit/clear',()=>{
- const Actions=loader(language),render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onNext(){},onClear(){}}));
+ const Actions=loader(language).default,render=view=>renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onNext(){},onClear(){}}));
  const committed=render({phase:'published',message:'publishedReadUnavailable',result:{state:'published',service_id:S},intent});
  assert.match(committed,language==='et'?/Sinu teenus on avaldatud\./:/Your service is published\./);
  assert.match(committed,language==='et'?/Lisa uus teenus/:/Add another service/);
@@ -43,4 +43,24 @@ for(const language of ['et','en'])test(language+': committed create has saved re
  const files=render({phase:'needs_files',message:'samePhotos',result:{state:'prepared'},intent});assert.match(files,/type="file"/);
  const edit=render({phase:'published',message:'publishedReadUnavailable',result:{state:'published',service_id:S},intent:{...intent,serviceId:S}});
  assert.match(edit,language==='et'?/Laadi muutmiseks/:/Load for editing/);assert.doesNotMatch(edit,language==='et'?/Lisa uus teenus/:/Add another service/);
+});
+for(const language of ['et','en'])test(language+': bottom publication feedback is passive, keeps one live announcement and links to recovery controls',()=>{
+ const {default:Actions,ServicePublicationProgress:Progress}=loader(language);
+ for(const message of ['checking','preparingPhotos','uploadingPhoto','confirming']){
+  const view={phase:'busy',message,currentImage:2,result:{state:'prepared'},intent};
+  const top=renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},announceFeedback:false}));
+  const bottom=renderToStaticMarkup(React.createElement(Progress,{view}));
+  assert.equal(((top+bottom).match(/role="(?:status|alert)"/g)||[]).length,1);
+  assert.match(bottom,/data-service-publication-progress="busy"/);assert.match(bottom,/aria-atomic="true"/);assert.match(bottom,/\(2\)/);
+  assert.match(bottom,language==='et'?/Hoia see leht avatuna, kuni salvestamine on kinnitatud\./:/Keep this page open until saving is confirmed\./);
+  assert.doesNotMatch(bottom,/<button\b|<input\b|<a\b/);
+ }
+ const unknown={phase:'unknown',message:'unknown',result:{state:'prepared'},intent};
+ const top=renderToStaticMarkup(React.createElement(Actions,{session:{},view:unknown,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},announceFeedback:false}));
+ const bottom=renderToStaticMarkup(React.createElement(Progress,{view:unknown}));
+ assert.match(top,/id="service-publication-status"/);assert.match(top,/tabindex="-1"/);assert.match(top,/scroll-mt-28/);
+ assert.equal(((top+bottom).match(/role="(?:status|alert)"/g)||[]).length,1);
+ assert.match(bottom,/href="#service-publication-status"/);assert.match(bottom,language==='et'?/Vaata salvestamise seisu/:/View save status/);
+ assert.doesNotMatch(bottom,/<button\b|<input\b/);
+ assert.equal(renderToStaticMarkup(React.createElement(Progress,{view:{phase:'editing',message:''}})),'');
 });

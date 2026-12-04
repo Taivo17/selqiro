@@ -8,12 +8,15 @@ const U='11111111-1111-4111-8111-111111111111',I='22222222-2222-4222-8222-222222
 const S='33333333-3333-4333-8333-333333333333',E='44444444-4444-4444-8444-444444444444',P='55555555-5555-4555-8555-555555555555';
 const actor={userId:U,identityId:I},time='2026-11-08T12:00:00.000Z';
 const policies=[{documentId:P,version:'1',contentHash:'a'.repeat(64),accepted:true}];
+const profileLocation={country_code:'EE',country_name:'Estonia',place_name:'Paide',region_name:'Jarvamaa',latitude:58.89,longitude:25.56,
+ precision:'locality',source:'geoapify',source_id:'fixture:paide',source_kind:'city'};
+const profileSelection={location:profileLocation,proof:'synthetic.profile.proof',expires_at:2000000000};
 function owner(status='archived'){return {schema_version:1,content_type:'service',actor_user_id:U,identity_id:I,service_id:S,edit_revision:'12',status,
  content:{serviceId:S,title:'Repair service',description:'Saved description',category:'vehicle_machinery',subcategory:null,priceType:'contact',priceAmount:null,currency:'EUR',country:'Estonia',city:'Paide',location:null},
  images:[],policy_snapshot:[{document_id:P,version:'1',content_hash:'a'.repeat(64)}],created_at:time,updated_at:time,published_at:status==='draft'?null:time,sort_order:0};}
 const walk=node=>Array.isArray(node)?node.flatMap(walk):node&&typeof node==='object'?[node,...walk(node.props?.children)]:[];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
-function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false}={}){
+function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false,profileDefault=null,publishWait=null,failPublish=false}={}){
  const cells=[],events=new Map(),storage=new Map(),requests=[],adopted=[],frames=[],routes=[];
  let cursor=0,pendingEffects=[],needsRender=true,tree=null,serial=0,lockHeld=false,permitted=true,row=owner(status);
  if(legacy)row.content={...row.content,category:null,subcategory:null,priceType:'hourly',priceAmount:null};
@@ -46,6 +49,8 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   }
   if(action==='prepare'||action==='prepare-with-location'){if(!create&&body.expectedRevision!==row.edit_revision)throw Error('revision_conflict');const result=receipt(body,'prepared',uuid(),create?'1':row.edit_revision);results.set(body.requestKey,result);return plain(result);}
   if(action==='publish'){
+   if(publishWait)await publishWait;
+   if(failPublish)throw Error('outcome_unknown');
    const command=JSON.parse(storage.get(key)).command,previous=results.get(body.requestKey);
    if(!create)assert.equal(command.expectedRevision,row.edit_revision);
    row={...row,content:{...command.content,serviceId:S,priceAmount:command.content.priceAmount===null?null:command.content.priceAmount.toFixed(2)},status:create||row.status==='draft'?'published':row.status,
@@ -54,12 +59,12 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   }
   throw Error('Unexpected action '+action);
  };
- const Fields=()=>null,Gallery=()=>null,Gate=()=>null,Action=()=>null,Categories=()=>null,Activity=()=>null;
+ const Fields=()=>null,Gallery=()=>null,Gate=()=>null,Action=()=>null,Progress=()=>null,Categories=()=>null,Activity=()=>null;
  const policy={snapshot:policies,loading:false,refresh(){}};
  const overrides={
   'src/features/service-editor/model/useServiceOwnerContext.ts':{useServiceOwnerContext:()=>context},
   'src/features/service-editor/model/useServicePolicy.ts':{useServicePolicy:()=>policy},
-  'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>null},
+  'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>profileDefault},
   'src/shared/location/OfferLocationFields.tsx':{__esModule:true,default:()=>null},
   'src/entities/service/api/servicePublicationClient.ts':{servicePublicationRequest:request},
   'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart(){assert.fail('No new photo in fixture');}},
@@ -68,7 +73,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   'src/features/service-editor/components/ServiceFields.tsx':{__esModule:true,default:Fields},
   'src/features/service-editor/components/ServiceGalleryEditor.tsx':{__esModule:true,default:Gallery,serviceEditorPhotos:()=>[],serviceGalleryDirty:(_original,photos)=>photos.length>0},
   'src/features/service-editor/components/ServicePolicyGate.tsx':{__esModule:true,default:Gate},
-  'src/features/service-editor/components/ServicePublicationActions.tsx':{__esModule:true,default:Action},
+  'src/features/service-editor/components/ServicePublicationActions.tsx':{__esModule:true,default:Action,ServicePublicationProgress:Progress},
   'src/features/service-editor/components/ServiceStoreCategoryCard.tsx':{__esModule:true,default:Categories},
   'src/features/service-activity/components/ServiceActivityCard.tsx':{__esModule:true,default:Activity},
  };
@@ -127,14 +132,20 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,seedPending,
   get locality(){return locality();},
   async chooseLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.selectOfferLocation(locality().props.draft,{location:{country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'',latitude:58.38,longitude:26.72,precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'},proof:'synthetic.proof',expires_at:2000000000}));await flush();},
+  async clearLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.clearOfferLocation(locality().props.draft));await flush();},
   async foreignRetirement(){storage.delete(key);for(const f of events.get('storage')||[])f({key});await flush();},
   get unloadBlocked(){let blocked=false;for(const f of events.get('beforeunload')||[])f({preventDefault(){blocked=true;}});return blocked;},
   async next(){componentNode(Action).props.onNext();await flush();},
   async clear(){componentNode(Action).props.onClear();await flush();},
   async revise(){await componentNode(Action).props.session.revise();await flush();},
+  async resume(){void componentNode(Action).props.session.resume();await flush();},
   async currency(value){componentNode(Fields).props.onCurrencyChange(value);await flush();},
   async cancelRecovery(){cancelFails=false;await flush();},
   get recoveryIsBeforeFields(){const nodes=walk(tree);return nodes.indexOf(componentNode(Action))<nodes.indexOf(componentNode(Fields));},
+  get progressIsAfterPolicy(){const nodes=walk(tree);return nodes.indexOf(componentNode(Progress))>nodes.indexOf(componentNode(Gate));},
+  get unsavedNotice(){return walk(tree).some(node=>node.type==='p'&&node.props.children===(language==='et'?'Muudatused ei ole veel salvestatud.':'You have unsaved changes.'));},
+  get clearButton(){return walk(tree).find(node=>node.type==='button'&&node.props.children===(language==='et'?'Tühjenda väljad':'Clear fields'));},
+  get progress(){return componentNode(Progress);},
   get action(){return componentNode(Action);},get fields(){return componentNode(Fields);},get row(){return row;},
   get activity(){return componentNode(Activity);},get gallery(){return componentNode(Gallery);},get categories(){return componentNode(Categories);},
   async change(patch){assert.equal(componentNode(Fields).props.disabled,false);componentNode(Fields).props.onChange({...componentNode(Fields).props.form,...patch});await flush();},
@@ -149,6 +160,53 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
 for(const language of ['et','en'])test(language+': edit opens writable, uses existing policy and waits for changed fields',async()=>{
  const h=harness({language});await h.flush();assert.equal(h.fields.props.disabled,false);assert.equal(h.action.props.canSubmit,false);assert.equal(h.action.props.publish,false);
  await h.change({title:'First edit'});assert.equal(h.action.props.canSubmit,true);assert.equal(h.requests.length,0);assert.ok(h.frames.every(f=>f.disabled!==false||f.hasSession));h.close();
+});
+
+test('a fresh service with remembered currency and the profile place has no unsaved warning or clear action',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection});try{
+  h.storage.set(`selqiro:v2:service-currency:1:${U}:${I}`,'SEK');await h.flush();
+  assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'SEK');assert.equal(h.locality.props.draft.placeQuery,'Paide');
+  assert.equal(h.locality.props.draft.mode,'select','the initial place still must be copied into the published service');
+  assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);assert.equal(h.storage.has(h.key),false);
+ }finally{h.close();}
+});
+test('clearing real service edits restores clean defaults, while explicitly removing the profile place is an unsaved change',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection});try{
+  h.storage.set(`selqiro:v2:service-currency:1:${U}:${I}`,'SEK');await h.flush();
+  await h.change({title:'Unfinished service'});assert.equal(h.unsavedNotice,true);assert.ok(h.clearButton);assert.equal(h.unloadBlocked,true);
+  await h.clear();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'SEK');assert.equal(h.locality.props.draft.placeQuery,'Paide');
+  assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);
+  await h.clearLocation();assert.equal(h.locality.props.draft.placeQuery,'');assert.equal(h.unsavedNotice,true);assert.equal(h.unloadBlocked,true);
+  await h.clear();assert.equal(h.locality.props.draft.placeQuery,'Paide');assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);
+ }finally{h.close();}
+});
+test('publishing then adding the next service starts clean and still sends the copied profile place',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection});try{
+  await h.flush();await h.currency('USD');await h.change({title:'Service with profile place',category:'vehicle_machinery'});await h.save();
+  assert.equal(h.action.props.view.phase,'published');assert.equal(h.fields,undefined);
+  const prepared=h.requests.find(request=>request.action==='prepare-with-location');assert.equal(prepared.body.location.action,'select');
+  assert.deepEqual(prepared.body.location.selection,profileSelection);assert.equal(h.row.content.city,'Paide');
+  await h.next();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'USD');assert.equal(h.locality.props.draft.placeQuery,'Paide');
+  assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);assert.equal(h.storage.has(h.key),false);
+  await h.change({description:'A real next draft'});assert.equal(h.unsavedNotice,true);assert.equal(h.unloadBlocked,true);
+ }finally{h.close();}
+});
+for(const create of [false,true])test((create?'create':'edit')+': pending publication keeps noninteractive progress at the bottom submit position',async()=>{
+ let finish;const publishWait=new Promise(resolve=>{finish=resolve});const h=harness({create,publishWait});try{
+  await h.flush();await h.change({title:'Save in progress',category:'vehicle_machinery'});assert.equal(h.progress,undefined);await h.save();
+  assert.equal(h.action.props.view.phase,'busy');assert.equal(h.fields.props.disabled,true);assert.equal(h.progress.props.view.phase,'busy');
+  assert.equal(h.progressIsAfterPolicy,true);assert.equal(h.action.props.announceFeedback,false);assert.equal(h.requests.filter(request=>request.action==='publish').length,1);
+  finish();await h.flush();assert.equal(h.progress,undefined);
+  assert.equal(create?h.action.props.view.phase:h.action.props.view.message,create?'published':'changesSaved');
+ }finally{finish();await h.flush();h.close();}
+});
+test('resuming a restored service shows progress and leaves a visible recovery status when publication is uncertain',async()=>{
+ let finish;const publishWait=new Promise(resolve=>{finish=resolve});const h=harness({create:true,publishWait,failPublish:true});try{
+  h.seedPending();await h.flush();assert.equal(h.recoveryIsBeforeFields,true);
+  await h.resume();assert.equal(h.action.props.view.phase,'busy');assert.equal(h.progress.props.view.phase,'busy');assert.equal(h.progressIsAfterPolicy,true);
+  finish();await h.flush();assert.equal(h.action.props.view.phase,'unknown');assert.equal(h.progress.props.view.phase,'unknown');
+  assert.equal(h.fields.props.disabled,true);assert.equal(h.recoveryIsBeforeFields,true);assert.equal(h.progressIsAfterPolicy,true);assert.equal(h.action.props.announceFeedback,false);
+ }finally{finish();await h.flush();h.close();}
 });
 test('two consecutive saves adopt fresh revisions and keep a paused service paused',async()=>{
  const h=harness();await h.flush();await h.change({title:'First saved edit'});await h.save();

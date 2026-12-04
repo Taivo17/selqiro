@@ -11,7 +11,7 @@ import { useServicePolicy } from "../model/useServicePolicy";
 import ServiceFields from "./ServiceFields";
 import ServiceGalleryEditor, {serviceEditorPhotos, serviceGalleryDirty, type ServiceEditorPhoto} from "./ServiceGalleryEditor";
 import ServicePolicyGate from "./ServicePolicyGate";
-import ServicePublicationActions from "./ServicePublicationActions";
+import ServicePublicationActions, { ServicePublicationProgress } from "./ServicePublicationActions";
 import ServiceStoreCategoryCard from "./ServiceStoreCategoryCard";
 import ServiceActivityCard from "../../service-activity/components/ServiceActivityCard";
 import OfferLocationFields from "../../../shared/location/OfferLocationFields";
@@ -154,7 +154,8 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
   const publicationActions = <ServicePublicationActions key={publication.view.intent?.requestKey ?? "form"}
     session={session} view={view} ready={context.ready} publish={publish} error={error}
     canSubmit={editable && offerLocation.valid && !recoveryPhotos && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit}
-    onNext={!serviceId ? nextService : undefined} onClear={!serviceId ? clearForm : undefined} separateDraft={separateDraft} />;
+    onNext={!serviceId ? nextService : undefined} onClear={!serviceId ? clearForm : undefined} separateDraft={separateDraft}
+    announceFeedback={phase === "editing" || committedCreate} />;
   return <div className="mx-auto min-w-0 max-w-5xl space-y-6 pb-8" data-service-editor-id={serviceId ?? "create"} data-service-editor-mode={editable ? "editing" : "read-only"}>
     <header><Link href="/v2/my-area#my-area-services" onClick={leave} className="inline-flex min-h-11 items-center font-bold underline">{t("myArea")}</Link>
       <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{t(serviceId ? "editService" : "addService")}</h1>
@@ -184,7 +185,7 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
       {recoveryPhotos ? <p role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">{t("recoveryPhotos")}
         <button type="button" disabled={!editable} className={`${button} ml-3`} onClick={() => setRecoveryPhotos(false)}>{t("photosReviewed")}</button></p> : null}
       <ServicePolicyGate policy={policy} disabled={!editable || !context.ready} />
-      {phase === "editing" ? publicationActions : null}
+      {phase === "editing" ? publicationActions : <ServicePublicationProgress view={view} />}
       </> : null}
     </>}
     {/* Keep the independent category draft mounted during a same-owner context read failure.

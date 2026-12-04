@@ -1,0 +1,57 @@
+{
+  "format": "selqiro_service_form_recovery_acceptance_v1",
+  "recorded_on": "2026-12-03 Europe/Tallinn",
+  "accepted_commit": "66754795db9bd780272c301c07c62e9a50db583b",
+  "parent_commit": "332becf785c27886ad3cca061a2b5eefd37a0e97",
+  "accepted_tree": "b244bb650b1a7447b40ff16974c69737cb9ed87b",
+  "source_files": 2711,
+  "report": {
+    "file": "selqiro-teenuse-vormi-taastamine-20261202-raport-20261203-113208-15116c5b8a97.json",
+    "bytes": 1440304,
+    "sha256": "9f6da64bc03bb962bf2ce65b3c64689dbfc8bdba5903a5a37098d40d6ab4d7d5",
+    "format": "selqiro-service-form-recovery-update-20261202-v1",
+    "scope": "service_form_recovery",
+    "work_item": "TEENUS-TAAS-1",
+    "package_sha256": "2f7788f81d4015711707b9e053ae52a0bed635fa6841309f71c3f0a61cb21beb",
+    "outcome": "complete",
+    "tests_pass": 319,
+    "tests_fail": 0,
+    "tests_skipped": 0,
+    "handoff": "passed",
+    "fresh_build_exit_code": 0,
+    "database": "not_performed",
+    "database_apply_count": 0,
+    "dependency_install": "not_performed",
+    "commit_push_verified": true,
+    "source_published_at_utc": "2026-12-03T09:32:05.279+00:00",
+    "finished_at_utc": "2026-12-03T09:32:08.649+00:00"
+  },
+  "deployment": {
+    "evidence": "User screenshot: same commit 6675479, Ready / Production, main",
+    "report_vercel_field": "READY_NOT_CHECKED",
+    "tool_live_verification": false
+  },
+  "user_confirmed": [
+    "Service creation succeeds for both retained profiles Taivo Garaaz and Milline Vedu after clearing the previous form",
+    "Service currency persists for the next new service on both profiles",
+    "Published summaries are visible for Murutraktorite remont ja hooldus, Juuksur and Puksiirabi",
+    "Published summaries offer View service, Edit service and Add another service"
+  ],
+  "remaining": [
+    "An untouched or cleared new service form shows an unsaved-changes warning and Clear fields again because automatic profile location prefill is treated as a user edit",
+    "During publication the action feedback moves to the top while the user remains at the bottom submit position"
+  ],
+  "not_yet_user_verified": [
+    "Job currency memory after the 6675479 deployment",
+    "Existing service edit loading after the 6675479 deployment",
+    "More-than-30 progressive search loading"
+  ],
+  "preserved_predecessor": {
+    "document": "docs/continuity/OFFER_FORMS_ACCEPTANCE_20261202.json",
+    "report_sha256": "eba442615488b0617aa54a9fdea5cd8de17b40812e498c75da0fe76b7dcd55fd",
+    "report_bytes": 1821426,
+    "read_only_pair_attested_in_new_report": true
+  },
+  "identity_boundary": "The two retained profiles remain separate. No account or profile merge, deletion or ownership change is authorized by this UI repair.",
+  "evidence_boundary": "This accepts the completed 6675479 installation and the user's stated flows. It does not claim that TEENUS-OLEK-1 is installed, that all existing service owner reads work, that a new browser test passed, or that progressive search has been accepted in production."
+}

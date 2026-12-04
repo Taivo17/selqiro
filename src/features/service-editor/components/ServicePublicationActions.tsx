@@ -17,19 +17,36 @@ const messages: Record<string, ServiceMessageKey> = {
   locationExpired: "locationExpired", reselectLocation: "reselectLocationHelp",
   publishedReadUnavailable: "publishedReadUnavailable", draftRestored: "draftRestored",
 };
-export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, separateDraft = false}: {
+const recoveryPhase = (view: ServicePublicationView) => ["resume", "needs_files", "unknown", "needs_attention"].includes(view.phase);
+function feedbackMessage(view: ServicePublicationView, error: ServiceMessageKey | null = null): ServiceMessageKey | null {
+  return view.result?.state === "published" && view.intent?.serviceId === null ? "published"
+    : error || (view.message === "resume" ? null : messages[view.message]) || (view.phase === "busy" ? "saving" : null);
+}
+/** Keep feedback where the submit button was, without a second set of controls. */
+export function ServicePublicationProgress({view}: {view: ServicePublicationView}) {
+  const {t} = useV2Translation(serviceEditorMessages);
+  if (view.phase === "editing") return null;
+  const busy = view.phase === "busy", feedback = feedbackMessage(view) ?? "resume";
+  return <section data-service-publication-progress={view.phase} className="rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
+    <p role={recoveryPhase(view) ? "alert" : "status"} aria-atomic="true" className="text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p>
+    {busy ? <p className="mt-2 text-sm text-neutral-600">{t("saveProgressHelp")}</p>
+      : <a className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline" href="#service-publication-status">{t("saveStatusLink")}</a>}
+  </section>;
+}
+export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, separateDraft = false, announceFeedback = true}: {
   session: ServicePublicationSession | null; view: ServicePublicationView; ready: boolean; canSubmit: boolean; publish: boolean;
   error: ServiceMessageKey | null; onSubmit: () => void; onNext?: () => void; onClear?: () => void; separateDraft?: boolean;
+  announceFeedback?: boolean;
 }) {
   const {t} = useV2Translation(serviceEditorMessages), picker = useRef<HTMLInputElement>(null), [files, setFiles] = useState<File[]>([]);
-  const recovery = ["resume", "needs_files", "unknown", "needs_attention"].includes(view.phase);
+  const recovery = recoveryPhase(view);
   const committed = view.result?.state === "published";
   const completedCreate = committed && view.intent?.serviceId === null;
   const resumable = !committed && ["resume", "needs_files", "unknown"].includes(view.phase);
-  const feedback = completedCreate ? "published" : error || (view.message === "resume" ? null : messages[view.message]) || (view.phase === "busy" ? "saving" : null);
-  return <section aria-busy={view.phase === "busy"} data-service-publication-phase={view.phase} className="rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
+  const feedback = feedbackMessage(view, error);
+  return <section id="service-publication-status" tabIndex={-1} aria-busy={view.phase === "busy"} data-service-publication-phase={view.phase} className="scroll-mt-28 rounded-[28px] border border-teal-200 bg-white p-5 sm:p-6">
     {recovery && !committed ? <p className="mb-3 font-semibold">{t("previousSaveBlocked")}</p> : null}
-    {feedback ? <p role={error || recovery ? "alert" : "status"} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
+    {feedback ? <p role={announceFeedback ? error || recovery ? "alert" : "status" : undefined} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
     {completedCreate && view.intent ? <div className="mb-4 rounded-2xl bg-neutral-50 p-4">
       <p className="break-words font-bold">{view.intent.content.title}</p>
       <p className="mt-2 text-sm">{t("locationHeading")}: {[view.intent.content.city, view.intent.content.country].filter(Boolean).join(", ") || t("locationMissing")}</p>

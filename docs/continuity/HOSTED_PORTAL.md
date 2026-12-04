@@ -1,7 +1,7 @@
-> **Praegune seis 02.12.2026:** PAKKUMISED-UX-1 on commitis `332becf` paigaldatud.
-> Järgmine töö on **TEENUS-TAAS-1**. Praegune juhis on
-> [SERVICE_FORM_RECOVERY_INSTALL_20261202.et.md](SERVICE_FORM_RECOVERY_INSTALL_20261202.et.md)
-> ja selle faili lõpu 02.12.2026 sissekanne. Allolevad vanad paigaldusjuhised
+> **Praegune seis 03.12.2026:** TEENUS-TAAS-1 on commitis `6675479` vastu võetud.
+> Järgmine töö on **TEENUS-OLEK-1**. Praegune juhis on
+> [SERVICE_FORM_STATE_INSTALL_20261203.et.md](SERVICE_FORM_STATE_INSTALL_20261203.et.md)
+> ja selle faili lõpu 03.12.2026 sissekanne. Allolevad vanad paigaldusjuhised
 > säilivad ajaloona; nende paigalduskäske ei korrata.
 
 ---
@@ -148,3 +148,42 @@ vabanemist, järgmist teenust, poolelioleva vormi taastamist/tühjendamist ja
 teenuste/tööde valuutavalikut. Kui eraldi muutmisvaate lugemine veel ei
 õnnestu, uuritakse seda järgmise konkreetse tõendi alusel. Konto kustutamise
 tervik ning ASUKOHT-3/4 jäävad oma senisesse tööjärjekorda.
+
+
+## 03.12.2026 — praegune parandus TEENUS-OLEK-1
+
+TEENUS-TAAS-1 täpne Maci raport (1 440 304 baiti, SHA256
+`9f6da64bc03bb962bf2ce65b3c64689dbfc8bdba5903a5a37098d40d6ab4d7d5`)
+kinnitab commit'i `66754795db9bd780272c301c07c62e9a50db583b`, 319 läbinud
+testi, värsket build'i ja kontrollitud push-i. SQL-i ega sõltuvuste paigaldamist
+ei tehtud. Kasutaja pilt kinnitab sama Ready / Production versiooni. Mõlema
+senise profiiliga õnnestus teenuse lisamine ja valuuta säilib.
+
+Uus parandus puudutab kahte järele jäänud vormiviga. Profiili automaatne
+asukohavalik loeti ekslikult kasutaja salvestamata muudatuseks, mistõttu
+puhas vorm pakkus ikka ja jälle tühjendamist. Asukoha salvestuskäsk säilib,
+kuid eeltäide ei tekita enam muudatuse hoiatust. Teiseks jääb edenemisteade
+salvestamise ajal nähtavale ka vormilõppu, kus asus avaldamisnupp. Ebakindla
+tulemuse korral on samas link olemasolevate taastamistegevusteni.
+
+Uus pakett on `selqiro-teenuse-vormi-olek-20261203.zip`. Üks käsk:
+
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-vormi-olek-20261203/uuenda.py" --publish
+```
+
+Uuendaja kontrollib täpset 6675479 lähtealust ja viimast lõpetatud raportit.
+Uut SQL-i ei käivitata, kontosid ei ühendata. Poolelioleva avaldamise päris
+andmed ning senine kontrollitud tühjendamine säilivad. Valuuta ja profiili
+asukoht jäävad järgmise puhta vormi algväärtusteks.
+
+Ettevalmistuses läbisid 166 sihitud testi, nelja muudetud lähtefaili lint ning
+värske Next.js 16.4.6 build. Töötavat Chromiumi ei olnud; tegelik Reacti
+brauserikatse kompileeriti, kuid seda ei käivitatud brauseris. Täpsed tõendid
+ja kontrollide piirid on failis `CURRENT_STATE.json` ning paketi `proof/` ja
+`evidence/runner/` all. Uut Maci käiku ega tootmise vastuvõttu ei väideta.
+
+Saada uue käigu real **SAADA SEE FAIL:** näidatud JSON-raport. Sama uue
+commit'i Ready / Production järel järgi uut paigaldusjuhist: mõlema profiili
+puhas vorm, üks tühjendamine pärast päris muudatust, nähtav edenemine ja
+„Lisa uus teenus”. Enne lõplikku serveri kinnitust hoia leht avatuna.

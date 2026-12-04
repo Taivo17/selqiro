@@ -31,6 +31,8 @@ function harness(overrides={}){
 test('new service starts with one coarse profile default; later profile responses and ordinary rerenders do not replace it',async()=>{
  const f=harness();await f.flush();assert.equal(f.requests.length,1);assert.equal(f.requests[0].kind,'service');
  f.requests[0].resolve(selection);await f.flush();assert.equal(f.view.draft.placeQuery,'Paide');assert.equal(f.view.valid,true);
+ assert.equal(f.view.dirty,false,'automatic profile defaults are not unsaved user input');
+ assert.equal(f.model.offerLocationCommand(f.view.draft).action,'select','the default is still persisted to the new offer');
  f.rerender();await f.flush();assert.equal(f.requests.length,1);assert.equal(f.view.draft.selection.location.precision,'locality');
  f.unmount();
 });
@@ -142,5 +144,16 @@ test('a pending location is displayed without replacing the unrelated local choi
 test('starting a fresh service resets location once and lets the profile default load again',async()=>{
  const f=harness();await f.flush();f.requests[0].resolve(selection);await f.flush();
  f.change(draft=>f.model.clearOfferLocation(draft));await f.flush();assert.equal(f.view.manualChange,true);f.view.reset();await f.flush();
- assert.equal(f.requests.length,2);assert.equal(f.view.manualChange,false);f.requests[1].resolve(selection);await f.flush();assert.equal(f.view.draft.placeQuery,'Paide');f.unmount();
+ assert.equal(f.requests.length,2);assert.equal(f.view.manualChange,false);assert.equal(f.view.dirty,false);
+ f.requests[1].resolve(selection);await f.flush();assert.equal(f.view.draft.placeQuery,'Paide');assert.equal(f.view.dirty,false);f.unmount();
+});
+test('manual clearing of the default remains dirty even though no location text is left',async()=>{
+ const f=harness();await f.flush();f.requests[0].resolve(selection);await f.flush();
+ f.change(draft=>f.model.clearOfferLocation(draft));await f.flush();assert.equal(f.view.draft.placeQuery,'');
+ assert.equal(f.view.dirty,true);assert.equal(f.model.offerLocationCommand(f.view.draft).action,'clear');f.unmount();
+});
+test('a restored location-only draft remains unsaved without any new manual interaction',async()=>{
+ const intent={requestKey:'aaaaaaaa-aaaa-4aaa-8aaa-111111111111',location:{action:'select',selection},content:{country:'Estonia',city:'Paide'}};
+ const f=harness({view:{phase:'editing',intent,recoveryDraft:true}});await f.flush();
+ assert.equal(f.requests.length,0);assert.equal(f.view.manualChange,false);assert.equal(f.view.dirty,true);assert.equal(f.view.valid,false);f.unmount();
 });
