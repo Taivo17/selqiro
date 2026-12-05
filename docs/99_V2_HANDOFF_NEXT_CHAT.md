@@ -1,46 +1,46 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 05.12.2026 Europe/Tallinn — 56f8c78 paigaldus vastu võetud; avalike piltide 300 s CDN-vastus ette valmistatud
+Seisukirje: 05.12.2026 Europe/Tallinn — 17:31:50 peatunud käivitus vastu võetud; r2 ette valmistatud
 
 ## Praegune checkpoint
 
-Kerimise pildijärjekorra parandus 56f8c78 on rakendatud: 15:37 Maci raport kinnitab 29 testi, handoff’i, build’i ning commit/push’i; sama commit on kasutaja kuvatõmmisel Ready / Production. Uut üldist ajavõitu kasutaja kindlalt ei kinnitanud: kümne pildiga teenuse esimene pilt vahel umbes 7 s, pisipildid hiljem, teine ring peaaegu kohe. Kuus piiratud pildilugemist olid kõik CDN MISS/no-store, kuigi serveri baitide/variantide mälu tabas korduspäringuid. Järgmine kitsas pakett lisab ainult edukale avalikule pildile 300 s Verceli CDN-poliitika. Uue sammu Maci build, commit/push, tegelik CDN HIT ja aegumine on kinnitamata. Konto sulgemise/ban’i pildipiir ei ole selle sammu lubadus.
+3631bab jääb viimaseks kinnitatud lähte- ja tootmiscommit’iks. Esimene konto-pildi uuendaja peatus enne lähtefailide muutmist, build’i, SQL-rakendamist ja commit/push’i: DATABASE_EXACT_BEFORE_REQUIRED. Kolm sihtfunktsiooni vastasid täpselt lähteolekule, laiem scope_valid oli false. Leitud on ettevalmistuse viga: require_actor oodatud õigustest puudus juba olemasolev contact_writer grant. R2 parandab ootuse ja lisab täpsema lugemisdiagnostika; sama kolme funktsiooni kandidaat säilib. R2 tegelik rakendamine on veel tegemata.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud tegelik käivitus:** Raport 20261205-133757Z-cc477cfb9d53 lõppes complete; SHA-256 5bc2d314ae6e8f773af1a77f24c8a61198a7a8d98e7d66c91a8829ef8244b745. Seotud manifest, 13 rada, 2815-faililine puu ja commit/push kontrolliti; 518 käsu stdout rekonstrueeriti, kolme teksti puhul on raporti digest/parseri tõend. SQL-i ega Storage’i toimingut ei olnud. Verceli kuvatõmmis ja kasutaja proov on eraldi.
-- **Kinnitatud lähtepuu:** /Users/taivo/selqiro, main, HEAD 56f8c786aab5e472207b821ae7c3b86cc585c138, puu 95312102b413f89b2e47417bb67cd5562b626019, 2815 tracked faili. Värske GitHubi branch-lugemine kinnitas sama HEAD-i, puu ja vanema c6d79dc. Uus uuendaja kontrollib Maci tööpuu/indexi/remote’i uuesti.
-- **Pilditarne mõõtmine:** Sama kümne pildiga teenuse kuus anonüümset GET-i: kõik HTTP 200 / CDN MISS / private,no-store. Põhipilt 800 752 B, kaks pisipilti 10 842 ja 4724 B. Server-Timing request oli esimestes lugemistes 1424/660/627 ms ja kordustes 341/329/377 ms. Tööriista esimese ühenduse 4,44 s ei ole kasutaja võrgu ega portaali töötlemisaja mõõt; kogu tema 7 s põhjust ei omistata sellele proovile.
-- **Ettevalmistatud poliitika:** Ainult avaliku adapteri kontrollitud 200 WebP vastus ilma Set-Cookie-ta saab Cache-Control public,max-age=0,must-revalidate ja Vercel-CDN-Cache-Control public,max-age=300,must-revalidate. Omaniku vastused ja vead säilitavad no-store. Algallika valmisoleku, seose, räsi ja järelkontrollid jäävad alles päringutele, mis jõuavad serverisse; CDN HIT neid uuesti ei tee.
-- **Nähtavuse täpne piir:** Lähtekoodis tõrjub senine avalik pildiseos mitteavaliku/aegunud sisu, mitteaktiivse identiteedi, eemaldatud galerii seose ja koristatava/vigase objekti. 300 s on ligikaudne allesolev värskusaeg pärast selle seose sobimatuks muutumist, lisaks poolelioleva päringu taluvus. Praegune account_is_available kontroll puudub selles pildiseoses; konto sulgemine on pausil. Auth-haldaja ban/deleted_at korral ei lubata selle sammuga pildi kadumist.
-- **Järgnevate tööde piir:** Konto oleku ja pildi nähtavuse ühtlustamine vajab kolme avaliku seose kitsa SQL-kontrolli ning tegeliku kataloogi tõendit. Otsingu/detaili vastused sõltuvad ka vaataja blokeeringutest; 60 s üldist jagatud cache’i neile ei lisata. Vana testsisu, otse-Storage-pildid ja kuulutuse ost/müük/rent/tasuta jäävad eraldi.
+- **Kinnitatud lähtealus:** 3631bab02d4080ad4f59f6cfcbd874b626344da1; puu d8b0efa97bc9352f875a460b9a7b9d845ebd0fa7; 2822 faili. Lähteinventuuri raporti SHA-256 66a0f981ec98791334caf2d9c1165c0647cf105f4c450934bdfcbd05444bed8d.
+- **Tegelik peatunud käivitus:** 05.12 kell 17:31:50 Tallinn; raporti SHA-256 60ed00558bd87eaea3fe8cfa31bbb4b3397e9b9c37ed204d7d5b1ed351bf9606. Üks READ ONLY / REPEATABLE READ päring lõppes ROLLBACK-iga. Kõik kolm sihti exact before; scope_valid=false. database_apply_count=0; lähtefailide, build’i ega Git-kirjutuste etapp ei alanud. Privaatsed jooksu päeviku-/tööfailid säilisid.
+- **R2 oodatud õiguste parandus:** listing_publication_private.require_actor(uuid,uuid) oodatud acl/resolved_acl sisaldab nüüd ka selqiro_listing_contact_writer_v1 EXECUTE’i. Seda tõendavad kinnitatud lähtefaili 40_read_models_and_owner.sql grant ja 22.11 tegelik kataloog. Tootmises uut GRANT-i ei anta. Ülejäänud 17 sõltuvuse lähtepõhine ülevaatus ei leidnud uut erinevust; vana koondvastus ei tõenda ainsat praegust pilveerinevust.
+- **Muutmata kandidaat:** Kolm r1 kandidaati on bait-baidilt samad: listing public binding ning horse/service media_binding avalik haru kasutavad olemasolevat account_is_available kontrolli. Eraisiku konto identities.user_id; ettevõttel business_accounts.owner_user_id. Omaniku harud, õigused, päritolu ja CDN 300 s säilivad.
+- **Värske rakendamise eeldus:** R2 võrdleb endiselt kolme sihi kogu metaandmestikku, 18 sõltuvust, projekti/instance’i, valmisolekut, Storage’i lepingut, 14 veergu ja nelja primaarvõtit. Verify lisab 16 nimetatud kontrolli ja erinevuse väljad; tundmatut olekut ei võeta automaatselt aluseks. SQL-kviitung on seotud STOP-raportiga, lähteinventuur jääb varasema eduka raporti külge.
+- **Rakendamise etapid:** Maci/Giti guard → värske read-only SQL → lähtefailid ja handoff/build → püsiv üks SQL-kavatsus → atomaarne eel-/järelkontrolliga asendus → sõltumatu readback → täpne commit/push. SQL jõustub oma kinnitatud tehinguga ka juhul, kui hilisem push/deployment peatub. Ebaselget kirjutust ei korrata.
 
 ## Tegelik kohalik katse
 
-- Eelmise 56f8c78 paketi 77 ZIP-liiget, 13 raja tulemuspuu, 29 testi/build’i raportiseosed ning täpne commit/push on vastu võetud. Lõpetatud paigaldajat, build’i ega vanu laiu teste uuesti ei käivitatud.
-- Uue poliitika 18 sihitud testi läbisid (5 uut ja 13 seotud olemasolevat). Koostatud Next 16.4.6 eraldatud katserakenduse 18 HTTP-kontrolli kinnitasid avaliku edu päiseid, samu pildibaite ning omaniku/veavastuste no-store piiri. Uuendaja 12 uut lepingukontrolli läbisid; varem vastu võetud 31 juhu tõendit taaskasutati ilma korduseta. Lähtekood ja uuendaja läbisid sõltumatu ülevaatuse. Piirid on PUBLIC_MEDIA_CDN_ACCEPTANCE_20261205.json ning paketi kontroll.json failis.
-- Uuendaja nõuab Macis täpset sihitud testi, handoff-kontrolli ja üht värsket build’i enne kitsast commit/push-i. Tegelik CDN MISS→HIT, sama pildi räsivõrdsus ja aegumiskäitumine vajavad deployment’i järel eraldi kontrolli; kohalik Next või sünteetiline aeg ei tõenda Verceli CDN-i.
+- R2 PostgreSQL 17.6: 19 uut sihitud kataloogi/diagnostika/tehingu juhtumit läbisid; täpsed verify/apply baidid on seotud proof/sql-bound-result.json-ga. Omanik polnud superuser ega saanud pg_proc ridu lukustada. Kinnitati tagasipööre, eraldi commit’i lugemine ja 30 sünteetilise tabeli andmete säilimine.
+- 28 kaitstud tabeli rea lugemisel erandit tekitav RLS tõendas, et verify ei lugenud konto-, Auth-, identiteedi- ega sisuandmeid. Tehnilised seadistus- ja privaatse kausta kontrollid olid lubatud. Kõigi 16 kontrolli, 18 sõltuvuse, 14 veeru ja nelja võtme diagnostika kontrolliti.
+- R2 käivitaja 19 uut sihitud kontrolli läbisid tegelike sünteetiliste SQL-kviitungite parsimise ja simuleeritud preflight-piiri. Tootmispäringuid ega võtmehoidla lugemist nendes ei tehtud. Muutmata kolme kandidaadi varasemad 198 käitumisjuhtu ning vanad käivitaja 12 ja 41 juhtu on taaskasutatud tõendid, mitte uuesti käivitatud testid.
+- Maci üks värske build ja üleandmise kontroll järgnevad eduka r2 eelkontrolli järel. Kogu tootmisskeemi RLS, konto sulgemine ja 100 000 kasutaja koormus jäävad tõendamata.
 
 ## Production / kasutajaliides
 
-- 56f8c78 Ready / Production on kasutaja kuvatõmmisega kinnitatud. Kerimise mõju jäi tema hinnangul ebaselgeks; galerii esimene ring varieerub ja korduv ring on kiire. Varasema c6d79dc avatari-paranduse andmemahu vähenemine jääb vastu võetuks, kuid uut p95 või koormustulemust pole.
-- Kuue pildipäringu kordus näitas serveri kohaliku byte/variant-cache’i tabamusi, kuid kõigil vastustel oli CDN MISS. See tõendab lisatöö olemasolu, mitte kasutaja interneti viga ega kogu 7 s ajajaotust.
-- Uus 300 s poliitika on ettevalmistatud; selle Maci rakendumine, uus commit/push, Verceli vastusepäised, HIT ja kiirusemuutus on veel kinnitamata. 60 s otsingupoliitika, konto sulgemine ja vana testsisu kõrvaldamine ei kuulu sellesse paketti.
+- Viimane vastu võetud tootmiscommit on 3631bab: Maci raport, GitHubi lugemine, Ready / Production kuvatõmmis ja kasutaja 1–2 s teenusepiltide vaatlus.
+- Esimese konto-pildi paketi STOP-raport kinnitab database_apply_count=0 ja peatumist enne lähtefailide muutmist/build’i/commit/push’i. R2 on ainult ette valmistatud; selle SQL-i, uue commit’i ja Verceli tõend puudub.
+- Avaliku pildi 300 s CDN säilib. Sama vahemälukirje aegumine, konto sulgemise töövoog, vana V1 otse-URL ja 60 s otsingupoliitika on eraldi piirid.
 
 ## Üks järgmine töö
 
-Kasuta docs/continuity/PUBLIC_MEDIA_CDN_INSTALL_20261205.et.md üht uut käsku: python3 -I -B "$HOME/Downloads/selqiro-avalike-piltide-vahemalu-20261205/uuenda.py" --publish. Kui sama paketi raport on juba olemas, loe esmalt selle täpset etappi. Saada sama jooksu SAADA SEE FAIL real näidatud JSON. Seejärel kontrolli raporti uue commit’i Ready / Production olekut; mõõda sama avaliku pildi MISS→HIT, päiseid, räsivõrdsust ja hilisemat aegumist ning proovi teenuse esimest avamist ja galeriid. Vanu avatari-/kerimispaigaldajaid ei korrata.
+Käivita uus selqiro-avalike-piltide-konto-kontroll-20261205-r2 pakett HOSTED_PORTAL.md ühe käsuga. Vana r1 paketti ei korrata. Värske täielik vastavus lubab sama kolme funktsiooni paranduse; iga muu erinevus annab detailse STOP-raporti enne kirjutusi. Saada sama jooksu SAADA SEE FAIL fail. Kui r2 raport on juba olemas, võta vastu selle SQL readback, Git ja Vercel, ära käivita pimesi uuesti.
 
-**Peatumisel:** Muutunud HEAD, tööpuu/index, kinnitatud remote, lähtefailid või sõltuvused peatavad kirjutuse. Uuendajal pole Supabase’i haldusligipääsu otsimist ega SQL/Storage’i haldustöövoogu. Säilita päevik ja saada sama jooksu raport; puuduva raporti korral STOP-rida. Uus CDN-poliitika ja tegelik ajavõit kinnitatakse deployment’i järel. Ühegi konto, vana pakkumise ega faili kustutamist see samm ei sisalda.
+**Peatumisel:** Iga lähte-, kataloogi-, õiguse-, skeemi-, valmisoleku- või töötajaprotsessi erinevus peatab jooksu. Säilita kasutaja muudatused ja päevikud. Ebaselget SQL-katset automaatselt ei korrata. Saada sama jooksu SAADA SEE FAIL raport; kui seda pole, STOP-rida. Uus konto/sisu/faili kustutamine ei kuulu sellesse sammu.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/PUBLIC_MEDIA_CDN_INSTALL_20261205.et.md — ühe uue paketi käsk, raport ja päris kasutustee.
-- docs/continuity/PUBLIC_MEDIA_CDN_ACCEPTANCE_20261205.json — 56f8c78 vastuvõtt, mõõtmine, kandidaadi tõendid ja piirid.
-- docs/architecture/public-media-cdn-20261205.md — avaliku 300 s vastuse, nähtavuse ja tegeliku aegumise kontrolli täpne leping.
-- docs/architecture/account-lifecycle-server-contract-v1.md ning docs/continuity/SERVICE_ACCESS.json — säiliv kontoarhitektuur ja ajaloolised teenusesihid; vana NEXT ei ole tänane käsk.
-- docs/continuity/history/public-media-cdn-base-56f8c78-20261205/ — muutmata 56f8c78 seisukirje, üleandmine ja käivitusjuhis.
+- docs/architecture/account-public-media-availability-20261205.md — r1 STOP, r2 ootuseparandus, muutmata kandidaat ja tõendipiirid.
+- supabase/repairs/20261205_account_media_availability/contract.json ja expected-catalog.json — kolm sihti ning parandatud sõltuvuste ootus.
+- Paketi proof/stop-acceptance.json, proof/expectation-correction.json, proof/sql-bound-result.json ja sama jooksu uus raport.
+- docs/continuity/HOSTED_PORTAL.md — üks r2 käsk. Vanad CURRENT/NEXT ja r1 käsk on ajalugu.
 
 ## Säilivad piirid
 
@@ -49,7 +49,7 @@ Kasuta docs/continuity/PUBLIC_MEDIA_CDN_INSTALL_20261205.et.md üht uut käsku: 
 - E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.
 - Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.
 - AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.
-- Asukoha ja pakkumisvormide paigaldused ning teenuse avaldamise edu säilivad. Galerii 0e1558c, avatari parandus c6d79dc ja kerimise 56f8c78 on vastavas tõendiulatuses vastu võetud; kerimise üldine ajavõit on ebaselge. Aktiivne töö on edukate avalike piltide 300 s CDN-vastus. Kuulutuste ost/müük/rent/tasuta, konto sulgemine, Uudised, reklaamid ja järgmised asukohaetapid jäävad oma järjekorda.
+- Galerii, avatari, kerimise ja CDN 3631bab on oma tõendiulatuses vastu võetud. Konto-pildi esimene pakett peatus kirjutuste eel; r2 parandab ettevalmistatud ACL-ootuse ning diagnostika. Tegelik rakendamine vajab uut raportit. Ost/müük/rent/tasuta ning vana V1 testsisu täpne kõrvaldamine säilivad järjekorras.
 - Uudised koondab ainult kasutaja valitud jälgitavate poodide/profiilide sisu. Eraisiku ja ettevõtte tavapärane osalemine säilib. Uue kuulutuse avaldamist, olemasoleva muutmist/pikendamist ja eraldi teadet ei käsitleta automaatselt ühe ja sama uue sündmusena.
 - Uudiste lahendus peab olema serveris piiratud ja indekseeritud lehekülgedega. Kogu jälgimisnimekirja või kogu voo brauserisse laadimine ei ole uue V2 lahenduse alus. Suurt samaaegsust ei loeta tõendatuks väikese kasutustee ega ühe kliendi sünteetilise katse põhjal.
 - Uudiste 4 eelvaadet ja pakutud 7 päeva algvaade on teostusettepanekud. Vanemad perioodid jäävad kättesaadavaks. Nelja eelvaate nägemine ei märgi kõiki teisi kuulutusi loetuks; suur lisamiskogus ei tõrju poe eraldi teadet välja. Näidiskujunduses olevad poed, hinnad ja kogused on kujuteldavad.
@@ -61,13 +61,13 @@ Kasuta docs/continuity/PUBLIC_MEDIA_CDN_INSTALL_20261205.et.md üht uut käsku: 
 - Vanade pakkumiste asukohti ei geokodeerita, täideta ega teisendata automaatselt. Need säilivad detailis ja senistes vaadetes; uude lähedusotsingusse ei anta neile väljamõeldud kaugust. Profiili uus põhiasukoht ei liiguta olemasolevaid pakkumisi.
 - Otsingukoht ei muuda profiili põhiasukohta. Eeltäide on ainult aktiivse profiili puutumata uue mustandi ühekordne koopia; käsitsi valik, taastatud mustand ja pooleliolev avaldamiskäsk on ülimuslikud. Hobuste senine turupiirang säilib.
 - Ajutine teenusekoht on hilisem eraldi etapp: üks käsitsi asukoht, algus/lõpp, aegumine ja tühistamine. See ei ole GPS-jälgimine, saadavuse garantii ega teenuse avaldamise pikendamine. Vana sisuhetktõmmise kviitungeid ei muudeta.
-- Kasutaja kinnitatud ligikaudne 300 s avaliku kuvapildi siht on selles paketis ettevalmistatud, tootmises kinnitamata. 60 s otsingu/detaili siht jääb eraldi ja peab arvestama vaataja blokeeringutega. Konto sulgemise/Auth-ban’i pildi eemaldumist ei lubata enne origin’i account_is_available ühtlustamist. Pildi avaliku seose sobimatuks muutumisel võib varem lubatud CDN-vastus püsida allesoleva 300 s aja, lisaks pooleliolev päring. Vanu otseavalikke URL-e, allalaaditud koopiaid ja otsingumootoreid see piir ei kata.
+- 300 s avalike piltide CDN-poliitika jääb kehtima. Uus kandidaat lisab praeguse omaniku konto kontrolli origin’i kolmele avalikule pildiseosele; see pole veel tootmises kinnitatud. Varem lubatud CDN-vastus võib püsida oma järelejäänud värskusaja ja pooleliolev päring lisandub. Sama kirje aegumise, konto/sisu eemaldumise ja 503 tegelik katse, vana V1 otse-URL ning allalaaditud koopiad jäävad eraldi. 60 s otsing peab arvestama vaataja blokeeringutega.
 
 ## Keskkond
 
-- Kanooniline Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. 15:37 raport kinnitab 56f8c78 lõppseisu; uus kirjutav käivitaja kontrollib tegeliku seisu uuesti. Siinne osaline allikakoopia ei ole kasutaja töökoopia.
-- Next 16.4.6 / React 19.2.4 / Sharp 0.35.5 kuuluvad kinnitatud lähtealusesse. Sõltuvusi ei paigaldata. Kohalik sünteetiline Next-fixture ei asenda kogu rakenduse Maci build’i ega Verceli CDN-i kontrolli.
-- Uus pakett muudab ainult seotud lähtekoodi, teste ja dokumente. Olemasolev build kasutab tavapärast rakenduskeskkonda, Git olemasolevat autentimisabilist; see pole võrgu- ega keskkonnaliivakast. Andmebaasi, Storage’i, sisu ja kontode haldusmuudatusi ei sisalda.
+- Tegelik kasutaja projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Uuendaja kontrollib hetkeoleku enne kirjutusi uuesti.
+- Kasutatakse olemasolevat Maci Supabase’i API-režiimi ja kinnitatud võtmehoidla lugemist; uut CLI-d, kontot ega pilveprojekti ei paigaldata.
+- Siinne ettevalmistus kasutas eraldi sünteetilist PostgreSQL-i. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudetud.
 
 ## Ajalugu (mitte praegused käsud)
 

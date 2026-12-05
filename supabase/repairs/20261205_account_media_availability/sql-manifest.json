@@ -1,0 +1,51 @@
+{
+  "format": "selqiro-account-media-availability-bound-sql-files-20261205-v1",
+  "source_report_sha256": "60ed00558bd87eaea3fe8cfa31bbb4b3397e9b9c37ed204d7d5b1ed351bf9606",
+  "files": [
+    {
+      "path": "apply.sql",
+      "sha256": "3dc1032fe91cb1a7cafec950cc61e6ddfa62c79b2888f83354402b738f3156fd",
+      "bytes": 120877
+    },
+    {
+      "path": "contract.json",
+      "sha256": "9827510b9901457cb555521e8ea2d8c4d24e4856ca32d06137db8f46aba22098",
+      "bytes": 6022
+    },
+    {
+      "path": "expected-catalog.json",
+      "sha256": "acbc8691d5c865e61e569dfce699c564798d8951e3ab8bf69c7c90efe7d58387",
+      "bytes": 41051
+    },
+    {
+      "path": "modules/horse-media.sql",
+      "sha256": "6870e605b069d0170dcfb4614194e20bafc49dadadbc1ba6dc0ca04ec6c670a8",
+      "bytes": 2902
+    },
+    {
+      "path": "modules/listing-media.sql",
+      "sha256": "e412b2ee4753495a14d62445c62b8578322cb2062a87b950d524066d563a4bb3",
+      "bytes": 2447
+    },
+    {
+      "path": "modules/service-media.sql",
+      "sha256": "e22dc878842fe3218558de80fb8a759b920a26e918cd3b701788a2ffb6b9279d",
+      "bytes": 2881
+    },
+    {
+      "path": "postcondition.sql",
+      "sha256": "d2145006d5625fdf7a205ab80743a8c3b06361c9e91d638c51d23a4a91561ece",
+      "bytes": 37268
+    },
+    {
+      "path": "precondition.sql",
+      "sha256": "39431a6153df58d63a674098308449ef052c6c6f29e47d735e91191bfda35c1e",
+      "bytes": 38114
+    },
+    {
+      "path": "verify.sql",
+      "sha256": "cb911afda584a136abe6178878ae02f46112616398385e85468d01fcfab331e1",
+      "bytes": 41928
+    }
+  ]
+}

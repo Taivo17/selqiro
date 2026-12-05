@@ -1,0 +1,213 @@
+{
+  "format": "selqiro-account-media-availability-repair-state-20261205-v2",
+  "schema_version": 1,
+  "nonce_marker": "__SELQIRO_QUERY_NONCE__",
+  "nonce_pattern": "[a-f0-9]{32}",
+  "envelope": [
+    {
+      "result": "object"
+    }
+  ],
+  "query_files": {
+    "verify": "verify.sql",
+    "apply": "apply.sql"
+  },
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "source_report_sha256": "60ed00558bd87eaea3fe8cfa31bbb4b3397e9b9c37ed204d7d5b1ed351bf9606",
+  "source_report_role": "Reviewed stopped Mac preflight: all three targets exactly before; scope false, no writes. Dependency expectation corrected from source and historical actual ACL; fresh live preflight still required.",
+  "baseline_authority": "Inventory-pinned source compiled by native PostgreSQL 17.6; pending exact same-run live preflight.",
+  "before_fingerprint_sha256": "267b3170a9036a7299dbbeca3ac7bb219224f63045ffeae1339ced73bec8919b",
+  "after_fingerprint_sha256": "427eb0511832cf9c3ddfd7152360e85de0775ce2a851d414cb9a215464d90910",
+  "dependencies_fingerprint_sha256": "9e4ff0a160b0454274e7d9e3cc36f3985337fe1fd0c56133c3f01148a43e6917",
+  "dependency_count": 18,
+  "expected_catalog": "expected-catalog.json",
+  "max_response_bytes": 524288,
+  "scope_details_contract": {
+    "format": "selqiro-account-media-scope-details-v2",
+    "present_in_modes": [
+      "verify"
+    ],
+    "maximum_response_bytes": 524288,
+    "checks": [
+      "current_role",
+      "session_role",
+      "database",
+      "server_version",
+      "settings_table",
+      "settings_singleton",
+      "project",
+      "release",
+      "instance",
+      "enabled",
+      "release_ready",
+      "storage_authority",
+      "storage_contract",
+      "schema_columns",
+      "schema_keys",
+      "dependencies"
+    ],
+    "dependency_fields": [
+      "signature",
+      "found",
+      "exact",
+      "metadata",
+      "mismatched_fields",
+      "definition",
+      "definition_status"
+    ],
+    "definition_status": [
+      "unchanged",
+      "captured",
+      "oversize",
+      "missing"
+    ],
+    "maximum_definition_bytes": 16384,
+    "column_fields": [
+      "relation",
+      "column",
+      "expected_type",
+      "actual_type",
+      "relation_kind",
+      "found",
+      "matches"
+    ],
+    "key_fields": [
+      "relation",
+      "column",
+      "found",
+      "actual_columns",
+      "nondeferrable",
+      "valid",
+      "index_valid",
+      "index_ready",
+      "matches"
+    ],
+    "columns": [
+      [
+        "account_lifecycle_private.account_states",
+        "account_user_id",
+        "uuid"
+      ],
+      [
+        "account_lifecycle_private.account_states",
+        "revision",
+        "bigint"
+      ],
+      [
+        "account_lifecycle_private.account_states",
+        "state",
+        "text"
+      ],
+      [
+        "auth.users",
+        "banned_until",
+        "timestamp with time zone"
+      ],
+      [
+        "auth.users",
+        "created_at",
+        "timestamp with time zone"
+      ],
+      [
+        "auth.users",
+        "deleted_at",
+        "timestamp with time zone"
+      ],
+      [
+        "auth.users",
+        "id",
+        "uuid"
+      ],
+      [
+        "public.business_accounts",
+        "id",
+        "uuid"
+      ],
+      [
+        "public.business_accounts",
+        "owner_user_id",
+        "uuid"
+      ],
+      [
+        "public.identities",
+        "business_account_id",
+        "uuid"
+      ],
+      [
+        "public.identities",
+        "id",
+        "uuid"
+      ],
+      [
+        "public.identities",
+        "status",
+        "text"
+      ],
+      [
+        "public.identities",
+        "type",
+        "text"
+      ],
+      [
+        "public.identities",
+        "user_id",
+        "uuid"
+      ]
+    ],
+    "keys": [
+      [
+        "account_lifecycle_private.account_states",
+        "account_user_id"
+      ],
+      [
+        "auth.users",
+        "id"
+      ],
+      [
+        "public.business_accounts",
+        "id"
+      ],
+      [
+        "public.identities",
+        "id"
+      ]
+    ],
+    "scope_valid_rule": "All16 checks true; exact deps/columns/keys booleans are recomputed by parser from corresponding rows. A mismatch remains a STOP; diagnostic data never becomes accepted configuration."
+  },
+  "verify_context": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "apply_context": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "read_only": "off",
+    "isolation": "read committed"
+  },
+  "apply_precondition": "Fresh exact before catalog and unchanged dependencies; fixed project/readiness; one durable local intent. Mismatch stops before source writes.",
+  "apply_receipt": "Exact after state is provisional. Independent committed readback is mandatory; SQL commit_confirmed stays false.",
+  "confirmation": "Independent read-only transaction must see all three exact after definitions and unchanged dependencies; runner then records committed catalog observed.",
+  "uncertain_commit": "Never automatically apply again. Reconcile read-only; any uncertain response/worker exit or mismatch stops with the durable original journal.",
+  "mutation_scope": {
+    "function_replacements": 3,
+    "application_data_writes": 0,
+    "storage_operations": 0,
+    "permanent_tables_added": 0
+  },
+  "repo_repair_path": "supabase/repairs/20261205_account_media_availability",
+  "lock_scope": "Transaction advisory lock and exact pre/post checks; optional existing pg_proc UPDATE permits three target row locks. Bounded 2 s wait; no grants added. Without row locks, not a universal CAS against uncoordinated maintenance DDL.",
+  "unchanged": [
+    "CDN 300 s adapter",
+    "owner ELSE branches and owner wrappers",
+    "shared account availability helper",
+    "readiness configuration",
+    "account/content/storage rows"
+  ]
+}

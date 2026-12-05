@@ -8478,3 +8478,33 @@ pole neid Maci kirjutatud ega commit/push tehtud. Vanu pakette ei muudeta.
 - Uus tavakonto valib eraisiku VÕI ettevõtte. Ainult kasutaja olemasoleval testkontol on Taivo Garaazi eraisiku ja Milline Vedu ettevõtte identiteet. Ettevõtte liikmete/rollide/omandi üleandmise iseteenindust avamisse ei lisata. Ettevõte otsustab ise konto haldamise; serveri autentitud omanikukontroll säilib.
 - Kasutaja soovib kaaluda kolme oma konto vanade V1 testkuulutuste kõrvaldamist; V1 haldust ei kohandata vaikimisi V2-ks. V2 avaldamiskviitungi puudumine ja vanus üksi ei tõenda kustutusvalikut. Enne lõplikku eemaldamist on vajalik täpne omaniku-/ID-/faililoend, jagatud kasutuse ja sõltuvuste kontroll ning konkreetse valiku kinnitus. Kontod, profiilid, praegused V2 pakkumised, kümne fotoga teenus, tööd, sõnumid ja päevikud säilivad.
 - Tavakuulutuste ost/müük, sobivates kategooriates rent ning tasuta üleandmine on järgmine eraldi arendus. Kategooria ja kuulutuse eesmärk jäävad eraldi; olemasolevate kirjete tähendust ei oletata. Hobuste senised viis liiki ja turupiir säilivad. Suurkoormuse suutlikkus vajab eraldi tõendit.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_ACCOUNT_FENCE_DECISION_20261205 -->
+## 05.12.2026 — avaliku pildi konto kontroll ja CDN jäävad eri kihtidesse
+
+Kasutaja kinnitas konto saadavuse ja avalike pildiseoste kitsast ühtlustamist.
+Kontoreegel jääb olemasolevasse account_lifecycle_private.account_is_available
+funktsiooni. Eraisiku puhul kasutatakse identities.user_id, ettevõttel
+business_accounts.owner_user_id. Faili ajalooline üleslaadija ei ole ettevõtte
+praeguse konto saadavuse asendus. Liikmelisust ega üleandmise iseteenindust ei lisata.
+
+Praegune 300 s CDN-poliitika säilib. Uus kandidaat kontrollib origin’is kolme
+hallatud pildiliigi avalikku haru; omaniku haru ja pildipäritolu jäävad samaks.
+Umbes viieminutilist kompromissi ei esitata täpse üleilmse kustutamise SLA-na.
+SQL-kataloog, kohalik build, kinnitatud tehing, Git-push ja Vercel on eraldi tõendid.
+Valmistatud SQL on enne rakendamist seotud värske tegeliku kataloogiga;
+ebaselget kirjutust automaatselt ei korrata. Konto sulgemine ja vana V1 testsisu
+kõrvaldamine jäävad eraldi. Selle paketi tegelik rakendamine on veel kinnitamata.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_ACCOUNT_EXPECTATION_CORRECTION_20261205 -->
+## 05.12.2026 — täpne lähteolek ja r2 diagnostika
+
+Esimene konto-pildi pakett peatus enne rakendamist. Selle oodatud require_actor
+ACL-ist puudus varasem contact_writer grant; r2 parandab ootust, õigusi juurde
+ei anta. Tegelik eelkontroll jääb kohustuslikuks. Koondvea tõttu ei järeldata,
+et teadaolev ettevalmistuse viga oli ainus pilveerinevus. Üksikasjalik lugemisraport
+ei anna luba tundmatu funktsiooni, õiguse ega skeemi automaatseks omaksvõtuks.
+Väljastatud r1 pakett ja jooksupäevikud säilivad muutmata. Uus r2 rakendus pole
+ettevalmistuse hetkel tehtud; lähtuda tuleb selle sama jooksu raportist.

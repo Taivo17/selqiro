@@ -3179,3 +3179,33 @@ ei alustata. Täpne jätkamisjuhis on CURRENT_STATE.json-ist genereeritud.
 - Uus kitsas parandus lisab ainult kontrollitud 200 WebP vastusele ilma Set-Cookie-ta brauseri max-age=0,must-revalidate ning Vercel-CDN max-age=300,must-revalidate. Omaniku/veavastused säilitavad no-store, kõik origin'i kontrollid jäävad alles; cache HIT neid uuesti ei tee. SWR/SIE/force-static/ISR-i, otsingu cache'i, SQL-i või Storage'i haldust ei lisata. Viie minuti piir kirjeldab praeguse pildiseose keeldu ja allesolevat cache'i aega koos poolelioleva päringu taluvusega, mitte kõiki kontooleku muudatusi.
 - Uus source-only pakett `selqiro-avalike-piltide-vahemalu-20261205` nõuab värskeid Maci/Giti/sõltuvuste kontrolle, seotud testi, handoff'i, üht build'i ning täpset commit/push'i. Seniste guard'ide tõendit taaskasutatakse; uue lepingu kontroll ja sõltumatu ülevaatus on paketi kontroll.json failis. Uus Maci build/commit/push, CDN HIT ja päris ajavõit on veel deployment'i järel kinnitatavad. Kohalik Nextfixture ei tõenda Verceli aegumist ega kontrollitud 404/503 korral vana sisu andmisest keeldumist.
 - CURRENT_STATE, genereeritud üleandmine, HOSTED, installi-/arhitektuuri-/vastuvõtudokument ja päeviku lisandus on seotud uue paketiga. Kolm asendatavat 56f8c78 sisenemisfaili on muutmata ajaloos, kogu eelnev päevik säilib prefiksina. Vanad väljastatud paketid jäävad muutmata. 60 s otsing, konto sulgemine, vana testsisu ja ost/müük/rent/tasuta jäävad eraldi. Sisu ei kustutatud, 100 000 kasutaja suutlikkust ei tõendatud.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_CDN_ACCEPTED_20261205 -->
+## 05.12.2026 — 3631bab rakendatud; teenuse pildid ja CDN vastu võetud
+
+- Uus tegelik raport 20261205-143110Z-589576276407 lõppes complete: 18 sihitud testi, handoff, üks Next 16.4.6 build ja üks commit/push. Täpne 13 raja tulemuspuu on d8b0efa97bc9352f875a460b9a7b9d845ebd0fa7, 2822 faili; 6 muudetud ja 7 uut. 521 kviitungist 518 stdout rekonstrueeriti; kolm teksti jäid digest/parseri tõendiga. Andmebaasi, Storage’i või konto toiminguid ei olnud.
+- GitHubi värske read-only lugemine kinnitas 3631bab ja vanema 56f8c78. Kasutaja eraldi kuvatõmmis näitab Ready / Production; originaalraporti Vercel/browser NOT_CHECKED väärtused säilitati.
+- Kasutaja kinnitas kümne pildiga teenuse põhipildi ja pisipiltide nähtavale jõudmist umbes 1–2 sekundiga. Kolme sama teenuse pildi kuus GET-i näitasid MISS×3→HIT×3; HIT koguedastusajad olid umbes 0,370/0,240/0,197 s. Üle 320 s järel andsid kuus GET-i uue MISS×3→HIT×3 ja uued origin’i Date väärtused, kuid sisenemispiirkond muutus sfo1→cle1. See ei tõenda sama cache-kirje aegumist. Kõik failiräsid säilisid. Cache’i Server-Timing ei ole HIT-i töötlusaja mõõt.
+- Tõend on piiratud kolme teenuse URL-i ja ühe tööriistakeskkonnaga. Täpset üldist 300 s ülemist piiri, eemaldatud sisu/503 käitumist, Auth-ban’i või 100 000 kasutaja suutlikkust ei tõendatud. Järgmine kitsas töö on account_is_available ühtlustamine kolmes avaliku pildi seoses; 60 s otsing, ost/müük/rent/tasuta ja vana V1 testsisu jäävad oma järjekorda.
+- Jooksev seis, sellest genereeritud üleandmine, HOSTED ja päevikulisa on välises üleandmises ette valmistatud järgmise põhjendatud lähtekoodisammu jaoks. Uut Maci kirjutust, commit’i, deploy’d ega vana testi/paigaldaja kordust selle vastuvõtu ajal ei tehtud.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_ACCOUNT_FENCE_PREPARED_20261205 -->
+## 05.12.2026 — avaliku pildi konto saadavuse kitsas parandus ette valmistatud
+
+- Kasutaja kinnitas soovitatud järgmise sammu pärast 3631bab CDN-i kasutustee vastuvõttu.
+- Kolm SQL-funktsiooni lisavad avaliku haru olemasoleva account_is_available kontrolli. Eraisikul kasutatakse identities.user_id; ettevõttel business_accounts.owner_user_id. Üleslaadija ajalooline actor_user_id, omaniku harud, ACL-id, pildi päritolu ja 300 s CDN säilivad.
+- Sihitud tegeliku PostgreSQL 17.6 katsed kasutavad sünteetilisi kontosid ja faile. Täpsed katsed, käivituslogid ja piirid on paketi tõendis. Kogu tootmisskeemi RLS-i, konto sulgemist ega suurt samaaegsust ei loeta tõendatuks.
+- Uus räsikaitsega uuendaja on seotud 3631bab 2822 faili inventuuriga. Enne kirjutusi loeb see tegeliku pilve kataloogi; kolm sihti, 18 sõltuvust, projekti/instance’i, valmisolek ja omaniku/konto skeem peavad vastama. Build eelneb ühele SQL-katsele; iseseisev lugemine kinnitab COMMIT-i. Ebaselget kirjutust ei korrata automaatselt.
+- Ettevalmistus ei teinud Maci/Giti/pilve/Storage’i kirjutusi. Uue paketi tegelik rakendamine, SQL COMMIT, commit/push, Vercel ja avalik kasutustee jäävad uue raporti järgi vastu võtta. Sama sammu dokumentidesse on liidetud eelmise CDN-i vastuvõtu seni väline üleandmine.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_ACCOUNT_FENCE_R2_PREPARED_20261205 -->
+## 05.12.2026 — kirjutuste eel peatunud konto-pildi pakett ja r2
+
+- Tegelik 17:31:50 Tallinn raport: üks lugemispäring, kolm sihti exact before, scope_valid=false ja DATABASE_EXACT_BEFORE_REQUIRED. Lähtefailide muutmine, build, SQL-i rakendamine ja commit/push ei alanud; privaatsed jooksufailid säilisid. Viimane kinnitatud lähtealus on jätkuvalt 3631bab.
+- Ettevalmistuse viga: require_actor oodatud ACL-ist puudus olemasolev contact_writer EXECUTE. Kinnitatud lähtefail ja tegelik 22.11 kataloog tõendavad õigust. R2 parandab ainult selle sõltuvuse acl/resolved_acl ootust; tootmisse GRANT-i ei lisata. Varasema ACL-ülevaatuse puudus on uues sõltumatus ülevaatuses sõnaselgelt parandatud.
+- Kolm kandidaatfunktsiooni ja sihtide enne/pärast kataloogid on r1-ga identsed. R2 lisab verify detailse diagnostika, säilitades range värske lähteoleku, ühe SQL-katse, sõltumatu COMMIT-i lugemise ja 128 KiB transpordipiiri. Vana koondraport ei tõenda, et muid pilveerinevusi pole.
+- Läbitud on 19 uut päris PostgreSQL-i juhtumit ning 19 uut käivitaja kontrolli. Varasemad 198 käitumisjuhtu ja 12/41 käivitajajuhud on taaskasutatud tõend, mitte uued jooksud. Uus ettevalmistus ei kasutanud kasutaja pilve/andmeid, Maci ega Storage’it.
+- Uus r2 pakett on ette valmistatud. Tegelik rakendamine, build, SQL readback, uus commit/push ja Vercel ootavad sama r2 jooksu tõendit. R1 väljastatud pakett ja raportid on muutmata; vana käsku ei korrata.

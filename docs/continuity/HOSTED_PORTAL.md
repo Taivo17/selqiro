@@ -1,17 +1,28 @@
-# Selqiro — avalike piltide CDN-vahemälu
+# Selqiro — avalike piltide konto kontroll, r2
 
-Seis: 05.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`, üleandmine genereeritakse sellest. 56f8c78 kerimisparanduse tegelik raport ja Ready / Production on vastu võetud; vana paigaldajat ei korrata.
+Seis: 05.12.2026 Europe/Tallinn. Kinnitatud tootmisalus on `3631bab`.
+Esimene pakett peatus kell 17:31:50 enne lähtefailide muutmist, build’i, SQL-i
+rakendamist ja commit/push’i. Selle raport on vastu võetud; vana paketti ei korrata.
+R2 parandab olemasoleva õiguse oodatud kirjeldust, mitte tootmise õigusi.
+Täpne seis: `CURRENT_STATE.json`.
 
-## Üks järgmine tegevus
-
-Järgi `docs/continuity/PUBLIC_MEDIA_CDN_INSTALL_20261205.et.md` ühe uue paketi käsku:
+Paki Downloads-kaustas lahti `selqiro-avalike-piltide-konto-kontroll-20261205-r2.zip` ja käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-avalike-piltide-vahemalu-20261205/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-avalike-piltide-konto-kontroll-20261205-r2/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib Maci/Giti tegelikku lähteolekut ja sõltuvusi, rakendab eduka avaliku pildi 300 s CDN-poliitika, teeb sihitud testi, handoff-kontrolli ja ühe build’i ning täpse commit/push’i. Uus kood, Maci rakendumine, Verceli deployment ja CDN-i tegelik käitumine on eraldi tõendid. SQL-i ega Storage’i haldustoiminguid selles paketis pole.
+Uuendaja kontrollib projekti `/Users/taivo/selqiro`, Giti lähteolekut ja pilve
+täpset kataloogi. Täieliku vastavuse järel rakendab lähtefailid, kontrollib
+üleandmist/build’i, asendab ühes tehingus kolm funktsiooni, kinnitab tulemust
+eraldi lugemisega ning teeb commit/push’i. SQL, Git ja deployment on eri etapid.
 
-Saada sama käivituse `SAADA SEE FAIL` real nimetatud JSON ka peatumisel. Kui raport ei valminud, saada `STOP`-rida. Seejärel kontrolli uue commit’i Ready / Production olekut, sama pildi CDN MISS→HIT/räsi ning hilisemat aegumist; proovi kümne foto teenuse avamist ja galeriid. Valmisolek ei tõenda automaatselt uut ajavõitu.
+Saada sama käivituse `SAADA SEE FAIL` järel näidatud uus JSON-raport ka STOP-i
+korral. Uus diagnostika näitab konkreetseid erinevaid kontrolle, funktsioone,
+õigusi, veerge või võtmeid. Tundmatut olekut ei võeta automaatselt aluseks.
+Ebaselget SQL-katset ei korrata; olemasoleva raporti korral alusta selle lugemisest.
+Vana pakett, varasemad raportid ja päevikud säilivad.
 
-300 s on ligikaudne avaliku pildiseose ja vahemälu piir, mitte konto sulgemise/Auth-ban’i täieliku rakenduse lubadus. Omanikuvaated ja vead säilitavad no-store. Vana testsisu, konto sulgemine, 60 s otsing ning ost/müük/rent/tasuta jäävad eraldi töödeks. `SERVICE_ACCESS.json` on ajalooline teenusesihtide viide, selle vana NEXT ei ole tänane käsk.
+Pärast eduka raporti vastuvõttu kontrolli uue commit’i Ready / Production seisu
+ja sama olemasoleva kümne pildiga teenuse avalikku vaadet. CDN 300 s säilib.
+Konto sulgemist, sisu või fotode kustutamist see parandus ei tee.
