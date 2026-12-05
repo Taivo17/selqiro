@@ -1,0 +1,56 @@
+{
+  "format": "selqiro-public-avatar-sql-bound-files-20261205-v1",
+  "source_report_sha256": "87c0e45e3f61ebe301bc09ffb8c4cf06c2e1063dde88674bffaea597ada470e9",
+  "files": [
+    {
+      "path": "apply.sql",
+      "sha256": "137b5cbe4852be2b15309bb3641037aaff5cd656860645faecc5238f22a7e69a",
+      "bytes": 85199
+    },
+    {
+      "path": "contract.json",
+      "sha256": "20e40d95be3df7180d6626cc7545143c1e627490b25c0f9f5ebfda1000db8f42",
+      "bytes": 2674
+    },
+    {
+      "path": "expected-catalog.json",
+      "sha256": "b2e2dfcc00e7ac19ba34cde0b2373a2e459e82be1bd9e5183e776a762e0f685b",
+      "bytes": 20152
+    },
+    {
+      "path": "modules/listing-detail.sql",
+      "sha256": "583770d7794052365bdef00ec9c72d959a63ce811b667dee9f3985c41ab1cdab",
+      "bytes": 4578
+    },
+    {
+      "path": "modules/search-marketplace.sql",
+      "sha256": "09ae5f3d01235a6b6ea23cda3bcc536126e196eb7fa037205ff6983c51b26050",
+      "bytes": 8380
+    },
+    {
+      "path": "modules/search-ordinary-v1.sql",
+      "sha256": "456e8122266026a7f94fbf97df8d506024511f70d109a80b968be0f6707aa5e3",
+      "bytes": 7288
+    },
+    {
+      "path": "modules/search-ordinary-v2.sql",
+      "sha256": "535bbd6eb1fc5479b2c6cba4a9cd6ec178bf8aac0421ce915982d3776ee32c08",
+      "bytes": 7193
+    },
+    {
+      "path": "postcondition.sql",
+      "sha256": "7052757473c64c6ba38344e5f25e563f9fef6ccf7f4f66e1c525bc3ab0b9acc9",
+      "bytes": 18929
+    },
+    {
+      "path": "precondition.sql",
+      "sha256": "b8ca3f1231f86288fc9530007864f1f30d1e42e2d85e6d2dc26fc4809e71b29e",
+      "bytes": 19894
+    },
+    {
+      "path": "verify.sql",
+      "sha256": "831be211147b3a896cc4315a84478a32e6819e195452229ddf2a51f559c2a9db",
+      "bytes": 18863
+    }
+  ]
+}

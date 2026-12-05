@@ -1,0 +1,51 @@
+{
+  "format": "selqiro-public-avatar-repair-state-20261205-v1",
+  "schema_version": 1,
+  "nonce_marker": "__SELQIRO_QUERY_NONCE__",
+  "nonce_pattern": "[a-f0-9]{32}",
+  "envelope": [
+    {
+      "result": "object"
+    }
+  ],
+  "query_files": {
+    "verify": "verify.sql",
+    "apply": "apply.sql"
+  },
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "source_report_sha256": "87c0e45e3f61ebe301bc09ffb8c4cf06c2e1063dde88674bffaea597ada470e9",
+  "before_fingerprint_sha256": "5023983daadc7781253a57743db9b9b5f640872979dcdba28f28edfd62a023d6",
+  "after_fingerprint_sha256": "a0e0e47e08dd9cf65170ac02228bf842cc78ce72c3940e36988158e27f55221a",
+  "expected_catalog": "expected-catalog.json",
+  "max_response_bytes": 32768,
+  "verify_context": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "read_only": "on",
+    "isolation": "repeatable read"
+  },
+  "apply_context": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "read_only": "off",
+    "isolation": "read committed"
+  },
+  "apply_precondition": "state before, exact before fingerprint, scope_valid true, one durable local intent; catalog_row_lock_allowed is informational and does not add privileges",
+  "apply_receipt": "state after with exact after fingerprint is PROVISIONAL, even HTTP success; commit_confirmed is always false in SQL",
+  "confirmation": "Independent verify.sql transaction returns state after, exact after fingerprint, scope_valid true, all four after_exact true. Runner then records committed catalog observed, separately from application/deployment readiness.",
+  "uncertain_commit": "Never automatically apply again. Reconcile with verify only: after confirms visible committed state; before does not authorize retry while original request may still be running; mismatch stops. The durable journal retains the single mutation intent and network outcome.",
+  "mutation_scope": {
+    "function_replacements": 4,
+    "avatar_output_expressions": 5,
+    "application_data_writes": 0,
+    "storage_operations": 0,
+    "permanent_tables_added": 0
+  },
+  "repo_repair_path": "supabase/repairs/20261205_public_avatar_projection",
+  "lock_scope": "Mandatory transaction advisory lock; if existing catalog UPDATE privilege permits, additionally lock only 4 target pg_proc rows FOR UPDATE in OID order. Bounded 2s waits. No grants added. Without optional row locks, exact pre/post checks assume no competing uncoordinated maintenance DDL; not a universal DDL compare-and-swap guarantee."
+}

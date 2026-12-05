@@ -1,27 +1,17 @@
-# Selqiro — praegune paigaldus ja kasutuse vastuvõtt
+# Selqiro — kuulutuste kiiruseparandus
 
-Seis: 04.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`; loetav üleandmine genereeritakse sellest.
+Seis: 05.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`, loetav üleandmine genereeritakse sellest. Värske inventuur on lõppenud; vana ainult lugemise paketti ei korrata.
 
-`7a716cf` on Maci raporti, GitHubi main’i ja kasutaja Ready / Production kuvatõmmisega kinnitatud. Milline Vedu kümne fotoga teenuse salvestamine õnnestus. Praegune töö on selle avaliku galerii ja kaartide pildilaadimine.
+## Üks järgmine tegevus
 
-## Üks järgmine käsk
-
-Peata projekti töötav dev-server. Paki `selqiro-avalikud-pildid-20261204.zip` Downloads-kausta lahti:
+Järgi `docs/continuity/LISTING_SPEED_INSTALL_20261205.et.md` ühe uue paketi käsku. Kui selle paketi raport on juba olemas, kontrolli kõigepealt täpset tulemust ja jätkuseisu.
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-avalikud-pildid-20261204/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-kuulutuste-kiiruse-parandus-20261205/uuenda.py" --publish
 ```
 
-Käsk kontrollib `/Users/taivo/selqiro` täpset lähteolekut ja kinnitatud remote’i, rakendab ainult seotud paranduse, käivitab 29 kliendi- ja 13 serverikatset, kontrollib tööüleandmist ning teeb värske build’i. Seejärel teeb kontrollitud commit’i ja push’i. Andmebaasi ega fotofaile see paigaldaja ei muuda.
+Uuendaja kontrollib Maci ja pilve tegelikku lähteolekut, lisab uue kitsa repair-lähtekoodi, teeb värske build’i, rakendab ühe SQL-tehingu, kontrollib COMMIT-i eraldi lugemisega ning teeb täpselt seotud commit/push’i. Peatumise ja ebaselge SQL-tulemuse käsitlus on samas juhises. Uut raportit, deployment’i ega ajavõitu ei loeta ettevalmistusest järeldatuks.
 
-Saada käigu lõpus `SAADA SEE FAIL:` real näidatud uus JSON-raport. Peatumisel ära käivita uuendajat omal käel uuesti; saada sama käigu raport või `PEATATUD`-rida, kui raportit ei tekkinud.
+Saada sama käivituse `SAADA SEE FAIL` real nimetatud JSON ka peatumisel. Kui raport ei valminud, saada `STOP`-rida. Algne päevik ja kõik koopiad säilivad.
 
-## Kontroll pärast uut Ready / Production versiooni
-
-Ava olemasolev [Milline Vedu kümne fotoga teenus](https://selqiro.vercel.app/v2/service/42f61136-fb98-43ac-bf10-18b151fe90cd). Kontrolli kaardipilti, pisipildiriba lõpuni kerides kõiki kümmet pisipilti, nooltega piltide vahetamist ning suurenduse avamist ja sulgemist. Kasuta tõrke korral pildi uuesti laadimise tegevust ning saada teenuse link ja kuvatõmmis.
-
-Paranduse 42 sihitud katset ja täielik build on ettevalmistuses läbitud, samad sisendräsi on uues vestluses kontrollitud. Parandatud versiooni päris brauserikatse jäi keskkonnapiiri taha, mistõttu tegelikku veebikiirust ega kõigi kümne pisipildi edu ei väideta enne selle uue versiooni kasutuskatset.
-
-Täpne juhis: `PUBLIC_MEDIA_LOADING_INSTALL_20261204.et.md`. Kontrollid ja piirid: `PUBLIC_MEDIA_LOADING_ACCEPTANCE_20261204.json` ning `../architecture/public-media-loading-20261204.md`.
-
-Eelmise faili kõik ajaloolised juhised säilivad muutmata `history/public-media-base-7a716cf-20261204/HOSTED_PORTAL.md` all. Lõpetatud koristusparanduse käsku ega varasemaid diagnostikaid ei korrata. Konto sulgemine, Uudised, reklaamid ja asukoha järgmised etapid säilivad senises tööjärjekorras.
+Kümne fotoga teenus, kõik hallatud V2 kuulutused, tööd, kontod ja sõnumid säilivad. 109 kaardistamata tavakuulutuse ID-loend on eraldi ülevaatuseks; see ei ole kustutusluba. Ligikaudne 300/60 s vahemälu ning ost/müük/rent/tasuta jäävad järgnevateks töödeks. `SERVICE_ACCESS.json` on ajalooline teenusesihtide viide, selle vana NEXT ei ole tänane käsk.

@@ -1,0 +1,62 @@
+{
+  "format": "selqiro-listing-speed-repair-acceptance-20261205-v1",
+  "prepared_on": "2026-12-05 Europe/Tallinn",
+  "scope": "Four SQL function replacements, five public avatar projection expressions; no application content, ownership, privilege or Storage writes.",
+  "source_commit": "0e1558ce003025d872554e450e2786b59164024d",
+  "source_tree": "4e738105dcf7c8684281e7268bd83b779eb079ff",
+  "source_report_sha256": "87c0e45e3f61ebe301bc09ffb8c4cf06c2e1063dde88674bffaea597ada470e9",
+  "tracked_source_count": 2790,
+  "sql_manifest_sha256": "f9e5b26eb3a766fc1e11024471a8a774df8ccc10504e10aef19dc615764ed550",
+  "before_fingerprint_sha256": "5023983daadc7781253a57743db9b9b5f640872979dcdba28f28edfd62a023d6",
+  "after_fingerprint_sha256": "a0e0e47e08dd9cf65170ac02228bf842cc78ce72c3940e36988158e27f55221a",
+  "accepted_projection": {
+    "checks": 82,
+    "rerun": false,
+    "result_sha256": "5c29ea0368f8089be0c90bf3d0c19835680c491a53b6f3a6ce209810bf386aff"
+  },
+  "new_bound_sql": {
+    "checks": 21,
+    "status": "PASS",
+    "result_sha256": "fbf7822cc4bd9afa84986d293a475737bcca8af8c43bc9cb0948a8c592b5cbb5",
+    "engine": "PostgreSQL 17.6 standalone, no listener, synthetic isolated fixtures"
+  },
+  "independent_sql_review": {
+    "status": "PASS",
+    "result_sha256": "4a5f3e73d3ebcfffcf540cb3d53fd4acccf9ab4d62076cfa74cce34ba8c8e5d5"
+  },
+  "external_package_verification": "Final runner and sealed-package checks are recorded in the accompanying kontroll.json; this document does not pre-claim their result.",
+  "inventory_review": {
+    "ordinary_total": 119,
+    "managed_v2_preserve": 10,
+    "unmapped_review_only": 109,
+    "services_out_of_scope": 17,
+    "horse_offers_out_of_scope": 6,
+    "jobs_out_of_scope": 4,
+    "delete_ready": false
+  },
+  "not_confirmed_by_preparation": [
+    "new actual Mac build",
+    "new source commit and push",
+    "database repair commit",
+    "new Vercel deployment",
+    "actual browser speed improvement",
+    "100000 concurrent users",
+    "300/60 second public cache behavior",
+    "legacy object exclusive use or deletion selection"
+  ],
+  "runtime_contract": "Fresh Mac/Git and database read -> guarded source installation and one build -> durable apply intent -> one transaction -> independent readback -> exact-scope commit/push -> separate Vercel and user-path observation.",
+  "new_runner": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS",
+    "result_sha256": "0f16829e1130a0a50f54e52e92f6b63d6fd46a511682cf0564c0f205df7470f9",
+    "scope": "Actual temporary Git, simulated database HTTP, real native SQL fixture receipts; macOS process probes/Keychain/Finder/build/cloud not executed."
+  },
+  "independent_runner_review": {
+    "status": "PASS_AFTER_THREE_RECOVERY_FIXES",
+    "result_sha256": "1cdc1e330fa3e6e233cf5fd8b250131e1a250391f21226b8e0f3db8ed7d998c8",
+    "reviewed_runtime_files": 21,
+    "entrypoint_logic_sha256": "a3268341c049423437654e6c8fd1f859b238ded0e3306fac434979a1b799b7da"
+  }
+}
