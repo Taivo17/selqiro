@@ -207,6 +207,7 @@ function toMyIdentityListingCard(
 ): MyIdentityListingCard {
   return {
     id: item.contentId,
+    terms: item.terms ?? null,
     title: item.title,
     description:
       normalizeOptionalText(

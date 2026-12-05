@@ -8508,3 +8508,12 @@ et teadaolev ettevalmistuse viga oli ainus pilveerinevus. Üksikasjalik lugemisr
 ei anna luba tundmatu funktsiooni, õiguse ega skeemi automaatseks omaksvõtuks.
 Väljastatud r1 pakett ja jooksupäevikud säilivad muutmata. Uus r2 rakendus pole
 ettevalmistuse hetkel tehtud; lähtuda tuleb selle sama jooksu raportist.
+
+
+## 05.12.2026 — üks praegune V2 leping
+
+Kasutaja on ainus testija ja lubas V1 lehe ning vanade brauseriversioonide toe kõrvale jätta. Uued tehinguliigi võimalused kasutavad üht V2 lepingut, mitte kahte paralleelset kuvamisrada. Funktsiooninime `_v1` ei käsitleta eemaldamisalusena: enne kontrollitakse praegusi V2 kasutajaid. Olemasoleva sisu, fotode, kontode või päevikute kustutusluba sellest ei tulene. Salvestatud muutumatute avaldamiskäskude ning ajalooliste sõnumikaartide terviklus säilib.
+
+Üldkuulutuse tehinguliik on hinnast ja esemekategooriast eraldi. Uus kuulutus vajab selget valikut: müük, ost, tasuta üleandmine või sobiva kategooria rent. Vana kirje teadmata liiki ei tuletata pealkirjast ega hinnast. Ost näitab eelarvet; fikseeritud rent näitab perioodi. Liigi ja hinna muutmine kasutab ühist tehingut ning mõlema versioonikontrolli.
+
+Kataloog kinnitas listings/listing_images laia avaliku SELECT-õiguse. V2 poe-rubriikide muutmisel on veel listings-otseSELECT. Selle asendamine piiratud RPC-ga ja avalike otseteede sulgemine on eraldi konkreetne turvatöö, mitte selle tehinguliigi funktsiooni tõendatud kõrvalmõju.

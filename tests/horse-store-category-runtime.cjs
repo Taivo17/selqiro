@@ -27,6 +27,7 @@ function runtime(fixture, {language = 'en', modules = {},
     if (relative === 'src/shared/i18n/V2LanguageProvider.tsx') return {useV2Language: () => ({language}),
       useV2Translation: catalog => ({language, t: (key, params) => load('lib/i18n/useTranslation.ts').getCatalogTranslation(language, catalog, key, params)})};
     if (cache.has(file)) return cache.get(file).exports;
+    if (file.endsWith('.json')) return JSON.parse(recordInput(file));
     const module = {exports: {}};cache.set(file, module);
     const output = ts.transpileModule(recordInput(file), {fileName: file, compilerOptions: {
       target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,

@@ -7,11 +7,14 @@ import { getMyRequiredPublicationPolicyStatus } from "../../../entities/publicat
 import { acceptPublicationPolicy } from "../../../entities/publication-policy/api/acceptPublicationPolicy";
 import type { PublicationPolicyStatus } from "../../../entities/publication-policy/model/types";
 import { buildOrdinaryListingInput } from "../model/ordinaryListingInput";
-import type { OrdinaryListingFieldState } from "../model/ordinaryListingFields";
+import { buildOrdinaryListingTerms, type OrdinaryListingFieldState } from "../model/ordinaryListingFields";
 import { awaitPublicationReadiness, type useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
 import { offerLocationCommand, type OfferLocationCommand, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
 import { captureListingOfferLocation } from "../../../entities/listing/model/listingOfferLocationCommand";
+import type { ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
+import { listingTransactionKindLabel, listingRentalPeriodLabel } from "../../../entities/listing/model/listingOfferTermsMessages";
+import { ordinaryListingPriceSummary } from "../model/ordinaryListingPriceSummary";
 
 type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: OrdinaryListingFieldState;
   title: string; description: string; files: readonly File[]; onNew: (requestKey: string) => void;
@@ -65,11 +68,12 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     if (submission.current || busy || !ready || c.contextError || !c.actor || !policies || !c.session.current) return;
     const epoch = c.epoch.current, session = c.session.current, actor = c.actor;
     setMessage(null);
-    let input, capturedLocation: OfferLocationCommand | undefined;
+    let input, capturedTerms: ListingOfferTerms | undefined, capturedLocation: OfferLocationCommand | undefined;
     // Keep the selected bytes from this click across policy acceptance awaits.
     const capturedFiles = files.map(file => file.slice(0, file.size, "application/octet-stream"));
     const markSubmitted = onCaptureSubmission();
     try { if (!resume) {
+      capturedTerms = buildOrdinaryListingTerms(fields);
       if (location) {
         if (location.mode !== "select" || !location.selection) throw new Error("locationSelect");
         try { capturedLocation = captureListingOfferLocation(offerLocationCommand(location)); }
@@ -116,7 +120,8 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         }
       }
       setMessage(null);
-      if (resume) await session.resume(capturedFiles); else if (input) await session.start(input, capturedFiles, markSubmitted, capturedLocation);
+      if (resume) await session.resume(capturedFiles);
+      else if (input && capturedTerms) await session.start(input, capturedFiles, capturedTerms, markSubmitted, capturedLocation);
     } catch {
       if (current()) {
         setPolicies(null); setChecked(false); setPolicyState("loading");
@@ -163,10 +168,11 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     {c.view.snapshot?.payload && c.view.phase !== "editing" ? <div className="rounded-2xl bg-neutral-50 p-4">
       <p className="text-xs text-neutral-600">{t("savedPublicationDetails")}</p>
       <p className="font-bold">{c.view.snapshot.payload.basics.title}</p>
+      <p className="text-sm">{t("savedTransactionKind", {kind: listingTransactionKindLabel(language, c.view.snapshot.terms?.transaction_kind ?? null)})}</p>
       <p className="text-sm">{[c.view.snapshot.payload.location.city, c.view.snapshot.payload.location.country].filter(Boolean).join(", ")}</p>
-      <p className="text-sm">{c.view.snapshot.payload.price.kind === "fixed"
-        ? `${c.view.snapshot.payload.price.amount} ${c.view.snapshot.payload.price.currency}`
-        : {free: t("priceFree"), negotiable: t("priceByAgreement"), unspecified: t("priceNotSpecified")}[c.view.snapshot.payload.price.kind]}</p>
+      <p className="text-sm">{ordinaryListingPriceSummary(c.view.snapshot.payload.price, c.view.snapshot.terms, language)}</p>
+      {c.view.snapshot.terms?.rental_period ? <p className="text-sm">{t("savedRentalPeriod", {
+        period: listingRentalPeriodLabel(language, c.view.snapshot.terms.rental_period)})}</p> : null}
       <p className="text-sm">{t("imageCount", { count: c.view.snapshot.slots.length })}</p>
     </div> : null}
     {!terminal && policies ? <div className="space-y-3">

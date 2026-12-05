@@ -1,3 +1,5 @@
+import { listingOfferTermsProblem, readListingOfferTerms, type ListingOfferTerms } from "./listingOfferTerms";
+
 export type ListingEditActor = Readonly<{ userId: string; identityId: string }>;
 export type ListingEditKey = ListingEditActor & Readonly<{ listingId: string }>;
 export type ListingRawBasics = Readonly<{ title: string | null; description: string | null; condition: string | null }>;
@@ -7,8 +9,9 @@ export type ListingEditPrice = Readonly<{ version: 1; revision: string }> & (
   | Readonly<{ kind: "free" | "negotiable" | "unspecified"; amount: null; currency: null; legacy_text: null }>
 );
 export type ListingEditSnapshot = Readonly<{
-  schema_version: 1; content_type: "listing"; listing_id: string; identity_id: string;
+  schema_version: 2; content_type: "listing"; listing_id: string; identity_id: string;
   basics: ListingRawBasics; price: ListingEditPrice;
+  terms: ListingOfferTerms | null; terms_revision: string; category_path: readonly string[];
 }>;
 export type ListingEditProblem = "invalid" | "context" | "conflict" | "forbidden" | "unavailable" | "unknown";
 const messages: Record<ListingEditProblem, string> = {
@@ -69,17 +72,28 @@ function parseEditPrice(value: unknown): ListingEditPrice {
 }
 export function parseListingEditSnapshot(value: unknown, key: ListingEditKey): ListingEditSnapshot {
   validateListingEditKey(key);
-  const r = editRecord(value, ["schema_version", "content_type", "listing_id", "identity_id", "basics", "price"]);
-  editEnsure(r.schema_version === 1 && r.content_type === "listing" && r.listing_id === key.listingId
+  const r = editRecord(value, ["schema_version", "content_type", "listing_id", "identity_id", "basics", "price", "terms", "terms_revision", "category_path"]);
+  editEnsure(r.schema_version === 2 && r.content_type === "listing" && r.listing_id === key.listingId
     && r.identity_id === key.identityId);
   const b = editRecord(r.basics, ["title", "description", "condition"]);
   const basics = Object.freeze({ title: rawText(b.title), description: rawText(b.description), condition: rawText(b.condition) });
-  return Object.freeze({ schema_version: 1, content_type: "listing", listing_id: key.listingId,
-    identity_id: key.identityId, basics, price: parseEditPrice(r.price) });
+  let terms: ListingOfferTerms | null;
+  try { terms = readListingOfferTerms(r.terms); }
+  catch { throw new ListingEditError("unknown", "edit.responseInvalid"); }
+  const termsRevision = editRevision(r.terms_revision);
+  editEnsure((terms === null) === (termsRevision === "0"));
+  // Historical records may have no known category. A later rent choice must pass
+  // the current category policy; reading unrelated editable fields remains possible.
+  editEnsure(Array.isArray(r.category_path) && r.category_path.length <= 3
+    && r.category_path.every(part => typeof part === "string" && part.length > 0 && part.length <= 160));
+  const categoryPath = Object.freeze([...r.category_path]) as readonly string[], price = parseEditPrice(r.price);
+  editEnsure(listingOfferTermsProblem(terms, price.kind, categoryPath, true) === null);
+  return Object.freeze({ schema_version: 2, content_type: "listing", listing_id: key.listingId,
+    identity_id: key.identityId, basics, price, terms, terms_revision: termsRevision, category_path: categoryPath });
 }
 export function parseListingEditRead(value: unknown, key: ListingEditKey): ListingEditSnapshot {
   const r = editRecord(value, ["schema_version", "actor_id", "snapshot"]);
-  editEnsure(r.schema_version === 1 && r.actor_id === key.userId);
+  editEnsure(r.schema_version === 2 && r.actor_id === key.userId);
   return parseListingEditSnapshot(r.snapshot, key);
 }
 /** Only explicit server errors establish rejection. Unknown transport/protocol errors do not prove rollback. */
@@ -87,10 +101,11 @@ export function classifyListingEditError(error: unknown): ListingEditError {
   if (error instanceof ListingEditError) return error;
   if (error && typeof error === "object") {
     const r = error as Record<string, unknown>;
-    if (r.code === "40001" && (r.message === "listing_basics_conflict" || r.message === "listing_price_conflict")) return new ListingEditError("conflict");
+    if (r.code === "40001" && ["listing_basics_conflict", "listing_price_conflict", "listing_terms_conflict"].includes(String(r.message))) return new ListingEditError("conflict");
     if (r.code === "42501") return new ListingEditError("forbidden");
     if (r.code === "22023" || r.code === "22P05") return new ListingEditError("invalid");
     if (r.code === "PGRST202" || r.code === "42883") return new ListingEditError("unavailable");
   }
   return new ListingEditError("unknown");
 }
+

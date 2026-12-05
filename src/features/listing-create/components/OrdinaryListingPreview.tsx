@@ -2,7 +2,7 @@
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { listingCreateMessages, translateListingCreateMessage } from "../model/listingCreateMessages";
 import { buildOrdinaryListingInput } from "../model/ordinaryListingInput";
-import type { OrdinaryListingFieldState } from "../model/ordinaryListingFields";
+import { buildOrdinaryListingTerms, type OrdinaryListingFieldState } from "../model/ordinaryListingFields";
 
 type Props = { value: OrdinaryListingFieldState; title: string; description: string };
 export default function OrdinaryListingPreview({ value, title, description }: Props) {
@@ -10,7 +10,7 @@ export default function OrdinaryListingPreview({ value, title, description }: Pr
 
   let message = "inputValid";
   let valid = true;
-  try { buildOrdinaryListingInput(value, title, description); }
+  try { buildOrdinaryListingTerms(value); buildOrdinaryListingInput(value, title, description); }
   catch (error) { valid = false; message = error instanceof Error ? error.message : "completeDetails"; }
   return (
     <section className="rounded-[30px] border border-neutral-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="ordinary-publication-title">

@@ -3209,3 +3209,34 @@ ei alustata. Täpne jätkamisjuhis on CURRENT_STATE.json-ist genereeritud.
 - Kolm kandidaatfunktsiooni ja sihtide enne/pärast kataloogid on r1-ga identsed. R2 lisab verify detailse diagnostika, säilitades range värske lähteoleku, ühe SQL-katse, sõltumatu COMMIT-i lugemise ja 128 KiB transpordipiiri. Vana koondraport ei tõenda, et muid pilveerinevusi pole.
 - Läbitud on 19 uut päris PostgreSQL-i juhtumit ning 19 uut käivitaja kontrolli. Varasemad 198 käitumisjuhtu ja 12/41 käivitajajuhud on taaskasutatud tõend, mitte uued jooksud. Uus ettevalmistus ei kasutanud kasutaja pilve/andmeid, Maci ega Storage’it.
 - Uus r2 pakett on ette valmistatud. Tegelik rakendamine, build, SQL readback, uus commit/push ja Vercel ootavad sama r2 jooksu tõendit. R1 väljastatud pakett ja raportid on muutmata; vana käsku ei korrata.
+
+
+<!-- SELQIRO_PUBLIC_MEDIA_ACCOUNT_FENCE_R2_ACCEPTED_20261205 -->
+## 05.12.2026 — e8235d6 konto-pildi parandus vastu võetud
+
+- Tegelik r2 raport lõpetas kell 18:03:27.039 Tallinn. Üks SQL-apply ning eraldi readback kinnitasid kolme funktsiooni täpse lõppoleku; 18 muutmata sõltuvust ja kõik 16 tingimust vastasid enne/pärast.
+- Raportis handoff/build passed, commit/push verified. Täpne uus puu 7d10a381ad18431f71f52c101308ba95004f9df7 sisaldab 2836 faili; 19 lubatud muudatust, ainus vanem 3631bab. Eraldi GitHubi lugemine kinnitas sama commit’i ja main’i.
+- Verceli kasutaja kuvatõmmis näitab e8235d6 Ready / Production; Verceli GitHubi staatus on success. Kasutaja kinnitas kiiret kümne pildiga esimest ringi ja kohest kordusringi. See ei ole mõõdetud koormus- ega CDN-aegumiskatse.
+- Vastuvõtus ei korratud paigaldajat, build’i, teste, SQL-i ega pilveandmete kirjutusi. Build’i toorlogi pole saadetud raportis; selle maht, räsi, edukas protsess ja parseritõend on säilinud.
+- Kontode, kuulutuste, fotode, sõnumite ja päevikute kustutamist ei tehtud. CDN 300 s ning lihtne kontomudel säilivad. Suure samaaegse koormuse, konto sulgemise ja V1 otse-URL-i piirid jäävad alles.
+- See vastuvõtudokument on väliselt ette valmistatud järgmise sisulise sammu juurde; seda ei loeta eraldi Maci või Git-commit’i muudatuseks.
+
+
+## 2026-12-05 — üldkuulutuse tehinguliigi audit ja lugemispakett
+
+Kasutaja kinnitas järgmise sisulise töö: müük, ost, tasuta üleandmine ja sobivate kategooriate rent. Audit tehti e8235d6 täieliku räsikontrollitud lähtekoopia põhjal. Valitud on kategooriast eraldi liik, muutumatu lisand salvestuskatsele, hinna/liigi/ajaühiku ühine salvestus ning serveris enne lehekülje valikut rakenduv filter. Kuus lugemisala ja anonüümne jagamisadapter on kaardistatud. Vana teadmata liiki, hobuseid ja täpset rahamudelit säilitatakse.
+
+Koostatud on uus piiratud ainult lugemise kataloogipakett selqiro-kuulutuse-tehinguliigi-eelkontroll-20261205. Selle 25 töövoo offline-kontrolli läbisid; SQL-i, parseri ja pakendi eraldi kontrolltõendid kuuluvad väljastatud materjali. Maci uut käivitust ega pilve lugemist pole veel tehtud. Rakenduskood, feature-SQL, build ja deployment on tegemata. Järgmine samm on selle jooksu täpne JSON-raport. Käesolevad dokumendid on väliselt ette valmistatud, mitte Macis/Gitis rakendatud.
+
+
+## 05.12.2026 — tehinguliigi eelkontroll vastu võetud; V2 teostus
+
+Kasutaja saadetud 19:14:56 Tallinna eelkontroll lõpetas terviklikult; raport SHA-256 ee3c366f07b3dd3cd6f7e03c7e1414896342af98778840b193d2a85a2f50fad7. 65 funktsiooni toorkeha vastas kinnitatud e8235d6 lähtefailile. See jooks ei muutnud andmeid ega lähtekoodi. Kordusdiagnostikat ei nõutud.
+
+Kasutaja loobus V1 lehe toe nõudest. Ette valmistatud üks praegune V2 tehinguliigi leping: loomine/jätk, muutmise terms+price CAS, serveris filtreeritud otsing, detail/profiil/Minu ala ja uute sõnumikaartide hinnasõnastus. Vanu liike, avaldamise sisu, päevikuid ega sõnumikaarte automaatselt ei teisendata. Rent kasutab üht kategooriapoliitika JSON-allikat ja SQL-i kontrollitud koopiat. Täielik build läbis; sihitud/native kontrolli täpsed tulemused on paketi tõendites. Maci rakendus, SQL commit/readback, Git push, Vercel ja päris kasutustee on veel kinnitamata.
+
+Laia listings/listing_images SELECT-õiguse kõrvaldamine jääb järgmiseks õiguste tööks pärast V2 poe-rubriigi otsepäringu asendamist. Sellest paketist ei tehta 100 000 samaaegse kasutaja valmisoleku järeldust. Brauser puudus; komponendi renderdus ei ole päris veebikatse.
+
+Paigaldaja sõltumatu lõppülevaatus: 29 piiritletud kontrolli läbisid. Jätkamise
+koondoleku viga parandati; läbitud teste ega nende tõendeid ei korrata. Need
+on ettevalmistuse kontrollid, mitte uus Maci või pilve rakendustõend.

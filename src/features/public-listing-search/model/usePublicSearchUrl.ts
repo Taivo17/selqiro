@@ -4,7 +4,7 @@ import { uiMessage } from "../../../../lib/i18n/interfaceMessage";
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { parsePublicSearch, publicSearchError, publicSearchUrl,
+import { parsePublicSearch, publicSearchError, publicSearchUrl, changePublicSearch,
   type PublicSearchInput, type PublicSearchFields }
   from "../../../entities/listing/model/publicSearch";
 import { clearListingReturnContext } from "../../listing-navigation/model/listingReturnContext";
@@ -59,7 +59,7 @@ export function usePublicSearchUrl() {
     }
   }
   function change(fields: Partial<PublicSearchFields>) {
-    replace({...current.current, ...fields, offset: 0});
+    replace(changePublicSearch(current.current, fields));
   }
   return {...state, change, replace,
     goToOffset: (offset: number) => replace({...current.current, offset})};

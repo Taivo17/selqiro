@@ -8,6 +8,7 @@ import { useV2Translation } from "@/src/shared/i18n/V2LanguageProvider";
 import { accountUiMessages } from "@/lib/i18n/catalogs/accountUi";
 
 
+import { listingClosedLabel, listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
 import ListingPrice from "../../../entities/listing/ui/ListingPrice";
 import Link from "next/link";
 import type { ListingStatus } from "../../../entities/listing/api/updateListingStatus";
@@ -24,7 +25,8 @@ type Props = { listing: MyAreaListingMarketplaceItemRow; now: number; busy: bool
 export default function MyAreaListingRow({ listing, now, busy, disabled, activeIdentityId, ownerActor, onRenew, onStatus }: Props) {
   const { language: uiLanguage, t } = useV2Translation(accountUiMessages);
 
-  const activity = getListingActivity(listing.status, listing.activeUntil, now, uiLanguage);
+  const storedActivity = getListingActivity(listing.status, listing.activeUntil, now, uiLanguage);
+  const activity = listing.status === "sold" ? {...storedActivity, label: listingClosedLabel(listing.terms, uiLanguage)} : storedActivity;
   const canRenew = activity.canRenew && listing.identityId === activeIdentityId && isRenewableListingId(listing.id);
   const managed = v2IntegrationEnabled() && !!managedListingMedia(listing.imageUrl);
   const imageClass = "h-16 w-24 shrink-0 rounded-2xl object-cover object-[center_42%] sm:w-28";
@@ -40,6 +42,7 @@ export default function MyAreaListingRow({ listing, now, busy, disabled, activeI
           </Link>}
         <Link href={href} className="min-w-0 flex-1 rounded-xl hover:bg-neutral-50">
           <h3 className="truncate text-base font-black">{listing.title}</h3>
+          {listing.terms ? <p className="mt-1 text-xs font-bold text-amber-800">{listingTransactionKindLabel(listing.terms.transaction_kind, uiLanguage)}</p> : null}
           <p className="mt-1 truncate text-sm text-neutral-500">{listing.category ? getCategoryLabel(listing.category, listing.category, uiLanguage) : t("no_category")} · {listing.locationLabel || t("location_unspecified")}</p>
           <p className="mt-1 text-xs font-semibold text-neutral-600">{activity.label}</p>
           {activity.deadlineLabel ? <p className="mt-1 text-xs text-neutral-500">{activity.deadlineLabel}</p> : null}
@@ -48,10 +51,10 @@ export default function MyAreaListingRow({ listing, now, busy, disabled, activeI
       </div>
       <div className="flex min-w-0 items-center justify-between gap-3 md:block md:text-right">
         <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 md:hidden">{t("price")}</span>
-        <ListingPrice price={listing} labelClassName="text-base" />
+        <ListingPrice price={listing} terms={listing.terms} labelClassName="text-base" />
       </div>
       <OwnerListingActions itemKey={listing.key} title={listing.title} status={listing.status} activity={activity}
-        canRenew={canRenew} disabled={disabled} busy={busy} editHref={listing.editHref} onRenew={onRenew} onStatus={onStatus} />
+        closedLabel={listingClosedLabel(listing.terms, uiLanguage)} canRenew={canRenew} disabled={disabled} busy={busy} editHref={listing.editHref} onRenew={onRenew} onStatus={onStatus} />
     </div>
   );
 }

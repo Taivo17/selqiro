@@ -17,6 +17,11 @@ import ManagedListingPhotoAdd from "./ManagedListingPhotoAdd";
 import RetiredListingImageCleanup from "./RetiredListingImageCleanup";
 import ManagedListingStoreCategoryCard from "./ManagedListingStoreCategoryCard";
 import ManagedListingDetailsCard from "./ManagedListingDetailsCard";
+import ListingOfferTermsFields from "../../../entities/listing/ui/ListingOfferTermsFields";
+import ListingPrice from "../../../entities/listing/ui/ListingPrice";
+import {listingTransactionKindLabel} from "../../../entities/listing/model/listingOfferTermsMessages";
+import {selectListingEditTransactionKind} from "../model/listingEditDraft";
+import {listingEditPriceDisplay} from "../model/listingEditPresentation";
 
 function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; listingId: string; blocked: boolean}) {
   const { language, t } = useV2Translation(listingEditMessages);
@@ -38,6 +43,7 @@ function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; list
   if (!state || !session) return <p role="status">{t("loadingListing")}</p>;
   const draft = state.draft, price = draft?.price;
   if (!draft || !price) return <p role="status">{state.message ? translateListingEditMessage(language, state.message) : t("loadingListing")}</p>;
+  const wanted = draft.transactionKind === "wanted";
   const className = "mt-2 w-full rounded-xl border border-neutral-300 p-3 font-normal";
   return <section className="space-y-5 rounded-[30px] border bg-white p-6" aria-label={t("listingDetails")}>
     <h2 className="text-2xl font-black">{t("editListing")}</h2>
@@ -46,18 +52,25 @@ function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; list
         onChange={e => session.change({...draft, title: e.target.value})} /></label>
       <label className="block font-bold">{t("description")}<textarea className={className} value={draft.description} maxLength={5000} rows={7}
         onChange={e => session.change({...draft, description: e.target.value})} /></label>
-      <label className="block font-bold">{t("condition")}<select className={className} value={draft.condition ?? ""}
+      <label className="block font-bold">{t(wanted ? "wantedCondition" : "condition")}<select className={className} value={draft.condition ?? ""}
         onChange={e => session.change({...draft, condition: e.target.value})}>
         <option value="">{t("selectCondition")}</option><option value="new">{t("new")}</option><option value="used">{t("used")}</option><option value="damaged">{t("damaged")}</option>
       </select></label>
-      <label className="block font-bold">{t("priceKind")}<select className={className} value={price.kind ?? "legacy"}
+      <ListingOfferTermsFields kind={draft.transactionKind} rentalPeriod={draft.rentalPeriod} priceKind={price.kind}
+        categoryPath={state.snapshot?.category_path ?? []} allowUnknown={state.snapshot?.terms === null}
+        onKindChange={kind => session.change(selectListingEditTransactionKind(draft, kind))}
+        onRentalPeriodChange={rentalPeriod => session.change({...draft, rentalPeriod})} />
+      <label className="block font-bold">{t(wanted ? "budgetType" : "priceKind")}<select className={className} value={price.kind ?? "legacy"}
         onChange={e => session.change({...draft, price: selectListingPriceKind(price, e.target.value as ListingPriceKind)})}>
         {price.kind === null ? <option value="legacy">{t("legacyPrice")}</option> : null}
-        <option value="fixed">{t("fixedPrice")}</option><option value="free">{t("free")}</option><option value="negotiable">{t("negotiable")}</option><option value="unspecified">{t("noPrice")}</option>
+        <option value="fixed" disabled={draft.transactionKind === "free_transfer"}>{t(wanted ? "budgetFixed" : "fixedPrice")}</option>
+        <option value="free" disabled={draft.transactionKind !== "" && draft.transactionKind !== "free_transfer"}>{t("free")}</option>
+        <option value="negotiable" disabled={draft.transactionKind === "free_transfer"}>{t(wanted ? "budgetNegotiable" : "negotiable")}</option>
+        <option value="unspecified" disabled={draft.transactionKind === "free_transfer"}>{t(wanted ? "budgetUnspecified" : "noPrice")}</option>
       </select></label>
       {price.kind === null ? <p>{price.legacyText}</p> : null}
       {price.kind === "fixed" ? <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block font-bold">{t("amount")}<input type="text" inputMode="decimal" className={className} value={price.amountInput} maxLength={64}
+        <label className="block font-bold">{t(wanted ? "budgetAmount" : "amount")}<input type="text" inputMode="decimal" className={className} value={price.amountInput} maxLength={64}
           onChange={e => session.change({...draft, price: {...price, amountInput: e.target.value}})} /></label>
         <label className="block font-bold">{t("currency")}<select className={className} value={price.currencyInput}
           onChange={e => session.change({...draft, price: {...price, currencyInput: e.target.value}})}>
@@ -73,7 +86,8 @@ function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; list
     {state.reviewed ? <div className="space-y-2 rounded-2xl bg-neutral-50 p-4">
       <p className="font-bold">{t("savedVersion", { title: state.reviewed.basics.title ?? "" })}</p>
       <p className="whitespace-pre-wrap">{state.reviewed.basics.description}</p>
-      <p>{state.reviewed.price.kind === "fixed" ? `${state.reviewed.price.amount} ${state.reviewed.price.currency}` : state.reviewed.price.kind === null ? state.reviewed.price.legacy_text : {free: t("free"), negotiable: t("negotiable"), unspecified: t("priceUnspecified")}[state.reviewed.price.kind]}</p>
+      <p>{listingTransactionKindLabel(language, state.reviewed.terms?.transaction_kind ?? null)}</p>
+      <ListingPrice price={listingEditPriceDisplay(state.reviewed.price)} terms={state.reviewed.terms} labelClassName="text-base" />
       <button type="button" disabled={blocked} className="font-bold underline" onClick={() => { if (!blocked) session.useReviewed(true); }}>{t("replaceWithSaved")}</button>
     </div> : null}
   </section>;

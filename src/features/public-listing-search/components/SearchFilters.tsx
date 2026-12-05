@@ -6,6 +6,10 @@ import { useV2Translation } from "@/src/shared/i18n/V2LanguageProvider";
 import { publicUiMessages } from "@/lib/i18n/catalogs/publicUi";
 
 
+import { listingOfferTermsMessages } from "../../../entities/listing/model/listingOfferTermsMessages";
+import { LISTING_TRANSACTION_KINDS, type ListingTransactionKind } from "../../../entities/listing/model/listingOfferTerms";
+import { listingOfferMessages, listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
+import { getCatalogTranslation } from "../../../../lib/i18n/useTranslation";
 import { useEffect, useRef } from "react";
 import { SEARCH_CATEGORIES, SEARCH_CONDITIONS, searchCategoryChildren, searchCategoryLabel, searchConditionLabel,
   type PublicSearchInput, type PublicSearchFields, type SearchCondition, type SearchCategory }
@@ -63,6 +67,14 @@ export default function SearchFilters({input, onChange, onClose, onClear}: Props
             value={input.subcategory} nodes={children} onChange={subcategory => onChange({subcategory, detailCategory: ""})} /> : null}
           {input.subcategory && details.length ? <CategorySelect label={t("detailed_category")} all={t("all_in_this_subcategory")}
             value={input.detailCategory} nodes={details} onChange={detailCategory => onChange({detailCategory})} /> : null}
+          {input.category !== "horses" ? <label className="block text-sm font-bold">
+            {getCatalogTranslation(uiLanguage, listingOfferTermsMessages, "heading")}
+            <select className={control} value={input.transactionKind}
+              onChange={e => onChange({transactionKind: e.target.value as ListingTransactionKind | ""})}>
+              <option value="">{getCatalogTranslation(uiLanguage, listingOfferMessages, "all_transaction_kinds")}</option>
+              {LISTING_TRANSACTION_KINDS.map(kind => <option key={kind} value={kind}>{listingTransactionKindLabel(kind, uiLanguage)}</option>)}
+            </select>
+          </label> : null}
           <label className="block text-sm font-bold">{t("condition")} <select className={control} value={input.condition} onChange={e => onChange({condition: e.target.value as SearchCondition})}>
               <option value="">{t("all_conditions")}</option>
               {SEARCH_CONDITIONS.map(n => <option key={n.value} value={n.value}>{searchConditionLabel(n.value, uiLanguage)}</option>)}

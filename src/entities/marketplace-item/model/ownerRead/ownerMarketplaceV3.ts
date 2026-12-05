@@ -1,4 +1,6 @@
 /** Existing owner list contract, used by the isolated integration. Never an edit payload. */
+import type { ListingOfferTerms } from "../../../listing/model/listingOfferTerms";
+import { readPublicListingTerms } from "../../../listing/model/publicRead/offerTermsRead";
 import { ownerImageUrl } from "../ownerMediaUrl";
 import { ensure, record, text, listingId } from "../../../listing/model/publicRead/priceRead";
 import { parseOwnerMoney, uuid, type OwnerMoney } from "./ownerMoney";
@@ -30,16 +32,16 @@ export type OwnerReadItem = {
   image_url: string | null; category: string | null; subcategory: string | null; condition: string | null;
   city: string | null; region: string | null; location_label: string | null;
   active_until: string | null; published_at: string | null; created_at: string; sort_at: string;
-  money: OwnerMoney;
+  money: OwnerMoney; terms: ListingOfferTerms | null;
 };
 export type OwnerReadPage = {
-  schema_version: 3; actor_id: string; identity_id: string;
+  schema_version: 4; actor_id: string; identity_id: string;
   result_limit: number; result_offset: number; has_more: boolean;
   next_offset: number | null; window_limit_reached: boolean; items: OwnerReadItem[];
 };
 const ITEM_FIELDS = ["content_type","content_id","identity_id","source_status","lifecycle_status","content_variant",
   "title","title_truncated","description_excerpt","description_truncated","image_url","category","subcategory","condition",
-  "city","region","location_label","active_until","published_at","created_at","sort_at","money"];
+  "city","region","location_label","active_until","published_at","created_at","sort_at","money","terms"];
 function date(value: unknown, nullable: boolean): string | null {
   if (nullable && value === null) return null;
   ensure(typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)));
@@ -70,16 +72,19 @@ function parseItem(value: unknown, identity: string): OwnerReadItem {
   const city = text(r.city), region = text(r.region), location = text(r.location_label);
   if (type === "horse_offer") ensure(category === null && subcategory === null && condition === null);
   if (variant === "wanted") ensure(city === null && region === null && location === null);
+  const money = parseOwnerMoney(r.money,type,variant);
+  const terms = money.role === "listing_price" ? readPublicListingTerms(r.terms, money.value) : null;
+  if (type !== "listing") ensure(r.terms === null);
   return { content_type: type, content_id: id, identity_id: identity, source_status: status, lifecycle_status: lifecycle,
     content_variant: variant, title: excerpt(r.title,r.title_truncated), title_truncated: r.title_truncated as boolean,
     description_excerpt: excerpt(r.description_excerpt,r.description_truncated), description_truncated: r.description_truncated as boolean,
     image_url: image(r.image_url, type), category, subcategory, condition, city, region, location_label: location,
     active_until: date(r.active_until,true), published_at: date(r.published_at,true), created_at: date(r.created_at,false) as string,
-    sort_at: date(r.sort_at,false) as string, money: parseOwnerMoney(r.money,type,variant) };
+    sort_at: date(r.sort_at,false) as string, money, terms };
 }
 export function parseOwnerReadPage(value: unknown, context: OwnerReadContext, request: OwnerReadRequest): OwnerReadPage {
   const r = record(value,["schema_version","actor_id","identity_id","result_limit","result_offset","has_more","next_offset","window_limit_reached","items"]);
-  ensure(r.schema_version === 3 && uuid(r.actor_id) === uuid(context.actorId) && uuid(r.identity_id) === uuid(context.identityId));
+  ensure(r.schema_version === 4 && uuid(r.actor_id) === uuid(context.actorId) && uuid(r.identity_id) === uuid(context.identityId));
   const normalized = ownerReadRequest(context,{limit:request.p_result_limit,offset:request.p_result_offset,
     status:request.p_status_filter,search:request.p_search_query,storeCategoryId:request.p_store_category_filter});
   ensure(request.p_expected_identity_id === context.identityId && r.result_limit === normalized.p_result_limit && r.result_offset === normalized.p_result_offset);
@@ -90,7 +95,7 @@ export function parseOwnerReadPage(value: unknown, context: OwnerReadContext, re
   ensure(r.window_limit_reached === capped && r.next_offset === (r.has_more && !capped ? next : null));
   const items = (r.items as unknown[]).map(v => parseItem(v,context.identityId));
   ensure(new Set(items.map(v => v.content_type+":"+v.content_id)).size === items.length);
-  return { schema_version:3, actor_id:context.actorId, identity_id:context.identityId,
+  return { schema_version:4, actor_id:context.actorId, identity_id:context.identityId,
     result_limit:normalized.p_result_limit,result_offset:normalized.p_result_offset,has_more:r.has_more,
     next_offset:r.next_offset as number | null,window_limit_reached:capped,items };
 }

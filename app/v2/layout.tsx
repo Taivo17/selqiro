@@ -15,7 +15,7 @@ export default async function V2Layout({children}: {children: ReactNode}) {
   let capability: HostedPreviewCapability | null = null;
   if (config) {
     try { capability = await hostedPreviewCapability(config); }
-    catch { /* Preserve the existing read surface while this release is closed. */ }
+    catch { /* Readiness failure leaves the current portal closed until reload. */ }
   }
-  return <V2LanguageProvider><HostedPreviewGate key={capability?.instanceId ?? "existing"} capability={capability}>{children}</HostedPreviewGate></V2LanguageProvider>;
+  return <V2LanguageProvider><HostedPreviewGate key={capability?.instanceId ?? "unavailable"} capability={capability}>{children}</HostedPreviewGate></V2LanguageProvider>;
 }

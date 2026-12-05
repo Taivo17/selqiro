@@ -15,7 +15,7 @@ export default function PublicProfileHorsesSection({ identityId }: { identityId:
  const offset = request.identityId === identityId ? request.offset : 0;
  useEffect(() => { const c = new AbortController();
   void (async () => { try {
-   const { data, error } = await supabaseBrowserClient.rpc("search_public_marketplace_v1", {
+   const { data, error } = await supabaseBrowserClient.rpc("search_public_marketplace_v2", {
     p_category: "horses", p_identity_id: identityId, p_result_limit: 24, p_result_offset: offset,
    }).abortSignal(c.signal);
    if (error) throw error;

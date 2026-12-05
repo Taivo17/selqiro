@@ -1,5 +1,4 @@
-import { bindPrepareListingPublicationCommand } from "../attempts/prepareInput";
-import { prepareListingWithLocationArgs, listingLocationExpired, listingLocationProofExpired,
+import { listingLocationExpired, listingLocationProofExpired,
   listingLocationSqlExpired } from "../attempts/prepareWithLocation";
 import { createFinalListingService } from "../final/finalizeListing";
 import { isId, receipt, type FinalReceipt } from "../final/finalContract";
@@ -14,12 +13,13 @@ import { hasCommittedPhotoAppend,
   type AfterPublicationResponse } from "./completePublishedSource";
 import { createAccountUploadCompletion } from "./completeAccountUpload";
 import { listingDetailsActions, prepareListingDetailsArgs, listingDetailsPreparationError } from "./listingDetailsContract";
+import { prepareListingWithTermsArgs, listingOwnerTermsKeys } from "./listingOfferTermsContract";
 
 const ownerActions = {
   ...photoAdditionActions,
   ...listingDetailsActions,
   "owner-edit-read": {name: "get_my_listing_edit_v1", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_actor_id"]},
-  "owner-edit-save": {name: "save_my_listing_edit_v1", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_actor_id", "p_expected_basics", "p_basics"]},
+  "owner-edit-save": {name: "save_my_listing_edit_with_terms_v1", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_actor_id", "p_expected_basics", "p_basics"]},
   "owner-set-status": {name: "set_my_managed_listing_status_v2", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_user_id", "p_expected_status", "p_status"]},
   "owner-renew": {name: "renew_my_managed_listing_activity_v2", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_user_id", "p_expected_active_until"]},
   "owner-cleanup-status": {name: "get_my_listing_cleanup_summary_v1", keys: ["p_expected_identity_id", "p_expected_user_id"]},
@@ -28,7 +28,7 @@ const ownerActions = {
   "owner-images-primary": {name: "set_my_managed_listing_primary_image_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id", "p_expected_revision", "p_ordinal"]},
   "owner-images-remove": {name: "remove_my_managed_listing_image_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id", "p_expected_revision", "p_ordinal"]},
 } as const;
-const actions = new Set(["prepare", "prepare-with-location", "status", "cancel", "image-prepare", "image-verify", "publish", "remove", "cleanup", "owner-status", ...Object.keys(ownerActions)]);
+const actions = new Set(["prepare-with-terms", "status", "cancel", "image-prepare", "image-verify", "publish", "remove", "cleanup", "owner-status", ...Object.keys(ownerActions)]);
 const response = (value: unknown, status = 200) => Response.json(value, {status,
   headers: {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}});
 async function readBody(req: Request) {
@@ -53,7 +53,7 @@ function actorArgs(v: Record<string, unknown>, last: "requestKey" | "listingId")
 }
 function ownerContract(action: keyof typeof ownerActions, input: Record<string, unknown>) {
   const definition = ownerActions[action], keys: string[] = [...definition.keys];
-  if (action === "owner-edit-save" && Object.hasOwn(input, "p_price_change")) keys.push("p_price_change", "p_expected_price_revision");
+  if (action === "owner-edit-save") keys.push(...listingOwnerTermsKeys(input));
   try { uploadRecord(input, keys); } catch { throw new Error("input"); }
   if (!isUploadUuid(input.p_expected_identity_id)
     || !isUploadUuid(input[action.startsWith("owner-edit-") ? "p_expected_actor_id" : "p_expected_user_id"])
@@ -73,7 +73,7 @@ function ownerContractError(value: unknown): {code: string; message: string} | n
   const r = value as Record<string, unknown>;
   // Preserve only known CAS/authorization classes, never raw server details.
   if (isPublicationCapacityError(r)) return {code: r.code, message: r.message};
-  if (r.code === "40001" && ["listing_basics_conflict", "listing_price_conflict", "listing_activity_conflict", "listing_status_conflict", "listing_images_conflict", "listing_details_conflict"].includes(String(r.message)))
+  if (r.code === "40001" && ["listing_basics_conflict", "listing_price_conflict", "listing_terms_conflict", "listing_activity_conflict", "listing_status_conflict", "listing_images_conflict", "listing_details_conflict"].includes(String(r.message)))
     return {code: "40001", message: String(r.message)};
   if (r.code === "42501") return {code: "42501", message: "listing_activity_identity_required"};
   if (r.code === "22023" || r.code === "22P05") return {code: "22023", message: "listing_activity_deadline_invalid"};
@@ -182,10 +182,9 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         if ([400,404,409,422].includes(r.status)) throw new Error("refused");
         if (r.status !== 200) throw new Error("outcome_unknown"); return r.json;
       };
-      if (action === "prepare" || action === "prepare-with-location") {
-        const args = action === "prepare" ? bindPrepareListingPublicationCommand(input as Parameters<typeof bindPrepareListingPublicationCommand>[0])
-          : await prepareListingWithLocationArgs(c, token, input, request.signal, fetcher);
-        const name = action === "prepare" ? "prepare_my_listing_publication_v1" : "prepare_my_listing_publication_with_location_v1";
+      if (action === "prepare-with-terms") {
+        const args = await prepareListingWithTermsArgs(c, token, input, request.signal, fetcher);
+        const name = "prepare_my_listing_publication_with_terms_v1";
         const callPrepare = () => privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/" + name,
           { method: "POST", headers, body: JSON.stringify(args) }, { signal: request.signal, responseBytes: 65536,
             readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
@@ -198,7 +197,7 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
             expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) prepared = await callPrepare();
         }
         if (prepared.status === 200) return response(prepared.json);
-        if (action === "prepare-with-location" && listingLocationSqlExpired(prepared.json))
+        if (listingLocationSqlExpired(prepared.json))
           return response(listingLocationExpired, 409);
         if (isPublicationCapacityError(prepared.json))
           return response({ error: "owner_contract", code: prepared.json.code, message: prepared.json.message }, 409);
@@ -207,7 +206,7 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         throw new Error("outcome_unknown");
       }
       if (action === "status" || action === "cancel") {
-        const result = await rpc(action === "status" ? "get_my_listing_publication_journey_v2" : "cancel_my_listing_publication_journey_v2", actorArgs(input, "requestKey"));
+        const result = await rpc(action === "status" ? "get_my_listing_publication_journey_with_terms_v1" : "cancel_my_listing_publication_journey_with_terms_v1", actorArgs(input, "requestKey"));
         if (action === "cancel") {
           const state = uploadRecord(result);
           if (state.intent_closed === true && state.snapshot) {
@@ -245,7 +244,7 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         const known = listingDetailsPreparationError(error);
         if (known) return reply({error: "owner_contract", ...known}, known.code === "42501" ? 403 : 409);
       }
-      if (action === "prepare-with-location" && listingLocationProofExpired(error)) return reply(listingLocationExpired, 409);
+      if (action === "prepare-with-terms" && listingLocationProofExpired(error)) return reply(listingLocationExpired, 409);
       const code = error && typeof error === "object" && "code" in error ? String(error.code)
         : error instanceof Error ? error.message : "outcome_unknown";
       if (code === "integration_unverified") return reply({error: "integration_unverified"}, 503);

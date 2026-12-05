@@ -10,7 +10,9 @@ import { useEffect, useRef, useState } from "react";
 import { uiMessage } from "../../../../lib/i18n/interfaceMessage";
 import { useViewerReadScope } from "../../../shared/provider-controls/useViewerReadScope";
 import { getOfferSectionClass } from "../../../shared/marketplace/offerTheme";
-import { EMPTY_PUBLIC_SEARCH, publicCategoryPath, publicFilterCount, publicSearchKey, searchConditionLabel,
+import { listingOfferMessages, listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
+import { getCatalogTranslation } from "../../../../lib/i18n/useTranslation";
+import { EMPTY_PUBLIC_SEARCH, changePublicSearch, publicCategoryPath, publicFilterCount, publicSearchKey, searchConditionLabel,
   type PublicSearchFields } from "../../../entities/listing/model/publicSearch";
 import V2DiscoveryTypeSwitcher from "../../v2-shell/components/V2DiscoveryTypeSwitcher";
 import { usePublicSearchUrl } from "../model/usePublicSearchUrl";
@@ -51,12 +53,12 @@ export default function ListingSearchPage() {
     resultRef.current?.scrollIntoView({block: "start", behavior: "auto"});
   }, [open, loading, searchKey]);
   function change(fields: Partial<PublicSearchFields>) {
-    const next = {...url.input, ...fields, offset: 0};
+    const next = changePublicSearch(url.input, fields);
     if (publicSearchKey(next) !== searchKey) moveToResults.current = true;
     url.change(fields);
   }
   function clearFilters() {
-    change({category: "", subcategory: "", detailCategory: "", condition: "", location: ""});
+    change({category: "", subcategory: "", detailCategory: "", condition: "", location: "", transactionKind: ""});
   }
   const category = publicCategoryPath(url.input, uiLanguage);
   const condition = searchConditionLabel(url.input.condition, uiLanguage);
@@ -79,6 +81,9 @@ export default function ListingSearchPage() {
     <div className="flex flex-wrap items-center gap-2 text-sm">
       {category ? <button type="button" className="min-h-10 rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-left"
         aria-label={t("remove_category") + category} onClick={() => change({category: "", subcategory: "", detailCategory: ""})}>{category} ×</button> : null}
+      {url.input.transactionKind ? <button type="button" className="min-h-10 rounded-full border border-amber-300 bg-amber-50 px-3 py-2"
+        aria-label={getCatalogTranslation(uiLanguage, listingOfferMessages, "remove_transaction_kind")}
+        onClick={() => change({transactionKind: ""})}>{listingTransactionKindLabel(url.input.transactionKind, uiLanguage)} ×</button> : null}
       {condition ? <button type="button" className="min-h-10 rounded-full border border-neutral-300 bg-white px-3 py-2"
         aria-label={t("remove_condition") + condition} onClick={() => change({condition: ""})}>{condition} ×</button> : null}
       {url.input.location.trim() ? <button type="button" className="min-h-10 rounded-full border border-neutral-300 bg-white px-3 py-2 text-left"

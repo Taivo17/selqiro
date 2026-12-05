@@ -70,7 +70,8 @@ export class ListingEditSession {
     try {
       const loaded = await this.api.read(this.key, this.controller.signal);
       if (!this.current(epoch)) return;
-      if (this.state.snapshot && BigInt(loaded.price.revision) < BigInt(this.state.snapshot.price.revision)) throw new Error("Older snapshot");
+      if (this.state.snapshot && (BigInt(loaded.price.revision) < BigInt(this.state.snapshot.price.revision)
+        || BigInt(loaded.terms_revision) < BigInt(this.state.snapshot.terms_revision))) throw new Error("Older snapshot");
       if (review) this.set({ reviewed: loaded, message: "savedReviewed" });
       else this.set({ snapshot: loaded, draft: buildListingEditDraft(loaded), problem: null, saved: false });
     } catch (error) {

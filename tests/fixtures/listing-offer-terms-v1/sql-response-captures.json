@@ -1,0 +1,1433 @@
+{
+  "format": "selqiro-terms-sql-captures-v1",
+  "source": "isolated_native_postgresql_17_6",
+  "cases": [
+    {
+      "kind": "owner_unknown",
+      "value": {
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "snapshot": {
+          "price": {
+            "kind": "free",
+            "amount": null,
+            "version": 1,
+            "currency": null,
+            "revision": "1",
+            "legacy_text": null
+          },
+          "terms": null,
+          "basics": {
+            "title": "Synthetic location listing",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "listing_id": "100000",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "content_type": "listing",
+          "category_path": [
+            "electronics",
+            "computers"
+          ],
+          "schema_version": 2,
+          "terms_revision": "0"
+        },
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "prepare_free",
+      "value": {
+        "slots": [],
+        "state": "open",
+        "terms": {
+          "version": 1,
+          "rental_period": null,
+          "transaction_kind": "free_transfer"
+        },
+        "payload": {
+          "price": {
+            "kind": "free",
+            "amount": null,
+            "currency": null
+          },
+          "basics": {
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "details": {},
+          "version": 1,
+          "language": "et",
+          "location": {
+            "city": "Paide",
+            "country": "Eesti",
+            "latitude": null,
+            "longitude": null
+          },
+          "attributes": {
+            "engine": "",
+            "oem_number": "",
+            "part_number": "",
+            "manufacturer": "",
+            "vehicle_year": "",
+            "vehicle_brand": "",
+            "vehicle_model": ""
+          },
+          "category_path": [
+            "electronics",
+            "computers"
+          ]
+        },
+        "replayed": false,
+        "attempt_id": "6ee2e5ff-8c7b-42a4-b997-7dfe907799a7",
+        "created_at": "2026-12-05T17:47:48.140548Z",
+        "expires_at": "2026-12-06T17:47:48.140548Z",
+        "identity_id": "a1000000-0000-0000-0000-000000000001",
+        "request_key": "ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+        "actor_user_id": "91000000-0000-0000-0000-000000000001",
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "journey_free_published",
+      "value": {
+        "receipt": {
+          "state": "published",
+          "attempt_id": "6ee2e5ff-8c7b-42a4-b997-7dfe907799a7",
+          "listing_id": "100001",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "request_key": "ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+          "published_at": "2026-12-05T17:47:48.151806Z",
+          "actor_user_id": "91000000-0000-0000-0000-000000000001",
+          "schema_version": 1,
+          "content_deleted": false,
+          "files_remaining": 0
+        },
+        "snapshot": {
+          "slots": [],
+          "state": "published",
+          "terms": {
+            "version": 1,
+            "rental_period": null,
+            "transaction_kind": "free_transfer"
+          },
+          "payload": null,
+          "attempt_id": "6ee2e5ff-8c7b-42a4-b997-7dfe907799a7",
+          "created_at": "2026-12-05T17:47:48.140548Z",
+          "expires_at": "2026-12-06T17:47:48.140548Z",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "request_key": "ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+          "actor_user_id": "91000000-0000-0000-0000-000000000001",
+          "schema_version": 2
+        },
+        "intent_closed": false,
+        "schema_version": 3
+      }
+    },
+    {
+      "kind": "owner_free",
+      "value": {
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "snapshot": {
+          "price": {
+            "kind": "free",
+            "amount": null,
+            "version": 1,
+            "currency": null,
+            "revision": "1",
+            "legacy_text": null
+          },
+          "terms": {
+            "version": 1,
+            "rental_period": null,
+            "transaction_kind": "free_transfer"
+          },
+          "basics": {
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "listing_id": "100001",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "content_type": "listing",
+          "category_path": [
+            "electronics",
+            "computers"
+          ],
+          "schema_version": 2,
+          "terms_revision": "1"
+        },
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "save_rent",
+      "value": {
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "snapshot": {
+          "price": {
+            "kind": "fixed",
+            "amount": "12.5",
+            "version": 1,
+            "currency": "EUR",
+            "revision": "2",
+            "legacy_text": null
+          },
+          "terms": {
+            "version": 1,
+            "rental_period": "day",
+            "transaction_kind": "rent"
+          },
+          "basics": {
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "listing_id": "100001",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "content_type": "listing",
+          "category_path": [
+            "electronics",
+            "computers"
+          ],
+          "schema_version": 2,
+          "terms_revision": "2"
+        },
+        "price_changed": true,
+        "terms_changed": true,
+        "basics_changed": false,
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "prepare_wanted",
+      "value": {
+        "slots": [],
+        "state": "open",
+        "terms": {
+          "version": 1,
+          "rental_period": null,
+          "transaction_kind": "wanted"
+        },
+        "payload": {
+          "price": {
+            "kind": "fixed",
+            "amount": "200",
+            "currency": "USD"
+          },
+          "basics": {
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "details": {},
+          "version": 1,
+          "language": "et",
+          "location": {
+            "city": "Paide",
+            "country": "Eesti",
+            "latitude": null,
+            "longitude": null
+          },
+          "attributes": {
+            "engine": "",
+            "oem_number": "",
+            "part_number": "",
+            "manufacturer": "",
+            "vehicle_year": "",
+            "vehicle_brand": "",
+            "vehicle_model": ""
+          },
+          "category_path": [
+            "electronics",
+            "computers"
+          ]
+        },
+        "replayed": false,
+        "attempt_id": "ebc44974-ce29-4e11-8a10-23d211d54df6",
+        "created_at": "2026-12-05T17:47:48.209280Z",
+        "expires_at": "2026-12-06T17:47:48.209280Z",
+        "identity_id": "a1000000-0000-0000-0000-000000000001",
+        "request_key": "62f66455-a901-44df-a64b-ff560e490c67",
+        "actor_user_id": "91000000-0000-0000-0000-000000000001",
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "owner_wanted",
+      "value": {
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "snapshot": {
+          "price": {
+            "kind": "fixed",
+            "amount": "200",
+            "version": 1,
+            "currency": "USD",
+            "revision": "1",
+            "legacy_text": null
+          },
+          "terms": {
+            "version": 1,
+            "rental_period": null,
+            "transaction_kind": "wanted"
+          },
+          "basics": {
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "condition": "used",
+            "description": "Retained ordinary publication with its own coarse place."
+          },
+          "listing_id": "100002",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "content_type": "listing",
+          "category_path": [
+            "electronics",
+            "computers"
+          ],
+          "schema_version": 2,
+          "terms_revision": "1"
+        },
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "search_rent",
+      "value": {
+        "sort": "newest",
+        "items": [
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "unspecified",
+              "amount": null,
+              "version": 1,
+              "currency": null,
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T19:47:48.225686+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          }
+        ],
+        "has_more": true,
+        "next_offset": 1,
+        "total_count": "2",
+        "result_limit": 1,
+        "content_scope": "marketplace",
+        "result_offset": 0,
+        "schema_version": 2,
+        "window_limit_reached": false
+      }
+    },
+    {
+      "kind": "detail_rent",
+      "value": {
+        "item": {
+          "city": "Paide",
+          "price": {
+            "kind": "fixed",
+            "amount": "12.5",
+            "version": 1,
+            "currency": "EUR",
+            "legacy_text": null,
+            "legacy_amount": null
+          },
+          "terms": {
+            "version": 1,
+            "rental_period": "day",
+            "transaction_kind": "rent"
+          },
+          "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+          "images": [],
+          "country": "Eesti",
+          "details": [],
+          "category": "electronics",
+          "condition": "used",
+          "image_url": null,
+          "content_id": "100001",
+          "created_at": "2026-12-05T17:47:48.151806+00:00",
+          "description": "Retained ordinary publication with its own coarse place.",
+          "seller_name": "Synthetic owner",
+          "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+          "seller_type": "private",
+          "subcategory": "computers",
+          "active_until": "2027-03-05T17:47:48.151806+00:00",
+          "content_type": "listing",
+          "detail_category": "",
+          "images_has_more": false,
+          "title_truncated": false,
+          "details_truncated": false,
+          "seller_avatar_url": null,
+          "description_truncated": false
+        },
+        "requested_id": "100001",
+        "content_scope": "public_ordinary_listing_detail",
+        "schema_version": 2
+      }
+    },
+    {
+      "kind": "profile",
+      "value": {
+        "sort": "newest",
+        "items": [
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "unspecified",
+              "amount": null,
+              "version": 1,
+              "currency": null,
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T17:47:48.225686+00:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "200",
+              "version": 1,
+              "currency": "USD",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "wanted"
+            },
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100002",
+            "created_at": "2026-12-05T17:47:48.214253+00:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "12.5",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": "day",
+              "transaction_kind": "rent"
+            },
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100001",
+            "created_at": "2026-12-05T17:47:48.151806+00:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "0",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Synthetic location listing",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100000",
+            "created_at": "2026-12-05T17:47:48.04279+00:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          }
+        ],
+        "has_more": false,
+        "next_offset": null,
+        "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+        "total_count": "4",
+        "result_limit": 24,
+        "content_scope": "public_profile_marketplace",
+        "result_offset": 0,
+        "schema_version": 3,
+        "profile_available": true,
+        "store_category_id": null,
+        "window_limit_reached": false
+      }
+    },
+    {
+      "kind": "my_area",
+      "value": {
+        "items": [
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "unspecified",
+                "amount": null,
+                "version": 1,
+                "currency": null,
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.225686+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T17:47:48.225686+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.225686+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "200",
+                "version": 1,
+                "currency": "USD",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "wanted"
+            },
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.214253+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100002",
+            "created_at": "2026-12-05T17:47:48.214253+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.214253+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "12.5",
+                "version": 1,
+                "currency": "EUR",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": "day",
+              "transaction_kind": "rent"
+            },
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.151806+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100001",
+            "created_at": "2026-12-05T17:47:48.151806+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.151806+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "0",
+                "version": 1,
+                "currency": "EUR",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Synthetic location listing",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.04279+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100000",
+            "created_at": "2026-12-05T17:47:48.04279+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.04279+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          }
+        ],
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "has_more": false,
+        "identity_id": "a1000000-0000-0000-0000-000000000001",
+        "next_offset": null,
+        "result_limit": 30,
+        "result_offset": 0,
+        "schema_version": 4,
+        "window_limit_reached": false
+      }
+    },
+    {
+      "kind": "cancelled",
+      "value": {
+        "receipt": null,
+        "snapshot": {
+          "slots": [],
+          "state": "cancelled",
+          "terms": {
+            "version": 1,
+            "rental_period": null,
+            "transaction_kind": "sale"
+          },
+          "payload": null,
+          "attempt_id": "b8633626-48b5-4204-b953-39de865937c5",
+          "created_at": "2026-12-05T17:47:48.259426Z",
+          "expires_at": "2026-12-06T17:47:48.259426Z",
+          "identity_id": "a1000000-0000-0000-0000-000000000001",
+          "request_key": "1204b02c-99ff-4840-92a7-0849242137c8",
+          "actor_user_id": "91000000-0000-0000-0000-000000000001",
+          "schema_version": 2
+        },
+        "intent_closed": true,
+        "schema_version": 3
+      }
+    },
+    {
+      "kind": "search_rent_client",
+      "value": {
+        "sort": "newest",
+        "items": [
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "unspecified",
+              "amount": null,
+              "version": 1,
+              "currency": null,
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T19:47:48.225686+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "12.5",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": "day",
+              "transaction_kind": "rent"
+            },
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100001",
+            "created_at": "2026-12-05T19:47:48.151806+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          }
+        ],
+        "has_more": false,
+        "next_offset": null,
+        "total_count": "2",
+        "result_limit": 24,
+        "content_scope": "marketplace",
+        "result_offset": 0,
+        "schema_version": 2,
+        "window_limit_reached": false
+      }
+    },
+    {
+      "kind": "message_new_rental_price",
+      "value": {
+        "price": "90 EUR / nädal"
+      }
+    },
+    {
+      "kind": "my_area_horses",
+      "value": {
+        "items": [
+          {
+            "city": null,
+            "money": {
+              "role": "horse_offer_price",
+              "value": {
+                "kind": "contact",
+                "amount": null,
+                "version": 1,
+                "currency": "EUR"
+              }
+            },
+            "terms": null,
+            "title": "Synthetic horse co_rider",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.380681+00:00",
+            "category": null,
+            "condition": null,
+            "image_url": null,
+            "content_id": "cb669e21-9548-4a95-a27c-385665efa928",
+            "created_at": "2026-12-05T17:47:48.376905+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": null,
+            "active_until": "2027-03-05T17:47:48.380681+00:00",
+            "content_type": "horse_offer",
+            "published_at": "2026-12-05T17:47:48.380681+00:00",
+            "source_status": "published",
+            "location_label": null,
+            "content_variant": "co_rider",
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "A complete synthetic horse offer description.",
+            "description_truncated": false
+          },
+          {
+            "city": null,
+            "money": {
+              "role": "horse_offer_price",
+              "value": {
+                "kind": "contact",
+                "amount": null,
+                "version": 1,
+                "currency": "EUR"
+              }
+            },
+            "terms": null,
+            "title": "Synthetic horse lease",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.373452+00:00",
+            "category": null,
+            "condition": null,
+            "image_url": null,
+            "content_id": "9eb2157b-35f8-4fc7-a833-221385953d4c",
+            "created_at": "2026-12-05T17:47:48.369797+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": null,
+            "active_until": "2027-03-05T17:47:48.373452+00:00",
+            "content_type": "horse_offer",
+            "published_at": "2026-12-05T17:47:48.373452+00:00",
+            "source_status": "published",
+            "location_label": null,
+            "content_variant": "lease",
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "A complete synthetic horse offer description.",
+            "description_truncated": false
+          },
+          {
+            "city": null,
+            "money": {
+              "role": "horse_offer_price",
+              "value": {
+                "kind": "free",
+                "amount": null,
+                "version": 1,
+                "currency": "EUR"
+              }
+            },
+            "terms": null,
+            "title": "Synthetic horse free_transfer",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.365945+00:00",
+            "category": null,
+            "condition": null,
+            "image_url": null,
+            "content_id": "31ba6efc-ffa2-424a-8360-9630457cc30b",
+            "created_at": "2026-12-05T17:47:48.361687+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": null,
+            "active_until": "2027-03-05T17:47:48.365945+00:00",
+            "content_type": "horse_offer",
+            "published_at": "2026-12-05T17:47:48.365945+00:00",
+            "source_status": "published",
+            "location_label": null,
+            "content_variant": "free_transfer",
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "A complete synthetic horse offer description.",
+            "description_truncated": false
+          },
+          {
+            "city": null,
+            "money": {
+              "role": "wanted_budget",
+              "value": {
+                "budget": {
+                  "mode": "contact",
+                  "amount": null,
+                  "currency": "EUR"
+                },
+                "version": 2,
+                "search_area": {
+                  "region": null,
+                  "country_code": "EE",
+                  "city_or_municipality": null
+                }
+              }
+            },
+            "terms": null,
+            "title": "Synthetic horse wanted",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.358088+00:00",
+            "category": null,
+            "condition": null,
+            "image_url": null,
+            "content_id": "9c3e34c1-7b7c-40a7-9d98-d845ac4843ae",
+            "created_at": "2026-12-05T17:47:48.353595+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": null,
+            "active_until": "2027-03-05T17:47:48.358088+00:00",
+            "content_type": "horse_offer",
+            "published_at": "2026-12-05T17:47:48.358088+00:00",
+            "source_status": "published",
+            "location_label": null,
+            "content_variant": "wanted",
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "A complete synthetic horse offer description.",
+            "description_truncated": false
+          },
+          {
+            "city": null,
+            "money": {
+              "role": "horse_offer_price",
+              "value": {
+                "kind": "contact",
+                "amount": null,
+                "version": 1,
+                "currency": "EUR"
+              }
+            },
+            "terms": null,
+            "title": "Synthetic horse sale",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.347851+00:00",
+            "category": null,
+            "condition": null,
+            "image_url": null,
+            "content_id": "f0deba24-5576-4f9c-ac9f-d0e95ef2172f",
+            "created_at": "2026-12-05T17:47:48.338496+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": null,
+            "active_until": "2027-03-05T17:47:48.347851+00:00",
+            "content_type": "horse_offer",
+            "published_at": "2026-12-05T17:47:48.347851+00:00",
+            "source_status": "published",
+            "location_label": null,
+            "content_variant": "sale",
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "A complete synthetic horse offer description.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "unspecified",
+                "amount": null,
+                "version": 1,
+                "currency": null,
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.225686+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T17:47:48.225686+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.225686+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "90",
+                "version": 1,
+                "currency": "EUR",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": "week",
+              "transaction_kind": "rent"
+            },
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.214253+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100002",
+            "created_at": "2026-12-05T17:47:48.214253+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.214253+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "66",
+                "version": 1,
+                "currency": "EUR",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.151806+00:00",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100001",
+            "created_at": "2026-12-05T17:47:48.151806+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "computers",
+            "active_until": "2027-03-05T17:47:48.151806+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          },
+          {
+            "city": "Paide",
+            "money": {
+              "role": "listing_price",
+              "value": {
+                "kind": "fixed",
+                "amount": "0",
+                "version": 1,
+                "currency": "EUR",
+                "legacy_text": null,
+                "legacy_amount": null
+              }
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Synthetic location listing",
+            "region": null,
+            "sort_at": "2026-12-05T17:47:48.04279+00:00",
+            "category": "home_garden",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100000",
+            "created_at": "2026-12-05T17:47:48.04279+00:00",
+            "identity_id": "a1000000-0000-0000-0000-000000000001",
+            "subcategory": "seeds",
+            "active_until": "2027-03-05T17:47:48.04279+00:00",
+            "content_type": "listing",
+            "published_at": null,
+            "source_status": "active",
+            "location_label": "Eesti • Paide",
+            "content_variant": null,
+            "title_truncated": false,
+            "lifecycle_status": "active",
+            "description_excerpt": "Retained ordinary publication with its own coarse place.",
+            "description_truncated": false
+          }
+        ],
+        "actor_id": "91000000-0000-0000-0000-000000000001",
+        "has_more": false,
+        "identity_id": "a1000000-0000-0000-0000-000000000001",
+        "next_offset": null,
+        "result_limit": 30,
+        "result_offset": 0,
+        "schema_version": 4,
+        "window_limit_reached": false
+      }
+    },
+    {
+      "kind": "search_horses",
+      "value": {
+        "sort": "newest",
+        "items": [
+          {
+            "city": null,
+            "price": {
+              "kind": "contact",
+              "amount": null,
+              "period": "month",
+              "currency": "EUR"
+            },
+            "terms": null,
+            "title": "Synthetic horse co_rider",
+            "country": "EE",
+            "category": "horses",
+            "condition": null,
+            "image_url": null,
+            "content_id": "cb669e21-9548-4a95-a27c-385665efa928",
+            "created_at": "2026-12-05T19:47:48.376905+02:00",
+            "offer_type": "co_rider",
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "co_rider",
+            "content_type": "horse_offer",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "A complete synthetic horse offer description."
+          },
+          {
+            "city": null,
+            "price": {
+              "kind": "contact",
+              "amount": null,
+              "period": "month",
+              "currency": "EUR"
+            },
+            "terms": null,
+            "title": "Synthetic horse lease",
+            "country": "EE",
+            "category": "horses",
+            "condition": null,
+            "image_url": null,
+            "content_id": "9eb2157b-35f8-4fc7-a833-221385953d4c",
+            "created_at": "2026-12-05T19:47:48.369797+02:00",
+            "offer_type": "lease",
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "lease",
+            "content_type": "horse_offer",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "A complete synthetic horse offer description."
+          },
+          {
+            "city": null,
+            "price": {
+              "kind": "free",
+              "amount": null,
+              "period": null,
+              "currency": "EUR"
+            },
+            "terms": null,
+            "title": "Synthetic horse free_transfer",
+            "country": "EE",
+            "category": "horses",
+            "condition": null,
+            "image_url": null,
+            "content_id": "31ba6efc-ffa2-424a-8360-9630457cc30b",
+            "created_at": "2026-12-05T19:47:48.361687+02:00",
+            "offer_type": "free_transfer",
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "free_transfer",
+            "content_type": "horse_offer",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "A complete synthetic horse offer description."
+          },
+          {
+            "city": null,
+            "price": {
+              "kind": "contact",
+              "amount": null,
+              "period": null,
+              "currency": "EUR"
+            },
+            "terms": null,
+            "title": "Synthetic horse wanted",
+            "country": "EE",
+            "category": "horses",
+            "condition": null,
+            "image_url": null,
+            "content_id": "9c3e34c1-7b7c-40a7-9d98-d845ac4843ae",
+            "created_at": "2026-12-05T19:47:48.353595+02:00",
+            "offer_type": "wanted",
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "wanted",
+            "content_type": "horse_offer",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "A complete synthetic horse offer description."
+          },
+          {
+            "city": null,
+            "price": {
+              "kind": "contact",
+              "amount": null,
+              "period": null,
+              "currency": "EUR"
+            },
+            "terms": null,
+            "title": "Synthetic horse sale",
+            "country": "EE",
+            "category": "horses",
+            "condition": null,
+            "image_url": null,
+            "content_id": "f0deba24-5576-4f9c-ac9f-d0e95ef2172f",
+            "created_at": "2026-12-05T19:47:48.338496+02:00",
+            "offer_type": "sale",
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "sale",
+            "content_type": "horse_offer",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "A complete synthetic horse offer description."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "unspecified",
+              "amount": null,
+              "version": 1,
+              "currency": null,
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "rent"
+            },
+            "title": "Terms rent 7a86126e-2cbc-4047-933a-2628744a0787",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100003",
+            "created_at": "2026-12-05T19:47:48.225686+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "90",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": "week",
+              "transaction_kind": "rent"
+            },
+            "title": "Terms wanted 62f66455-a901-44df-a64b-ff560e490c67",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100002",
+            "created_at": "2026-12-05T19:47:48.214253+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "66",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Terms free_transfer ee403041-632d-42a0-bbc9-2abdcd5b48b9",
+            "country": "Eesti",
+            "category": "electronics",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100001",
+            "created_at": "2026-12-05T19:47:48.151806+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "computers",
+            "content_type": "listing",
+            "detail_category": "",
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          },
+          {
+            "city": "Paide",
+            "price": {
+              "kind": "fixed",
+              "amount": "0",
+              "version": 1,
+              "currency": "EUR",
+              "legacy_text": null,
+              "legacy_amount": null
+            },
+            "terms": {
+              "version": 1,
+              "rental_period": null,
+              "transaction_kind": "sale"
+            },
+            "title": "Synthetic location listing",
+            "country": "Eesti",
+            "category": "home_garden",
+            "condition": "used",
+            "image_url": null,
+            "content_id": "100000",
+            "created_at": "2026-12-05T19:47:48.04279+02:00",
+            "offer_type": null,
+            "seller_name": "Synthetic owner",
+            "seller_slug": "synthetic-a1000000-0000-0000-0000-000000000001",
+            "seller_type": "private",
+            "subcategory": "seeds",
+            "content_type": "listing",
+            "detail_category": null,
+            "seller_avatar_url": null,
+            "description_preview": "Retained ordinary publication with its own coarse place."
+          }
+        ],
+        "has_more": false,
+        "next_offset": null,
+        "total_count": "9",
+        "result_limit": 60,
+        "content_scope": "marketplace",
+        "result_offset": 0,
+        "schema_version": 2,
+        "window_limit_reached": false
+      }
+    }
+  ]
+}

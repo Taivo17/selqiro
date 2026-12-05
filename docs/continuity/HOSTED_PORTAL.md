@@ -1,28 +1,52 @@
-# Selqiro — avalike piltide konto kontroll, r2
+# Selqiro — kuulutuste tehinguliigi paigaldamine
 
-Seis: 05.12.2026 Europe/Tallinn. Kinnitatud tootmisalus on `3631bab`.
-Esimene pakett peatus kell 17:31:50 enne lähtefailide muutmist, build’i, SQL-i
-rakendamist ja commit/push’i. Selle raport on vastu võetud; vana paketti ei korrata.
-R2 parandab olemasoleva õiguse oodatud kirjeldust, mitte tootmise õigusi.
-Täpne seis: `CURRENT_STATE.json`.
+Seis: 05.12.2026 Europe/Tallinn. Kinnitatud tootmisalus on `e8235d6`.
+Tehinguliigi eelkontrolli raport on vastu võetud; sama diagnostikat ei korrata.
 
-Paki Downloads-kaustas lahti `selqiro-avalike-piltide-konto-kontroll-20261205-r2.zip` ja käivita:
+## Üks käsk
+
+Laadi `selqiro-kuulutuse-tehinguliik-20261205.zip` alla ja paki Downloads-kaustas
+lahti. Käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-avalike-piltide-konto-kontroll-20261205-r2/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-kuulutuse-tehinguliik-20261205/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib projekti `/Users/taivo/selqiro`, Giti lähteolekut ja pilve
-täpset kataloogi. Täieliku vastavuse järel rakendab lähtefailid, kontrollib
-üleandmist/build’i, asendab ühes tehingus kolm funktsiooni, kinnitab tulemust
-eraldi lugemisega ning teeb commit/push’i. SQL, Git ja deployment on eri etapid.
+Uuendaja kasutab projekti `/Users/taivo/selqiro`. Ta kontrollib lähteolekut ja
+tegelikku andmebaasikataloogi, rakendab failid, teeb sihitud kontrollid ning build'i,
+ühe SQL-tehingu, eraldi kinnitava lugemise ja commit/push'i. Sisu ega pilte ei
+kustutata, sõltuvusi ja uut teenuseühendust ei paigaldata.
 
-Saada sama käivituse `SAADA SEE FAIL` järel näidatud uus JSON-raport ka STOP-i
-korral. Uus diagnostika näitab konkreetseid erinevaid kontrolle, funktsioone,
-õigusi, veerge või võtmeid. Tundmatut olekut ei võeta automaatselt aluseks.
-Ebaselget SQL-katset ei korrata; olemasoleva raporti korral alusta selle lugemisest.
-Vana pakett, varasemad raportid ja päevikud säilivad.
+Saada lõpus `SAADA SEE FAIL:` real näidatud täpne JSON-raport. Sama käivituse fail
+valitakse Finderis. Ka peatuse korral saada see fail; kui raportit ei loodud,
+saada `STOP:` rida. Uuendajat ei korrata pimesi, kui SQL-i tulemus jäi ebaselgeks.
 
-Pärast eduka raporti vastuvõttu kontrolli uue commit’i Ready / Production seisu
-ja sama olemasoleva kümne pildiga teenuse avalikku vaadet. CDN 300 s säilib.
-Konto sulgemist, sisu või fotode kustutamist see parandus ei tee.
+## Pärast Ready / Production
+
+Oota ära just uuendaja näidatud commit'i Verceli Ready / Production ja laadi
+portaal uuesti. SQL-i rakendumise ning uue veebiversiooni vahel uusi kuulutusi
+ära alusta: vana avatud leht ei ole uue V2 lepingu klient.
+
+Kontrolli oma praeguse testkontoga nelja tavalist testkuulutust:
+
+1. Müük: vali sobiv kategooria, lisa hind ja vähemalt üks pilt, avalda.
+2. Ost: pane eelarve; otsingus ja detailis peab olema ostusoov ning eelarve.
+3. Tasuta üleandmine: hind peab olema tasuta, summat ega valuutat pole vaja.
+4. Rent: vali näiteks tööriistade kategooria, summa ja „päev”; avalikus vaates
+   peab renditasu periood nähtav olema.
+
+Seejärel muuda ühe kuulutuse liik ja hind, kontrolli Minu ala, detaili ning
+liigifiltrit. Hobuste senised viis valikut peavad säilima. Vana teadmata liigiga
+kirjet ei tohi automaatselt näidata müügi või tasuta üleandmisena.
+
+Päris sõnumi kaart lisatakse ainult kasutaja enda teadliku kontaktiavamise ja
+saatmise käigus. Varasemate vestluste kaardid jäävad oma algsesse seisu.
+
+Teata, milline neist sammudest õnnestus või saada täpne veateade. Ettevalmistuse
+build ja sünteetilised testid ei asenda seda päris kasutusteed.
+
+## Järgmine eraldi töö
+
+Pärast tehinguliigi kasutustee vastuvõttu tuleb lõpetada V2 poe-rubriigi
+omanikukontrolliga lugemis-RPC ning sulgeda kasutuseta laiad tabeli SELECT-õigused.
+Vana V1 testsisu kustutamine ja 100 000 kasutaja koormusvalmidus on eraldi tööd.

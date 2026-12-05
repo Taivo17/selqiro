@@ -1,6 +1,10 @@
+import type { ListingOfferTerms } from "./listingOfferTerms";
+
 export type ListingCondition = "new" | "used" | "damaged" | string;
 
 export type ProductListingCard = {
+  /** Current read contracts always supply a validated value or historical null. */
+  terms?: ListingOfferTerms | null;
   id: string;
   title: string;
   description: string | null;

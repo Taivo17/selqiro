@@ -8,6 +8,7 @@ import { useV2Translation } from "@/src/shared/i18n/V2LanguageProvider";
 import { publicUiMessages } from "@/lib/i18n/catalogs/publicUi";
 
 
+import { listingTransactionKindLabel, listingContactLabels } from "../../../entities/listing/model/listingOfferPresentation";
 import ListingPrice from "../../../entities/listing/ui/ListingPrice";
 import ListingContactButton from "../../listing-conversation/components/ListingContactButton";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
@@ -127,6 +128,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
     );
   }
 
+  const contact = listingContactLabels(listing.terms, uiLanguage);
   const galleryPhotos = listingGalleryPhotos(listing.images, listing.imageUrl);
 
   const detailRows = buildDetailRows(listing, uiLanguage);
@@ -155,7 +157,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">
-                    {t("listing_2")} </p>
+                    {listing.terms ? listingTransactionKindLabel(listing.terms.transaction_kind, uiLanguage) : t("listing_2")} </p>
                   <h1 className="mt-3 text-3xl font-black tracking-tight">
                     {listing.title || t("untitled_listing")}
                   </h1>
@@ -166,7 +168,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                 </button>
               </div>
 
-              <ListingPrice price={listing} className="mt-5" labelClassName="text-4xl" />
+              <ListingPrice price={listing} terms={listing.terms} className="mt-5" labelClassName="text-4xl" />
 
               <div className="mt-5 rounded-2xl bg-white p-4">
                 <p className="text-sm font-bold">{listing.locationLabel || t("location_unspecified")}</p>
@@ -179,7 +181,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
               </div>
 
               <div className="mt-5 grid gap-3">
-                {v2IntegrationEnabled() ? <ListingContactButton listingId={listing.id} className="w-full rounded-full bg-black px-5 py-3 text-sm font-black text-white disabled:opacity-50" /> : <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white">
+                {v2IntegrationEnabled() ? <ListingContactButton listingId={listing.id} terms={listing.terms} className="w-full rounded-full bg-black px-5 py-3 text-sm font-black text-white disabled:opacity-50" /> : <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white">
                   {t("contact_seller")} </button>}
                 <button className="rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-black">
                   {t("save_listing")} </button>
@@ -189,7 +191,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
 
             <div className="rounded-[28px] border border-black/5 bg-white p-6 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-neutral-400">
-                {t("seller")} </p>
+                {contact.owner} </p>
 
               <div className="mt-4 flex items-center gap-4">
                 {listing.sellerAvatarUrl ? (
@@ -206,7 +208,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                 )}
 
                 <div>
-                  <h2 className="font-black">{listing.sellerName || t("seller")}</h2>
+                  <h2 className="font-black">{listing.sellerName || contact.owner}</h2>
                   <p className="text-sm text-neutral-500">
                     {listing.sellerType === "private" ? t("private_seller") : listing.sellerType === "business" ? t("business_seller") : t("seller")}
                   </p>

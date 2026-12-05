@@ -8,7 +8,7 @@ import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCo
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
-    case "prepare": case "prepare-with-location": case "owner-images-add-prepare": return "prepare";
+    case "prepare-with-terms": case "owner-images-add-prepare": return "prepare";
     case "image-prepare": return "image_prepare";
     case "image-verify": return "image_verify";
     case "status": case "owner-images-add-status": return "status";
@@ -29,10 +29,10 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
   }, {signal, timeoutMs: 120000, responseBytes: 65536,
     ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
       ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
-    ...(action.startsWith("owner-") || action === "prepare-with-location" ? {readErrorStatuses: [403, 409]} : {})});
+    ...(action.startsWith("owner-") || action === "prepare-with-terms" ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());
-  if (action === "prepare-with-location" && r.status === 409 && isListingLocationExpiryResponse(r.json))
+  if (action === "prepare-with-terms" && r.status === 409 && isListingLocationExpiryResponse(r.json))
     throw new Error("offer_location_expired");
   if ((r.status === 403 || r.status === 409) && action.startsWith("owner-") && r.json && typeof r.json === "object") {
     const error = r.json as Record<string, unknown>;

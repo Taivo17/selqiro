@@ -28,6 +28,7 @@ function realm(overrides={}) {
   if(name==='src/shared/config/v2Integration.ts')return {v2IntegrationEnabled:()=>true};
   if(name==='src/shared/supabase/browserClient.ts')throw Error('Explicit fake transport required');
   if(cache.has(file))return cache.get(file).exports;
+  if(file.endsWith('.json'))return JSON.parse(fs.readFileSync(file,'utf8'));
   const out=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   const module={exports:{}};cache.set(file,module);
   function requireLocal(name){
@@ -36,7 +37,7 @@ function realm(overrides={}) {
    if(name==='react')return overrides.react||{useState:x=>[typeof x==='function'?x():x,()=>{}],useRef:x=>({current:x}),useEffect:()=>{},useMemo:f=>f(),useCallback:f=>f};
    assert.ok(name.startsWith('.')||name.startsWith('@/'),'Unexpected dependency '+name);
    const target=name.startsWith('@/')?path.resolve(root,name.slice(2)):path.resolve(path.dirname(file),name);
-   return load(fs.existsSync(target+'.ts')?target+'.ts':target+'.tsx');
+   return load(fs.existsSync(target)?target:fs.existsSync(target+'.ts')?target+'.ts':target+'.tsx');
   }
   vm.runInNewContext(out.outputText,{module,exports:module.exports,require:requireLocal,
    Date,Intl,Number,String,Object,Array,Set,Map,JSON,BigInt,Promise,Error,AbortController,Blob,Uint8Array,TextEncoder,
@@ -84,14 +85,14 @@ test('horse public WEB references survive owner validation and map only to prote
 });
 for(const value of [pub+'?token=secret',pub+'#x',pub.replace('/0','/10'),pub.replace(A,'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA'),pub.replace(A,'00000000-0000-0000-0000-000000000000'),'/api/v2/horse-source/'+A+'/0','//evil.invalid/x','javascript:alert(1)'])
  test('invalid private media reference is rejected: '+value,()=>{assert.equal(media.ownerImageUrl(value,'horse_offer'),null);assert.equal(media.ownerMediaRequestPath(value,'horse_offer'),null);});
-test('strict v3 owner page retains horse thumbnail route',()=>{
+test('current owner page retains horse thumbnail route',()=>{
  const v3=load('src/entities/marketplace-item/model/ownerRead/ownerMarketplaceV3.ts');
  const context={actorId:U,identityId:I},request=v3.ownerReadRequest(context);
- const item={content_type:'horse_offer',content_id:H,identity_id:I,source_status:'published',lifecycle_status:'active',content_variant:'sale',
+ const item={content_type:'horse_offer',content_id:H,identity_id:I,source_status:'published',lifecycle_status:'active',content_variant:'sale',terms:null,
   title:'Title',title_truncated:false,description_excerpt:'Desc',description_truncated:false,image_url:pub,category:null,subcategory:null,condition:null,
   city:'Tartu',region:null,location_label:'Tartu',active_until:until,published_at:'2026-11-01T12:00:00.123456Z',created_at:'2026-11-01T12:00:00Z',sort_at:'2026-11-01T12:00:00Z',
   money:{role:'horse_offer_price',value:{version:1,kind:'fixed',amount:'1200',currency:'EUR'}}};
- const page={schema_version:3,actor_id:U,identity_id:I,result_limit:30,result_offset:0,has_more:false,next_offset:null,window_limit_reached:false,items:[item]};
+ const page={schema_version:4,actor_id:U,identity_id:I,result_limit:30,result_offset:0,has_more:false,next_offset:null,window_limit_reached:false,items:[item]};
  assert.equal(v3.parseOwnerReadPage(page,context,request).items[0].image_url,pub);
  item.image_url='/api/v2/listing-media/'+A+'/0';assert.equal(v3.parseOwnerReadPage(page,context,request).items[0].image_url,null);
 });

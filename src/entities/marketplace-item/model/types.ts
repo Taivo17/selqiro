@@ -1,3 +1,4 @@
+import type { ListingOfferTerms } from "../../listing/model/listingOfferTerms";
 import type { OwnerWantedSummary } from "./ownerWantedSummary";
 import type { ListingPriceDisplay } from "../../listing/model/priceDisplay";
 
@@ -53,6 +54,7 @@ export type OwnerMarketplaceItemBase = {
 export type OwnerListingMarketplaceItem =
   OwnerMarketplaceItemBase & {
     contentType: "listing";
+    terms?: ListingOfferTerms | null;
     /** Exact source amount for display; legacy priceAmount remains compatible. */
     priceAmountText?: string | null;
     displayPrice?: ListingPriceDisplay;

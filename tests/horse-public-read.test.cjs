@@ -17,12 +17,12 @@ const horse=(patch={})=>({schema_version:1,content_type:'horse_offer',content_id
  description:'Seller-written detail.',price:price(),country:'EE',city:'Paide',region:'Järvamaa',fields:{breed:'Estonian'},
  images:[{id:IMAGE,url}],seller_name:'Seller',seller_slug:'seller',seller_type:'private',published_at:stamp,active_until:null,...patch});
 const card=(type='horse_offer')=>({content_type:type,content_id:type==='listing'?'9007199254740993':ID,
- offer_type:type==='listing'?null:'sale',title:'Test horse',description_preview:'Public preview',
+ offer_type:type==='listing'?null:'sale',terms:null,title:'Test horse',description_preview:'Public preview',
  price:type==='listing'?{version:1,kind:'fixed',amount:'9500',currency:'EUR',legacy_text:null,legacy_amount:null}:price(),
  category:type==='listing'?'vehicles':'horses',subcategory:type==='listing'?'cars':'sale',detail_category:null,condition:null,
  country:'EE',city:'Paide',image_url:type==='listing'?null:url,seller_name:'Seller',seller_slug:'seller',
  seller_avatar_url:null,seller_type:'private',created_at:stamp});
-const page=items=>({schema_version:1,content_scope:'marketplace',sort:'newest',items,total_count:String(items.length),
+const page=items=>({schema_version:2,content_scope:'marketplace',sort:'newest',items,total_count:String(items.length),
  result_limit:24,result_offset:0,has_more:false,next_offset:null,window_limit_reached:false});
 const actor={expectedUserId:USER,expectedIdentityId:OWN,conversationId:'19',beforeMessageId:null,attachmentListingId:null};
 const thread=(patch={})=>({schema_version:2,actor_user_id:USER,identity_id:OWN,conversation_id:'19',

@@ -1,5 +1,6 @@
 import { getCatalogTranslation, type TranslationParams } from "../../../../lib/i18n/useTranslation";
 import { isListingInputMessage, translateListingInputMessage } from "../../../entities/listing/model/listingInputMessages";
+import { isListingOfferTermsMessage, translateListingOfferTermsMessage } from "../../../entities/listing/model/listingOfferTermsMessages";
 
 export const listingEditMessages = {
   "en": {
@@ -9,6 +10,12 @@ export const listingEditMessages = {
     "title": "Title",
     "description": "Description",
     "condition": "Condition",
+    "wantedCondition": "Desired condition",
+    "budgetType": "Budget type",
+    "budgetAmount": "Budget up to",
+    "budgetFixed": "Fixed budget",
+    "budgetNegotiable": "Negotiable budget",
+    "budgetUnspecified": "Budget not specified",
     "selectCondition": "Select condition",
     "new": "New",
     "used": "Used",
@@ -320,6 +327,12 @@ export const listingEditMessages = {
     "title": "Pealkiri",
     "description": "Kirjeldus",
     "condition": "Seisukord",
+    "wantedCondition": "Soovitud seisukord",
+    "budgetType": "Eelarve liik",
+    "budgetAmount": "Eelarve kuni",
+    "budgetFixed": "Kindel eelarve",
+    "budgetNegotiable": "Eelarve kokkuleppel",
+    "budgetUnspecified": "Eelarve määramata",
     "selectCondition": "Vali seisukord",
     "new": "Uus",
     "used": "Kasutatud",
@@ -630,6 +643,7 @@ export type ListingEditMessageKey = keyof typeof listingEditMessages.en;
 /** State stores stable codes. Render using the current profile language. */
 export function translateListingEditMessage(language: string | null | undefined, message: string | null | undefined, params?: TranslationParams): string {
   if (!message) return "";
+  if (isListingOfferTermsMessage(message)) return translateListingOfferTermsMessage(language, message);
   if (isListingInputMessage(message)) return translateListingInputMessage(language, message, params);
   const key = Object.hasOwn(listingEditMessages.en, message) ? message as ListingEditMessageKey : "unknownError";
   return getCatalogTranslation(language, listingEditMessages, key, params);

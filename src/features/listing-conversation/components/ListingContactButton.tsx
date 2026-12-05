@@ -7,6 +7,8 @@ import { useV2Translation } from "@/src/shared/i18n/V2LanguageProvider";
 
 import { messagesUiMessages } from "@/lib/i18n/catalogs/messagesUi";
 
+import type { ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
+import { listingContactLabels } from "../../../entities/listing/model/listingOfferPresentation";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -17,12 +19,14 @@ import { contactDiagnostic, formatContactDiagnostic } from "../../../entities/co
 import { useConversationActor } from "../model/useConversationActor";
 import { offerConversationHref } from "../model/listingConversationNavigation";
 
-export default function ListingContactButton(props: { listingId: string; className?: string }) {
+type Props = { listingId: string; className?: string; terms?: ListingOfferTerms | null };
+export default function ListingContactButton(props: Props) {
   return v2IntegrationEnabled() ? <EnabledListingContactButton {...props} /> : null;
 }
-function EnabledListingContactButton({ listingId, className }: { listingId: string; className?: string }) {
+function EnabledListingContactButton({ listingId, className, terms }: Props) {
   const { language: uiLanguage, t } = useV2Translation(messagesUiMessages);
 
+  const labels = listingContactLabels(terms, uiLanguage);
   const router = useRouter(), context = useConversationActor();
   const pending = useRef<ListingContactCommand | null>(null), inFlight = useRef(false), target = useRef(listingId); target.current = listingId;
   const [busy, setBusy] = useState(false), [problem, setProblem] = useState<{ generation: number; text: string } | null>(null);
@@ -50,10 +54,10 @@ function EnabledListingContactButton({ listingId, className }: { listingId: stri
   const currentProblem = context.actor && problem?.generation === context.actor.generation ? problem.text : null;
   return <div className="space-y-2">
     {!context.loading && context.anonymous && isConversationId(listingId)
-      ? <Link href={"/auth?next=" + encodeURIComponent("/v2/listing/" + listingId)} className={style}>{t("sign_in_to_contact_the_seller")}</Link>
+      ? <Link href={"/auth?next=" + encodeURIComponent("/v2/listing/" + listingId)} className={style}>{labels.signIn}</Link>
       : <button type="button" className={style}
       disabled={busy || context.loading || !context.actor || !isConversationId(listingId)} onClick={() => void contact()}>
-      {busy ? t("opening_conversation") : t("contact_seller")}
+      {busy ? t("opening_conversation") : labels.button}
     </button>}
     {(currentProblem || context.error) && <p role="status" className="text-sm text-neutral-600">{renderUiMessage(uiLanguage, currentProblem || context.error)}</p>}
   </div>;

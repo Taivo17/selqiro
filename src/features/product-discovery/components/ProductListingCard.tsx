@@ -114,7 +114,7 @@ export default function ProductListingCard({
         </p>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-          <ListingPrice price={listing} />
+          <ListingPrice price={listing} terms={listing.terms} />
 
           <p className="text-right text-xs text-neutral-500">
             {listing.locationLabel}

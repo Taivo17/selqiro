@@ -2,12 +2,16 @@ import { CATEGORY_TREE } from "../../../../lib/categories";
 import type { CategoryField } from "../../../../lib/categoryFields";
 import { listingDetailFields } from "../../../entities/listing/model/listingDetailFields";
 import type { ListingPriceKind } from "../../../entities/listing/model/listingPriceInput";
+import { isListingTransactionKind, isListingRentalPeriod, listingOfferTermsFromChoice, listingOfferTermsProblem,
+  type ListingTransactionKind, type ListingRentalPeriod, type ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 
 export type OrdinaryCategoryNode = Readonly<{
   value: string; label: string; children?: readonly OrdinaryCategoryNode[];
 }>;
 export type OrdinaryListingFieldState = Readonly<{
   categoryPath: readonly string[];
+  transactionKind: ListingTransactionKind | "";
+  rentalPeriod: ListingRentalPeriod | "";
   condition: "" | "new" | "used" | "damaged";
   priceKind: ListingPriceKind;
   amountInput: string;
@@ -23,7 +27,7 @@ export const ORDINARY_CONDITIONS = [
 ] as const;
 
 export function createOrdinaryListingFieldState(): OrdinaryListingFieldState {
-  return { categoryPath: [], condition: "", priceKind: "fixed", amountInput: "",
+  return { categoryPath: [], transactionKind: "", rentalPeriod: "", condition: "", priceKind: "fixed", amountInput: "",
     currencyInput: "", country: "", city: "", detailValues: {} };
 }
 
@@ -67,9 +71,35 @@ export function selectOrdinaryPriceKind(
   state: OrdinaryListingFieldState, priceKind: ListingPriceKind,
 ): OrdinaryListingFieldState {
   if (!["fixed", "free", "negotiable", "unspecified"].includes(priceKind)) throw new Error("price.kind");
+  if ((state.transactionKind === "free_transfer") !== (priceKind === "free")) throw new Error("terms.price");
   return { ...state, priceKind,
     amountInput: priceKind === "fixed" ? state.amountInput : "",
     currencyInput: priceKind === "fixed" ? state.currencyInput : "" };
+}
+export function selectOrdinaryTransactionKind(
+  state: OrdinaryListingFieldState, transactionKind: ListingTransactionKind | "",
+): OrdinaryListingFieldState {
+  if (transactionKind !== "" && !isListingTransactionKind(transactionKind)) throw new Error("terms.invalid");
+  if (transactionKind === state.transactionKind) return state;
+  const free = transactionKind === "free_transfer";
+  return {...state, transactionKind, rentalPeriod: transactionKind === "rent" ? state.rentalPeriod : "",
+    priceKind: free ? "free" : state.priceKind === "free" ? "fixed" : state.priceKind,
+    amountInput: free || state.priceKind === "free" ? "" : state.amountInput,
+    currencyInput: free || state.priceKind === "free" ? "" : state.currencyInput};
+}
+export function selectOrdinaryRentalPeriod(
+  state: OrdinaryListingFieldState, rentalPeriod: ListingRentalPeriod | "",
+): OrdinaryListingFieldState {
+  if (state.transactionKind !== "rent" || rentalPeriod !== "" && !isListingRentalPeriod(rentalPeriod))
+    throw new Error("terms.invalid");
+  return {...state, rentalPeriod};
+}
+/** Terms are a separate attachment; the canonical listing payload keeps its existing seven keys. */
+export function buildOrdinaryListingTerms(state: OrdinaryListingFieldState): ListingOfferTerms {
+  const terms = listingOfferTermsFromChoice(state.transactionKind, state.rentalPeriod);
+  const problem = listingOfferTermsProblem(terms, state.priceKind, state.categoryPath);
+  if (problem || !terms) throw new Error(problem ?? "terms.required");
+  return terms;
 }
 export function setOrdinaryDetail(
   state: OrdinaryListingFieldState, key: string, value: string,

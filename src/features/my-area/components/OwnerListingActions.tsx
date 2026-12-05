@@ -7,12 +7,12 @@ import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { accountUiMessages } from "../../../../lib/i18n/catalogs/accountUi";
 
 type Props = { itemKey: string; title: string; status: string; activity: ListingActivity;
-  canRenew: boolean; busy: boolean; disabled: boolean; editHref: string;
+  closedLabel?: string; canRenew: boolean; busy: boolean; disabled: boolean; editHref: string;
   onRenew: () => void; onStatus: (status: ListingStatus) => void };
 
 /** The same owner controls for ordinary listings and canonical horse offers. */
 export default function OwnerListingActions({ itemKey, title, status, activity, canRenew, busy, disabled,
-  editHref, onRenew, onStatus }: Props) {
+  editHref, onRenew, onStatus, closedLabel }: Props) {
   const { t } = useV2Translation(accountUiMessages);
   const knownStatus = ["active", "paused", "sold"].includes(status);
   const tone = activity.state === "active" ? "border-emerald-100 bg-emerald-50 text-emerald-800"
@@ -26,7 +26,7 @@ export default function OwnerListingActions({ itemKey, title, status, activity, 
       className={`min-h-10 w-full min-w-0 rounded-full border px-3 py-2 text-xs font-bold disabled:opacity-60 ${tone}`}>
       {!knownStatus ? <option value="unknown">{t("status_needs_checking")}</option> : null}
       <option value="active">{status === "active" ? activity.label : t("activate")}</option>
-      <option value="paused">{t("paused")}</option><option value="sold">{t("sold")}</option>
+      <option value="paused">{t("paused")}</option><option value="sold">{closedLabel ?? t("sold")}</option>
     </select>
     {canRenew ? <button type="button" disabled={disabled} onClick={onRenew}
       className="min-h-11 rounded-full border border-neutral-300 bg-white px-3 py-2 text-sm font-bold disabled:opacity-50">

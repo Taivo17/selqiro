@@ -7,6 +7,7 @@ import { publicUiMessages } from "@/lib/i18n/catalogs/publicUi";
 
 
 import Link from "next/link";
+import { listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
 import ListingPrice from "../../../entities/listing/ui/ListingPrice";
 import { getListingPriceDisplay } from "../../../entities/listing/model/priceDisplay";
 import { useRef, type MouseEvent } from "react";
@@ -49,11 +50,12 @@ export default function SearchResultCard({item, returnWindow}: {item: PublicSear
           </>
             : <span className="text-sm text-neutral-500">{t("no_image")}</span>}
         </div>
+        {item.contentType !== "horse_offer" && item.terms ? <p className="mt-3 text-xs font-bold text-amber-800">{listingTransactionKindLabel(item.terms.transaction_kind, uiLanguage)}</p> : null}
         <h3 className="mt-4 line-clamp-2 break-words text-lg font-black leading-tight">{item.title || t("untitled_listing")}</h3>
         {item.description ? <p className="mt-2 line-clamp-2 break-words text-sm leading-6 text-neutral-600">{item.description}</p> : null}
         <p className="mt-2 line-clamp-2 text-xs text-neutral-500">{category ? category + " · " : ""}{item.sellerName || t("seller")}</p>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-4">
-          <ListingPrice price={item.horsePrice ? horsePriceDisplay(item.horsePrice, uiLanguage) : item.displayPrice ?? getListingPriceDisplay({ price: item.price, priceAmount: item.priceAmount })} />
+          <ListingPrice terms={item.contentType === "horse_offer" ? null : item.terms} price={item.horsePrice ? horsePriceDisplay(item.horsePrice, uiLanguage) : item.displayPrice ?? getListingPriceDisplay({ price: item.price, priceAmount: item.priceAmount })} />
           <p className="text-right text-xs text-neutral-500">{place || t("location_unspecified")}</p>
         </div>
       </Link>

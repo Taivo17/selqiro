@@ -1,3 +1,4 @@
+import type { ListingOfferTerms } from "./listingOfferTerms";
 import { uiMessage } from "../../../../lib/i18n/interfaceMessage";
 import { PUBLIC_SEARCH_PAGE_SIZE, PUBLIC_SEARCH_MAX_OFFSET } from "./publicSearch";
 import { listingImageUrl } from "./listingMediaUrl";
@@ -9,6 +10,7 @@ export type PublicSearchCard = {
   imageUrl: string | null; category: string | null; subcategory: string | null; detailCategory: string | null;
   condition: string | null; country: string | null; city: string | null;
   sellerName: string; createdAt: string;
+  terms?: ListingOfferTerms | null;
   displayPrice?: ListingPriceDisplay;
   contentType?: "listing" | "horse_offer";
   horsePrice?: HorsePrice;

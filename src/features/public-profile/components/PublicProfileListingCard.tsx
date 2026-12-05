@@ -7,6 +7,7 @@ import { publicCategoryPath } from "../../../entities/listing/model/publicSearch
 import { horsePriceDisplay } from "../../../entities/horse-offer/model/publicHorse";
 import { getListingPriceDisplay } from "../../../entities/listing/model/priceDisplay";
 import type { PublicSearchCard } from "../../../entities/listing/model/publicSearchResponse";
+import { listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
 import ListingPrice from "../../../entities/listing/ui/ListingPrice";
 import { usePublicImage } from "../../../shared/media/usePublicImage";
 import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
@@ -40,12 +41,13 @@ export default function PublicProfileListingCard({item, expanded, onOpen}: {
         <PublicImageStatus failed={image.failed} loading={image.loading} />
       </div>
         : <span className={`flex items-center justify-center rounded-[20px] bg-neutral-100 text-sm text-neutral-500 ${expanded ? "h-52 sm:h-56" : "h-36"}`}>{t("no_image")}</span>}
+      {item.contentType !== "horse_offer" && item.terms ? <p className="mt-3 text-xs font-bold text-amber-800">{listingTransactionKindLabel(item.terms.transaction_kind, language)}</p> : null}
       <h3 className="mt-3 line-clamp-2 break-words text-base font-black">{item.title || t("untitled_listing")}</h3>
       {item.description ? <p className="mt-2 line-clamp-2 break-words text-sm leading-6 text-neutral-600">{item.description}</p> : null}
       <p className="mt-2 line-clamp-2 break-words text-xs leading-5 text-neutral-500">
         {[category || t("no_category"), location || t("location_unspecified")].join(" · ")}
       </p>
-      <ListingPrice price={item.horsePrice ? horsePriceDisplay(item.horsePrice, language)
+      <ListingPrice terms={item.contentType === "horse_offer" ? null : item.terms} price={item.horsePrice ? horsePriceDisplay(item.horsePrice, language)
         : item.displayPrice ?? getListingPriceDisplay({price: item.price, priceAmount: item.priceAmount})}
         className="mt-auto pt-3" labelClassName="text-lg" />
     </Link>

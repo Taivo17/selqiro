@@ -13,6 +13,7 @@ function loader(overrides={}) {
     if(relative.endsWith('.css'))return {__esModule:true,default:new Proxy({},{get:(_target,key)=>String(key)})};
     const bytes=fs.readFileSync(file), digest=createHash('sha256').update(bytes).digest('hex');
     inputs.set(relative,digest);
+    if(relative.endsWith('.json'))return JSON.parse(bytes.toString());
     const module={exports:{}};cache.set(file,module);
     const result=ts.transpileModule(bytes.toString(),{fileName:file,compilerOptions:{
       target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}});

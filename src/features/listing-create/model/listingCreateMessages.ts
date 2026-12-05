@@ -1,5 +1,6 @@
 import { getCatalogTranslation, type TranslationParams } from "../../../../lib/i18n/useTranslation";
 import { isListingInputMessage, translateListingInputMessage } from "../../../entities/listing/model/listingInputMessages";
+import { isListingOfferTermsMessage, translateListingOfferTermsMessage } from "../../../entities/listing/model/listingOfferTermsMessages";
 
 export const listingCreateMessages = {
   "en": {
@@ -64,6 +65,8 @@ export const listingCreateMessages = {
     "detailsHelp": "Fill in the details you know. Include the unit with each measurement, such as “90 kW” or “120 cm”. Text and units are not converted.",
     "condition": "Condition",
     "chooseItemCondition": "Choose the item’s condition",
+    "wantedCondition": "Desired condition",
+    "chooseWantedCondition": "Choose the condition of the item you want to buy",
     "chooseCondition": "Choose a condition",
     "conditionNew": "New",
     "conditionUsed": "Used",
@@ -91,6 +94,16 @@ export const listingCreateMessages = {
     "priceByAgreement": "Negotiable",
     "checkPrice": "Check the price.",
     "priceHeading": "Price and currency",
+    "budgetHeading": "Budget and currency",
+    "budgetType": "Budget type",
+    "budgetFixed": "Fixed budget",
+    "budgetNegotiable": "Budget negotiable",
+    "budgetUnspecified": "No budget",
+    "budgetAmount": "Budget amount",
+    "enteredBudget": "Entered budget",
+    "freeTransferPriceHelp": "This item is offered free of charge. No amount or currency is required.",
+    "savedTransactionKind": "Transaction: {kind}",
+    "savedRentalPeriod": "Rental price per: {period}",
     "priceType": "Price type",
     "amount": "Amount",
     "amountPlaceholder": "For example, 25.50",
@@ -233,6 +246,8 @@ export const listingCreateMessages = {
     "detailsHelp": "Täida need väljad, mida tead. Lisa mõõtühik koos väärtusega, näiteks „90 kW” või „120 cm”. Teksti ja mõõtühikuid praegu ei teisendata.",
     "condition": "Seisukord",
     "chooseItemCondition": "Vali eseme seisukord",
+    "wantedCondition": "Soovitud seisukord",
+    "chooseWantedCondition": "Vali ostetava eseme soovitud seisukord",
     "chooseCondition": "Vali seisukord",
     "conditionNew": "Uus",
     "conditionUsed": "Kasutatud",
@@ -260,6 +275,16 @@ export const listingCreateMessages = {
     "priceByAgreement": "Kokkuleppel",
     "checkPrice": "Kontrolli hinda.",
     "priceHeading": "Hind ja valuuta",
+    "budgetHeading": "Eelarve ja valuuta",
+    "budgetType": "Eelarve liik",
+    "budgetFixed": "Kindel eelarve",
+    "budgetNegotiable": "Eelarve kokkuleppel",
+    "budgetUnspecified": "Eelarvet ei lisa",
+    "budgetAmount": "Eelarve summa",
+    "enteredBudget": "Sisestatud eelarve",
+    "freeTransferPriceHelp": "Ese antakse üle tasuta. Summat ega valuutat pole vaja lisada.",
+    "savedTransactionKind": "Tehingu liik: {kind}",
+    "savedRentalPeriod": "Rendihinna periood: {period}",
     "priceType": "Hinna liik",
     "amount": "Summa",
     "amountPlaceholder": "Näiteks 25,50",
@@ -346,6 +371,7 @@ export type ListingCreateMessageKey = keyof typeof listingCreateMessages.en;
 /** Presentation only: never used for journal keys, request identity or payload language. */
 export function translateListingCreateMessage(language: string | null | undefined, message: string | null | undefined, params?: TranslationParams): string {
   if (!message) return "";
+  if (isListingOfferTermsMessage(message)) return translateListingOfferTermsMessage(language, message);
   if (isListingInputMessage(message)) return translateListingInputMessage(language, message, params);
   const key = Object.hasOwn(listingCreateMessages.en, message) ? message as ListingCreateMessageKey : "unknownError";
   return getCatalogTranslation(language, listingCreateMessages, key, params);

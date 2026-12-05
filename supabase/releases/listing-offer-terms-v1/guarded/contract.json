@@ -1,0 +1,179 @@
+{
+  "format": "selqiro-listing-offer-terms-release-20261205-v1",
+  "schema_version": 1,
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "baseline_commit": "e8235d6a027300d3c352f2ca4dc72398b30f9aff",
+  "source_report_sha256": "ee3c366f07b3dd3cd6f7e03c7e1414896342af98778840b193d2a85a2f50fad7",
+  "source_catalog_sha256": "afcbc43dc31be0c337fd2b9ee1725eeb7f816c99706defa7909bb511a266541f",
+  "expected_catalog_sha256": "ef6ae455ad23a6f9d9555667e28b2683f38523b6f53f84f246ebda8ff6dc3ca2",
+  "before_fingerprint_sha256": "0a83ff112f0e24a32d2261fcbab1a2408ac4fae0a7e8bffde36a244a1d6a5250",
+  "after_fingerprint_sha256": "5ef72ca4fadf232cb915e355e6fc0725285958fd738434ae8a02534bacaa59de",
+  "marker": {
+    "rows": [
+      {
+        "enabled": true,
+        "singleton": true,
+        "release_id": "listing-publication-hosted-preview-v1",
+        "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+        "project_ref": "vyjletlmwoiwxsnsunlm",
+        "release_ready": true,
+        "storage_authority_version": "source-part-rfc3986-v1"
+      }
+    ],
+    "count": 1
+  },
+  "verify_context": {
+    "isolation": "repeatable read",
+    "read_only": "on",
+    "search_path": "pg_catalog",
+    "current_role": "postgres",
+    "lock_timeout": "2s",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "statement_timeout": "15s",
+    "server_version_num": "170006",
+    "timezone": "UTC",
+    "idle_in_transaction_session_timeout": "20s",
+    "transaction_timeout": "30s"
+  },
+  "apply_context": {
+    "isolation": "read committed",
+    "read_only": "off",
+    "search_path": "pg_catalog",
+    "current_role": "postgres",
+    "lock_timeout": "2s",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "statement_timeout": "15s",
+    "server_version_num": "170006",
+    "timezone": "UTC",
+    "idle_in_transaction_session_timeout": "20s",
+    "transaction_timeout": "30s"
+  },
+  "maximum_response_bytes": 524288,
+  "maximum_query_bytes": 131072,
+  "section_limits": {
+    "columns": 512,
+    "constraints": 256,
+    "defaults": 64,
+    "functions": 82,
+    "indexes": 256,
+    "memberships": 64,
+    "policies": 128,
+    "relations": 21,
+    "roles": 7,
+    "schemas": 8,
+    "triggers": 128
+  },
+  "expected_counts": {
+    "before": {
+      "columns": 265,
+      "constraints": 138,
+      "defaults": 3,
+      "functions": 82,
+      "indexes": 99,
+      "memberships": 20,
+      "policies": 58,
+      "relations": 21,
+      "roles": 7,
+      "schemas": 8,
+      "triggers": 33
+    },
+    "after": {
+      "columns": 272,
+      "constraints": 151,
+      "defaults": 3,
+      "functions": 82,
+      "indexes": 102,
+      "memberships": 20,
+      "policies": 58,
+      "relations": 21,
+      "roles": 7,
+      "schemas": 8,
+      "triggers": 38
+    }
+  },
+  "ddl_files": [
+    {
+      "name": "01_terms.sql",
+      "bytes": 7240,
+      "sha256": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d"
+    },
+    {
+      "name": "02_policy.sql",
+      "bytes": 1553,
+      "sha256": "d4d76d890202c2cacf5b515b1585b948dd8fef8543ebd962c75fd9caf1e2cc52"
+    },
+    {
+      "name": "03_publication.sql",
+      "bytes": 6221,
+      "sha256": "805e68301030b86f33408b5aeab6ae41504f2d0d1191dc24fc3b0077081971e7"
+    },
+    {
+      "name": "04_owner.sql",
+      "bytes": 5003,
+      "sha256": "b2a0c4d3af64de87dc5e1bc58c7153cef6518979883eddedf1c7484dcf66db74"
+    },
+    {
+      "name": "05_search.sql",
+      "bytes": 9009,
+      "sha256": "2ce137609cdf9ffa8d32b1005ec0928988836d582bbb48047ea02bbbc2745ecf"
+    },
+    {
+      "name": "06_detail.sql",
+      "bytes": 4680,
+      "sha256": "ba0edff7260bc0208a45745fca53e53c75eb5ab1c6732110a3b0c35b9cef6dde"
+    },
+    {
+      "name": "07_profile.sql",
+      "bytes": 7176,
+      "sha256": "247a430d57c7cb9582d439b1a19115f13f01a7338e6cef1dd40cfe51e4d90661"
+    },
+    {
+      "name": "08_my_area.sql",
+      "bytes": 4926,
+      "sha256": "35b9f93075e492e918c89692b353fe0af209d0c5bf95c62546523ad622e58d87"
+    },
+    {
+      "name": "09_message_price.sql",
+      "bytes": 1421,
+      "sha256": "617c77f70ad55b255ecbfdd6aed6e7039baf3b7c2fc77cacecf19a4e9e92a44c"
+    },
+    {
+      "name": "10_message_snapshot.sql",
+      "bytes": 3112,
+      "sha256": "1e4efd3d61e5faf306a90b45f042aa5de886b0bcbcdb9d271f4bbd49f26fd7c5"
+    },
+    {
+      "name": "11_privileges.sql",
+      "bytes": 2957,
+      "sha256": "f1c934896ed0c8c7d0e14e31e808f4485dbec903aa3821301f95e532eaad4e02"
+    }
+  ],
+  "operations": {
+    "application_data_writes": 0,
+    "storage_operations": 0,
+    "account_content_rows_read": 0,
+    "function_creations": 17,
+    "function_replacements": 5,
+    "schema_creations": 1,
+    "table_creations": 2,
+    "new_triggers": 5,
+    "notification": "pgrst:reload schema"
+  },
+  "execution": {
+    "maximum_apply_attempts": 1,
+    "independent_readback_required": true,
+    "apply_receipt_confirms_commit": false,
+    "before_from": "accepted_live_catalog_plus_required_absence_of_new_targets",
+    "after_from": "native_observed_deltas_on_matching_live_fields",
+    "table_dml_revocations": [
+      "public.listings",
+      "public.listing_images"
+    ],
+    "table_select_unchanged": true
+  }
+}

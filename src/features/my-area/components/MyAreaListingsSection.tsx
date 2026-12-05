@@ -8,6 +8,7 @@ import { useV2Translation } from "@/src/shared/i18n/V2LanguageProvider";
 import { accountUiMessages } from "@/lib/i18n/catalogs/accountUi";
 
 
+import { listingClosedLabel } from "../../../entities/listing/model/listingOfferPresentation";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {v2IntegrationEnabled} from "../../../shared/config/v2Integration";
@@ -82,7 +83,7 @@ export default function MyAreaListingsSection() {
           onChange={e => setStatusFilter(e.target.value as MyAreaListingsStatusFilter)} className={control}>
           <option value="all">{t("all_statuses")}</option>
           <option value="active">{t("active_and_expired")}</option>
-          <option value="paused">{t("paused")}</option><option value="sold">{t("sold")}</option>
+          <option value="paused">{t("paused")}</option><option value="sold">{listingClosedLabel(null, uiLanguage)}</option>
         </select>
         {filtersActive ? <button type="button" disabled={busy} onClick={clearFilters} className={control}>{t("clear")}</button> : null}
       </div>

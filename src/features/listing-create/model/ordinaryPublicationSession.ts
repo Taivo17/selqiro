@@ -9,6 +9,8 @@ import {preparePublicationFile, preparedImageDescriptor, preparationMatchesUploa
 import {measurePhotoTask} from "../../../entities/listing/model/photoPerformance";
 import type { OfferLocationCommand } from "../../../entities/location/model/offerLocation";
 import { captureListingOfferLocation } from "../../../entities/listing/model/listingOfferLocationCommand";
+import { parseListingOfferTerms, listingOfferTermsProblem, listingOfferTermsEqual,
+  type ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 import { bindOrdinaryPublicationJournal, locationPreparationRejected, publicationImageJournal, type JourneyJournal } from "./ordinaryPublicationJournal";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
@@ -135,16 +137,18 @@ export class OrdinaryPublicationSession {
     return this.run(async g => { const snapshot = await this.status(g, this.journal());
       if (snapshot) this.change({phase: "resume", message: "attemptFound"}); });
   }
-  start(listing: ListingCreationInput, selected: readonly Blob[], onIntentCreated?: (requestKey: string) => void,
-    locationCommand?: OfferLocationCommand): Promise<void> {
+  start(listing: ListingCreationInput, selected: readonly Blob[], terms: ListingOfferTerms,
+    onIntentCreated?: (requestKey: string) => void, locationCommand: OfferLocationCommand = {action: "keep"}): Promise<void> {
     if (this.operation) return this.operation;
     // Capture at the user action boundary, before even the cross-tab lock awaits.
     // A caller may replace or mutate its form state while another tab holds it.
-    let j: JourneyJournal, capturedListing: ListingCreationInput, captured: Blob[];
+    let j: JourneyJournal, capturedListing: ListingCreationInput, capturedTerms: ListingOfferTerms, captured: Blob[];
     try {
-      j = locationCommand === undefined ? {version: 1, requestKey: this.deps.uuid(), dispatched: []}
-        : {version: 2, requestKey: this.deps.uuid(), dispatched: [], locationCommand: captureListingOfferLocation(locationCommand)};
+      capturedTerms = parseListingOfferTerms(terms);
+      j = {version: 2, requestKey: this.deps.uuid(), dispatched: [], locationCommand: captureListingOfferLocation(locationCommand)};
       capturedListing = bindPrepareListingPublicationCommand({...this.args(j), listing, images: []}).p_input;
+      const problem = listingOfferTermsProblem(capturedTerms, capturedListing.price.kind, capturedListing.category_path);
+      if (problem) throw new Error(problem);
       captured = this.captureFiles(selected);
     } catch (error) {
       if (error instanceof Error && error.message === "offer_location_expired" && !this.hasIntent()) {
@@ -171,9 +175,9 @@ export class OrdinaryPublicationSession {
       onIntentCreated?.(j.requestKey);
       let value: unknown;
       try {
-        value = await this.deps.request(j.version === 2 ? "prepare-with-location" : "prepare",
-          {...this.args(j), listing: bound.p_input, images: bound.p_images,
-            ...(j.version === 2 ? {locationCommand: j.locationCommand} : {})}, this.abort.signal);
+        value = await this.deps.request("prepare-with-terms",
+          {...this.args(j), listing: bound.p_input, images: bound.p_images, terms: capturedTerms,
+            locationCommand: j.version === 2 ? j.locationCommand : {action: "keep"}}, this.abort.signal);
       } catch (error) {
         if (j.version !== 2 || !(error instanceof Error) || error.message !== "offer_location_expired") throw error;
         this.checkGeneration(g);
@@ -184,7 +188,9 @@ export class OrdinaryPublicationSession {
         this.change({...initial(), message: "locationSelectionExpired"}); return;
       }
       this.checkGeneration(g);
-      const s = publicationSnapshot(value, this.deps.actor, j.requestKey); this.change({snapshot: s});
+      const s = publicationSnapshot(value, this.deps.actor, j.requestKey);
+      if (!listingOfferTermsEqual(s.terms, capturedTerms)) throw new Error("publication_response");
+      this.change({snapshot: s});
       await this.complete(g, j, s);
     }, true);
   }

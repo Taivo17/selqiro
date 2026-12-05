@@ -139,11 +139,11 @@ run('temporary readiness block preserves unsaved selection; missing categories r
 
 run('public V2 wrapper sends exact filter and preserves canonical horse UUID; strict envelope guards and old V1 remain', () => withRuntime(async h => {
   const request = {sellerSlug: 'synthetic-shop', storeCategoryId: ids.child, offset: 0, limit: 24};
-  const item = {content_type: 'horse_offer', content_id: ids.offer, offer_type: 'sale', title: 'Stored horse', description_preview: 'Public horse',
+  const item = {content_type: 'horse_offer', content_id: ids.offer, offer_type: 'sale', terms: null, title: 'Stored horse', description_preview: 'Public horse',
     price: {kind: 'contact', amount: null, currency: 'EUR', period: null}, category: 'horses', subcategory: 'sale', detail_category: null,
     condition: null, country: 'EE', city: 'Paide', image_url: null, seller_name: 'Synthetic shop', seller_slug: 'synthetic-shop',
     seller_avatar_url: null, seller_type: 'private', created_at: '2026-11-10T10:00:00Z'};
-  const envelope = {schema_version: 2, content_scope: 'public_profile_marketplace', seller_slug: 'synthetic-shop', profile_available: true,
+  const envelope = {schema_version: 3, content_scope: 'public_profile_marketplace', seller_slug: 'synthetic-shop', profile_available: true,
     store_category_id: ids.child, sort: 'newest', items: [item], total_count: '1', result_limit: 24, result_offset: 0,
     has_more: false, next_offset: null, window_limit_reached: false};
   const parse = h.load('src/entities/listing/model/publicRead/publicProfileMarketplaceV2.ts').parsePublicProfileMarketplaceV2;

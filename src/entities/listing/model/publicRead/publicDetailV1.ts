@@ -1,4 +1,6 @@
 /** Existing public detail contract, used by the isolated integrated journey. */
+import { readPublicListingTerms } from "./offerTermsRead";
+import type { ListingOfferTerms } from "../listingOfferTerms";
 import {listingImageUrl} from "../listingMediaUrl";
 import {ensure, record, text, listingId, parsePriceRead, type PriceRead} from "./priceRead";
 export type PublicImage = {id:string;thumb_url:string|null;medium_url:string|null;original_url:string|null;
@@ -6,7 +8,7 @@ export type PublicImage = {id:string;thumb_url:string|null;medium_url:string|nul
 export type DetailField = {key:string;label:string;value:string};
 export type PublicDetail = {
   content_type:"listing";content_id:string;title:string|null;description:string|null;
-  title_truncated:boolean;description_truncated:boolean;price:PriceRead;
+  title_truncated:boolean;description_truncated:boolean;price:PriceRead;terms:ListingOfferTerms|null;
   category:string|null;subcategory:string|null;detail_category:string|null;condition:string|null;
   country:string|null;city:string|null;image_url:string|null;images:PublicImage[];images_has_more:boolean;
   details:DetailField[];details_truncated:boolean;seller_name:string|null;seller_slug:string|null;
@@ -43,10 +45,10 @@ function field(value:unknown):DetailField {
 export function parsePublicDetailV1(value:unknown,requestedId:string):{requestedId:string;item:PublicDetail|null} {
   listingId(requestedId);
   const e=record(value,["schema_version","content_scope","requested_id","item"]);
-  ensure(e.schema_version===1&&e.content_scope==="public_ordinary_listing_detail"&&e.requested_id===requestedId);
+  ensure(e.schema_version===2&&e.content_scope==="public_ordinary_listing_detail"&&e.requested_id===requestedId);
   if(e.item===null)return {requestedId,item:null};
   const r=record(e.item,["content_type","content_id","title","description","title_truncated","description_truncated",
-    "price","category","subcategory","detail_category","condition","country","city","image_url","images",
+    "price","terms","category","subcategory","detail_category","condition","country","city","image_url","images",
     "images_has_more","details","details_truncated","seller_name","seller_slug","seller_avatar_url","seller_type","created_at","active_until"]);
   ensure(r.content_type==="listing"&&listingId(r.content_id)===requestedId);
   ensure(r.seller_type==="private"||r.seller_type==="business");
@@ -56,9 +58,10 @@ export function parsePublicDetailV1(value:unknown,requestedId:string):{requested
   ensure(Array.isArray(r.details)&&r.details.length<=32);const details=r.details.map(field);
   ensure(new Set(details.map(x=>x.key)).size===details.length);
   const created=date(r.created_at,false);ensure(created!==null);
+  const price = parsePriceRead(r.price);
   return {requestedId,item:{content_type:"listing",content_id:requestedId,title:bounded(r.title,4096),
     description:bounded(r.description,32768),title_truncated:bool(r.title_truncated),
-    description_truncated:bool(r.description_truncated),price:parsePriceRead(r.price),category:text(r.category),
+    description_truncated:bool(r.description_truncated),price,terms:readPublicListingTerms(r.terms,price),category:text(r.category),
     subcategory:text(r.subcategory),detail_category:text(r.detail_category),condition:text(r.condition),
     country:text(r.country),city:text(r.city),image_url:imageUrl(r.image_url),images,images_has_more:imagesMore,
     details,details_truncated:bool(r.details_truncated),seller_name:text(r.seller_name),seller_slug:text(r.seller_slug),

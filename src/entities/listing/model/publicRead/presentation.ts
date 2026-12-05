@@ -10,7 +10,7 @@ export function priceReadDisplay(price: PriceRead): ListingPriceDisplay {
     priceLabelKey: price.kind === "unspecified" ? "ask_price" : price.kind, priceNote: null};
 }
 export function publicCard(item: SearchCardV2): ProductListingCard {
-  return {id: item.id, title: item.title || "", description: item.description, ...priceReadDisplay(item.price),
+  return {id: item.id, terms: item.terms, title: item.title || "", description: item.description, ...priceReadDisplay(item.price),
     priceAmount: item.price.kind === "fixed" ? item.price.amount : item.price.kind === null ? item.price.legacy_amount : null,
     currency: item.price.currency, imageUrl: item.imageUrl, category: item.category, subcategory: item.subcategory,
     condition: item.condition, locationLabel: [...new Set([item.city, item.country].filter(Boolean))].join(" · "),
@@ -18,7 +18,7 @@ export function publicCard(item: SearchCardV2): ProductListingCard {
     sellerSlug: item.sellerSlug, sellerType: item.sellerType, isHighlighted: false, href: `/v2/listing/${item.id}`};
 }
 export function publicDetail(item: PublicDetail): ProductListingDetail {
-  return {...publicCard({id: item.content_id, title: item.title, description: item.description, price: item.price,
+  return {...publicCard({id: item.content_id, title: item.title, description: item.description, price: item.price, terms: item.terms,
     category: item.category, subcategory: item.subcategory, detailCategory: item.detail_category, condition: item.condition,
     country: item.country, city: item.city, imageUrl: item.image_url, sellerName: item.seller_name, sellerSlug: item.seller_slug,
     sellerAvatarUrl: item.seller_avatar_url, sellerType: item.seller_type, createdAt: item.created_at}),

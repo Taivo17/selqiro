@@ -1,5 +1,17 @@
 # Avalike piltide konto saadavus — 05.12.2026
 
+## 05.12 vastuvõtu täiendus
+
+Allpool olev ettevalmistuse kirjeldus on r2 ajalugu. Sama kandidaat on nüüd
+e8235d6 lähtekoodis ning tegeliku jooksu eraldi readback kinnitab kolme SQL-funktsiooni
+commit’itud olekut. Kasutaja kinnitas kiiret pildikasutust; Verceli Ready / Production
+ja GitHubi vastavus on vastu võetud. R1/r2 pakette ega teste ei korrata.
+
+Konto sulgemist ei aktiveeritud. Piiratud omaniku päris HTTP-katse, sama CDN-kirje
+täpne aegumine, vana V1 otselingid ja 100 000 kasutaja koormus on endiselt eraldi
+tõendamata piirid. See täiendus on checkpoint’is järgmise lähtekoodisammu jaoks,
+mitte eraldi praegu Macis rakendatud dokumendimuudatus.
+
 ## Eesmärk ja lähtealus
 
 Commit `3631bab02d4080ad4f59f6cfcbd874b626344da1` on vastu võetud lähtealus. Selle
