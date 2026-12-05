@@ -111,7 +111,8 @@ test('unmounting an active background image cancels its source before releasing 
 test('unmounting a queued or unobserved image never starts it later', t => {
   const r = setup(t), images = [0, 1, 2, 3, 4].map(index => r.image(base + index));
   images.slice(0, 4).forEach(image => image.intersect());
-  const unseenObserver = [...r.observers][0], unseenElement = images[4].image;
+  const unseenElement = images[4].image;
+  const unseenObserver = [...r.observers].find(observer => observer.elements.has(unseenElement));
   images[3].unmount(); images[4].unmount();
   unseenObserver.callback([{target: unseenElement, isIntersecting: true}]); r.flush();
   images[0].load(); images[1].load(); images[2].load();

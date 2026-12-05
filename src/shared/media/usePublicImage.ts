@@ -34,23 +34,33 @@ export function usePublicImage(source: string | null | undefined, defer = false)
   const [outcome, setOutcome] = useState<{ request: ImageRequest; failed: boolean } | null>(null);
   const operation = useRef<ImageOperation | null>(null);
   const active = !!source && (!defer || requested === request);
+  const settled = outcome?.request === request;
   const failed = outcome?.request === request && outcome.failed;
 
   useEffect(() => {
-    if (!source || active) return;
+    if (!source || !defer || settled) return;
     const element = ref.current;
     if (!element) return;
     let live = true;
-    const start = () => { if (live) setRequested(request); };
-    if (typeof IntersectionObserver !== "function") { start(); return () => { live = false; }; }
+    const update = (nearby: boolean) => {
+      if (!live) return;
+      // Already-started reads finish normally. Waiting cards must leave the
+      // queue when scrolled away, and may rejoin if they become nearby again.
+      const ticket = operation.current;
+      if (ticket?.request === request && ticket.started) return;
+      setRequested(nearby ? request : null);
+    };
+    if (typeof IntersectionObserver !== "function") { update(true); return () => { live = false; }; }
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { start(); observer.disconnect(); }
+      for (const entry of entries) if (entry.target === element) update(entry.isIntersecting);
     }, { rootMargin: "250px 0px", threshold: 0 });
     // The browser also intersects overflow ancestors, so horizontally clipped
     // thumbnails do not consume slots until scrolled into the thumbnail strip.
+    // Keep observing until settlement: effect replay can replace a started
+    // operation with a waiting one while preserving this same image element.
     observer.observe(element);
     return () => { live = false; observer.disconnect(); };
-  }, [source, active, request]);
+  }, [source, defer, request, settled]);
 
   useEffect(() => {
     if (!active) return;
