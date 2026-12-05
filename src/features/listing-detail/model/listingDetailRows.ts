@@ -5,6 +5,7 @@ import { getCatalogTranslation, type TranslationParams } from "../../../../lib/i
 import type { Language } from "../../../../lib/i18n/translations";
 import { publicUiMessages } from "../../../../lib/i18n/catalogs/publicUi";
 import type { ProductListingDetail } from "../../../entities/listing/model/types";
+import { listingContactLabels } from "../../../entities/listing/model/listingOfferPresentation";
 
 /** The expanded view contains every projected field, including zero and false. */
 function stringifyDetailValue(value: unknown): string {
@@ -45,7 +46,7 @@ export function buildDetailRows(
     [t("subcategory"), listing.subcategory ? getCategoryLabel(listing.subcategory, listing.subcategory, uiLanguage) : null],
     [t("condition"), searchConditionLabel(listing.condition, uiLanguage)],
     [t("location"), listing.locationLabel],
-    [t("seller"), listing.sellerName],
+    [listingContactLabels(listing.terms, uiLanguage).owner, listing.sellerName],
   ];
 
   const detailRows = Object.entries(listing.details || {})

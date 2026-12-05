@@ -3240,3 +3240,13 @@ Laia listings/listing_images SELECT-õiguse kõrvaldamine jääb järgmiseks õi
 Paigaldaja sõltumatu lõppülevaatus: 29 piiritletud kontrolli läbisid. Jätkamise
 koondoleku viga parandati; läbitud teste ega nende tõendeid ei korrata. Need
 on ettevalmistuse kontrollid, mitte uus Maci või pilve rakendustõend.
+
+
+## 05.12.2026 — tehinguliigi vastuvõtt ja kuulutuse jätkamise parandus
+
+- Raport `selqiro-kuulutuse-tehinguliik-20261205-raport-20261205-182503Z-838f481adffe.json` kinnitab 8cdde3f rakendumise, ühe SQL-i ning sõltumatu readback’i, sihitud kontrollid/build’i ja commit/push’i. Sama commit’i Ready / Production ning nelja tehinguliigi avalikud kuulutused on kasutaja kuvatõmmistel. Vana paigaldust ei korrata.
+- Järgmise mustandi asukoha puudumise põhjus korrati: reset-callback loob uue põlvkonna enne editing-teadet, vana hook tarbis eeltäite published-olekus. Parandus lükkab eeltäite edasi ja tõkestab hilise vastuse esitatud või muudetud mustandisse.
+- Ebaselge lõpliku avaldamisvastuse järel lisati üks seotud status-lugemine ligikaudu 8-sekundilise piiriga. Uuesti avaldamist, üleslaadimist ega päeviku kustutamist ei tehta. Kasutaja kinnitas, et vana müügi lõpptulemus ilmus käsitsi Kontrolli ja jätka järel; algse vea täpne etapp pole teada.
+- Ebakindla oleku Kontrolli tulemust ei vaja uut reeglikinnitust. Lõppoleku teade on ülimuslik hilisele reeglite laadimise veale. Detailivaate ostja/avaldaja ja asukoha tekst ühtlustati.
+- 51 uut sihitud juhtumit, 28 seotud olemasolevat regressiooni ning täielik build läbisid ettevalmistuses. Paigaldaja 21 piiritletud kontrolli läbisid; uue etapi npm-tõendi jätkamiskaitse parandati. Esimene build’i keskkonnatõrge (väljaspool juurt asuv node_modules link) säilitati logis ja lahendati samade sõltuvuste kohaliku koopiaga.
+- Uus parandus on ette valmistatud eraldi pakina. Maci kirjutusi, SQL-i, Giti push’i ega deployment’i ei tehtud siin. Täpne järg: HOSTED_PORTAL.md üks uus käsk → sama jooksu raport → sama commit’i Ready / Production → ühe järgmise vormi asukoht ja avaldamise lõpptulemus.

@@ -1,48 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 05.12.2026 Europe/Tallinn — tehinguliigi eelkontroll vastu võetud; V2 teostus ette valmistatud
+Seisukirje: 05.12.2026 Europe/Tallinn — tehinguliigi paigaldus ja neli avaldamist vastu võetud; vormi jätkamise parandus ette valmistatud
 
 ## Praegune checkpoint
 
-Viimane kinnitatud Maci/Giti ja tootmise lähtealus on e8235d6. Kümne pildi galerii kiirus on kasutaja poolt vastu võetud. Tehinguliigi read-only eelkontroll lõpetas edukalt 05.12 kell 19:14:56 Tallinn. Ühe praeguse V2 lepingu ost/müük/tasuta/rent teostus on ette valmistatud; uus SQL-rakendus, commit/push ja Verceli versioon vajavad selle paketi tegeliku jooksu raportit. V1 kasutajaliidese ja vanade brauserivastuste ühilduvust ei säilitata.
+Tegelik lähtealus on 8cdde3f: paigaldusraport, SQL-i eraldi readback, commit/push ning sama commit’i Ready / Production on vastu võetud. Kasutaja avaldas müügi, ostu, tasuta üleandmise ja rendi. Järgmise vormi asukoha eeltäite ning ebaselge avaldamisvastuse järelkontrolli parandus on eraldi lähtekoodipakina valmis; selle Maci rakendumine ja deployment vajavad uut raportit.
 
 ## Lähtekood ja tõendi piir
 
-- **Tegelik lähtealus:** e8235d6a027300d3c352f2ca4dc72398b30f9aff; puu 7d10a381ad18431f71f52c101308ba95004f9df7; 2836 faili. Vastuvõetud raportis main, puhas tracked tööpuu ja muutumatu index. Värske remote ja kõik kohalikud kirjutuse eelkontrollid teeb uuendaja.
-- **Lõpetatud kataloogilugemine:** Raport selqiro-kuulutuse-tehinguliigi-eelkontroll-20261205-raport-20261205-171456Z-c9b38c467eb2.json; SHA-256 ee3c366f07b3dd3cd6f7e03c7e1414896342af98778840b193d2a85a2f50fad7. 65 funktsiooni, 19 relatsiooni, 58 RLS-reeglit. Üks READ ONLY / REPEATABLE READ päring, lõpus ROLLBACK; rakenduse/andmebaasi/Storage’i/Giti kirjutusi ei olnud. Sama eelkontrollipaketti ei korrata.
-- **Kasutaja otsus:** Kasutaja on ainus testija; V1 lehe toimimine pole enam vajalik. Edasi üks V2 vastuseleping. Nimes olev _v1 ei tõenda kasutuseta koodi: praeguse V2 õiguste, avaldamise, raha ja fotode ühised funktsioonid säilivad.
-- **Teostus:** Üldkuulutuse eraldi terms objekt ning revision. Uuel kuulutusel selge tehinguliigi valik; vanal kirjel null. Muutmises liigi ja hinna ühine CAS; otsingufilter enne koguarvu ja lehekülge. Uued sõnumikaardid saavad tähendusega hinna; vanu kaarte ei kirjutata ümber.
-- **Tegelik õiguste piir:** Kataloogis on listings/listing_images PUBLIC SELECT USING(true). See on vaadeldud õiguste pind, mitte selles töös korratud HTTP-rünnak. Praegune V2 poe-rubriigi muutmine loeb veel listings tabelit; üldist SELECT-keeldu ei lisata pimesi. Järgmine eraldi õiguste töö peab eemaldama selle sõltuvuse ja sulgema kasutuseta otsetee.
-- **Vana kirjutustee:** Praeguste kutsete kontrolli järel eemaldab kandidaat listings/listing_images tabelite INSERT/UPDATE/DELETE õigused PUBLIC/anon/authenticated rollidelt ning vanade asendatud RPC-de avalikud õigused. Praeguste serverikirjutajate ja service_role õigused ning vajalik SELECT säilivad. See ei kustuta ühtegi tabelirida.
+- **Tegelik lähtealus:** 8cdde3fe9babf1944e2faeb2fcfcf2249a211b3b; puu 217fd0a4e7cf4bb030aaebb639adaef163c1fe9f; 2877 lähtefaili. Raporti lõpus main, kontrollitud push, puhas tracked/index ja tavaline untracked loend. Ignoreeritud failid pole inventeeritud; värsked kirjutuse eelkontrollid teeb uus uuendaja.
+- **Vastu võetud paigaldus:** selqiro-kuulutuse-tehinguliik-20261205-raport-20261205-182503Z-838f481adffe.json; SHA-256 860cee44f794aae77593654ec1361cd5383af6c6d9a22d2f436b898da6dc7149. Üks SQL-rakendus, eraldi kinnitav lugemine, 228 sihitud juhtumi ning build’i raportitõendid. Toor-TAP ja Maci build’i logikeha pole eraldi lisatud; kontrolliti raporti tõendeid ja muutumatut paigaldajat. Sama paketti ei korrata.
+- **Kasutaja tegelik katse:** 8cdde3f Ready / Production on eraldi kuvatõmmisel. Neli liiki, hinnatähendused ja pildid on avalikus vaates olemas. Ostule Tartu, tasuta üleandmisele Tori ning rendile Viisu valiti käsitsi. Müügi ebakindel tulemus kinnistus kasutaja sõnul pärast Kontrolli ja jätka; üks muu avaldamine lõpetas kohe. Pildid ei tõenda algse vastuse vea täpset etappi.
+- **Paranduse ulatus:** Uue mustandi eeltäide ootab editing-olekut ning hiline vastus peab sobima sama sessiooni, põlvkonna, konto ja puutumata esitamata mustandiga. Ebaselge lõppvastuse järel üks kuni ligikaudu 8-sekundiline status-lugemine; sama konto/päringu/katse kviitung kinnitab tulemuse. Automaatset avaldamis- ega üleslaadimiskordust pole. Ebakindla oleku nupp loeb tulemust ilma uue reeglikinnituseta. Detailis üks ühine avaldaja/ostja sõnastus.
+- **Säiliv õiguste töö:** Varem vaadeldud listings/listing_images PUBLIC SELECT USING(true) pind vajab eraldi lõpetamist. Praegune V2 poe-rubriigi muutmine loeb veel listings tabelit; selle omanikukontrolliga lugemise eraldamine peab eelnema kasutuseta otsetee sulgemisele. Seda ei segata käesoleva vormiparandusega.
+- **Ajalugu:** docs/continuity/history/before-listing-create-followup-20261205-8cdde3f/ säilitab eelneva ettevalmistuse kolm seisufaili bait-baidilt. V1 lehe ühilduvust ei nõuta; V2 kasutuses jagatud _v1 abifunktsioonid säilivad.
 
 ## Tegelik kohalik katse
 
-- 228 sihitud tegeliku TypeScripti/Reacti kontrolli läbisid: muutmine 142, loomine 12, serveriadapter 15, avalikud lugejad/otsing/kuvamine 37, Reacti renderdus 7 ja native SQL vastuste kliendiparserid 15. Need on sünteetilised kohalikud katsed, mitte 228 sõltumatut turvagarantiid.
-- PostgreSQL 17.6 native käitumise 17 koondjuhtu läbisid; nende seas kõigi 164 kategoorialehe vastavus, päris mitme ühenduse võistlus, vana/uue avaldamise jätk, viis hobuse liiki, sõnumihetktõmmise säilimine ning otse DML-i sulgemine.
-- Pakitud SQL-i üheksa native kaitsekontrolli ning 28 range vastuse-/lepingukontrolli läbisid. Tootmisparameetritega SQL keeldus sünteetilisest baasist; sünteetilise seosega sama SQL kinnitas enne/pärast oleku ja vea korral ROLLBACK-i. Ükski neist ei olnud päris pilvemutatsioon.
-- Paigaldaja 29 piiritletud kontrolli läbisid; parandati läbitud testide koondoleku jätkamine ilma teste kordamata. Üks püsiv SQL-kavatsus, sõltumatu readback, ebaselge tulemuse kordamisest keeldumine, päevik ja täpne raport säilisid. Kontrollis ei käivitatud Maci ega pilvetoiminguid.
-- Täielik Next.js 16.4.6 build läbis ettevalmistuskeskkonnas. Maci värske build ja need sihitud kliendikontrollid tehakse enne SQL-i ja commit/push’i. Sõltuvusi uuendaja ei paigalda.
-- Brauseri käivitatav Chromium puudus ettevalmistuskeskkonnas. Reacti renderdus ei ole päris brauserikatse. Pärast Ready / Production tuleb teha juhise lühike päris kasutustee. 100 000 kasutaja koormust pole sellega tõendatud.
+- 51 uut sihitud juhtumit läbisid ühise tegeliku lähtekoodi jooksu: järgmise vormi asukoht, hilised vastused, avaldamise tulemus, kviitungi seosed ja tulemuse kontrollimise nupp. Muutmata algkoodiga reprodutseeriti asukoha neli ning avaldamise üks sihitud puudus.
+- Lisaks läbisid 28 asjakohast olemasolevat kontrolli: identiteedi mustand 12, valuuta 4 ja tehinguliigi loomine 12. Varem läbitud kogu 228 juhu komplekti ega SQL-i native teste ei korratud.
+- Paigaldaja 21 piiritletud kontrolli läbisid. Uue testietapi npm-tõendi kaitse parandati: juba alustatud testi puuduvaid seadistusjälgi ei looda uuesti. Lõplik pakendi tervikluse kontroll on eraldi kontrollaruandes.
+- Täielik Next.js 16.4.6 build läbis ettevalmistuses. Esimene build peatus välise node_modules sümbollingi tõttu; samad olemasolevad sõltuvused kopeeriti eraldatud juurkausta ja build korrati. Pakett ei muuda sõltuvusi ega paigalda neid.
+- Asukohatest kasutab tegeliku hook’i keha ja deterministlikku effect/cleanup-juhitavust; see pole Reacti käituskeskkonna ega DOM-i katse. Avaldamise komponenti kontrollitakse päris Reacti serverrenderduse ja käitlejatega. Päris brauseri kasutustee tuleb kinnitada pärast uut Ready / Production versiooni.
 
 ## Production / kasutajaliides
 
-- Vastu võetud e8235d6: konto-pildi SQL readback, commit/push, Ready / Production ja kiire kümne pildi kasutustee. Varasemaid parandajaid ei korrata.
-- Uue tehinguliigi pilverakendus on kinnitamata. Ette valmistatud kood, kohalik build, Maci rakendamine, SQL commit, Git push ja Verceli deployment on eri tõendid.
-- Avalike piltide 300 s CDN ning brauseri revalidation-poliitika säilivad. Konto sulgemise tegelik lõppvoog, täpne aegumine ja 100 000 samaaegset kasutajat jäävad eraldi kontrollideks.
+- 8cdde3f paigaldus, andmebaasi readback, Git push, kasutaja Ready / Production pilt ning neli uut eri liigiga avalikku kuulutust on vastu võetud. Need on eraldi tõendid.
+- Uus vormi jätkamise parandus on kohalik ettevalmistus. Uut Maci rakendust, commit’i/push’i ega deployment’i ei ole selles ettevalmistuses tehtud. Uuendaja ei tee SQL-i, Supabase’i päringuid, võtmepäringuid ega Storage’i toiminguid.
+- Kiire kümne pildi galerii on varasemalt kasutaja poolt vastu võetud. Avalike piltide 300 s CDN-poliitika säilib. Suur samaaegsus, konto sulgemise lõppvoog ning laia SELECT-pinna sulgemine on eraldi tööd.
 
 ## Üks järgmine töö
 
-Käivita HOSTED_PORTAL.md üks selqiro-kuulutuse-tehinguliik-20261205 uuenduskäsk ning saada sama käivituse SAADA SEE FAIL raport. Uuendaja kontrollib värsket lähte- ja kataloogiseisu, teeb sihitud testid/build’i, ühe SQL-tehingu, eraldi readback’i ja commit/push’i. Pärast selle commit’i Ready / Production laadi portaal uuesti ning kontrolli nelja liiki juhise järgi. Kui jooksu raport on juba olemas, võta see vastu enne korduskäsku.
+Käivita HOSTED_PORTAL.md üks selqiro-kuulutuse-jatkamise-parandus-20261205 uuenduskäsk ning saada selle käivituse SAADA SEE FAIL raport. Uuendaja kontrollib värsket 8cdde3f lähteolekut ja remote’i, rakendab ainult pakitud lähtefailid, teeb sihitud kontrolli/handoff’i/build’i ning commit/push’i. Pärast just selle uue commit’i Ready / Production kinnita ühe järgmise kuulutuse profiili asukoha eeltäide ja avaldamise lõpptulemus.
 
-**Peatumisel:** Säilita iga erisuse korral failid, sisu ja päevikud. Ebaselget SQL-katset ei korrata automaatselt; lubatud on vaid eraldi tulemuse lugemine. Saada selle jooksu täpne SAADA SEE FAIL JSON; kui raportit ei loodud, STOP-rida. Uuendaja ei kustuta vanu V1 kuulutusi, kontosid ega pilte.
+**Peatumisel:** Erisuse korral säilita failid, sisu ja päevikud ning saada sama jooksu täpne SAADA SEE FAIL JSON. Kui raportit ei loodud, saada STOP-rida. Varasemaid paigaldusi ega katkestatud etappe ei korrata pimesi. Uuendaja ei kustuta vanu V1 kuulutusi, kontosid ega pilte.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käsk ja päris kasutustee.
-- docs/architecture/listing-offer-terms-v2-20261205.md — praegune leping, V1 otsus ja piirid.
-- supabase/releases/listing-offer-terms-v1/ — tehinguliigi SQL-moodulid ning paketi seotud verify/apply.
-- Paketi kontrollaruanne ja sama jooksu uus raport; vana eelkontrolli juhis on ajalugu.
+- docs/continuity/HOSTED_PORTAL.md — üks käsk ja lühike päris kasutustee.
+- docs/architecture/listing-create-followup-20261205.md — põhjused, seosed, kontrollid ja piirid.
+- docs/continuity/listing-terms-applied-20261205.json — eelmise paigalduse vastuvõtu lühitõend.
+- Paketi kontrollaruanne ja selle jooksu uus raport; tehinguliigi vana paigaldusjuhis on ajalugu.
 
 ## Säilivad piirid
 
@@ -51,7 +50,7 @@ Käivita HOSTED_PORTAL.md üks selqiro-kuulutuse-tehinguliik-20261205 uuenduskä
 - E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.
 - Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.
 - AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.
-- Galerii, avatari, kerimise, CDN 3631bab ja konto-pildi e8235d6 on oma tõendiulatuses vastu võetud. Üldkuulutuse ost/müük/rent/tasuta on ette valmistatud, paigaldamine vajab uut raportit. Vana V1 testsisu kõrvaldamine vajab eraldi täpset ID-de ja ainuomaste failide loendit ning lõplikku kinnitust.
+- Galerii, avatari, kerimise, CDN 3631bab, konto-pildi e8235d6 ning tehinguliigi 8cdde3f on oma tõendiulatuses vastu võetud. Uus vormiparandus vajab oma käivituse raportit ja päris kasutusteed. Vana V1 testsisu kõrvaldamine vajab eraldi täpset ID-de ja ainuomaste failide loendit ning lõplikku kinnitust.
 - Uudised koondab ainult kasutaja valitud jälgitavate poodide/profiilide sisu. Eraisiku ja ettevõtte tavapärane osalemine säilib. Uue kuulutuse avaldamist, olemasoleva muutmist/pikendamist ja eraldi teadet ei käsitleta automaatselt ühe ja sama uue sündmusena.
 - Uudiste lahendus peab olema serveris piiratud ja indekseeritud lehekülgedega. Kogu jälgimisnimekirja või kogu voo brauserisse laadimine ei ole uue V2 lahenduse alus. Suurt samaaegsust ei loeta tõendatuks väikese kasutustee ega ühe kliendi sünteetilise katse põhjal.
 - Uudiste 4 eelvaadet ja pakutud 7 päeva algvaade on teostusettepanekud. Vanemad perioodid jäävad kättesaadavaks. Nelja eelvaate nägemine ei märgi kõiki teisi kuulutusi loetuks; suur lisamiskogus ei tõrju poe eraldi teadet välja. Näidiskujunduses olevad poed, hinnad ja kogused on kujuteldavad.
@@ -67,11 +66,11 @@ Käivita HOSTED_PORTAL.md üks selqiro-kuulutuse-tehinguliik-20261205 uuenduskä
 - Tehinguliigi puudumine vanal V1/V2 kirjel jääb teadmata liigiks kuni omaniku selge valikuni. Olemasolevat avaldamise sisendit, päevikuid ega sõnumi ajaloolisi kaarte ei kirjutata ümber.
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese tugi lõpeb kasutaja otsusel. See ei anna sisu kustutamise luba ega luba lõhkuda V2 kasutuses olevaid jagatud funktsioone. Praegune muutus ei lisa uut mitme liikme ettevõttekonto süsteemi.
-- Kõik praegused V2 lugejad uuendatakse koos. SQL-i rakendumise ja uue veebiversiooni valmimise vahel võib vana avatud leht vajada uuestilaadimist; sel ajal uusi testavaldamisi ei alustata. Muutumatute avaldamiskäskude ja päevikute jätkamine säilib.
+- Kehtiv V2 tehinguliigi leping on 8cdde3f-ga paigaldatud. Käesolev parandus ei muuda SQL-i vastuselepingut ega muutumatuid avaldamiskäske/päevikuid. Kaheksa sekundit piirab üksnes uut automaatset järelkontrolli, mitte algset avaldamist ega käsitsi käivitatud olemasolevat status-teed.
 
 ## Keskkond
 
-- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Lähtealus e8235d6.
+- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Lähtealus 8cdde3f.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
 - Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.
 

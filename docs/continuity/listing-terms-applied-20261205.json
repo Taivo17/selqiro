@@ -1,0 +1,53 @@
+{
+  "format": "selqiro-listing-terms-applied-summary-v1",
+  "recorded_on": "2026-12-05 Europe/Tallinn",
+  "report": {
+    "name": "selqiro-kuulutuse-tehinguliik-20261205-raport-20261205-182503Z-838f481adffe.json",
+    "sha256": "860cee44f794aae77593654ec1361cd5383af6c6d9a22d2f436b898da6dc7149",
+    "bytes": 2150239
+  },
+  "source": {
+    "commit": "8cdde3fe9babf1944e2faeb2fcfcf2249a211b3b",
+    "tree": "217fd0a4e7cf4bb030aaebb639adaef163c1fe9f",
+    "files": 2877
+  },
+  "database": {
+    "state": "commit_verified",
+    "apply_count": 1,
+    "independent_readback": true
+  },
+  "report_checks": {
+    "application_cases": 228,
+    "build": "passed",
+    "push": "verified"
+  },
+  "deployment": "user screenshot: matching 8cdde3f Ready / Production",
+  "user_path": "sale, wanted, free-transfer and rental listings visible with intended price meanings and photos",
+  "remaining_findings": [
+    "next-draft location was not prefilled",
+    "sale confirmation required the user's explicit Check and continue action"
+  ],
+  "limits": [
+    "report evidence rather than attached raw Mac TAP/build bodies",
+    "past execution, not fresh Mac or remote inspection",
+    "no capacity or general security certification",
+    "no content or photo deletion"
+  ],
+  "archived_state": {
+    "docs/continuity/CURRENT_STATE.json": {
+      "archive": "docs/continuity/history/before-listing-create-followup-20261205-8cdde3f/CURRENT_STATE.json",
+      "bytes": 12919,
+      "sha256": "f3b0d2bd466e41b4dec3f2fd54cb746aeb039c0019b4c3663661ffa64705318f"
+    },
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "archive": "docs/continuity/history/before-listing-create-followup-20261205-8cdde3f/99_V2_HANDOFF_NEXT_CHAT.md",
+      "bytes": 12950,
+      "sha256": "3cf71047d52400e826b113798166a14a8a447fd978c05679647fe7db094541e6"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "archive": "docs/continuity/history/before-listing-create-followup-20261205-8cdde3f/HOSTED_PORTAL.md",
+      "bytes": 2480,
+      "sha256": "532ffcd04b93bd488c6d7a7b01c763f627e4ac572f301bacc4180db71530b5b3"
+    }
+  }
+}

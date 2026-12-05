@@ -67,7 +67,8 @@ export class ListingCreateDraftEntry {
       ordinaryFields: {...current.ordinaryFields, country: location.countryQuery, city: location.placeQuery}}});
   }
   prefillOrdinaryLocation(generation: number, suggestion: LocationSuggestion | null) {
-    if (this.closed || generation !== this.snapshot.generation || this.snapshot.value.ordinaryLocation.initialized) return;
+    if (this.closed || generation !== this.snapshot.generation || this.snapshot.submittedRequestKey !== null
+      || this.snapshot.value.ordinaryLocation.initialized) return;
     const current = this.snapshot.value;
     if (current.ordinaryFields.country || current.ordinaryFields.city) {
       this.suppressOrdinaryLocationPrefill(generation); return;
@@ -75,7 +76,8 @@ export class ListingCreateDraftEntry {
     this.changeOrdinaryLocation(generation, prefillOfferLocation(current.ordinaryLocation, suggestion));
   }
   suppressOrdinaryLocationPrefill(generation: number) {
-    if (this.closed || generation !== this.snapshot.generation || this.snapshot.value.ordinaryLocation.initialized) return;
+    if (this.closed || generation !== this.snapshot.generation || this.snapshot.submittedRequestKey !== null
+      || this.snapshot.value.ordinaryLocation.initialized) return;
     const fields = this.snapshot.value.ordinaryFields;
     this.changeOrdinaryLocation(generation, restoredOfferLocationDraft(null, {country: fields.country, city: fields.city}));
   }

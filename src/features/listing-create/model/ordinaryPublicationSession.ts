@@ -12,6 +12,7 @@ import { captureListingOfferLocation } from "../../../entities/listing/model/lis
 import { parseListingOfferTerms, listingOfferTermsProblem, listingOfferTermsEqual,
   type ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 import { bindOrdinaryPublicationJournal, locationPreparationRejected, publicationImageJournal, type JourneyJournal } from "./ordinaryPublicationJournal";
+import { readOrdinaryPublicationResult } from "./ordinaryPublicationResult";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
 export type PublicationView = Readonly<{
@@ -114,9 +115,15 @@ export class OrdinaryPublicationSession {
     }).catch(() => { if (g === this.generation) this.change({phase: this.hasIntent() ? "unknown" : "editing", message: "busyElsewhere"}); });
     this.operation = operation.finally(() => { this.operation = null; }); return this.operation;
   }
-  private async status(g: number, j: JourneyJournal) {
-    const value = await this.deps.request("status", this.args(j), this.abort.signal); this.checkGeneration(g);
+  private async status(g: number, j: JourneyJournal, signal = this.abort.signal, expectedAttemptId?: string) {
+    const value = await this.deps.request("status", this.args(j), signal); this.checkGeneration(g);
+    // The short reconciliation deadline may expire even if a transport ignores
+    // abort. Its late reply must not overwrite the visible uncertain result.
+    if (signal.aborted) throw new Error("context_changed");
     const result = publicationJourney(value, this.deps.actor, j.requestKey);
+    if (expectedAttemptId && (!result.snapshot || result.snapshot.attempt_id !== expectedAttemptId
+      || !result.receipt && (result.snapshot.state === "published" || result.snapshot.state === "deleted"
+        || result.intentClosed && result.snapshot.state === "open"))) throw new Error("publication_response");
     this.change({snapshot: result.snapshot, receipt: result.receipt});
     if (result.receipt) { this.terminalRequestKey = j.requestKey; this.change({phase: result.receipt.state === "published" ? "published" : "closed",
       message: result.receipt.state === "published" ? "published" : "listingRemoved"}); return null; }
@@ -240,9 +247,23 @@ export class OrdinaryPublicationSession {
       this.checkGeneration(g);
     }
     this.change({message: "confirmingPublication"});
-    const result = await this.deps.request("publish", {...this.args(journal), attemptId: s.attempt_id, expectedPrice: s.payload.price}, this.abort.signal);
-    this.checkGeneration(g);
-    const r = receipt(result, {identityId: this.deps.actor.identityId, userId: this.deps.actor.userId, attemptId: s.attempt_id, requestKey: journal.requestKey}, Object.hasOwn(uploadRecord(result), "replayed"));
+    let r: FinalReceipt;
+    try {
+      const result = await this.deps.request("publish", {...this.args(journal), attemptId: s.attempt_id, expectedPrice: s.payload.price}, this.abort.signal);
+      this.checkGeneration(g);
+      r = receipt(result, {identityId: this.deps.actor.identityId, userId: this.deps.actor.userId, attemptId: s.attempt_id, requestKey: journal.requestKey}, Object.hasOwn(uploadRecord(result), "replayed"));
+    } catch (error) {
+      this.checkGeneration(g);
+      if (error instanceof Error && error.message === "context_changed") throw error;
+      this.change({message: "checkingPublication"});
+      // Only a receipt bound to this exact intent can confirm the result. An
+      // open/missing reply remains uncertain; this path never calls complete(),
+      // prepares another intent, repeats a PUT or clears the durable journal.
+      const pending = await readOrdinaryPublicationResult(
+        signal => this.status(g, journal, signal, s.attempt_id), this.abort.signal);
+      if (pending) throw new Error("outcome_unknown");
+      return;
+    }
     this.terminalRequestKey = journal.requestKey;
     this.change({receipt: r, phase: r.state === "published" ? "published" : "closed", message: r.state === "published" ? "published" : "listingRemoved"});
   }

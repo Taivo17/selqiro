@@ -19,6 +19,7 @@ import PublicPhotoGallery from "../../../shared/media/PublicPhotoGallery";
 import { listingGalleryPhotos } from "../model/listingGalleryPhotos";
 import { useListingDetail } from "../model/useListingDetail";
 import { buildDetailRows } from "../model/listingDetailRows";
+import { listingDetailMessages } from "../model/listingDetailMessages";
 import ListingReturnBackButton from "../../listing-navigation/components/ListingReturnBackButton";
 import ShareOfferButton from "../../../shared/sharing/ShareOfferButton";
 
@@ -106,6 +107,7 @@ function EmptyState({
 
 export default function ListingDetailPage({ listingId }: { listingId: string }) {
   const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
+  const { t: detailText } = useV2Translation(listingDetailMessages);
 
   const [showMore, setShowMore] = useState(false);
   const { listing, loading, error } = useListingDetail(listingId);
@@ -177,7 +179,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                     {listing.distanceLabel}  {t("from_you")} </p>
                 ) : null}
                 <p className="mt-3 text-xs leading-5 text-neutral-400">
-                  {t("a_private_seller_s_location_may_be_approximate_agree_the_exact_location_wit")} </p>
+                  {detailText("locationHelp")} </p>
               </div>
 
               <div className="mt-5 grid gap-3">
@@ -210,7 +212,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                 <div>
                   <h2 className="font-black">{listing.sellerName || contact.owner}</h2>
                   <p className="text-sm text-neutral-500">
-                    {listing.sellerType === "private" ? t("private_seller") : listing.sellerType === "business" ? t("business_seller") : t("seller")}
+                    {listing.sellerType === "private" ? detailText("privateAccount") : listing.sellerType === "business" ? detailText("businessAccount") : contact.owner}
                   </p>
                 </div>
               </div>
@@ -238,7 +240,7 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
             </p>
           ) : (
             <p className="mt-4 text-base leading-8 text-neutral-500">
-              {t("the_seller_has_not_added_a_description")} </p>
+              {detailText("descriptionMissing")} </p>
           )}
 
           <button

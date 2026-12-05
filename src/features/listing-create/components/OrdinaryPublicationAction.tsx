@@ -161,7 +161,28 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       }
     }
   };
+  const checkResult = async () => {
+    if (submission.current || busy || !c.contextReady || c.contextError
+      || !c.actor || !c.canAct(c.actor) || !c.session.current) return;
+    const session = c.session.current, epoch = c.epoch.current, operation = {};
+    submission.current = operation; setAccepting(true); setMessage(null); onSubmittingChange(true);
+    try {
+      // Reading an existing receipt does not accept policies, resume images or
+      // publish. An authoritative open attempt exposes the separate continue action.
+      await session.inspect();
+    } catch {
+      if (submission.current === operation && c.epoch.current === epoch && c.session.current === session)
+        setMessage("outcomeUnknown");
+    } finally {
+      if (submission.current === operation) {
+        submission.current = null; setAccepting(false); onSubmittingChange(false);
+      }
+    }
+  };
   const terminal = ["published", "closed"].includes(c.view.phase);
+  // A policy read may settle after a receipt check. Its transient feedback must
+  // not replace a confirmed result or a later session-owned reset error.
+  const transientMessage = terminal ? null : message;
   return <section className="space-y-4 rounded-[30px] border border-amber-200 bg-white p-6" aria-label={t("listingPublication")}>
     <h2 className="text-xl font-black">{t("listingPublication")}</h2>
     {!terminal && policyState === "loading" ? <p role="status" className="text-sm text-neutral-600">{t("loadingPolicies")}</p> : null}
@@ -184,7 +205,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       {needsAcceptance ? <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={checked} disabled={busy}
         onChange={e => setChecked(e.target.checked)} className="mt-1" />{t("acceptTerms")}</label> : null}
     </div> : null}
-    <p role="status" aria-live="polite" className="text-sm">{translateListingCreateMessage(language, c.contextError || message || c.view.message, c.contextError || message ? undefined : c.view.messageParams)}</p>
+    <p role="status" aria-live="polite" className="text-sm">{translateListingCreateMessage(language, c.contextError || transientMessage || c.view.message, c.contextError || transientMessage ? undefined : c.view.messageParams)}</p>
     {busy && !terminal ? <p className="text-sm text-neutral-600">{t("keepPublicationPageOpen")}</p> : null}
     {!terminal && c.contextError ? <button type="button" disabled={busy}
       className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
@@ -198,7 +219,10 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     </div> : null}
     {terminal ? <button type="button" disabled={busy || !c.contextReady} className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}
       onClick={() => { void startNext(); }}>{t("addNextListing")}</button> : <div className="flex flex-wrap gap-3">
-      {c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => { void submit(c.view.phase !== "editing"); }}
+      {c.view.phase === "unknown" ? <button type="button" disabled={busy || !c.contextReady || !!c.contextError || !c.actor}
+        onClick={() => { void checkResult(); }} className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
+        {busy ? t("checkingPublication") : t("checkPublicationResult")}
+      </button> : c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => { void submit(c.view.phase !== "editing"); }}
         className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
         {busy ? t("publicationInProgress") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
       </button> : null}

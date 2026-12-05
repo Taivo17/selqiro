@@ -10,14 +10,16 @@ import type { useOrdinaryPublication } from "./useOrdinaryPublication";
 export function useOrdinaryListingLocation(entry: ListingCreateDraftEntry,
   publication: ReturnType<typeof useOrdinaryPublication>, ordinary: boolean) {
   const snapshot = entry.getSnapshot(), initialized = snapshot.value.ordinaryLocation.initialized;
-  const generation = snapshot.generation;
+  const generation = snapshot.generation, submittedRequestKey = snapshot.submittedRequestKey;
   useEffect(() => {
-    if (!ordinary || !publication.enabled || !publication.contextReady || !publication.canAct(entry.actor) || initialized) return;
-    if (publication.view.phase !== "editing") {
-      entry.suppressOrdinaryLocationPrefill(generation); return;
-    }
+    if (!ordinary || !publication.enabled || !publication.contextReady || !publication.canAct(entry.actor)
+      || initialized || submittedRequestKey !== null) return;
+    const session = publication.session.current;
+    // Reset settles the old draft before it announces editing. That transient
+    // published view must not consume the next draft's one-time default.
+    if (publication.view.phase !== "editing" || !session || session.view.phase !== "editing") return;
     let rejected;
-    try { rejected = publication.session.current?.rejectedLocationCommand(); }
+    try { rejected = session.rejectedLocationCommand(); }
     catch { entry.suppressOrdinaryLocationPrefill(generation); return; }
     if (rejected) {
       if (rejected.action === "select") entry.prefillOrdinaryLocation(generation, rejected.selection);
@@ -25,7 +27,12 @@ export function useOrdinaryListingLocation(entry: ListingCreateDraftEntry,
       return;
     }
     const controller = new AbortController(), epoch = publication.epoch.current;
-    const current = () => !controller.signal.aborted && publication.epoch.current === epoch && publication.canAct(entry.actor);
+    const current = () => {
+      const draft = entry.getSnapshot();
+      return !controller.signal.aborted && publication.epoch.current === epoch && publication.canAct(entry.actor)
+        && publication.session.current === session && session.view.phase === "editing"
+        && draft.generation === generation && draft.submittedRequestKey === null && !draft.value.ordinaryLocation.initialized;
+    };
     void readOfferLocationDefault(entry.actor, "listing", controller.signal).then(selection => {
       if (current()) entry.prefillOrdinaryLocation(generation, selection);
     }).catch(error => {
@@ -36,6 +43,6 @@ export function useOrdinaryListingLocation(entry: ListingCreateDraftEntry,
       if (current()) entry.prefillOrdinaryLocation(generation, null);
     });
     return () => controller.abort();
-  }, [entry, generation, initialized, ordinary, publication.enabled, publication.contextReady,
+  }, [entry, generation, initialized, submittedRequestKey, ordinary, publication.enabled, publication.contextReady,
     publication.view.phase, publication.canAct, publication.epoch, publication.session, publication.rejectContext]);
 }
