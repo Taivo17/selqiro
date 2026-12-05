@@ -45,6 +45,15 @@ export async function publicMediaRoute(kind: ManagedMediaKind, request: Request,
       // Missing/currently unavailable images are ordinary 404s, not server faults.
       if (failure.stage !== "binding_absent" && failure.stage !== "recheck_absent") report({ kind, ...failure });
     }, { variant })(params.attemptId, params.ordinal, request.signal);
+    // Only the anonymous public adapter may share a verified image. The origin
+    // handler still rechecks bindings; owner/error responses remain private.
+    // Vercel keeps a successful image for at most five fresh minutes, without
+    // stale serving. Browsers must revalidate before reusing a stored response.
+    if (response.status === 200 && response.headers.get("Content-Type") === "image/webp"
+        && !response.headers.has("Set-Cookie")) {
+      response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      response.headers.set("Vercel-CDN-Cache-Control", "public, max-age=300, must-revalidate");
+    }
     return finish(response);
   } catch (failure) {
     report({ kind, stage: "environment", status: 503, elapsedMs: elapsed(), ...publicReadContractDiagnostic(failure) });

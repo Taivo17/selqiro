@@ -254,7 +254,8 @@ test('all three public route adapters serve fixed variants and recheck readiness
       for (let attempt = 0; attempt < 2; attempt++) {
         const response = await publicMediaRoute(kind, request, { params: Promise.resolve({ attemptId: A, ordinal: '0' }) }, fetcher);
         assert.equal(response.status, 200); assert.equal((await sharp(Buffer.from(await response.arrayBuffer())).metadata()).width, 768);
-        assert.match(response.headers.get('cache-control'), /private, no-store/);
+        assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+        assert.equal(response.headers.get('vercel-cdn-cache-control'), 'public, max-age=300, must-revalidate');
         assert.match(response.headers.get('server-timing'), /readiness;dur=\d+/);
       }
       assert.equal(calls.filter(url => url.endsWith('get_selqiro_hosted_preview_readiness_v1')).length, 2);

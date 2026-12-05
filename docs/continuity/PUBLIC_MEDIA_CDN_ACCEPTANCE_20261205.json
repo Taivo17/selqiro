@@ -1,0 +1,91 @@
+{
+  "format": "selqiro-public-media-cdn-acceptance-20261205-v1",
+  "prepared_on": "2026-12-05 Europe/Tallinn",
+  "scope": "300-second Vercel CDN freshness only for verified successful public WebP responses; source-only update.",
+  "source_commit": "56f8c786aab5e472207b821ae7c3b86cc585c138",
+  "source_tree": "95312102b413f89b2e47417bb67cd5562b626019",
+  "tracked_source_count": 2815,
+  "accepted_previous_report": {
+    "sha256": "5bc2d314ae6e8f773af1a77f24c8a61198a7a8d98e7d66c91a8829ef8244b745",
+    "status": "complete",
+    "client_tests": 29,
+    "handoff": "passed",
+    "build": "passed",
+    "push": "verified",
+    "database": "not_performed",
+    "storage": "not_performed",
+    "acceptance_sha256": "7e20c9810d984d23bd95297dea57b0699db5e3dd0847a7341ac7f0468dde5cf4",
+    "accepted_inventory_sha256": "104a7423e240e4a0f482311b53ec25b8a051597e368828ad977deb95bce7cb70",
+    "github_read_sha256": "153fb923feba513a213b84de4b4d5587c1488e27bf5f1aa0185aae0515a47cc0",
+    "vercel_evidence": "Separate user screenshot: same 56f8c78 Ready / Production; run report remains NOT_CHECKED.",
+    "user_speed_observation": "Variable first service image, once about 7s; thumbnails later; second gallery pass nearly immediate. No clear new general speed gain or network fault established.",
+    "old_installer_or_build_rerun": false
+  },
+  "current_measurement": {
+    "sha256": "b6f1df8e326543426e6af4fee4f709aa931a7c8a795b04d5cdfbd196ad7a2c52",
+    "read_only_gets": 6,
+    "all_http_200": true,
+    "all_cdn_miss_and_private_no_store": true,
+    "main_bytes": 800752,
+    "sampled_thumbnail_bytes": [
+      10842,
+      4724
+    ],
+    "origin_request_ms_first": [
+      1424,
+      660,
+      627
+    ],
+    "origin_request_ms_repeat": [
+      341,
+      329,
+      377
+    ],
+    "user_browser_network_or_total_7s_cause_measured": false
+  },
+  "policy": {
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Vercel-CDN-Cache-Control": "public, max-age=300, must-revalidate",
+    "owner_and_errors": "private/no-store unchanged",
+    "swr": false,
+    "stale_if_error": false,
+    "revocation_boundary": "Remaining approx 300s from a previously eligible public media binding and cachefill, plus in-flight tolerance; no Auth account-ban/closure guarantee."
+  },
+  "origin_audit_sha256": "3e894099e14ea96fffe0d4409cf21f1f16c57de89d563219062d6cd00e925d52",
+  "header_contract_sha256": "a5c13b7c91b66e6d40474a22ddc524ac468924ec91249e8d8f73530253fa2a4c",
+  "candidate_validation": {
+    "candidate_verification_sha256": "b7bd02288337aa89760cf0f3002044a84ec6306f747d5ba82e3fc05b7d14b50b",
+    "focused_tests": 18,
+    "new_tests_within_focused_total": 5,
+    "focused_failures": 0,
+    "next_production_fixture": {
+      "next": "16.4.6",
+      "build": "passed",
+      "http_cases": 18,
+      "public_success": 9,
+      "owner_success": 3,
+      "uncached_failures": 6,
+      "http_result_sha256": "060587fac9512046a3c837797f259511afb81ac203b6eddb453d4ab9060854af",
+      "scope": "Actual candidate adapter, handler and native image code; only environment and upstream transport are synthetic. Not the full portal or Vercel CDN."
+    },
+    "new_runner_contract_tests": 12,
+    "runner_failures": 0,
+    "accepted_prior_runner_cases_reused_without_rerun": 31,
+    "runner_result_sha256": "c833fd953ec77add4ecd0ad1052dc88f80efb28bc7d10929a248405c0116dc8e",
+    "independent_candidate_review_sha256": "021d0ed11a64edec8aed5d08d2bce92ab8a6523b1f554c2173241f83b4126a66",
+    "independent_runner_review_sha256": "0a53ab4617aafa129d479dcede3bd6e1628fa2565d2eb28fccca270b7978b83c",
+    "new_mac_build_or_deployed_cdn_preclaimed": false
+  },
+  "runtime_contract": "Fresh exact Mac/Git/dependency checks -> source and docs -> targeted tests -> handoff -> one build -> exact-scope commit/push -> separate Vercel MISS/HIT and expiry checks.",
+  "not_confirmed_by_preparation": [
+    "new Mac build",
+    "new source commit/push",
+    "new Vercel deployment",
+    "actual CDN HIT/expiry/404-or-503 failclosed",
+    "new browser speed improvement",
+    "100000 concurrent users",
+    "account-ban or closure media withdrawal",
+    "60s search/detail policy",
+    "legacy data deletion"
+  ]
+}
