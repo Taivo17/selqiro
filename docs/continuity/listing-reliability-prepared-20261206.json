@@ -1,0 +1,103 @@
+{
+  "format": "selqiro-listing-reliability-prepared-20261206-v1",
+  "status": "prepared_verified_ready_for_external_seal",
+  "accepted_mac_commit": "caccfc872a8cb30172523f4fee95c51c19ca3243",
+  "accepted_mac_tree": "dad92a22a0f157060b5221dd83584c237f45ede1",
+  "accepted_base_source_count": 2925,
+  "package": "selqiro-kuulutuste-tookindlus-20261206",
+  "scope": [
+    "Ordinary editable listing fields and original photo bytes are automatically saved locally, scoped to signed-in user, active identity and exact content revision.",
+    "My Area can perform bounded automatic cleanup continuation using the existing protected worker; successful cleanup is quiet and a finite paused state replaces endless manual polling.",
+    "A strict compact cleanup diagnostic report survives relevant API failures; raw provider errors and private identifiers are excluded."
+  ],
+  "out_of_scope": [
+    "server-side or cross-device draft persistence",
+    "independent scheduled cleanup worker",
+    "services and jobs form rollout",
+    "SQL/schema or quota policy changes",
+    "live database or Storage execution by preparer/installer",
+    "browser data backfill or bulk cleanup"
+  ],
+  "verification": {
+    "application_tests": {
+      "status": "passed",
+      "case_count": 269,
+      "test_file_count": 12,
+      "failures": 0,
+      "skipped": 0,
+      "tap_sha256": "089fea8f3f14e1d6aec4e84ed434b604e98d007f360ca14559ab611346e25fdf",
+      "source_inputs_sha256": "25b3ac007cf358b0fe5d415c9eb994054d5653faf517b92ca28b5082f1a051ee",
+      "source_unchanged": true,
+      "native_browser": false,
+      "native_indexeddb": false
+    },
+    "handoff": {
+      "status": "passed",
+      "log_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583"
+    },
+    "build": {
+      "status": "passed",
+      "framework": "Next.js 16.4.6",
+      "exit_code": 0,
+      "log_sha256": "fd15246a90af3e64fb4b4db4829ed1f12701da8510e62bfe3ce3438df09e8082",
+      "source_unchanged": true,
+      "duration_seconds": 17.541,
+      "required_routes": 14,
+      "retained_build_artifacts": 19,
+      "environment_correction": "An initial local dependency symlink was outside the Turbopack project root. The same installed dependency bytes were copied inside the candidate and a fresh build passed; failed-attempt evidence is retained separately."
+    },
+    "implementation_review": {
+      "status": "reviewed_no_remaining_must_fix",
+      "reviewed_file_count": 28,
+      "reviewed_bytes_sha256": "63496340676ae1f1397cc952d694718e6ae09808893bb44d99d6c3668c3e0a80"
+    },
+    "packaging_runtime": {
+      "status": "passed",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "network_actions": 0,
+      "external_processes": 0
+    },
+    "package_seal": {
+      "status": "ready_for_external_final_seal",
+      "evidence_location": "External final-seal audit and assembly result after payload is fixed. Do not embed this package manifest hash in a payload document."
+    },
+    "actual_mac_execution": "not_performed",
+    "new_commit_push": "not_performed",
+    "matching_vercel_deployment": "not_verified",
+    "actual_phone_validation": "not_performed",
+    "packaging_argument_guard": {
+      "status": "passed",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "new_separate_run": true,
+      "previous_18_runtime_checks_rerun": false,
+      "expected_prefix": [
+        "--conditions=react-server",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap"
+      ]
+    }
+  },
+  "boundary": "Verified preparation is not Mac installation, production cleanup success or native device-persistence evidence. The final package seal is recorded outside this payload to avoid circular hashes.",
+  "archived_baseline_docs": {
+    "docs/continuity/history/before-listing-reliability-20261206-caccfc8/CURRENT_STATE.json": {
+      "source_path": "docs/continuity/CURRENT_STATE.json",
+      "sha256": "0388bc984faf2646678224e0b89d6e5ff987c7090fcbcd33f19021d0c219d623",
+      "bytes": 13892
+    },
+    "docs/continuity/history/before-listing-reliability-20261206-caccfc8/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "source_path": "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "ee9115fb8dfe23e3ded98e500fed7080d32cf8d627e867bfdf76d42675c63dcb",
+      "bytes": 13921
+    },
+    "docs/continuity/history/before-listing-reliability-20261206-caccfc8/HOSTED_PORTAL.md": {
+      "source_path": "docs/continuity/HOSTED_PORTAL.md",
+      "sha256": "e9083a0cbfa20034480ffbc3413d1ce889af92e4a158c3974689309ae03f0178",
+      "bytes": 3628
+    }
+  }
+}

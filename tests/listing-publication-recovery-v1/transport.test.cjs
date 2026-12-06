@@ -179,7 +179,7 @@ test('a prepare HTTP 403 cannot be converted into a capacity rejection by its bo
   f.body = {error: 'owner_contract', code: '54000', message: 'publication_open_attempt_limit'};
   await assert.rejects(f.request('prepare-with-terms'), error => error.message === 'context_changed'
     && assert.deepEqual(detail(f, error), {code: 'context_refused', stage: 'prepare', httpStatus: 403}) === undefined);
-  assert.deepEqual(structuredClone(f.httpOptions[0].readErrorStatuses), [409]);
+  assert.deepEqual(structuredClone(f.httpOptions[0].readErrorStatuses), [409, 503]);
 });
 
 test('prepare HTTP 403 bypasses malformed and oversized bodies before bounded parsing', async () => {
@@ -199,7 +199,7 @@ test('prepare HTTP 403 bypasses malformed and oversized bodies before bounded pa
       assert.deepEqual(detail(f, error), {code: 'context_refused', stage: 'prepare', httpStatus: 403});
       assert.doesNotMatch(JSON.stringify(error), /private|upstream|JSON|invalid/); return true;
     });
-    assert.deepEqual(structuredClone(f.httpOptions[0].readErrorStatuses), [409]);
+    assert.deepEqual(structuredClone(f.httpOptions[0].readErrorStatuses), [409, 503]);
     assert.equal(reads, 0); assert.equal(cancellations, 1); assert.equal(f.requests.length, 1);
   }
 });

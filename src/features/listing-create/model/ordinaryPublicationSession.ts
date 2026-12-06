@@ -18,6 +18,7 @@ import { bindOrdinaryPublicationJournal, locationPreparationRejected, preparatio
   type JourneyJournal, type PublicationPreparationRejection } from "./ordinaryPublicationJournal";
 import { readOrdinaryPublicationResult } from "./ordinaryPublicationResult";
 import { readRestoredOrdinaryPublication } from "./ordinaryPublicationRestore";
+import { bindEditableDraftBinding, type EditableDraftBinding, type EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
 export type PublicationView = Readonly<{
@@ -222,14 +223,15 @@ export class OrdinaryPublicationSession {
     return this.operation;
   }
   start(listing: ListingCreationInput, selected: readonly Blob[], terms: ListingOfferTerms,
-    onIntentCreated?: (requestKey: string) => void, locationCommand: OfferLocationCommand = {action: "keep"}): Promise<void> {
+    onIntentCreated?: EditableDraftSubmission, locationCommand: OfferLocationCommand = {action: "keep"}): Promise<void> {
     if (this.operation) return this.operation;
     // Capture at the user action boundary, before even the cross-tab lock awaits.
     // A caller may replace or mutate its form state while another tab holds it.
     let j: JourneyJournal, capturedListing: ListingCreationInput, capturedTerms: ListingOfferTerms, captured: Blob[];
     try {
       capturedTerms = parseListingOfferTerms(terms);
-      j = {version: 2, requestKey: this.deps.uuid(), dispatched: [], locationCommand: captureListingOfferLocation(locationCommand)};
+      j = {version: 2, requestKey: this.deps.uuid(), dispatched: [], locationCommand: captureListingOfferLocation(locationCommand),
+        ...(onIntentCreated?.editorBinding ? {editorBinding: bindEditableDraftBinding(onIntentCreated.editorBinding)} : {})};
       capturedListing = bindPrepareListingPublicationCommand({...this.args(j), listing, images: []}).p_input;
       const problem = listingOfferTermsProblem(capturedTerms, capturedListing.price.kind, capturedListing.category_path);
       if (problem) throw new Error(problem);
@@ -375,7 +377,7 @@ export class OrdinaryPublicationSession {
         message: "attemptClosedCleanup"});
     }, false, "cancel");
   }
-  async reset(onReset?: (requestKey: string) => void): Promise<string | null> {
+  async reset(onReset?: (requestKey: string, editorBinding?: EditableDraftBinding) => void | Promise<void>): Promise<string | null> {
     if (this.operation || this.abort.signal.aborted || !this.terminalRequestKey
       || !["published", "closed"].includes(this.view.phase)) return null;
     const expected = this.terminalRequestKey, generation = this.generation;
@@ -385,6 +387,7 @@ export class OrdinaryPublicationSession {
     const work = this.deps.withLock(async () => {
       this.checkGeneration(generation);
       const latest = this.deps.readJournal();
+      let editorBinding: EditableDraftBinding | undefined;
       if (latest) {
         const journal = this.journal();
         if (journal.requestKey !== expected) {
@@ -392,13 +395,25 @@ export class OrdinaryPublicationSession {
           if (snapshot) this.change({phase: "resume", message: "anotherAttemptOpen"});
           return;
         }
+        editorBinding = journal.version === 2 ? journal.editorBinding : undefined;
+      }
+      // Retire only the bound editable revision before discarding its journal.
+      // A local storage failure must not make an older published form reappear.
+      await onReset?.(expected, editorBinding);
+      this.checkGeneration(generation);
+      const afterReset = this.deps.readJournal();
+      if (afterReset && (!latest || this.journal().requestKey !== expected)) {
+        const snapshot = await this.status(generation, this.journal());
+        if (snapshot) this.change({phase: "resume", message: "anotherAttemptOpen"});
+        return;
+      }
+      if (afterReset) {
         this.deps.clearJournal();
       }
       this.checkGeneration(generation);
       this.files.clear(); this.remoteIntent = false; this.terminalRequestKey = null;
-      // Settle the exact cached draft in the same synchronous step as journal
-      // removal, before editing reopens. A focus recheck cannot drop this notice.
-      cleared = expected; onReset?.(expected); this.change(initial());
+      // Editing reopens after both the exact cache retirement and journal clear.
+      cleared = expected; this.change(initial());
     }).catch(() => {
       if (generation === this.generation && !this.abort.signal.aborted)
         this.change({message: "nextListingFailed"});

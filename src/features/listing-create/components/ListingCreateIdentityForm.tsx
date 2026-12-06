@@ -29,6 +29,7 @@ import HorseOfferLocationFields from "./HorseOfferLocationFields";
 import HorseOfferPublicationGate from "./HorseOfferPublicationGate";
 import ListingCreateTextFields from "./ListingCreateTextFields";
 import ListingCreateImageFields from "./ListingCreateImageFields";
+import LocalListingDraftStatus from "./LocalListingDraftStatus";
 
 type Props = { userId: string; entry: ListingCreateDraftEntry; publication: ReturnType<typeof useOrdinaryPublication> };
 export default function ListingCreateIdentityForm({ userId, entry, publication }: Props) {
@@ -130,6 +131,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       <fieldset className="min-w-0 space-y-6"
         hidden={!horseMode && publication.enabled && publication.view.phase !== "editing"}
         disabled={!publication.contextReady || (horseMode && horseLocked) || (!horseMode && publication.enabled && (publicationSubmitting || publication.view.phase !== "editing"))}>
+      {!horseMode ? <LocalListingDraftStatus entry={entry} /> : null}
       <ListingCreateContentTypeSelector
         value={contentType}
         onChange={setContentType}
@@ -310,7 +312,8 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         ? <fieldset disabled={publicationSubmitting || !publication.contextReady}><ListingCreateImageFields files={files} setFiles={setFiles} /></fieldset> : null}
       {!horseMode ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}
         description={description.value} files={files} location={ordinaryLocation} onSubmittingChange={setPublicationSubmitting}
-        onCaptureSubmission={() => entry.captureSubmission()} onNew={requestKey => { entry.finishOrdinary(requestKey); }} /> : null}
+        onCaptureSubmission={() => entry.captureSubmission()} onNew={entry.finishOrdinaryAndPersist}
+        onFlushDraft={entry.flushLocalDraft} /> : null}
     </div>
   );
 }

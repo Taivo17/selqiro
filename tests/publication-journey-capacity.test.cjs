@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..'),modelCache=new Map();
 const pureFiles=new Set([
   'src/entities/listing/model/publicationCapacity.ts','src/entities/listing/model/photoPerformance.ts',
   'src/entities/listing/model/publicationRecovery.ts',
+  'src/entities/listing/model/uploadCleanupReport.ts',
   'src/entities/listing/model/listingOfferLocationCommand.ts','src/entities/listing/model/privatePublicationUpload.ts',
   'src/entities/listing/model/listingPriceInput.ts','src/entities/location/model/offerLocation.ts',
   'src/entities/location/model/location.ts','src/entities/location/model/countries.ts',

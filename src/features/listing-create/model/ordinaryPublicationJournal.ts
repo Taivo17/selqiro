@@ -2,6 +2,7 @@ import type { PublicationImageJournal } from "../../../entities/listing/api/comp
 import { isUploadUuid } from "../../../entities/listing/model/privatePublicationUpload";
 import { bindFilePreparations, type PublicationFilePreparation } from "../../../entities/listing/model/publicationFilePreparation";
 import { parseOfferLocationCommand, type OfferLocationCommand } from "../../../entities/location/model/offerLocation";
+import { bindEditableDraftBinding, type EditableDraftBinding } from "../../../shared/drafts/editableDraftStore";
 
 const preparationRejections = ["offer_location_expired", "publication_open_attempt_limit",
   "publication_daily_attempt_limit", "publication_retained_bytes_limit"] as const;
@@ -11,6 +12,8 @@ type LocationJournal = Omit<LegacyJournal, "version"> & {
   version: 2;
   locationCommand: OfferLocationCommand;
   prepareRejected?: PublicationPreparationRejection;
+  /** Local cache retirement only. Never sent to a server or used as authority. */
+  editorBinding?: EditableDraftBinding;
 };
 export type JourneyJournal = LegacyJournal | LocationJournal;
 
@@ -20,11 +23,12 @@ export function bindOrdinaryPublicationJournal(value: JourneyJournal | null): Jo
     || new Set(value.dispatched).size !== value.dispatched.length) throw new Error("journal_missing");
   const preparation = Object.hasOwn(value, "preparation") ? {preparation: bindFilePreparations(value.preparation)} : {};
   if (value.version === 1) return {...value, ...preparation};
-  const keys = ["version", "requestKey", "dispatched", "locationCommand", "preparation", "prepareRejected"];
+  const keys = ["version", "requestKey", "dispatched", "locationCommand", "preparation", "prepareRejected", "editorBinding"];
   if (Object.keys(value).some(key => !keys.includes(key))
     || (Object.hasOwn(value, "prepareRejected") && (!preparationRejections.includes(value.prepareRejected!) || value.dispatched.length)))
     throw new Error("journal_missing");
-  return {...value, ...preparation, locationCommand: parseOfferLocationCommand(value.locationCommand)};
+  const editorBinding = Object.hasOwn(value, "editorBinding") ? {editorBinding: bindEditableDraftBinding(value.editorBinding)} : {};
+  return {...value, ...preparation, ...editorBinding, locationCommand: parseOfferLocationCommand(value.locationCommand)};
 }
 export function locationPreparationRejected(value: JourneyJournal | null): boolean {
   return value?.version === 2 && value.prepareRejected === "offer_location_expired";

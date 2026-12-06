@@ -1,0 +1,41 @@
+{
+  "format": "selqiro-publication-recovery-applied-20261206-v1",
+  "accepted_commit": "caccfc872a8cb30172523f4fee95c51c19ca3243",
+  "accepted_tree": "dad92a22a0f157060b5221dd83584c237f45ede1",
+  "source_count": 2925,
+  "previous_commit": "be6a964ef81477993c3270c8572de2186ef78481",
+  "execution_finished_at_utc": "2026-12-06T11:46:39.047+00:00",
+  "execution_finished_at_tallinn": "2026-12-06T13:46:39.047+02:00",
+  "report_file": "selqiro-avaldamise-taastamise-parandus-20261206-raport-20261206-114639Z-a95f443dcc43.json",
+  "report_sha256": "0ee0544f24b994ce7dc9743b8078fe90fa0bf112452cbbbc6e1922baa68ac153",
+  "report_bytes": 1031496,
+  "acceptance_review_sha256": "dfb0a42f1028dfbe6c7d8f8a2117ca1c3e70c59b111333fc0a9224f8d073ff31",
+  "inventory_sha256": "52e0924c8f2a0b4e3490ca738fb597e5ee11549cc8e2b1b30cc8b73a60b397c5",
+  "package_manifest_sha256": "a29a058a2810da0cbdf7c2f6e76804d04813ae7233f87fd394b61d1f4f8c5aef",
+  "payload": {
+    "added": 11,
+    "deleted": 0,
+    "modified": 18,
+    "paths": 29
+  },
+  "tests": {
+    "cases": 189,
+    "failed": 0,
+    "passed": 189,
+    "required_names_exact": true,
+    "skipped": 0
+  },
+  "handoff_passed": true,
+  "fresh_build_passed": true,
+  "build_framework": "Next.js 16.4.6",
+  "commit_push_verified": true,
+  "database_operations": 0,
+  "storage_operations": 0,
+  "vercel_evidence": "User-provided screenshot: matching caccfc8 Ready / Production.",
+  "user_observation": "Phone supplied status/attempt_not_found, then a later one-photo listing was published. Ten-photo publication subsequently reported prepare/capacity_bytes. These are separate observations, not proof that all earlier attempts recovered.",
+  "evidence_boundary": [
+    "Offline acceptance of the supplied execution report, sealed package and exact prepared source; installer/tests/build/Git network actions were not rerun by reviewer.",
+    "Current remote state must be freshly checked by the next source updater. The local synthetic snapshot commit is not the accepted Mac commit.",
+    "No receipt contains account UUIDs, object paths, auth tokens, publication inputs or the private full capacity report."
+  ]
+}

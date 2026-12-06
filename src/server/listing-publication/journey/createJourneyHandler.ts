@@ -12,6 +12,9 @@ import { createPublicationTiming, timePublicationStage } from "./publicationTimi
 import { hasCommittedPhotoAppend,
   type AfterPublicationResponse } from "./completePublishedSource";
 import { createAccountUploadCompletion } from "./completeAccountUpload";
+import { createUnavailableUploadCleanupReport } from "./uploadCleanupDiagnostics";
+import { parseUploadCleanupReport, type UploadCleanupReport } from "../../../entities/listing/model/uploadCleanupReport";
+import { parseListingCleanupSummary } from "../../../entities/listing/model/listingCleanupContinuation";
 import { listingDetailsActions, prepareListingDetailsArgs, listingDetailsPreparationError } from "./listingDetailsContract";
 import { prepareListingWithTermsArgs, listingOwnerTermsKeys } from "./listingOfferTermsContract";
 
@@ -23,6 +26,7 @@ const ownerActions = {
   "owner-set-status": {name: "set_my_managed_listing_status_v2", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_user_id", "p_expected_status", "p_status"]},
   "owner-renew": {name: "renew_my_managed_listing_activity_v2", keys: ["p_listing_id", "p_expected_identity_id", "p_expected_user_id", "p_expected_active_until"]},
   "owner-cleanup-status": {name: "get_my_listing_cleanup_summary_v1", keys: ["p_expected_identity_id", "p_expected_user_id"]},
+  "owner-cleanup-continue": {name: "get_my_listing_cleanup_summary_v1", keys: ["p_expected_identity_id", "p_expected_user_id"]},
   "owner-retired-images-status": {name: "get_my_listing_retired_web_cleanup_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_attempt_id", "p_request_key"]},
   "owner-images-read": {name: "get_my_managed_listing_images_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id"]},
   "owner-images-primary": {name: "set_my_managed_listing_primary_image_v1", keys: ["p_expected_user_id", "p_expected_identity_id", "p_listing_id", "p_attempt_id", "p_expected_revision", "p_ordinal"]},
@@ -57,7 +61,8 @@ function ownerContract(action: keyof typeof ownerActions, input: Record<string, 
   try { uploadRecord(input, keys); } catch { throw new Error("input"); }
   if (!isUploadUuid(input.p_expected_identity_id)
     || !isUploadUuid(input[action.startsWith("owner-edit-") ? "p_expected_actor_id" : "p_expected_user_id"])
-    || action !== "owner-cleanup-status" && action !== "owner-retired-images-status" && !isId(input.p_listing_id)) throw new Error("input");
+    || !["owner-cleanup-status", "owner-cleanup-continue", "owner-retired-images-status"].includes(action)
+      && !isId(input.p_listing_id)) throw new Error("input");
   if (action.startsWith("owner-images-") && ![input.p_expected_user_id, input.p_expected_identity_id, input.p_attempt_id]
     .every(value => typeof value === "string" && value.length === 36 && isUploadUuid(value))) throw new Error("input");
   if (action === "owner-retired-images-status" && !Object.values(input)
@@ -126,11 +131,22 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
     const token = authorization.slice(7);
     const timing = action === "image-prepare" || action === "image-verify" || action.startsWith("owner-images-")
       ? createPublicationTiming() : undefined;
+    let cleanupReport: UploadCleanupReport | null = null;
     const reply = (value: unknown, status = 200) => {
-      const result = response(value, status);
+      // Only this request's bounded, identifier-free observation is retained.
+      // Confirmed publication receipts and authorization failures stay unchanged.
+      const error = value && typeof value === "object" && "error" in value ? value.error : null;
+      const result = response(status >= 400 && status !== 401 && status !== 403 && cleanupReport
+        && typeof error === "string" && !["context_changed", "unauthorized"].includes(error)
+        ? { ...value as object, cleanupReport } : value, status);
       try { const header = timing?.header(); if (header) result.headers.set("Server-Timing", header); }
       catch { /* An unavailable timing header cannot change a publication result. */ }
       return result;
+    };
+    const completeAccountUploads = async (expectedUserId: string, expectedIdentityId: string) => {
+      if (!completeUploads) { cleanupReport = createUnavailableUploadCleanupReport(); return 0; }
+      return completeUploads(token, { expectedUserId, expectedIdentityId }, request.signal,
+        report => { cleanupReport = parseUploadCleanupReport(report); });
     };
     try {
       const input = await readBody(request);
@@ -146,16 +162,35 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
           bound.args = await prepareListingDetailsArgs(c, token, bound.args, request.signal, fetcher);
         const callOwner = () => timePublicationStage(timing?.record, "owner_rpc", () => privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/" + bound.name,
           {method: "POST", headers, body: JSON.stringify(bound.args)}, {signal: request.signal, responseBytes: 65536,
+            ...(action === "owner-cleanup-continue" ? {timeoutMs: 5000} : {}),
             ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
               ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
-            readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503]}));
+            // A continuation denial is authoritative from its HTTP status.
+            // Never parse its body or attach earlier cleanup evidence to it.
+            readErrorStatuses: action === "owner-cleanup-continue"
+              ? [400, 404, 409, 422, 500, 503] : [400, 401, 403, 404, 409, 422, 500, 503]}));
         let r = await callOwner();
-        if (action === "owner-images-add-prepare" && r.status !== 200 && completeUploads
+        if (action === "owner-cleanup-continue" && (r.status === 401 || r.status === 403)) throw new Error("unauthorized");
+        if (action === "owner-cleanup-continue" && r.status === 200) {
+          // An explicit owner mutation runs one already bounded cleanup pass.
+          // The existing status action remains read-only. Validate the actor's
+          // summary first, and never retry a claim/delete/record with unknown result.
+          if (!parseListingCleanupSummary(r.json)) throw new Error("invalid_response");
+          await completeAccountUploads(String(input.p_expected_user_id), String(input.p_expected_identity_id));
+          r = await callOwner();
+          if (r.status === 401 || r.status === 403) throw new Error("unauthorized");
+          if (r.status === 200) {
+            const summary = parseListingCleanupSummary(r.json);
+            if (!summary || !cleanupReport) throw new Error("invalid_response");
+            return reply({schema_version: 1, summary, cleanup: cleanupReport});
+          }
+        }
+        if (action === "owner-images-add-prepare" && r.status !== 200
           && isPublicationCapacityError(r.json) && r.json.message === "publication_retained_bytes_limit") {
           // This exact allocator exception rolled back before creating a child.
           // SQL rechecks all limits and the unchanged gallery revision on retry.
-          if (await completeUploads(token, { expectedUserId: String(input.p_expected_user_id),
-            expectedIdentityId: String(input.p_expected_identity_id) }, request.signal) > 0) r = await callOwner();
+          if (await completeAccountUploads(String(input.p_expected_user_id),
+            String(input.p_expected_identity_id)) > 0) r = await callOwner();
         }
         if (r.status === 200) {
           if (action === "owner-images-add-append" && completeUploads && afterResponse
@@ -189,18 +224,18 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
           { method: "POST", headers, body: JSON.stringify(args) }, { signal: request.signal, responseBytes: 65536,
             readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
         let prepared = await callPrepare();
-        if (prepared.status !== 200 && completeUploads && isPublicationCapacityError(prepared.json)
+        if (prepared.status !== 200 && isPublicationCapacityError(prepared.json)
           && prepared.json.message === "publication_retained_bytes_limit") {
           // Only a definite allocator refusal permits one identical command.
           // Failed/lost replies never authorize replay or quota release.
-          if (await completeUploads(token, { expectedUserId: String(input.expectedUserId),
-            expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) prepared = await callPrepare();
+          if (await completeAccountUploads(String(input.expectedUserId),
+            String(input.expectedIdentityId)) > 0) prepared = await callPrepare();
         }
-        if (prepared.status === 200) return response(prepared.json);
+        if (prepared.status === 200) return reply(prepared.json);
         if (listingLocationSqlExpired(prepared.json))
-          return response(listingLocationExpired, 409);
+          return reply(listingLocationExpired, 409);
         if (isPublicationCapacityError(prepared.json))
-          return response({ error: "owner_contract", code: prepared.json.code, message: prepared.json.message }, 409);
+          return reply({ error: "owner_contract", code: prepared.json.code, message: prepared.json.message }, 409);
         if (prepared.status === 401 || prepared.status === 403) throw new Error("unauthorized");
         if ([400, 404, 409, 422].includes(prepared.status)) throw new Error("refused");
         throw new Error("outcome_unknown");

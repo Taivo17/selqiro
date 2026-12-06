@@ -5,7 +5,7 @@ import type { PublicationActor } from "../model/publicationJourney";
 import { isPublicationCapacityError } from "../model/publicationCapacity";
 import {measurePhotoTask, type PhotoPerformanceStage} from "../model/photoPerformance";
 import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCommand";
-import { PublicationRecoveryError, type PublicationRecoveryStage } from "../model/publicationRecovery";
+import { PublicationRecoveryError, readPublicationCleanupReport, type PublicationRecoveryStage } from "../model/publicationRecovery";
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
@@ -61,15 +61,18 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
   if (data.session?.user.id !== actor.userId || typeof data.session.access_token !== "string" || !data.session.access_token)
     throw new PublicationRecoveryError("context_changed", {code: "context_refused", stage: "auth"});
   const accessToken = data.session.access_token;
+  const cleanupResponse = ["prepare-with-terms", "owner-images-add-prepare", "owner-cleanup-continue"].includes(action);
   const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: 120000, responseBytes: 65536,
     ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
       ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
-    ...(action.startsWith("owner-") ? {readErrorStatuses: [403, 409]}
-      : action === "prepare-with-terms" ? {readErrorStatuses: [409]} : {})});
+    ...(cleanupResponse ? {readErrorStatuses: action === "owner-images-add-prepare" ? [403, 409, 503] : [409, 503]}
+      : action.startsWith("owner-") ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());
+  const cleanupReport = cleanupResponse && r.status !== 401 && r.status !== 403
+    ? readPublicationCleanupReport(r.json) : null;
   if (action === "prepare-with-terms" && r.status === 409 && isListingLocationExpiryResponse(r.json))
     throw new Error("offer_location_expired");
   if ((r.status === 403 || r.status === 409) && (action.startsWith("owner-") || action === "prepare-with-terms")
@@ -79,12 +82,13 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
       && (action.startsWith("owner-") && ["40001", "42501", "22023", "55000", "PGRST202"].includes(error.code)
         || (action.startsWith("owner-") || r.status === 409) && isPublicationCapacityError(error))
       && /^[a-z_]{1,80}$/.test(error.message))
-      throw {code: error.code, message: error.message};
+      throw {code: error.code, message: error.message, ...(cleanupReport ? {cleanupReport} : {})};
   }
   if (r.status === 403 || r.status === 401) throw new PublicationRecoveryError("context_changed",
     {code: "context_refused", stage: recoveryStage(action), httpStatus: r.status});
   if (r.status !== 200) throw new PublicationRecoveryError("outcome_unknown",
-    {code: r.status >= 500 ? "service_unavailable" : "request_refused", stage: recoveryStage(action), httpStatus: r.status});
+    {code: r.status >= 500 ? "service_unavailable" : "request_refused", stage: recoveryStage(action), httpStatus: r.status,
+      ...(cleanupReport ? {cleanupReport} : {})});
   return r.json;
 }
 export async function putPublicationPart(url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) {

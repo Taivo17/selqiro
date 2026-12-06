@@ -16,11 +16,13 @@ import type { ListingOfferTerms } from "../../../entities/listing/model/listingO
 import { listingTransactionKindLabel, listingRentalPeriodLabel } from "../../../entities/listing/model/listingOfferTermsMessages";
 import { ordinaryListingPriceSummary } from "../model/ordinaryListingPriceSummary";
 import PublicationRecoveryDetails from "./PublicationRecoveryDetails";
+import type { EditableDraftBinding, EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
 
 type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: OrdinaryListingFieldState;
-  title: string; description: string; files: readonly File[]; onNew: (requestKey: string) => void;
+  title: string; description: string; files: readonly File[]; onNew: (requestKey: string, editorBinding?: EditableDraftBinding) => void | Promise<void>;
+  onFlushDraft?: () => Promise<void>;
   location?: OfferLocationDraft;
-  onCaptureSubmission: () => (requestKey: string) => void;
+  onCaptureSubmission: () => EditableDraftSubmission;
   onSubmittingChange: (submitting: boolean) => void};
 
 // A policy read may fail without discarding the listing form. Late responses are
@@ -34,7 +36,7 @@ function policySnapshot(policies: readonly PublicationPolicyStatus[]): string {
   return JSON.stringify(policies.map(p => [p.policyKey, p.policyDocumentId, p.policyVersion, p.contentHash]).sort());
 }
 
-export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, location, onNew, onCaptureSubmission, onSubmittingChange}: Props) {
+export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, location, onNew, onCaptureSubmission, onSubmittingChange, onFlushDraft}: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const [policies, setPolicies] = useState<PublicationPolicyStatus[] | null>(null);
@@ -89,6 +91,10 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     submission.current = operation; setAccepting(true); onSubmittingChange(true);
     const current = () => submission.current === operation && c.epoch.current === epoch && c.session.current === session && c.canAct(actor);
     try {
+      // Best-effort bounded persistence before publication preparation. A failed
+      // local save leaves the warning visible and does not prevent publishing.
+      await onFlushDraft?.();
+      if (!current()) return;
       setMessage("checkingPolicies");
       const reviewed = await readPolicies();
       if (!current()) return;

@@ -10,7 +10,8 @@ import { createHorseOfferPublicationConfirmationState } from "./horseOfferPublic
 import type { HorseOfferType } from "./horseOfferType";
 import { newOfferLocationDraft } from "../../../entities/location/model/offerLocation";
 
-/** Editable values stay in memory. Publication captures a separate immutable horse intent for recovery; image bytes stay in memory. */
+/** Ordinary fields and original photos have a separate same-browser editable
+ * cache. Publication captures its own immutable intent; neither cache is auth. */
 export function createListingCreateDraft() {
   return {
     contentType: DEFAULT_LISTING_CREATE_CONTENT_TYPE as ListingCreateContentType,

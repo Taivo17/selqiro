@@ -1,3 +1,5 @@
+import { parseUploadCleanupReport, type UploadCleanupReport } from "./uploadCleanupReport";
+
 export type PublicationRecoveryStage = "auth" | "prepare" | "status" | "publish" | "cancel" |
   "image" | "lock" | "journal" | "unknown";
 export type PublicationRecoveryCode = "auth_timeout" | "auth_failed" | "context_refused" |
@@ -6,6 +8,7 @@ export type PublicationRecoveryCode = "auth_timeout" | "auth_failed" | "context_
   "capacity_open" | "capacity_daily" | "capacity_bytes" | "unknown";
 export type PublicationRecoveryDetail = Readonly<{
   code: PublicationRecoveryCode; stage: PublicationRecoveryStage; httpStatus?: number;
+  cleanupReport?: UploadCleanupReport;
 }>;
 
 const codes = new Set<PublicationRecoveryCode>(["auth_timeout", "auth_failed", "context_refused",
@@ -19,12 +22,18 @@ function field(value: unknown, key: string): unknown {
   try { const descriptor = Object.getOwnPropertyDescriptor(value, key); return descriptor && "value" in descriptor ? descriptor.value : undefined; }
   catch { return undefined; }
 }
+/** A bounded report is support evidence only, never permission to replay. */
+export function readPublicationCleanupReport(value: unknown): UploadCleanupReport | null {
+  return parseUploadCleanupReport(field(value, "cleanupReport"));
+}
 function safeDetail(value: unknown, fallbackStage: PublicationRecoveryStage): PublicationRecoveryDetail {
   const code = field(value, "code"), stage = field(value, "stage"), status = field(value, "httpStatus");
+  const cleanupReport = readPublicationCleanupReport(value);
   return Object.freeze({code: codes.has(code as PublicationRecoveryCode) ? code as PublicationRecoveryCode : "unknown",
     stage: stages.has(stage as PublicationRecoveryStage) ? stage as PublicationRecoveryStage
       : stages.has(fallbackStage) ? fallbackStage : "unknown",
-    ...(typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599 ? {httpStatus: status} : {})});
+    ...(typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599 ? {httpStatus: status} : {}),
+    ...(cleanupReport ? {cleanupReport} : {})});
 }
 
 /** Legacy control-flow messages stay finite; only allowlisted metadata reaches the UI. */
@@ -54,5 +63,6 @@ export function publicationRecoveryDetail(error: unknown, fallbackStage: Publica
   else if (message === "private_upload_outcome_unknown") detail = {code: "network_failure", stage: fallbackStage};
   else if (message === "offer_location_expired") detail = {code: "request_refused", stage: "prepare"};
   else detail = {code: "unknown", stage: fallbackStage};
-  return safeDetail(detail, "unknown");
+  const cleanupReport = readPublicationCleanupReport(error);
+  return safeDetail({...detail, ...(cleanupReport ? {cleanupReport} : {})}, "unknown");
 }

@@ -1,66 +1,65 @@
-# Selqiro — takerdunud avaldamise taastamine
+# Selqiro — kuulutuste töökindluse parandus
 
-Seis: 06.12.2026 Europe/Tallinn. Kinnitatud lähtealus on `be6a964`.
-Eelmine paigaldus on raporti ja sama commit’i Ready / Production kuvatõmmisega vastu võetud.
-Telefoni Garaaz katse jäi siiski kontrolliringi; selle algset serverivastust pole jäädvustatud.
+## Praegune seis
 
-## Paigaldamine
+caccfc8 paigaldus ja selle **Ready / Production** on vastu võetud. Uus pakett
+säilitab tavakuulutuse mustandi koos piltidega selles brauseris ning teeb
+Minu ala koristamise kasutajale lihtsamaks.
 
-Laadi `selqiro-avaldamise-taastamise-parandus-20261206.zip` alla ja paki Downloads-kaustas lahti. Käivita Terminalis:
+Rakenduse **269/269 sihitud kontrolli** ja värske **Next.js 16.4.6 build**
+on läbinud. Allolev käsk paigaldab selle uue paranduse. Tegeliku Maci jooksu,
+uue tootmisversiooni ja telefoni tulemused kinnitatakse eraldi.
+
+## Paigalda ühe käsuga
+
+1. Laadi alla ja paki lahti **selqiro-kuulutuste-tookindlus-20261206.zip**.
+   Kaust **selqiro-kuulutuste-tookindlus-20261206** peab asuma Maci
+   **Downloads** kaustas.
+2. Kui sama projekti arendusserver töötab, peata see selle enda Terminali
+   aknas. Muudatused ja pooleliolevad tööd jäta alles.
+3. Ava Terminal ja käivita üks kord:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-avaldamise-taastamise-parandus-20261206/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-kuulutuste-tookindlus-20261206/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib projekti `/Users/taivo/selqiro` täpset lähteolekut ja remote’i,
-rakendab pakitud lähtefailid ning teeb sihitud katsed, tööüleandmise kontrolli ja
-värske build’i. Seejärel teeb ta täpse muudatuse commit/push’i ning kontrollib
-remote’i tulemust. Kasutatakse olemasolevaid sõltuvusi.
+Käivitaja kontrollib kõigepealt täpset olemasolevat lähteolekut. Seejärel
+rakendab ta selle paketi failid, teeb sihitud kontrolli ja värske build’i ning
+ühe commit/push’i. Andmebaasi, Storage’i, teenuse võtmeid ega sõltuvuste
+paigaldamist selles käsus ei kasutata.
 
-Pakett muudab avaldamise taastamist ja tõrgete näitamist. See ei tee
-andmebaasipäringuid ega kasuta Supabase CLI võtmehoidlat. Poolelioleva telefoni
-katse taastamisandmed säilivad. Kuulutusi, pilte ega kontosid ei kustutata.
+Lõpus avaneb Finderis sama jooksu raport. Saada vestlusesse **SAADA SEE FAIL**
+real näidatud **JSON-fail**. Kui käivitaja peatub, saada sama raport; kui
+raportit ei loodud, saada **STOP**-rida. Käsu kordamine pole tõrke lahendus.
 
-Saada lõpus `SAADA SEE FAIL:` real näidatud täpne JSON-raport. Sama käivituse fail
-valitakse Finderis. Peatuse korral saada samuti see fail; kui seda ei tekkinud,
-saada `STOP:` rida. Vanu paigalduspakke ei ole vaja uuesti käivitada.
+## Kontrolli pärast uue versiooni valmimist
 
-## Telefoni säilinud katse kontroll
+Oota, kuni Vercel näitab selle sama uue commit’i juures **Ready / Production**.
+Seejärel tee telefonis sama brauseri ja **Garaaz** konto all järgmine kontroll:
 
-Pärast selle uue commit’i **Ready / Production** olekut:
+1. Ava **Minu ala** ja lase piltide ettevalmistamisel lõppeda. Tavapärasel
+   õnnestumisel ei ole vaja tehnilist koristust käsitsi kontrollida.
+2. Ava **Lisa kuulutus**, täida vorm ja vali fotod. Oota teadet, et mustand on
+   selles brauseris salvestatud. Laadi leht uuesti ning vaata, kas sisestatud
+   väljad ja samad fotod taastusid.
+3. Avalda kümne pildiga testkuulutus. Kontrolli, et kinnitus ja kuulutus on
+   olemas, ning ava seejärel **Lisa järgmine kuulutus**. Uus vorm peab avanema
+   eelmisest kuulutusest eraldi.
 
-1. Laadi portaal **samas telefoni brauseris** uuesti. Säilita brauseri andmed ja
-   kasuta sama Garaaz kontot/identiteeti, mille all katse alustasid.
-2. Ava **Minu ala → Lisa kuulutus** ja lase automaatsel kontrollil lõppeda.
-3. Kui ilmub **Kuulutus on avaldatud**, ava selle link ja kontrolli tulemust.
-4. Kui leitakse pooleliolev katse, näitab vorm jätkamise võimalust. Uuesti
-   vajalike fotode korral vali sama katse algsed fotod; algset kuulutust ei
-   asendata uue vormi andmetega.
-5. Kui kontroll endiselt ei õnnestu, ava **Tõrkeinfo**, vajuta **Kopeeri
-   tõrkeinfo** ja saada see koos telefoni vaate kuvatõmmise ning brauseri nimega.
-   Kui kopeerimine ei toimi, piisab avatud Tõrkeinfo kuvatõmmisest.
+Kui mustandit ei õnnestu brauserisse salvestada, ütleb vorm seda otse. Hoia
+selle vormi leht avatuna, sest viimati sisestatud andmed ja pildid on seal
+alles. Kui avaldamine või piltide ettevalmistamine peatub, saada kuvatav teade
+ja avatud **Tõrkeinfo**. Raporti saamiseks pole vaja brauseri andmeid
+kustutada ega pooleliolevat avaldamist katkestada.
 
-Kui päis ütleb **Identiteedi kontroll ebaõnnestus**, saab selle juures identiteedi
-lugemist uuesti käivitada. Avaldamise õiguse keeldumise järel tuleb eraldi
-kontrollida sisselogimist ja aktiivset identiteeti. Teise identiteedi valimine
-säilitab algse identiteedi katse selle enda all.
+## Mida see samm teeb
 
-Kui server katset ei leia, jäävad brauseri taastamisandmed alles ja uue koopia
-avaldamine ei alga automaatselt. Ära tühjenda selle olukorra lahendamiseks
-brauseri andmeid. **Katkesta avaldamine** on eraldi teadlik tegevus; käesolev
-paigaldus seda ei käivita. Tõrke püsimisel saada kõigepealt tõrkeinfo.
+Mustand säilib selles seadmes ja brauseris pärast edukat kohalikku
+salvestamist. See aitab sama brauseri lehe uuesti laadimisel. Teises telefonis
+või arvutis sama mustandi jätkamine tuleb serverimustandi järgmises etapis.
+Brauseri andmete kustutamine võib kohaliku mustandi eemaldada.
 
-## Mis muutub
-
-- Aegunud tulemusekontroll vabastab avaldamise luku ka siis, kui SDK sisselogimise
-  päring veel ootab. Hiline vastus ei saada uut HTTP-päringut.
-- Käsitsi ja automaatne seisu lugemine on piiratud; kontrolli ajal kuvatakse
-  **Kontrollin avaldamise seisu**, mitte eksitavat avaldamise edenemise teadet.
-- Kindlad ettevalmistuse mahu- ja katsete piirangud saavad oma veateate.
-- Päise laadimisviga eristatakse puuduvast identiteedivalikust.
-- Juba avaldatud kuulutuse kinnitus säilib ka katkestamise võidujooksus.
-
-Tõrkeinfo sisaldab ainult kindlast loendist valitud koodi, etappi ja võimalikku
-HTTP-staatust. See ei sisalda kuulutuse sisu, fotosid, kontode ID-sid ega tokeneid.
-Kohalikud sihitud katsed ja build on paketi kontrollaruandes; need ei asenda
-sama telefoni säilinud katse kontrolli pärast uut paigaldust.
+Teenuste ja töö vormid võetakse sama põhimõtte järgi ette pärast seda, kui
+tavakuulutuse tegelik kasutustee on kinnitatud. Selle uue paketi kohalik
+kontroll ei tähenda veel, et Garaaz konto varasem koristus on tootmises valmis
+või kümne pildiga avaldamine päris telefonis läbi proovitud.

@@ -31,7 +31,8 @@ function config() {
 const ordinary=()=>({...actor,requestKey:REQUEST,listing:{basics:{title:'Fixture',description:'Fixture',condition:'used'},
   price:{kind:'fixed',amount:'12',currency:'EUR'},category_path:['vehicles','cars'],
   location:{country:'Eesti',city:'Paide',latitude:null,longitude:null},attributes:{},details:{},language:'et'},
-  images:[{client_file_id:FILE,byte_length:123,sha256:HASH}]});
+  images:[{client_file_id:FILE,byte_length:123,sha256:HASH}],locationCommand:{action:'keep'},
+  terms:{version:1,transaction_kind:'sale',rental_period:null}});
 const horse=()=>({...actor,requestKey:REQUEST,offerId:null,expectedRevision:null,content:{offerType:'sale'},
   gallery:[{clientFileId:FILE,byteLength:123,sha256:HASH,isPrimary:true}],confirmations:{},policySnapshot:[{},{}]});
 const service=()=>({...actor,requestKey:REQUEST,serviceId:null,expectedRevision:null,
@@ -56,13 +57,13 @@ const appended=()=>({schema_version:1,listing_id:'201',attempt_id:ATTEMPT,reques
     addition_attempt_id:CHILD,ready_id:READY,slot_id:SLOT,ordinal:1,attached_revision:'2',was_primary:false,
     media_attempt_id:CHILD,media_ordinal:0,url:`/api/v2/listing-media/${CHILD}/0`,attached_at:AT},
   snapshot:{attempt_id:CHILD,request_key:REQUEST,actor_user_id:USER,identity_id:IDENTITY,state:'published'}});
-const domains={ordinary:{input:ordinary,action:'prepare',rpc:'prepare_my_listing_publication_v1'},
+const domains={ordinary:{input:ordinary,action:'prepare-with-terms',rpc:'prepare_my_listing_publication_with_terms_v1'},
   addition:{input:addition,action:'owner-images-add-prepare',rpc:'prepare_my_managed_listing_image_addition_v1'},
   horse:{input:horse,action:'prepare',rpc:'prepare_my_horse_publication_v1'},
   service:{input:service,action:'prepare',rpc:'prepare_my_service_publication_v1'}};
 
 function fixture(domain, options={}) {
-  const c=config(), calls=[], jobs=[], unexpected=[]; let claims=0, terminalClaims=0, prepares=0, currentPath=SOURCE, removed=false;
+  const c=config(), calls=[], jobs=[], unexpected=[]; let claims=0, terminalClaims=0, prepares=0, summaries=0, currentPath=SOURCE, removed=false;
   assert.ok(c);
   const success=()=>domain==='horse'?horseReceipt('prepared'):domain==='service'?serviceReceipt('prepared'):{schema_version:1,fixture:'prepared'};
   const fetcher=async(url,init)=>{
@@ -73,6 +74,14 @@ function fixture(domain, options={}) {
     if(name==='get_selqiro_hosted_preview_readiness_v1')return json({schema_version:1,scope:'hosted-preview-v1',
       storage_contract:'supabase-s3-session-v1',cleanup_mode:'held',project_ref:REF,release_id:'listing-publication-hosted-preview-v1',
       instance_id:INSTANCE,enabled:true,actor_user_id:USER,actor_allowed:true});
+    if(name==='get_my_offer_location_binding_v1')return json({found:false,location:null});
+    if(name==='get_my_listing_cleanup_summary_v1'){
+      assert.equal(init.headers.get('authorization'),'Bearer '+TOKEN);
+      assert.deepEqual(body,{p_expected_user_id:USER,p_expected_identity_id:IDENTITY});
+      summaries++;
+      return options.summary?options.summary(summaries,call):json({schema_version:1,pending:12,blocked:0,
+        needs_attention:0,oldest_pending_seconds:600,reserved_bytes:256*1024*1024});
+    }
     if(name===domains[domain].rpc){
       prepares++;
       if(options.prepare)return options.prepare(prepares,call,success);
@@ -274,3 +283,110 @@ test('invalid ordinary removal receipt cannot schedule account cleanup',async()=
   assert.notEqual((await f.invoke({...actor,listingId:'201'},'remove')).status,200);
   assert.equal(f.jobs.length,0);assert.equal(f.calls.filter(c=>c.method==='DELETE').length,0);
 });
+
+for(const domain of ['ordinary','addition']){
+  test(domain+': bounded cleanup refusal remains visible without provider text or identifiers',async()=>{
+    const secret='private-provider-diagnostic';
+    const f=fixture(domain,{claim:()=>json({code:'42501',message:secret,details:secret},403)});
+    const result=await f.invoke();assert.equal(result.status,409);assert.equal(result.value.message,quota.message);
+    const report=result.value.cleanupReport;assert.ok(report);assert.equal(report.confirmed.total,0);
+    assert.deepEqual(report.stop,{scope:'source',stage:'claim',outcome:'http_rejected'});
+    assert.equal(report.events.find(event=>event.stage==='claim').sqlstate,'42501');
+    const text=JSON.stringify(report);for(const privateValue of [secret,USER,IDENTITY,ATTEMPT,SLOT,OBJECT,WORK,SOURCE,API,TOKEN])
+      assert.ok(!text.includes(privateValue));
+    assert.equal(prepareCalls(f,domain).length,1);assert.equal(f.calls.some(call=>call.method==='DELETE'),false);
+  });
+  test(domain+': a lost prepare reply keeps confirmed cleanup evidence without another write',async()=>{
+    const f=fixture(domain,{prepare:n=>{if(n===1)return json(quota,500);throw Error('private-prepare-transport-error');}});
+    const result=await f.invoke();assert.equal(result.status,503);assert.equal(result.value.error,'outcome_unknown');
+    assert.equal(result.value.cleanupReport.confirmed.total,1);assert.equal(prepareCalls(f,domain).length,2);
+    assert.ok(!JSON.stringify(result.value).includes('private-prepare-transport-error'));
+  });
+  test(domain+': successful prepare receipt stays unchanged after cleanup progress',async()=>{
+    const f=fixture(domain),result=await f.invoke();assert.equal(result.status,200);
+    assert.equal(Object.hasOwn(result.value,'cleanupReport'),false);assert.equal(prepareCalls(f,domain).length,2);
+  });
+}
+
+const cleanupActor=()=>({p_expected_user_id:USER,p_expected_identity_id:IDENTITY});
+const summary=(pending=12)=>({schema_version:1,pending,blocked:0,needs_attention:0,
+  oldest_pending_seconds:pending?600:0,reserved_bytes:pending?256*1024*1024:40*1024*1024});
+const summaryCalls=f=>f.calls.filter(call=>call.name==='get_my_listing_cleanup_summary_v1');
+test('ordinary cleanup status remains read-only with pending work',async()=>{
+  const f=fixture('ordinary'),result=await f.invoke(cleanupActor(),'owner-cleanup-status');
+  assert.equal(result.status,200);assert.equal(result.value.pending,12);assert.equal(summaryCalls(f).length,1);
+  assert.equal(cleanupCalls(f).length,0);assert.equal(f.calls.some(call=>call.method==='DELETE'),false);assert.equal(f.jobs.length,0);
+});
+test('ordinary cleanup continuation runs one bound pass and returns a fresh authenticated summary',async()=>{
+  const f=fixture('ordinary',{terminalWork:true,summary:n=>json(summary(n===1?12:10))});
+  const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');assert.equal(result.status,200);
+  assert.deepEqual(Object.keys(result.value).sort(),['cleanup','schema_version','summary']);
+  assert.equal(result.value.schema_version,1);assert.deepEqual(result.value.summary,summary(10));
+  assert.deepEqual(result.value.cleanup.confirmed,{source:1,terminal:1,total:2});
+  assert.equal(summaryCalls(f).length,2);assert.equal(f.jobs.length,0);
+  const records=f.calls.filter(call=>call.name.startsWith('record_listing_account_'));
+  assert.equal(records.length,2);assert.ok(f.calls.indexOf(records[1])<f.calls.indexOf(summaryCalls(f)[1]));
+  assert.equal(prepareCalls(f,'ordinary').length,0,'maintenance never prepares another listing');
+});
+for(const [label,payload]of [
+  ['extra object path',{...cleanupActor(),object_path:SOURCE}],
+  ['missing identity',{p_expected_user_id:USER}],
+  ['invalid identity',{...cleanupActor(),p_expected_identity_id:'not-an-identity'}],
+])test('ordinary cleanup continuation refuses '+label+' before any claim',async()=>{
+  const f=fixture('ordinary'),result=await f.invoke(payload,'owner-cleanup-continue');
+  assert.equal(result.status,409);assert.equal(cleanupCalls(f).length,0);assert.equal(summaryCalls(f).length,0);
+});
+for(const [label,reply,expectedStatus]of [
+  ['unauthorized identity',()=>json({code:'42501',message:'private-refusal'},403),403],
+  ['unknown preflight',()=>{throw Error('private-preflight');},503],
+  ['malformed summary',()=>json({...summary(),private_token:'secret'}),503],
+])test('ordinary cleanup continuation stops on '+label+' before touching Storage',async()=>{
+  const f=fixture('ordinary',{summary:reply}),result=await f.invoke(cleanupActor(),'owner-cleanup-continue');
+  assert.equal(result.status,expectedStatus);assert.equal(cleanupCalls(f).length,0);
+  assert.equal(f.calls.some(call=>call.method==='DELETE'),false);assert.equal(Object.hasOwn(result.value,'cleanupReport'),false);
+  assert.ok(!JSON.stringify(result).includes('private-'));
+});
+test('ordinary cleanup continuation returns zero progress when the claim is refused',async()=>{
+  const f=fixture('ordinary',{claim:()=>json({code:'42501',message:'private-refusal'},403)});
+  const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');assert.equal(result.status,200);
+  assert.equal(result.value.cleanup.confirmed.total,0);assert.equal(result.value.cleanup.stop.outcome,'http_rejected');
+  assert.equal(cleanupCalls(f).length,1);assert.equal(summaryCalls(f).length,2);
+  assert.equal(f.calls.some(call=>call.method==='DELETE'),false);
+});
+test('ordinary cleanup continuation never credits or retries a lost record',async()=>{
+  const f=fixture('ordinary',{record:()=>{throw Error('private-record');}});
+  const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');assert.equal(result.status,200);
+  assert.equal(result.value.cleanup.confirmed.total,0);
+  assert.deepEqual(result.value.cleanup.stop,{scope:'source',stage:'record',outcome:'transport_unknown'});
+  assert.equal(f.calls.filter(call=>call.method==='DELETE').length,1);
+  assert.equal(f.calls.filter(call=>call.name==='record_listing_account_source_cleanup_v1').length,1);
+  assert.equal(f.calls.filter(call=>call.name==='claim_listing_account_terminal_cleanup_v1').length,0);
+  assert.equal(summaryCalls(f).length,2);
+});
+test('ordinary cleanup continuation preserves confirmed progress if the final summary is lost',async()=>{
+  const f=fixture('ordinary',{summary:n=>{if(n===1)return json(summary());throw Error('private-final-summary');}});
+  const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');assert.equal(result.status,503);
+  assert.equal(result.value.error,'outcome_unknown');assert.equal(result.value.cleanupReport.confirmed.total,1);
+  assert.equal(summaryCalls(f).length,2);assert.equal(f.calls.filter(call=>call.method==='DELETE').length,1);
+  assert.ok(!JSON.stringify(result.value).includes('private-final-summary'));
+});
+test('ordinary cleanup continuation drops diagnostics if identity access is revoked before the final summary',async()=>{
+  const f=fixture('ordinary',{summary:n=>n===1?json(summary()):json({code:'42501'},403)});
+  const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');assert.equal(result.status,403);
+  assert.equal(Object.hasOwn(result.value,'cleanupReport'),false);assert.equal(summaryCalls(f).length,2);
+  assert.equal(f.calls.filter(call=>call.method==='DELETE').length,1);
+});
+for(const [label,denied]of [
+  ['unknown JSON403',()=>json({error:'private-unknown-denial'},403)],
+  ['malformed JSON403',()=>new Response('{private-invalid-json',{status:403,headers:{'content-type':'application/json'}})],
+  ['oversized body403',()=>new Response('private-large-denial',{status:403,headers:{'content-length':'1000000'}})],
+  ['empty body401',()=>new Response(null,{status:401})],
+])for(const when of ['preflight','after cleanup'])
+  test('ordinary cleanup continuation treats '+label+' '+when+' as authorization failure without report',async()=>{
+    const f=fixture('ordinary',{summary:n=>when==='preflight'||n>1?denied():json(summary())});
+    const result=await f.invoke(cleanupActor(),'owner-cleanup-continue');
+    assert.deepEqual(result,{status:403,value:{error:'unauthorized'}});
+    assert.equal(summaryCalls(f).length,when==='preflight'?1:2);
+    assert.equal(f.calls.filter(call=>call.method==='DELETE').length,when==='preflight'?0:1);
+    assert.equal(Object.hasOwn(result.value,'cleanupReport'),false);
+  });

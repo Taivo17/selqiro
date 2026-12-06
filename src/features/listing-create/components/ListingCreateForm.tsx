@@ -6,9 +6,11 @@ import { getHorseDraftActor } from "../../../entities/horse-offer/api/getHorseDr
 import { saveMyHorseOfferDraft } from "../../../entities/horse-offer/api/saveMyHorseOfferDraft";
 import { updateMyHorseOfferDraft } from "../../../entities/horse-offer/api/updateMyHorseOfferDraft";
 import { ListingCreateDrafts } from "../model/listingCreateDrafts";
+import { createEditableDraftStore } from "../../../shared/drafts/editableDraftStore";
 import { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import ListingCreateIdentityForm from "./ListingCreateIdentityForm";
 import PublicationRecoveryDetails from "./PublicationRecoveryDetails";
+import LocalListingDraftBoundary from "./LocalListingDraftBoundary";
 
 function ContextState({ publication }: { publication: ReturnType<typeof useOrdinaryPublication> }) {
   const { language, t } = useV2Translation(listingCreateMessages);
@@ -27,7 +29,7 @@ export default function ListingCreateForm({ userId }: { userId: string }) {
 
   const [drafts] = useState(() => new ListingCreateDrafts(userId, {
     actor: getHorseDraftActor, create: saveMyHorseOfferDraft, update: updateMyHorseOfferDraft,
-  }));
+  }, {store: (actor, canAct) => createEditableDraftStore(actor, {canAct})}));
   const publication = useOrdinaryPublication(userId, { suspend: drafts.suspend, accountChanged: drafts.close });
   if (!publication.actor) return <ContextState publication={publication} />;
   const actor = publication.actor, visible = publication.ownsForm(actor);
@@ -38,8 +40,9 @@ export default function ListingCreateForm({ userId }: { userId: string }) {
     {visible && publication.contextNotice ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm">
       {translateListingCreateMessage(language, publication.contextNotice)}</p> : null}
     <div hidden={!visible}>
-      <ListingCreateIdentityForm key={`${actor.userId}:${actor.identityId}`} userId={userId}
-        entry={drafts.forActor(actor)} publication={publication} />
+      <LocalListingDraftBoundary key={`${actor.userId}:${actor.identityId}`} entry={drafts.forActor(actor)}>
+        <ListingCreateIdentityForm userId={userId} entry={drafts.forActor(actor)} publication={publication} />
+      </LocalListingDraftBoundary>
     </div>
   </>;
 }

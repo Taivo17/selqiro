@@ -1,0 +1,69 @@
+{
+  "format": "selqiro-publication-capacity-accepted-summary-20261206-v1",
+  "accepted_source_commit": "caccfc872a8cb30172523f4fee95c51c19ca3243",
+  "accepted_source_tree": "dad92a22a0f157060b5221dd83584c237f45ede1",
+  "report_sha256": "d3a821e98af1d34b79f482e9459e0f141c2db3e16b1a534ab90f9ef81f9b95cb",
+  "acceptance_review_sha256": "6365c4d7531ba76b4baa2bfb89f7340af31625605c8b51cb954ea95e2639cfdd",
+  "observed_at_utc": "2026-12-06T13:08:19.767218Z",
+  "observed_at_tallinn": "2026-12-06T15:08:19.767218+02:00",
+  "read_only_snapshot": true,
+  "accepted": true,
+  "original_read_requests": 1,
+  "database_mutations": 0,
+  "storage_calls": 0,
+  "cleanup_execution_observed": false,
+  "scope": "Compact Garaaz observation from a complete, bounded three-account read; no UUIDs or object-level paths included.",
+  "reservation_limits": {
+    "max_new_images": 10,
+    "account_reserved_bytes": 314572800,
+    "source_reservation_bytes": 26214400,
+    "web_reservation_bytes": 4194304,
+    "per_image_reservation_bytes": 30408704,
+    "ten_image_reservation_bytes": 304087040,
+    "open_attempt_limit": 3,
+    "daily_attempt_limit": 20
+  },
+  "garaaz_observation": {
+    "charged_reserved_bytes": 226492416,
+    "charged_reserved_mib": 216,
+    "available_reservation_bytes": 88080384,
+    "available_reservation_mib": 84,
+    "one_image_fits": true,
+    "ten_images_fit": false,
+    "nonexpired_open_attempts": 0,
+    "published_web_excluded_bytes": 41943040,
+    "published_web_excluded_mib": 40,
+    "eligible_cleanup_objects": 12,
+    "cleanup_object_groups": [
+      {
+        "kind": "source",
+        "scope": "published_source",
+        "objects": 4,
+        "reserved_mib": 100
+      },
+      {
+        "kind": "source",
+        "scope": "deleted_ordinary",
+        "objects": 4,
+        "reserved_mib": 100
+      },
+      {
+        "kind": "web",
+        "scope": "deleted_ordinary",
+        "objects": 4,
+        "reserved_mib": 16
+      }
+    ],
+    "all_twelve_eligible_and_ready_in_snapshot": true,
+    "all_originating_attempts_older_than_24h": true,
+    "current_actor_context_valid": true,
+    "snapshot_complete": true
+  },
+  "interpretation": [
+    "Reservations are accounting limits, not the measured byte size of ten photographs. Ten new image slots reserve 290 MiB against a 300 MiB account limit.",
+    "At this snapshot 216 MiB remained charged and 84 MiB was available, so one image fit and ten did not. This agrees with the user-reported prepare/capacity_bytes refusal.",
+    "The screenshot later showed 256 MiB in My Area. That UI counter and the chargeable capacity policy are different; this snapshot separately excludes 40 MiB of published web images. Different observation times must not be treated as an identical live reading.",
+    "Eligible ready rows do not prove a successful Storage deletion, a completed worker pass or freed quota. Prior runtime/provider failure is not determined by this read.",
+    "The source patch does not change the capacity limit or claim that the current live cleanup backlog is already gone."
+  ]
+}
