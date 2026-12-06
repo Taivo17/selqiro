@@ -3250,3 +3250,14 @@ on ettevalmistuse kontrollid, mitte uus Maci või pilve rakendustõend.
 - Ebakindla oleku Kontrolli tulemust ei vaja uut reeglikinnitust. Lõppoleku teade on ülimuslik hilisele reeglite laadimise veale. Detailivaate ostja/avaldaja ja asukoha tekst ühtlustati.
 - 51 uut sihitud juhtumit, 28 seotud olemasolevat regressiooni ning täielik build läbisid ettevalmistuses. Paigaldaja 21 piiritletud kontrolli läbisid; uue etapi npm-tõendi jätkamiskaitse parandati. Esimene build’i keskkonnatõrge (väljaspool juurt asuv node_modules link) säilitati logis ja lahendati samade sõltuvuste kohaliku koopiaga.
 - Uus parandus on ette valmistatud eraldi pakina. Maci kirjutusi, SQL-i, Giti push’i ega deployment’i ei tehtud siin. Täpne järg: HOSTED_PORTAL.md üks uus käsk → sama jooksu raport → sama commit’i Ready / Production → ühe järgmise vormi asukoht ja avaldamise lõpptulemus.
+
+
+## 2026-12-05 — valuuta üleminek ja kinnisvara seisukorrad (ettevalmistus)
+
+- cc245b6 paigaldusraport, sama commit’i Ready / Production ja asukoha kasutustee vastu võetud.
+- Sama mustandi tasuta→hinnaga üleminekul taastub valuuta; summa jääb uuesti sisestada.
+- Kuus kinnisvara seisukorda, maa null ja kategooriapõhised vormi/muutmise/otsingu valikud.
+- Vana avaldamissisend ja generic seisukord säilivad; ajalooliste kirjete teisendust ei tehta.
+- 85 sihitud rakenduse juhtumit, PostgreSQL 17.6 sünteetiline läbiv kontroll ning täielik build läbisid ettevalmistuses.
+- Uus pakett selqiro-kuulutuse-valuuta-ja-seisukorra-parandus-20261205; Maci/SQL-i tegelik rakendumine, push ja Vercel vajavad uut raportit.
+- Täpne arhitektuur: docs/architecture/listing-currency-condition-20261205.md.

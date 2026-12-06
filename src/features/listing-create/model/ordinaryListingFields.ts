@@ -2,6 +2,7 @@ import { CATEGORY_TREE } from "../../../../lib/categories";
 import type { CategoryField } from "../../../../lib/categoryFields";
 import { listingDetailFields } from "../../../entities/listing/model/listingDetailFields";
 import type { ListingPriceKind } from "../../../entities/listing/model/listingPriceInput";
+import { isSelectableListingCondition, type ListingCondition } from "../../../entities/listing/model/listingCondition";
 import { isListingTransactionKind, isListingRentalPeriod, listingOfferTermsFromChoice, listingOfferTermsProblem,
   type ListingTransactionKind, type ListingRentalPeriod, type ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 
@@ -12,23 +13,20 @@ export type OrdinaryListingFieldState = Readonly<{
   categoryPath: readonly string[];
   transactionKind: ListingTransactionKind | "";
   rentalPeriod: ListingRentalPeriod | "";
-  condition: "" | "new" | "used" | "damaged";
+  condition: "" | ListingCondition;
   priceKind: ListingPriceKind;
   amountInput: string;
   currencyInput: string;
+  /** Local form memory while price fields are hidden; never part of a saved price. */
+  retainedCurrencyInput?: string;
   country: string;
   city: string;
   detailValues: Readonly<Record<string, string>>;
 }>;
 export const ORDINARY_CATEGORY_TREE: readonly OrdinaryCategoryNode[] = CATEGORY_TREE;
-export const ORDINARY_CONDITIONS = [
-  { value: "new", label: "Uus" }, { value: "used", label: "Kasutatud" },
-  { value: "damaged", label: "Vigane / parandamist vajav" },
-] as const;
-
 export function createOrdinaryListingFieldState(): OrdinaryListingFieldState {
   return { categoryPath: [], transactionKind: "", rentalPeriod: "", condition: "", priceKind: "fixed", amountInput: "",
-    currencyInput: "", country: "", city: "", detailValues: {} };
+    currencyInput: "", retainedCurrencyInput: "", country: "", city: "", detailValues: {} };
 }
 
 /** Full ancestry, not a globally matched leaf ID. Empty/inconsistent paths fail closed. */
@@ -65,16 +63,19 @@ export function selectOrdinaryCategory(
   const categoryPath = [...state.categoryPath.slice(0, level), ...(value ? [value] : [])];
   if (categoryPath.length && !ordinaryCategoryNodes(categoryPath)) throw new Error("input.categoryPath");
   // Do not carry a field such as 'type' between unrelated category meanings.
-  return { ...state, categoryPath, detailValues: {} };
+  return { ...state, categoryPath, detailValues: {},
+    condition: isSelectableListingCondition(state.condition, categoryPath) ? state.condition : "" };
 }
 export function selectOrdinaryPriceKind(
   state: OrdinaryListingFieldState, priceKind: ListingPriceKind,
 ): OrdinaryListingFieldState {
   if (!["fixed", "free", "negotiable", "unspecified"].includes(priceKind)) throw new Error("price.kind");
   if ((state.transactionKind === "free_transfer") !== (priceKind === "free")) throw new Error("terms.price");
+  // The active fixed-price field wins even when deliberately cleared. No amount is remembered.
+  const currency = state.priceKind === "fixed" ? state.currencyInput : state.retainedCurrencyInput ?? "";
   return { ...state, priceKind,
     amountInput: priceKind === "fixed" ? state.amountInput : "",
-    currencyInput: priceKind === "fixed" ? state.currencyInput : "" };
+    currencyInput: priceKind === "fixed" ? currency : "", retainedCurrencyInput: currency };
 }
 export function selectOrdinaryTransactionKind(
   state: OrdinaryListingFieldState, transactionKind: ListingTransactionKind | "",
@@ -82,10 +83,10 @@ export function selectOrdinaryTransactionKind(
   if (transactionKind !== "" && !isListingTransactionKind(transactionKind)) throw new Error("terms.invalid");
   if (transactionKind === state.transactionKind) return state;
   const free = transactionKind === "free_transfer";
-  return {...state, transactionKind, rentalPeriod: transactionKind === "rent" ? state.rentalPeriod : "",
-    priceKind: free ? "free" : state.priceKind === "free" ? "fixed" : state.priceKind,
-    amountInput: free || state.priceKind === "free" ? "" : state.amountInput,
-    currencyInput: free || state.priceKind === "free" ? "" : state.currencyInput};
+  return selectOrdinaryPriceKind({...state, transactionKind,
+    rentalPeriod: transactionKind === "rent" ? state.rentalPeriod : "",
+    amountInput: free || state.priceKind === "free" ? "" : state.amountInput},
+  free ? "free" : state.priceKind === "free" ? "fixed" : state.priceKind);
 }
 export function selectOrdinaryRentalPeriod(
   state: OrdinaryListingFieldState, rentalPeriod: ListingRentalPeriod | "",

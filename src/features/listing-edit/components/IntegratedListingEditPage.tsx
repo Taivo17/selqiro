@@ -22,6 +22,7 @@ import ListingPrice from "../../../entities/listing/ui/ListingPrice";
 import {listingTransactionKindLabel} from "../../../entities/listing/model/listingOfferTermsMessages";
 import {selectListingEditTransactionKind} from "../model/listingEditDraft";
 import {listingEditPriceDisplay} from "../model/listingEditPresentation";
+import ListingConditionSelect from "./ListingConditionSelect";
 
 function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; listingId: string; blocked: boolean}) {
   const { language, t } = useV2Translation(listingEditMessages);
@@ -52,10 +53,9 @@ function BoundEditor({actor, listingId, blocked}: {actor: PublicationActor; list
         onChange={e => session.change({...draft, title: e.target.value})} /></label>
       <label className="block font-bold">{t("description")}<textarea className={className} value={draft.description} maxLength={5000} rows={7}
         onChange={e => session.change({...draft, description: e.target.value})} /></label>
-      <label className="block font-bold">{t(wanted ? "wantedCondition" : "condition")}<select className={className} value={draft.condition ?? ""}
-        onChange={e => session.change({...draft, condition: e.target.value})}>
-        <option value="">{t("selectCondition")}</option><option value="new">{t("new")}</option><option value="used">{t("used")}</option><option value="damaged">{t("damaged")}</option>
-      </select></label>
+      <ListingConditionSelect value={draft.condition} savedValue={state.snapshot?.basics.condition ?? null}
+        categoryPath={state.snapshot?.category_path ?? []} wanted={wanted}
+        onChange={condition => session.change({...draft, condition})} />
       <ListingOfferTermsFields kind={draft.transactionKind} rentalPeriod={draft.rentalPeriod} priceKind={price.kind}
         categoryPath={state.snapshot?.category_path ?? []} allowUnknown={state.snapshot?.terms === null}
         onKindChange={kind => session.change(selectListingEditTransactionKind(draft, kind))}

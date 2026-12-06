@@ -1,0 +1,141 @@
+{
+  "format": "selqiro-listing-condition-release-20261205-v1",
+  "schema_version": 1,
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "baseline_commit": "cc245b66261577b7e79ea775d1d19ec931631328",
+  "source_report_sha256": "860cee44f794aae77593654ec1361cd5383af6c6d9a22d2f436b898da6dc7149",
+  "source_catalog_sha256": "da8717f748ef4c5990a4d23a94d9cc31395bd9c5182941c267eeb2d387492961",
+  "expected_catalog_sha256": "bd639e7e6bd0fb3a35b4c1bf41ab12669ff0d31604f6b420c6f6b89412c1965f",
+  "before_fingerprint_sha256": "5ef72ca4fadf232cb915e355e6fc0725285958fd738434ae8a02534bacaa59de",
+  "after_fingerprint_sha256": "9e4ceda728edcab2135f4d09962e187d5d948e26e2739c00e6636efa98dbb9e1",
+  "marker": {
+    "rows": [
+      {
+        "enabled": true,
+        "singleton": true,
+        "release_id": "listing-publication-hosted-preview-v1",
+        "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+        "project_ref": "vyjletlmwoiwxsnsunlm",
+        "release_ready": true,
+        "storage_authority_version": "source-part-rfc3986-v1"
+      }
+    ],
+    "count": 1
+  },
+  "verify_context": {
+    "isolation": "repeatable read",
+    "read_only": "on",
+    "search_path": "pg_catalog",
+    "current_role": "postgres",
+    "lock_timeout": "2s",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "statement_timeout": "15s",
+    "server_version_num": "170006",
+    "timezone": "UTC",
+    "idle_in_transaction_session_timeout": "20s",
+    "transaction_timeout": "30s"
+  },
+  "apply_context": {
+    "isolation": "read committed",
+    "read_only": "off",
+    "search_path": "pg_catalog",
+    "current_role": "postgres",
+    "lock_timeout": "2s",
+    "session_role": "postgres",
+    "database_name": "postgres",
+    "server_version": "17.6",
+    "statement_timeout": "15s",
+    "server_version_num": "170006",
+    "timezone": "UTC",
+    "idle_in_transaction_session_timeout": "20s",
+    "transaction_timeout": "30s"
+  },
+  "maximum_response_bytes": 524288,
+  "maximum_query_bytes": 131072,
+  "section_limits": {
+    "columns": 512,
+    "constraints": 256,
+    "defaults": 64,
+    "functions": 82,
+    "indexes": 256,
+    "memberships": 64,
+    "policies": 128,
+    "relations": 21,
+    "roles": 7,
+    "schemas": 8,
+    "triggers": 128
+  },
+  "expected_counts": {
+    "before": {
+      "columns": 272,
+      "constraints": 151,
+      "defaults": 3,
+      "functions": 82,
+      "indexes": 102,
+      "memberships": 20,
+      "policies": 58,
+      "relations": 21,
+      "roles": 7,
+      "schemas": 8,
+      "triggers": 38
+    },
+    "after": {
+      "columns": 272,
+      "constraints": 151,
+      "defaults": 3,
+      "functions": 82,
+      "indexes": 102,
+      "memberships": 20,
+      "policies": 58,
+      "relations": 21,
+      "roles": 7,
+      "schemas": 8,
+      "triggers": 38
+    }
+  },
+  "ddl_files": [
+    {
+      "name": "01_basics.sql",
+      "bytes": 1902,
+      "sha256": "3fec1f95aa1baa8c4089d8c7b144018846e3cdae2b7378a8dc6ed78fc0503f82"
+    },
+    {
+      "name": "02_creation.sql",
+      "bytes": 4015,
+      "sha256": "356e1dd68318c56b65e0a52fc181c3775a9f9112489e8a49a3fff6dac4f6bc66"
+    },
+    {
+      "name": "03_owner.sql",
+      "bytes": 3673,
+      "sha256": "603a3c12ae187fa62a1b39dc40ba2b676edd47e5b154cc1698118dc3001795a8"
+    },
+    {
+      "name": "04_search.sql",
+      "bytes": 9166,
+      "sha256": "db0f74cf5ed87f73c1be2e8d6fc50a0bbbdaf548a8c524cda42742e470796195"
+    }
+  ],
+  "operations": {
+    "application_data_writes": 0,
+    "storage_operations": 0,
+    "account_content_rows_read": 0,
+    "function_creations": 0,
+    "function_replacements": 4,
+    "schema_creations": 0,
+    "table_creations": 0,
+    "new_triggers": 0,
+    "notification": "pgrst:reload schema"
+  },
+  "execution": {
+    "maximum_apply_attempts": 1,
+    "independent_readback_required": true,
+    "apply_receipt_confirms_commit": false,
+    "before_from": "accepted_independent_readback_matching_retained_expanded_facts",
+    "after_from": "native_observed_deltas_on_matching_live_fields",
+    "table_dml_revocations": [],
+    "table_select_unchanged": true
+  }
+}

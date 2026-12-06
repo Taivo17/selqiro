@@ -8,7 +8,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 }).outputText, filename);
 const {ListingCreateDrafts} = require('../src/features/listing-create/model/listingCreateDrafts.ts');
 const {readListingCurrencyPreference: read, rememberListingCurrency: remember} = require('../src/features/listing-create/model/listingCurrencyPreference.ts');
-const {selectOrdinaryPriceKind} = require('../src/features/listing-create/model/ordinaryListingFields.ts');
+const {selectOrdinaryTransactionKind} = require('../src/features/listing-create/model/ordinaryListingFields.ts');
 const USER = '71000000-0000-4000-8000-000000000001';
 const OTHER = '71000000-0000-4000-8000-000000000002';
 const PROFILE = '72000000-0000-4000-8000-000000000001';
@@ -44,7 +44,7 @@ test('a completed publication resets the draft, then reuses the currency without
 });
 test('switching a listing to free clears its own currency but retains the next-listing preference', () => {
   const s = storage(), a = entry(); initial(a, s); choose(a, 'JPY', s);
-  a.change(0, 'ordinaryFields', current => selectOrdinaryPriceKind(current, 'free'));
+  a.change(0, 'ordinaryFields', current => selectOrdinaryTransactionKind(current, 'free_transfer'));
   initial(a, s); assert.equal(fields(a).currencyInput, ''); assert.equal(fields(a).priceKind, 'free');
   const b = entry(); initial(b, s); assert.equal(fields(b).currencyInput, 'JPY');
 });

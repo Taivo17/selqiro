@@ -1,6 +1,8 @@
 import type { ListingOfferTerms } from "./listingOfferTerms";
+import type { ListingCondition as CanonicalListingCondition } from "./listingCondition";
 
-export type ListingCondition = "new" | "used" | "damaged" | string;
+/** Public read models retain unknown historical text without inventing a canonical selection. */
+export type ListingCondition = CanonicalListingCondition | (string & {});
 
 export type ProductListingCard = {
   /** Current read contracts always supply a validated value or historical null. */

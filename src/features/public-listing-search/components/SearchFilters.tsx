@@ -11,7 +11,7 @@ import { LISTING_TRANSACTION_KINDS, type ListingTransactionKind } from "../../..
 import { listingOfferMessages, listingTransactionKindLabel } from "../../../entities/listing/model/listingOfferPresentation";
 import { getCatalogTranslation } from "../../../../lib/i18n/useTranslation";
 import { useEffect, useRef } from "react";
-import { SEARCH_CATEGORIES, SEARCH_CONDITIONS, searchCategoryChildren, searchCategoryLabel, searchConditionLabel,
+import { SEARCH_CATEGORIES, searchConditionOptions, searchCategoryChildren, searchCategoryLabel, searchConditionLabel,
   type PublicSearchInput, type PublicSearchFields, type SearchCondition, type SearchCategory }
   from "../../../entities/listing/model/publicSearch";
 
@@ -49,6 +49,9 @@ export default function SearchFilters({input, onChange, onClose, onClear}: Props
   }, []);
   const children = searchCategoryChildren(input.category);
   const details = searchCategoryChildren(input.category, input.subcategory);
+  const conditions = searchConditionOptions(input);
+  // Keep a valid older bookmarked filter visible and removable without offering it as a new choice.
+  const retainedCondition = input.condition !== "" && !conditions.includes(input.condition);
   return (
     <dialog ref={ref} aria-labelledby="listing-filter-title" aria-describedby="listing-filter-help"
       className="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-lg border-0 bg-white p-0 text-neutral-950 shadow-2xl backdrop:bg-black/35"
@@ -75,11 +78,12 @@ export default function SearchFilters({input, onChange, onClose, onClear}: Props
               {LISTING_TRANSACTION_KINDS.map(kind => <option key={kind} value={kind}>{listingTransactionKindLabel(kind, uiLanguage)}</option>)}
             </select>
           </label> : null}
-          <label className="block text-sm font-bold">{t("condition")} <select className={control} value={input.condition} onChange={e => onChange({condition: e.target.value as SearchCondition})}>
+          {conditions.length || input.condition ? <label className="block text-sm font-bold">{t(input.transactionKind === "wanted" ? "desired_condition" : "condition")} <select className={control} value={input.condition} onChange={e => onChange({condition: e.target.value as SearchCondition})}>
               <option value="">{t("all_conditions")}</option>
-              {SEARCH_CONDITIONS.map(n => <option key={n.value} value={n.value}>{searchConditionLabel(n.value, uiLanguage)}</option>)}
+              {retainedCondition ? <option value={input.condition}>{searchConditionLabel(input.condition, uiLanguage)}</option> : null}
+              {conditions.map(value => <option key={value} value={value}>{searchConditionLabel(value, uiLanguage)}</option>)}
             </select>
-          </label>
+          </label> : null}
           <label className="block text-sm font-bold">{t("location")} <input className={control} value={input.location} maxLength={160} placeholder={t("for_example_paide_or_estonia")}
               onChange={e => onChange({location: e.target.value})} autoComplete="off" />
           </label>

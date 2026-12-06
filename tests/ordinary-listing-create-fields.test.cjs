@@ -41,6 +41,7 @@ function realm() {
       || rel.startsWith('src/entities/location/model/')
       || rel==='src/features/horse-publication/model/horsePublicationMessages.ts'
       || rel==='src/shared/currency/listingCurrencies.generated.ts' || rel.startsWith('src/entities/horse-offer/model/'), rel);
+    if(file.endsWith('.json'))return JSON.parse(fs.readFileSync(file,'utf8'));
     if (cache.has(file)) return cache.get(file).exports;
     const module={exports:{}}; cache.set(file,module);
     const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,reportDiagnostics:true,
@@ -53,7 +54,7 @@ function realm() {
         useMemo(factory){return factory();},useEffect(){},useSyncExternalStore(_subscribe,getSnapshot){return getSnapshot();}};
       if(spec==='react/jsx-runtime')return{jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})};
       assert.ok(spec.startsWith('.'),'No runtime service allowed: '+spec);
-      const base=path.resolve(path.dirname(file),spec), next=[base+'.ts',base+'.tsx'].find(p=>fs.existsSync(p));
+      const base=path.resolve(path.dirname(file),spec), next=[base,base+'.ts',base+'.tsx'].find(p=>fs.existsSync(p)&&fs.statSync(p).isFile());
       assert.ok(next,spec);return load(next);
     }
     vm.runInNewContext(output.outputText,{module,exports:module.exports,require:req,Object,Array,String,Number,Boolean,
@@ -81,8 +82,10 @@ for (const p of paths) test('exact taxonomy path and applicable input: '+p.join(
   if(!complete) {assert.throws(()=>prepare(draft({categoryPath:p})));return;}
   const fields=m.ordinaryDetailFields(p); assert.equal(new Set(fields.map(f=>f.key)).size,fields.length);
   const values=Object.fromEntries(fields.map(f=>[f.key,'test 12 in']));
-  const out=prepare(draft({categoryPath:p,detailValues:values}));
+  const condition=p[0]==='real_estate' ? (p[1]==='land' ? '' : 'property_good') : 'used';
+  const out=prepare(draft({categoryPath:p,detailValues:values,condition}));
   assert.deepEqual(json(out.category_path),p);assert.ok(Object.keys(out.details).length<=64);
+  assert.equal(out.basics.condition,condition || null);
   for(const f of fields) assert.equal(out.attributes[f.key] ?? out.details[f.key],'test 12 in',f.key);
   assert.ok(!Object.hasOwn(out.details,'condition'));
 });

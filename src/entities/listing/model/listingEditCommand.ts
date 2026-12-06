@@ -1,4 +1,5 @@
 import { normalizeListingPriceWire, type ListingPriceInput } from "./listingPriceInput";
+import { isListingCondition, isListingConditionCompatible } from "./listingCondition";
 import { listingOfferTermsEqual, listingOfferTermsProblem, readListingOfferTerms, type ListingOfferTerms } from "./listingOfferTerms";
 import { editEnsure, editRecord, ListingEditError, parseListingEditSnapshot, validateListingEditKey,
   type ListingEditKey, type ListingEditSnapshot, type ListingRawBasics } from "./listingEditSnapshot";
@@ -19,7 +20,7 @@ function validText(text: unknown): text is string {
 export function normalizeListingEditableBasics(value: ListingEditableBasics): ListingEditableBasics {
   if (!value || !validText(value.title) || !validText(value.description)
     || Array.from(value.title).length > 1024 || Array.from(value.description).length > 5000
-    || (value.condition !== null && !["new", "used", "damaged"].includes(value.condition))) throw new ListingEditError("invalid");
+    || (value.condition !== null && !isListingCondition(value.condition))) throw new ListingEditError("invalid");
   const title = value.title.replace(/[ \t\r\n\f\v]+/g, " ").replace(/^ +| +$/g, "");
   const description = value.description.replace(/^[ \t\r\n\f\v]+|[ \t\r\n\f\v]+$/g, "");
   if (Array.from(title).length < 2 || Array.from(title).length > 140) throw new ListingEditError("invalid");
@@ -30,6 +31,7 @@ export function listingEditRpcArguments(command: ListingEditCommand): Record<str
   validateListingEditKey(command.key);
   const baseline = parseListingEditSnapshot(command.baseline, command.key);
   const basics = normalizeListingEditableBasics(command.basics);
+  if (!isListingConditionCompatible(basics.condition, baseline.category_path)) throw new ListingEditError("invalid");
   // PostgreSQL jsonb adds spaces after three colons and two commas. No baseline trimming.
   if (new TextEncoder().encode(JSON.stringify(baseline.basics)).length + 5 > 65536) throw new ListingEditError("invalid");
   const args: Record<string, unknown> = {

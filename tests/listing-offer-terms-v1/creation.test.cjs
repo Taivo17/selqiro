@@ -57,14 +57,14 @@ test('new ordinary draft requires an explicit transaction choice without inferri
   assert.throws(() => fields.buildOrdinaryListingTerms(empty), /terms.required/);
   assert.throws(() => fields.buildOrdinaryListingTerms(draft({transactionKind: '', priceKind: 'free', amountInput: '', currencyInput: ''})), /terms.required/);
 });
-test('free transfer is canonical free and returning to another kind requires fresh amount and currency', () => {
+test('free transfer is canonical free and returning to another kind requires fresh amount but retains currency', () => {
   const before = draft(), free = fields.selectOrdinaryTransactionKind(before, 'free_transfer');
   assert.deepEqual(fields.buildOrdinaryListingTerms(free), {version: 1, transaction_kind: 'free_transfer', rental_period: null});
   assert.deepEqual(buildOrdinaryListingInput(free, 'Free item', 'Description').price, {kind: 'free', amount: null, currency: null});
   assert.equal(before.amountInput, '999999999999999999,999');
   for (const kind of ['sale', 'wanted', 'rent']) {
     const next = fields.selectOrdinaryTransactionKind(free, kind);
-    assert.equal(next.priceKind, 'fixed'); assert.equal(next.amountInput, ''); assert.equal(next.currencyInput, '');
+    assert.equal(next.priceKind, 'fixed'); assert.equal(next.amountInput, ''); assert.equal(next.currencyInput, 'KWD');
   }
   assert.throws(() => fields.selectOrdinaryPriceKind(before, 'free'), /terms.price/);
   assert.throws(() => fields.selectOrdinaryPriceKind(free, 'fixed'), /terms.price/);

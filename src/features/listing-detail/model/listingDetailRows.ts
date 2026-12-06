@@ -44,7 +44,7 @@ export function buildDetailRows(
   const baseRows: Array<[string, string | null]> = [
     [t("category"), listing.category ? getCategoryLabel(listing.category, listing.category, uiLanguage) : null],
     [t("subcategory"), listing.subcategory ? getCategoryLabel(listing.subcategory, listing.subcategory, uiLanguage) : null],
-    [t("condition"), searchConditionLabel(listing.condition, uiLanguage)],
+    [t(listing.terms?.transaction_kind === "wanted" ? "desired_condition" : "condition"), searchConditionLabel(listing.condition, uiLanguage)],
     [t("location"), listing.locationLabel],
     [listingContactLabels(listing.terms, uiLanguage).owner, listing.sellerName],
   ];

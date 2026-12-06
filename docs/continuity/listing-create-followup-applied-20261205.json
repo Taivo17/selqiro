@@ -1,0 +1,47 @@
+{
+  "format": "selqiro-listing-create-followup-applied-summary-v1",
+  "recorded_on": "2026-12-05 Europe/Tallinn",
+  "report": {
+    "name": "selqiro-kuulutuse-jatkamise-parandus-20261205-raport-20261205-194458Z-60625cac0ddf.json",
+    "sha256": "93c4c6e7b8d74e5386a4d2e8450bce192eac730445a98710e4c6b5145c9ec622",
+    "bytes": 971304
+  },
+  "source": {
+    "commit": "cc245b66261577b7e79ea775d1d19ec931631328",
+    "tree": "0bf5b82b26b0692da19e8d441bda8f490146445d",
+    "files": 2886
+  },
+  "report_checks": {
+    "application_cases": 51,
+    "handoff": "passed",
+    "build": "passed",
+    "push": "verified"
+  },
+  "database": "not_performed",
+  "storage": "not_performed",
+  "deployment": "user screenshot: matching cc245b6 Ready / Production",
+  "user_path": "location prefilled, survives kind changes, returns in next draft; published rental asukoha test, 50 EUR/day, Paide, 2 photos",
+  "ambiguous_publication_recovery_reexercised": false,
+  "archived_state": {
+    "docs/continuity/CURRENT_STATE.json": {
+      "archive": "docs/continuity/history/before-listing-currency-condition-20261205-cc245b6/CURRENT_STATE.json",
+      "bytes": 12985,
+      "sha256": "1067d62cd44d4b11c835a249a96d5ec571c4a8c5906971195fcc4239daee6109"
+    },
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "archive": "docs/continuity/history/before-listing-currency-condition-20261205-cc245b6/99_V2_HANDOFF_NEXT_CHAT.md",
+      "bytes": 13021,
+      "sha256": "66a4099d014a7c9801201274dc896d29aa20977012d645ecedf8785b3a535320"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "archive": "docs/continuity/history/before-listing-currency-condition-20261205-cc245b6/HOSTED_PORTAL.md",
+      "bytes": 2788,
+      "sha256": "28dd65b352f4e42d78101e7e1d63d1ed0321795a22cbf6e717a9e48990160278"
+    }
+  },
+  "limits": [
+    "past execution report, not fresh Mac/remote inspection",
+    "raw Mac TAP/build bodies not separately attached",
+    "no capacity/general security certification"
+  ]
+}

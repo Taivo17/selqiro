@@ -2,6 +2,7 @@ import { normalizeListingEditableBasics } from "../../../entities/listing/model/
 import { normalizeListingPriceForm } from "../../../entities/listing/model/listingPriceInput";
 import type { ListingCreationInput } from "../../../entities/listing/model/listingCreationInput";
 import { LISTING_ATTRIBUTE_KEYS, listingDetailMaxLength } from "../../../entities/listing/model/listingDetailFields";
+import { isSelectableListingCondition, listingConditionFamily } from "../../../entities/listing/model/listingCondition";
 import { ordinaryCategoryIsComplete, ordinaryDetailFields, type OrdinaryListingFieldState } from "./ordinaryListingFields";
 
 export class OrdinaryListingInputError extends Error {
@@ -38,12 +39,13 @@ export function buildOrdinaryListingInput(
   state: OrdinaryListingFieldState, title: string, description: string,
 ): ListingCreationInput {
   ensure(state && ordinaryCategoryIsComplete(state.categoryPath), "input.categoryRequired");
-  ensure(["new", "used", "damaged"].includes(state.condition), "input.conditionRequired");
+  const condition = listingConditionFamily(state.categoryPath) === "land" ? null : state.condition;
+  ensure(condition === null || isSelectableListingCondition(condition, state.categoryPath), "input.conditionRequired");
   let basics: ReturnType<typeof normalizeListingEditableBasics>;
-  try { basics = normalizeListingEditableBasics({ title, description, condition: state.condition }); }
+  try { basics = normalizeListingEditableBasics({ title, description, condition }); }
   catch { throw new OrdinaryListingInputError("input.basics"); }
   ensure(basics.description.length > 0, "input.descriptionRequired");
-  ensure(new TextEncoder().encode(jsonbText({ title, description, condition: state.condition })).length <= 24000,
+  ensure(new TextEncoder().encode(jsonbText({ title, description, condition })).length <= 24000,
     "input.basicsTooLarge");
   ensure(text(state.country, 120) && state.country.trim().length > 0, "input.country");
   ensure(text(state.city, 160) && state.city.trim().length > 0, "input.city");
@@ -63,7 +65,7 @@ export function buildOrdinaryListingInput(
     else if (value !== "") details[key] = value; // original free text; never units/AI conversion
   }
   const result: ListingCreationInput = {
-    basics: { ...basics, condition: state.condition as "new" | "used" | "damaged" },
+    basics: { ...basics, condition },
     price, category_path: [...state.categoryPath],
     location: { country: state.country.trim(), city: state.city.trim(), latitude: null, longitude: null },
     attributes: mutableAttributes, details, language: "et",
