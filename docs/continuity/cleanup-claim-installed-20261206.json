@@ -1,0 +1,53 @@
+{
+  "apply_template_sha256": "5e5ed17c425d7224d269f14572e4dec080612e7859e90d2a8be8c0d0d40f52f5",
+  "bound_query_sha256": "29673df94f608c92ea54343748700881f0876f7415cd3f64b70f44b8b100604f",
+  "contract_sha256": "eb02cbf2f8cdc06a59938ef38a67c820e7f1d75d2946eafad7ddbcd6bdfca06e",
+  "explicit_read_only_verifications": 0,
+  "format": "selqiro-cleanup-claim-applied-receipt-v1",
+  "functions": [
+    {
+      "body_sha256": "64ed425cb2c0c4b045d4b64e55f0528c1033d940555ff507f74e8b965bda2e1d",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "signature": "public.claim_listing_account_source_cleanup_v1(uuid,uuid)"
+    },
+    {
+      "body_sha256": "7439fa2dd067852e9004079f3cebf488e11dae4147f2af17d6d501d80529008a",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "signature": "public.claim_listing_account_terminal_cleanup_v1(uuid,uuid)"
+    }
+  ],
+  "http_status": 201,
+  "manifest_sha256": "fb181538d32d062878c973ea6a9c99a3386cd58c79c29a82165c3013ef84000f",
+  "receipt": {
+    "authority_verified": true,
+    "changed": true,
+    "cleanup_dispatched": false,
+    "contract_sha256": "eb02cbf2f8cdc06a59938ef38a67c820e7f1d75d2946eafad7ddbcd6bdfca06e",
+    "dependencies_verified": true,
+    "format": "selqiro-cleanup-claim-planning-receipt-v1",
+    "functions_verified": true,
+    "installed": true,
+    "observed_at_utc": "2026-12-06T16:50:24.419132Z",
+    "operation": "apply",
+    "release": "cleanup-claim-planning-20261206",
+    "run_nonce": "6b59b6b275e2cbfc29e6a552a412760b",
+    "state": "installed"
+  },
+  "report_sha256": "c6e40af65a1c6e282de9f6e4bbcfb63bae6d6d8b9d791a941e82df3a5e813b1d",
+  "run_nonce": "6b59b6b275e2cbfc29e6a552a412760b",
+  "scope": "Installation receipt only. The installer dispatched no cleanup and proves no amount of storage freed. This is not a new live catalog observation.",
+  "source_commit": "86be11f9ba61c2b3d2c7f5c9fdd09c7f16f1d91c",
+  "source_tree": "356f7759ac6627a98dcb0ad6ab8981fb45c9c530",
+  "source_verified_before_and_after": true,
+  "status": "accepted_actual_post_commit_receipt",
+  "worker_response_sha256": "2bfde2b5f8f1ee2d4365da9b36c9c1ca81c062c111216da0f15a6a8432d8f883",
+  "write_attempts": 1
+}

@@ -1,6 +1,7 @@
 /** Coarse request-local timings only. Labels are fixed; no request data is kept. */
 const stages = ["gate", "image_auth", "source_session", "source_finalize", "source_read",
-  "sanitize", "web_session", "web_write", "web_finalize", "web_read", "owner_rpc"] as const;
+  "sanitize", "web_session", "web_write", "web_finalize", "web_read", "owner_rpc",
+  "location_prepare", "prepare_rpc", "capacity_cleanup", "status_rpc", "publish_rpc"] as const;
 export type PublicationTimingStage = typeof stages[number];
 export type PublicationTimingSink = (stage: PublicationTimingStage, milliseconds: number) => void;
 type Clock = () => number;
@@ -42,7 +43,7 @@ export function createPublicationTiming(clock: Clock = now) {
       const ended = started === null ? null : readClock(clock);
       if (started !== null && ended !== null && ended >= started)
         values.push(`total;dur=${Math.min(maxMilliseconds, ended - started).toFixed(1)}`);
-      // At most 12 fixed metrics; no descriptions, URLs, IDs or arbitrary labels.
+      // At most 17 fixed metrics; no descriptions, URLs, IDs or arbitrary labels.
       return values.join(", ");
     } catch { return ""; }
   }});

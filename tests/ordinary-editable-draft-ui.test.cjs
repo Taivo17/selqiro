@@ -118,7 +118,8 @@ function actionHarness() {
   const f = {calls, captureCount: 0, flushCount: 0, started: [], allowed: true, busy: []};
   const controller = {enabled: true, actor, contextReady: true, contextError: null, canAct: () => f.allowed,
     view: {phase: 'editing', message: '', snapshot: null, receipt: null}, epoch: {current: 1},
-    session: {current: {start: async (...args) => {calls.push('start'); f.started.push(args);}}}};
+    session: {current: {warmPhotos() {}, capturePhotos: files => files.map(file => file.slice()),
+      start: async (...args) => {calls.push('start'); f.started.push(args);}}}};
   const props = {controller, fields, title: 'Captured before local save', description: 'Original description',
     files: [new File(['original bytes'], 'original.jpg', {type: 'image/jpeg'})], onNew() {},
     onCaptureSubmission: () => {f.captureCount++; return Object.assign(() => {}, {editorBinding: {draftId: actor.userId, contentRevision: actor.identityId}});},

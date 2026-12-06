@@ -195,7 +195,7 @@ test('actual publication journal binds reset after reload, without sending edito
   assert.equal(session.view.phase, 'published'); const key = p.journal.requestKey;
   assert.equal(await session.reset(returned.finishOrdinaryAndPersist), key); assert.equal(p.journal, null);
   const after = f.create(); await after.restoreLocalDraft(); assert.equal(after.getSnapshot().value.title.value, '');
-  assert.deepEqual(p.calls.map(c => c.action), ['prepare-with-terms', 'publish', 'status']); returned.close(); after.close(); session.invalidate();
+  assert.deepEqual(p.calls.map(c => c.action), ['prepare-with-terms', 'publish']); returned.close(); after.close(); session.invalidate();
 });
 test('a late publication result can retire its journal without clearing a newer cached draft', async () => {
   const f = fixture(), entry = f.create(), p = publication(); await entry.restoreLocalDraft(); title(entry, 'Published revision'); await entry.flushLocalDraft();
@@ -229,6 +229,8 @@ test('a journal appearing during an awaited reset cannot be erased or covered by
   const p = publication(), session = p.open(); await session.start(p.input, [], p.terms);
   p.journal = null; const gate = deferred(), reset = session.reset(async () => {await gate.promise;}); await tick();
   const newer = {version: 2, requestKey: id(990), dispatched: [], locationCommand: {action: 'keep'}};
-  p.journal = newer; gate.resolve(); assert.equal(await reset, null); assert.deepEqual(p.journal, newer);
+  p.journal = newer; gate.resolve(); assert.equal(await reset, null);
+  const {terminal, ...retained} = p.journal; assert.deepEqual(retained, newer);
+  assert.equal(terminal.requestKey, newer.requestKey); assert.deepEqual(terminal.receipt, session.view.receipt);
   assert.equal(session.view.phase, 'published'); assert.equal(session.view.receipt.request_key, newer.requestKey); session.invalidate();
 });

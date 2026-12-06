@@ -21,11 +21,12 @@ test('timing header uses fixed names, bounded durations and no request data', ()
   clock = 100;
   assert.equal(timing.header(), 'source_read;dur=20.0, sanitize;dur=5.0, web_write;dur=600000.0, total;dur=90.0');
   for (const stage of ['gate', 'image_auth', 'source_session', 'source_finalize', 'source_read', 'sanitize',
-    'web_session', 'web_write', 'web_finalize', 'web_read', 'owner_rpc']) timing.record(stage, 1e30);
+    'web_session', 'web_write', 'web_finalize', 'web_read', 'owner_rpc', 'location_prepare', 'prepare_rpc',
+    'capacity_cleanup', 'status_rpc', 'publish_rpc']) timing.record(stage, 1e30);
   clock = 1e30;
   assert.ok(timing.header().length < 512);
-  assert.equal(timing.header().split(', ').length, 12);
-  assert.match(timing.header(), /^(?:[a-z_]+;dur=600000\.0)(?:, [a-z_]+;dur=600000\.0){11}$/);
+  assert.equal(timing.header().split(', ').length, 17);
+  assert.match(timing.header(), /^(?:[a-z_]+;dur=600000\.0)(?:, [a-z_]+;dur=600000\.0){16}$/);
 });
 
 test('optional timings do not run clocks without a sink or change the returned object', async () => {

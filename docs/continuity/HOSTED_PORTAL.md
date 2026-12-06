@@ -1,43 +1,30 @@
-# Selqiro — koristuspäringu paranduse paigaldamine
+# Selqiro — avaldamise järelteate ja ooteaja parandus
 
-Rakenduse **6ffa0a0** paigaldus ja sama commit’i Ready / Production on vastu võetud.
-18:00 lugemisraport kinnitas oodatud 14 funktsiooni ning praeguse kaheksasekundilise
-authenticator-ajapiiri. Selle raporti käsku enam ei korrata.
+**86be11f** paigaldus on vastu võetud: tegelik SQL-järelkontroll, commit/push ja sama commit’i Ready / Production. Garaaz kontol õnnestus kaks järjestikust kümne fotoga avaldamist. Varasema SQL-paranduse käsku enam ei korrata.
 
 ## Üks uus käsk
 
-Laadi alla ja paki Downloads-kausta lahti **selqiro-koristuse-paringu-parandus-20261206.zip**.
-Käivita Maci terminalis:
+Laadi alla ja paki Downloads-kausta lahti **selqiro-kuulutuse-avaldamise-parandus-20261206.zip**. Käivita Maci terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-koristuse-paringu-parandus-20261206/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-kuulutuse-avaldamise-parandus-20261206/uuenda.py" --publish
 ```
 
-See eraldi pakett rakendab kaitstud SQL-tehingus kahe olemasoleva koristusfunktsiooni
-päringuparanduse, kontrollib tulemust pärast COMMIT-i ning talletab paranduse
-lähtefailid ja tööüleandmise Git-is. Rakenduse vormikood ega kvoodipoliitika ei muutu.
-Paigaldus ise ei käivita piltide kustutamist. Varasemad rakenduse testid ja build on
-juba vastu võetud; uue SQL-i ja paigaldaja sihitud katsed on paketiga seotud.
+Pakett säilitab varem kinnitatud avaldamistulemuse, kuvab varasema keeldumise mustandi taastamise teatena, parandab automaatset lugemiskordust ja valmistab pilte kohapeal ette juba valimisel. Kinnitatud avaldamise vastus ei oota enam teist koristusringi. Fotod saadetakse serverisse alles Avalda vajutamisel.
 
-Saada terminali **SAADA SEE FAIL** real näidatud sama jooksu JSON-raport. SQL-i
-edu tõendiks on andmebaasi järelkontroll selles raportis. Verceli Ready üksi ei
-kinnita SQL-i paigaldust ega piltide koristust.
+Käivitaja kontrollib täpset 86be11f lähtealust, indeksit, main-haru ja origin/main seisu. Ta paigaldab ainult üle vaadatud failid, käivitab seotud sihitud katsed, kontrollib tööüleandmist ning teeb värske tootmisbuild’i. Pärast uusi täielikke lähte- ja indeksikontrolle loob ta ühe commit’i ja teeb tavalise fast-forward push’i. See pakett ei käivita SQL-i ega andmebaasiühenduse lugejat.
+
+Saada terminali **SAADA SEE FAIL** real näidatud JSON-raport. Seejärel kontrollime sama uue commit’i Ready / Production seisu. Raport ja Verceli seis ei asenda telefoni kasutustee kontrolli.
 
 ## Kui käsk peatub
 
-Saada sama jooksu raport; kui seda ei tekkinud, terminali STOP-rida. Päevikut ega
-failimarkereid ei kustutata. Käsk ei korda teadmata tulemusega SQL-kirjutust.
-Eraldi taastamise vaatlus kasutab vajaduse korral `--verify-only` režiimi:
-see loeb ainult kataloogi, ei kirjuta lähtekoodi ega tee commit/push’i. Alles täpselt
-kinnitatud SQL-tulemus lubab sama paigaldaja pooleli jäänud lähteetappi jätkata.
+Saada sama jooksu raport või raporti puudumisel STOP-rida. Ära korda käsku ega kustuta selle päevikuid. Vanad kuulutused, fotod ja brauseri mustand jäävad alles.
 
-## Järgnev telefoni kasutusteekontroll
+## Telefoni kontroll pärast juurutust
 
-Pärast SQL-raporti vastuvõttu ava samas telefonibrauseris **Garaaz → Minu ala**.
-Senine automaatne, piiratud koristustee peaks saama tööd edasi teha. Tõrke korral
-saada uus tõrkeinfo; varem teatatud 12 ootel tööd pole veel tõendatult koristatud.
+1. Ava samas Chrome’is Garaaz konto kuulutuse lisamine. Vana juba kinnitatud tulemus peab avanema automaatselt. Esimesel korral võib vana päeviku lugemine veel vajalik olla; kinnitatud tulemuse juures piisab Lisa järgmine vajutamisest.
+2. Täida üks uus kümne fotoga mustand. Oota mustandi salvestamise teadet, laadi leht uuesti ning kontrolli, et väljad ja fotod taastuvad.
+3. Vajuta Avalda üks kord. Pane tähele klõpsust esimese saatmisteateni ja lõpliku kinnituseni kuluvat aega. Kontrolli avalikus vaates kõiki kümmet fotot.
+4. Mine avalikule lehele ja seejärel Minu ala kaudu tagasi lisama. Varem kinnitatud tulemus ei tohi muutuda Kontrolli tulemust veaks; Lisa järgmine avab puhta vormi eeltäidetud asukoha ja senise valuutamäluga.
 
-Seejärel katseta kümne fotoga kuulutuse mustandi säilimist lehe uuesti laadimisel
-ning avaldamist ühe korraga. Väljad ja fotod peavad taastuma õige konto all ning
-õnnestunud kuulutus peab ilmuma üks kord. Teenuste ja töö vormid võtame sama
-põhimõttega ette pärast tavakuulutuse kasutustee kinnitamist.
+Kui tekib tõrge, piisab selle vaatest või kopeeritud tõrkeinfost. Ära eemalda selleks kuulutust ega puhasta brauseri andmeid. Uue paranduse tegelikku kiirusevõitu ei ole enne seda katset mõõdetud. Teenuste ja töö voogude ühtlustamine jätkub pärast tavakuulutuse kinnitamist.

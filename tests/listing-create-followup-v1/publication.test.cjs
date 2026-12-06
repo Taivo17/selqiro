@@ -52,7 +52,13 @@ function fixture(options = {}) {
 }
 const actions = f => f.requests.map(r => r.action);
 function kept(f) {
-  assert.equal(f.writes.length, 1); assert.deepEqual(f.journal, f.writes[0]);
+  const terminal = ['published', 'closed'].includes(f.session.view.phase);
+  assert.equal(f.writes.length, terminal ? 2 : 1);
+  if (terminal) {
+    const confirmed = f.session.view.receipt ? {...f.session.view.receipt} : null;
+    if (confirmed) delete confirmed.replayed;
+    assert.deepEqual(f.journal, {...f.writes[0], terminal: {version: 1, ...actor, requestKey: REQUEST, receipt: confirmed}});
+  } else assert.deepEqual(f.journal, f.writes[0]);
   assert.equal(f.clears, 0); assert.equal(f.puts, 0);
   assert.equal(f.requests.filter(r => r.action === 'prepare-with-terms').length, 1);
   assert.equal(f.requests.filter(r => r.action === 'publish').length, 1);
@@ -65,7 +71,7 @@ test('known valid final receipt displays published without any extra status read
   const f = fixture(); await f.start();
   assert.equal(f.session.view.phase, 'published'); assert.deepEqual(actions(f), ['prepare-with-terms', 'publish']); kept(f);
 });
-test('lost final reply reads the same durable receipt once and confirms publication without another write', async () => {
+test('lost final reply reads the same durable receipt once and confirms publication without another server write', async () => {
   const f = fixture({request: lostPublish}); await f.start();
   assert.equal(f.session.view.phase, 'published'); assert.equal(f.session.view.receipt.listing_id, '9007199254740993');
   assert.deepEqual(actions(f), ['prepare-with-terms', 'publish', 'status']);
@@ -166,7 +172,7 @@ test('manual inspection of unresolved publication reads only and exposes an open
 // Render the real action component. The JSX observer also retains its real
 // button callback so the read-only click is checked without a browser or Auth.
 const path = require('node:path'), Module = require('node:module');
-const React = require('react'), {renderToStaticMarkup} = require('react-dom/server');
+const {React, jsxRuntime, renderToStaticMarkup} = require('../publication-followup-v1/client-render-runtime.cjs');
 const {getCatalogTranslation} = require('../../lib/i18n/useTranslation.ts');
 let language = 'et', renderedButtons = [], activeHooks = null, policyRead = null;
 require.extensions['.tsx'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
@@ -180,6 +186,8 @@ Module._load = function(spec, parent, ...args) {
     useState: initial => activeHooks ? activeHooks.useState(initial) : React.useState(initial),
     useRef: initial => activeHooks ? activeHooks.useRef(initial) : React.useRef(initial),
     useEffect: (setup, deps) => activeHooks ? activeHooks.useEffect(setup, deps) : React.useEffect(setup, deps)};
+  if (spec === 'react') return React;
+  if (spec === 'next/link') return {__esModule: true, default: 'a'};
   if (resolved.endsWith('/src/entities/publication-policy/api/getMyRequiredPublicationPolicyStatus')) return {
     getMyRequiredPublicationPolicyStatus: () => {assert(policyRead, 'Unexpected policy read'); return policyRead();}};
   if (resolved.endsWith('/src/shared/supabase/browserClient')) return {supabaseBrowserClient:
@@ -187,14 +195,16 @@ Module._load = function(spec, parent, ...args) {
   if (resolved.endsWith('/src/shared/i18n/V2LanguageProvider')) return {useV2Translation: catalog =>
     ({language, t: (key, params) => getCatalogTranslation(language, catalog, key, params)})};
   if (resolved.endsWith('/src/shared/config/v2Integration')) return {v2IntegrationEnabled: () => true};
-  const loaded = originalLoad.call(this, spec, parent, ...args);
+  const loaded = spec === 'react/jsx-runtime' ? jsxRuntime : originalLoad.call(this, spec, parent, ...args);
   if (spec === 'react/jsx-runtime') return {...loaded,
     jsx: (type, props, ...tail) => {if (type === 'button') renderedButtons.push(props); return loaded.jsx(type, props, ...tail);},
     jsxs: (type, props, ...tail) => {if (type === 'button') renderedButtons.push(props); return loaded.jsxs(type, props, ...tail);}};
   return loaded;
 };
-const Action = require('../../src/features/listing-create/components/OrdinaryPublicationAction.tsx').default;
-Module._load = originalLoad;
+let Action;
+try {Action = require('../../src/features/listing-create/components/OrdinaryPublicationAction.tsx').default;}
+finally {Module._load = originalLoad;}
+assert.equal(Module._load, originalLoad, 'Client renderer loader must be restored');
 function renderAction(extra = {}) {
   renderedButtons = [];
   const observed = {reads: 0, submitting: []};

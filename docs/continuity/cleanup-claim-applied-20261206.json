@@ -1,0 +1,353 @@
+{
+  "accepted_database_receipt": {
+    "path": "/workspace/scratch/dee8da1ae40a/work-20261206/publication-followup/applied-86be11f/accepted-database-installation.json",
+    "sha256": "753fc13c8046afceabc17c5b2fb17b175ae249741cc0229077dc3300d933535c"
+  },
+  "accepted_inventory": {
+    "path": "/workspace/scratch/dee8da1ae40a/work-20261206/publication-followup/applied-86be11f/accepted-inventory-86be11f.json",
+    "sha256": "f7c4cdfcb10407b01eab5427b9d0aa26438c3145f3fc62900d860340e433ac9d"
+  },
+  "application_build_rerun": false,
+  "application_tests_rerun": false,
+  "base_commit": "6ffa0a0320929b448302da68342eaef24a821d6e",
+  "blocking_gaps": [],
+  "commands": {
+    "all_source_index_tree_worktree_and_remote_outputs_bound": true,
+    "all_streams_complete_and_child_cleanup_confirmed": true,
+    "allowed_unset_git_config_indices": [
+      21,
+      48,
+      75,
+      102,
+      129,
+      161,
+      188,
+      215,
+      242,
+      270,
+      332,
+      363,
+      389,
+      415,
+      419,
+      423,
+      449,
+      454,
+      480,
+      484
+    ],
+    "count": 486,
+    "mutation_indices": {
+      "cleanup_claim_apply_worker": 139,
+      "git_add": 248,
+      "git_commit": 338,
+      "git_push": 451
+    },
+    "post_commit_dirty_observations": 10,
+    "post_commit_worktree_clean": true,
+    "stage_counts": {
+      "cleanup_claim_apply_worker": 1,
+      "git_add": 1,
+      "git_commit": 1,
+      "git_config": 20,
+      "git_diff": 34,
+      "git_diff_tree": 5,
+      "git_ls_files": 74,
+      "git_ls_remote": 20,
+      "git_ls_tree": 16,
+      "git_merge_base": 16,
+      "git_push": 1,
+      "git_remote": 40,
+      "git_rev_list": 5,
+      "git_rev_parse": 200,
+      "git_show": 36,
+      "git_symbolic_ref": 16
+    }
+  },
+  "commit": "86be11f9ba61c2b3d2c7f5c9fdd09c7f16f1d91c",
+  "database": {
+    "applied": true,
+    "changed": true,
+    "cleanup_dispatched": false,
+    "fresh_source_guard_before_and_after": true,
+    "http_status": 201,
+    "nonce_query_template_receipt_worker_stdout_exact": true,
+    "post_write_commit_read_only_receipt": true,
+    "read_only_recovery_requests": 0,
+    "worker_elapsed_seconds": 1.31,
+    "write_attempts": 1
+  },
+  "entry_sha256": "3a0d80a822c876b9881db4d21f09cbb402fe5f1710f015b9090463db3a64d50e",
+  "evidence_limits": [
+    "No installer, SQL, cleanup, credential, app test, build, Git network operation, or browser action rerun.",
+    "Actual command output is represented by complete length/hash records. Raw Git index bytes and the remote commit object were not independently fetched.",
+    "The SQL worker result is bound exactly to its serialized stdout and the fixed post-COMMIT observation. Server time and Mac time are separate clocks; the worker elapsed time is not a cleanup-claim benchmark.",
+    "The installer did not delete storage or free capacity. Two successful phone publications are separate user-provided evidence, not proof of every cleanup row or draft-reload edge case.",
+    "Current runtime/deployment and database state after report completion require fresh evidence before another change."
+  ],
+  "execution_finished_at_utc": "2026-12-06T16:50:55.079+00:00",
+  "execution_started_at_utc": "2026-12-06T16:50:12.434+00:00",
+  "format": "selqiro-offline-sql-source-report-acceptance-v1",
+  "git_output_bindings": {
+    "after_flags": {
+      "bytes": 185383,
+      "command_indices": [
+        263,
+        274,
+        325,
+        336,
+        353,
+        379,
+        405,
+        439,
+        470
+      ],
+      "sha256": "8122ff2e4734dec895fce68bff1322e36ba78944d5cad46a78585133aade1a4c"
+    },
+    "after_stage": {
+      "bytes": 328039,
+      "command_indices": [
+        262,
+        273,
+        324,
+        335,
+        352,
+        378,
+        404,
+        438,
+        469
+      ],
+      "sha256": "12f7aa06f47e62349f3c74fd168a0b0b708551f4f22d13b6be8afa2e64d81b81"
+    },
+    "after_tree": {
+      "bytes": 336955,
+      "command_indices": [
+        354,
+        380,
+        406,
+        440,
+        471
+      ],
+      "sha256": "472a3d78405f318b190c7bfd66c315c2dd6721e7eb2beef0c5e02fbe9b2c37c8"
+    },
+    "before_flags": {
+      "bytes": 183308,
+      "command_indices": [
+        14,
+        25,
+        41,
+        52,
+        68,
+        79,
+        95,
+        106,
+        122,
+        133,
+        137,
+        154,
+        165,
+        181,
+        192,
+        208,
+        219,
+        235,
+        246
+      ],
+      "sha256": "7d0b764d7205488845cec2577e2232ffcbc4292e82bbb958adf79a4ca021d280"
+    },
+    "before_remote_main": {
+      "bytes": 57,
+      "command_indices": [
+        22,
+        49,
+        76,
+        103,
+        130,
+        162,
+        189,
+        216,
+        243,
+        271,
+        333,
+        364,
+        390,
+        416,
+        420,
+        424,
+        450
+      ],
+      "sha256": "c181426d67b08e5e1e94188ad54e2759d5fd0be29ac692614df6e82c3154fabf"
+    },
+    "before_stage": {
+      "bytes": 324620,
+      "command_indices": [
+        13,
+        24,
+        40,
+        51,
+        67,
+        78,
+        94,
+        105,
+        121,
+        132,
+        136,
+        153,
+        164,
+        180,
+        191,
+        207,
+        218,
+        234,
+        245
+      ],
+      "sha256": "ce9c599c4dd9db12e31444d5877bc2032be992469cd19a20316a87eda595d73b"
+    },
+    "before_tree": {
+      "bytes": 333452,
+      "command_indices": [
+        15,
+        42,
+        69,
+        96,
+        123,
+        155,
+        182,
+        209,
+        236,
+        264,
+        326
+      ],
+      "sha256": "0f0c51cd5e445db1fb3ffbc6143155739763a835dd846bfd96e088cb17f9ae25"
+    },
+    "commit_parent": {
+      "bytes": 82,
+      "command_indices": [
+        358,
+        384,
+        410,
+        444,
+        475
+      ],
+      "sha256": "2339b87e06b9845a26435062b1d902a59bef010611500f2d4b946ceef3191f48"
+    },
+    "exact_commit_scope": {
+      "bytes": 2119,
+      "command_indices": [
+        266,
+        277,
+        328,
+        360,
+        386,
+        412,
+        446,
+        477
+      ],
+      "sha256": "a9f2c41a147273c38b3598821151f3b281b919fefb4d33e1f4774bdd3d7d648e"
+    },
+    "porcelain_fast_forward_push": {
+      "bytes": 123,
+      "command_indices": [
+        451
+      ],
+      "sha256": "aec162667cec7be8493ee934ad0dad9a60721f22d635712e43c96e06826e5794"
+    },
+    "published_remote_main": {
+      "bytes": 57,
+      "command_indices": [
+        455,
+        481,
+        485
+      ],
+      "sha256": "35313fa7e8f84b2c2d4f254c55d2ea2c263c591a66833863fbd275a834b02d59"
+    },
+    "remote_url": {
+      "bytes": 39,
+      "command_indices": [
+        19,
+        20,
+        46,
+        47,
+        73,
+        74,
+        100,
+        101,
+        127,
+        128,
+        159,
+        160,
+        186,
+        187,
+        213,
+        214,
+        240,
+        241,
+        268,
+        269,
+        330,
+        331,
+        361,
+        362,
+        387,
+        388,
+        413,
+        414,
+        417,
+        418,
+        421,
+        422,
+        447,
+        448,
+        452,
+        453,
+        478,
+        479,
+        482,
+        483
+      ],
+      "sha256": "66170b660549a9d2299299a34102f3cc3319cb694446ac49210646772a06a0e1"
+    },
+    "sql_worker_receipt": {
+      "bytes": 869,
+      "command_indices": [
+        139
+      ],
+      "sha256": "2bfde2b5f8f1ee2d4365da9b36c9c1ca81c062c111216da0f15a6a8432d8f883"
+    },
+    "staged_payload": {
+      "bytes": 3669,
+      "command_indices": [
+        310
+      ],
+      "sha256": "58020912c3e1923a2d6a0fd7bd5c5b2f608a00bf231a34ccd93942c67aa88bf7"
+    }
+  },
+  "manifest_sha256": "fb181538d32d062878c973ea6a9c99a3386cd58c79c29a82165c3013ef84000f",
+  "package_path": "/workspace/scratch/dee8da1ae40a/work-20261206/cleanup-query-repair/selqiro-koristuse-paringu-parandus-20261206",
+  "payload": {
+    "added": 28,
+    "deleted": 0,
+    "modified": 3,
+    "paths": 31
+  },
+  "prepared_test_groups_separate": {
+    "native_behavior": 27,
+    "native_installer": 14,
+    "runtime_offline": 52
+  },
+  "report_bytes": 1318036,
+  "report_path": "/workspace/scratch/dee8da1ae40a/upload/selqiro-koristuse-paringu-parandus-20261206-raport-20261206-185055-c36fcc8d709c.json",
+  "report_sha256": "c6e40af65a1c6e282de9f6e4bbcfb63bae6d6d8b9d791a941e82df3a5e813b1d",
+  "runtime_observations_verified": 3,
+  "sealed_files_checked": 78,
+  "separate_user_acceptance": {
+    "independent_phone_or_browser_session_observed_by_this_review": false,
+    "phone_ten_photo_publications": "two_successes_reported_by_user_to_parent",
+    "vercel": "parent_reports_supplied_image_matching_86be11f_Ready_Production"
+  },
+  "source_bytes_read": 47836837,
+  "source_count": 2972,
+  "source_inventory_derived_not_remote_fetched": true,
+  "status": "accepted_exact_report_package_sql_receipt_and_source",
+  "tree_oid": "356f7759ac6627a98dcb0ad6ab8981fb45c9c530"
+}

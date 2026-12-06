@@ -129,7 +129,8 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
     const authorization = request.headers.get("authorization") ?? "";
     if (!/^Bearer [A-Za-z0-9._-]{1,8192}$/.test(authorization)) return response({error: "unauthorized"}, 401);
     const token = authorization.slice(7);
-    const timing = action === "image-prepare" || action === "image-verify" || action.startsWith("owner-images-")
+    const timing = ["prepare-with-terms", "status", "publish", "image-prepare", "image-verify"].includes(action)
+      || action.startsWith("owner-images-")
       ? createPublicationTiming() : undefined;
     let cleanupReport: UploadCleanupReport | null = null;
     const reply = (value: unknown, status = 200) => {
@@ -189,8 +190,9 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
           && isPublicationCapacityError(r.json) && r.json.message === "publication_retained_bytes_limit") {
           // This exact allocator exception rolled back before creating a child.
           // SQL rechecks all limits and the unchanged gallery revision on retry.
-          if (await completeAccountUploads(String(input.p_expected_user_id),
-            String(input.p_expected_identity_id)) > 0) r = await callOwner();
+          if (await timePublicationStage(timing?.record, "capacity_cleanup", () =>
+            completeAccountUploads(String(input.p_expected_user_id), String(input.p_expected_identity_id))) > 0)
+            r = await callOwner();
         }
         if (r.status === 200) {
           if (action === "owner-images-add-append" && completeUploads && afterResponse
@@ -218,18 +220,21 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         if (r.status !== 200) throw new Error("outcome_unknown"); return r.json;
       };
       if (action === "prepare-with-terms") {
-        const args = await prepareListingWithTermsArgs(c, token, input, request.signal, fetcher);
+        const args = await timePublicationStage(timing?.record, "location_prepare", () =>
+          prepareListingWithTermsArgs(c, token, input, request.signal, fetcher));
         const name = "prepare_my_listing_publication_with_terms_v1";
-        const callPrepare = () => privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/" + name,
+        const callPrepare = () => timePublicationStage(timing?.record, "prepare_rpc", () =>
+          privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/" + name,
           { method: "POST", headers, body: JSON.stringify(args) }, { signal: request.signal, responseBytes: 65536,
-            readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
+            readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] }));
         let prepared = await callPrepare();
         if (prepared.status !== 200 && isPublicationCapacityError(prepared.json)
           && prepared.json.message === "publication_retained_bytes_limit") {
           // Only a definite allocator refusal permits one identical command.
           // Failed/lost replies never authorize replay or quota release.
-          if (await completeAccountUploads(String(input.expectedUserId),
-            String(input.expectedIdentityId)) > 0) prepared = await callPrepare();
+          if (await timePublicationStage(timing?.record, "capacity_cleanup", () =>
+            completeAccountUploads(String(input.expectedUserId), String(input.expectedIdentityId))) > 0)
+            prepared = await callPrepare();
         }
         if (prepared.status === 200) return reply(prepared.json);
         if (listingLocationSqlExpired(prepared.json))
@@ -241,7 +246,9 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         throw new Error("outcome_unknown");
       }
       if (action === "status" || action === "cancel") {
-        const result = await rpc(action === "status" ? "get_my_listing_publication_journey_with_terms_v1" : "cancel_my_listing_publication_journey_with_terms_v1", actorArgs(input, "requestKey"));
+        const read = () => rpc(action === "status" ? "get_my_listing_publication_journey_with_terms_v1"
+          : "cancel_my_listing_publication_journey_with_terms_v1", actorArgs(input, "requestKey"));
+        const result = action === "status" ? await timePublicationStage(timing?.record, "status_rpc", read) : await read();
         if (action === "cancel") {
           const state = uploadRecord(result);
           if (state.intent_closed === true && state.snapshot) {
@@ -250,28 +257,35 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
             catch { /* Keep the committed cancellation result; its cleanup ledger is durable. */ }
           }
         }
-        return response(result);
+        return reply(result);
       }
       if (action === "owner-status") return response(await rpc("get_my_managed_listing_v2", actorArgs(input, "listingId")));
       if (action === "image-prepare" || action === "image-verify") return reply(await images[action === "image-prepare" ? "prepare" : "verify"](token, input, request.signal, timing?.record));
       if (action === "cleanup") return response(await settle(token, input, request.signal));
       if (action === "publish" || action === "remove") {
-        const result = action === "publish" ? await final.publish(token, input, request.signal) : await final.remove(token, input, request.signal);
+        const result = action === "publish"
+          ? await timePublicationStage(timing?.record, "publish_rpc", () => final.publish(token, input, request.signal))
+          : await final.remove(token, input, request.signal);
         if (completeUploads && afterResponse && ((action === "publish" && result.state === "published")
           || (action === "remove" && result.content_deleted))) {
           const scope = { expectedUserId: String(input.expectedUserId), expectedIdentityId: String(input.expectedIdentityId) };
           try { afterResponse(async () => { await completeUploads(token, scope); }); }
           catch { /* Keep the committed receipt and durable upload cleanup queue. */ }
+          // A validated publication receipt already confirms the content commit.
+          // Next retains the existing bounded cleanup job after the response;
+          // the durable ledger also survives a scheduling failure. Do not delay
+          // publication success for a second cleanup pass or owner readback.
+          if (action === "publish") return reply(result);
         }
         // Content commit and file cleanup remain separately observable. A bounded
-        // first cleanup pass is part of the user action, never a new publication.
+        // first pass is retained for removal and runtimes without afterResponse.
         try {
           await settle(token, {expectedUserId: input.expectedUserId, expectedIdentityId: input.expectedIdentityId,
             attemptId: result.attempt_id, requestKey: result.request_key}, request.signal);
-          return response(await refreshFinalReceipt(result, input.expectedUserId, headers, request.signal));
+          return reply(await refreshFinalReceipt(result, input.expectedUserId, headers, request.signal));
         }
         catch { /* Do not turn a known content commit into an invented rollback. */ }
-        return response(result);
+        return reply(result);
       }
       return response({error: "not_found"}, 404);
     } catch (error) {

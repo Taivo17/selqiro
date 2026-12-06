@@ -54,7 +54,7 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
   const rejectContext = useCallback((expected: PublicationActor) => contextFailure.current(expected), []);
 
   useEffect(() => {
-    let alive = true, accountClosed = false, readVersion = 0;
+    let alive = true, accountClosed = false, readVersion = 0, recoveryEventPending = false;
     const suspend = () => {
       ++epoch.current; ready.current = false; owner.current = null;
       session.current?.invalidate(); session.current = null;
@@ -74,12 +74,12 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       setContextError("publicationContextUnavailable");
     };
     contextFailure.current = reject;
-    const refresh = (hard = false) => {
-      if (!alive || accountClosed) return;
+    const refresh = (hard = false, recoverPending = false, settled?: () => void) => {
+      if (!alive || accountClosed) {settled?.(); return;}
       if (hard) suspend();
       ready.current = false; setContextReady(false); setContextError(null); setContextRecovery(null);
       const version = ++readVersion;
-      if (identityChangePending(userId)) return;
+      if (identityChangePending(userId)) {settled?.(); return;}
       // Never re-enter Supabase from its synchronous auth callback.
       queueMicrotask(() => { void (async () => {
         try {
@@ -118,6 +118,12 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
             // Temporary read failure gets one bounded retry, never a new publish.
             await s.inspect({automatic: true});
             if (!alive || accountClosed || readVersion !== version || session.current !== s) return;
+          } else if (recoverPending && session.current?.canAutomaticallyInspect()) {
+            // A focus/connectivity event may recover a failed read, never an
+            // image upload or publication. One event batch shares one operation.
+            const s = session.current;
+            await s.inspect({automatic: true});
+            if (!alive || accountClosed || readVersion !== version || session.current !== s) return;
           }
           if (!alive || accountClosed || readVersion !== version || identityChangePending(userId)) return;
           ready.current = true; setContextReady(true);
@@ -127,12 +133,17 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
           setContextRecovery(error instanceof Error && error.message === "publication_readiness_timeout"
             ? {code: "auth_timeout", stage: "auth"} : publicationRecoveryDetail(error, "auth"));
           setContextError("identityUnavailable");
-        }
+        } finally {settled?.();}
       })(); });
     };
     const changing = () => { ++readVersion; suspend(); setContextError(null); };
     const changed = () => refresh(true);
-    const focus = () => refresh(identityChangePending(userId));
+    const focus = () => {
+      if (recoveryEventPending) return;
+      recoveryEventPending = true;
+      refresh(identityChangePending(userId), true, () => {recoveryEventPending = false;});
+    };
+    const online = () => {if (session.current?.canAutomaticallyInspect()) focus();};
     const storage = (event: StorageEvent) => {
       if (event.key === null || event.key === ACTIVE_IDENTITY_STORAGE_KEY || event.key?.startsWith("sb-")
         || (owner.current && event.key === journalKey(owner.current))) refresh(true);
@@ -145,7 +156,7 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
     }).data.subscription;
     window.addEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, changing);
     window.addEventListener(ACTIVE_IDENTITY_CHANGED_EVENT, changed);
-    window.addEventListener("storage", storage); window.addEventListener("focus", focus);
+    window.addEventListener("storage", storage); window.addEventListener("focus", focus); window.addEventListener("online", online);
     refresh();
     return () => {
       alive = false; ++readVersion; ++epoch.current; ready.current = false; owner.current = null;
@@ -153,7 +164,7 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       session.current?.invalidate(); session.current = null; callbacksRef.current.suspend?.();
       window.removeEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, changing);
       window.removeEventListener(ACTIVE_IDENTITY_CHANGED_EVENT, changed);
-      window.removeEventListener("storage", storage); window.removeEventListener("focus", focus); auth.unsubscribe();
+      window.removeEventListener("storage", storage); window.removeEventListener("focus", focus); window.removeEventListener("online", online); auth.unsubscribe();
     };
   }, [enabled, userId, contextRequest]);
   return {enabled, actor, view, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext,

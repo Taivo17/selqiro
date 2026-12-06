@@ -47,7 +47,9 @@ function fixture() {
 const actions = f => f.requests.map(r => r.action);
 function readsOnly(f, count = 1) {
   assert.deepEqual(actions(f), Array(count).fill('status'));
-  assert.equal(f.writes, 0); assert.equal(f.clears, 0);
+  // A verified terminal read may record its local observation, never a remote
+  // preparation, upload, publish or cancellation command.
+  assert.equal(f.writes, f.journal?.terminal ? 1 : 0); assert.equal(f.clears, 0);
   for (const r of f.requests) assert.deepEqual(r.body,
     {expectedUserId: actor.userId, expectedIdentityId: actor.identityId, requestKey: REQUEST});
 }
@@ -61,7 +63,7 @@ test('completed publication survives leaving and returning without a result butt
   const journal = clone(f.journal), before = f.requests.length, writes = f.writes;
   const returned = f.open(); await returned.inspect({automatic: true});
   assert.equal(returned.view.phase, 'published'); assert.equal(returned.view.receipt.listing_id, '9007199254740993');
-  assert.deepEqual(actions(f).slice(before), ['status']); assert.deepEqual(f.journal, journal);
+  assert.deepEqual(actions(f).slice(before), []); assert.deepEqual(f.journal, journal);
   assert.equal(f.writes, writes); assert.equal(f.clears, 0);
   assert.equal(actions(f).filter(a => a === 'publish').length, 1);
 });
@@ -74,7 +76,8 @@ test('return automatically recovers one transient status failure without display
   assert(!f.views.some(v => v.phase === 'unknown'));
   await retry(t, work);
   assert.equal(s.view.phase, 'published'); assert(!f.views.some(v => v.phase === 'unknown'));
-  readsOnly(f, 2); assert.deepEqual(f.journal, journal);
+  readsOnly(f, 2); const {terminal, ...retained} = f.journal; assert.deepEqual(retained, journal);
+  assert.deepEqual(terminal, {version: 1, ...actor, requestKey: REQUEST, receipt: f.receipt()});
 });
 test('transport-level network uncertainty also receives only one automatic retry', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
@@ -119,6 +122,7 @@ test('a brief lock collision is retried once before reading; persistent lock own
   f.lock = async work => {if (f.locks === 1) throw Error('busy_elsewhere'); return work();};
   const work = s.inspect({automatic: true}); await retry(t, work);
   assert.equal(s.view.phase, 'published'); assert.equal(f.locks, 2); readsOnly(f);
+  delete f.journal.terminal; f.writes = 0;
   const next = f.open(); f.lock = async () => {throw Error('busy_elsewhere');};
   const blocked = next.inspect({automatic: true}); await retry(t, blocked);
   assert.equal(next.view.phase, 'unknown'); assert.equal(next.view.message, 'busyElsewhere');
@@ -129,23 +133,24 @@ test('missing browser locks fail without retrying or bypassing the journal lock'
   await s.inspect({automatic: true}); assert.equal(s.view.message, 'publicationLockUnavailable');
   assert.equal(f.locks, 1); readsOnly(f, 0);
 });
-test('the entire restore has one eight-second budget and a late reply cannot confirm it', async t => {
+test('a late first reply cannot confirm either bounded restore attempt', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const f = fixture(), s = f.open(), pending = deferred(); let signal;
   f.status = active => {signal = active; return pending.promise;};
   const work = s.inspect({automatic: true}); await flush();
-  t.mock.timers.tick(8000); await work;
+  t.mock.timers.tick(8000); await flush(); t.mock.timers.tick(250); await flush(); t.mock.timers.tick(8000); await work;
   assert.equal(signal.aborted, true); assert.equal(s.view.phase, 'unknown'); const view = s.view;
-  pending.resolve(f.journey()); await flush(); assert.equal(s.view, view); readsOnly(f);
+  pending.resolve(f.journey()); await flush(); assert.equal(s.view, view); readsOnly(f, 2);
 });
-test('retry does not restart the eight-second deadline', async t => {
+test('retry has its own eight-second deadline after the first failed read', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const f = fixture(), s = f.open(), first = deferred(), second = deferred(); let reads = 0;
   f.status = () => ++reads === 1 ? first.promise : second.promise;
   const work = s.inspect({automatic: true}); await flush();
   t.mock.timers.tick(7000); first.reject(Error('outcome_unknown')); await flush();
   t.mock.timers.tick(250); await flush(); assert.equal(reads, 2);
-  t.mock.timers.tick(750); await work; assert.equal(s.view.phase, 'unknown');
+  t.mock.timers.tick(750); await flush(); assert.equal(s.view.phase, 'busy');
+  t.mock.timers.tick(7250); await work; assert.equal(s.view.phase, 'unknown');
   second.resolve(f.journey()); await flush(); assert.equal(s.view.phase, 'unknown'); readsOnly(f, 2);
 });
 test('identity invalidation during retry delay stops the retry and later UI updates', async t => {
@@ -194,5 +199,5 @@ test('inspection during first lock acquisition does not reopen a form before its
   const save = s.start(listing(), [], {version: 1, transaction_kind: 'sale', rental_period: null});
   const inspect = s.inspect({automatic: true}); assert.equal(inspect, save);
   gate.resolve(); await save; assert.equal(s.view.phase, 'published');
-  assert.deepEqual(actions(f), ['prepare-with-terms', 'publish']); assert.equal(f.writes, 1);
+  assert.deepEqual(actions(f), ['prepare-with-terms', 'publish']); assert.equal(f.writes, 2);
 });

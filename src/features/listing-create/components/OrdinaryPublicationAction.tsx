@@ -46,6 +46,12 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
   const [message, setMessage] = useState<string | null>(null), [cancelOpen, setCancelOpen] = useState(false);
   const submission = useRef<object | null>(null);
   useEffect(() => {
+    // Work on local immutable copies while the user finishes the form. This
+    // performs no upload, policy acceptance or publication command.
+    if (c.enabled && c.contextReady && c.actor && c.canAct(c.actor) && c.view.phase === "editing")
+      c.session.current?.warmPhotos(files);
+  }, [c.enabled, c.contextReady, c.actor, c.canAct, c.view.phase, c.session, files]);
+  useEffect(() => {
     let active = true;
     const epoch = c.epoch.current;
     setPolicies(null); setChecked(false); setAccepting(false); setMessage(null); setCancelOpen(false);
@@ -74,9 +80,10 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     setMessage(null);
     let input, capturedTerms: ListingOfferTerms | undefined, capturedLocation: OfferLocationCommand | undefined;
     // Keep the selected bytes from this click across policy acceptance awaits.
-    const capturedFiles = files.map(file => file.slice(0, file.size, "application/octet-stream"));
+    let capturedFiles: readonly Blob[];
     const markSubmitted = onCaptureSubmission();
-    try { if (!resume) {
+    try { capturedFiles = resume ? files.map(file => file.slice(0, file.size, "application/octet-stream"))
+      : session.capturePhotos(files); if (!resume) {
       capturedTerms = buildOrdinaryListingTerms(fields);
       if (location) {
         if (location.mode !== "select" || !location.selection) throw new Error("locationSelect");

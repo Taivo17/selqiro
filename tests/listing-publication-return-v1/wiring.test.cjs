@@ -21,7 +21,7 @@ test('mount, leave and return use automatic read-only restoration; rerender does
   const previousOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL;
   let requests = 0, writes = 0, clears = 0;
   Object.defineProperty(globalThis, 'localStorage', {configurable: true, value: {
-    getItem: key => saved.get(key) ?? null, setItem: () => {writes++;}, removeItem: () => {clears++;}}});
+    getItem: key => saved.get(key) ?? null, setItem: (key, value) => {writes++; saved.set(key, value);}, removeItem: key => {clears++; saved.delete(key);}}});
   Object.defineProperty(globalThis, 'navigator', {configurable: true, value: {locks: {request: async (_key, _options, work) => work({})}}});
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://abcdefghijklmnopqrst.supabase.co';
   const overrides = {
@@ -50,7 +50,8 @@ test('mount, leave and return use automatic read-only restoration; rerender does
     returned = hookHarness(overrides); const second = returned.load('src/features/listing-create/model/useOrdinaryPublication.ts');
     returned.mount(() => second.useOrdinaryPublication(actor.userId)); await returned.flush();
     assert.equal(returned.current.view.phase, 'published'); assert.equal(returned.current.contextReady, true);
-    assert.equal(requests, 3); assert.equal(writes, 0); assert.equal(clears, 0); assert.equal(saved.size, 1);
+    assert.equal(requests, 2); assert.equal(writes, 1); assert.equal(clears, 0); assert.equal(saved.size, 1);
+    assert.deepEqual(JSON.parse([...saved.values()][0]).terminal, {version: 1, ...actor, requestKey, receipt});
   } finally {
     h?.close(); returned?.close();
     for (const [k, descriptor] of Object.entries(previous)) {if (descriptor) Object.defineProperty(globalThis, k, descriptor); else delete globalThis[k];}
@@ -63,9 +64,13 @@ test('returning status screen describes automatic checking, then shows Add next 
     fileName: filename, compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true},
   }).outputText, filename);
   const {getCatalogTranslation} = require('../../lib/i18n/useTranslation.ts');
+  const {React, jsxRuntime, renderToStaticMarkup} = require('../publication-followup-v1/client-render-runtime.cjs');
   const original = Module._load;
   let language = 'et', Action;
   Module._load = function(spec, parent, ...args) {
+    if (spec === 'react') return React;
+    if (spec === 'react/jsx-runtime') return jsxRuntime;
+    if (spec === 'next/link') return {__esModule: true, default: 'a'};
     const resolved = spec.startsWith('.') ? path.resolve(path.dirname(parent.filename), spec) : spec;
     if (resolved.endsWith('/src/shared/i18n/V2LanguageProvider')) return {useV2Translation: catalog =>
       ({language, t: (key, params) => getCatalogTranslation(language, catalog, key, params)})};
@@ -74,7 +79,7 @@ test('returning status screen describes automatic checking, then shows Add next 
   };
   try {Action = require('../../src/features/listing-create/components/OrdinaryPublicationAction.tsx').default;}
   finally {Module._load = original;}
-  const React = require('react'), {renderToStaticMarkup} = require('react-dom/server');
+  assert.equal(Module._load, original, 'Client renderer loader must be restored');
   const controller = {enabled: true, actor, contextReady: false, contextError: null, epoch: {current: 1},
     canAct: () => true, session: {current: null}, view: {phase: 'busy', message: 'checkingSavedPublication', snapshot: null, receipt: null}};
   const render = () => renderToStaticMarkup(React.createElement(Action, {controller, fields: {}, title: '', description: '', files: [],

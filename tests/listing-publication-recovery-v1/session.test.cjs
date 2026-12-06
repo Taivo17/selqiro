@@ -60,6 +60,10 @@ const actions = f => f.requests.map(r => r.action);
 function unchanged(f, saved, count = 0) {
   assert.deepEqual(f.journal, saved); assert.equal(f.writes.length, count); assert.equal(f.clears, 0);
 }
+function confirmed(f, saved, receipt, count = 1) {
+  assert.deepEqual(f.journal, {...saved, terminal: {version: 1, userId: actor.userId, identityId: actor.identityId, requestKey: saved.requestKey, receipt}});
+  assert.equal(f.writes.length, count); assert.equal(f.clears, 0);
+}
 const capacity = [
   ['publication_open_attempt_limit', 'capacity_open', 'publicationCapacityOpen'],
   ['publication_daily_attempt_limit', 'capacity_daily', 'publicationCapacityDaily'],
@@ -79,7 +83,8 @@ for (const [reason, code, message] of capacity) test(`known prepare refusal ${re
   assert.deepEqual(f.requests[0].body.listing, input); assert.deepEqual(f.requests[0].body.terms, sale);
   const saved = copy(f.journal), writes = f.writes.length; first.invalidate();
   const returned = f.open(); await returned.inspect({automatic: true}); await returned.inspect();
-  assert.equal(returned.view.phase, 'editing'); assert.equal(returned.view.message, message);
+  assert.equal(returned.view.phase, 'editing'); assert.equal(returned.view.message, 'restoredRejectedDraft');
+  assert.equal(returned.view.recovery, undefined);
   assert.equal(returned.rejectedPreparationRequestKey(), REQUEST); assert.deepEqual(actions(f), ['prepare-with-terms']);
   unchanged(f, saved, writes);
   // Only a new explicit action can allocate a new request after this finite refusal.
@@ -203,7 +208,7 @@ test('a transient network read still has one bounded retry and clears diagnostic
   const work = s.inspect({automatic: true}); await flush();
   assert.equal(s.view.phase, 'busy'); t.mock.timers.tick(250); await work;
   assert.equal(s.view.phase, 'published'); assert.equal(s.view.recovery, undefined);
-  assert.deepEqual(actions(f), ['status', 'status']); unchanged(f, saved);
+  assert.deepEqual(actions(f), ['status', 'status']); confirmed(f, saved, f.receipt());
 });
 test('explicit context refusal records its safe diagnostic before notifying the owner once', async () => {
   const f = fixture(), saved = copy(f.journal), s = f.open();
@@ -235,7 +240,7 @@ test('cancel seals an absent request only after the explicit command and confirm
   await s.inspect({automatic: true}); assert.deepEqual(actions(f), ['status']);
   assert.equal(s.view.phase, 'unknown'); await s.cancel();
   assert.equal(s.view.phase, 'closed'); assert.equal(s.view.message, 'attemptClosedCleanup');
-  assert.deepEqual(actions(f), ['status', 'cancel']); unchanged(f, saved);
+  assert.deepEqual(actions(f), ['status', 'cancel']); confirmed(f, saved, null);
   assert.equal(await s.reset(), REQUEST); assert.equal(f.clears, 1); assert.equal(f.journal, null);
 });
 test('a publication that wins the cancel race stays published even with intent_closed false', async () => {
@@ -243,7 +248,7 @@ test('a publication that wins the cancel race stays published even with intent_c
   f.reply = async action => action === 'cancel' ? f.journey('published') : undefined;
   await s.cancel(); assert.equal(s.view.phase, 'published'); assert.equal(s.view.message, 'published');
   assert.equal(s.view.receipt.listing_id, '9007199254740993'); assert.equal(s.view.recovery, undefined);
-  assert.deepEqual(actions(f), ['cancel']); unchanged(f, saved);
+  assert.deepEqual(actions(f), ['cancel']); confirmed(f, saved, f.receipt());
   assert.equal(await s.reset(), REQUEST); assert.equal(f.clears, 1);
 });
 for (const response of ['absent-unclosed', 'open-closed', 'terminal-no-receipt', 'foreign-receipt', 'unavailable']) test(`cancel ${response} cannot establish closure or clear the intent`, async () => {
@@ -271,5 +276,6 @@ test('an uncertain publish reply still confirms only its bound receipt without r
   const s = f.open(); await s.start(listing(), [], sale);
   assert.equal(s.view.phase, 'published'); assert.equal(s.view.recovery, undefined);
   assert.deepEqual(actions(f), ['prepare-with-terms', 'publish', 'status']);
-  assert.equal(f.writes.length, 1); assert.equal(f.clears, 0); assert.equal(f.journal.requestKey, REQUEST);
+  assert.equal(f.writes.length, 2); assert.equal(f.clears, 0); assert.equal(f.journal.requestKey, REQUEST);
+  confirmed(f, f.writes[0], f.receipt(), 2);
 });

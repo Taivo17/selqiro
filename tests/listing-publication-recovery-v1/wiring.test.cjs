@@ -21,7 +21,7 @@ async function recoveryHarness(work, {journal = true} = {}) {
   const previousOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL;
   let actualActor = actor, refuse = true, actorReads = 0, requests = [], writes = 0, clears = 0;
   Object.defineProperty(globalThis, 'localStorage', {configurable: true, value: {
-    getItem: k => saved.get(k) ?? null, setItem: () => {writes++;}, removeItem: () => {clears++;}}});
+    getItem: k => saved.get(k) ?? null, setItem: (k, value) => {writes++; saved.set(k, value);}, removeItem: k => {clears++; saved.delete(k);}}});
   Object.defineProperty(globalThis, 'navigator', {configurable: true, value: {locks: {request: async (_key, _options, callback) => callback({})}}});
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://abcdefghijklmnopqrst.supabase.co';
   const h = hookHarness({
@@ -46,7 +46,9 @@ async function recoveryHarness(work, {journal = true} = {}) {
     h.mount(() => useOrdinaryPublication(actor.userId)); await h.flush();
     await work({h, saved, requests, originalJournal, get actorReads() {return actorReads;},
       setActor(value) {actualActor = value;}, allow() {refuse = false;}});
-    assert.equal(writes, 0); assert.equal(clears, 0); assert.equal(saved.get(key(actor)), originalJournal);
+    assert.equal(writes, journal ? 1 : 0); assert.equal(clears, 0);
+    if (journal) assert.deepEqual(JSON.parse(saved.get(key(actor))), {...JSON.parse(originalJournal), terminal: {version: 1, ...actor, requestKey, receipt}});
+    else assert.equal(saved.get(key(actor)), undefined);
   } finally {
     h.close();
     for (const [k, descriptor] of Object.entries(previous)) {if (descriptor) Object.defineProperty(globalThis, k, descriptor); else delete globalThis[k];}
@@ -100,8 +102,12 @@ test('manual result reading uses checking copy and safe error details in both su
     fileName: filename, compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true},
   }).outputText, filename);
   const {getCatalogTranslation} = require('../../lib/i18n/useTranslation.ts');
+  const {React, jsxRuntime, renderToStaticMarkup} = require('../publication-followup-v1/client-render-runtime.cjs');
   const original = Module._load; let language = 'et', Action;
   Module._load = function(spec, parent, ...args) {
+    if (spec === 'react') return React;
+    if (spec === 'react/jsx-runtime') return jsxRuntime;
+    if (spec === 'next/link') return {__esModule: true, default: 'a'};
     const resolved = spec.startsWith('.') ? path.resolve(path.dirname(parent.filename), spec) : spec;
     if (resolved.endsWith('/src/shared/i18n/V2LanguageProvider')) return {useV2Translation: catalog =>
       ({language, t: (k, params) => getCatalogTranslation(language, catalog, k, params)})};
@@ -110,7 +116,7 @@ test('manual result reading uses checking copy and safe error details in both su
   };
   try {Action = require('../../src/features/listing-create/components/OrdinaryPublicationAction.tsx').default;}
   finally {Module._load = original;}
-  const React = require('react'), {renderToStaticMarkup} = require('react-dom/server');
+  assert.equal(Module._load, original, 'Client renderer loader must be restored');
   const controller = {enabled: true, actor, contextReady: true, contextError: null, epoch: {current: 1},
     canAct: () => true, session: {current: null}, view: {phase: 'busy', message: 'checkingPublication', snapshot: null, receipt: null}};
   const render = () => renderToStaticMarkup(React.createElement(Action, {controller, fields: {}, title: '', description: '', files: [],
