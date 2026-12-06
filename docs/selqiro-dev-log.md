@@ -1,3 +1,32 @@
+<!-- SELQIRO_PUBLICATION_RECOVERY_PREPARED_20261206 -->
+## 06.12.2026 — automaatse kontrolli paigaldus vastu võetud; telefoni takerdumise taastamine
+
+`be6a964` on vastu võetud Maci raporti, täpse 2914-failise lähtepuu, 100 testi,
+värske build’i ning sama commit’i Ready / Production kuvatõmmisega. Automaatne
+kontroll käivitub, kuid telefonis Garaaz katse jäi tulemust kontrollima ega ilmu
+loenditesse. Töölaual üks kuulutus avaldus vaatamata kinnituse/identiteedi
+lugemise veale. Kasutaja pole telefoni katset katkestanud.
+
+Kohalikult kinnitati SDK autentimise oote tõttu alles jääv avaldamislukk ja
+kolme kindla ettevalmistuse mahu-/katsete keeldumise kadumine. Uus kandidaat
+vabastab katkestatud lugemise luku, piirab käsitsi kontrolli, säilitab täpse
+keeldumise põhjuse ja peatab keeldutud identiteedi käsud. Päis eristab
+laadimisviga puuduvast valikust ning pakub ainult lugemise kordust. Täpne
+avaldamise kviitung jääb tühistamise võidujooksus ülimuslikuks; vastuoluline
+vastus ei ava päeviku tühjendamist.
+
+Uus Tõrkeinfo sisaldab ainult piiratud koodi/etappi/HTTP-staatust. Vanast
+päevikust ei leiutata puuduvat algset sisendit ja puuduva serveriseisu põhjal
+katset automaatselt ei katkestata. Täpne telefoni põhjus on veel kinnitamata.
+Sihitud katsed, värske build ja pakendi kontroll on kontrollaruandes.
+
+Kehtiv juhis: `docs/continuity/HOSTED_PORTAL.md`. Uus pakett on
+`selqiro-avaldamise-taastamise-parandus-20261206`; vana paigaldust ei korrata.
+Eelmised kolm seisudokumenti säilivad täpselt
+`before-publication-recovery-20261206-be6a964/` ajalookataloogis.
+
+---
+
 <!-- SELQIRO_PUBLICATION_RETURN_PREPARED_20261206 -->
 ## 06.12.2026 — valuuta paigaldus vastu võetud; avaldamise tulemuse automaatne taastamine
 

@@ -63,6 +63,8 @@ export default function V2IdentityBadge({
     loading,
     switchingIdentityId,
     error,
+    errorKind,
+    retryIdentityCheck,
     switchIdentity,
   } = useV2IdentitySwitcher({
     userId,
@@ -133,7 +135,9 @@ export default function V2IdentityBadge({
 
   const label = loading
     ? t("checking")
-    : switchingIdentityId ? t("switching") : activeIdentity ? activeIdentity.displayName || t("identity") : t("choose_identity");
+    : switchingIdentityId ? t("switching") : errorKind === "load" ? t("identity_check_failed")
+      : activeIdentity ? activeIdentity.displayName || t("identity") : t("choose_identity");
+  const menuLabel = errorKind === "load" ? t("identity_check_failed") : t("choose_active_identity");
 
   async function handleIdentityChange(
     identityId: string
@@ -179,7 +183,7 @@ export default function V2IdentityBadge({
         type="button"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        aria-label={activeIdentity ? t("acting_as_change_identity", {name: activeIdentity.displayName || t("identity")}) : t("choose_active_identity")}
+        aria-label={activeIdentity ? t("acting_as_change_identity", {name: activeIdentity.displayName || t("identity")}) : menuLabel}
         title={label}
         aria-busy={loading}
         disabled={Boolean(switchingIdentityId)}
@@ -220,7 +224,7 @@ export default function V2IdentityBadge({
       {menuOpen ? (
         <div
           role="menu"
-          aria-label={t("choose_active_identity")}
+          aria-label={menuLabel}
           className="absolute right-0 top-[calc(100%+10px)] z-50 w-[320px] max-w-[calc(100vw-2rem)] rounded-[24px] border border-black/10 bg-white p-3 shadow-2xl"
         >
           <div className="px-2 pb-3 pt-1">
@@ -228,7 +232,7 @@ export default function V2IdentityBadge({
               {t("acting_as")} </p>
 
             <p className="mt-1 text-sm font-black">
-              {t("choose_active_identity")} </p>
+              {menuLabel} </p>
 
             <p className="mt-1 text-xs leading-5 text-neutral-500">
               {t("your_active_identity_determines_the_listings_and_owner_information_shown_in")} </p>
@@ -326,7 +330,7 @@ export default function V2IdentityBadge({
             {profileText("myProfile")}
           </Link> : null}
 
-          {!loading &&
+          {!loading && !error &&
           identities.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-neutral-200 bg-[#fbfbfa] p-4">
               <p className="text-sm font-black">
@@ -343,11 +347,18 @@ export default function V2IdentityBadge({
               className="mt-3 rounded-2xl border border-red-100 bg-red-50 p-3"
             >
               <p className="text-xs font-black text-red-950">
-                {t("could_not_switch_identity")} </p>
+                {errorKind === "load" ? t("identity_check_failed") : t("could_not_switch_identity")} </p>
 
               <p className="mt-1 text-xs leading-5 text-red-800">
                 {renderUiMessage(uiLanguage, error)}
               </p>
+
+              {errorKind === "load" ? <button type="button" role="menuitem"
+                disabled={loading}
+                onClick={retryIdentityCheck}
+                className="mt-3 min-h-11 rounded-xl border border-red-200 bg-white px-3 py-2 text-sm font-bold text-red-950 disabled:opacity-60">
+                {t("retry_identity_check")}
+              </button> : null}
             </div>
           ) : null}
         </div>

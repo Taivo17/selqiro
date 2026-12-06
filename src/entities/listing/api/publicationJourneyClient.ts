@@ -5,6 +5,7 @@ import type { PublicationActor } from "../model/publicationJourney";
 import { isPublicationCapacityError } from "../model/publicationCapacity";
 import {measurePhotoTask, type PhotoPerformanceStage} from "../model/photoPerformance";
 import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCommand";
+import { PublicationRecoveryError, type PublicationRecoveryStage } from "../model/publicationRecovery";
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
@@ -19,30 +20,72 @@ function photoRequestStage(action: string): PhotoPerformanceStage | null {
   }
 }
 
+function recoveryStage(action: string): PublicationRecoveryStage {
+  if (action === "prepare-with-terms" || action === "prepare" || action === "owner-images-add-prepare") return "prepare";
+  if (action === "status" || action === "owner-status" || action === "owner-images-add-status") return "status";
+  if (action === "publish") return "publish";
+  if (action === "cancel") return "cancel";
+  if (action.startsWith("image-") || action.startsWith("owner-images-")) return "image";
+  return "unknown";
+}
+
+/** The SDK auth promise can outlive a caller. Settle this wait on abort so a
+ * timed-out status read releases its publication lock; never dispatch late HTTP. */
+async function publicationSession(signal: AbortSignal) {
+  const interrupted = () => new PublicationRecoveryError("outcome_unknown", {code: "unknown", stage: "auth"});
+  if (signal.aborted) throw interrupted();
+  let rejectInterrupted: (error: Error) => void = () => {};
+  const deadline = new Promise<never>((_, reject) => { rejectInterrupted = reject; });
+  const abort = () => rejectInterrupted(interrupted());
+  signal.addEventListener("abort", abort, {once: true});
+  const timer = setTimeout(() => rejectInterrupted(new PublicationRecoveryError("outcome_unknown",
+    {code: "auth_timeout", stage: "auth"})), 15000);
+  const auth = Promise.resolve().then(() => {
+    if (signal.aborted) throw interrupted();
+    return supabaseBrowserClient.auth.getSession();
+  }).catch(error => {
+    if (error instanceof PublicationRecoveryError) throw error;
+    throw new PublicationRecoveryError("outcome_unknown", {code: "auth_failed", stage: "auth"});
+  });
+  try {
+    if (signal.aborted) abort();
+    return await Promise.race([auth, deadline]);
+  } finally { clearTimeout(timer); signal.removeEventListener("abort", abort); }
+}
+
 export async function publicationJourneyRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal) {
-  if (!v2IntegrationEnabled() || signal.aborted) throw new Error("context_changed");
-  const {data, error} = await supabaseBrowserClient.auth.getSession();
-  if (signal.aborted || error || data.session?.user.id !== actor.userId) throw new Error("context_changed");
+  if (!v2IntegrationEnabled()) throw new PublicationRecoveryError("context_changed", {code: "context_refused", stage: "auth"});
+  const {data, error} = await publicationSession(signal);
+  if (signal.aborted) throw new PublicationRecoveryError("outcome_unknown", {code: "unknown", stage: "auth"});
+  if (error) throw new PublicationRecoveryError("outcome_unknown", {code: "auth_failed", stage: "auth"});
+  if (data.session?.user.id !== actor.userId || typeof data.session.access_token !== "string" || !data.session.access_token)
+    throw new PublicationRecoveryError("context_changed", {code: "context_refused", stage: "auth"});
   const accessToken = data.session.access_token;
   const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: 120000, responseBytes: 65536,
     ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
       ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
-    ...(action.startsWith("owner-") || action === "prepare-with-terms" ? {readErrorStatuses: [403, 409]} : {})});
+    ...(action.startsWith("owner-") ? {readErrorStatuses: [403, 409]}
+      : action === "prepare-with-terms" ? {readErrorStatuses: [409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());
   if (action === "prepare-with-terms" && r.status === 409 && isListingLocationExpiryResponse(r.json))
     throw new Error("offer_location_expired");
-  if ((r.status === 403 || r.status === 409) && action.startsWith("owner-") && r.json && typeof r.json === "object") {
+  if ((r.status === 403 || r.status === 409) && (action.startsWith("owner-") || action === "prepare-with-terms")
+    && r.json && typeof r.json === "object") {
     const error = r.json as Record<string, unknown>;
     if (error.error === "owner_contract" && typeof error.code === "string" && typeof error.message === "string"
-      && (["40001", "42501", "22023", "55000", "PGRST202"].includes(error.code) || isPublicationCapacityError(error))
+      && (action.startsWith("owner-") && ["40001", "42501", "22023", "55000", "PGRST202"].includes(error.code)
+        || (action.startsWith("owner-") || r.status === 409) && isPublicationCapacityError(error))
       && /^[a-z_]{1,80}$/.test(error.message))
       throw {code: error.code, message: error.message};
   }
-  if (r.status === 403 || r.status === 401) throw new Error("context_changed");
-  if (r.status !== 200) throw new Error("outcome_unknown"); return r.json;
+  if (r.status === 403 || r.status === 401) throw new PublicationRecoveryError("context_changed",
+    {code: "context_refused", stage: recoveryStage(action), httpStatus: r.status});
+  if (r.status !== 200) throw new PublicationRecoveryError("outcome_unknown",
+    {code: r.status >= 500 ? "service_unavailable" : "request_refused", stage: recoveryStage(action), httpStatus: r.status});
+  return r.json;
 }
 export async function putPublicationPart(url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) {
   const controller = new AbortController();

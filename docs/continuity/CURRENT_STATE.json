@@ -1,39 +1,41 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "06.12.2026 Europe/Tallinn — 9f6733a paigaldus vastu võetud; avaldamise tulemuse taastamise parandus ette valmistatud",
+  "recorded_on": "06.12.2026 Europe/Tallinn — be6a964 paigaldus vastu võetud; takerdunud avaldamise taastamise parandus ette valmistatud",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
-  "checkpoint": "9f6733a paigaldus, üks SQL-tehing koos eraldi readback’iga ja sama commit’i Ready / Production kuvatõmmis on vastu võetud. Kasutaja kinnitas EUR-i säilimise müük→tasuta→rent ning puhta järgmise vormi. Lehelt lahkumise ja tagasi tulemise järel nõudis juba avaldatud kuulutus veel käsitsi kontrolli. Uus töö parandab selle olemasoleva automaatse kontrolli piiratud taastumist.",
+  "checkpoint": "be6a964 paigaldus ja sama commit’i Ready / Production on vastu võetud. Automaatne kontroll käivitub, kuid telefonis Garaaz konto avaldamine jääb Kontrolli tulemust ringi ega ilmu loenditesse. Töölaual üks kuulutus avaldus vaatamata kinnituse/identiteedilugemise tõrkele. Täpne telefoni HTTP-vastus puudub; kandidaat parandab lähtekoodis tõendatud taastumise augud ning lisab piiratud tõrkeinfo.",
   "source": {
-    "Tegelik lähtealus": "9f6733af9dadef6391b93c86210e63f9cc799083; puu 0144d6f85795039547aa3f4bc0b6b654d40c94c3; 2906 lähtefaili. Raporti main/push/index/tööpuu on seotud täpsete pakifailide ja taastatud GitHubi lähtekoodiga. Uuendaja kontrollib enne kirjutust värsket kohalikku ja remote’i seisu.",
-    "Vastu võetud paigaldus": "selqiro-kuulutuse-valuuta-ja-seisukorra-parandus-20261205-raport-20261206-084937Z-9f8a5275ad41.json; SHA-256 0c1cce73b54d41bea3d9dfbbcb7007f1ed3b435391a169c25e5e076ff180a34c; 1533832 baiti. 85 testi, handoff, värske build ning commit/push kinnitatud. Üks nelja funktsiooni SQL-tehing ja sõltumatu 762-fakti readback kattuvad; sisu- ja Storage-toiminguid 0.",
-    "Kasutaja tegelik katse": "9f6733a Ready / Production; müük→tasuta→rent säilitas EUR-i. Kohe Lisa järgmine vajutamisel puhas vorm toimib. Ilma selleta avalikku loendisse minnes ja tagasi tulles tuli sama avaldatud kuulutuse tulemust käsitsi kontrollida. Algset ebaõnnestunud päringut pole jäädvustatud.",
-    "Taastamise leitud piir": "Hook käivitas ka enne ühe automaatse inspect-lugemise. Üks ajutine tõrge jättis taastamise ebakindlaks. Uus eraldi taastamine teeb kuni kaks ainult lugemise katset ühise 8 s piiriga; edu korral piisab ühest. Autentimise keeldumist ega valesti seotud vastust ei korrata.",
-    "Sama käsu kaitse": "Konto, identiteet, päringuvõti, põlvkond ja endiselt kehtiv päevik peavad kattuma. Taastamine ei avalda, laadi üles ega tühista. Lisa järgmine säilitab täpse lõpetatud käsu võrdluse ja mustandi kaitse. Paigaldaja on ainult lähtekoodi jaoks; SQL-i, võtmehoidlat ega sisutoiminguid pole.",
+    "Tegelik lähtealus": "be6a964ef81477993c3270c8572de2186ef78481; puu d68602cae2fdb8f6f114aee326f6b118d3fadcc2; 2914 lähtefaili. Raporti main/push/index/tööpuu on seotud 16 täpse pakifaili ja täieliku GitHubi lähtepuuga.",
+    "Vastu võetud paigaldus": "selqiro-avaldamise-tulemuse-parandus-20261206-raport-20261206-101135Z-dd1adf4cfde6.json; SHA-256 4da2283ec6a26084b049cad1c9bc11f2bdb8df063f1aa913dfcc74cb4bd5ab96; 979517 baiti. 100 testi, handoff, värske build ning commit/push kinnitatud. Andmebaasi ja Storage’i toiminguid 0.",
+    "Kasutaja tegelik katse": "be6a964 Ready / Production. Automaatne kontroll käivitub. Töölaua päises Vali identiteet ja kinnituse lugemise viga, kuigi uus kuulutus ilmus. Telefoni Garaaz katse puudub avalikust ja Minu ala loendist, kontroll jääb korduma. Katkesta avaldamine pole vajutatud; telefoni brauseri ja veateate täpsustus on küsitud. Uuel telefoni kuvatõmmisel Garaaz nimi ja avatar on päises olemas, reeglid kinnitatud ning teade on Tulemus pole veel kindel. Telefoni täpset põhjust ei seostata töölaua identiteedilugemise veaga.",
+    "Tõendatud taastumise vead": "SDK getSession võis jääda ootama pärast 8 s tulemusekontrolli lõppu ja hoida avaldamislukku. prepare-with-terms kaotas kolm täpset 54000 keeldumise põhjust. Serveri context_changed jäi sessioonis üldiseks tulemuseks. Käsitsi lugemine kasutas avaldamise edenemise sõnastust. Päis ei eristanud identiteedi laadimisviga tühjast tulemusest.",
+    "Uus taastamine": "Autentimise oote kohalik kestus on piiratud ja kuuleb katkestust; hiline vastus ei saada HTTP-päringut. Automaatne ja käsitsi seisu lugemine on piiratud. Täpne kontekstikeeld peatab vana identiteedi käsud ning pakub teadlikku korduskontrolli. Päise lugemisel on eraldi veateade ja ainult lugemise kordus.",
+    "Sama käsu kaitse": "Konto, identiteet, päringuvõti, põlvkond ja päevik peavad kattuma. Nullseis ei luba uut võtit, mustandi asendamist ega automaatset katkestamist. Vanast päevikust ei leiutata puuduvat algset payload’i. Ainult täielik kindel ettevalmistuse keeld salvestatakse piiratud prepareRejected väärtusena. Edukas avaldamiskviitung on tühistamise võidujooksus ülimuslik.",
+    "Tõrkeinfo": "Kasutaja saab kopeerida ainult versiooni, lõpliku lubatud veakoodi/etapi ja valikulise HTTP-staatuse. Toorteksti, kontode või kuulutuse ID-sid, tokeneid, pilte, sisendit ega brauseri salvestusruumi ei väljastata.",
     "Seisukorra leping": "Maa condition=null ja vormis hoone seisukorda ei küsita. Korterid, majad, äripinnad, garaažid ja suvilad kasutavad kuut property_* valikut. Vanad generic/null väärtused ja olemasolevate katsete kanoonilised payload’id säilivad. Kinnisvara põhikategooria valimine üksi ei määra hoone alaliiki.",
     "Säiliv õiguste töö": "listings/listing_images PUBLIC SELECT USING(true) pind vajab eraldi lõpetamist. V2 poe-rubriigi muutmise otsene lugemine tuleb viia omanikukontrolliga lugemisteele enne kasutuseta otsetee sulgemist. Käesolev vormiparandus seda tööd ei asenda.",
-    "Ajalugu": "docs/continuity/history/before-publication-return-20261206-9f6733a/ säilitab eelnevad kolm seisufaili täpselt. V1 lehe ühilduvust ei nõuta; V2 kasutuses jagatud _v1 abifunktsioonid säilivad."
+    "Ajalugu": "docs/continuity/history/before-publication-recovery-20261206-be6a964/ säilitab eelnevad kolm seisufaili täpselt. V1 lehe ühilduvust ei nõuta; V2 kasutuses jagatud _v1 abifunktsioonid säilivad."
   },
   "local_test": [
-    "100/100 sihitud katset läbisid lõplikus kuue testifaili jooksus; ebaõnnestumisi, vahelejätte ja TODO-sid 0. Neist 25 on uued taastamise ning hook’i/komponendi juhud ja 75 varasema avaldamise, asukoha, tehinguliigi ning identiteedimustandi regressioonid. Käivitatud lähtefailid kontrolliti enne ja pärast testi samaks.",
-    "Muutmata 9f6733a lähtekoodil kordus valitud sünteetiline tõrge: ühe ebaõnnestunud lugemise järel oli olek unknown. Sama katse uuel koodil läbib automaatse taastamise. See tõendab taastumise piiri, mitte kasutaja algse HTTP-tõrke täpset põhjust.",
-    "Paigaldaja 16/16 eraldatud kontrolli läbisid; nende käigus välisprotsesse, võrku, andmebaasi ega commit/push’i ei käivitatud. Värske täieliku Next.js build’i, failiräside ja lõpliku pakendi kontrolli täpne tõend on selle paketi kontrollaruandes.",
-    "Hook’i deterministlik elutsüklikatse ja komponendi ET/EN serverirenderdus ei ole päris brauseri navigatsioon. Kasutaja Maci jooks ja sama uue commit’i Ready / Production ning avaldamine→avalik loend→Lisa uus kasutustee on eraldi tõendid."
+    "189/189 sihitud katset läbisid lõplikus 13 testifaili jooksus; ebaõnnestumisi, vahelejätte, katkestusi ja TODO-sid 0. Uusi taastamise/transpordi/identiteedipäise/hook’i juhte 64, varasemaid seotud regressioone 125. Kõik 2925 lähtefaili olid testijooksu eel ja järel samad. Täpsed nimed, sisendräsi ja TAP on kontrollaruandes.",
+    "Muutmata be6a964 lähtekoodil korrati sünteetiliselt autentimise oote luku kinnijäämist ja serveri kolme ettevalmistuse keeldumise kadumist. See ei tõenda telefoni algse HTTP-tõrke täpset põhjust.",
+    "Paigaldaja 16/16 eraldatud kontrolli läbisid; välisprotsesse, võrku, andmebaasi ega commit/push’i nende testide käigus ei käivitatud.",
+    "Deterministlik hook’i elutsüklikatse ja tegelike komponentide ET/EN serverirenderdus ei ole päris brauseri ega telefoni kasutuskatse. Uue versiooni Maci raport, Ready / Production ja sama telefoni säilinud katse tulemus vajavad eraldi kontrolli."
   ],
   "production": [
-    "9f6733a on raporti ning kasutaja sama commit’i Ready / Production kuvatõmmisega vastu võetud. Andmebaasi viimane kinnitatud kataloogiräsi on 9e4ceda728edcab2135f4d09962e187d5d948e26e2739c00e6636efa98dbb9e1.",
-    "Uue automaatse taastamise muudatus on kohalik kandidaat; selle Maci paigaldust, commit/push’i ega deployment’i ei ole siin tehtud.",
-    "Valuuta säilimine ja puhas järgmine vorm on kasutaja poolt kinnitatud. Maa seisukorra puudumine on kavandatud erand; hoonevaliku kasutajakatse pole sellest lausest üheselt tõendatud."
+    "be6a964 on raporti ning kasutaja sama commit’i Ready / Production kuvatõmmisega vastu võetud. Andmebaasi viimane kinnitatud kataloogiräsi on 9e4ceda728edcab2135f4d09962e187d5d948e26e2739c00e6636efa98dbb9e1.",
+    "Uus taastamise muudatus on kohalik kandidaat; selle Maci paigaldust, commit/push’i ega deployment’i ei ole siin tehtud. Telefonis Garaaz poolelioleva katse tegelik põhjus ja tulemus on veel kinnitamata.",
+    "Riik/asukoht ja EUR-i säilimine on kasutaja poolt kinnitatud. Maa seisukorra puudumine on kavandatud erand."
   ],
-  "next_action": "Paigalda HOSTED_PORTAL.md ühe käsuga selqiro-avaldamise-tulemuse-parandus-20261206. Saada sama jooksu SAADA SEE FAIL JSON ning selle uue commit’i Ready / Production kuvatõmmis. Seejärel avalda üks kuulutus, mine enne Lisa järgmine vajutamist avalikku loendisse ja tagasi Lisa uus vormile; tulemus peab kinnituma automaatselt. Lisa järgmine peab jätkuvalt avama puhta eeltäidetud vormi.",
-  "stop_rule": "Erisuse korral säilita failid, sisu ja päevikud ning saada sama jooksu täpne SAADA SEE FAIL JSON; kui raportit pole, saada STOP-rida. Varasemaid paigaldusi ega katkestatud etappe ei korrata pimesi. See uus pakett ei vaja andmebaasiparandust ega Supabase CLI võtmehoidla lugemist.",
+  "next_action": "Paigalda HOSTED_PORTAL.md ühe käsuga selqiro-avaldamise-taastamise-parandus-20261206. Saada sama jooksu SAADA SEE FAIL JSON ning selle uue commit’i Ready / Production kuvatõmmis. Laadi siis sama telefoni brauseris portaal uuesti, ava sama Garaaz identiteedi Lisa kuulutus ja lase automaatsel lugemisel lõppeda. Tõrke püsimisel kopeeri Tõrkeinfo ning saada telefoni vaate pilt. Hoia katse ja brauseri andmed alles.",
+  "stop_rule": "Erisuse korral säilita failid, sisu ja päevikud ning saada sama jooksu täpne SAADA SEE FAIL JSON; kui raportit pole, saada STOP-rida. Varasemaid paigaldusi ega katkestatud etappe ei korrata pimesi. Uus pakett ei tee andmebaasipäringuid ega kasuta Supabase CLI võtmehoidlat. Puuduva staatuse põhjal ei tühjendata päevikut, ei tehta automaatset cancel-päringut ega avaldata uut koopiat.",
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — üks käsk ja kasutustee.",
-    "docs/architecture/listing-publication-return-20261206.md — taastamise põhjus, piirid ja kontroll.",
-    "docs/continuity/listing-currency-condition-applied-20261206.json — 9f6733a vastuvõtu lühitõend.",
+    "docs/continuity/HOSTED_PORTAL.md — üks käsk ja telefoni säilinud katse kontroll.",
+    "docs/architecture/listing-publication-recovery-20261206.md — põhjused, taastumine, keelud ja tõendipiirid.",
+    "docs/continuity/listing-publication-return-applied-20261206.json — be6a964 vastuvõtu lühitõend.",
     "Paketi kontrollaruanne ja selle uue jooksu raport; varasemad paigaldusjuhised on ajalugu."
   ],
   "boundaries": [
@@ -61,7 +63,7 @@
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
   "environment": [
-    "Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Lähtealus 9f6733a.",
+    "Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Lähtealus be6a964.",
     "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.",
     "Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta."
   ]

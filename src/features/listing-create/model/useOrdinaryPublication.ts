@@ -10,6 +10,7 @@ import { ACTIVE_IDENTITY_CHANGED_EVENT, ACTIVE_IDENTITY_CHANGING_EVENT, ACTIVE_I
   identityChangePending } from "../../v2-shell/model/identityEvents";
 import { OrdinaryPublicationSession, type JourneyJournal, type PublicationView } from "./ordinaryPublicationSession";
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
+import { publicationRecoveryDetail, type PublicationRecoveryDetail } from "../../../entities/listing/model/publicationRecovery";
 
 /** Only bounds the UI wait. A timed-out acceptance write may still finish remotely. */
 export async function awaitPublicationReadiness<T>(work: PromiseLike<T>): Promise<T> {
@@ -40,8 +41,11 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
   const [contextReady, setContextReady] = useState(false);
   const [, setContextVersion] = useState(0);
   const [contextError, setContextError] = useState<string | null>(null);
+  const [contextRecovery, setContextRecovery] = useState<PublicationRecoveryDetail | null>(null);
+  const [contextNotice, setContextNotice] = useState<string | null>(null);
   const [contextRequest, setContextRequest] = useState(0);
-  const contextFailure = useRef<(expected: PublicationActor) => void>(() => {});
+  const rejectedOwner = useRef<PublicationActor | null>(null);
+  const contextFailure = useRef<(expected: PublicationActor, detail?: PublicationRecoveryDetail) => void>(() => {});
   const enabled = v2IntegrationEnabled();
   const canAct = useCallback((expected: PublicationActor) => ready.current && sameActor(owner.current, expected)
     && !identityChangePending(userId), [userId]);
@@ -59,15 +63,21 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       // changed, so always repaint the wrapper that hides the previous actor.
       setContextVersion(value => value + 1);
     };
-    const reject = (expected: PublicationActor) => {
+    const reject = (expected: PublicationActor, detail?: PublicationRecoveryDetail) => {
       if (!alive || accountClosed || !sameActor(owner.current, expected)) return;
-      ++readVersion; suspend(); setContextError("identityUnavailable");
+      ++readVersion;
+      // Location-prefill refusals can happen before any publication exists.
+      rejectedOwner.current = null;
+      try { if (localStorage.getItem(journalKey(expected))) rejectedOwner.current = expected; } catch { /* No claim about unreadable storage. */ }
+      setContextNotice(null); suspend();
+      setContextRecovery(detail ?? {code: "context_refused", stage: "auth"});
+      setContextError("publicationContextUnavailable");
     };
     contextFailure.current = reject;
     const refresh = (hard = false) => {
       if (!alive || accountClosed) return;
       if (hard) suspend();
-      ready.current = false; setContextReady(false); setContextError(null);
+      ready.current = false; setContextReady(false); setContextError(null); setContextRecovery(null);
       const version = ++readVersion;
       if (identityChangePending(userId)) return;
       // Never re-enter Supabase from its synchronous auth callback.
@@ -76,6 +86,12 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
           const current = await awaitPublicationReadiness(getListingActivityActor());
           if (!alive || accountClosed || readVersion !== version || identityChangePending(userId)) return;
           if (current.userId !== userId) throw new Error("context_changed");
+          if (rejectedOwner.current?.userId !== userId) rejectedOwner.current = null;
+          if (rejectedOwner.current) {
+            if (sameActor(rejectedOwner.current, current)) {
+              setContextNotice(null); rejectedOwner.current = null;
+            } else setContextNotice("previousIdentityPublication");
+          }
           if (owner.current && !sameActor(owner.current, current)) suspend();
           const stableActor = sameActor(owner.current, current) ? owner.current! : Object.freeze({ ...current });
           owner.current = stableActor; setActor(stableActor);
@@ -90,6 +106,9 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
                 return navigator.locks.request(key, {ifAvailable: true}, lock => { if (!lock) throw new Error("busy_elsewhere"); return work(); });
               },
               request: (action, body, signal) => publicationJourneyRequest(stableActor, action, body, signal),
+              onContextRejected: detail => {
+                if (alive && epoch.current === generation && session.current === s) reject(stableActor, detail);
+              },
               putPart: putPublicationPart, uuid: () => crypto.randomUUID(), preparePhoto: prepareListingPhoto,
               digest: async bytes => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await bytes.arrayBuffer())), b => b.toString(16).padStart(2, "0")).join(""),
             });
@@ -102,9 +121,11 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
           }
           if (!alive || accountClosed || readVersion !== version || identityChangePending(userId)) return;
           ready.current = true; setContextReady(true);
-        } catch {
+        } catch (error) {
           if (!alive || accountClosed || readVersion !== version) return;
           suspend();
+          setContextRecovery(error instanceof Error && error.message === "publication_readiness_timeout"
+            ? {code: "auth_timeout", stage: "auth"} : publicationRecoveryDetail(error, "auth"));
           setContextError("identityUnavailable");
         }
       })(); });
@@ -118,7 +139,8 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
     };
     const auth = supabaseBrowserClient.auth.onAuthStateChange((event, next) => {
       if (event === "SIGNED_OUT" || (next && next.user.id !== userId)) {
-        accountClosed = true; ++readVersion; suspend(); callbacksRef.current.accountChanged?.(); setActor(null);
+        accountClosed = true; ++readVersion; rejectedOwner.current = null; setContextNotice(null);
+        suspend(); callbacksRef.current.accountChanged?.(); setActor(null);
       } else if (event === "SIGNED_IN") refresh(false);
     }).data.subscription;
     window.addEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, changing);
@@ -134,6 +156,6 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       window.removeEventListener("storage", storage); window.removeEventListener("focus", focus); auth.unsubscribe();
     };
   }, [enabled, userId, contextRequest]);
-  return {enabled, actor, view, contextReady, contextError, session, epoch, canAct, ownsForm, rejectContext,
+  return {enabled, actor, view, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext,
     retryContext: () => { if (contextError) setContextRequest(value => value + 1); }};
 }

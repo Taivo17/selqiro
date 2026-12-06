@@ -8,6 +8,7 @@ import { updateMyHorseOfferDraft } from "../../../entities/horse-offer/api/updat
 import { ListingCreateDrafts } from "../model/listingCreateDrafts";
 import { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import ListingCreateIdentityForm from "./ListingCreateIdentityForm";
+import PublicationRecoveryDetails from "./PublicationRecoveryDetails";
 
 function ContextState({ publication }: { publication: ReturnType<typeof useOrdinaryPublication> }) {
   const { language, t } = useV2Translation(listingCreateMessages);
@@ -17,6 +18,7 @@ function ContextState({ publication }: { publication: ReturnType<typeof useOrdin
     <p role="status" className="mt-3 text-sm">{publication.contextError ? translateListingCreateMessage(language, publication.contextError) : t("checkingIdentity")}</p>
     {publication.contextError ? <button type="button" className="mt-5 rounded-full bg-black px-5 py-3 font-bold text-white"
       onClick={publication.retryContext}>{t("checkIdentity")}</button> : null}
+    {publication.contextError ? <div className="mt-4"><PublicationRecoveryDetails detail={publication.contextRecovery} /></div> : null}
   </section>;
 }
 
@@ -33,6 +35,8 @@ export default function ListingCreateForm({ userId }: { userId: string }) {
   // change, hide the previous identity's values until the actor is verified.
   return <>
     {!visible ? <ContextState publication={publication} /> : null}
+    {visible && publication.contextNotice ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm">
+      {translateListingCreateMessage(language, publication.contextNotice)}</p> : null}
     <div hidden={!visible}>
       <ListingCreateIdentityForm key={`${actor.userId}:${actor.identityId}`} userId={userId}
         entry={drafts.forActor(actor)} publication={publication} />

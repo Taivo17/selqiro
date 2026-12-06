@@ -16,7 +16,7 @@ export function useOrdinaryListingCurrency(entry: ListingCreateDraftEntry,
   return (currency: string) => {
     if (!ordinary || !publication.canAct(entry.actor) || !publication.ownsForm(entry.actor)
       || publication.view.phase !== "editing") return;
-    const rejectedRequestKey = publication.session.current?.rejectedLocationRequestKey() ?? null;
+    const rejectedRequestKey = publication.session.current?.rejectedPreparationRequestKey() ?? null;
     if (entry.chooseOrdinaryCurrency(generation, currency, rejectedRequestKey)) rememberListingCurrency(entry.actor, currency);
   };
 }

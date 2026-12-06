@@ -3,11 +3,14 @@ import { isUploadUuid } from "../../../entities/listing/model/privatePublication
 import { bindFilePreparations, type PublicationFilePreparation } from "../../../entities/listing/model/publicationFilePreparation";
 import { parseOfferLocationCommand, type OfferLocationCommand } from "../../../entities/location/model/offerLocation";
 
+const preparationRejections = ["offer_location_expired", "publication_open_attempt_limit",
+  "publication_daily_attempt_limit", "publication_retained_bytes_limit"] as const;
+export type PublicationPreparationRejection = typeof preparationRejections[number];
 type LegacyJournal = PublicationImageJournal & {preparation?: readonly PublicationFilePreparation[]};
 type LocationJournal = Omit<LegacyJournal, "version"> & {
   version: 2;
   locationCommand: OfferLocationCommand;
-  prepareRejected?: "offer_location_expired";
+  prepareRejected?: PublicationPreparationRejection;
 };
 export type JourneyJournal = LegacyJournal | LocationJournal;
 
@@ -19,12 +22,17 @@ export function bindOrdinaryPublicationJournal(value: JourneyJournal | null): Jo
   if (value.version === 1) return {...value, ...preparation};
   const keys = ["version", "requestKey", "dispatched", "locationCommand", "preparation", "prepareRejected"];
   if (Object.keys(value).some(key => !keys.includes(key))
-    || (Object.hasOwn(value, "prepareRejected") && (value.prepareRejected !== "offer_location_expired" || value.dispatched.length)))
+    || (Object.hasOwn(value, "prepareRejected") && (!preparationRejections.includes(value.prepareRejected!) || value.dispatched.length)))
     throw new Error("journal_missing");
   return {...value, ...preparation, locationCommand: parseOfferLocationCommand(value.locationCommand)};
 }
 export function locationPreparationRejected(value: JourneyJournal | null): boolean {
   return value?.version === 2 && value.prepareRejected === "offer_location_expired";
+}
+/** Only explicit no-preparation replies can reopen editing. A later missing
+ * attempt or a failed read never supplies this durable rejection marker. */
+export function preparationRejected(value: JourneyJournal | null): boolean {
+  return value?.version === 2 && preparationRejections.includes(value.prepareRejected!);
 }
 /** Images retain their accepted v1 journal shape. Image dispatch updates are
  * merged into the original versioned journal by the owning publication session. */

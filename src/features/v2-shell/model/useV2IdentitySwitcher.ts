@@ -11,12 +11,14 @@ export { ACTIVE_IDENTITY_CHANGED_EVENT } from "./identityEvents";
 export type ActiveIdentityChangedDetail = { identity: IdentitySummary; changed: boolean };
 export type V2IdentitySwitcherState = {
   identities: IdentitySummary[]; activeIdentity: IdentitySummary | null; loading: boolean;
-  switchingIdentityId: string | null; error: string | null;
+  switchingIdentityId: string | null; error: string | null; errorKind: "load" | "switch" | null;
+  retryIdentityCheck: () => void;
   switchIdentity: (identityId: string) => Promise<SetActiveIdentityResult>;
 };
-type State = Omit<V2IdentitySwitcherState, "switchIdentity"> & { userId: string | null };
+type State = Omit<V2IdentitySwitcherState, "switchIdentity" | "retryIdentityCheck"> & { userId: string | null };
 const empty = (userId: string | null): State => ({ userId, identities: [], activeIdentity: null,
-  loading: Boolean(userId), switchingIdentityId: null, error: null });
+  loading: Boolean(userId), switchingIdentityId: null, error: null, errorKind: null });
+const IDENTITY_READ_TIMEOUT_MS = 15_000;
 
 /** Invalidate before identity changes; stale focus replies cannot overwrite the
  * new identity. Header and composer resolve the same stored active identity. */
@@ -24,25 +26,39 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
   const [state, setState] = useState<State>(() => empty(userId));
   const generation = useRef(0), live = useRef(false), owner = useRef(userId), busy = useRef<string | null>(null);
   const switchError = useRef<{ userId: string; message: string } | null>(null);
+  const reload = useRef<(() => void) | null>(null);
   useEffect(() => {
     live.current = true; owner.current = userId; busy.current = null;
     retireIdentityChangeForAccount(userId);
     if (switchError.current?.userId !== userId) switchError.current = null;
+    let cancelRead = () => {};
     const load = () => {
       if (busy.current || identityChangePending(userId)) return;
+      cancelRead();
       const version = ++generation.current;
-      setState({ ...empty(userId), error: switchError.current?.message ?? null });
+      setState({ ...empty(userId), error: switchError.current?.message ?? null,
+        errorKind: switchError.current ? "switch" : null });
       if (!userId) return;
-      void loadSwitcherIdentities(userId).then(result => {
-        if (live.current && version === generation.current && owner.current === userId && !identityChangePending(userId))
-          setState({ ...result, userId, loading: false, switchingIdentityId: null, error: switchError.current?.message ?? null });
-      }, () => {
-        if (live.current && version === generation.current && owner.current === userId)
-          setState({ ...empty(userId), loading: false, error: uiMessage("could_not_verify_the_identity_try_again") });
-      });
+      let settled = false;
+      const finish = (result?: Awaited<ReturnType<typeof loadSwitcherIdentities>>) => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        if (!live.current || version !== generation.current || owner.current !== userId || identityChangePending(userId)) return;
+        setState(result
+          ? { ...result, userId, loading: false, switchingIdentityId: null, error: switchError.current?.message ?? null,
+              errorKind: switchError.current ? "switch" : null }
+          : { ...empty(userId), loading: false, error: uiMessage("could_not_verify_the_identity_try_again"), errorKind: "load" });
+      };
+      // The loader may outlive this deadline. Its late reply cannot confirm an
+      // identity after the failed check, a newer read, or an account change.
+      const timer = setTimeout(() => finish(), IDENTITY_READ_TIMEOUT_MS);
+      cancelRead = () => { settled = true; clearTimeout(timer); };
+      void loadSwitcherIdentities(userId).then(result => finish(result), () => finish());
     };
+    reload.current = load;
     const changing = () => {
       if (!busy.current && identityChangePending(userId)) {
+        cancelRead();
         generation.current++;
         setState(empty(userId));
       }
@@ -56,6 +72,7 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
     window.addEventListener("focus", load); window.addEventListener("storage", storage);
     return () => {
       live.current = false;
+      cancelRead(); reload.current = null;
       // This counter intentionally retires all outstanding replies at cleanup.
       // eslint-disable-next-line react-hooks/exhaustive-deps
       generation.current++;
@@ -65,6 +82,10 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
       window.removeEventListener("focus", load); window.removeEventListener("storage", storage);
     };
   }, [userId]);
+
+  function retryIdentityCheck() {
+    if (live.current && owner.current === userId && state.userId === userId) reload.current?.();
+  }
 
   async function switchIdentity(identityId: string): Promise<SetActiveIdentityResult> {
     if (!userId || owner.current !== userId || state.userId !== userId || state.loading)
@@ -76,7 +97,7 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
     const version = ++generation.current;
     busy.current = target.id;
     switchError.current = null;
-    setState(current => ({ ...current, activeIdentity: null, switchingIdentityId: target.id, error: null }));
+    setState(current => ({ ...current, activeIdentity: null, switchingIdentityId: target.id, error: null, errorKind: null }));
     const change = beginIdentityChange(userId);
     try {
       const result = await setActiveIdentity({ identityId: target.id, expectedUserId: userId });
@@ -84,13 +105,13 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
         throw new Error(uiMessage("the_account_changed_during_this_action_check_the_active_identity"));
       setState(current => ({ ...current, activeIdentity: result.identity,
         identities: current.identities.map(item => item.id === target.id ? result.identity : item),
-        switchingIdentityId: null, error: null }));
+        switchingIdentityId: null, error: null, errorKind: null }));
       return result;
     } catch (error) {
       if (live.current && owner.current === userId && version === generation.current) {
         switchError.current = { userId, message: safeUiError(error, "could_not_switch_identity") };
         setState(current => ({ ...current, activeIdentity: null, switchingIdentityId: null,
-          error: switchError.current?.message ?? null }));
+          error: switchError.current?.message ?? null, errorKind: "switch" }));
       }
       throw error;
     } finally {
@@ -104,5 +125,6 @@ export function useV2IdentitySwitcher({ userId }: { userId: string | null; userE
   }
   const visible = state.userId === userId ? state : empty(userId);
   return { identities: visible.identities, activeIdentity: visible.activeIdentity, loading: visible.loading,
-    switchingIdentityId: visible.switchingIdentityId, error: visible.error, switchIdentity };
+    switchingIdentityId: visible.switchingIdentityId, error: visible.error, errorKind: visible.errorKind,
+    retryIdentityCheck, switchIdentity };
 }

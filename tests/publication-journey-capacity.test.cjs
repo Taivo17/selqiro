@@ -6,6 +6,7 @@ const USER='71000000-0000-0000-0000-000000000001',IDENTITY='72000000-0000-0000-0
 const root=path.resolve(__dirname,'..'),modelCache=new Map();
 const pureFiles=new Set([
   'src/entities/listing/model/publicationCapacity.ts','src/entities/listing/model/photoPerformance.ts',
+  'src/entities/listing/model/publicationRecovery.ts',
   'src/entities/listing/model/listingOfferLocationCommand.ts','src/entities/listing/model/privatePublicationUpload.ts',
   'src/entities/listing/model/listingPriceInput.ts','src/entities/location/model/offerLocation.ts',
   'src/entities/location/model/location.ts','src/entities/location/model/countries.ts',
@@ -35,6 +36,7 @@ function client(response){
       ({data:{session:{user:{id:USER},access_token:'synthetic-session'}},error:null})}}},
     '../../../shared/config/v2Integration':{v2IntegrationEnabled:()=>true},
     '../model/publicationCapacity':capacity,
+    '../model/publicationRecovery':loadModel('publicationRecovery'),
     '../model/photoPerformance':timing,
     '../model/listingOfferLocationCommand':locationCommand,
     './privateUploadHttp':{privateUploadHttp:async(fetcher,url,init,options)=>{
@@ -43,7 +45,7 @@ function client(response){
   };
   vm.runInNewContext(build(path.resolve(__dirname,'../src/entities/listing/api/publicationJourneyClient.ts')),
     {module:api,exports:api.exports,require:name=>{assert.ok(Object.hasOwn(dependencies,name),name);return dependencies[name];},
-      window:{location:{origin:'https://selqiro.example'}},fetch:()=>{throw Error('Live fetch forbidden');},Error},
+      window:{location:{origin:'https://selqiro.example'}},fetch:()=>{throw Error('Live fetch forbidden');},Error,setTimeout,clearTimeout},
     {timeout:1000});
   return {calls,request:()=>api.exports.publicationJourneyRequest({userId:USER,identityId:IDENTITY},
     'owner-images-add-prepare',{synthetic:true},new AbortController().signal)};

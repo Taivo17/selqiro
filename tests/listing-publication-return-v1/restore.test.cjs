@@ -126,7 +126,7 @@ test('a brief lock collision is retried once before reading; persistent lock own
 });
 test('missing browser locks fail without retrying or bypassing the journal lock', async () => {
   const f = fixture(), s = f.open(); f.lock = async () => {throw Error('lock_unavailable');};
-  await s.inspect({automatic: true}); assert.equal(s.view.message, 'busyElsewhere');
+  await s.inspect({automatic: true}); assert.equal(s.view.message, 'publicationLockUnavailable');
   assert.equal(f.locks, 1); readsOnly(f, 0);
 });
 test('the entire restore has one eight-second budget and a late reply cannot confirm it', async t => {

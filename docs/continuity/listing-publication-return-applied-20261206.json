@@ -1,0 +1,19 @@
+{
+  "format": "selqiro-publication-return-applied-20261206-v1",
+  "base_commit": "be6a964ef81477993c3270c8572de2186ef78481",
+  "base_tree": "d68602cae2fdb8f6f114aee326f6b118d3fadcc2",
+  "source_count": 2914,
+  "report_file": "selqiro-avaldamise-tulemuse-parandus-20261206-raport-20261206-101135Z-dd1adf4cfde6.json",
+  "report_sha256": "4da2283ec6a26084b049cad1c9bc11f2bdb8df063f1aa913dfcc74cb4bd5ab96",
+  "report_bytes": 979517,
+  "review_sha256": "413af76a3e1941314dd75731f61787c54109b1def19b08287e46d3d60f077a7d",
+  "inventory_sha256": "e97261e65d7458b52b8eeb116ef7710d111f15d4d34496cb5f41fb2f0b90c526",
+  "test_count": 100,
+  "build_passed": true,
+  "commit_push_verified": true,
+  "database_operations": 0,
+  "storage_operations": 0,
+  "vercel_evidence": "User-provided screenshot: matching be6a964 Ready / Production",
+  "user_observation": "Automatic status check starts. Desktop publication appeared publicly despite confirmation/identity-read failure. Phone Garaaz attempt remains unresolved and absent from public and My Area lists. Original failing response is not available.",
+  "boundary": "Installation accepted. New phone recovery is not accepted or claimed solved by this record."
+}

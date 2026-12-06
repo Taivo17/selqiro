@@ -15,6 +15,7 @@ import { captureListingOfferLocation } from "../../../entities/listing/model/lis
 import type { ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 import { listingTransactionKindLabel, listingRentalPeriodLabel } from "../../../entities/listing/model/listingOfferTermsMessages";
 import { ordinaryListingPriceSummary } from "../model/ordinaryListingPriceSummary";
+import PublicationRecoveryDetails from "./PublicationRecoveryDetails";
 
 type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: OrdinaryListingFieldState;
   title: string; description: string; files: readonly File[]; onNew: (requestKey: string) => void;
@@ -62,6 +63,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
   }, [c.actor, c.enabled, c.epoch, onSubmittingChange, policyReload]);
   if (!c.enabled) return null;
   const busy = c.view.phase === "busy" || accepting;
+  const readingResult = c.view.message === "checkingSavedPublication" || c.view.message === "checkingPublication";
   const needsAcceptance = policies?.some(p => !p.accepted) ?? true;
   const ready = !!c.actor && c.contextReady && c.canAct(c.actor) && policyState === "ready" && !!policies?.some(p => p.policyKey === "marketplace-general") && (!needsAcceptance || checked);
   const submit = async (resume: boolean) => {
@@ -206,7 +208,8 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         onChange={e => setChecked(e.target.checked)} className="mt-1" />{t("acceptTerms")}</label> : null}
     </div> : null}
     <p role="status" aria-live="polite" className="text-sm">{translateListingCreateMessage(language, c.contextError || transientMessage || c.view.message, c.contextError || transientMessage ? undefined : c.view.messageParams)}</p>
-    {busy && !terminal && c.view.message !== "checkingSavedPublication" ? <p className="text-sm text-neutral-600">{t("keepPublicationPageOpen")}</p> : null}
+    {busy && !terminal && !readingResult ? <p className="text-sm text-neutral-600">{t("keepPublicationPageOpen")}</p> : null}
+    {!terminal && !busy ? <PublicationRecoveryDetails detail={c.contextRecovery ?? c.view.recovery} /> : null}
     {!terminal && c.contextError ? <button type="button" disabled={busy}
       className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
       onClick={c.retryContext}>{t("checkIdentity")}</button> : null}
@@ -224,7 +227,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         {busy ? t("checkingPublication") : t("checkPublicationResult")}
       </button> : c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => { void submit(c.view.phase !== "editing"); }}
         className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
-        {busy ? t(c.view.message === "checkingSavedPublication" ? "checkingPublication" : "publicationInProgress") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
+        {busy ? t(readingResult ? "checkingPublication" : "publicationInProgress") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
       </button> : null}
       {c.view.phase !== "editing" ? <button type="button" disabled={busy || !c.contextReady} className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
         onClick={() => { if (c.actor && c.canAct(c.actor)) setCancelOpen(true); }}>{t("cancelPublication")}</button> : null}
