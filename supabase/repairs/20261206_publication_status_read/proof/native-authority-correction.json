@@ -1,0 +1,71 @@
+{
+  "format": "selqiro-status-native-authority-correction-v1",
+  "passed": true,
+  "reason": "The older minimal cleanup fixture omitted retained helper ACL closures and grants; source-authoritative ACLs restored in test setup before constructing installer contracts.",
+  "authority_sql_sha256": "106110afc2b7eec5c1a605f2bee8a66aa0d7efad40f1e0888bcd5528365ef3ed",
+  "module_sha256": {
+    "01_receipt.sql": "c4643ef4d134aff997f4eb638ddd55c543d223253b9fd68fca44367b9affc0a4",
+    "02_status_actor.sql": "fd6a3a096ce9651ae3a17ab4afde5ba6d3926e4b4b4a5e7ef289d092dcfa5ed3"
+  },
+  "commands": [
+    {
+      "label": "initdb",
+      "exit_code": 0,
+      "sql_sha256": null,
+      "stdout_sha256": "17322cd21b6ccc3bd8618261daa82d7d3f5f16ffe5fa5656dc6d36575088ab90",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "setup",
+      "exit_code": 0,
+      "sql_sha256": "ad2d5f500a7215aa6bb243a337fa8809ab57bf80d68340f26a80a7eb0fce3b1b",
+      "stdout_sha256": "4eab2e85c828286437271b39b71f8af29990b605cdc314f7188770b3645f4c89",
+      "stderr_sha256": "8a0aa066784446a8464fbf212b33503838ee7c351e66086dadf88fe032dbaf88"
+    },
+    {
+      "label": "catalog-before",
+      "exit_code": 0,
+      "sql_sha256": "8944c87e90f25b20bde650dbe164254200a3351e6e92ae3d49c5626dbf738e14",
+      "stdout_sha256": "3b972f001c708357c8aa2712e8658d823b0847d20422be59685d20dd659376b9",
+      "stderr_sha256": "e5267a713f9a3022d8791ba73a3f8f16649ce7fd4ae01df9b4cef6387fb8055a"
+    },
+    {
+      "label": "install-reviewed-target",
+      "exit_code": 0,
+      "sql_sha256": "074db7773d702f134321fe5085dd04b8d809d46095dc1da1d8102b3d655e1923",
+      "stdout_sha256": "ba7fbb62cf6d7536b2915ae09dcfb7b1ff8a8668c6efa6266152310d340b3278",
+      "stderr_sha256": "1cacd50460c03b80da190c3e946b397ad50077a8b1a47737153a466eec96d63e"
+    },
+    {
+      "label": "catalog-after",
+      "exit_code": 0,
+      "sql_sha256": "8944c87e90f25b20bde650dbe164254200a3351e6e92ae3d49c5626dbf738e14",
+      "stdout_sha256": "17e96bde05e008001b152302f01c718dc0cc41fb3450ba12d021394150bf2923",
+      "stderr_sha256": "fa7465693eafb3b79c467a5d6504ffc68e35814498aaa775134d5c0f8c8de90b"
+    },
+    {
+      "label": "narrow-authenticated-gate",
+      "exit_code": 0,
+      "sql_sha256": "4d56895c9bd178ee3c1f70515964cf908954df6a75d1ebec5fbe65a44cce3ea5",
+      "stdout_sha256": "689f2243bb97cbd6b8a479de797039f25a490bf2da53f2f1e22b03587a6a44d6",
+      "stderr_sha256": "3eaba1bbd19220e2c3be2f562101f95608673624e762a8cdb028e8a3433b046f"
+    }
+  ],
+  "run_directory": "/workspace/scratch/dee8da1ae40a/work-20261206/publication-status-resolution/native-authority-correction/authority-b3cixp1f",
+  "behavior_suite_repeated": false,
+  "native_api_gates": "Authenticated wrapper reaches owner-only helper; anon/authenticated/service-role direct helper calls denied.",
+  "production_access": false,
+  "credential_reads": 0,
+  "external_network_requests": 0,
+  "server_or_socket_started": false,
+  "authority_sources": [
+    "supabase/releases/listing-publication-hosted-preview-v1/release.sql generated close and contact grants",
+    "supabase/releases/listing-publication-hosted-preview-v1/60_preview_authority.sql",
+    "supabase/repairs/20261108_horse_publication/05_authority.sql",
+    "supabase/repairs/20261108_service_publication/08_authority.sql"
+  ],
+  "superseded_minimal_fixture_catalog_sha256": "931fd5912edcd4ff4e70c43e613ec9195d865dfefb55f04bb2e2ae9dec998561",
+  "corrected_native_catalog_sha256": "749a5e4921ec9c78e24434c26637579ea7fa6c086710a8da4c12383cd13fb565",
+  "product_source_changed": false,
+  "retained_dependency_bodies_unchanged": true
+}

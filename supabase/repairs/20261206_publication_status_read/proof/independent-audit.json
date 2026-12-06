@@ -1,0 +1,66 @@
+{
+  "contract_sha256": "f24620036c4f16a2dcd694b2ec0532e58bb9a18d64fbb469cb7391d674185043",
+  "corrected_native_catalog_sha256": "749a5e4921ec9c78e24434c26637579ea7fa6c086710a8da4c12383cd13fb565",
+  "credential_reads": 0,
+  "format": "selqiro-publication-status-read-independent-audit-v1",
+  "independently_executed_installer_report_sha256": "aead9c48726ac75cb262a309646f6a8045be91a4ac5b94defc6f281f42769f1e",
+  "initial_fixture_authority_evidence": {
+    "initial_contract_sha256": "c01ffda2905e6b71061f1d14f36f114830f0045fbc8d872df59db018668614a0",
+    "initial_installer_gates": 17,
+    "initial_native_catalog_sha256": "931fd5912edcd4ff4e70c43e613ec9195d865dfefb55f04bb2e2ae9dec998561",
+    "preserved_relative_to_workspace": "work-20261206/publication-status-resolution/installer-proof/initial-authority-fixture",
+    "superseded_for_authority": true
+  },
+  "installer_gates_passed": 17,
+  "installer_native_network_requests": 0,
+  "limits": [
+    "Two-session concurrency execution was blocked by the environment: private Unix socket bind returned Operation not permitted. No TCP fallback, permission escalation, or production run was attempted.",
+    "FOR SHARE conflict and post-wait READ COMMITTED reasoning rely on PostgreSQL17 documented semantics and exact source comparison, not a passed simultaneous-session experiment.",
+    "Neither the baseline canonical actor helper nor the new status helper adds a separate account_lifecycle/auth.users availability fence. Existing server Auth and hosted readiness checks are retained; this patch does not claim an expanded account-lifecycle contract.",
+    "The native performance fixture is synthetic. It does not identify the exact phone request or prove production latency.",
+    "Single-user PostgreSQL disables DDL event triggers. Postflight rollback was tested by a disposable-only built-in hash-observation wrapper for the exact new receipt body; installer bytes were unchanged and the built-in was restored before success/no-op gates.",
+    "The 84 behavior checks preceded the metadata-only correction of six retained dependency ACLs; product function bodies were unchanged. A fresh corrected catalog, narrow authenticated-wrapper/direct-helper denial checks and the full 17 installer gates were then run. This distinction is explicit in native-authority-correction.json."
+  ],
+  "native_authority_correction_sha256": "3d7d7754273e7c1e6ccf23f519cbf1a93871e37ea80eb5b1f0da8d3807d86936",
+  "official_documentation": [
+    "https://www.postgresql.org/docs/17/explicit-locking.html#LOCKING-ROWS",
+    "https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED"
+  ],
+  "pre_generation_corrections": [
+    "Normalized comma-space formatting in native signatures to the fixed regprocedure signature representation; no SQL or native behavior was changed.",
+    "Exact source/body validation rejected an outdated Nov8 source reference for multipart_object_fully_deleted. The native fixture already used the correct Dec4 terminal version; source pins were corrected and its three existing nested proof helpers were included from the already captured full catalog. No product SQL or native rerun was needed.",
+    "Independent review found six retained helper ACL omissions in the older minimal fixture. Product SQL was unchanged; exact release grants/revokes were restored in fixture setup, a fresh native catalog and narrow authenticated/helper-denial checks were captured, and all 17 installer gates were repeated against the corrected catalog. The initial 17-gate run and initial contract are preserved outside the final repository under installer-proof/initial-authority-fixture."
+  ],
+  "production_calls": 0,
+  "retained_authority_audit_sha256": "e97bb326fc2389596055408c9ebeed4fb37cc936e4ae82abd9c4e320486c198a",
+  "review_findings": [
+    "New private invoker helper preserves JWT/expected-user, READ COMMITTED, hosted preview, profile, active identity, active membership and identity-access checks; only the profile row lock becomes FOR SHARE.",
+    "Read/write and revocation fences remain per PostgreSQL17 documented row-lock conflicts; exact source lock order is unchanged. Known status wrappers do not introduce a subsequent write upgrade; canonical write helpers remain unchanged.",
+    "Existing journey ACL remains authenticated plus postgres; existing receipt ACL remains postgres plus the final writer; new helper grants only postgres. No API/private-schema privilege is added.",
+    "Receipt is scoped to the exact managed family including unattached children, uses the retained completed-source, ordinary/horse/service retired-WEB and Dec4 terminal proof branches, and preserves receipt schema and truthful remaining-file semantics.",
+    "Installer preserves existing function OIDs and exact metadata/ACL, recognizes only complete baseline or complete target, rejects partial/overload/dependency/API-grant drift, and verifies the target again after COMMIT.",
+    "Native single-user installer used a separate bootstrap role, then the hosted-style postgres NOSUPERUSER role. Rejected calls and read-only verification did not mutate fixture tables, roles or role settings.",
+    "All 24 baseline functions (two replacements plus 22 dependencies) independently match accepted source bodies, declaration language/security/volatility/configuration, postgres owner and exact later authority grant/revoke sources. The generator rejects a native fixture ACL that differs from this separate source-derived map. The original quoted baseline migration is pinned for current_user_has_identity_access.",
+    "A source scan found no later ALTER FUNCTION owner/configuration change for the 24 pinned names except the baseline explicit identity-helper OWNER postgres. Source default-function grants are public-schema only; no accepted global/private default grant to final/contact/price writer applies to the new helper. Any unexpected live custom extra ACL still fails exact postflight and rolls back."
+  ],
+  "review_result": "accepted_with_explicit_concurrency_evidence_limit",
+  "reviewed_native_behavior_checks": 84,
+  "reviewed_native_behavior_report_sha256": "13203b9ecea174a21c25ec00ed8dee4d6f33afca8a98737108d68426e5e16d3a",
+  "source_commit": "752e7dd7622df7712ab04b9644cde4b3d02bea1d",
+  "source_diff_proof_sha256": "3673a37cddd03e5c957d3203d5f843d3695b968fcbe3748dd8de3c8df63d0193",
+  "source_tree": "cadb16f2883abf49674027f2ba0cae0e0fc98bb1",
+  "sql_scope": {
+    "canonical_write_gate_changed": false,
+    "data_rows_changed": false,
+    "existing_replacements": 2,
+    "new_private_helpers": 1,
+    "retained_dependencies": 22,
+    "schema_or_role_changes": false
+  },
+  "sql_sha256": {
+    "01_status.sql": "074db7773d702f134321fe5085dd04b8d809d46095dc1da1d8102b3d655e1923",
+    "apply.sql": "cbc1ba9b3d283cd614ccb200a52f95fa61e8a0285fe257d22e9e70a3fae27fa6",
+    "catalog.sql": "5a79305d7a30e32d1da61b8242515968dc520433a708e5de1b2000bb6c39ef12",
+    "verify.sql": "dd04347ffe46fa258f4f3bd6b1daa9cae8276a6f570d01e73ecc3fae29d46752"
+  }
+}

@@ -7,14 +7,21 @@ export async function readOrdinaryPublicationResult<T>(
   const controller = new AbortController();
   let rejectDeadline: (error: Error) => void = () => {};
   const deadline = new Promise<never>((_, reject) => { rejectDeadline = reject; });
-  const abort = () => { controller.abort(); rejectDeadline(new Error("context_changed")); };
+  const abort = () => { rejectDeadline(new Error("context_changed")); controller.abort(); };
   signal.addEventListener("abort", abort, {once: true});
   const timer = setTimeout(() => {
-    controller.abort(); rejectDeadline(new Error("outcome_unknown"));
-  }, 8000);
+    rejectDeadline(new PublicationRecoveryError("outcome_unknown", {
+      code: "status_timeout", stage: "status", statusReport: publicationStatusTransportFailure("read_deadline"),
+    })); controller.abort();
+  }, PUBLICATION_STATUS_READ_BUDGET.totalMs);
   try {
+    if (signal.aborted) abort();
     return await Promise.race([read(controller.signal), deadline]);
   } finally {
     clearTimeout(timer); signal.removeEventListener("abort", abort); controller.abort();
   }
 }
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
+import { PublicationRecoveryError } from "../../../entities/listing/model/publicationRecovery";
+import { publicationStatusTransportFailure } from "../../../entities/listing/model/publicationStatusFailure";
+

@@ -1,30 +1,33 @@
-# Selqiro — avaldamise järelteate ja ooteaja parandus
+# Selqiro — avaldamise seisu lugemise parandus
 
-**86be11f** paigaldus on vastu võetud: tegelik SQL-järelkontroll, commit/push ja sama commit’i Ready / Production. Garaaz kontol õnnestus kaks järjestikust kümne fotoga avaldamist. Varasema SQL-paranduse käsku enam ei korrata.
+**752e7dd** tegelik paigaldusraport ja sama commit’i **Ready / Production** on vastu võetud. Viimane logilugemine õnnestus. Praegune töö parandab olukorda, kus Garaaz konto uue kuulutuse avamisel jääb ette varasema avaldamise „Kontrolli tulemust”.
 
 ## Üks uus käsk
 
-Laadi alla ja paki Downloads-kausta lahti **selqiro-kuulutuse-avaldamise-parandus-20261206.zip**. Käivita Maci terminalis:
+Laadi alla ja paki Downloads-kausta lahti **selqiro-avaldamise-seisu-parandus-20261206.zip**. Käivita Maci terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-kuulutuse-avaldamise-parandus-20261206/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-avaldamise-seisu-parandus-20261206/uuenda.py" --publish
 ```
 
-Pakett säilitab varem kinnitatud avaldamistulemuse, kuvab varasema keeldumise mustandi taastamise teatena, parandab automaatset lugemiskordust ja valmistab pilte kohapeal ette juba valimisel. Kinnitatud avaldamise vastus ei oota enam teist koristusringi. Fotod saadetakse serverisse alles Avalda vajutamisel.
+See pakett sisaldab rakenduse ja andmebaasi seisu lugemise parandust. Käivitaja kontrollib kõigepealt täpset 752e7dd lähtealust, indeksit, main-haru, origin’i ja olemasolevaid sõltuvusi. Seejärel paigaldab ta üle vaadatud failid, käivitab sihitud katsed ja tööüleandmise kontrolli ning teeb ühe värske tootmisbuild’i. Pärast nende õnnestumist rakendab ta ühe kontrollitud SQL-tehingu, kontrollib selle tulemust ning teeb commit’i ja tavalise push’i.
 
-Käivitaja kontrollib täpset 86be11f lähtealust, indeksit, main-haru ja origin/main seisu. Ta paigaldab ainult üle vaadatud failid, käivitab seotud sihitud katsed, kontrollib tööüleandmist ning teeb värske tootmisbuild’i. Pärast uusi täielikke lähte- ja indeksikontrolle loob ta ühe commit’i ja teeb tavalise fast-forward push’i. See pakett ei käivita SQL-i ega andmebaasiühenduse lugejat.
+SQL-tehing muudab kahe olemasoleva funktsiooni seisu lugemise teostust ning lisab ühe privaatse abifunktsiooni. Kuulutuste andmeid, kontosid, pilte, kvoote ja brauseri mustandeid ei kirjutata selle tehinguga ümber. Olemasolevat ühendust kasutatakse edasi; uut sisselogimist ega teenuse seadistamist ei ole selle sammu jaoks ette nähtud.
 
-Saada terminali **SAADA SEE FAIL** real näidatud JSON-raport. Seejärel kontrollime sama uue commit’i Ready / Production seisu. Raport ja Verceli seis ei asenda telefoni kasutustee kontrolli.
+Saada terminali **SAADA SEE FAIL** real näidatud JSON-raport. See kinnitab tegeliku SQL-tulemuse, testid, build’i ning loodud commit’i ja push’i. Seejärel tuleb kontrollida just selle uue commit’i **Ready / Production** seisu.
 
 ## Kui käsk peatub
 
-Saada sama jooksu raport või raporti puudumisel STOP-rida. Ära korda käsku ega kustuta selle päevikuid. Vanad kuulutused, fotod ja brauseri mustand jäävad alles.
+Saada sama jooksu raport või raporti puudumisel STOP-rida. Uut SQL-katset automaatselt ei tehta. Kui päringu vastus jääb teadmata, saab sama paketi eraldi `--verify-only` tee lugeda ainult ette määratud andmebaasifunktsioonide seisu. See ei muuda lähtekoodi, ei tee build’i ega commit/push’i. Selle käsu vajadus otsustatakse raporti järgi; seda ei ole vaja tavapärase paigalduse järel käivitada.
 
-## Telefoni kontroll pärast juurutust
+## Esimene telefoni kontroll pärast juurutust
 
-1. Ava samas Chrome’is Garaaz konto kuulutuse lisamine. Vana juba kinnitatud tulemus peab avanema automaatselt. Esimesel korral võib vana päeviku lugemine veel vajalik olla; kinnitatud tulemuse juures piisab Lisa järgmine vajutamisest.
-2. Täida üks uus kümne fotoga mustand. Oota mustandi salvestamise teadet, laadi leht uuesti ning kontrolli, et väljad ja fotod taastuvad.
-3. Vajuta Avalda üks kord. Pane tähele klõpsust esimese saatmisteateni ja lõpliku kinnituseni kuluvat aega. Kontrolli avalikus vaates kõiki kümmet fotot.
-4. Mine avalikule lehele ja seejärel Minu ala kaudu tagasi lisama. Varem kinnitatud tulemus ei tohi muutuda Kontrolli tulemust veaks; Lisa järgmine avab puhta vormi eeltäidetud asukoha ja senise valuutamäluga.
+1. Ava samas Chrome’is Garaaz konto kuulutuse lisamine.
+2. Oota automaatse kontrolli vastus ära. Kui eelmine avaldamine on kinnitatud, peab avanema selle kinnitus koos nupuga **Lisa järgmine kuulutus**.
+3. Vajuta **Lisa järgmine kuulutus** ja kontrolli, et saad uue kuulutuse vormi avada.
 
-Kui tekib tõrge, piisab selle vaatest või kopeeritud tõrkeinfost. Ära eemalda selleks kuulutust ega puhasta brauseri andmeid. Uue paranduse tegelikku kiirusevõitu ei ole enne seda katset mõõdetud. Teenuste ja töö voogude ühtlustamine jätkub pärast tavakuulutuse kinnitamist.
+Selle ummiku kontrollimiseks ei ole vaja uut kuulutust avaldada ega kümmet fotot uuesti lisada. Kui tõrge jääb alles, saada selle vaade või kopeeritud tõrkeinfo. Mustandit ega brauseri andmeid selleks ei kustutata.
+
+Järgmise tavapärase kasutuse käigus kontrollitakse mustandi taastumist, piltide saatmist ja avaldamise kinnitust. Teenuste ning töö voogude ühtlustamine järgneb tavakuulutuse vastuvõtule. Uus pakett ei ole enne tegelikku paigaldusraportit ja telefoni järelkontrolli tootmises kinnitatud parandus.
+
+Põhjused, kontrollid ja nende piirid on kirjas failis `docs/architecture/publication-status-read-20261206.md`.

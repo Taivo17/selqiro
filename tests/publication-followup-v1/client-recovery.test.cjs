@@ -184,28 +184,46 @@ test('old capacity refusal restores a draft notice, while a new refusal remains 
   assert.deepEqual(actions(f), ['prepare-with-terms', 'prepare-with-terms']);
 });
 
-test('a timed-out first read releases its lock and receives one fresh bounded read opportunity', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']}); const f = fixture(); f.journal = f.pending(); let reads = 0;
-  f.reply = async (action, _body, signal) => {
-    assert.equal(action, 'status');
-    if (++reads === 1) return new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(Error('outcome_unknown')), {once: true}));
-    return f.journey();
-  };
+test('a valid status reply beyond eight seconds is retained without a second request', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']}); const f = fixture(); f.journal = f.pending(); const pending = deferred();
+  f.reply = async action => {assert.equal(action, 'status'); return pending.promise;};
   const s = f.open(), work = s.inspect({automatic: true}); await flush();
-  t.mock.timers.tick(8000); await flush(); assert.equal(f.calls[0].signal.aborted, true);
-  assert.equal(s.view.phase, 'busy'); t.mock.timers.tick(250); await work;
-  assert.equal(s.view.phase, 'published'); assert.deepEqual(actions(f), ['status', 'status']);
-  assert.notEqual(f.calls[0].signal, f.calls[1].signal); assert.equal(f.writes.length, 1);
+  t.mock.timers.tick(8000); await flush(); assert.equal(f.calls[0].signal.aborted, false); assert.equal(s.view.phase, 'busy');
+  t.mock.timers.tick(8000); pending.resolve(f.journey()); await work;
+  assert.equal(s.view.phase, 'published'); assert.deepEqual(actions(f), ['status']); assert.equal(f.writes.length, 1);
+  assert.deepEqual(f.journal.terminal, f.terminal());
 });
 
-test('both stalled reads stop at a finite bound and online eligibility never authorizes a write', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']}); const f = fixture(); f.journal = f.pending();
+test('one stalled read stops at the full budget and preserves its journal without immediate retry', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']}); const f = fixture(); f.journal = f.pending(); const original = copy(f.journal);
   f.reply = async (_action, _body, signal) => new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(Error('outcome_unknown')), {once: true}));
-  const s = f.open(), work = s.inspect({automatic: true}); await flush(); t.mock.timers.tick(8000); await flush();
-  t.mock.timers.tick(250); await flush(); t.mock.timers.tick(8000); await work;
-  assert.equal(s.view.phase, 'unknown'); assert.equal(s.canAutomaticallyInspect(), true);
-  assert.equal(f.journal.terminal, undefined); assert.equal(f.writes.length, 0); assert.equal(f.clears, 0);
-  t.mock.timers.tick(100000); await flush(); assert.deepEqual(actions(f), ['status', 'status']);
+  const s = f.open(), work = s.inspect({automatic: true}); await flush();
+  t.mock.timers.tick(54999); await flush(); assert.equal(s.view.phase, 'busy'); assert.equal(f.calls[0].signal.aborted, false);
+  t.mock.timers.tick(1); await work;
+  assert.equal(s.view.phase, 'unknown'); assert.equal(s.view.recovery.code, 'status_timeout');
+  assert.equal(s.view.recovery.statusReport.code, 'read_deadline'); assert.equal(s.canAutomaticallyInspect(), false);
+  assert.deepEqual(f.journal, original); assert.equal(f.writes.length, 0); assert.equal(f.clears, 0);
+  t.mock.timers.tick(250); await s.inspect({automatic: true}); assert.deepEqual(actions(f), ['status']);
+  t.mock.timers.tick(9749); assert.equal(s.canAutomaticallyInspect(), false);
+  t.mock.timers.tick(1); assert.equal(s.canAutomaticallyInspect(), true);
+  t.mock.timers.tick(100000); await flush(); assert.deepEqual(actions(f), ['status']);
+});
+
+test('manual inspection may recover during the automatic cooldown without changing the saved attempt', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']}); const f = fixture(); f.journal = f.pending();
+  f.reply = async () => {throw new PublicationRecoveryError('outcome_unknown', {code: 'service_unavailable', stage: 'status', httpStatus: 503});};
+  const s = f.open(); await s.inspect({automatic: true}); assert.equal(s.canAutomaticallyInspect(), false);
+  f.reply = null; await s.inspect(); assert.equal(s.view.phase, 'published');
+  assert.deepEqual(actions(f), ['status', 'status']); assert.equal(f.journal.requestKey, request);
+});
+
+test('automatic cooldown belongs only to its exact attempt and never blocks another request key', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']}); const f = fixture(); f.journal = f.pending();
+  f.reply = async () => {throw Error('outcome_unknown');}; const s = f.open(); await s.inspect({automatic: true});
+  assert.equal(s.canAutomaticallyInspect(), false); const next = uuid(31); f.journal = {...f.pending(), requestKey: next};
+  assert.equal(s.canAutomaticallyInspect(), true); f.reply = null; await s.inspect({automatic: true});
+  assert.equal(s.view.phase, 'published'); assert.equal(s.view.receipt.request_key, next);
+  assert.deepEqual(f.calls.map(call => call.body.requestKey), [request, next]);
 });
 
 test('auth refusal and invalid status do not receive automatic read retries', async () => {
@@ -218,7 +236,7 @@ test('auth refusal and invalid status do not receive automatic read retries', as
   }
 });
 
-test('invalidation during the retry gap prevents the second read and any terminal cache write', async t => {
+test('invalidation after an unresolved read prevents any later automatic request or terminal cache write', async t => {
   t.mock.timers.enable({apis: ['setTimeout']}); const f = fixture(); f.journal = f.pending();
   f.reply = async () => {throw Error('outcome_unknown');}; const s = f.open(), work = s.inspect({automatic: true}); await flush();
   const before = s.view; s.invalidate(); await work; t.mock.timers.tick(10000); await flush();

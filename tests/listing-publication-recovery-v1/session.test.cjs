@@ -180,13 +180,13 @@ for (const state of ['open', 'published', 'deleted']) test(`inconsistent ${state
   assert.equal(s.view.snapshot, null); assert.equal(s.view.receipt, null); assert.equal(await s.reset(), null);
   assert.deepEqual(actions(f), ['status']); unchanged(f, saved);
 });
-test('manual inspection has one eight-second read budget, releases the lock, and ignores a late receipt', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
+test('manual inspection has one complete status budget, releases the lock, and ignores a late receipt', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']});
   const f = fixture(), saved = copy(f.journal), pending = deferred(), s = f.open();
   f.reply = async action => {if (action === 'status') return pending.promise;};
   const work = s.inspect(); await flush(); assert.equal(f.lockHeld, true);
   assert.equal(s.view.message, 'checkingPublication'); assert.equal(s.inspect(), work);
-  t.mock.timers.tick(8000); await work;
+  t.mock.timers.tick(55000); await work;
   assert.equal(f.lockHeld, false); assert.equal(f.requests[0].signal.aborted, true);
   assert.equal(s.view.phase, 'unknown'); assert.equal(s.view.recovery.stage, 'status');
   const view = s.view; pending.resolve(f.journey()); await flush(); assert.equal(s.view, view);
@@ -201,12 +201,14 @@ for (const [code, message] of [
   await s.inspect({automatic: true}); assert.equal(s.view.phase, 'unknown'); assert.equal(s.view.message, message);
   assert.deepEqual(actions(f), ['status']); unchanged(f, saved);
 });
-test('a transient network read still has one bounded retry and clears diagnostic metadata after confirmation', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
+test('a transient network read waits for another user check and clears metadata after confirmation', async t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']});
   const f = fixture(), saved = copy(f.journal), s = f.open(); let reads = 0;
   f.reply = async () => {if (++reads === 1) throw new PublicationRecoveryError('outcome_unknown', {code: 'network_failure', stage: 'status'}); return f.journey();};
-  const work = s.inspect({automatic: true}); await flush();
-  assert.equal(s.view.phase, 'busy'); t.mock.timers.tick(250); await work;
+  await s.inspect({automatic: true});
+  assert.equal(s.view.phase, 'unknown'); assert.equal(s.view.recovery.code, 'network_failure');
+  t.mock.timers.tick(250); await flush(); assert.deepEqual(actions(f), ['status']); unchanged(f, saved);
+  await s.inspect();
   assert.equal(s.view.phase, 'published'); assert.equal(s.view.recovery, undefined);
   assert.deepEqual(actions(f), ['status', 'status']); confirmed(f, saved, f.receipt());
 });

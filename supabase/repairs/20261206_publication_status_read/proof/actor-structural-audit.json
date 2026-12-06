@@ -1,0 +1,27 @@
+{
+  "format": "selqiro-status-actor-structural-audit-v1",
+  "canonical_actor_function_unchanged": true,
+  "canonical_require_actor_unchanged": true,
+  "expected_user_and_isolation_prefix_whitespace_normalized_equal": true,
+  "canonical_locked_actor_body_equal_except_profile_FOR_UPDATE_to_FOR_SHARE": true,
+  "source_baseline": "752e7dd7622df7712ab04b9644cde4b3d02bea1d",
+  "actor_lock_body_before_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+  "require_actor_body_before_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+  "new_status_helper_body_sha256": "fbf8becfbc013dd3f051241063e7809bb9d949de9d085cac6774682a743e8aca",
+  "function_call_order": [
+    "read committed isolation",
+    "expected Auth user binding",
+    "hosted preview settings and allowlist locks",
+    "expected identity nonnull",
+    "active profile identity FOR SHARE",
+    "active identity FOR SHARE",
+    "active business membership FOR SHARE when business",
+    "current_user_has_identity_access",
+    "return active identity"
+  ],
+  "lock_difference": "Only the status-read profile lock is FOR SHARE; canonical write helper remains FOR UPDATE. Existing identity/member/settings/allowlist and attempt FOR SHARE locks remain.",
+  "new_account_lifecycle_guard_added": false,
+  "concurrent_sessions_executed": false,
+  "concurrency_block_reason": "Private Unix socket bind returned Operation not permitted; no retry or TCP fallback.",
+  "concurrency_review_basis": "Exact call/body comparison plus independently reviewed PostgreSQL17 documented lock compatibility. This is not a native two-session result."
+}

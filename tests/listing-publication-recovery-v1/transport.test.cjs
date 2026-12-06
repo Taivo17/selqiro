@@ -12,8 +12,10 @@ function fixture() {
   const f = {authCalls: 0, requests: [], httpOptions: [], resets: 0, status: 200, body: {ok: true}, networkError: false};
   f.session = {data: {session: {user: {id: actor.userId}, access_token: 'synthetic-only'}}, error: null};
   f.auth = async () => f.session;
+  // Keep Object and JSON in one VM realm, as they are in the browser. Mixing
+  // host prototypes with VM object literals would invalidate plain-object checks.
   const runtime = vm.createContext({console, AbortController, Blob, Uint8Array, TextEncoder, TextDecoder, Headers,
-    URL, URLSearchParams, Object, Map, Set, Promise, Error, Number, String, Array, RegExp, JSON, Date, Reflect,
+    URL, URLSearchParams, Map, Set, Promise, Error, Number, String, Array, RegExp, Date, Reflect,
     setTimeout: (callback, ms) => {const id = ++timerId; timers.set(id, {callback, at: now + ms}); return id;},
     clearTimeout: id => timers.delete(id), window: {location: {origin: 'https://test.invalid'}},
     fetch: async (url, init) => {
@@ -69,20 +71,17 @@ function fixture() {
 // VM objects have a different prototype; compare their exact serialized fields.
 function detail(f, error, stage = 'status') {return structuredClone(f.recovery.publicationRecoveryDetail(error, stage));}
 
-test('eight-second restore cancellation releases the actual transport actor lock while auth is still pending', async () => {
-  const f = fixture(), auth = deferred(); f.auth = () => auth.promise;
+test('the whole status budget preserves a slow auth and server read beyond eight seconds', async () => {
+  const f = fixture(), auth = deferred(), response = deferred(); f.auth = () => auth.promise; f.response = () => response.promise;
   let held = false;
   const lock = async work => {if (held) throw Error('busy_elsewhere'); held = true; try {return await work();} finally {held = false;}};
   const outer = f.readResult(signal => lock(() => f.request('status', signal)), new AbortController().signal);
-  const rejected = assert.rejects(outer, /outcome_unknown/);
   await flush(); assert.equal(held, true); assert.equal(f.authCalls, 1); assert.equal(f.requests.length, 0);
-  await f.advance(8000); await rejected;
-  assert.equal(held, false); assert.equal(f.timerCount(), 0);
-  f.auth = async () => f.session;
-  assert.deepEqual(await lock(() => f.request()), {ok: true});
-  assert.equal(f.requests.length, 1); assert.equal(held, false);
-  auth.resolve(f.session); await flush();
-  assert.equal(f.requests.length, 1); assert.equal(f.resets, 0);
+  await f.advance(8000); assert.equal(held, true); auth.resolve(f.session); await flush();
+  assert.equal(f.httpOptions[0].timeoutMs, 35000); assert.equal(f.requests.length, 1);
+  await f.advance(8000); assert.equal(held, true); assert.equal(f.requests[0].init.signal.aborted, false);
+  response.resolve(Response.json({ok: true})); assert.deepEqual(structuredClone(await outer), {ok: true});
+  assert.equal(held, false); assert.equal(f.timerCount(), 0); assert.equal(f.resets, 0);
 });
 
 test('a caller abort settles the auth wait and consumes a later auth rejection without a request', async () => {
@@ -264,4 +263,38 @@ test('finite recovery metadata strips all extra fields and invalid codes, stages
     {code: 'unknown', stage: 'status'});
   const hostile = {}; Object.defineProperty(hostile, 'message', {get: () => assert.fail('Read arbitrary error getter')});
   assert.deepEqual(structuredClone(publicationRecoveryDetail(hostile, 'status')), {code: 'unknown', stage: 'status'});
+});
+
+for (const [sqlstate, code] of [['57014', 'query_canceled'], ['55P03', 'lock_not_available']]) {
+  test(`actual status client retains finite RPC ${sqlstate} evidence from a 503 without remote text`, async () => {
+    const f = fixture(); f.status = 503;
+    const statusReport = {format: 'selqiro-publication-status-failure-v1', code, upstreamHttpStatus: 500, sqlstate};
+    f.body = {error: 'outcome_unknown', statusReport, message: 'private server text', token: 'private token'};
+    await assert.rejects(f.request(), error => {
+      assert.deepEqual(detail(f, error), {code: 'service_unavailable', stage: 'status', httpStatus: 503, statusReport});
+      assert.doesNotMatch(JSON.stringify(error), /private server|private token/); return true;
+    });
+    assert.deepEqual(Array.from(f.httpOptions[0].readErrorStatuses), [409, 429, 500, 502, 503, 504]);
+    assert.equal(f.requests.length, 1);
+  });
+}
+
+test('actual status transport has one 35 s bound and no automatic second HTTP request', async () => {
+  const f = fixture(), response = deferred(); f.response = () => response.promise;
+  const outer = f.readResult(signal => f.request('status', signal), new AbortController().signal);
+  const rejected = assert.rejects(outer, error => detail(f, error).code === 'network_failure'); await flush();
+  await f.advance(34999); assert.equal(f.requests[0].init.signal.aborted, false);
+  await f.advance(1); await rejected; assert.equal(f.requests[0].init.signal.aborted, true);
+  assert.equal(f.requests.length, 1); assert.equal(f.timerCount(), 0);
+  response.resolve(Response.json({private: 'late ignored'})); await flush(); assert.equal(f.requests.length, 1);
+});
+
+test('status-only finite error parsing leaves non-status upload and publication budgets unchanged', async () => {
+  const f = fixture(); await f.request('publish'); assert.equal(f.httpOptions[0].timeoutMs, 120000);
+  await f.request('status'); assert.equal(f.httpOptions[1].timeoutMs, 35000);
+  f.status = 503; f.body = {error: 'outcome_unknown', statusReport: {format: 'selqiro-publication-status-failure-v1',
+    code: 'query_canceled', upstreamHttpStatus: 500, sqlstate: '57014', token: 'private'}};
+  await assert.rejects(f.request(), error => {
+    assert.deepEqual(detail(f, error), {code: 'service_unavailable', stage: 'status', httpStatus: 503}); return true;
+  });
 });

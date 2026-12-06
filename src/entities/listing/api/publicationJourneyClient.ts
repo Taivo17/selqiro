@@ -6,6 +6,8 @@ import { isPublicationCapacityError } from "../model/publicationCapacity";
 import {measurePhotoTask, type PhotoPerformanceStage} from "../model/photoPerformance";
 import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCommand";
 import { PublicationRecoveryError, readPublicationCleanupReport, type PublicationRecoveryStage } from "../model/publicationRecovery";
+import { readPublicationStatusFailure } from "../model/publicationStatusFailure";
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
@@ -39,7 +41,7 @@ async function publicationSession(signal: AbortSignal) {
   const abort = () => rejectInterrupted(interrupted());
   signal.addEventListener("abort", abort, {once: true});
   const timer = setTimeout(() => rejectInterrupted(new PublicationRecoveryError("outcome_unknown",
-    {code: "auth_timeout", stage: "auth"})), 15000);
+    {code: "auth_timeout", stage: "auth"})), PUBLICATION_STATUS_READ_BUDGET.browserSessionMs);
   const auth = Promise.resolve().then(() => {
     if (signal.aborted) throw interrupted();
     return supabaseBrowserClient.auth.getSession();
@@ -64,15 +66,18 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
   const cleanupResponse = ["prepare-with-terms", "owner-images-add-prepare", "owner-cleanup-continue"].includes(action);
   const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
-  }, {signal, timeoutMs: 120000, responseBytes: 65536,
+  }, {signal, timeoutMs: action === "status" ? PUBLICATION_STATUS_READ_BUDGET.httpMs : 120000, responseBytes: 65536,
     ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
       ? {responseProfile: "listing-details" as const, responseBytes: LISTING_DETAILS_RESPONSE_BYTES} : {}),
-    ...(cleanupResponse ? {readErrorStatuses: action === "owner-images-add-prepare" ? [403, 409, 503] : [409, 503]}
+    ...(action === "status" ? {readErrorStatuses: [409, 429, 500, 502, 503, 504]}
+      : cleanupResponse ? {readErrorStatuses: action === "owner-images-add-prepare" ? [403, 409, 503] : [409, 503]}
       : action.startsWith("owner-") ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
   const r = await (stage ? measurePhotoTask(stage, request) : request());
   const cleanupReport = cleanupResponse && r.status !== 401 && r.status !== 403
     ? readPublicationCleanupReport(r.json) : null;
+  const statusReport = action === "status" && r.status >= 400 && r.status !== 401 && r.status !== 403
+    ? readPublicationStatusFailure(r.json) : null;
   if (action === "prepare-with-terms" && r.status === 409 && isListingLocationExpiryResponse(r.json))
     throw new Error("offer_location_expired");
   if ((r.status === 403 || r.status === 409) && (action.startsWith("owner-") || action === "prepare-with-terms")
@@ -88,7 +93,7 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
     {code: "context_refused", stage: recoveryStage(action), httpStatus: r.status});
   if (r.status !== 200) throw new PublicationRecoveryError("outcome_unknown",
     {code: r.status >= 500 ? "service_unavailable" : "request_refused", stage: recoveryStage(action), httpStatus: r.status,
-      ...(cleanupReport ? {cleanupReport} : {})});
+      ...(cleanupReport ? {cleanupReport} : {}), ...(statusReport ? {statusReport} : {})});
   return r.json;
 }
 export async function putPublicationPart(url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) {

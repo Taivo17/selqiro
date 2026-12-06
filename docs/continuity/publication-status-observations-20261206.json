@@ -1,0 +1,109 @@
+{
+  "format": "selqiro-publication-status-observations-v1",
+  "recorded_on": "2026-12-06 Europe/Tallinn",
+  "accepted_report_sha256": "0b3444b488efd21f0b62b91b89a1d0ec942409ea14a59784dc809672c55e862a",
+  "accepted_report_bytes": 74586,
+  "source_commit": "752e7dd7622df7712ab04b9644cde4b3d02bea1d",
+  "source_tree": "cadb16f2883abf49674027f2ba0cae0e0fc98bb1",
+  "accepted_inventory_sha256": "67fdd798e25ce604deab2b03d233e77ad5aea5ecddc426430460a1d4761e723c",
+  "window_utc": {
+    "start": "2026-12-06T18:10:00Z",
+    "end": "2026-12-06T18:30:00Z"
+  },
+  "window_tallinn": "20:10–20:30",
+  "accepted_reader_result": "complete",
+  "summary": {
+    "events": 132,
+    "source_counts": {
+      "postgrest_logs": 24,
+      "postgres_logs": 6,
+      "edge_logs": 102
+    },
+    "edge_endpoints": [
+      {
+        "endpoint": "publication_status",
+        "http_status": 500,
+        "rows": 6
+      },
+      {
+        "endpoint": "hosted_readiness",
+        "http_status": 200,
+        "rows": 29
+      },
+      {
+        "endpoint": "auth_user",
+        "http_status": 200,
+        "rows": 64
+      },
+      {
+        "endpoint": "publication_status",
+        "http_status": 200,
+        "rows": 3
+      }
+    ],
+    "postgres_errors": [
+      {
+        "sqlstate": "57014",
+        "category": "statement_timeout",
+        "rows": 2
+      },
+      {
+        "sqlstate": "55P03",
+        "category": "lock_timeout",
+        "rows": 4
+      }
+    ],
+    "postgrest_categories": {
+      "other_postgrest_error": 18,
+      "statement_timeout": 2,
+      "lock_timeout": 4
+    },
+    "event_window_observed": {
+      "first_utc": "2026-12-06T18:17:53.167895Z",
+      "last_utc": "2026-12-06T18:29:52.888475Z"
+    },
+    "shared303_limit_reached": false,
+    "correlations": {
+      "request_correlation": {
+        "non_null_rows": 102,
+        "unique_values": 102,
+        "missing_rows": 30
+      },
+      "trace_correlation": {
+        "non_null_rows": 102,
+        "unique_values": 102,
+        "missing_rows": 30
+      }
+    },
+    "database_or_postgrest_rows_with_correlation": 0,
+    "database_or_postgrest_rows_with_known_function_tag": 0
+  },
+  "confirmed": [
+    "The bounded project-window edge logs include six HTTP500 responses from the fixed publication-status RPC endpoint and three HTTP200 responses from that endpoint.",
+    "The same bounded window contains four PostgreSQL55P03 lock_timeout events and two PostgreSQL57014 statement_timeout events; PostgREST logs contain the same4+2 timeout categories.",
+    "All64 observed authentication and29 observed readiness edge rows have HTTP200.",
+    "The v2 log query was accepted and its finite result passes the exact delivered reader contract."
+  ],
+  "not_established": [
+    "Which event belongs to the exact phone, Garaaz identity or saved publication request.",
+    "A joined request-level link between any specific statusRPC500 and a PostgreSQL/PostgREST timeout: all30 database/PostgREST rows lack both correlation fields and known function tags.",
+    "Which SQL statement/function/row lock caused the timeout, which session held a lock, or why the query consumed its budget.",
+    "Publication success, successful receipt interpretation or client handling from an RPC HTTP200 alone.",
+    "Provider origin_time units; these remain unspecified and are not converted to milliseconds or seconds.",
+    "Full historical log completeness/retention, or future behavior outside the fixed20-minute window."
+  ],
+  "read_operations": {
+    "postgres_sql_executions": 0,
+    "database_writes": 0,
+    "storage_operations": 0,
+    "application_source_writes": 0,
+    "git_mutations": 0,
+    "remote_git_requests": 0,
+    "dependency_installs": 0,
+    "application_tests": 0,
+    "application_builds": 0,
+    "cli_invocations": 0,
+    "new_logins": 0
+  },
+  "production_changed_by_this_observation": false
+}

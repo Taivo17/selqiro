@@ -1,0 +1,6887 @@
+{
+  "before": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.final_receipt(uuid)",
+      "volatility": "v",
+      "body_sha256": "8a77bc3edaa7dc0c8ea761b825069e8d5c1182cc15172096ff116c61e52bf8c8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "a9761f82fdb7751455b3e4ff1a96d8c2755858561c98d697651b8c6f290fef07"
+    },
+    {
+      "signature": "listing_publication_private.require_status_actor_v1(uuid, uuid)",
+      "exists": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_v2(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "0ced5b1ff4f17a6323f96afe6e0d5553283dc0fca6bbb6dafdba725788cdc963",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bb3911709a4a378277d816becf7435ecfa73d9fa4a83adf1c10a826187c2d58b"
+    }
+  ],
+  "after": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.final_receipt(uuid)",
+      "volatility": "v",
+      "body_sha256": "e1f7a35f21a85c18ea5ff9afecc9bc022b2ebc5b4e49870186bc50f45000a45c",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "join_collapse_limit=1"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "b3b3f789799807ff4ef587d41d13a4c6702857e18564ad6a1bb709538dc0d5fd"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_status_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "fbf8becfbc013dd3f051241063e7809bb9d949de9d085cac6774682a743e8aca",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ff0818873811bb10264c7cb57a4605ba777687505d3c419422917e47127c367"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_v2(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "cfe7bb7228160914774730e03fcd79c496128db1604904c6a5f2e44313e73cd2",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bf477adbf64eb9c5762023f68d79a26be79157a6c494363a15b8bcf18ac631e2"
+    }
+  ],
+  "dependencies_before": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "horse_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "909b805840eb8e0b4f96ceed334a954cc3368c2befd8487d95e966be87362042",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "6356c117ab03d9c02d4b7914d082b62a1d8e8400c00a39a2124bdd6b9c8d7102"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+      "volatility": "v",
+      "body_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a5cd1fbc63687b7445260fae51f3b5533b95a7cfc1888d7cee72c1282ee19ae3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_non_horse_attempt_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "3fce8d5e86ea84c2562a1fd8c9e863ae255c58bbd258583686bcc1b4b2e91df8",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e0a1a1b959bd6c5415100b905d1e5ede5b8356cbb2b742c4fd8f71a7822f9a5f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_completed_source_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "fe3615797208d37fe30522c62fef4e7ac29ffc89ff4fedb52d33908c94e59791",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "320d5f9f0ff78bba7930176c8195debe0396adaa2a2665dc39036621c7e4d8ae"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_retired_web_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "a66d809f5f840520b12140225f31a9313ff71c501f6731c9e44ae4a7479bb5a9",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "be9797b24e48eee4db631cafa5885cd06d451198538af557ef692965bf5f035a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_storage_contract_ready()",
+      "volatility": "s",
+      "body_sha256": "2e41806725b8c4f9af82e4541d8fc4a17faae54aa36dc5d63be1c40c753f841f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7274268b11305befb8c7af366ceaa00bd7a2f43b83e17f2fb186d5ef5ead59e1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "attempt_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_family_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "2c6bc068ced36e17b190dbeeb0c1dd834d0fc94486ae741c3df738dcc77b3871",
+      "return_type": "uuid",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "47dce47117accca54fe545a57ac44da2b8b0c7b3360902ad83466cfdf0636290"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "parent_attempt_id",
+        "media_attempt_id",
+        "slot_id",
+        "media_ordinal",
+        "ordinal",
+        "canonical_url",
+        "attached_ready_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_origins_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "da52bce397d85abf784763784bd458e63189eeb10e68d4e5dfd33579e6b3d043",
+      "return_type": "record",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "dcc075deb11f78a14a7c1e29b6334e060e68d3c72321f71270fa205ecaefb4fb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_origin"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_root_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "b298c2f1969266f7378a1f87da9ef22553826b4a57e6f2b8d790f8d7ff2f7cfb",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ae56b03e3a91647a5e604f18122ed60694e3d5444557ca18d688cb5d1e741992"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+      "volatility": "v",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.snapshot(uuid)",
+      "volatility": "v",
+      "body_sha256": "2fb30d8dd429d56cfed65a38afaa2ff9380f345ffd428cb5db826cdc52e0889a",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "587a4d43c6e3f73f483b65dedde9425f889ef49c75a42e883fb5075161b4d5c4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_snapshot"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.enrich_snapshot(jsonb)",
+      "volatility": "s",
+      "body_sha256": "dc3139321920576fcd7c0f3da78b4a269f1c93de5ae98e6ae0b83fb294e3267e",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "jsonb"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b688676dd47b7ac585ac07e39d930a7e09cd6c369d550e03408a5607f39153bb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_kind",
+        "p_period"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.project_terms(text, text)",
+      "volatility": "i",
+      "body_sha256": "3dc26b5361fd5456a66ed0b74e7b216d3a0f82725ecadd1a25546ba9baa14ee8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "text",
+        "text"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "0d2419d3dd442bdc9c54e557d3f58e6454b2fc8857e89516734a5fc53ca06ff7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "volatility": "s",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_with_terms_v1(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "34b399dc0ece62d74b8179a2691c3630a6912ec1d53c8e7c1fbb680098b5c3c0",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5fae87fff06eae565ad3382c96604f1ffea737739b364cc6f7fdd71cc00ee968"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "volatility": "s",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "805a65d73b1d4793e2947085de42f294cc46b13cb1e08c66d3e83c9f6cffa5f3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "service_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "8499bf5c028efdd7071a1622ce7e991ed3da6eaacd051f8637ba6a8b3c7c3735",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "2dd30692e87a255a064374fc253ba7b2322efd2e2c4a386eac0ec82f58aa107d"
+    }
+  ],
+  "dependencies_after": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "horse_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "909b805840eb8e0b4f96ceed334a954cc3368c2befd8487d95e966be87362042",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "6356c117ab03d9c02d4b7914d082b62a1d8e8400c00a39a2124bdd6b9c8d7102"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+      "volatility": "v",
+      "body_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a5cd1fbc63687b7445260fae51f3b5533b95a7cfc1888d7cee72c1282ee19ae3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_non_horse_attempt_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "3fce8d5e86ea84c2562a1fd8c9e863ae255c58bbd258583686bcc1b4b2e91df8",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e0a1a1b959bd6c5415100b905d1e5ede5b8356cbb2b742c4fd8f71a7822f9a5f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_completed_source_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "fe3615797208d37fe30522c62fef4e7ac29ffc89ff4fedb52d33908c94e59791",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "320d5f9f0ff78bba7930176c8195debe0396adaa2a2665dc39036621c7e4d8ae"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_retired_web_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "a66d809f5f840520b12140225f31a9313ff71c501f6731c9e44ae4a7479bb5a9",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "be9797b24e48eee4db631cafa5885cd06d451198538af557ef692965bf5f035a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_storage_contract_ready()",
+      "volatility": "s",
+      "body_sha256": "2e41806725b8c4f9af82e4541d8fc4a17faae54aa36dc5d63be1c40c753f841f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7274268b11305befb8c7af366ceaa00bd7a2f43b83e17f2fb186d5ef5ead59e1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "attempt_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_family_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "2c6bc068ced36e17b190dbeeb0c1dd834d0fc94486ae741c3df738dcc77b3871",
+      "return_type": "uuid",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "47dce47117accca54fe545a57ac44da2b8b0c7b3360902ad83466cfdf0636290"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "parent_attempt_id",
+        "media_attempt_id",
+        "slot_id",
+        "media_ordinal",
+        "ordinal",
+        "canonical_url",
+        "attached_ready_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_origins_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "da52bce397d85abf784763784bd458e63189eeb10e68d4e5dfd33579e6b3d043",
+      "return_type": "record",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "dcc075deb11f78a14a7c1e29b6334e060e68d3c72321f71270fa205ecaefb4fb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_origin"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_root_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "b298c2f1969266f7378a1f87da9ef22553826b4a57e6f2b8d790f8d7ff2f7cfb",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ae56b03e3a91647a5e604f18122ed60694e3d5444557ca18d688cb5d1e741992"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+      "volatility": "v",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.snapshot(uuid)",
+      "volatility": "v",
+      "body_sha256": "2fb30d8dd429d56cfed65a38afaa2ff9380f345ffd428cb5db826cdc52e0889a",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "587a4d43c6e3f73f483b65dedde9425f889ef49c75a42e883fb5075161b4d5c4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_snapshot"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.enrich_snapshot(jsonb)",
+      "volatility": "s",
+      "body_sha256": "dc3139321920576fcd7c0f3da78b4a269f1c93de5ae98e6ae0b83fb294e3267e",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "jsonb"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b688676dd47b7ac585ac07e39d930a7e09cd6c369d550e03408a5607f39153bb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_kind",
+        "p_period"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.project_terms(text, text)",
+      "volatility": "i",
+      "body_sha256": "3dc26b5361fd5456a66ed0b74e7b216d3a0f82725ecadd1a25546ba9baa14ee8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "text",
+        "text"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "0d2419d3dd442bdc9c54e557d3f58e6454b2fc8857e89516734a5fc53ca06ff7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "volatility": "s",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_with_terms_v1(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "34b399dc0ece62d74b8179a2691c3630a6912ec1d53c8e7c1fbb680098b5c3c0",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5fae87fff06eae565ad3382c96604f1ffea737739b364cc6f7fdd71cc00ee968"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "volatility": "s",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "805a65d73b1d4793e2947085de42f294cc46b13cb1e08c66d3e83c9f6cffa5f3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "service_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "8499bf5c028efdd7071a1622ce7e991ed3da6eaacd051f8637ba6a8b3c7c3735",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "2dd30692e87a255a064374fc253ba7b2322efd2e2c4a386eac0ec82f58aa107d"
+    }
+  ],
+  "full_catalog_before": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "horse_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "909b805840eb8e0b4f96ceed334a954cc3368c2befd8487d95e966be87362042",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "6356c117ab03d9c02d4b7914d082b62a1d8e8400c00a39a2124bdd6b9c8d7102"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor",
+        "p_owner"
+      ],
+      "leakproof": false,
+      "signature": "jobs_private.require_available_accounts_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "8798e3caf0e56ccf1abe917a8575a9a6793dea78cd8632c3d0ac234da86b7a41"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object",
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.account_source_cleanup_eligible_v1(uuid, uuid)",
+      "volatility": "s",
+      "body_sha256": "8bb018eb905796074d5aa58761b071a4394ac451e9cf6b59b6c5ba95bf6ba770",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "f7162636ce69282a827695ef78d10d35b92f3170daf424b0809f69c317545f7f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object",
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.account_terminal_cleanup_eligible_v1(uuid, uuid)",
+      "volatility": "s",
+      "body_sha256": "31010c5145c770da823821abaef0e09cc886b9a4ce623dffff261a2a084e3094",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5481856f269d5f2bd8bb1377861006b8be3fbfe06515a30ea972af98bf65ced6"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+      "volatility": "v",
+      "body_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a5cd1fbc63687b7445260fae51f3b5533b95a7cfc1888d7cee72c1282ee19ae3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_non_horse_attempt_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "3fce8d5e86ea84c2562a1fd8c9e863ae255c58bbd258583686bcc1b4b2e91df8",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e0a1a1b959bd6c5415100b905d1e5ede5b8356cbb2b742c4fd8f71a7822f9a5f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.final_receipt(uuid)",
+      "volatility": "v",
+      "body_sha256": "8a77bc3edaa7dc0c8ea761b825069e8d5c1182cc15172096ff116c61e52bf8c8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "a9761f82fdb7751455b3e4ff1a96d8c2755858561c98d697651b8c6f290fef07"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_completed_source_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "fe3615797208d37fe30522c62fef4e7ac29ffc89ff4fedb52d33908c94e59791",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "320d5f9f0ff78bba7930176c8195debe0396adaa2a2665dc39036621c7e4d8ae"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_retired_web_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "a66d809f5f840520b12140225f31a9313ff71c501f6731c9e44ae4a7479bb5a9",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "be9797b24e48eee4db631cafa5885cd06d451198538af557ef692965bf5f035a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_storage_contract_ready()",
+      "volatility": "s",
+      "body_sha256": "2e41806725b8c4f9af82e4541d8fc4a17faae54aa36dc5d63be1c40c753f841f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7274268b11305befb8c7af366ceaa00bd7a2f43b83e17f2fb186d5ef5ead59e1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_terminal_web_deleted_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f8a3745da338f161672e01279bcbf68ec5ff30628244de2d6a7d34cb38ba3818",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b539e9ae3ecbea98ed22e34688c12c0b34e16bac45d3f97270a452c77587b718"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.legacy_cleanup_state_before_multipart_v2(uuid)",
+      "volatility": "v",
+      "body_sha256": "fa8d14e981e08676e8b469c68dffa1440280a113884d2cd2f5fea5aaab9a0f9b",
+      "return_type": "text",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ef62105d326fd2c016d5e50d25ee7689971c951815fac78727a75cff3d6b8108"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_source_cleanup_context_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "fc54d986b3a10c1ddb32a6eddbdf2630bebd150f9cf6641679f371da152397db",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "487decb8b263830deb58ac392de956e78d166fd16f9339c2b78f0487eb230948"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_terminal_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "66403aac7e37a82dc88179853d8c0889b846dc78ae150c1dabde4a93d8387af7",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "e43d249dbc2ad9e8ecd9d1098e31f0b8c7337c81db1d6dfa23cede5e95003c74"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_terminal_cleanup_context_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "aca272616c7057b9a4a71a2b018f77688f1e286d8ffeab9adaab67c3d57f716c",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "4f855549c09e1e59486ef6eee46c30bd0aa519edd735b297bfc93409012ffa98"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_upload_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "850448443eaf921951a1dfafc66443badea1258057a68037ac4ae594003ea38f",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "ee300e86b233030cfae3766dcc7328eb48f2f136e43a585e468dabb76bd8f86f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_upload_identity_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "1b0952696e4e8cd32e339fa60c00a161a5183d72d83950b66ef3a463d838df1e",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7d441ff7f6b3def116b5549c7a3a497e5c6eb648643bbd36933c09dcacd815f7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_upload_service_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "1b18c9905f814da8dd912b3aa3d287e24fc0f6cbdcdd0a76fb503e21f64cce2c",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "70f08890776634bdf6c26b8cd86f45e40b2bb3841f7e40b5a7382bebd749d5df"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "attempt_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_family_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "2c6bc068ced36e17b190dbeeb0c1dd834d0fc94486ae741c3df738dcc77b3871",
+      "return_type": "uuid",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "47dce47117accca54fe545a57ac44da2b8b0c7b3360902ad83466cfdf0636290"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "parent_attempt_id",
+        "media_attempt_id",
+        "slot_id",
+        "media_ordinal",
+        "ordinal",
+        "canonical_url",
+        "attached_ready_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_origins_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "da52bce397d85abf784763784bd458e63189eeb10e68d4e5dfd33579e6b3d043",
+      "return_type": "record",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "dcc075deb11f78a14a7c1e29b6334e060e68d3c72321f71270fa205ecaefb4fb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_origin"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_root_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "b298c2f1969266f7378a1f87da9ef22553826b4a57e6f2b8d790f8d7ff2f7cfb",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ae56b03e3a91647a5e604f18122ed60694e3d5444557ca18d688cb5d1e741992"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+      "volatility": "v",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.object_cleanup_state(uuid)",
+      "volatility": "v",
+      "body_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+      "return_type": "text",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "8f8fd911a7a61f5eb16847f474cfa8e1f387518e9a099fe3dc61e0d4268fe6b1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.pending_upload_reserved_bytes_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f1e4717f54a283f42bd42355385dc181dd988d4d536e4363644e77a492366102",
+      "return_type": "bigint",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "9c0e3a978d5b795988ecc5358e2f91be7b1e301a59863e90ff7c1400cee5e78e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_attempt()",
+      "volatility": "v",
+      "body_sha256": "afa22939a483484282bf5a780da25f14b207d02e0fb57fce3d53d621645ceb93",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "2a789df9b88b4be09d7ae4ccc7aa044a18c7b74f8034e7a41888f3c27f8c5117"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_cleanup()",
+      "volatility": "v",
+      "body_sha256": "956ba061c93b40777606ecf91f1f17ca5684428ffc7f8b02f8f6402ab4aa8276",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "bf611bd093ca79367c2ba02c2e369a21236775e44326209f7c119e6f71387906"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_managed_image_addition_v1()",
+      "volatility": "v",
+      "body_sha256": "e0c5f02c760c5f18fe786bc275b035ee7c924f5098bdc87996b4717b72b4d2f0",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "4a638d8f3b3073df093e1cc34bba7bacf0cf749bcc9d90fbfa81764e24822254"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_multipart_session()",
+      "volatility": "v",
+      "body_sha256": "a9beb7e226bfd1286ada24a58d65a8bdee2169552b64cb566c01b5d1c439686e",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "265f1116dc7b7860211c466f6415fee5ebd69f0caf98991344434398e8d76199"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_object()",
+      "volatility": "v",
+      "body_sha256": "eb7ab6d477369b13d9c1561852fda698112301277dd30039e144b7685b297701",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "9ac83b01425915ae4314b0dc8c407131020ffc952a4f14b51846675a248d2775"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_publication()",
+      "volatility": "v",
+      "body_sha256": "18870001360c4cd5d2bf9593b1200d2dadc6bb0d2c8553cdc271778182da3e3d",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "bb9ac834d80d52921a11cd96e472454ef1097d64e6e1eb9b06ef6f8affee8aca"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_slot()",
+      "volatility": "v",
+      "body_sha256": "af6f79db1bdca7d8347ae4132fcff06b0954606e44238828e9edf683c2646333",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "12d7643224c582724a90088bd748f215499193f4a157637b8e720dfca62f167a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_terminal_web_cleanup_receipt_v1()",
+      "volatility": "v",
+      "body_sha256": "358340715e8b9ee62dd81f15132b2b4120c1fe385504206045c04069637b4652",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "b925aefdb9190dd53766bf7ef1535494c2032fb4f18879e0b0b3ae5d0c482be8"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_web_image()",
+      "volatility": "v",
+      "body_sha256": "db65e3f490bac3ab8baf31d4d8996d9311899145db7d7fcad8c9b37da89cf13b",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "99d1cab8cc9ef7faa5736c60e3118e38b5f544c4f64d3c2979b52a5710432f08"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.require_upload_service()",
+      "volatility": "v",
+      "body_sha256": "4ad0dfc376d427fd8f15bf9ecb854eedf6e6fc3623eae96b48d5d4fae7be8e81",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "8c9127c432abef6163c2098df663ecee4088978a5ebbe1296ff2bd6ee84fae68"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.snapshot(uuid)",
+      "volatility": "v",
+      "body_sha256": "2fb30d8dd429d56cfed65a38afaa2ff9380f345ffd428cb5db826cdc52e0889a",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "587a4d43c6e3f73f483b65dedde9425f889ef49c75a42e883fb5075161b4d5c4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.terminal_upload_absent_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f9c2e59bbe6566169f4f4967eb9d4ca87a119361efa830db42042c2105c9232f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "07c0d90c1f52c039967c10c705037f986ebac1c46d6163c7f6f29a27dfa861a3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.terminal_upload_lineage_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "d24c072f4d985a83e6f6dd8cf7aa2ec502420c81677b8fe15037ef88689546f0",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bd47a6f452aa3d53354a65705e087d8aef0514e0b55b4f48f0132fd99942c14a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.upload_object_is_published_web_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "d6e9dddf8012357d9c111efa23c89e80785c7550c40c6b3c94dd92ffc35b011a",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "8dfed3c4f0906056d755fb77740a5cb65a88fa91515dede0ea98b9f0258aec4f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_snapshot"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.enrich_snapshot(jsonb)",
+      "volatility": "s",
+      "body_sha256": "dc3139321920576fcd7c0f3da78b4a269f1c93de5ae98e6ae0b83fb294e3267e",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "jsonb"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b688676dd47b7ac585ac07e39d930a7e09cd6c369d550e03408a5607f39153bb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_kind",
+        "p_period"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.project_terms(text, text)",
+      "volatility": "i",
+      "body_sha256": "3dc26b5361fd5456a66ed0b74e7b216d3a0f82725ecadd1a25546ba9baa14ee8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "text",
+        "text"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "0d2419d3dd442bdc9c54e557d3f58e6454b2fc8857e89516734a5fc53ca06ff7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.claim_listing_account_source_cleanup_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b55be6237ca06e4c308d6a2bca2af05e6122ed6a44c8585064515bce34565c55"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.claim_listing_account_terminal_cleanup_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "89e650bd0af7e08d4bed1b80d83093234129f5218466a852b40466ffb9f168bb",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1bd4edaf11daaa6e5495df4311191e9e215edfd3f028ab318ec37a1fe9623035"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "volatility": "s",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_v2(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "0ced5b1ff4f17a6323f96afe6e0d5553283dc0fca6bbb6dafdba725788cdc963",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bb3911709a4a378277d816becf7435ecfa73d9fa4a83adf1c10a826187c2d58b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_with_terms_v1(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "34b399dc0ece62d74b8179a2691c3630a6912ec1d53c8e7c1fbb680098b5c3c0",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5fae87fff06eae565ad3382c96604f1ffea737739b364cc6f7fdd71cc00ee968"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "volatility": "s",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "805a65d73b1d4793e2947085de42f294cc46b13cb1e08c66d3e83c9f6cffa5f3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_object_id",
+        "p_work_key",
+        "p_result"
+      ],
+      "leakproof": false,
+      "signature": "public.record_listing_account_terminal_cleanup_v1(uuid, uuid, uuid, uuid, text)",
+      "volatility": "v",
+      "body_sha256": "6f03c6bc5ca42417486b744fbae717d4d087b4116777dce2b4e74d0250ce5994",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "text"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a69109aed4d7019d3a938fe8897b2e4c2884b896adb0a12cbee758335e4b9fa4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_object_id",
+        "p_work_key",
+        "p_result"
+      ],
+      "leakproof": false,
+      "signature": "public.record_listing_cleanup_v1(uuid, uuid, text)",
+      "volatility": "v",
+      "body_sha256": "3ce56d88e557cc86a02ab3d48b89dadc7958a7a501c05f2f45b1126988bd7b2d",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "text"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "153e191b8c1744e79f92dfc959d9be3ac8c5efa923a006d43f67c2d6a564325b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "service_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "8499bf5c028efdd7071a1622ce7e991ed3da6eaacd051f8637ba6a8b3c7c3735",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "2dd30692e87a255a064374fc253ba7b2322efd2e2c4a386eac0ec82f58aa107d"
+    }
+  ],
+  "full_catalog_after": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "horse_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "909b805840eb8e0b4f96ceed334a954cc3368c2befd8487d95e966be87362042",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "6356c117ab03d9c02d4b7914d082b62a1d8e8400c00a39a2124bdd6b9c8d7102"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor",
+        "p_owner"
+      ],
+      "leakproof": false,
+      "signature": "jobs_private.require_available_accounts_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "8798e3caf0e56ccf1abe917a8575a9a6793dea78cd8632c3d0ac234da86b7a41"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object",
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.account_source_cleanup_eligible_v1(uuid, uuid)",
+      "volatility": "s",
+      "body_sha256": "8bb018eb905796074d5aa58761b071a4394ac451e9cf6b59b6c5ba95bf6ba770",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "f7162636ce69282a827695ef78d10d35b92f3170daf424b0809f69c317545f7f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object",
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.account_terminal_cleanup_eligible_v1(uuid, uuid)",
+      "volatility": "s",
+      "body_sha256": "31010c5145c770da823821abaef0e09cc886b9a4ce623dffff261a2a084e3094",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5481856f269d5f2bd8bb1377861006b8be3fbfe06515a30ea972af98bf65ced6"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+      "volatility": "v",
+      "body_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a5cd1fbc63687b7445260fae51f3b5533b95a7cfc1888d7cee72c1282ee19ae3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.assert_non_horse_attempt_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "3fce8d5e86ea84c2562a1fd8c9e863ae255c58bbd258583686bcc1b4b2e91df8",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e0a1a1b959bd6c5415100b905d1e5ede5b8356cbb2b742c4fd8f71a7822f9a5f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_attempt"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.final_receipt(uuid)",
+      "volatility": "v",
+      "body_sha256": "e1f7a35f21a85c18ea5ff9afecc9bc022b2ebc5b4e49870186bc50f45000a45c",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "join_collapse_limit=1"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "b3b3f789799807ff4ef587d41d13a4c6702857e18564ad6a1bb709538dc0d5fd"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_completed_source_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "fe3615797208d37fe30522c62fef4e7ac29ffc89ff4fedb52d33908c94e59791",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "320d5f9f0ff78bba7930176c8195debe0396adaa2a2665dc39036621c7e4d8ae"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_retired_web_deleted_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "a66d809f5f840520b12140225f31a9313ff71c501f6731c9e44ae4a7479bb5a9",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "be9797b24e48eee4db631cafa5885cd06d451198538af557ef692965bf5f035a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_storage_contract_ready()",
+      "volatility": "s",
+      "body_sha256": "2e41806725b8c4f9af82e4541d8fc4a17faae54aa36dc5d63be1c40c753f841f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7274268b11305befb8c7af366ceaa00bd7a2f43b83e17f2fb186d5ef5ead59e1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.hosted_terminal_web_deleted_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f8a3745da338f161672e01279bcbf68ec5ff30628244de2d6a7d34cb38ba3818",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b539e9ae3ecbea98ed22e34688c12c0b34e16bac45d3f97270a452c77587b718"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.legacy_cleanup_state_before_multipart_v2(uuid)",
+      "volatility": "v",
+      "body_sha256": "fa8d14e981e08676e8b469c68dffa1440280a113884d2cd2f5fea5aaab9a0f9b",
+      "return_type": "text",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ef62105d326fd2c016d5e50d25ee7689971c951815fac78727a75cff3d6b8108"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_source_cleanup_context_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "fc54d986b3a10c1ddb32a6eddbdf2630bebd150f9cf6641679f371da152397db",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "487decb8b263830deb58ac392de956e78d166fd16f9339c2b78f0487eb230948"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_terminal_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "66403aac7e37a82dc88179853d8c0889b846dc78ae150c1dabde4a93d8387af7",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "e43d249dbc2ad9e8ecd9d1098e31f0b8c7337c81db1d6dfa23cede5e95003c74"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_terminal_cleanup_context_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "aca272616c7057b9a4a71a2b018f77688f1e286d8ffeab9adaab67c3d57f716c",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "4f855549c09e1e59486ef6eee46c30bd0aa519edd735b297bfc93409012ffa98"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_upload_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "850448443eaf921951a1dfafc66443badea1258057a68037ac4ae594003ea38f",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "ee300e86b233030cfae3766dcc7328eb48f2f136e43a585e468dabb76bd8f86f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_account_upload_identity_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "1b0952696e4e8cd32e339fa60c00a161a5183d72d83950b66ef3a463d838df1e",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7d441ff7f6b3def116b5549c7a3a497e5c6eb648643bbd36933c09dcacd815f7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.lock_upload_service_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "1b18c9905f814da8dd912b3aa3d287e24fc0f6cbdcdd0a76fb503e21f64cce2c",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "70f08890776634bdf6c26b8cd86f45e40b2bb3841f7e40b5a7382bebd749d5df"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "attempt_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_family_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "2c6bc068ced36e17b190dbeeb0c1dd834d0fc94486ae741c3df738dcc77b3871",
+      "return_type": "uuid",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "47dce47117accca54fe545a57ac44da2b8b0c7b3360902ad83466cfdf0636290"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 1000,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_parent",
+        "parent_attempt_id",
+        "media_attempt_id",
+        "slot_id",
+        "media_ordinal",
+        "ordinal",
+        "canonical_url",
+        "attached_ready_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_origins_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "da52bce397d85abf784763784bd458e63189eeb10e68d4e5dfd33579e6b3d043",
+      "return_type": "record",
+      "returns_set": true,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": [
+        "i",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t",
+        "t"
+      ],
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "dcc075deb11f78a14a7c1e29b6334e060e68d3c72321f71270fa205ecaefb4fb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_origin"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.managed_image_root_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "b298c2f1969266f7378a1f87da9ef22553826b4a57e6f2b8d790f8d7ff2f7cfb",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "ae56b03e3a91647a5e604f18122ed60694e3d5444557ca18d688cb5d1e741992"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+      "volatility": "v",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.object_cleanup_state(uuid)",
+      "volatility": "v",
+      "body_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+      "return_type": "text",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "8f8fd911a7a61f5eb16847f474cfa8e1f387518e9a099fe3dc61e0d4268fe6b1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_user"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.pending_upload_reserved_bytes_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f1e4717f54a283f42bd42355385dc181dd988d4d536e4363644e77a492366102",
+      "return_type": "bigint",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "9c0e3a978d5b795988ecc5358e2f91be7b1e301a59863e90ff7c1400cee5e78e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_attempt()",
+      "volatility": "v",
+      "body_sha256": "afa22939a483484282bf5a780da25f14b207d02e0fb57fce3d53d621645ceb93",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "2a789df9b88b4be09d7ae4ccc7aa044a18c7b74f8034e7a41888f3c27f8c5117"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_cleanup()",
+      "volatility": "v",
+      "body_sha256": "956ba061c93b40777606ecf91f1f17ca5684428ffc7f8b02f8f6402ab4aa8276",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "bf611bd093ca79367c2ba02c2e369a21236775e44326209f7c119e6f71387906"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_managed_image_addition_v1()",
+      "volatility": "v",
+      "body_sha256": "e0c5f02c760c5f18fe786bc275b035ee7c924f5098bdc87996b4717b72b4d2f0",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "4a638d8f3b3073df093e1cc34bba7bacf0cf749bcc9d90fbfa81764e24822254"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_multipart_session()",
+      "volatility": "v",
+      "body_sha256": "a9beb7e226bfd1286ada24a58d65a8bdee2169552b64cb566c01b5d1c439686e",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "265f1116dc7b7860211c466f6415fee5ebd69f0caf98991344434398e8d76199"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_object()",
+      "volatility": "v",
+      "body_sha256": "eb7ab6d477369b13d9c1561852fda698112301277dd30039e144b7685b297701",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "9ac83b01425915ae4314b0dc8c407131020ffc952a4f14b51846675a248d2775"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_publication()",
+      "volatility": "v",
+      "body_sha256": "18870001360c4cd5d2bf9593b1200d2dadc6bb0d2c8553cdc271778182da3e3d",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "bb9ac834d80d52921a11cd96e472454ef1097d64e6e1eb9b06ef6f8affee8aca"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_slot()",
+      "volatility": "v",
+      "body_sha256": "af6f79db1bdca7d8347ae4132fcff06b0954606e44238828e9edf683c2646333",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "12d7643224c582724a90088bd748f215499193f4a157637b8e720dfca62f167a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_terminal_web_cleanup_receipt_v1()",
+      "volatility": "v",
+      "body_sha256": "358340715e8b9ee62dd81f15132b2b4120c1fe385504206045c04069637b4652",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "b925aefdb9190dd53766bf7ef1535494c2032fb4f18879e0b0b3ae5d0c482be8"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.protect_web_image()",
+      "volatility": "v",
+      "body_sha256": "db65e3f490bac3ab8baf31d4d8996d9311899145db7d7fcad8c9b37da89cf13b",
+      "return_type": "trigger",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "99d1cab8cc9ef7faa5736c60e3118e38b5f544c4f64d3c2979b52a5710432f08"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_actor(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.require_status_actor_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "fbf8becfbc013dd3f051241063e7809bb9d949de9d085cac6774682a743e8aca",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "6ff0818873811bb10264c7cb57a4605ba777687505d3c419422917e47127c367"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "listing_publication_private.require_upload_service()",
+      "volatility": "v",
+      "body_sha256": "4ad0dfc376d427fd8f15bf9ecb854eedf6e6fc3623eae96b48d5d4fae7be8e81",
+      "return_type": "void",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "8c9127c432abef6163c2098df663ecee4088978a5ebbe1296ff2bd6ee84fae68"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_id"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.snapshot(uuid)",
+      "volatility": "v",
+      "body_sha256": "2fb30d8dd429d56cfed65a38afaa2ff9380f345ffd428cb5db826cdc52e0889a",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "587a4d43c6e3f73f483b65dedde9425f889ef49c75a42e883fb5075161b4d5c4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.terminal_upload_absent_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "f9c2e59bbe6566169f4f4967eb9d4ca87a119361efa830db42042c2105c9232f",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "07c0d90c1f52c039967c10c705037f986ebac1c46d6163c7f6f29a27dfa861a3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.terminal_upload_lineage_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "d24c072f4d985a83e6f6dd8cf7aa2ec502420c81677b8fe15037ef88689546f0",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bd47a6f452aa3d53354a65705e087d8aef0514e0b55b4f48f0132fd99942c14a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "listing_publication_private.upload_object_is_published_web_v1(uuid)",
+      "volatility": "s",
+      "body_sha256": "d6e9dddf8012357d9c111efa23c89e80785c7550c40c6b3c94dd92ffc35b011a",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "8dfed3c4f0906056d755fb77740a5cb65a88fa91515dede0ea98b9f0258aec4f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_snapshot"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.enrich_snapshot(jsonb)",
+      "volatility": "s",
+      "body_sha256": "dc3139321920576fcd7c0f3da78b4a269f1c93de5ae98e6ae0b83fb294e3267e",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "jsonb"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b688676dd47b7ac585ac07e39d930a7e09cd6c369d550e03408a5607f39153bb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_kind",
+        "p_period"
+      ],
+      "leakproof": false,
+      "signature": "listing_terms_private.project_terms(text, text)",
+      "volatility": "i",
+      "body_sha256": "3dc26b5361fd5456a66ed0b74e7b216d3a0f82725ecadd1a25546ba9baa14ee8",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "text",
+        "text"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "0d2419d3dd442bdc9c54e557d3f58e6454b2fc8857e89516734a5fc53ca06ff7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.claim_listing_account_source_cleanup_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "b55be6237ca06e4c308d6a2bca2af05e6122ed6a44c8585064515bce34565c55"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.claim_listing_account_terminal_cleanup_v1(uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "89e650bd0af7e08d4bed1b80d83093234129f5218466a852b40466ffb9f168bb",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1bd4edaf11daaa6e5495df4311191e9e215edfd3f028ab318ec37a1fe9623035"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "volatility": "s",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_v2(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "cfe7bb7228160914774730e03fcd79c496128db1604904c6a5f2e44313e73cd2",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "bf477adbf64eb9c5762023f68d79a26be79157a6c494363a15b8bcf18ac631e2"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_request_key"
+      ],
+      "leakproof": false,
+      "signature": "public.get_my_listing_publication_journey_with_terms_v1(uuid, uuid, uuid)",
+      "volatility": "v",
+      "body_sha256": "34b399dc0ece62d74b8179a2691c3630a6912ec1d53c8e7c1fbb680098b5c3c0",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "5fae87fff06eae565ad3382c96604f1ffea737739b364cc6f7fdd71cc00ee968"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": null,
+      "leakproof": false,
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "volatility": "s",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_identity_id"
+      ],
+      "leakproof": false,
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "volatility": "v",
+      "body_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+      "return_type": "uuid",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": false,
+      "support_function": 0,
+      "definition_sha256": "805a65d73b1d4793e2947085de42f294cc46b13cb1e08c66d3e83c9f6cffa5f3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_object_id",
+        "p_work_key",
+        "p_result"
+      ],
+      "leakproof": false,
+      "signature": "public.record_listing_account_terminal_cleanup_v1(uuid, uuid, uuid, uuid, text)",
+      "volatility": "v",
+      "body_sha256": "6f03c6bc5ca42417486b744fbae717d4d087b4116777dce2b4e74d0250ce5994",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "text"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "a69109aed4d7019d3a938fe8897b2e4c2884b896adb0a12cbee758335e4b9fa4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "selqiro_listing_final_writer_v1",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_object_id",
+        "p_work_key",
+        "p_result"
+      ],
+      "leakproof": false,
+      "signature": "public.record_listing_cleanup_v1(uuid, uuid, text)",
+      "volatility": "v",
+      "body_sha256": "3ce56d88e557cc86a02ab3d48b89dadc7958a7a501c05f2f45b1126988bd7b2d",
+      "return_type": "jsonb",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, public, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid",
+        "uuid",
+        "text"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "153e191b8c1744e79f92dfc959d9be3ac8c5efa923a006d43f67c2d6a564325b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "kind": "f",
+      "rows": 0,
+      "owner": "postgres",
+      "binary": null,
+      "exists": true,
+      "strict": false,
+      "language": "sql",
+      "parallel": "u",
+      "arguments": [
+        "p_object"
+      ],
+      "leakproof": false,
+      "signature": "service_publication_private.retired_web_deleted(uuid)",
+      "volatility": "s",
+      "body_sha256": "8499bf5c028efdd7071a1622ce7e991ed3da6eaacd051f8637ba6a8b3c7c3735",
+      "return_type": "boolean",
+      "returns_set": false,
+      "configuration": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "default_count": 0,
+      "argument_modes": null,
+      "argument_types": [
+        "uuid"
+      ],
+      "security_definer": true,
+      "support_function": 0,
+      "definition_sha256": "2dd30692e87a255a064374fc253ba7b2322efd2e2c4a386eac0ec82f58aa107d"
+    }
+  ],
+  "module_sha256": {
+    "01_receipt.sql": "c4643ef4d134aff997f4eb638ddd55c543d223253b9fd68fca44367b9affc0a4",
+    "02_status_actor.sql": "fd6a3a096ce9651ae3a17ab4afde5ba6d3926e4b4b4a5e7ef289d092dcfa5ed3"
+  },
+  "authority_scope": "Corrected exact retained authority from tests/authority.sql; supersedes minimal-fixture catalogs. Product modules and function bodies unchanged."
+}

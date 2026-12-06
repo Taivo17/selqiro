@@ -2,7 +2,7 @@ import { listingLocationExpired, listingLocationProofExpired,
   listingLocationSqlExpired } from "../attempts/prepareWithLocation";
 import { createFinalListingService } from "../final/finalizeListing";
 import { isId, receipt, type FinalReceipt } from "../final/finalContract";
-import { isUploadUuid, uploadRecord } from "../../../entities/listing/model/privatePublicationUpload";
+import { isUploadUuid, uploadRecord, PrivateUploadError } from "../../../entities/listing/model/privatePublicationUpload";
 import { isPublicationCapacityError } from "../../../entities/listing/model/publicationCapacity";
 import { LISTING_DETAILS_RESPONSE_BYTES, privateUploadHttp, type UploadFetch } from "../../../entities/listing/api/privateUploadHttp";
 import { assertPublicationActor, isHostedPublicationRuntime, type PublicationRuntimeConfig } from "./integrationRuntime";
@@ -17,6 +17,14 @@ import { parseUploadCleanupReport, type UploadCleanupReport } from "../../../ent
 import { parseListingCleanupSummary } from "../../../entities/listing/model/listingCleanupContinuation";
 import { listingDetailsActions, prepareListingDetailsArgs, listingDetailsPreparationError } from "./listingDetailsContract";
 import { prepareListingWithTermsArgs, listingOwnerTermsKeys } from "./listingOfferTermsContract";
+import { publicationStatusUpstreamFailure, publicationStatusTransportFailure,
+  type PublicationStatusFailure } from "../../../entities/listing/model/publicationStatusFailure";
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
+
+class StatusReadFailure extends Error {
+  constructor(readonly statusReport: PublicationStatusFailure) { super("outcome_unknown"); }
+  get status(): 409 | 503 { return [400, 404, 409, 422].includes(this.statusReport.upstreamHttpStatus ?? 0) ? 409 : 503; }
+}
 
 const ownerActions = {
   ...photoAdditionActions,
@@ -246,8 +254,28 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
         throw new Error("outcome_unknown");
       }
       if (action === "status" || action === "cancel") {
-        const read = () => rpc(action === "status" ? "get_my_listing_publication_journey_with_terms_v1"
-          : "cancel_my_listing_publication_journey_with_terms_v1", actorArgs(input, "requestKey"));
+        const args = actorArgs(input, "requestKey");
+        const read = async () => {
+          if (action === "cancel") return rpc("cancel_my_listing_publication_journey_with_terms_v1", args);
+          let result: Awaited<ReturnType<typeof privateUploadHttp>>;
+          try {
+            result = await privateUploadHttp(fetcher, c.projectOrigin + "/rest/v1/rpc/get_my_listing_publication_journey_with_terms_v1",
+              {method: "POST", headers, body: JSON.stringify(args)}, {signal: request.signal, responseBytes: 65536,
+                timeoutMs: PUBLICATION_STATUS_READ_BUDGET.rpcMs,
+                readErrorStatuses: [400, 404, 409, 422, 429, 500, 502, 503]});
+          } catch (error) {
+            if (error instanceof PrivateUploadError && ["outcome_unknown", "aborted", "invalid_response"].includes(error.code))
+              throw new StatusReadFailure(publicationStatusTransportFailure(error.code as "outcome_unknown" | "aborted" | "invalid_response"));
+            throw error;
+          }
+          if (result.status === 401 || result.status === 403) throw new Error("unauthorized");
+          if (result.status !== 200) {
+            const report = publicationStatusUpstreamFailure(result.status, result.json);
+            if (report) throw new StatusReadFailure(report);
+            throw new Error("outcome_unknown");
+          }
+          return result.json;
+        };
         const result = action === "status" ? await timePublicationStage(timing?.record, "status_rpc", read) : await read();
         if (action === "cancel") {
           const state = uploadRecord(result);
@@ -289,6 +317,8 @@ export function createJourneyRequestHandler(c: PublicationRuntimeConfig, images:
       }
       return response({error: "not_found"}, 404);
     } catch (error) {
+      if (action === "status" && error instanceof StatusReadFailure)
+        return reply({error: error.status === 409 ? "refused" : "outcome_unknown", statusReport: error.statusReport}, error.status);
       if (action === "owner-edit-details-save") {
         const known = listingDetailsPreparationError(error);
         if (known) return reply({error: "owner_contract", ...known}, known.code === "42501" ? 403 : 409);

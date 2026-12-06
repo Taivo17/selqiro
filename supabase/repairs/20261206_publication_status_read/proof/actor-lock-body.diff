@@ -1,0 +1,27 @@
+--- canonical-actor-lock-body
++++ status-actor-lock-body
+@@ -1,18 +1,20 @@
+-
+  PERFORM listing_publication_private.assert_hosted_preview_actor(actor);
+  IF actor IS NULL OR p_expected_identity_id IS NULL THEN
+   RAISE EXCEPTION 'listing_price_identity_required' USING ERRCODE='42501';
+  END IF;
+- SELECT p.active_identity_id INTO active_id FROM public.profiles p WHERE p.id=actor FOR UPDATE;
++ SELECT p.active_identity_id INTO active_id FROM public.profiles p
++ WHERE p.id=actor FOR SHARE;
+  IF active_id IS NULL OR active_id IS DISTINCT FROM p_expected_identity_id THEN
+   RAISE EXCEPTION 'listing_price_identity_changed' USING ERRCODE='42501';
+  END IF;
+- SELECT i.* INTO identity_row FROM public.identities i WHERE i.id=active_id AND i.status='active' FOR SHARE;
++ SELECT i.* INTO identity_row FROM public.identities i
++ WHERE i.id=active_id AND i.status='active' FOR SHARE;
+  IF NOT FOUND THEN
+   RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';
+  END IF;
+  IF identity_row.type='business' THEN
+-  PERFORM 1 FROM public.business_members m WHERE m.business_account_id=identity_row.business_account_id
++  PERFORM 1 FROM public.business_members m
++  WHERE m.business_account_id=identity_row.business_account_id
+     AND m.user_id=actor AND m.status='active' FOR SHARE;
+   IF NOT FOUND THEN
+    RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';

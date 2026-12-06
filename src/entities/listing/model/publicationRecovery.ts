@@ -1,19 +1,21 @@
 import { parseUploadCleanupReport, type UploadCleanupReport } from "./uploadCleanupReport";
+import { readPublicationStatusFailure, type PublicationStatusFailure } from "./publicationStatusFailure";
 
 export type PublicationRecoveryStage = "auth" | "prepare" | "status" | "publish" | "cancel" |
   "image" | "lock" | "journal" | "unknown";
 export type PublicationRecoveryCode = "auth_timeout" | "auth_failed" | "context_refused" |
   "network_failure" | "service_unavailable" | "request_refused" | "invalid_response" |
   "attempt_not_found" | "lock_busy" | "lock_unavailable" | "journal_invalid" |
-  "capacity_open" | "capacity_daily" | "capacity_bytes" | "unknown";
+  "capacity_open" | "capacity_daily" | "capacity_bytes" | "status_timeout" | "unknown";
 export type PublicationRecoveryDetail = Readonly<{
   code: PublicationRecoveryCode; stage: PublicationRecoveryStage; httpStatus?: number;
   cleanupReport?: UploadCleanupReport;
+  statusReport?: PublicationStatusFailure;
 }>;
 
 const codes = new Set<PublicationRecoveryCode>(["auth_timeout", "auth_failed", "context_refused",
   "network_failure", "service_unavailable", "request_refused", "invalid_response", "attempt_not_found",
-  "lock_busy", "lock_unavailable", "journal_invalid", "capacity_open", "capacity_daily", "capacity_bytes", "unknown"]);
+  "lock_busy", "lock_unavailable", "journal_invalid", "capacity_open", "capacity_daily", "capacity_bytes", "status_timeout", "unknown"]);
 const stages = new Set<PublicationRecoveryStage>(["auth", "prepare", "status", "publish", "cancel", "image", "lock", "journal", "unknown"]);
 
 /** Read only own data fields. Diagnostics never copy remote text or execute an error getter. */
@@ -29,11 +31,12 @@ export function readPublicationCleanupReport(value: unknown): UploadCleanupRepor
 function safeDetail(value: unknown, fallbackStage: PublicationRecoveryStage): PublicationRecoveryDetail {
   const code = field(value, "code"), stage = field(value, "stage"), status = field(value, "httpStatus");
   const cleanupReport = readPublicationCleanupReport(value);
+  const statusReport = readPublicationStatusFailure(value);
   return Object.freeze({code: codes.has(code as PublicationRecoveryCode) ? code as PublicationRecoveryCode : "unknown",
     stage: stages.has(stage as PublicationRecoveryStage) ? stage as PublicationRecoveryStage
       : stages.has(fallbackStage) ? fallbackStage : "unknown",
     ...(typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599 ? {httpStatus: status} : {}),
-    ...(cleanupReport ? {cleanupReport} : {})});
+    ...(cleanupReport ? {cleanupReport} : {}), ...(statusReport ? {statusReport} : {})});
 }
 
 /** Legacy control-flow messages stay finite; only allowlisted metadata reaches the UI. */

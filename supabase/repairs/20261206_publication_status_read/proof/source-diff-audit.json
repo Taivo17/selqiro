@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "canonical_actor_tail_only_profile_lock_mode_changed": true,
+    "isolation_and_expected_user_checks_unchanged": true,
+    "new_helper_security_invoker": true,
+    "no_new_write_statement": true,
+    "only_journey_callee_changed": true,
+    "profile_shared_exact_actor_row": true
+  },
+  "comparison": "Whitespace-only normalization of exact retained actor guards/tail and journey body; only the profile lock mode and journey callee change.",
+  "format": "selqiro-publication-status-read-source-diff-audit-v1",
+  "native_concurrency": "blocked_unix_socket_operation_not_permitted",
+  "official_sources": [
+    "https://www.postgresql.org/docs/17/explicit-locking.html#LOCKING-ROWS",
+    "https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED"
+  ],
+  "source_commit": "752e7dd7622df7712ab04b9644cde4b3d02bea1d",
+  "source_tree": "cadb16f2883abf49674027f2ba0cae0e0fc98bb1",
+  "sql_modules_sha256": {
+    "01_receipt.sql": "c4643ef4d134aff997f4eb638ddd55c543d223253b9fd68fca44367b9affc0a4",
+    "02_status_actor.sql": "fd6a3a096ce9651ae3a17ab4afde5ba6d3926e4b4b4a5e7ef289d092dcfa5ed3"
+  }
+}

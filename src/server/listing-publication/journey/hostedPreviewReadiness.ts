@@ -6,6 +6,7 @@ import { HOSTED_PREVIEW_RELEASE_ID, HOSTED_PREVIEW_STORAGE_CONTRACT,
   type HostedPreviewCapability } from "../../../shared/config/hostedPreviewProtocol";
 import { isHostedPreviewConfig, type HostedPreviewConfig } from "./hostedPreviewConfig";
 import { createInFlightReadGroup } from "./inFlightRead";
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
 
 const readinessKeys = ["schema_version", "scope", "storage_contract", "cleanup_mode", "project_ref",
   "release_id", "instance_id", "enabled", "actor_user_id", "actor_allowed"].sort().join(",");
@@ -41,7 +42,7 @@ async function readHostedPreviewContract(c: HostedPreviewConfig, expectedUserId:
     method: "POST", headers: {apikey: c.serviceKey, authorization: "Bearer " + c.serviceKey, "content-type": "application/json"},
     body: JSON.stringify({p_expected_project_ref: c.projectRef, p_expected_release_id: HOSTED_PREVIEW_RELEASE_ID,
       p_expected_instance_id: c.instanceId, p_expected_user_id: expectedUserId}),
-  }, {signal, responseBytes: 4096, timeoutMs: 10000,
+  }, {signal, responseBytes: 4096, timeoutMs: PUBLICATION_STATUS_READ_BUDGET.serverReadinessMs,
     ...(publicDiagnostic ? {readErrorStatuses: diagnosticErrorStatuses} : {})});
   if (publicDiagnostic && r.status !== 200) throw new PublicReadContractFailure(r.status, r.json);
   if (r.status !== 200 || !r.json || typeof r.json !== "object" || Array.isArray(r.json))
@@ -88,7 +89,7 @@ export async function assertHostedPreviewActor(c: HostedPreviewConfig, token: st
       || typeof token !== "string" || !/^[A-Za-z0-9._-]{1,8192}$/.test(token)) throw new Error("unauthorized");
   const auth = await privateUploadHttp(fetcher, c.projectOrigin + "/auth/v1/user", {
     method: "GET", headers: {apikey: c.publicKey, authorization: "Bearer " + token},
-  }, {signal, responseBytes: 65536, timeoutMs: 10000});
+  }, {signal, responseBytes: 65536, timeoutMs: PUBLICATION_STATUS_READ_BUDGET.serverAuthMs});
   if (auth.status !== 200 || !auth.json || typeof auth.json !== "object" || Array.isArray(auth.json))
     throw new Error("unauthorized");
   if ((auth.json as Record<string, unknown>).id !== expectedUserId) throw new Error("context_changed");

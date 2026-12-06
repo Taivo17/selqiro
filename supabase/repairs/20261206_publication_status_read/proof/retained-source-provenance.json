@@ -1,0 +1,541 @@
+[
+  {
+    "prosrc_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 131,
+    "signature": "public.listing_actor_uid_hosted_v1()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+    "source_sha256": "69c6005ed959afeb22bd1db3e597f23d17e7dfe86c968a35f512f94f34c995c8",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "2e41806725b8c4f9af82e4541d8fc4a17faae54aa36dc5d63be1c40c753f841f",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 179,
+    "signature": "listing_publication_private.hosted_storage_contract_ready()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+    "source_sha256": "69c6005ed959afeb22bd1db3e597f23d17e7dfe86c968a35f512f94f34c995c8",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+    "language": "plpgsql",
+    "security_definer": true,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp",
+      "lock_timeout=2s"
+    ],
+    "source_start_line": 188,
+    "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+    "source_sha256": "69c6005ed959afeb22bd1db3e597f23d17e7dfe86c968a35f512f94f34c995c8",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=public, auth, pg_temp"
+    ],
+    "source_start_line": 890,
+    "signature": "public.current_user_has_identity_access(uuid)",
+    "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+    "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, public, auth, pg_temp"
+    ],
+    "source_start_line": 550,
+    "signature": "public.lock_listing_creation_actor_v1(uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql",
+    "source_sha256": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, public, auth, pg_temp"
+    ],
+    "source_start_line": 134,
+    "signature": "listing_publication_private.require_actor(uuid,uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "4ad0dfc376d427fd8f15bf9ecb854eedf6e6fc3623eae96b48d5d4fae7be8e81",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 500,
+    "signature": "listing_publication_private.require_upload_service()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "1b18c9905f814da8dd912b3aa3d287e24fc0f6cbdcdd0a76fb503e21f64cce2c",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, public, auth, pg_temp"
+    ],
+    "source_start_line": 506,
+    "signature": "listing_publication_private.lock_upload_service_actor(uuid,uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "850448443eaf921951a1dfafc66443badea1258057a68037ac4ae594003ea38f",
+    "language": "plpgsql",
+    "security_definer": true,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 5,
+    "signature": "listing_publication_private.lock_account_upload_actor_v1(uuid,uuid)",
+    "source": "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql",
+    "source_sha256": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "1b0952696e4e8cd32e339fa60c00a161a5183d72d83950b66ef3a463d838df1e",
+    "language": "plpgsql",
+    "security_definer": true,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 11,
+    "signature": "listing_publication_private.lock_account_upload_identity_v1(uuid,uuid)",
+    "source": "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql",
+    "source_sha256": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+    "language": "plpgsql",
+    "security_definer": true,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog",
+      "lock_timeout=2s"
+    ],
+    "source_start_line": 3,
+    "signature": "jobs_private.require_available_accounts_v1(uuid,uuid)",
+    "source": "supabase/releases/account-job-write-fence-v1/account-availability.sql",
+    "source_sha256": "414146879ef910d1c59b1eac3e11d0ae95a59208d62ec6a1c6955de497d11f5d",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "b298c2f1969266f7378a1f87da9ef22553826b4a57e6f2b8d790f8d7ff2f7cfb",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 91,
+    "signature": "listing_publication_private.managed_image_root_v1(uuid)",
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/01_binding.sql",
+    "source_sha256": "c4aa01406f310aab369d2577359efe76ab5f95c56bf28189e7fe665f1104b3d3",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "da52bce397d85abf784763784bd458e63189eeb10e68d4e5dfd33579e6b3d043",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 76,
+    "signature": "listing_publication_private.managed_image_origins_v1(uuid)",
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/01_binding.sql",
+    "source_sha256": "c4aa01406f310aab369d2577359efe76ab5f95c56bf28189e7fe665f1104b3d3",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "fa8d14e981e08676e8b469c68dffa1440280a113884d2cd2f5fea5aaab9a0f9b",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 507,
+    "signature": "listing_publication_private.legacy_cleanup_state_before_multipart_v2(uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+    "source_sha256": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 784,
+    "signature": "listing_publication_private.object_cleanup_state(uuid)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+    "source_sha256": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "956ba061c93b40777606ecf91f1f17ca5684428ffc7f8b02f8f6402ab4aa8276",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 800,
+    "signature": "listing_publication_private.protect_cleanup()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+    "source_sha256": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "af6f79db1bdca7d8347ae4132fcff06b0954606e44238828e9edf683c2646333",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 97,
+    "signature": "listing_publication_private.protect_slot()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "eb7ab6d477369b13d9c1561852fda698112301277dd30039e144b7685b297701",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 102,
+    "signature": "listing_publication_private.protect_object()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "db65e3f490bac3ab8baf31d4d8996d9311899145db7d7fcad8c9b37da89cf13b",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 712,
+    "signature": "listing_publication_private.protect_web_image()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "18870001360c4cd5d2bf9593b1200d2dadc6bb0d2c8553cdc271778182da3e3d",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 1033,
+    "signature": "listing_publication_private.protect_publication()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "afa22939a483484282bf5a780da25f14b207d02e0fb57fce3d53d621645ceb93",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 290,
+    "signature": "listing_publication_private.protect_attempt()",
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "a9beb7e226bfd1286ada24a58d65a8bdee2169552b64cb566c01b5d1c439686e",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 199,
+    "signature": "listing_publication_private.protect_multipart_session()",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+    "source_sha256": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "e0c5f02c760c5f18fe786bc275b035ee7c924f5098bdc87996b4717b72b4d2f0",
+    "language": "plpgsql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 23,
+    "signature": "listing_publication_private.protect_managed_image_addition_v1()",
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/01_binding.sql",
+    "source_sha256": "c4aa01406f310aab369d2577359efe76ab5f95c56bf28189e7fe665f1104b3d3",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "3ce56d88e557cc86a02ab3d48b89dadc7958a7a501c05f2f45b1126988bd7b2d",
+    "language": "plpgsql",
+    "security_definer": true,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, public, pg_temp",
+      "lock_timeout=2s"
+    ],
+    "source_start_line": 1463,
+    "signature": "public.record_listing_cleanup_v1(uuid,uuid,text)",
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "owner": "selqiro_listing_final_writer_v1"
+  },
+  {
+    "prosrc_sha256": "fe3615797208d37fe30522c62fef4e7ac29ffc89ff4fedb52d33908c94e59791",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 4,
+    "signature": "listing_publication_private.hosted_completed_source_deleted_v1(uuid)",
+    "source": "supabase/repairs/20261104_hosted_completed_source_cleanup/changes.sql",
+    "source_sha256": "ba8a028c16453d0eb0007d565897f7e6af3c3cbe2b285932e060e29a4643961e",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "8499bf5c028efdd7071a1622ce7e991ed3da6eaacd051f8637ba6a8b3c7c3735",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 96,
+    "signature": "service_publication_private.retired_web_deleted(uuid)",
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "909b805840eb8e0b4f96ceed334a954cc3368c2befd8487d95e966be87362042",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 243,
+    "signature": "horse_publication_private.retired_web_deleted(uuid)",
+    "source": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+    "source_sha256": "915c959aaec954f88852196e97c9b1c8cb400ebed500ec7f5e3096843994020d",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "a66d809f5f840520b12140225f31a9313ff71c501f6731c9e44ae4a7479bb5a9",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 3,
+    "signature": "listing_publication_private.hosted_retired_web_deleted_v1(uuid)",
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/10_retired_cleanup.sql",
+    "source_sha256": "45ac9f6f4e5da67518d2b1d197b4ea0d51b317bc0de4d22b04d1deb4a61e800e",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "07f76448b424891ff2316ea8c219d1e6af32fec1d8133e486174cc752b544e8e",
+    "language": "sql",
+    "security_definer": false,
+    "volatility": "v",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 354,
+    "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "d6e9dddf8012357d9c111efa23c89e80785c7550c40c6b3c94dd92ffc35b011a",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 366,
+    "signature": "listing_publication_private.upload_object_is_published_web_v1(uuid)",
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "owner": "postgres"
+  },
+  {
+    "prosrc_sha256": "f1e4717f54a283f42bd42355385dc181dd988d4d536e4363644e77a492366102",
+    "language": "sql",
+    "security_definer": true,
+    "volatility": "s",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ],
+    "source_start_line": 55,
+    "signature": "listing_publication_private.pending_upload_reserved_bytes_v1(uuid)",
+    "source": "supabase/repairs/20261108_upload_capacity/01_capacity.sql",
+    "source_sha256": "fda68efa66d00eddb8cc3ec04d89267af67adc600ccbcfb9b808a7118a0b8fd9",
+    "owner": "postgres"
+  },
+  {
+    "source": "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql",
+    "source_sha256": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+    "name": "listing_publication_private.account_source_cleanup_eligible_v1",
+    "prosrc_sha256": "8bb018eb905796074d5aa58761b071a4394ac451e9cf6b59b6c5ba95bf6ba770",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "name": "listing_publication_private.lock_account_source_cleanup_context_v1",
+    "prosrc_sha256": "fc54d986b3a10c1ddb32a6eddbdf2630bebd150f9cf6641679f371da152397db",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp",
+      "lock_timeout=2s"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql",
+    "source_sha256": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+    "name": "public.claim_listing_account_source_cleanup_v1",
+    "prosrc_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp",
+      "lock_timeout=2s"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/01_binding.sql",
+    "source_sha256": "c4aa01406f310aab369d2577359efe76ab5f95c56bf28189e7fe665f1104b3d3",
+    "name": "listing_publication_private.managed_image_family_v1",
+    "prosrc_sha256": "2c6bc068ced36e17b190dbeeb0c1dd834d0fc94486ae741c3df738dcc77b3871",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261106_published_photo_addition/modules/07_deletion_receipts.sql",
+    "source_sha256": "58664559d89487a8a16145626c0ebdca4cc46726cec2018d18a302662eb3b2bc",
+    "name": "listing_publication_private.final_receipt",
+    "prosrc_sha256": "8a77bc3edaa7dc0c8ea761b825069e8d5c1182cc15172096ff116c61e52bf8c8",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+    "source_sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "name": "listing_publication_private.snapshot",
+    "prosrc_sha256": "2fb30d8dd429d56cfed65a38afaa2ff9380f345ffd428cb5db826cdc52e0889a",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+    "source_sha256": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "name": "listing_publication_private.assert_non_horse_attempt_v1",
+    "prosrc_sha256": "3fce8d5e86ea84c2562a1fd8c9e863ae255c58bbd258583686bcc1b4b2e91df8",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+    "source_sha256": "915c959aaec954f88852196e97c9b1c8cb400ebed500ec7f5e3096843994020d",
+    "name": "public.get_my_listing_publication_journey_v2",
+    "prosrc_sha256": "0ced5b1ff4f17a6323f96afe6e0d5553283dc0fca6bbb6dafdba725788cdc963",
+    "configuration": [
+      "search_path=pg_catalog, pg_temp"
+    ]
+  },
+  {
+    "source": "supabase/releases/listing-offer-terms-v1/03_publication.sql",
+    "source_sha256": "805e68301030b86f33408b5aeab6ae41504f2d0d1191dc24fc3b0077081971e7",
+    "name": "listing_terms_private.enrich_snapshot",
+    "prosrc_sha256": "dc3139321920576fcd7c0f3da78b4a269f1c93de5ae98e6ae0b83fb294e3267e",
+    "configuration": [
+      "search_path=pg_catalog"
+    ]
+  },
+  {
+    "source": "supabase/releases/listing-offer-terms-v1/03_publication.sql",
+    "source_sha256": "805e68301030b86f33408b5aeab6ae41504f2d0d1191dc24fc3b0077081971e7",
+    "name": "public.get_my_listing_publication_journey_with_terms_v1",
+    "prosrc_sha256": "34b399dc0ece62d74b8179a2691c3630a6912ec1d53c8e7c1fbb680098b5c3c0",
+    "configuration": [
+      "search_path=pg_catalog",
+      "lock_timeout=2s"
+    ]
+  },
+  {
+    "source": "supabase/releases/listing-offer-terms-v1/01_terms.sql",
+    "source_sha256": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d",
+    "name": "listing_terms_private.project_terms",
+    "prosrc_sha256": "3dc26b5361fd5456a66ed0b74e7b216d3a0f82725ecadd1a25546ba9baa14ee8",
+    "configuration": [
+      "search_path=pg_catalog"
+    ]
+  }
+]

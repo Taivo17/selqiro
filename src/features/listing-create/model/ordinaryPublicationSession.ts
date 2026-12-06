@@ -20,6 +20,7 @@ import { readOrdinaryPublicationResult } from "./ordinaryPublicationResult";
 import { readRestoredOrdinaryPublication } from "./ordinaryPublicationRestore";
 import { bindEditableDraftBinding, type EditableDraftBinding, type EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
 import { PublicationPhotoPreparationQueue } from "./publicationPhotoPreparationQueue";
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
 export type PublicationView = Readonly<{
@@ -47,6 +48,7 @@ function recoveryMessage(detail: PublicationRecoveryDetail, fallback: string): s
     invalid_response: "publicationResponseInvalid", attempt_not_found: "publicationAttemptNotFound",
     lock_busy: "busyElsewhere", lock_unavailable: "publicationLockUnavailable", journal_invalid: "publicationJournalInvalid",
     capacity_open: "publicationCapacityOpen", capacity_daily: "publicationCapacityDaily", capacity_bytes: "publicationCapacityBytes",
+    status_timeout: "publicationStatusTimedOut",
   };
   return messages[detail.code] ?? fallback;
 }
@@ -59,6 +61,7 @@ export class OrdinaryPublicationSession {
   private operation: Promise<void> | null = null;
   private remoteIntent = false;
   private terminalRequestKey: string | null = null;
+  private automaticReadAfter: {requestKey: string; time: number} | null = null;
   private stage: PublicationRecoveryStage = "unknown";
   private contextRejectionNotified = false;
   private files = new Map<string, Blob>();
@@ -162,14 +165,24 @@ export class OrdinaryPublicationSession {
    * never resume files, prepare an attempt, or reinterpret a definitive refusal. */
   canAutomaticallyInspect(): boolean {
     if (this.operation || this.abort.signal.aborted || this.view.phase !== "unknown"
-      || !["unknown", "network_failure", "service_unavailable", "lock_busy", "auth_timeout"].includes(this.view.recovery?.code ?? "")) return false;
-    try { const journal = this.journal(); return !journal.terminal && !preparationRejected(journal); }
+      || !["unknown", "network_failure", "service_unavailable", "lock_busy", "auth_timeout", "status_timeout"].includes(this.view.recovery?.code ?? "")) return false;
+    try { const journal = this.journal(); return !journal.terminal && !preparationRejected(journal) && !this.automaticReadCooling(journal); }
     catch { return false; }
+  }
+  private automaticReadCooling(journal: JourneyJournal): boolean {
+    // This session already owns one immutable actor. The extra request-key check
+    // prevents a prior attempt's pause from delaying another saved intent.
+    return this.automaticReadAfter?.requestKey === journal.requestKey && Date.now() < this.automaticReadAfter.time;
   }
   private failed(g: number, error: unknown, fallback: string, stage = this.stage) {
     if (g !== this.generation || this.abort.signal.aborted) return;
     const code = error instanceof Error ? error.message : "outcome_unknown";
     const recovery = publicationRecoveryDetail(error, stage);
+    if (stage === "status" && ["unknown", "network_failure", "service_unavailable", "lock_busy", "auth_timeout", "status_timeout"].includes(recovery.code)) {
+      try { this.automaticReadAfter = {requestKey: this.journal().requestKey,
+        time: Date.now() + PUBLICATION_STATUS_READ_BUDGET.automaticCooldownMs}; }
+      catch { /* An unreadable journal remains unavailable; never create a new intent. */ }
+    }
     if (code === "context_changed") {
       this.change({phase: "unknown", message: recoveryMessage(recovery, "publicationContextRefused"), recovery});
       if (!this.contextRejectionNotified) {
@@ -224,7 +237,7 @@ export class OrdinaryPublicationSession {
   private async status(g: number, j: JourneyJournal, signal = this.abort.signal, expectedAttemptId?: string) {
     this.stage = "status";
     const value = await this.deps.request("status", this.args(j), signal); this.checkGeneration(g);
-    // The short reconciliation deadline may expire even if a transport ignores
+    // The bounded reconciliation deadline may expire even if a transport ignores
     // abort. Its late reply must not overwrite the visible uncertain result.
     if (signal.aborted) throw new Error("context_changed");
     const result = publicationJourney(value, this.deps.actor, j.requestKey);
@@ -273,7 +286,10 @@ export class OrdinaryPublicationSession {
       } catch (error) { this.failed(this.generation, error, "outcomeUnknown", "journal"); }
       return Promise.resolve();
     }
-    if (options.automatic) return this.restore(saved);
+    if (options.automatic) {
+      if (this.automaticReadCooling(saved)) return Promise.resolve();
+      return this.restore(saved);
+    }
     return this.run(async g => {
       const journal = this.journal();
       const snapshot = await readOrdinaryPublicationResult(signal => this.status(g, journal, signal), this.abort.signal);
@@ -488,6 +504,7 @@ export class OrdinaryPublicationSession {
       }
       this.checkGeneration(generation);
       this.files.clear(); this.photoPreparation.clear(); this.remoteIntent = false; this.terminalRequestKey = null;
+      this.automaticReadAfter = null;
       // Editing reopens after both the exact cache retirement and journal clear.
       cleared = expected; this.change(initial());
     }).catch(() => {

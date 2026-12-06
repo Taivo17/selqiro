@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { PublicationRecoveryDetail } from "../../../entities/listing/model/publicationRecovery";
 import { parseUploadCleanupReport } from "../../../entities/listing/model/uploadCleanupReport";
+import { parsePublicationStatusFailure } from "../../../entities/listing/model/publicationStatusFailure";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { listingCreateMessages } from "../model/listingCreateMessages";
 
@@ -13,9 +14,11 @@ export default function PublicationRecoveryDetails({detail}: {detail?: Publicati
   const [copyFailed, setCopyFailed] = useState(false);
   if (!detail) return null;
   const cleanupReport = parseUploadCleanupReport(detail.cleanupReport);
+  const statusReport = parsePublicationStatusFailure(detail.statusReport);
   const text = JSON.stringify({format: "selqiro-publication-recovery-v1", stage: detail.stage, code: detail.code,
     ...(Number.isInteger(detail.httpStatus) && detail.httpStatus! >= 100 && detail.httpStatus! <= 599
-      ? {httpStatus: detail.httpStatus} : {}), ...(cleanupReport ? {cleanupReport} : {})}, null, 2);
+      ? {httpStatus: detail.httpStatus} : {}), ...(cleanupReport ? {cleanupReport} : {}),
+    ...(statusReport ? {statusReport} : {})}, null, 2);
   const copy = async () => {
     try { await navigator.clipboard.writeText(text); setCopied(text); setCopyFailed(false); }
     catch { setCopyFailed(true); }

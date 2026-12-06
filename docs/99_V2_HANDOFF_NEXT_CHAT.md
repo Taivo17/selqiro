@@ -1,51 +1,50 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 06.12.2026 Europe/Tallinn — 86be11f koos SQL-kinnitusega vastu võetud; avaldamise järelteate ja ooteaja lähtekoodiparandus ette valmistatud
+Seisukirje: 06.12.2026 Europe/Tallinn — 752e7dd ja ajalooline logiraport vastu võetud; avaldamise seisu paranduse pakett ette valmistatud
 
 ## Praegune checkpoint
 
-86be11f tegelik SQL-paigaldus, lähtekoodi commit/push ja sama commit’i Ready / Production on vastu võetud. Kasutaja kinnitas Garaaz kontol kaks järjest edukat kümne fotoga kuulutust; avalik galerii näitab mõlemal 1/10. Minu ala koristustõrget enam ei näidatud. Alles on varem kinnitatud avaldamise uuesti kontrollimise segadus ning kasutaja hinnangul umbes kaheminutiline avaldamine. Uus source-only parandus säilitab kinnitatud tulemuse, muudab vana keeldumise sõnumit ja vähendab tõendatult välditavat ootamist. Uue paranduse telefoni mõju pole veel mõõdetud.
+752e7dd tegelik Maci commit/push ja kasutaja sama commit’i Ready / Production on vastu võetud. Uue kuulutuse avamine jääb telefonis status/service_unavailable/503 või status/unknown ette. Edukas piiratud logilugemine näitab kuut statusRPC HTTP500 ja kolme HTTP200 vastust, nelja 55P03 luku-ootamise ning kaht 57014 päringuajapiirangu sündmust. Täpne seos ühe telefoni, päringu või SQL-funktsiooniga ei ole logide korrelatsiooniväljade puudumise tõttu tõendatud. Käesolev parandus ühtlustab vastuse ootamise piire ja kitsendab serveri seisu lugemist; tootmismõju pole veel kinnitatud.
 
 ## Lähtekood ja tõendi piir
 
-- **Tegelik lähtealus:** 86be11f9ba61c2b3d2c7f5c9fdd09c7f16f1d91c; puu 356f7759ac6627a98dcb0ad6ab8981fb45c9c530; 2972 faili. Aktsepteeritud inventuuri SHA-256 f7c4cdfcb10407b01eab5427b9d0aa26438c3145f3fc62900d860340e433ac9d.
-- **Vastu võetud paigaldus:** 18:50 Maci raport c6e40af65a1c6e282de9f6e4bbcfb63bae6d6d8b9d791a941e82df3a5e813b1d; täpselt üks SQL-katse, pärast COMMIT-i installed=true ja changed=true, sama käivituse commit/push. 486 käsu täielikud lähte-, indeksi-, puu- ja remote-tõendid ning kõik 78 paketifaili klapivad. cleanup-claim-applied-20261206.json ja cleanup-claim-installed-20261206.json.
-- **Kasutaja tõend:** Xiaomi Redmi Note 14 Pro / Chrome, Garaaz. Test 10 pilti ning 10 pildi test 2 ilmusid avalikult kõigi kümne fotoga. 19:31 tõrkeinfo on stage=status/code=unknown. See tõendab tulemuse lugemise tõrget; võrgu, autentimise või päringu täpset viivitust kuvatõmmis ei erista.
-- **Kinnitatud tulemus:** Varem serverist kinnitatud avaldamise/katkestamise tulemus säilib täpselt kasutaja, identiteedi ja requestKey küljes. Kohalik vaatlus on ajalooline kasutajaliidese teave, mitte serveri kirjutusõigus. Võõras või vigane marker ei anna luba uut avaldamist alustada ega vana sisu kustutada.
-- **Vana keeldumine:** Salvestatud prepareRejected jääb korduskäsu ohutuse jaoks alles. Taastamisel kuvatakse mustandi jätkamise teadet; vana capacity_bytes ei väida enam, et maht on praegu täis. Uue päringu tegelik keeldumine jääb nähtavaks.
-- **Automaatne kontroll:** Veel teadmata tulemusega vana päevik saab kuni kaks eraldi 8 s lugemist 250 ms vahega. Fookuse või ühenduse taastumisel ühendatakse samaaegsed sündmused üheks lugemiseks. Automaatselt ei korrata avaldamist, üleslaadimist ega katkestamist.
-- **Pildid ja ooteaeg:** Värske kuulutuse pildid valmistatakse ühe kohaliku tööna korraga ette juba valimise järel. Muutumatuid baite ja senist retsepti kasutatakse Publish-klõpsu hetke SHA-tõendiga; enne klõpsu pilte serverisse ei saadeta. Jätkamise täpne vana retsept ja räsikontroll säilivad. Kinnitatud hosted-avalduse vastus ei oota teist koristusringi; püsiv taustakoristus jätkub.
-- **Kohalik mustand:** Senised kasutaja/identiteedi/sisuversiooni põhised väljad ja algsete fotode baidid säilivad IndexedDB-s. Lisa järgmine lõpetab ainult kinnitatud katsega seotud sisuversiooni; uuem mustand jääb alles. Telefoni täieliku lehelaadimise järel taastamine vajab endiselt kasutaja kinnitust.
-- **Ulatus:** Source-only rakenduse, testide ja tööüleandmise uuendus. Juba rakendatud SQL-faile, kvoote, õigusi ega ajapiire ei muudeta. Uue pakendi käivitaja ei loe andmebaasiühenduse andmeid ega käivita SQL-i. Teenused ja töö järgnevad tavakuulutuse vastuvõtule.
-- **Säiliv õiguste töö:** listings/listing_images PUBLIC SELECT USING(true) pind vajab eraldi lõpetamist pärast poe-rubriigi omaniku lugemistee asendamist. Käesolev parandus seda õiguste tööd ei asenda.
-- **Ajalugu:** history/before-publication-feedback-20261206-86be11f/ säilitab kolm eelmist seisufaili täpselt. Varasemad parandused ja nende tõendid säilivad.
+- **Tegelik lähtealus:** 752e7dd7622df7712ab04b9644cde4b3d02bea1d; puu cadb16f2883abf49674027f2ba0cae0e0fc98bb1; 2985 faili. Aktsepteeritud inventuuri SHA-256 67fdd798e25ce604deab2b03d233e77ad5aea5ecddc426430460a1d4761e723c.
+- **Vastu võetud paigaldus:** Maci paigaldusraport 75b958176b9ef87798ef0fd7e84ab0078a240fc48ce42af8f1f47ccdd60a242f kinnitab 752e7dd lähte-, indeksi-, build’i ja commit/push’i tulemused. Kasutaja lisas sama commit’i Ready / Production kuvatõmmise. Varasemaid rakendajaid ja SQL-kirjutusi ei korrata.
+- **Uus vaatlus:** 21:36 Tallinn vastu võetud v2 logiraport 0b3444b488efd21f0b62b91b89a1d0ec942409ea14a59784dc809672c55e862a: üks ajalooline GET, HTTP200, 132 piiratud sündmust, 0 SQL-käitust ja 0 kirjutust. Tõend: publication-status-observations-20261206.json.
+- **Kliendi ajapiirid:** Vana outer8s oli lühem serveri auth10s + readiness10s + statusRPC10s ahelast. Uus statusHTTP35s ning session15s + whole55s piir lubavad vastuse ära oodata. Edukas vastus tagastatakse kohe. Ühekordne statuslugemine asendab 250ms automaatse korduse; sama katse automaatset taastamist piirab10s paus. Aegunud getSession ei või alustada hilist päringut.
+- **Serveri seisu lugemine:** Uus kitsas SQL-repair puudutab lõppkinnituse lugemist ja staatuse actor-abifunktsiooni. Receipt võtab enne kallist tõendiarvutust ainult täpse attempt-family objektid; täieliku kustutuse tõendit ei muudeta. Status-read profilelukk on FOR SHARE, olemasolevad kirjutuste väravad ja profiili/identiteedi/liikmesuse kontrollid säilivad. Kahe sessiooni native-lukukatse on keskkonna socket-piirangu tõttu käivitamata; see piir jääb dokumentatsiooni.
+- **Tõrke põhjus:** StatusRPC suletud diagnostika säilitab ainult lubatud HTTP- ja SQLSTATE57014/55P03 väljad. Kasutajale kuvatakse lihtne selgitus. Andmebaasi vaba tekst, tokenid, request-võtmed ega teise konto sisu ei jõua tõrkeinfosse.
+- **Kinnitatud tulemus ja mustand:** 752e7dd terminalmarker, actor/request seosed, päevik, IndexedDB mustand ja originaalfotod säilivad. Uue mustandi ja vana teadmata avaldamise paralleelne eraldamine ei kuulu sellesse parandusse. Varem kinnitatud tulemuse korral uus kontroll ei käivitu.
+- **Ulatus:** Ühes paketis rakendus, sihitud katsed, uus SQL-repair ja tööüleandmine. Mac kontrollib täpset allikat, teeb sihitud testid ja ühe värske build’i enne üht guardedSQLtehingut; commit/push ainult kinnitatud installed-kviitungiga. Andmeridu, Storage-faile, kvoote ega olemasolevaid kirjutus- ja kustutusõigusi ei muudeta.
+- **Järgmine ulatus:** Teenuste ja töö voogude ühtlustamine järgneb tavakuulutuse vastuvõtule. E-posti, domeeni, kontode sulgemise ja V1 koristuse tööd jäävad oma kokkulepitud piiridesse.
+- **Ajalugu:** history/before-publication-status-read-20261206-752e7dd/ säilitab kolm eelmist seisufaili täpselt. Kõik varasemad repair’id ja tõendid jäävad alles.
 
 ## Tegelik kohalik katse
 
-- Lõplik 14 testifaili kataloog: 201/201 läbitud; 0 viga, katkestust, vahelejäetud või ootel katset. Kõik lähtefailid säilisid testide ajal muutumatuna. Kontrollitud on kinnitatud tulemuse taastamine, salvestustõrked, konto/käsu seosed, mustand, fotojärjekord, ajamõõtmine ja serveri lõpptulemus.
-- Tarnepaketi proof/application-tests.json ja .tap seovad kõik 201 nime täpsete sisendiräsidega. Värske Next.js 16.4.6 build’i väljund, 14 nõutud marsruudi ja 19 build-faili kontroll on proof/build-result.json ning proof/build.log failides. Native-telefoni või päris pilveteenuse jõudluskatset see ei asenda.
-- Esimene ühendatud kataloog paljastas kolme kliendirenderduse testikeskkonna React-condition konflikti. Tõend on säilitatud application-attempt-01 all; parandati ainult kolme testi laadijat ja ühist testiabifaili, tootmiskood ei muutunud. Samad 35 renderduskatset läbisid nii serveri- kui tavarežiimi. Seejärel läbis parandatud tervikkataloog 201/201.
-- Varasema 86be11f SQL-i ja 6ffa0a0 rakenduse tootmistoiminguid ei korrata käesoleva vastuvõtu jaoks. Kohalik katse ei ole telefoni kiiruse mõõtmine.
+- Rakendus: lõplikud117 sihitud testi läbitud,0 vahele jäetud; täpne kataloog ja TAP on paketis proof/app/. Varasem täielik TypeScripti kontroll läbis; diagnostikakoodide lõpliku täpsustuse järel läbis muudetud mudeli range tüübikontroll.
+- PostgreSQL17.6 single-user käitumine:84 täidetud kontrolli sünteetilises andmestikus. Autoriseerimise metadata viidi eraldi vastavusse accepted release-grantidega; installer võrdleb seda korrigeeritud kataloogi.
+- SQL-paigaldaja17 native baseline/installed/drift/rollback kontrolli ning ühendatud runtime24 sihitud testi läbisid. Tõendid on paketis proof/ all; lõplik SQL-leping f24620036c4f16a2dcd694b2ec0532e58bb9a18d64fbb469cb7391d674185043 kasutab korrigeeritud authority-kataloogi.
+- Päris kahe sessiooni lukukatse on keskkonna socket-piirangu tõttu BLOCKED, mitte läbitud. Täpne keha-diff ja PostgreSQL17 ametlikud lukureeglid on üle vaadatud. Native Maci build, tootmise SQL-tulemus ja telefoni kasutustee kinnitatakse alles tegeliku paigaldusraporti ning järelkontrolliga.
 
 ## Production / kasutajaliides
 
-- 86be11f on tegeliku SQL-kinnituse, commit/push’i ja sama commit’i Ready / Production kuvatõmmisega vastu võetud. Uus käesolev rakendusparandus on veel ette valmistatud.
-- Kaks kümne fotoga kuulutust on kasutaja ja avalike kuvatõmmistega kinnitatud; Minu ala varasemat tõrget enam ei näidatud. Selle põhjal ei väideta, et kogu koristusjärjekord on tühi või mingi täpne maht vabastatud.
-- Kaheminutiline avaldamine on kasutaja ligikaudne mõõt. Piltide saatmise teade hõlmab ka kontrollimist. Täpne faaside jaotus ja uue paranduse tegelik kiirus vajavad telefoni järelkontrolli.
+- 752e7dd on tegeliku paigaldusraporti ja matching Ready / Production kuvatõmmisega vastu võetud. Käesolev uus parandus pole veel tootmises rakendatud.
+- Kasutaja kaks varasemat 10-pildiga avaldamist õnnestusid; praegune uus-kuulutus vaade takerdub vana tulemuse lugemisse. Edukate avaldamiste sisu ja pildid säilivad.
+- Logivaatlus kinnitab seisu endpoint’i HTTP500 ja ajapiirangusündmused, kuid ei tõenda täpset blokeerivat rida, sessionit ega uut tootmisjõudlust.
 
 ## Üks järgmine töö
 
-Paigalda HOSTED_PORTAL.md source-only pakett selqiro-kuulutuse-avaldamise-parandus-20261206. Võta vastu sama jooksu raport ning õige uue commit’i Ready / Production. Seejärel kontrolli Garaaz kontol ühe kümne fotoga mustandi taastamist, avaldamist ja vormi juurde naasmist. Edukas tulemus peab avanema automaatselt ja Lisa järgmine peab näitama uut vormi. Teenuste ning töö samasugune kasutusvoog jätkub pärast seda vastuvõttu.
+Paigalda HOSTED_PORTAL.md üks selqiro-avaldamise-seisu-parandus-20261206 pakett. Võta vastu sama jooksu SQL-installed, sihitud testide/build’i ning commit/push’i raport ja seejärel sama uue commit’i Ready / Production. Telefoni esmane järelkontroll on olemasoleva Garaaz avaldamistulemuse avanemine ja Lisa järgmine kaudu vormini jõudmine; uut kuulutust ega uusi fotosid ei ole selle ummiku kontrollimiseks vaja. Teenused ja töö järgnevad pärast tavakuulutuse vastuvõttu.
 
-**Peatumisel:** STOP korral saada sama jooksu SAADA SEE FAIL JSON või raporti puudumisel STOP-rida; ära korda käsku ega kustuta päevikuid. Vana SQL-paranduse käsku enam ei käivitata. Tegelik avaldamis- või taastamistõrge säilitab sisu ning selle põhjuse; brauseri sisu ega kuulutusi mahu vabastamiseks ei kustutata.
+**Peatumisel:** STOP korral säilita sama jooksu raport ja päevikud. Ebakindlat SQL-kirjutust ei korrata; paketi --verify-only loeb ainult fikseeritud kataloogi ning ei kirjuta lähtekoodi, ei testi/buildi ega commit/push’i. Selle kasutamine toimub raporti põhjuse põhjal. Brauseri andmeid, mustandeid, kuulutusi ega pilte tõrke uurimiseks ei kustutata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva source-only uuenduse käsk ja telefoni kontroll.
-- docs/architecture/listing-publication-feedback-20261206.md — põhjused, lahendus, tõend ja piirid.
-- docs/continuity/cleanup-claim-applied-20261206.json ja cleanup-claim-installed-20261206.json — vastu võetud 86be11f paigaldus.
-- docs/architecture/listing-reliability-20261206.md — säiliv kohaliku mustandi ja avaldamise eristus.
+- docs/continuity/HOSTED_PORTAL.md — käesoleva ühendatud paranduse käsk ja olemasoleva telefonivaate kontroll.
+- docs/architecture/publication-status-read-20261206.md — põhjused, muudatused, tõendid ja piirid.
+- docs/continuity/publication-status-observations-20261206.json — vastu võetud piiratud logivaatlus.
+- supabase/repairs/20261206_publication_status_read/ — täpne SQL-kandidaat, leping ja guarded-paigaldus.
 
 ## Säilivad piirid
 
@@ -74,7 +73,7 @@ Paigalda HOSTED_PORTAL.md source-only pakett selqiro-kuulutuse-avaldamise-parand
 
 ## Keskkond
 
-- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Tegelik lähtealus 86be11f9ba61c2b3d2c7f5c9fdd09c7f16f1d91c ja aktsepteeritud 2972 lähtefaili. Ettevalmistus kasutab täpset eraldi koopiat; sünteetiline Git-indeks pole Maci commit ega ajalugu.
+- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Tegelik lähtealus 752e7dd7622df7712ab04b9644cde4b3d02bea1d ja aktsepteeritud 2985 lähtefaili. Ettevalmistus kasutab täpset eraldi koopiat; sünteetiline Git-indeks pole Maci commit ega ajalugu.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
 - Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.
 

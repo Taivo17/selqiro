@@ -50,18 +50,20 @@ async function fixture(work) {
 }
 
 test('focus and online events coalesce one recovery of a retryable unknown result, then stay quiet after confirmation', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']});
   await fixture(async f => {
-    f.mount(); await f.h.flush(); t.mock.timers.tick(250); await f.h.flush();
-    assert.equal(f.h.current.view.phase, 'unknown'); assert.equal(f.h.current.contextReady, true); assert.equal(f.calls.length, 2);
+    f.mount(); await f.h.flush();
+    assert.equal(f.h.current.view.phase, 'unknown'); assert.equal(f.h.current.contextReady, true); assert.equal(f.calls.length, 1);
+    f.h.event('focus'); f.h.event('online'); await f.h.flush(); assert.equal(f.calls.length, 1);
+    t.mock.timers.tick(10000); await f.h.flush();
     const pending = deferred(); f.reply(() => pending.promise);
     const reads = f.actorReads; f.h.event('focus'); f.h.event('online'); f.h.event('focus'); await f.h.flush();
-    assert.equal(f.actorReads, reads + 1); assert.equal(f.calls.length, 3); assert.equal(f.h.current.view.phase, 'busy');
-    f.h.event('focus'); f.h.event('online'); await f.h.flush(); assert.equal(f.calls.length, 3);
+    assert.equal(f.actorReads, reads + 1); assert.equal(f.calls.length, 2); assert.equal(f.h.current.view.phase, 'busy');
+    f.h.event('focus'); f.h.event('online'); await f.h.flush(); assert.equal(f.calls.length, 2);
     pending.resolve(structuredClone(journey)); await f.h.flush();
     assert.equal(f.h.current.view.phase, 'published'); assert.equal(f.writes, 1);
     const known = JSON.parse(f.saved.get(key(actor))); assert.deepEqual(known.terminal.receipt, receipt);
-    f.h.event('online'); f.h.event('focus'); await f.h.flush(); assert.equal(f.calls.length, 3); assert.equal(f.writes, 1);
+    f.h.event('online'); f.h.event('focus'); await f.h.flush(); assert.equal(f.calls.length, 2); assert.equal(f.writes, 1);
   });
 });
 
@@ -84,11 +86,12 @@ test('malformed status is not automatically repeated on focus or online', async 
 });
 
 test('an identity change during event recovery cannot persist a late receipt or expose the former result', async t => {
-  t.mock.timers.enable({apis: ['setTimeout']});
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']});
   await fixture(async f => {
-    f.mount(); await f.h.flush(); t.mock.timers.tick(250); await f.h.flush();
+    f.mount(); await f.h.flush();
     const original = f.saved.get(key(actor)), pending = deferred(); f.reply(() => pending.promise);
-    f.h.event('online'); await f.h.flush(); assert.equal(f.calls.length, 3);
+    t.mock.timers.tick(10000); await f.h.flush();
+    f.h.event('online'); await f.h.flush(); assert.equal(f.calls.length, 2);
     const other = {...actor, identityId: uuid(9)}; f.actor(other); f.h.event('changed'); await f.h.flush();
     assert.deepEqual(f.h.current.actor, other); assert.equal(f.h.current.view.phase, 'editing');
     pending.resolve(structuredClone(journey)); await f.h.flush();

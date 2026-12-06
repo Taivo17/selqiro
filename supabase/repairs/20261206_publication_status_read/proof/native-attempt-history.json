@@ -1,0 +1,28 @@
+{
+  "format": "selqiro-status-native-attempt-history-v1",
+  "final_executed_checks": 84,
+  "attempts": [
+    {
+      "label": "native-attempt-01",
+      "kind": "two-session infrastructure",
+      "outcome": "blocked before test execution",
+      "postgres_log_sha256": "a713257d1bf518206eb84559ce046f423e04a00f2e16106a80db3f49e3877afe",
+      "observed_error": "could not create Unix socket: Operation not permitted",
+      "retry_or_tcp_fallback": false
+    },
+    {
+      "label": "native-attempt-02",
+      "kind": "single-user test harness",
+      "outcome": "failed test SQL before candidate installation",
+      "cause": "SQL test label concatenation used + instead of ||; test files corrected, product SQL unchanged"
+    },
+    {
+      "label": "native-attempt-03",
+      "kind": "single-user final",
+      "outcome": "passed",
+      "checks": 84,
+      "report_sha256": "13203b9ecea174a21c25ec00ed8dee4d6f33afca8a98737108d68426e5e16d3a"
+    }
+  ],
+  "production_or_live_credentials_used": false
+}
