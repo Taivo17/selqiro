@@ -1,0 +1,366 @@
+{
+  "base_commit": "caccfc872a8cb30172523f4fee95c51c19ca3243",
+  "build": "passed",
+  "build_artifact_hashes": 19,
+  "build_artifact_paths_exact": true,
+  "build_framework": "Next.js 16.4.6",
+  "build_route_count": 14,
+  "commands": {
+    "all_source_index_tree_worktree_and_remote_outputs_bound": true,
+    "all_streams_complete_and_child_cleanup_confirmed": true,
+    "allowed_unset_git_config_indices": [
+      21,
+      48,
+      75,
+      102,
+      129,
+      157,
+      184,
+      212,
+      239,
+      267,
+      294,
+      321,
+      348,
+      376,
+      450,
+      476,
+      502,
+      506,
+      510,
+      515,
+      541,
+      545
+    ],
+    "count": 547,
+    "post_commit_dirty_observations": 8,
+    "post_commit_worktree_clean": true,
+    "stage_counts": {
+      "build": 1,
+      "git_add": 1,
+      "git_commit": 1,
+      "git_config": 22,
+      "git_diff": 38,
+      "git_diff_tree": 4,
+      "git_ls_files": 84,
+      "git_ls_remote": 22,
+      "git_ls_tree": 18,
+      "git_merge_base": 18,
+      "git_push": 1,
+      "git_remote": 44,
+      "git_rev_list": 4,
+      "git_rev_parse": 226,
+      "git_show": 43,
+      "git_symbolic_ref": 18,
+      "handoff": 1,
+      "listing_reliability": 1
+    }
+  },
+  "commit": "6ffa0a0320929b448302da68342eaef24a821d6e",
+  "database_apply_count": 0,
+  "database_requests": 0,
+  "entry_sha256": "9e3b7df37fc3837247fce616e67e8f63c7c5eef6ba76fdd50bd977d14178440c",
+  "evidence_limits": [
+    "Offline acceptance of supplied report and prepared source; no installer, tests, build, Git network operation, production query, database call or app action rerun by reviewer.",
+    "Command stdout/stderr are represented by complete length/hash records and structured test/build proofs, not full actual-run logs.",
+    "Prepared sealed test/build evidence is distinct from user Mac execution evidence.",
+    "The installer did not verify Vercel Ready/Production or browser behavior; the parent reviewer reports a separately supplied screenshot showing the matching 6ffa0a0 Ready/Production.",
+    "The user has not yet run the phone draft/publication validation. A separate new cleanup report shows source/claim HTTP 500 SQLSTATE 57014 after 8280 ms; no successful cleanup or freed quota is inferred from this installation report.",
+    "No current database catalog state, browser storage, user session, identity or publication receipt was observed by this review."
+  ],
+  "exact_commit_scope": {
+    "command_indices": [
+      447,
+      473,
+      499,
+      538
+    ],
+    "paths": 39,
+    "sha256": "9fa2215b81c5ba774b2af732ed754df657064e0f36f0e3c796115c1e951decbb"
+  },
+  "execution_finished_at_utc": "2026-12-06T15:10:40.933+00:00",
+  "execution_started_at_utc": "2026-12-06T15:09:37.135+00:00",
+  "format": "selqiro-offline-source-only-report-acceptance-v1",
+  "git_output_bindings": {
+    "after_flags": {
+      "bytes": 183308,
+      "command_indices": [
+        369,
+        380,
+        440,
+        466,
+        492,
+        531
+      ],
+      "sha256": "7d0b764d7205488845cec2577e2232ffcbc4292e82bbb958adf79a4ca021d280"
+    },
+    "after_stage": {
+      "bytes": 324620,
+      "command_indices": [
+        368,
+        379,
+        439,
+        465,
+        491,
+        530
+      ],
+      "sha256": "ce9c599c4dd9db12e31444d5877bc2032be992469cd19a20316a87eda595d73b"
+    },
+    "after_tree": {
+      "bytes": 333452,
+      "command_indices": [
+        441,
+        467,
+        493,
+        532
+      ],
+      "sha256": "0f0c51cd5e445db1fb3ffbc6143155739763a835dd846bfd96e088cb17f9ae25"
+    },
+    "before_flags": {
+      "bytes": 182182,
+      "command_indices": [
+        14,
+        25,
+        41,
+        52,
+        68,
+        79,
+        95,
+        106,
+        122,
+        133,
+        150,
+        161,
+        177,
+        188,
+        205,
+        216,
+        232,
+        243,
+        260,
+        271,
+        287,
+        298,
+        314,
+        325,
+        341,
+        352
+      ],
+      "sha256": "bcea0bdd9662aadd6cbc33d165ed69eb57f8a7639c3b000f9369b6e5fae5e508"
+    },
+    "before_main_ref": {
+      "bytes": 57,
+      "command_indices": [
+        22,
+        49,
+        76,
+        103,
+        130,
+        158,
+        185,
+        213,
+        240,
+        268,
+        295,
+        322,
+        349,
+        377,
+        451,
+        477,
+        503,
+        507,
+        511
+      ],
+      "sha256": "a182bb5aa8b03fd67f56b95834f72b78d00142aab1999f49913a54bc5eaf9677"
+    },
+    "before_stage": {
+      "bytes": 322582,
+      "command_indices": [
+        13,
+        24,
+        40,
+        51,
+        67,
+        78,
+        94,
+        105,
+        121,
+        132,
+        149,
+        160,
+        176,
+        187,
+        204,
+        215,
+        231,
+        242,
+        259,
+        270,
+        286,
+        297,
+        313,
+        324,
+        340,
+        351
+      ],
+      "sha256": "e68ce0f44fbd4fc21c53064dd14136f6be2d79983c3730ffe0e4592d23924fb4"
+    },
+    "before_tree": {
+      "bytes": 331357,
+      "command_indices": [
+        15,
+        42,
+        69,
+        96,
+        123,
+        151,
+        178,
+        206,
+        233,
+        261,
+        288,
+        315,
+        342,
+        370
+      ],
+      "sha256": "a27ba36a966e7f68efb80721a8ace5d67a47931cf93a786e917ed160d97ec104"
+    },
+    "commit_parent": {
+      "bytes": 82,
+      "command_indices": [
+        445,
+        471,
+        497,
+        536
+      ],
+      "sha256": "de7fe9e7f027088f7d35011f03b35e63809fa8777e98b8eff11148b2b55747b6"
+    },
+    "head": {
+      "bytes": 41,
+      "command_indices": [
+        437,
+        463,
+        489,
+        528
+      ],
+      "sha256": "2c8bc9c607ba5139026c4535cf5d33b105f7e695951b4636c10e30e46dc111fa"
+    },
+    "payload_stage": {
+      "bytes": 4071,
+      "command_indices": [
+        424
+      ],
+      "sha256": "310d5277ca2f51b637a3df9e61294173d8d1e5afbd129ec75033cc17b55113ef"
+    },
+    "porcelain_push": {
+      "bytes": 123,
+      "command_indices": [
+        512
+      ],
+      "sha256": "c15fa6c6143399bdff69fda68fa41c5bc2ccccefc4b53b797bd312e81309f8f1"
+    },
+    "pushed_main_ref": {
+      "bytes": 57,
+      "command_indices": [
+        516,
+        542,
+        546
+      ],
+      "sha256": "c181426d67b08e5e1e94188ad54e2759d5fd0be29ac692614df6e82c3154fabf"
+    },
+    "remote_url": {
+      "bytes": 39,
+      "command_indices": [
+        19,
+        20,
+        46,
+        47,
+        73,
+        74,
+        100,
+        101,
+        127,
+        128,
+        155,
+        156,
+        182,
+        183,
+        210,
+        211,
+        237,
+        238,
+        265,
+        266,
+        292,
+        293,
+        319,
+        320,
+        346,
+        347,
+        374,
+        375,
+        448,
+        449,
+        474,
+        475,
+        500,
+        501,
+        504,
+        505,
+        508,
+        509,
+        513,
+        514,
+        539,
+        540,
+        543,
+        544
+      ],
+      "sha256": "66170b660549a9d2299299a34102f3cc3319cb694446ac49210646772a06a0e1"
+    }
+  },
+  "handoff": "passed",
+  "installed_dependencies_exact": true,
+  "manifest_sha256": "c26bce89175aa26921f00149dea3f264a4fbbdd815a74f40aa95040d1a837053",
+  "package_path": "/workspace/scratch/dee8da1ae40a/work-20261206/listing-reliability-implementation/packaging/selqiro-kuulutuste-tookindlus-20261206",
+  "payload": {
+    "added": 19,
+    "deleted": 0,
+    "modified": 20,
+    "paths": 39
+  },
+  "phone_draft_publication_validation": "not_yet_run_user_reported",
+  "report_bytes": 1072772,
+  "report_path": "/workspace/scratch/dee8da1ae40a/upload/selqiro-kuulutuste-tookindlus-20261206-raport-20261206-151040Z-e5179433e4ef.json",
+  "report_sha256": "482c9e5303c2a21f5acda001f7d803e1f387f65fd00fb4168bdd99b9afc6191a",
+  "runtime_observations_verified": 3,
+  "sealed_files_checked": 76,
+  "separate_cleanup_failure": {
+    "elapsed_ms": 8280,
+    "http_status": 500,
+    "scope": "source",
+    "sqlstate": "57014",
+    "stage": "claim",
+    "successful_cleanup_inferred": false
+  },
+  "source_inventory": {
+    "path": "/workspace/scratch/dee8da1ae40a/work-20261206/listing-reliability-implementation/applied-6ffa0a0/accepted-inventory-6ffa0a0.json",
+    "prepared_source_sha256_modes_blobs_match": true,
+    "remote_commit_object_independently_fetched": false,
+    "sha256": "5aa7dfc99e7913e91a99762c79c4308e79cd31f9a8666a8ecbc35a54b28a16b9",
+    "source_bytes_read": 47426954,
+    "source_count": 2944
+  },
+  "source_only": true,
+  "staged_payload_bytes": "all_39_matched_to_git_show_and_complete_index",
+  "status": "accepted_exact_report_package_and_prepared_source",
+  "storage_operations": 0,
+  "tests": {
+    "cases": 269,
+    "failed": 0,
+    "passed": 269,
+    "required_names_exact": true,
+    "skipped": 0
+  },
+  "tree_oid": "eeffa9c4759bb3ad863275352b70972f5b5f9553"
+}

@@ -1,0 +1,26 @@
+{
+  "format": "selqiro-cleanup-claim-native-evidence-summary-v1",
+  "report_sha256": "7942e7c84da55581618c1b8ced39c47f578082437a00e37cb6c7fb0c18449e04",
+  "case_count": 27,
+  "passed": true,
+  "median_execution_ms": {
+    "source": {
+      "retained": 664.6945000000001,
+      "scoped_only": 580.668,
+      "scoped_and_planner": 19.5545
+    },
+    "terminal": {
+      "retained": 29.9825,
+      "scoped_only": 12.4465,
+      "scoped_and_planner": 7.1445
+    }
+  },
+  "actual_full_claim_nested_eligibility_calls": {
+    "source": 5,
+    "terminal": 3
+  },
+  "nested_join_collapse_limit": "1",
+  "caller_join_collapse_limit_before_after": "8",
+  "no_production_operations": true,
+  "raw_output_retention": "Full raw stdout/stderr are transient run evidence; this folder retains bounded truth/selection summaries and hashes in the final report. Reproduce using tests/native.py."
+}

@@ -1,0 +1,316 @@
+{
+  "default": [
+    {
+      "n": 100,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 101,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 102,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 103,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 104,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 105,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 106,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 107,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 108,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 109,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 110,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 111,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 112,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 113,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 114,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 115,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 116,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 117,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 118,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 119,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 120,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 121,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 122,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 123,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 124,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 125,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 200,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 201,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 202,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 203,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 300,
+      "web": true,
+      "source": false
+    }
+  ],
+  "claim_setting": [
+    {
+      "n": 100,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 101,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 102,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 103,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 104,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 105,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 106,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 107,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 108,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 109,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 110,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 111,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 112,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 113,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 114,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 115,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 116,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 117,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 118,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 119,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 120,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 121,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 122,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 123,
+      "web": true,
+      "source": false
+    },
+    {
+      "n": 124,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 125,
+      "web": false,
+      "source": false
+    },
+    {
+      "n": 200,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 201,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 202,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 203,
+      "web": true,
+      "source": true
+    },
+    {
+      "n": 300,
+      "web": true,
+      "source": false
+    }
+  ]
+}

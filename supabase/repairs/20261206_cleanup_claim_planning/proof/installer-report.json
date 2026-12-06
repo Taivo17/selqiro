@@ -1,0 +1,810 @@
+{
+  "format": "selqiro-cleanup-claim-planning-native-installer-tests-v1",
+  "passed": true,
+  "postgres_version": "17.6",
+  "test_gates": 14,
+  "gates": [
+    "read-only-baseline-classification",
+    "dependency-body-drift",
+    "dependency-config-drift",
+    "dependency-owner-drift",
+    "dependency-extra-api-grant",
+    "dependency-missing-writer-grant",
+    "missing-claim",
+    "extra-public-claim-grant",
+    "partial-one-new-one-old",
+    "postflight-mismatch-rolls-back-both-functions",
+    "exact-install-changes-only-two-functions-and-preserves-owner-acl-oids-data",
+    "read-only-installed-classification",
+    "exact-installed-noop-with-no-catalog-rewrite",
+    "apply-and-verify-preserve-caller-and-role-settings"
+  ],
+  "contract_sha256": "eb02cbf2f8cdc06a59938ef38a67c820e7f1d75d2946eafad7ddbcd6bdfca06e",
+  "apply_sql_sha256": "5e5ed17c425d7224d269f14572e4dec080612e7859e90d2a8be8c0d0d40f52f5",
+  "verify_sql_sha256": "2da7321a804e545c51edd667f735eb3361b95e2108783775b33b441378a608be",
+  "fixture_sql_sha256": "bc5ef6c438819c6bd2526a8fa14556bca38ba38f42e6aa13edfe2de0fa240772",
+  "installer_test_sha256": "a19912b0d2f6ad205af14b60fcab22ff2fbb8a8ea47da0ed58c4de8f6a502092",
+  "dependency_functions": 34,
+  "run_directory": "/workspace/scratch/dee8da1ae40a/work-20261206/cleanup-query-repair/installer-tests/cleanup-claim-installer-ykw_aea2",
+  "commands": [
+    {
+      "label": "initdb",
+      "exit_code": 0,
+      "sql_sha256": null,
+      "payload_sql_sha256": null,
+      "stdout_sha256": "bbe63b9711191f9f39a51bbce20d560c729c3da4ce55094eace92f52a888104a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_errors": []
+    },
+    {
+      "label": "create-hosted-style-owner",
+      "exit_code": 0,
+      "sql_sha256": "1e2a149398e8e36529db811bf55a231c1334790a114aa9c8d89b6473c14c6253",
+      "payload_sql_sha256": "1e2a149398e8e36529db811bf55a231c1334790a114aa9c8d89b6473c14c6253",
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "a2f70ad29e7cb3a89b7fa63a764dee53ca87510cab7bdd3db339a206ebbc14bb",
+      "observed_errors": []
+    },
+    {
+      "label": "baseline",
+      "exit_code": 0,
+      "sql_sha256": "f887e355e9faf383ee2910b0cfdc50c35fb6bbc3d500137352c5ff6573294a62",
+      "payload_sql_sha256": "35de1eaf2a0263c2555f0cd24f145b04f85aa5ed1c3af8ec712ce32ed9f5761a",
+      "stdout_sha256": "8dd4dcc51e0574003b380287c03a4b8912b0976c3f87902ca5a938c04f6d5bad",
+      "stderr_sha256": "93f4e98033a81c5baa4f26a8c586e863cddc08794f9401f254f9adc3bcd6fc20",
+      "observed_errors": []
+    },
+    {
+      "label": "native-environment",
+      "exit_code": 0,
+      "sql_sha256": "9623070b17d61e061b470fdf898770159237b4445587900d91ce606bf6701406",
+      "payload_sql_sha256": "3a041be791355f22ea3b464ea875cf7ed503fdd049a4c996d81808ec9e4c3980",
+      "stdout_sha256": "034e4923ba94a92abee6e40445152145679c97b339ab3a6875795dec09c28f0e",
+      "stderr_sha256": "db225f5335525f8a6c408542c56baf32dff47f29949cecf28acdca27c58a3c05",
+      "observed_errors": []
+    },
+    {
+      "label": "baseline-before-verify",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "ae2f887adf7a27604e211f81167a9374e54f3bd8c42fd11d0e65b19934608298",
+      "stderr_sha256": "29769d1c7605572f95dda66efbd323fef2cc5eac4f3a0184d60ccc5fca1378e4",
+      "observed_errors": []
+    },
+    {
+      "label": "baseline-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "e83c85c13c4b74022a9d9d43d8933596f52eaff3677af0ea3f6dcac8604d196c",
+      "stderr_sha256": "2ea72cd384c060fb7b9081bbc7c07e3783c915c606cb708ec06a3b6de8ddc8b1",
+      "observed_errors": []
+    },
+    {
+      "label": "baseline-after-verify",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "ae2f887adf7a27604e211f81167a9374e54f3bd8c42fd11d0e65b19934608298",
+      "stderr_sha256": "35dc2d8aa2ed94d0effa51f67aa8a48433682bd55f2e8082515704f7f41d215a",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-inject",
+      "exit_code": 0,
+      "sql_sha256": "45c4a1de14dd020ecb2f87052b578e5c8f6368d59b396af64b2362875ebec0f6",
+      "payload_sql_sha256": "63427336e81f71c3fb1c6a40f9e2e9267864f34cbbd74c5b13190ee5b0950a40",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "b1407b9c3897c9d7992b04c8c10e357f76dfcdcd8cd3de214dfba1c1b71611f2",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "e0d30ff35c7f25f1c911f10c4b82ba191cfe5e857a862279e5af63465e342fd5",
+      "stderr_sha256": "88328897e7ad353c3b01593c66d166b62008c97db45ef77509369eeab20ed755",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "96b7dba7a912f67e4577efeb4e6c957e02e5edcf9e8e9b9a58072d3ffd72cbfe",
+      "stderr_sha256": "3d0f5643f4fc99993af6425107ace3474ebe720c8c2fa5b2255ae3842bfc8863",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "a5a139a9f08c73ced09453443fc548067ac1e2dd05809778ebc11ec84d0a8307",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "dependency-body-drift-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "e0d30ff35c7f25f1c911f10c4b82ba191cfe5e857a862279e5af63465e342fd5",
+      "stderr_sha256": "3d0f40b6fb893875b720403d003f289bc83587e4a202488e39648f84d41df570",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-restore",
+      "exit_code": 0,
+      "sql_sha256": "d5ef7ade7c5c9bebf22dbcc5a13163f70903edf1dabf060036bc1c5cac131611",
+      "payload_sql_sha256": "ca0f4f59dd67af722e2c5f36c9aea5d74cdad6dd55d5d1c1f995992f69803b57",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "f5c82cb615ed12cad7588ee5f12db44844cf929fe04bbfcf4551b3860996762d",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-body-drift-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "830dc18aeee4dc68d31f606911134f432bae4a379f12f7e09ea4472d0e0c7d5e",
+      "stderr_sha256": "b4d5a4a176535026cd3dfa0c3fc58dfc36f2cfe876ffbe6e8481044376c883ac",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-inject",
+      "exit_code": 0,
+      "sql_sha256": "7cdac4ff70e9ef634ceaf1ff5d293f54eacd6d3c251b51f18aebe4d941c5e218",
+      "payload_sql_sha256": "704a46e090b553d1055b24b7683fc2731ecfe88f0f0bc95fc43dcd6847c5d85d",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "d9e5d8227f9fc95461cc0fe753e9e77cf3797cc7e248d20cdf9c164b85590ca1",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "7dc15abf05024dba50eb62057a48b83486ea4ebababa5fa762cd1db3ee9de3ee",
+      "stderr_sha256": "00443a273ae42b563d8107e514f46ea88cb3ababb1ed68d7ef976244e679cb4b",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "ea2294739b29102dda71b936de04950521a4c64a45167e061220b8c250d3de15",
+      "stderr_sha256": "b49a816f24dee2c813f5245ac319d576f527f5db1e1b7c90ef5b95ec0647cd3d",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "9a6c23fbb78ff04694a8280eac6d6e163a409834a2b55610bf1a412dba2e5630",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "dependency-config-drift-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "7dc15abf05024dba50eb62057a48b83486ea4ebababa5fa762cd1db3ee9de3ee",
+      "stderr_sha256": "b428aced6ec0f3e4c6027d4d341781bbb725ac10a0a78f0482abd4304649c302",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-restore",
+      "exit_code": 0,
+      "sql_sha256": "d5ef7ade7c5c9bebf22dbcc5a13163f70903edf1dabf060036bc1c5cac131611",
+      "payload_sql_sha256": "ca0f4f59dd67af722e2c5f36c9aea5d74cdad6dd55d5d1c1f995992f69803b57",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "498197013769fb5729bf86c7c3075e3586897c1c5c9e2083f294f102b9439783",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-config-drift-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "f3d3e5106c38c6996e8f61e8096fbda05a7bf25009a8b5258686a60cfa335ccf",
+      "stderr_sha256": "b323dad8a0d2ec1f40908f454074d599ff6eefc4d78addbe7100ce7e62ffd9ed",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-inject",
+      "exit_code": 0,
+      "sql_sha256": "143fd91a3b30c296b62459154c3180ac645ab18dd34f9344457686eb20218d5f",
+      "payload_sql_sha256": "9f33f185abefecbdd51c7588091117e375957ec52219f1d457139ba1f18a56b9",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "e631704cfb815c54caa4d87849ee25bde6d7568f3b37864984625b78840205f2",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "b59f18181b35a8c1483687eed51f8121578272faabc4a4c60813c94e2a3db39a",
+      "stderr_sha256": "ac75cb788f65f7acbd9dfa1663a6fc6b1955b37932e12bb501e74c9c3b70f049",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "8baf9d98186be3f854ebdb1bdf431bc95e851b20bbf5df3c7273c6153ffee45c",
+      "stderr_sha256": "5f99298162da19e09d734dcab7e7b16998f84082838bc6b2f620a9b9b601d6aa",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "bd2ff9500d15e3cc70bfb03024e342c77f85340e7f2a413a9f4fdc3185c00b37",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "dependency-owner-drift-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "b59f18181b35a8c1483687eed51f8121578272faabc4a4c60813c94e2a3db39a",
+      "stderr_sha256": "bbf57200db3bce81cfcd51694600626baf9c2db81bc70ab5f50529f7a72f1bb2",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-restore",
+      "exit_code": 0,
+      "sql_sha256": "17f51ee34a0e2866ebb584837830e777ade582d0c06f438955db009b3532a741",
+      "payload_sql_sha256": "0a46aa1903291920332d306c4b8242098a57f5394b8047b404ecd16f8644e3e5",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "6dc1ee4dfb63379d0569e5f55fe918e89f6682eb7dc998914d53d43cd27b6d78",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-owner-drift-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "dfd60893d59cdce09d4ac552591d2cd64c73308efcef80a8db7b945f75c622db",
+      "stderr_sha256": "a79178841586bfb6ee4e76d47b645661a36e9f0bf60d111cc6c1a53831e5d4f4",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-inject",
+      "exit_code": 0,
+      "sql_sha256": "a8fc6760a0f01b9438ad5619ef3f2d19294da312e5d5e173b1fa602de7aa8889",
+      "payload_sql_sha256": "0638a17f310cb884d89ac34dfd4885c8515b5970dd28337d1b42cc8672eee8ab",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "74b40b052df8a0a99c2513f00cb2058da42aecb89ade31fdc2d35c92a9565784",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "ef1ff9ce1cee1e86f1877aa505f62529c359cc058b35e29756e8b316cc5775ab",
+      "stderr_sha256": "2abcff8906dbbc9f1c59cfb46d1493282b46a47f553c38a778e6bfcf92ef7cf8",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "338dba32e0b45fc09dfdf09c65e9ab2ab0825a1fa0116eb32ad193ae694a091e",
+      "stderr_sha256": "1e37d3e0a49bc4ecf79bb328cdf7075fac8e61b6bfefb234efc122d4c404a630",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "58fbdf62cf078ae4ea6b8390b686ddb46f1aa6b93f08a214092f6abab981e78e",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "dependency-extra-api-grant-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "ef1ff9ce1cee1e86f1877aa505f62529c359cc058b35e29756e8b316cc5775ab",
+      "stderr_sha256": "dd39058e672f1fe3900d492eec1f35a592633cea81783495ad68073982d6dd46",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-restore",
+      "exit_code": 0,
+      "sql_sha256": "aa6dfed16ff7afd6902cc6d867fd6fddd20c340761a70c9980e1664f9f31e180",
+      "payload_sql_sha256": "9755b57f0731cc45e5f7583fdeda94a3de1eb5fc8d9456e15b81e68e745874d1",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "bedb5ba2743162a7e3b18cd14a2d20449db8646cf395894f355688f130aa8f55",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-extra-api-grant-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "289f11f8377e0d776e8aa3daadaaa67b92c5392ec5a55778af477d104ea2e63a",
+      "stderr_sha256": "a752ff74a827fca42f9c616cf0e6681affdbbde7c91c56bfb53020ecbf0cb6e7",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-inject",
+      "exit_code": 0,
+      "sql_sha256": "1632d44407548c5f9f19b5d10da00fb8725e56db92560f665d36a9925b58de4f",
+      "payload_sql_sha256": "f4771beaff8b1694bfc318e6691ff5086fc36d83b044433c3a05fe865bb584e5",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "91dda6edeb378609013ee0f336cebe9ba58153628bb580b61d85c10d7231ea99",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "b47923aa2adcbb50765009f63ccdceca3c543411a9f2f8252c9ab4f025db6407",
+      "stderr_sha256": "28051fbcfad5325d105b337a2e2b4a9e6d8672c575e24a6cb28b6bfe6957b0e9",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "19535c529800688b69f2b7f831c7a49802024cc2969bb7687d9a083ff3481169",
+      "stderr_sha256": "088fdb8a54c33f2ce251ad1a593fdc826047c9e893fa777f01a36c4996ada8d5",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "43e20928ce2b5431746316484cab862eb9475ba959b099e1d6263cadbcee4a1d",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "dependency-missing-writer-grant-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "b47923aa2adcbb50765009f63ccdceca3c543411a9f2f8252c9ab4f025db6407",
+      "stderr_sha256": "c3c4918cf5d43f71ac0cc396ab4e3248680fa7674e4d6b5e8840fc464d1d5611",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-restore",
+      "exit_code": 0,
+      "sql_sha256": "9b3a5a9ea818148374f89b6ae7b738cdf3654f1653f9b589242cf0603e269841",
+      "payload_sql_sha256": "dd1ee793c5ebda3adaa2e260f5b690ece5e75a2ce41ce3e7a9cdfb62c50390ee",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "b148c898dabbbebeea95bbc867688134ea6fe7f3b05e9f340cafb4832a1d1535",
+      "observed_errors": []
+    },
+    {
+      "label": "dependency-missing-writer-grant-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "14913259a19d1edafd4c5cfcfff779334575de66f1bbf812d435fd6c289a38f9",
+      "stderr_sha256": "f3bcbfdc83f9a780d3ba41180ffbbd2f243ea9c9f7a47968a337bbdbcbcfe587",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-inject",
+      "exit_code": 0,
+      "sql_sha256": "81d919db383777d51cf899f9a5b8e9b89310f7df5273d55882cc4a0ef6841ce5",
+      "payload_sql_sha256": "7bd75f5145a39053124ae7a47cd1efc0a22e94f06cdf68c34afb9a216103b744",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "19d353b5f90c48fd233e02bbb26f5a8085f64d03e0d2e0b7bf814fc3a47a197a",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "67611f5d2d4b50b1c1307523f5a2530f31f5907b17775fe888cdb9b0737baae7",
+      "stderr_sha256": "1668d20d5fb712ee81eeb11334db7585660cd2abb8ad4b7741850d11da617b28",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "cade917dcf06ef6a75be086bfd1ee4b78b5e647287215cfbf707081240b8cb91",
+      "stderr_sha256": "2031c4411c4d9fccd74b0b4f8196672f87169aaa52856619844c0b69e25b5025",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "06abc48a9c783c4e789fe1b23878415f5d720310db85fafbd58ba8211abfce2f",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_preflight"
+        ]
+      ]
+    },
+    {
+      "label": "missing-claim-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "67611f5d2d4b50b1c1307523f5a2530f31f5907b17775fe888cdb9b0737baae7",
+      "stderr_sha256": "29ff4e082086ae0a6cbaecade647c3d48c752cc933c6cc16d158ae7de52046fc",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-restore",
+      "exit_code": 0,
+      "sql_sha256": "f57b3c915516802ec343493699db0cb3d12f7db24d0c3c57ebd8d509762a0c03",
+      "payload_sql_sha256": "d771a84d0df5283b752462279b2663014294238a323d5890c0fd3938f96d434b",
+      "stdout_sha256": "8b061e51127e698803680084dd9c7948433b92383d76d88bb920f6837683db4a",
+      "stderr_sha256": "98596ca99100e43fbca222a158f00a82e0bf36cf16c13e50d18e1c964e2743d2",
+      "observed_errors": []
+    },
+    {
+      "label": "missing-claim-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "583b098fc4cc3e09d459d94fade8413473d97f0383a38cc56431c4daa29ae0f6",
+      "stderr_sha256": "d455d4ae6cd081c0136eb68b4e5fbcc2017659bd27dcb55a74d5355751c4457c",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-inject",
+      "exit_code": 0,
+      "sql_sha256": "f4b870c309d108ccdd0adaeb75fa5b025e5e9d18b757a084c2b96da18bc8aec7",
+      "payload_sql_sha256": "3bf2a091763d37ecf331bad1a2bcd35684f9441f87341d3620afa986d5470378",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "141f89bb057b52094ef6541681158adab7fa83ab120c6254fdd322c58b6b32b8",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "36c96e155a57797dd3216cd215794c24039d9072f2fd89dafb9239ea7fb9bc16",
+      "stderr_sha256": "22479c7a33d1426411b909f1db17933754b2146a5107eaa02cec604b36bda233",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "cd26f2ba50a06af743f3eb953afa34bf6911673bd90fbb00a0fd82fde5ab18f9",
+      "stderr_sha256": "f3ec9e02eb8685d1fe4389147acfe9ab4265f237a5250331f0cfd77115558aaa",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "bdeaa47f2c863d849e1abf7569bcebd29fbe87cfb4444022309235c0bbf26ab7",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_unrecognized_baseline"
+        ]
+      ]
+    },
+    {
+      "label": "extra-public-claim-grant-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "36c96e155a57797dd3216cd215794c24039d9072f2fd89dafb9239ea7fb9bc16",
+      "stderr_sha256": "3e2afa1d0aa07f15b68c7211152bb6ebb52a8b5b4129567415b13894dd85e659",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-restore",
+      "exit_code": 0,
+      "sql_sha256": "99cff44388ad3f70d7d893881e8b155e7b53b76a0406ee6ebdf6c9d56075944a",
+      "payload_sql_sha256": "86a96e311ece91b0240b833641ae4431a7b30e8c7451605ca8a2f82fbfeea4f7",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "802654f849c71a31f578d79130807a3b2dfd813fa8769e5a878db911e1dad2e3",
+      "observed_errors": []
+    },
+    {
+      "label": "extra-public-claim-grant-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "ba72f96e3fe9b8cadd8a8384fcd57920de7a051f758d2e14fdb8147c385892cd",
+      "stderr_sha256": "e31d784eb926d4a4adb47de466584d2c54df16a223d7a5e31d7552d0b5ef1138",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-inject",
+      "exit_code": 0,
+      "sql_sha256": "be3baee41cc2888c2e71ed722813d8c390570afa642625cff0425813565559bd",
+      "payload_sql_sha256": "2171d2951a6211c9c5e1fe55ebe70ab59da5f2432c4e4a3c3ea5667bd9757003",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "67d7a47e982ac3318c4914567991a68df5cc98643429d857225083663361c7aa",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "2202af9676294c9b959523fcc40cb915dc73b3cd2f863c3bae7d7aaaf6e2eef0",
+      "stderr_sha256": "b914f93730361c35cd66c56e548f087d17cf043920b9cf09b046a3822eac3b45",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "d554dbf5843f8241154a1c00e1db6c1fd173d54fc8aba4c09d80aec20e2b8c63",
+      "stderr_sha256": "645ff3c66ea7440e22e34fc66dc2e3178a5b17d2d819e7dccbf291d8d2b46277",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "dcccfe3ed3035726377347dfc35e1e4688132769e5cfccd02f1c459ef0335740",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_unrecognized_baseline"
+        ]
+      ]
+    },
+    {
+      "label": "partial-one-new-one-old-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "2202af9676294c9b959523fcc40cb915dc73b3cd2f863c3bae7d7aaaf6e2eef0",
+      "stderr_sha256": "5aa42c5aab930f1c5ef8d2bb281f68d12e120060f72571c4696a380582d91b11",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-restore",
+      "exit_code": 0,
+      "sql_sha256": "a34f70c7246f72a70d354ec73ab31d74b574a10807d948f32668d9b2ae5ff171",
+      "payload_sql_sha256": "6e95ccfdb3d7f87dbe306af8f4838044f0f304f867909a4bcc7297cd989df356",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "cdaab8213b39b9f52817054c9b94517530bd1275b218cf1f29d30ea4bae0926c",
+      "observed_errors": []
+    },
+    {
+      "label": "partial-one-new-one-old-restored",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "ee878be0a0f8b74b002558cfe20a690e0e2211de570f98acdca3143c86c2108c",
+      "stderr_sha256": "5cbc447cb8763982479ccfbcf7071241d3dcbf41e451ca51b75b61ee7f37f431",
+      "observed_errors": []
+    },
+    {
+      "label": "postflight-fault-enable",
+      "exit_code": 0,
+      "sql_sha256": "b600d50cc4d904838c06e6ba645f05eea267b6d9de84c1a5416ab704190932d5",
+      "payload_sql_sha256": "b600d50cc4d904838c06e6ba645f05eea267b6d9de84c1a5416ab704190932d5",
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "60bb36d275049d2d72544d8c5ecc5b6c4e51d1d0b9df3998398393022be46e80",
+      "observed_errors": []
+    },
+    {
+      "label": "postflight-fault-before",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "5f4dff9426fb6b6717bb34070d2b0f7c5de54fa1af2f415d196397d9ddc5d87f",
+      "stderr_sha256": "aa6366679d8bf1981a7af75055aa60a942f2b4feb633a5ef3012d04117b493d5",
+      "observed_errors": []
+    },
+    {
+      "label": "postflight-fault-refused",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "0e644041d816f91249979dcff8118a6c07287466b4b3f5ae0228f4704739bbc9",
+      "stderr_sha256": "436a8fd494f183d6b85f732fb04c641d44d94b39227cdc626f752b115f1336de",
+      "observed_errors": [
+        [
+          "ERROR",
+          "cleanup_claim_repair_postflight"
+        ]
+      ]
+    },
+    {
+      "label": "postflight-fault-after",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "5f4dff9426fb6b6717bb34070d2b0f7c5de54fa1af2f415d196397d9ddc5d87f",
+      "stderr_sha256": "cba30ab9ee811530ca2f0df1b2aa238e5259907fa59584d1e30fe8ae88961919",
+      "observed_errors": []
+    },
+    {
+      "label": "postflight-fault-remains-baseline",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "791fdd312f40833ebda793726273ec97024e006cdafc08b497f704184fe18cd7",
+      "stderr_sha256": "febfe2899a5eafd2cc941ed09a1998c3ebea39bffd1f1ed37983e59851825add",
+      "observed_errors": []
+    },
+    {
+      "label": "postflight-fault-disable",
+      "exit_code": 0,
+      "sql_sha256": "a594583a1293ed6745a5dba5393cb3f2c0a052b8b4590a04b461f2f378e1e16a",
+      "payload_sql_sha256": "a594583a1293ed6745a5dba5393cb3f2c0a052b8b4590a04b461f2f378e1e16a",
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "78440df85450295dd086fb532ba1360cdd4d195f82118153b6c4867da5ad7162",
+      "observed_errors": []
+    },
+    {
+      "label": "before-install",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "5f4dff9426fb6b6717bb34070d2b0f7c5de54fa1af2f415d196397d9ddc5d87f",
+      "stderr_sha256": "1b39b3ad49d86819ff38e950c1f49f934a93cce3889c9d2c48bb608b98c4a7a0",
+      "observed_errors": []
+    },
+    {
+      "label": "exact-baseline-install",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "dbdf484e2aba62a5e05a086419fd7dd9afa34d41fc1a7914cc5f4b0fd94426c3",
+      "stderr_sha256": "ab73325777140971f49c99cc09d8e0473f504b1d1f9714e01c75f68ca7c78ce1",
+      "observed_errors": []
+    },
+    {
+      "label": "after-install",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "05069315d04e08f37981b9b52d53e60ed94685f2ea083e2d3f3f709cabf82ea0",
+      "stderr_sha256": "8499c0795ba48fdd7365d08fd86a94d9af74a8b4b6e26b735a4cc596d791b699",
+      "observed_errors": []
+    },
+    {
+      "label": "installed-catalog",
+      "exit_code": 0,
+      "sql_sha256": "e5fb0c2144e87747f7dec53de06eb92880473956cb82076c09897511446ccc53",
+      "payload_sql_sha256": "f624fa6a406019887b44766baf511309d15b08a06b195d98c20ea3bbc8352baf",
+      "stdout_sha256": "d0cc80b76ed0e5b8b49d367031f60b3669fcb50233ea7596280cb2a6f6c8369b",
+      "stderr_sha256": "3a7829f62d549f65a6f90307a77469f43e8c3df4b378d72f0d4fb49f133b6757",
+      "observed_errors": []
+    },
+    {
+      "label": "installed-read-only-verify",
+      "exit_code": 0,
+      "sql_sha256": "5dbf67dabbf5600b69c2e62866870d1c99d93877b691c585f57030f210129a2e",
+      "payload_sql_sha256": "974f976a224e8f4f2d466dc7de11bc0f0c5e6acbac6e2d3ec1905c08edee1b2e",
+      "stdout_sha256": "86e9fc87fb9848d72964de4e30c2eef1a4b5bce6cc3781e20afc85172eb803cd",
+      "stderr_sha256": "2f7537a4e313b63f04624810ac94d496f0f26d82ed337677af2fdcef53da6896",
+      "observed_errors": []
+    },
+    {
+      "label": "installed-after-verify",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "05069315d04e08f37981b9b52d53e60ed94685f2ea083e2d3f3f709cabf82ea0",
+      "stderr_sha256": "3483fdb290b3b0557a42ab9a7fb0eaa7c1d51ae2eb5cbd1f4f12eac0cd336818",
+      "observed_errors": []
+    },
+    {
+      "label": "installed-exact-noop",
+      "exit_code": 0,
+      "sql_sha256": "3f93f8efafad915e94532b1ede903504094b3365b4d358820958216a96e72b4e",
+      "payload_sql_sha256": "180c5ed04be77e93c3cd6fc2afaf626ce596f85ac5accce328e6811dd8948696",
+      "stdout_sha256": "202c2a6b54c8bc7197c9b3c6372c887a6500e17c77a36b35f66997a4d2e01c7d",
+      "stderr_sha256": "66c4a7416fb6e321e97095144f67402a871ac0e7a4c8b15ce1e0567c88488fbb",
+      "observed_errors": []
+    },
+    {
+      "label": "installed-after-noop",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "05069315d04e08f37981b9b52d53e60ed94685f2ea083e2d3f3f709cabf82ea0",
+      "stderr_sha256": "2ddf9a998252094bd9f67e23fde5fa6665504024d31daae8070ff63cbf6f3ec1",
+      "observed_errors": []
+    },
+    {
+      "label": "preserve-caller-settings-apply",
+      "exit_code": 0,
+      "sql_sha256": "995bba6ff560e5df5b88f83c65758254edbbb4a533f7ce132868ef3bc17dddb9",
+      "payload_sql_sha256": "a92d090ef53a6e495f265afad6dcacf64b6be71b61761848db26d944ae5f48ba",
+      "stdout_sha256": "2fb8731ca4669799901f82aad520688b2d5091e5be3e4a67466c2a921da850a0",
+      "stderr_sha256": "3a566f6ab2e1799441350adee30d59afe9dede4cdd0023fa8a9814781a297fcf",
+      "observed_errors": []
+    },
+    {
+      "label": "preserve-caller-settings-verify",
+      "exit_code": 0,
+      "sql_sha256": "98b34cf66d2d2abace7c30f8cbbb40847fd3d09b3ac0f8a3f1fcfe06e724b9e3",
+      "payload_sql_sha256": "507c332b29546a91ee8967c3329ca1c8999daef08c1f724792afb93e86c58923",
+      "stdout_sha256": "d30cf369b53c83b9bf8bf0b94abe6b65beedaa21bf2106ecb5612f8c71c67d45",
+      "stderr_sha256": "794e6240e7dbc0a61baf4eb108f3af9679a3a86e3d94d109ef4847413a96bce2",
+      "observed_errors": []
+    },
+    {
+      "label": "after-caller-settings",
+      "exit_code": 0,
+      "sql_sha256": "ec65ffa10b35bdff20cfb4b9362441114811ea1b77f73bb8a811ad4a6b6c3795",
+      "payload_sql_sha256": "9a04238d6fb7eeed4fce585bcdf000e4f15fbad70b02226e737ea066a01eaff4",
+      "stdout_sha256": "05069315d04e08f37981b9b52d53e60ed94685f2ea083e2d3f3f709cabf82ea0",
+      "stderr_sha256": "037c3770e605316842b999611413b00604605ef39e5d0174d40ac79b039c69e4",
+      "observed_errors": []
+    }
+  ],
+  "real_roles_and_transactions": true,
+  "installer_role_is_superuser": false,
+  "server_or_socket_started": false,
+  "production_or_existing_cluster_used": false,
+  "credential_reads": 0,
+  "external_network_requests": 0,
+  "cleanup_claims_executed": 0,
+  "provider_operations": 0,
+  "real_concurrency_tested": false,
+  "postflight_fault_method": "disposable-only hash-observation wrapper for exact new SOURCE body; unchanged installer SQL",
+  "limits": [
+    "Single-user PostgreSQL; no simultaneous-session races or advisory-lock contention tested.",
+    "DDL event triggers are disabled in single-user mode; postflight fault uses the explicit fixture-only observation wrapper."
+  ]
+}

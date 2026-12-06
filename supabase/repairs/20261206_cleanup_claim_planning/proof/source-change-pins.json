@@ -1,0 +1,40 @@
+{
+  "format": "selqiro-cleanup-claim-source-change-v1",
+  "base_commit": "6ffa0a0320929b448302da68342eaef24a821d6e",
+  "functions": [
+    {
+      "signature": "public.claim_listing_account_source_cleanup_v1(uuid,uuid)",
+      "retained_source": "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql",
+      "retained_source_sha256": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+      "before_body_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+      "after_body_sha256": "64ed425cb2c0c4b045d4b64e55f0528c1033d940555ff507f74e8b965bda2e1d",
+      "before_configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "after_configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "unchanged_body_outside_selector": true
+    },
+    {
+      "signature": "public.claim_listing_account_terminal_cleanup_v1(uuid,uuid)",
+      "retained_source": "supabase/repairs/20261204_terminal_upload_cleanup/02_terminal_worker.sql",
+      "retained_source_sha256": "c4a889fdf9173e40f947068d76ed962ff65f07e988e7d197e0c1aa14adda2d71",
+      "before_body_sha256": "89e650bd0af7e08d4bed1b80d83093234129f5218466a852b40466ffb9f168bb",
+      "after_body_sha256": "7439fa2dd067852e9004079f3cebf488e11dae4147f2af17d6d501d80529008a",
+      "before_configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "after_configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "unchanged_body_outside_selector": true
+    }
+  ]
+}

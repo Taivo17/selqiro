@@ -1,0 +1,142 @@
+{
+  "format": "selqiro-cleanup-claim-native-catalog-v1",
+  "postgres_version": "17.6",
+  "candidate_sql_sha256": "a61dda1bbbef69aa7d26ff796e16dce558b4d8188bb88112713522b3c3d3760b",
+  "before": [
+    {
+      "acl": [
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "owner": "selqiro_listing_final_writer_v1",
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "claim_listing_account_source_cleanup_v1(uuid,uuid)",
+      "volatility": "v",
+      "body_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+      "return_type": "jsonb",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "security_definer": true,
+      "definition_sha256": "b55be6237ca06e4c308d6a2bca2af05e6122ed6a44c8585064515bce34565c55"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "owner": "selqiro_listing_final_writer_v1",
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "claim_listing_account_terminal_cleanup_v1(uuid,uuid)",
+      "volatility": "v",
+      "body_sha256": "89e650bd0af7e08d4bed1b80d83093234129f5218466a852b40466ffb9f168bb",
+      "return_type": "jsonb",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "security_definer": true,
+      "definition_sha256": "1bd4edaf11daaa6e5495df4311191e9e215edfd3f028ab318ec37a1fe9623035"
+    }
+  ],
+  "after": [
+    {
+      "acl": [
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "owner": "selqiro_listing_final_writer_v1",
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "claim_listing_account_source_cleanup_v1(uuid,uuid)",
+      "volatility": "v",
+      "body_sha256": "64ed425cb2c0c4b045d4b64e55f0528c1033d940555ff507f74e8b965bda2e1d",
+      "return_type": "jsonb",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "security_definer": true,
+      "definition_sha256": "4dcc71ebae58d94a0f64aa1a8e37863635c94083afd62ae1d2205493fd821999"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "service_role",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "cost": 100,
+      "owner": "selqiro_listing_final_writer_v1",
+      "strict": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "claim_listing_account_terminal_cleanup_v1(uuid,uuid)",
+      "volatility": "v",
+      "body_sha256": "7439fa2dd067852e9004079f3cebf488e11dae4147f2af17d6d501d80529008a",
+      "return_type": "jsonb",
+      "configuration": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s",
+        "join_collapse_limit=1"
+      ],
+      "security_definer": true,
+      "definition_sha256": "886e403c86f3ef1a650946d28cbab8927972bc0cfb523b654586a1b82a09a8ec"
+    }
+  ],
+  "owner_acl_preserved": true,
+  "claim_executed": false,
+  "fixture": "own disposable reader fixture; exact original definitions and owner/ACL"
+}

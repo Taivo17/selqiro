@@ -1,51 +1,51 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 06.12.2026 Europe/Tallinn — caccfc8 vastu võetud; kuulutuse töökindluse parandus kontrollitud ja paigaldamiseks ette valmistatud
+Seisukirje: 06.12.2026 Europe/Tallinn — 6ffa0a0 vastu võetud; kahe koristuspäringu SQL-parandus ette valmistatud
 
 ## Praegune checkpoint
 
-caccfc8 paigaldus ja sama commit’i Ready / Production on vastu võetud. Telefonis avaldus ühe pildiga kuulutus; kümne pildiga katse sai prepare/capacity_bytes ning lehe uuesti laadimisel kadus täitmisel olnud vorm. 15:08 ainult lugemise raport kinnitas Garaaz kontol 216 MiB arvestatavat reserveeringut, 84 MiB vaba ja 12 koristuseks sobivat objekti. Kasutaja kinnitas lihtsa lahenduse teostamise esmalt tavakuulutustele. Uus parandus säilitab selles brauseris vormi ja algsed pildid ning jätkab Minu alas koristust piiratud mahus. 269/269 sihitud kontrolli ja värske Next 16.4.6 build läbisid; päris Maci paigaldus ja telefoni kasutustee ootavad tõendit.
+6ffa0a0 paigaldus ja sama commit’i Ready / Production on vastu võetud. Telefonis katkeb Minu ala SOURCE koristustöö võtmine HTTP 500 / SQLSTATE 57014-ga umbes 8,28 sekundiga; ühtki kustutust see ring ei kinnitanud. 18:00 lugemisraport kinnitab kõik 14 oodatud funktsioonikeha ja praeguse authenticator rolli 8 s piirid. Uus eraldi SQL-parandus piirab kahe claim-funktsiooni kandidaatide hulga varem oma kontoga ja vähendab ainult nende kutsete JOIN-planeerimist. Tootmises rakendamist ega koristuse edenemist pole veel kinnitatud. Telefoni mustandi taastamine ja kümne pildiga avaldamine on kasutaja sõnul veel testimata.
 
 ## Lähtekood ja tõendi piir
 
-- **Tegelik lähtealus:** caccfc872a8cb30172523f4fee95c51c19ca3243; puu dad92a22a0f157060b5221dd83584c237f45ede1; 2925 faili. Vastuvõtt seob tegeliku raporti, paketi ning täieliku lähtepuu. Ettevalmistuse sünteetiline Git-HEAD ei ole Maci commit.
-- **Vastu võetud paigaldus:** selqiro-avaldamise-taastamise-parandus-20261206-raport-20261206-114639Z-a95f443dcc43.json; SHA-256 0ee0544f24b994ce7dc9743b8078fe90fa0bf112452cbbbc6e1922baa68ac153. 189 testi, handoff, värske build ja commit/push kinnitatud. Andmebaasi ja Storage’i toiminguid 0. Täpne lühitõend: listing-publication-recovery-applied-20261206.json.
-- **Mahu tõend:** 15:08 Tallinn read-only snapshot, raport SHA-256 d3a821e98af1d34b79f482e9459e0f141c2db3e16b1a534ab90f9ef81f9b95cb. Konto piir 300 MiB; 10 uue pildi reserveering 290 MiB; Garaaz arvestatav jääk 216 MiB ja vaba 84 MiB. Need on reserveeringud, mitte fotode mõõdetud failimaht. 12 objekti sobisid koristuseks; tegelikku koristust lugemine ei käivitanud.
+- **Tegelik lähtealus:** 6ffa0a0320929b448302da68342eaef24a821d6e; puu eeffa9c4759bb3ad863275352b70972f5b5f9553; 2944 faili. Tegelik Maci paigaldusraport, täielik faililoend ja sama commit’i Production-kuvatõmmis on vastu võetud.
+- **Vastu võetud paigaldus:** selqiro-kuulutuste-tookindlus-20261206-raport-20261206-151040Z-e5179433e4ef.json; SHA-256 482c9e5303c2a21f5acda001f7d803e1f387f65fd00fb4168bdd99b9afc6191a. 269 sihitud testi, build, handoff, puhas main ning commit/push kinnitatud. SQL/Storage’i toiminguid 0. Täpne vastuvõtt: listing-reliability-applied-20261206.json.
+- **Mahu tõend:** 15:08 lugemistõendis oli Garaaz arvestatav reserveering 216 MiB, vaba 84 MiB ning 10 foto uus reserveering 290 MiB. 18:00 hetkepilt loeb kontol 5 katset ja 28 objekti; 4 avaldatud SOURCE’i ning 8 kustutatud katsete SOURCE/WEB objekti vastavad lihtsatele järjekorratingimustele. Need pole värsked kustutusõiguse ega vabastatud mahu tõendid.
 - **Kohalik mustand:** Tavakuulutuse muudetavad väljad ja algsete fotode baidid salvestatakse selles brauseris automaatselt. Salvestus on kasutaja, aktiivse identiteedi ja sisuversiooni põhine. Vana vaheleht ei tohi uut mustandit üle kirjutada. Salvestustõrge jätab vormi kasutatavaks ning ütleb, et leht tuleb avatuna hoida.
 - **Mustand ja avaldamine:** Muudetav mustand ning juba esitatud muutumatu avaldamiskäsk on eraldi. Puuduv serveriseis ei loo automaatselt uut kuulutust ega tühjenda vana päevikut. Lisa järgmine lõpetab ainult kinnitatud katsega seotud kohaliku sisuversiooni; uuem sisu säilib.
-- **Koristus:** Minu ala käivitab olemasoleva autentitud ja identiteediga seotud koristustee piiratud jätkamise. Õnnestumine on vaikne, automaatsed ringid lõppevad ja tõrge saab piiratud tõrkeinfo. Claim, täpne kustutus, värske puudumise tõend ning sama töövõtmega kinnitus säilivad; teadmata tulemus ei vabasta kvooti.
-- **Ulatus:** Ainult tavakuulutuse vorm ja Minu ala töökindlus. Serverimustandit, seadmeteülest jätkamist ega sõltumatut ajastatud koristajat siin ei lisata. Teenuste ja töö vormid on järgmine eraldi etapp pärast kuulutuse kasutustee vastuvõttu. SQL-i ega kvoodipoliitikat ei muudeta.
+- **Koristus:** Uus supabase/repairs/20261206_cleanup_claim_planning/ muudab ainult kahte olemasolevat public claim-funktsiooni. MATERIALIZED eelfilter ja funktsioonikohane join_collapse_limit=1; täielikud tõendid, ORDER/LIMIT 20, kontekstilukud, FOR UPDATE recheck, töövõti, 60 s lease ja õigused säilivad. Paigaldus ei käivita koristust.
+- **Ulatus:** See on eraldi kontrollitud SQL-paigaldus koos lähtefailide ja tööüleandmise talletamisega. Rakenduskood, Storage’i tegevused, kvoodid ja rollide/serveri ajapiirid ei muutu. Tundmatut SQL-tulemust ei korrata; vajaduse korral loetakse verify.sql-ga kataloogi. Teenused ja töö järgnevad tavakuulutuse vastuvõtule.
 - **Seisukorra leping:** Maa condition=null; hoone alaliigid kasutavad kuut property_* seisukorda. Varasemad generic/null väärtused, tehinguliigid, asukoha eeltäide ja valuutamälu säilivad.
 - **Säiliv õiguste töö:** listings/listing_images PUBLIC SELECT USING(true) pind vajab eraldi lõpetamist pärast poe-rubriigi omaniku lugemistee asendamist. Käesolev parandus seda õiguste tööd ei asenda.
-- **Ajalugu:** docs/continuity/history/before-listing-reliability-20261206-caccfc8/ säilitab kolm eelmist seisufaili täpselt. Lõplikud rakenduse kontrollid on listing-reliability-prepared-20261206.json failis; paketi manifesti lõpppitser jääb väliseks tõendiks.
+- **Ajalugu:** history/before-cleanup-query-repair-20261206-6ffa0a0/ säilitab kolm eelmist seisufaili täpselt. Varem rakendatud SQL-faile ei muudeta. Uue paranduse native- ja paigalduskatsete tõendid on uue repair’i proof/ kaustas.
+- **Uus lugemistõend:** 18:00:10 Eesti aja järgi; raport SHA-256 d5febe1e0d0589302d28198af8d069d6ad5db241af6b07483e04ecf778ff4c79. PostgreSQL 17.6; JIT pole saadaval. Authenticator statement_timeout ja lock_timeout on 8 s, explicit service_role override’i ei leitud. See ei mõõda varasema HTTP-päringu plaani ega ooteid. Täielikku claim ACL-i kontrollib uus paigaldaja värskelt.
 
 ## Tegelik kohalik katse
 
-- Lõplik muutumatu rakenduskoodiga jooks: 12 failis 269/269 sihitud testi, 0 ebaõnnestumist ja 0 vahelejäetut. Testid hõlmavad kümne algfaili täpseid baite, vormivälju, taastamist, identiteedi eraldust, hiliseid vastuseid, versioonikonflikte, avaldamise lähtestamist ning piiratud koristuse tõrkeid.
-- Läbi vaadatud 28 muudetud või uut rakenduse/testi faili. Sõltumatu ülevaatus ei leidnud lõplikus koodis lahendamata kohustuslikku parandust. Handoff-kontroll läbis.
-- Värske Next.js 16.4.6 build läbis 17,541 sekundiga, lähtekood build’i ajal ei muutunud; 14 nõutud route’i ja 19 build-artefakti räsid säilitatud. Esimene üksnes keskkonnast tingitud katse ebaõnnestus välise node_modules lingi tõttu; sama sõltuvuskoopia projekti sees lahendas selle. Ebaõnnestunud katse tõend säilitati.
-- Pakendaja 18/18 eraldatud runtime-kontrolli ning eraldi jooksu üks react-server testikäskude prefiksikontroll läbisid. Neid ei esitata ühe 19-testilise jooksuna. Välisprotsesse, võrku, andmebaasi, Storage’it ega tegelikku commit/push’i nende kontrollide käigus ei tehtud.
-- Deterministlikud hook’i ja IndexedDB tehingute katsed ning kohalik build ei tõenda Xiaomi/Chrome brauseri tegelikku andmete säilimist ega Garaaz live-koristuse tulemust. Need vajavad sama uue commit’i kasutusteekontrolli.
+- 6ffa0a0 rakenduse 269 sihitud testi ja build on vastu võetud; neid SQL/docs muutuse jaoks uuesti ei käivitata.
+- Uue paranduse 27/27 käitumiskatset läbisid eraldatud sünteetilises PostgreSQL 17.6 baasis. Mõlemad täis-claim'id, konto piir, tõendid, üle 20 varasema sobimatu kandidaadi, retry/lease servad ning kohaliku sätte taastumine kontrollitud. Kohalik SOURCE mediaan 664,69 ms → 19,55 ms; TERMINAL 29,98 ms → 7,14 ms.
+- Paigaldaja 14/14 native-kontrolli läbisid mitte-superkasutaja postgres rolliga: täpne algseis/siht/no-op, puuduv või muudetud funktsioon, body/config/owner/ACL ja vajaliku writer-õiguse erinevus ning postflight-tõrke täielik ROLLBACK. Täpsed räsid ja katsepiirid on repair’i proof/ kaustas.
+- Kohalik planeerimise paranemine ei ole tootmise kiiruse lubadus. Tootmise kontroll on sama kaitstud Minu ala koristustee edenemine pärast SQL-kinnitust; telefoni mustand ja avaldamine vajavad eraldi kasutustee tõendit.
 
 ## Production / kasutajaliides
 
-- caccfc8 on tegeliku paigaldusraporti ja kasutaja sama commit’i Ready / Production kuvatõmmisega vastu võetud. Uus kontrollitud töökindluse parandus ei ole veel Macis rakendatud ega tootmises kinnitatud.
-- 15:08 mahuaruande järgi puudus Garaaz kontol aktiivne aegumata avaldamiskatse ja actor-kontekst oli korras. Seis on selle hetke lugemistõend, mitte hilisem kinnitus koristuse või mahupiirangu kadumise kohta.
-- Kasutaja kinnitas EUR-i ning asukoha säilimist. Maa seisukorra puudumine on kavandatud. Ühe pildiga edukas avaldamine ei tõenda kümne pildiga või lehe uuesti laadimise kasutusteed.
+- Rakendus 6ffa0a0 on Ready / Production tõendiga vastu võetud. Käesolev kahe funktsiooni SQL-parandus on ette valmistatud; tootmispaigaldust pole siin tehtud.
+- 17:17 telefoniraportis oli 12 ootel objekti, SOURCE claim HTTP500/57014 ja confirmed.total=0. 18:00 lugemise ajal aktiivseid järjekorra lease’e ega retry ülempiiri ridu ei olnud; andmebaasi jooksvaid lukku ootavaid päringuid see lugemine ei uurinud.
+- Kasutaja kinnitas EUR-i ja asukoha säilimist ning varasema ühe pildiga avaldamise. Uut mustandi taastamist ja avaldamist 6ffa0a0 järel ta veel ei testinud.
 
 ## Üks järgmine töö
 
-Paigalda HOSTED_PORTAL.md ühe uue käsuga selqiro-kuulutuste-tookindlus-20261206 pakett. Võta vastu sama jooksu SAADA SEE FAIL JSON ja selle uue commit’i Ready / Production. Kontrolli telefonis sama brauseri mustandi taastumist, Minu ala piiratud koristust ning kümne pildiga avaldamist. Teenuste ja töö vormide muutmine järgneb pärast tavakuulutuse kinnitatud tulemust.
+Käivita HOSTED_PORTAL.md uus selqiro-koristuse-paringu-parandus-20261206 käsk. Võta vastu sama jooksu SQL-järelkontrolli ja lähtekoodi commit/push’i sisaldav raport. Seejärel kontrolli Garaaz Minu alas olemasoleva koristustee edenemist; alles selle järel testi samas telefonibrauseris kümne foto mustandi taastamist ja ühe korra avaldamist.
 
-**Peatumisel:** Erisuse korral säilita failid, sisu ja päevikud ning saada sama jooksu SAADA SEE FAIL JSON; kui raportit pole, STOP-rida. Varasemaid paigaldusi ega katkestatud etappe ei korrata pimesi. Paigaldaja ei tee andmebaasi- ega Storage’i toiminguid ega loe teenuse saladusi. Portaali ebaselge avaldamine ei õigusta automaatset cancel-päringut, uue koopia avaldamist ega kogu brauseri andmete kustutamist.
+**Peatumisel:** Saada sama jooksu SAADA SEE FAIL JSON või raporti puudumisel STOP-rida. Uus pakett võib teha ühe kaitstud SQL-muudatuse; ebaselget tulemust ei korrata automaatselt. --verify-only loeb ainult uut kataloogilepingut ega kirjuta lähtekoodi või Git’i. Ära kustuta taastamispäevikuid, brauseri sisu, kuulutusi ega pilte mahu vabastamiseks.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks uus käsk ja lihtne telefoni kasutusteekontroll.
-- docs/architecture/listing-reliability-20261206.md — kohalik mustand, piiratud koristus ja tõendipiirid.
-- docs/continuity/listing-publication-recovery-applied-20261206.json ning publication-capacity-accepted-20261206.json — vastu võetud caccfc8 ja mahu lugemistõend.
-- docs/continuity/listing-reliability-prepared-20261206.json — uue töö täpsed läbitud kontrollid ja tegeliku paigalduse/telefoni allesjäävad tõendipiirid.
+- docs/continuity/HOSTED_PORTAL.md — käesoleva eraldi SQL-paranduse käsk ja järgmine kasutusteekontroll.
+- supabase/repairs/20261206_cleanup_claim_planning/README.md — täpne SQL-ulatus, kontroll ja piirid.
+- docs/continuity/listing-reliability-applied-20261206.json ja cleanup-claim-read-accepted-20261206.json — vastu võetud tegelikud raportid.
+- docs/architecture/listing-reliability-20261206.md — säiliv kohaliku mustandi ja avaldamise eristus.
 
 ## Säilivad piirid
 
@@ -74,7 +74,7 @@ Paigalda HOSTED_PORTAL.md ühe uue käsuga selqiro-kuulutuste-tookindlus-2026120
 
 ## Keskkond
 
-- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Tegelik lähtealus caccfc8. Ettevalmistus kasutab eraldi sünteetilise Git-ajalooga täpset failikoopiat.
+- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Tegelik lähtealus 6ffa0a0. Ettevalmistus kasutab kogu 2944 faili täpset eraldi koopiat; sünteetiline Git-ajalugu pole Maci commit.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
 - Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.
 

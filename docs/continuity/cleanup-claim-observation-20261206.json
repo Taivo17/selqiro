@@ -1,0 +1,491 @@
+{
+  "format": "selqiro-accepted-cleanup-claim-database-observation-v1",
+  "report_sha256": "d5febe1e0d0589302d28198af8d069d6ad5db241af6b07483e04ecf778ff4c79",
+  "query_template_sha256": "b8145f8f7d29c9d3bdbe5fd78a76042c250818ecdcf646a11a0d3f6a953a9eaa",
+  "query_sha256": "daf8b0cc0ec340b1297fe9772a3668fbc6f65eae3bf1d536bfe02a25ef8a065c",
+  "source_commit": "6ffa0a0320929b448302da68342eaef24a821d6e",
+  "source_tree": "eeffa9c4759bb3ad863275352b70972f5b5f9553",
+  "observed_at_utc": "2026-12-06T16:00:10.259479Z",
+  "status": "accepted_complete_readonly_observation",
+  "observation": {
+    "roles": [
+      {
+        "name": "anon",
+        "present": true
+      },
+      {
+        "name": "authenticated",
+        "present": true
+      },
+      {
+        "name": "authenticator",
+        "present": true
+      },
+      {
+        "name": "postgres",
+        "present": true
+      },
+      {
+        "name": "service_role",
+        "present": true
+      }
+    ],
+    "scope": "source_cleanup_claim_installed_contract_timeouts_and_candidate_scope",
+    "bounds": {
+      "objects_observed_capped": 166,
+      "attempts_observed_capped": 51,
+      "settings_observed_capped": 20
+    },
+    "format": "selqiro-cleanup-claim-investigation-v1",
+    "reason": null,
+    "server": {
+      "version_num": 170006,
+      "jit_available": false
+    },
+    "status": "complete",
+    "context": {
+      "expected_role": true,
+      "expected_actors": true,
+      "expected_instance": true,
+      "read_only_snapshot": true
+    },
+    "accounts": [
+      {
+        "objects": 28,
+        "attempts": 5,
+        "account_index": 1,
+        "source_objects": 14,
+        "retry_limit_rows": 0,
+        "live_queue_leases": 0,
+        "source_cheap_scope_ready": 8,
+        "published_source_queue_rows": 14,
+        "deleted_terminal_cheap_scope_ready": 8,
+        "published_source_cheap_scope_ready": 4
+      },
+      {
+        "objects": 0,
+        "attempts": 0,
+        "account_index": 2,
+        "source_objects": 0,
+        "retry_limit_rows": 0,
+        "live_queue_leases": 0,
+        "source_cheap_scope_ready": 0,
+        "published_source_queue_rows": 0,
+        "deleted_terminal_cheap_scope_ready": 0,
+        "published_source_cheap_scope_ready": 0
+      },
+      {
+        "objects": 138,
+        "attempts": 46,
+        "account_index": 3,
+        "source_objects": 69,
+        "retry_limit_rows": 0,
+        "live_queue_leases": 0,
+        "source_cheap_scope_ready": 1,
+        "published_source_queue_rows": 69,
+        "deleted_terminal_cheap_scope_ready": 0,
+        "published_source_cheap_scope_ready": 1
+      }
+    ],
+    "settings": [
+      {
+        "name": "geqo",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "on",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "idle_in_transaction_session_timeout",
+        "unit": "ms",
+        "scope": "connection_default",
+        "value": "0",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "jit",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "off",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "jit_above_cost",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "100000",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "jit_inline_above_cost",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "500000",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "jit_optimize_above_cost",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "500000",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "ms",
+        "scope": "connection_default",
+        "value": "0",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "plan_cache_mode",
+        "unit": "",
+        "scope": "connection_default",
+        "value": "auto",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "statement_timeout",
+        "unit": "ms",
+        "scope": "connection_default",
+        "value": "120000",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "work_mem",
+        "unit": "kB",
+        "scope": "connection_default",
+        "value": "2184",
+        "subject": "diagnostic_connection",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "listing_publication_private.lock_account_source_cleanup_context_v1(uuid,uuid)",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "listing_publication_private.lock_account_terminal_actor_v1(uuid,uuid)",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "listing_publication_private.lock_account_terminal_cleanup_context_v1(uuid,uuid)",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "public.claim_listing_account_source_cleanup_v1(uuid,uuid)",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "function",
+        "value": "2s",
+        "subject": "public.claim_listing_account_terminal_cleanup_v1(uuid,uuid)",
+        "recognized": true
+      },
+      {
+        "name": "statement_timeout",
+        "unit": "",
+        "scope": "role",
+        "value": "3s",
+        "subject": "anon",
+        "recognized": true
+      },
+      {
+        "name": "statement_timeout",
+        "unit": "",
+        "scope": "role",
+        "value": "8s",
+        "subject": "authenticated",
+        "recognized": true
+      },
+      {
+        "name": "lock_timeout",
+        "unit": "",
+        "scope": "role",
+        "value": "8s",
+        "subject": "authenticator",
+        "recognized": true
+      },
+      {
+        "name": "statement_timeout",
+        "unit": "",
+        "scope": "role",
+        "value": "8s",
+        "subject": "authenticator",
+        "recognized": true
+      }
+    ],
+    "functions": [
+      {
+        "cost": 100,
+        "present": true,
+        "language": "sql",
+        "parallel": "u",
+        "signature": "listing_publication_private.account_source_cleanup_eligible_v1(uuid,uuid)",
+        "volatility": "s",
+        "body_sha256": "8bb018eb905796074d5aa58761b071a4394ac451e9cf6b59b6c5ba95bf6ba770",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "sql",
+        "parallel": "u",
+        "signature": "listing_publication_private.account_terminal_cleanup_eligible_v1(uuid,uuid)",
+        "volatility": "s",
+        "body_sha256": "31010c5145c770da823821abaef0e09cc886b9a4ce623dffff261a2a084e3094",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+        "volatility": "v",
+        "body_sha256": "307f98bf3584f0394697bbb1a4d60c54454c69b193f5c2bba0cf68701d7babc2",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_account_source_cleanup_context_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "fc54d986b3a10c1ddb32a6eddbdf2630bebd150f9cf6641679f371da152397db",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_account_terminal_actor_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "66403aac7e37a82dc88179853d8c0889b846dc78ae150c1dabde4a93d8387af7",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_account_terminal_cleanup_context_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "aca272616c7057b9a4a71a2b018f77688f1e286d8ffeab9adaab67c3d57f716c",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_account_upload_actor_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "850448443eaf921951a1dfafc66443badea1258057a68037ac4ae594003ea38f",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_account_upload_identity_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "1b0952696e4e8cd32e339fa60c00a161a5183d72d83950b66ef3a463d838df1e",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.lock_upload_service_actor(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "1b18c9905f814da8dd912b3aa3d287e24fc0f6cbdcdd0a76fb503e21f64cce2c",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": false,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "sql",
+        "parallel": "u",
+        "signature": "listing_publication_private.object_cleanup_state(uuid)",
+        "volatility": "v",
+        "body_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": false,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "listing_publication_private.require_upload_service()",
+        "volatility": "v",
+        "body_sha256": "4ad0dfc376d427fd8f15bf9ecb854eedf6e6fc3623eae96b48d5d4fae7be8e81",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": false,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "sql",
+        "parallel": "u",
+        "signature": "listing_publication_private.upload_object_is_published_web_v1(uuid)",
+        "volatility": "s",
+        "body_sha256": "d6e9dddf8012357d9c111efa23c89e80785c7550c40c6b3c94dd92ffc35b011a",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": false,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "public.claim_listing_account_source_cleanup_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "855fe03a9dd7d41f47495926290ebfe26ffeae8d8ac61572aa8959e0f59ba5d5",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": true,
+        "configuration_matches": true
+      },
+      {
+        "cost": 100,
+        "present": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "signature": "public.claim_listing_account_terminal_cleanup_v1(uuid,uuid)",
+        "volatility": "v",
+        "body_sha256": "89e650bd0af7e08d4bed1b80d83093234129f5218466a852b40466ffb9f168bb",
+        "body_matches": true,
+        "owner_matches": true,
+        "metadata_matches": true,
+        "security_definer": true,
+        "service_role_execute": true,
+        "configuration_matches": true
+      }
+    ],
+    "read_only": true,
+    "run_nonce": "676226679ef5362d2d5e8f28bd7722c0",
+    "source_commit": "6ffa0a0320929b448302da68342eaef24a821d6e",
+    "interpretation": {
+      "claim_or_cleanup_executed": false,
+      "provider_absence_confirmed": false,
+      "query_execution_or_lock_wait_measured": false,
+      "cheap_scope_counts_are_cleanup_eligibility": false,
+      "connection_defaults_are_http_effective_settings": false
+    },
+    "observed_at_utc": "2026-12-06T16:00:10.259479Z",
+    "diagnostic_limits": {
+      "object_rows": 10240,
+      "attempt_rows": 512,
+      "setting_rows": 256,
+      "lock_timeout_ms": 2000,
+      "statement_timeout_ms": 15000,
+      "idle_transaction_timeout_ms": 20000
+    }
+  },
+  "limits": [
+    "Current finite metadata and cheap account queue counts only; no claim or eligibility predicate was executed.",
+    "The authenticator role's observed 8-second settings do not prove the past HTTP request's effective limits or cancellation cause.",
+    "No service_role override was found among the ten allowlisted settings and applicable role/database scopes; this does not exclude other runtime configuration.",
+    "Cheap SOURCE and TERMINAL scopes overlap and must not be added as independent eligible deletions.",
+    "Any SQL change needs fresh exact catalog guards; this accepted snapshot is not a deletion or deployment receipt."
+  ]
+}
