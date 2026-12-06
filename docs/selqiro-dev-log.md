@@ -1,3 +1,31 @@
+<!-- SELQIRO_PUBLICATION_RETURN_PREPARED_20261206 -->
+## 06.12.2026 — valuuta paigaldus vastu võetud; avaldamise tulemuse automaatne taastamine
+
+`9f6733af9dadef6391b93c86210e63f9cc799083` on vastu võetud viimase Maci raporti,
+seotud 2906-failise lähtepuu, ühe nelja funktsiooni SQL-tehingu sõltumatu
+järelkontrolli ning kasutaja sama commit’i Ready / Production kuvatõmmisega.
+Müük → tasuta üleandmine → rent säilitas EUR-i. Kohe Lisa järgmine vajutamisel
+avaneb puhas vorm ja see säilib ka lehelt lahkumisel.
+
+Kasutaja teatas, et enne Lisa järgmine vajutamist avalikku loendisse minnes ja
+vormile naastes nõudis juba avaldatud kuulutus käsitsi tulemuse kontrolli.
+Senine hook tegi ühe automaatse inspect-lugemise; ajutine tõrge jättis selle
+teekonna ebakindlaks. Täpset algset HTTP-tõrget pole saadetud tõendites.
+
+Uus kandidaat lisab eraldi ainult lugemise taastamistee: kuni kaks katset
+ühise ligikaudu 8-sekundilise piiri sees, ajutise tõrke järel 250 ms paus.
+Konto, identiteedi, põlvkonna ja sama päeviku kontroll säilivad. Avatud katset
+saab teadlikult jätkata; kinnitatud avaldamine näitab kuulutuse linki ja Lisa
+järgmine nuppu. Automaatne taastamine ei avalda ega saada pilte uuesti.
+
+Uus paigaldaja on ainult lähtekoodi jaoks. Sihitud katsete, tööüleandmise,
+täieliku build’i ja pakendi kontrolli täpsed tulemused on kontrollaruandes.
+Maci paigaldus ning selle uue commit’i tootmise kasutuskatse vajavad oma raportit.
+Kehtiv juhis: `docs/continuity/HOSTED_PORTAL.md`. Eelmised kolm seisudokumenti
+säilivad muutmata `before-publication-return-20261206-9f6733a/` ajalookataloogis.
+
+---
+
 <!-- SELQIRO_PUBLIC_MEDIA_LOADING_READY_20261204 -->
 ## 04.12.2026 — kümne fotoga teenus avaldatud; avaliku galerii laadimisparandus valmis paigaldamiseks
 

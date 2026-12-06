@@ -13,6 +13,7 @@ import { parseListingOfferTerms, listingOfferTermsProblem, listingOfferTermsEqua
   type ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 import { bindOrdinaryPublicationJournal, locationPreparationRejected, publicationImageJournal, type JourneyJournal } from "./ordinaryPublicationJournal";
 import { readOrdinaryPublicationResult } from "./ordinaryPublicationResult";
+import { readRestoredOrdinaryPublication } from "./ordinaryPublicationRestore";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
 
 export type PublicationView = Readonly<{
@@ -124,6 +125,9 @@ export class OrdinaryPublicationSession {
     if (expectedAttemptId && (!result.snapshot || result.snapshot.attempt_id !== expectedAttemptId
       || !result.receipt && (result.snapshot.state === "published" || result.snapshot.state === "deleted"
         || result.intentClosed && result.snapshot.state === "open"))) throw new Error("publication_response");
+    // A reply belongs to the exact journal that initiated it. Never repaint an
+    // older command if another tab replaced or retired its recovery data.
+    if (this.journal().requestKey !== j.requestKey) throw new Error("context_changed");
     this.change({snapshot: result.snapshot, receipt: result.receipt});
     if (result.receipt) { this.terminalRequestKey = j.requestKey; this.change({phase: result.receipt.state === "published" ? "published" : "closed",
       message: result.receipt.state === "published" ? "published" : "listingRemoved"}); return null; }
@@ -133,7 +137,11 @@ export class OrdinaryPublicationSession {
     }
     if (!result.snapshot) throw new Error("outcome_unknown"); return result.snapshot;
   }
-  inspect(): Promise<void> {
+  inspect(options: {automatic?: boolean} = {}): Promise<void> {
+    // An inspect during initial preparation must not reopen an editing form
+    // merely because that in-flight operation has not written its journal yet.
+    if (this.operation) return this.operation;
+    if (this.abort.signal.aborted) return Promise.resolve();
     const saved = this.deps.readJournal();
     if (!saved) { this.change(initial()); return Promise.resolve(); }
     if (saved.version === 2) {
@@ -141,8 +149,28 @@ export class OrdinaryPublicationSession {
         this.change({...initial(), message: "locationSelectionExpired"}); return Promise.resolve();
       } } catch { /* A malformed journal follows the existing uncertain recovery path. */ }
     }
+    if (options.automatic) return this.restore(saved);
     return this.run(async g => { const snapshot = await this.status(g, this.journal());
       if (snapshot) this.change({phase: "resume", message: "attemptFound"}); });
+  }
+  private restore(saved: JourneyJournal): Promise<void> {
+    const g = this.generation;
+    this.change({phase: "busy", message: "checkingSavedPublication"});
+    const operation = readRestoredOrdinaryPublication(signal => this.deps.withLock(async () => {
+      this.checkGeneration(g);
+      if (signal.aborted) throw new Error("context_changed");
+      const journal = this.journal();
+      if (journal.requestKey !== saved.requestKey) throw new Error("context_changed");
+      const snapshot = await this.status(g, journal, signal);
+      if (snapshot) this.change({phase: "resume", message: "attemptFound"});
+    }), this.abort.signal).catch(error => {
+      if (g !== this.generation || this.abort.signal.aborted) return;
+      const code = error instanceof Error ? error.message : "";
+      this.change({phase: "unknown", message: ["busy_elsewhere", "lock_unavailable"].includes(code)
+        ? "busyElsewhere" : "publicationRestoreFailed"});
+    });
+    this.operation = operation.finally(() => { this.operation = null; });
+    return this.operation;
   }
   start(listing: ListingCreationInput, selected: readonly Blob[], terms: ListingOfferTerms,
     onIntentCreated?: (requestKey: string) => void, locationCommand: OfferLocationCommand = {action: "keep"}): Promise<void> {

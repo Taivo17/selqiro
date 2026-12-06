@@ -1,0 +1,57 @@
+{
+  "format": "selqiro-accepted-listing-currency-condition-20261206-v1",
+  "status": "accepted_with_separate_user_deployment_and_currency_evidence",
+  "recorded_on": "2026-12-06 Europe/Tallinn",
+  "report": {
+    "file_name": "selqiro-kuulutuse-valuuta-ja-seisukorra-parandus-20261205-raport-20261206-084937Z-9f8a5275ad41.json",
+    "sha256": "0c1cce73b54d41bea3d9dfbbcb7007f1ed3b435391a169c25e5e076ff180a34c",
+    "bytes": 1533832,
+    "finished_at_utc": "2026-12-06T08:49:37.267+00:00"
+  },
+  "source": {
+    "commit": "9f6733af9dadef6391b93c86210e63f9cc799083",
+    "tree": "0144d6f85795039547aa3f4bc0b6b654d40c94c3",
+    "files": 2906,
+    "branch": "main",
+    "push": "verified",
+    "inventory_sha256": "77d6fe6d0eb420fbc1534385e373921f5ad669e521e0bce6317ec3c32f90ce72",
+    "payload_paths": 41
+  },
+  "checks": {
+    "targeted_tests": 85,
+    "passed": 85,
+    "failed": 0,
+    "skipped": 0,
+    "handoff": "passed",
+    "fresh_mac_build": "passed",
+    "build_artifacts": 19
+  },
+  "database": {
+    "apply_requests": 1,
+    "independent_readback": true,
+    "catalog_facts": 762,
+    "before_fingerprint_sha256": "5ef72ca4fadf232cb915e355e6fc0725285958fd738434ae8a02534bacaa59de",
+    "after_fingerprint_sha256": "9e4ceda728edcab2135f4d09962e187d5d948e26e2739c00e6636efa98dbb9e1",
+    "changed_functions": [
+      "public.normalize_listing_basics_v1(jsonb)",
+      "public.normalize_listing_creation_v1(jsonb)",
+      "public.save_my_listing_basics_v1(text,uuid,jsonb,jsonb,jsonb,text)",
+      "public.search_public_marketplace_v2(text,text,text,text,text,text,integer,integer,uuid,text)"
+    ],
+    "application_rows_written": 0,
+    "storage_operations": 0
+  },
+  "user_evidence": [
+    "Matching 9f6733a Ready / Production screenshot.",
+    "Sale → free transfer → rental retains EUR.",
+    "Clicking Add next immediately opens a clean form, which remains clean after leaving and returning."
+  ],
+  "active_followup": "After successful publication, leaving without Add next and returning may restore uncertain outcome. Manual result inspection then confirms publication. The exact original failed status request is unavailable; new automatic restoration is separate work.",
+  "conditions": "Land intentionally has no building-condition selector. Building-condition UI is selected by a complete real_estate building leaf. User wording does not independently confirm building categories; clarification requested.",
+  "limits": [
+    "Offline report/package/source binding does not observe the current Mac or database.",
+    "The installer was not rerun and no new production query was issued for this acceptance.",
+    "No claim that Vercel or browser behavior is verified by the installer itself.",
+    "Previous package execution is accepted and must not be blindly repeated."
+  ]
+}

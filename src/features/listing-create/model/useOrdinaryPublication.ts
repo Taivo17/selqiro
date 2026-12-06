@@ -95,7 +95,9 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
             });
             session.current = s;
             s.subscribe(next => { if (alive && epoch.current === generation && session.current === s) setView(next); });
-            await s.inspect();
+            // Returning to the form reconciles its saved command automatically.
+            // Temporary read failure gets one bounded retry, never a new publish.
+            await s.inspect({automatic: true});
             if (!alive || accountClosed || readVersion !== version || session.current !== s) return;
           }
           if (!alive || accountClosed || readVersion !== version || identityChangePending(userId)) return;
