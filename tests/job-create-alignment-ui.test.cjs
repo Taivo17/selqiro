@@ -111,3 +111,54 @@ test('cached publication remains visible after identity validation when an ancil
  assert.equal(await h.tree.bound.session.next(async()=>{}),true);await h.flush();assert.equal(policies,2);assert.equal(h.tree.ready,false);assert.equal(h.tree.error,true);
  assert.equal(h.tree.view.job,null);assert.equal(h.tree.view.pending,null);h.close();
 });
+
+function editorFixture({identity=async()=>({id:I,type:'private'}),policies=async()=>[policy],scope='new',owner=async()=>null}={}){
+ const abort=new AbortController(),a={expectedUserId:U,expectedIdentityId:I,accessToken:'fixture',signal:abort.signal};
+ const context={actor:a,anonymous:false,loading:false,error:null,isCurrent:value=>value===context.actor&&!value.signal.aborted,refresh(){}};
+ const calls=[];
+ const h=harness(F+'model/useJobEditor.ts',{props:scope,overrides:{
+  'src/features/listing-conversation/model/useConversationActor.ts':{useConversationActor:()=>context},
+  'src/entities/identity/api/getActiveIdentity.ts':{getActiveIdentity:async()=>{calls.push('identity');return identity();}},
+  'src/entities/job/api/jobClient.ts':{jobClient:{},getJobPolicies:async(...args)=>{calls.push('policies');return policies(...args);},
+   getOwnerJobWithLocation:async(...args)=>{calls.push('owner');return owner(...args);}},
+ }});
+ return{h,abort,context,calls};
+}
+test('job editor keeps only a finite safe stage for an initial load failure',async()=>{
+ for(const stage of ['identity','policies','owner']){
+  const failure=async()=>{throw new Error('secret token and SQL');};
+  const f=editorFixture({[stage]:failure,...(stage==='owner'?{scope:J}:{})});await f.h.flush();
+  assert.equal(f.h.tree.error,true);assert.equal(f.h.tree.ready,false);assert.deepEqual(f.h.tree.detail,{stage,code:'unavailable'});
+  assert.ok(!JSON.stringify(f.h.tree.detail).includes('secret'));f.h.close();
+ }
+});
+test('stalled identity read ends the local wait and cannot start policy reads after its deadline',async context=>{
+ context.mock.timers.enable({apis:['setTimeout']});
+ try{
+  const gate=deferred(),f=editorFixture({identity:()=>gate.promise});await f.h.flush();assert.equal(f.h.tree.ready,false);
+  context.mock.timers.tick(20000);await f.h.flush();assert.equal(f.h.tree.error,true);assert.deepEqual(f.h.tree.detail,{stage:'identity',code:'timeout'});
+  gate.resolve({id:I,type:'private'});await f.h.flush();assert.deepEqual(f.calls,['identity']);assert.equal(f.h.tree.error,true);f.h.close();
+ }finally{context.mock.timers.reset();}
+});
+test('manual initialization retry cancels the previous read and ignores its late response',async()=>{
+ const old=deferred();let count=0,oldSignal;
+ const f=editorFixture({policies:async(_actor,signal)=>{if(++count===1){oldSignal=signal;return old.promise;}return [policy];}});
+ await f.h.flush();assert.equal(f.h.tree.ready,false);f.h.tree.reload();await f.h.flush();
+ assert.equal(oldSignal.aborted,true);assert.equal(f.h.tree.ready,true);assert.equal(f.h.tree.error,false);
+ old.reject(Error('obsolete read failure'));await f.h.flush();assert.equal(f.h.tree.ready,true);assert.equal(f.h.tree.detail,null);f.h.close();
+});
+test('identity change while initialization waits prevents old policies and removes old diagnostics',async()=>{
+ const gate=deferred(),f=editorFixture({identity:()=>gate.promise});await f.h.flush();
+ f.abort.abort();f.context.actor=null;f.context.loading=true;f.h.rerender();await f.h.flush();
+ gate.resolve({id:I,type:'private'});await f.h.flush();assert.deepEqual(f.calls,['identity']);assert.equal(f.h.tree.ready,false);assert.equal(f.h.tree.detail,null);
+ f.context.error='private account message';f.h.rerender();await f.h.flush();assert.deepEqual(f.h.tree.detail,{stage:'actor',code:'unavailable'});f.h.close();
+});
+test('load diagnostics remain collapsed and reject unexpected fields',()=>{
+ const l=loader({'src/shared/i18n/V2LanguageProvider.tsx':{useV2Translation:catalog=>({t:key=>catalog.en[key]})}});
+ const Details=l(F+'components/JobLoadDetails.tsx').default;
+ const {React,renderToStaticMarkup}=require('./publication-followup-v1/client-render-runtime.cjs');
+ const html=renderToStaticMarkup(React.createElement(Details,{detail:{stage:'policies',code:'lock_not_available',httpStatus:500}}));
+ assert.match(html,/<details class=/);assert.doesNotMatch(html,/<details[^>]*\bopen(?:=|\s|>)/);
+ assert.match(html,/selqiro-job-load-v1/);assert.match(html,/lock_not_available/);
+ assert.equal(renderToStaticMarkup(React.createElement(Details,{detail:{stage:'policies',code:'timeout',secret:'private'}})),'');
+});

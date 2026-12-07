@@ -1,51 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 06.12.2026 Europe/Tallinn — 76e92fd raport, Production ja telefoni Garaaz katse vastu võetud; teenuste ja töö ühtlustamine ettevalmistuses
+Seisukirje: 07.12.2026 Europe/Tallinn — cf059d4 raport, Production ning teenuse/töö avaldamine vastu võetud; fotode ettevalmistuse ja töövormi lugemise parandus ettevalmistatud
 
 ## Praegune checkpoint
 
-76e92fd tegelik Maci paigaldus, üks kinnitatud SQL-tehing, 117 sihitud testi, build ning commit/push on kontrollitud raportist vastu võetud. Kasutaja kuvatõmmis näitab sama commit’i Ready / Production. Kasutaja lisas ainult telefonis Garaaz identiteediga kümne pildiga kuulutuse: avaldamine õnnestus veateateta ning Minu alast järgmise kuulutuse avamisel tuli uus vorm ilma vana veata. See kasutustee on vastu võetud. Käesolev järgmine muudatus ühtlustab teenuste ja töö mustandi, kinnitatud tulemuse ning järgmise vormi käitumist; uut SQL-i selles paketis ei ole.
+cf059d4 tegelik jätkamisraport, üks värske build ning commit/push on kontrollitud. Kõik 3042 commit’i lähtefaili vastavad raporti alusele ja 43-failisele muudatusele. Sama commit on kasutaja kuvatõmmisel Ready / Production. Teenuse kümne pildiga avaldamine ja järgmine vorm ning töö avaldamine ja järgmine vorm õnnestusid. Töö esimene vormiavamine vajas Proovi uuesti; teenuse avaldamine võttis telefonis pärast Avalda vajutamist umbes kaks minutit. Uus kitsas parandus on ette valmistatud; selle Maci paigaldust ja uut Productioni tulemust ei eeldata.
 
 ## Lähtekood ja tõendi piir
 
-- **Tegelik lähtealus:** 76e92fdfa3eaa62325e17f7f42628ba05be85eed; puu 7b5bb595f200063899322443e74ff0740ac2571b; 3028 jälgitud faili. Aktsepteeritud inventuuri SHA-256 d5ff1ac2aca1a63532c72778e5ed5f14542f3556a5e81e0d34bb51a8ee20f321.
-- **Vastu võetud paigaldus:** Tegelik Maci raport 5f1ccb3ffc77aa0d864610eebc01e10de4952eb905aa95e7edf6ea732293af20 ja pakett 68d0dd884b5ad173ad04146d94f88cdcca9b37be36fee22f5dc8413bb517719e on omavahel seotud. Üks SQL apply, 0 kordust/kontrollpäringut, kinnitatud paigalduse kviitung; lähtekoodi, indeksi, puu, testide/build’i, vanema ja push’i tõendid vastavad. Vana paketti ega andmebaasiparandust ei korrata.
-- **Telefoni vastuvõtt:** Xiaomi Redmi Note14 Pro, Garaaz; uus 10-pildiga avaldamine ja järgmise vormi avamine õnnestusid kasutaja sõnul veateateta. Arvuti avaliku loendi kuvatõmmis ei tähenda arvutis ega Milline Vedu alt lisamise katset. Uut üleslaadimisaega pole mõõdetud ning katkestatud mustandi taastamine ei kuulu selle katse tõendisse.
-- **Mustand:** Teenuse ja töö uue vormi redigeeritav mustand eristatakse avaldamiskatsest. Samas brauseris säilivad konto ja identiteediga seotud väljad/asukoht ning teenuse originaalpildid ja nende järjekord. Eraldi nimeruumid säilitavad tavakuulutuse olemasolevad võtmed ja ühise mahu/kirjete piiri. Hilised kirjutused ei või lõpetatud või uuema versiooni mustandit asendada.
-- **Teenuse avaldamine:** Täpselt seotud kinnitatud tulemuse kohalik kirje aitab uuesti avamisel. Kadunud lõppvastuse järel tehakse üks ajaliselt piiratud seisu lugemine; automaatne lugemine ei laadi faile uuesti ega saada avaldamiskäsku. Olemasoleva teenuse muutmine vajab endiselt värsket omanikuvaadet ja revisjoni.
-- **Töö avaldamine:** Töö jääb 13 väljaga tekst/asukoht/tasu lepinguks; pildigalerii lisamist ei tehta. Save ja publish jäävad kaheks eri requestKey-ga käsuks. Salvestamise kviitung ei tõenda avaldamist. Kinnitatud publish-kviitung eristatakse omanikuvaate hilisema lugemise tõrkest ning järgmine tööpakkumine avab uue vormi.
-- **Lihtne kasutus:** Kasutaja näeb mustandi salvestamise seisu, avaldamise edenemist ja selget järgmist sammu. Taastamine on ühe brauseri kohalik võimalus; seadmete vahel sünkroonimist ei lubata. Salvestusmahu või brauseri piirangu korral ei näidata eksitavat salvestatud teadet.
-- **Ulatus:** Ainult rakenduse, sihitud testide ja tööüleandmise muudatused. Sama Maci main lähtealus, lukufail ja sõltuvused säilivad; paigaldus teeb värsked kontrollid, sihitud testid, ühe build’i ja piiratud commit/push’i. Uut andmebaasi-, Storage-, konto-, mandaadi- ega teenusepakkuja seadistustoimingut ei ole.
-- **Järgmine ulatus:** Pärast selle muudatuse tegelikku paigaldust kinnitada teenuse ja töö uus kasutustee. Tavakuulutuse vastu võetud telefoni katset ei korrata niisama. E-posti, domeeni, kontode sulgemise ja V1 koristuse tööd jäävad oma kokkulepitud piiridesse.
-- **Ajalugu:** history/before-service-job-reliability-20261206-76e92fd/ säilitab kolm eelmist seisufaili täpselt; varasemad repair’id ja tõendid jäävad alles.
+- **Vastu võetud lähtealus:** cf059d41c3c8dd013f00623074e744f7281f5832; puu 802d960aaf51bcccdca973a3cdc76b9536de7bcd; 3042 jälgitud faili. Ainus vanem 76e92fdfa3eaa62325e17f7f42628ba05be85eed. Tegelik Maci seis on seotud 07.12 jätkamisraportiga, mitte selle vestluse uue Maci lugemisega.
+- **Paigaldustõend:** Jätkamisraporti SHA-256 751caff9d88d729576699aa6b83624f58b97b5b2c1a8879655bf9fbd513b733b. 286 varasemat testi ja tööüleandmise kontroll võeti tõendina üle; üks uus build, commit ja push. Lõpu tööpuu/index olid puhtad ning remote vastas uuele commit’ile. Täpne vastuvõtt: service-job-applied-20261207.json.
+- **Teenuse fotod:** Sama ühine piiratud järjekord valmistab valitud kohalikud fotod ette juba vormi täitmisel. Üks dekodeerimine korraga; esitamisel taaskasutatakse ainult sama faili täpselt seotud baite. Originaalid, järjekord, peapilt ja poolelioleva katse täpne taastamisleping säilivad. Ettevalmistus ei saada pilte serverisse.
+- **Töövormi lugemine:** Rubriikide lugemine saab olemasoleva ajutise tõrke piiratud korduslugemise. Muudetud poliitika-, omaniku- ja rubriigilugemisel ning identiteedi esitluslugemisel on lõplik ooteaeg ning hiline vastus ei ava vale konto vormi. Suletud lisateave näitab ainult lubatud etappi ja vealiiki; algse kasutajajuhtumi täpne põhjus pole teada. Salvestamist ega avaldamist automaatselt ei korrata.
+- **Tõendi piir:** Kahe minuti kogukestus on kasutaja hinnang pärast Avalda vajutamist. Ennetav ettevalmistus vähendab selle järel alles jäävat pilditöötlust, kuid üleslaadimise/serverikontrollide kiirust ega kogu ooteaja vähenemist pole telefonis mõõdetud. Poolelioleva mustandi taastumine vajab eraldi tegelikku kinnitust.
+- **Ulatus:** Ainult olemasoleva rakenduse, sihitud testide ja dokumentide muudatus. Sama hoidlaga uus eraldi paigalduspakett; SQL, Storage’i õigused, sõltuvused, kontod ja teenusepakkuja seaded säilivad.
+- **Ajalugu:** history/before-service-photos-job-form-20261207-cf059d4/ säilitab kolm eelmist seisufaili täpselt. Lõpetatud uuenda.py ja jatka.py käske ega varasemat SQL-i ei korrata.
 
 ## Tegelik kohalik katse
 
-- Teenuste ja töö koondatud lähtekoodi üks lõppjooks: 286/286 sihitud testi 16 failist, 0 failed/cancelled/skipped/todo, react-server kataloog, 26.602 s. Kõigi 3042 lähtefaili sisendkaart jäi jooksu ajal muutumatuks. Kaetud on töö ning teenuse mudelid, vormi- ja asukohahookid, seisu transport ning tavakuulutuse ühise mustandisalvestuse CAS-regressioonid.
-- Teenuse ja töö külmutatud lähtekood läbis eraldi sõltumatu ülevaatuse. Sama brauseri mustand, konto/identiteedi eraldus, kinnitatud ajaloolise tulemuse näitamine ning uuema mustandi säilitamine on testitud sünteetiliste vastuste ja deterministliku ajastusega. Native telefoni/brauseri testi see ei asenda.
-- Uue paketi üleandmise tingimus on üks värske Next.js 16.4.6 build, HANDOFF_CHECK=PASS, 22 nõutud route’i ja 27 build-artefakti täpne seos sama lähtekoodiga. Selle jooksu konkreetne tulemus ja failiräsid asuvad paketi proof/validation/build-result.json-is. Pärast build’i lähtekoodi ei muudeta.
-- Paigaldusraamistiku 19 sünteetilist kontrolli ning lisatud offline pakendiseose 9 guard-testi läbisid. Järgnevat ühe edenemislause muutust kontrolliti eraldi räsidega; see ei muuda runtime’i käitumist. Need kontrollid ei käivita tegelikku Maci uuendust ega tootmispäringuid.
-- Tegelik 76e92fd varasem 117 testi/build ning üks kinnitatud SQL-paigaldus on juba vastu võetud. Neid ei korratud ega esitata uue teenuse/töö lähtekoodi katsena.
+- Uue paketi üleandmise tingimus on muudetud radade sihitud testide täielik läbimine ilma vahelejäetud testideta. Täpne käsk, testikataloog ja sama lähtekoodi räsidega seotud tulemus on paketi proof/validation/tests-result.json ning tests.tap failides.
+- Kontrollid hõlmavad kümne pildi varajast ettevalmistamist, samade baitide korduskasutust, ühe dekodeerimise piiri, muutunud faili ja identiteedi tühistamist, taastamise säilimist ning töö lugemise ajutist ja lõplikku tõrget. Sünteetiline vastus ei tõenda telefoni võrgu kiirust.
+- Üleandmise tingimus on ka värske Next.js 16.4.6 build koos TypeScripti kontrolli, genereeritud üleandmise ja route’i artefaktidega. Konkreetne tulemus asub paketi proof/validation/build-result.json-is. Maci paigaldaja kontrollib uut lähtekoodi oma keskkonnas enne commit/push’i.
+- Uus paigaldusraamistik säilitab edukas jätkupakis kontrollitud macOS-i protsessiseisu parsingu ning kasutab eraldi päevikut. Vana väljastatud pakki ega päevikuid ei muudeta. Varasemad 286 testi on ainult varasema checkpoint’i tõend.
 
 ## Production / kasutajaliides
 
-- 76e92fd on tegeliku paigaldusraporti ja matching Ready / Production kuvatõmmisega vastu võetud.
-- Kasutaja telefoni Garaaz kümne pildiga avaldamine ja järgneva uue vormi avamine on õnnestunud. Käesoleva teenuse/töö muudatuse tootmiskatset ei ole veel tehtud.
-- Ükski selle etapi offline-kontroll ei tee uut SQL-paigaldust, Storage-toimingut ega tõesta koormustaluvust või telefonis mõõdetud kiirust.
+- cf059d4 matching Ready / Production kuvatõmmis on vastu võetud; seda ega 76e92fd tavakuulutuse õnnestunud telefoni katset ei küsita uuesti.
+- Teenuse 10 pilti + avaldamine + järgmine vorm ja töö avaldamine + järgmine vorm on kasutaja kinnitatud. Töö esimese avamise taastumine toimis käsitsi; esimene tõrge jääb paranduse lähteks.
+- Uue fotode/töövormi paketi Maci paigaldus, uus commit/push, deployment ja tegelik telefonikatse on veel tegemata. Ettevalmistus ei tee tootmiskirjutusi.
 
 ## Üks järgmine töö
 
-Paigalda HOSTED_PORTAL.md üks selqiro-teenuste-ja-too-tookindlus-20261206 pakett. Võta vastu sama jooksu sihitud testide/build’i ja commit/push’i raport ning seejärel sama uue commit’i Ready / Production. Teenuste ja töö kontroll puudutab enne avaldamist mustandi taastumist, kinnitatud avaldamist ja järgmise vormi avanemist. Tavakuulutuse 76e92fd paigaldust ega õnnestunud telefoni katset ei korrata.
+Käivita HOSTED_PORTAL.md uus selqiro-teenuse-fotod-ja-toovorm-20261207 pakett üks kord. Võta vastu sama jooksu JSON-raport ning sama uue commit’i Ready / Production. Seejärel kontrolli töövormi esimest avamist; järgmise tavapärase teenuse lisamise ajal jälgi pärast Avalda vajutamist kuluvat aega. Varasemaid õnnestunud kuulutusi ega lõpetatud paigaldajaid ei korrata.
 
-**Peatumisel:** STOP korral säilita sama jooksu raport ja päevikud; neid ei kustutata ega muudeta uuesti proovimise nimel. Parandus ei käivita SQL-i ega Storage-toimingut. Brauseri andmeid, mustandeid, avaldamiskatseid, kuulutusi ega pilte tõrke uurimiseks ei tühjendata. Ebakindel avaldamiskäsk säilitab oma algse võtme ja sisendi.
+**Peatumisel:** STOP korral säilita sama jooksu täpne raport ja päevikud ning saada PEATATUD-rida. Uus paigaldaja valib ja avab Finderis just selle jooksu raporti. Tundmatu tulemusega kirjutust ega lõpetatud tööd ei korrata automaatselt. Brauseriandmeid, mustandeid, kuulutusi, pilte ega päevikuid ei tühjendata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva rakendusparanduse käsk ja teenuse/töö kontroll.
-- docs/architecture/service-job-publication-reliability-20261206.md — kasutus, mustand, kinnituse taastamine ja piirid.
-- docs/continuity/publication-status-applied-20261206.json — vastu võetud 76e92fd paigaldus ning eraldi kasutaja telefoni/Production tõend.
-- docs/architecture/publication-status-read-20261206.md — varasema paigaldatud seisuparanduse arhitektuur ja tõendipiirid.
+- docs/continuity/HOSTED_PORTAL.md — üks uus paigalduskäsk ja kitsas kasutuskontroll.
+- docs/architecture/service-photos-job-form-20261207.md — varajase pilditöötluse ja töövormi lugemise leping.
+- docs/continuity/service-job-applied-20261207.json — vastu võetud cf059d4, kasutaja täpsustused ja tõendipiirid.
+- docs/architecture/service-job-publication-reliability-20261206.md — säiliv mustandi, kinnitatud tulemuse ning järgmise vormi leping.
 
 ## Säilivad piirid
 
@@ -74,7 +70,7 @@ Paigalda HOSTED_PORTAL.md üks selqiro-teenuste-ja-too-tookindlus-20261206 paket
 
 ## Keskkond
 
-- Maci projekt /Users/taivo/selqiro; main ja origin https://github.com/Taivo17/selqiro.git. Tegelik lähtealus 76e92fdfa3eaa62325e17f7f42628ba05be85eed ning 3028 aktsepteeritud lähtefaili. Ettevalmistus kasutab eraldi koopiat; selle kontrollindeks pole Maci commit ega ajalugu.
+- Maci kinnitatud hoidla on Taivo17/selqiro, main ja origin https://github.com/Taivo17/selqiro.git; viimane raport kinnitab cf059d41c3c8dd013f00623074e744f7281f5832. Uus paigaldaja teeb tegeliku asukoha, HEAD-i, kogu lähtepuu, indeksi ja remote’i värske kontrolli enne kirjutusi. Vestluse ettevalmistus kasutab eraldi Git-koopiat.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
 - Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.
 

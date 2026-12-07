@@ -5,6 +5,7 @@ import { getOfferTheme } from "../../../shared/marketplace/offerTheme";
 import { jobMessages } from "../model/jobMessages";
 import { useJobEditor } from "../model/useJobEditor";
 import JobEditorForm from "./JobEditorForm";
+import JobLoadDetails from "./JobLoadDetails";
 import { jobButton,jobPanel,jobSecondary } from "./jobStyles";
 export default function JobEditorPage({jobId = null}: {jobId?: string | null}) {
   const {t} = useV2Translation(jobMessages), editor = useJobEditor(jobId ?? "new");
@@ -19,7 +20,7 @@ export default function JobEditorPage({jobId = null}: {jobId?: string | null}) {
       {ready && identity ? <div className="mt-5 rounded-2xl bg-blue-50 p-4"><p className="text-sm font-medium text-blue-800">{t("employer")}</p><p className="mt-1 break-words font-bold">{identity.displayName}</p><p className="mt-1 text-sm text-blue-800">{t(identity.type === "private" ? "privatePublisher" : "businessPublisher")}</p></div> : null}
     </header>
     {context.anonymous ? <section className={jobPanel}><p>{t("signIn")}</p><Link href={`/auth?next=${encodeURIComponent(route)}`} className={`${jobButton} mt-4`}>{t("signInButton")}</Link></section>
-      : editor.error ? <section role="alert" className={jobPanel}><p>{t("loadError")}</p><button type="button" className={`${jobSecondary} mt-4`} onClick={editor.reload}>{t("retry")}</button></section>
+      : editor.error ? <section role="alert" className={jobPanel}><p>{t("formLoadError")}</p><JobLoadDetails detail={editor.detail}/><button type="button" className={`${jobSecondary} mt-4`} onClick={editor.reload}>{t("retry")}</button></section>
       : !ready ? <p role="status" className={jobPanel}>{t("loading")}</p>
       : !canPublish ? <section className={jobPanel}><p>{t("chooseProfile")}</p></section> : null}
     {bound ? <div hidden={!ready || !canPublish}>

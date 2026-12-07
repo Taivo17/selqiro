@@ -1,5 +1,8 @@
 export const jobMessages = {
   en: {
+    formLoadError: "Could not open the job form. Try again.",
+    categoriesLoadError: "Could not load the job categories. Try again.",
+    loadDetails: "More about this error", loadDetailsHelp: "You can send this information to help investigate the loading problem.",
     publicationRecorded: "Publishing this job was confirmed. You can view it or add the next job.",
     addNextJob: "Add the next job",
     nextDraftError: "Your publication is confirmed. The next form could not be opened yet; try again. Your saved work is kept.",
@@ -82,6 +85,9 @@ export const jobMessages = {
     profile: "A public profile is needed before publishing. You can then continue with the same saved job.",
   },
   et: {
+    formLoadError: "Tööpakkumise vormi ei õnnestunud avada. Proovi uuesti.",
+    categoriesLoadError: "Töö valdkondi ei õnnestunud laadida. Proovi uuesti.",
+    loadDetails: "Tõrke lisateave", loadDetailsHelp: "Selle teabe saad saata laadimistõrke uurimiseks.",
     publicationRecorded: "Selle tööpakkumise avaldamine on kinnitatud. Saad pakkumist vaadata või lisada järgmise.",
     addNextJob: "Lisa järgmine tööpakkumine",
     nextDraftError: "Tööpakkumise avaldamine on kinnitatud. Järgmise vormi avamine ei õnnestunud veel; proovi uuesti. Salvestatud andmed on alles.",

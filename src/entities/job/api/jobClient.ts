@@ -6,6 +6,8 @@ import { JobError, type JobActor, type JobIntent, type JobSearch, type OwnerJobC
 import { hasJobLocation, parseJobLocationReceipt, parseOwnerJobWithLocation } from "../model/jobLocation";
 import { writeJobWithLocation } from "./jobLocationClient";
 import { waitForReadRetry } from "../../../shared/async/waitForReadRetry";
+import { awaitBoundedRead } from "../../../shared/async/awaitBoundedRead";
+import { JobReadError, jobReadCode, type JobReadCode } from "../model/jobReadFailure";
 
 function failure(error: unknown): JobError {
   const detail = error as {code?: string;message?: string} | null, code = detail?.code;
@@ -14,8 +16,8 @@ function failure(error: unknown): JobError {
   if (code === "55000" && detail?.message === "job_public_profile_required") return new JobError("profile");
   return new JobError(code === "42501" ? "forbidden" : code === "40001" ? "conflict" : code === "22023" || code === "23514" ? "invalid" : code === "55000" ? "policy" : "unknown");
 }
-class RetryableOwnerJobReadError extends JobError {
-  constructor() {super("unknown");}
+class RetryableOwnerJobReadError extends JobReadError {
+  constructor(code: JobReadCode = "timeout", status?: number) {super("unknown", code, status);}
 }
 export function isRetryableOwnerJobReadError(error: unknown): boolean {
   return error instanceof RetryableOwnerJobReadError;
@@ -46,12 +48,15 @@ async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: 
   try {
     const {data, error, status} = await supabaseBrowserClient.rpc(name, args).abortSignal(controller.signal);
     if (error) {
-      if (ownerRead && !signal.aborted && (temporaryReadFailure(error,status) || timedOut && abortedRequest(error,status))) throw new RetryableOwnerJobReadError();
-      throw failure(error);
+      if (ownerRead && !signal.aborted && (temporaryReadFailure(error,status) || timedOut && abortedRequest(error,status))) throw new RetryableOwnerJobReadError(timedOut ? "timeout" : jobReadCode(error, status), status);
+      const mapped = failure(error);
+      throw ownerRead ? new JobReadError(mapped.kind, jobReadCode(error, status), status) : mapped;
     }
     if (signal.aborted) throw new JobError("unknown");
     // Validate even a late owner response: malformed data must never be retried.
-    const result = ownerRead ? ownerRead(data) : data;
+    let result: unknown;
+    try {result = ownerRead ? ownerRead(data) : data;}
+    catch (error) {if (ownerRead) throw new JobReadError("unknown", "invalid_response", status); throw error;}
     if (controller.signal.aborted) {
       if (ownerRead && timedOut) throw new RetryableOwnerJobReadError();
       throw new JobError("unknown");
@@ -61,7 +66,9 @@ async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: 
     // Only an actual internal abort is recoverable here. Authoritative errors,
     // malformed responses and external page/actor cancellation keep priority.
     if (!(error instanceof JobError) && ownerRead && timedOut && !signal.aborted && abortedRequest(error)) throw new RetryableOwnerJobReadError();
-    throw error instanceof JobError ? error : failure(error);
+    if (error instanceof JobError) throw error;
+    const mapped = failure(error);
+    throw ownerRead ? new JobReadError(mapped.kind, jobReadCode(error), undefined) : mapped;
   }
   finally {clearTimeout(timer); signal.removeEventListener("abort", abort);}
 }
@@ -72,15 +79,22 @@ const actorArgs = (actor: JobActor) => {
 /** Editor initialization has the same transient read boundary as My Jobs. Both
  * attempts retain one actor and validate the envelope before accepting it. */
 async function editorRead<T>(name: string, args: object, signal: AbortSignal, parse: (value: unknown) => T): Promise<T> {
-  const read = () => rpc(name, args, signal, parse) as Promise<T>;
-  try {return await read();}
-  catch (error) {
-    if (signal.aborted || !isRetryableOwnerJobReadError(error)) throw error;
-    await waitForReadRetry(signal);
-    return read();
-  }
+  // Two existing 20 s read attempts plus their 350 ms gap. This outer bound
+  // also settles when an SDK/transport ignores abort; expiry never retries.
+  return awaitBoundedRead(async boundedSignal => {
+    const read = () => rpc(name, args, boundedSignal, parse) as Promise<T>;
+    try {return await read();}
+    catch (error) {
+      if (boundedSignal.aborted || !isRetryableOwnerJobReadError(error)) throw error;
+      await waitForReadRetry(boundedSignal);
+      return read();
+    }
+  }, signal, 40350, {timeout: () => new JobReadError("unknown", "timeout"),
+    aborted: () => new JobReadError("forbidden", "cancelled")});
 }
-export async function getJobCategories(signal: AbortSignal) {return parseJobCategories(await rpc("get_job_categories_v1", {}, signal));}
+export async function getJobCategories(signal: AbortSignal) {
+  return editorRead("get_job_categories_v1", {}, signal, parseJobCategories);
+}
 export async function getJobPolicies(actor: JobActor, signal: AbortSignal) {
   return editorRead("get_my_job_policies_v1", actorArgs(actor), signal, value => parseJobPolicies(value, actor));
 }

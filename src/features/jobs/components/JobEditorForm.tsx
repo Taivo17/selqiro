@@ -10,6 +10,7 @@ import { useJobCategories } from "../model/useJobCategories";
 import type { JobSession, JobSessionView } from "../model/jobSession";
 import JobFields from "./JobFields";
 import JobActionFeedback from "./JobActionFeedback";
+import JobLoadDetails from "./JobLoadDetails";
 import JobActivityActions from "./JobActivityActions";
 import { jobButton,jobPanel,jobSecondary } from "./jobStyles";
 import OfferLocationFields from "../../../shared/location/OfferLocationFields";
@@ -80,7 +81,7 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
       !editableDraft.ready ? "draftLoading" : editableDraft.status === "saved" ? "draftSaved" : editableDraft.status === "saving" ? "draftSaving"
         : editableDraft.status === "conflict" ? "draftConflict" : editableDraft.status === "unavailable" ? "draftUnavailable" : "draftLocal")}</p> : null}
     <form onSubmit={event => void submit(event)} className="min-w-0 space-y-6">
-      {categories.error ? <div role="alert" className={jobPanel}><p>{t("loadError")}</p><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
+      {categories.error ? <div role="alert" className={jobPanel}><p>{t("categoriesLoadError")}</p><JobLoadDetails detail={categories.detail}/><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
       <JobFields form={form} change={(key,value) => {
         if (!editable || categories.loading || categories.error || !session.canEditContent()) return;
         setForm(previous => changeJobFormField(previous,key,value)); setInvalid(false);

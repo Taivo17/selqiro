@@ -133,6 +133,9 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
     }) : photos;
   const {active, canAct, snapshot, adopt} = context;
   useEffect(() => {
+    if (editable && canAct()) session?.warmPhotos(photos.flatMap(photo => photo.file ? [photo.file] : []));
+  }, [session, photos, editable, canAct]);
+  useEffect(() => {
     const actor = context.actor;
     if (serviceId || !actor || !editable || !canAct() || publication.view.intent) return;
     const key = `${actor.userId}:${actor.identityId}`;

@@ -1,37 +1,56 @@
-# Selqiro — teenuste ja töö mustandi ning avaldamise ühtlustamine
+# Praegune paigaldus — teenuse fotod ja töövorm
 
-## Vastu võetud lähtealus
+## Vastu võetud seis
 
-`76e92fd` tegelik Maci paigaldusraport, matching `Ready / Production` ja kasutaja telefoni Garaaz kümne pildiga kuulutus koos järgmise uue vormi veatu avanemisega on vastu võetud. Loomist katsetati ainult telefonis Garaaz alt. Arvuti avaliku loendi kuvatõmmis ei tähenda arvutis või Milline Vedu alt lisamise katset. Sama paigaldust ja õnnestunud tavakuulutuse katset ei korrata.
+`cf059d41c3c8dd013f00623074e744f7281f5832` on tegeliku jätkamisraporti,
+GitHubi lähtekoodi ja kasutaja `Ready / Production` kuvatõmmisega kinnitatud.
+Teenuse kümne pildiga avaldamine ning järgmine teenusevorm õnnestusid.
+Töökuulutus avaldati ja järgmine vorm avanes; esimene avamine vajas
+„Proovi uuesti”. Teenuse ligikaudu kaks minutit kulusid kasutaja täpsustusel
+pärast „Avalda” vajutamist. Varasemate paigaldajate kordamine pole järgmine samm.
 
-Tõend: `publication-status-applied-20261206.json`. Järgmine kokkulepitud töö on teenuste ja töö mustandite ning avaldamistulemuse taastamise ühtlustamine.
+## Uus kitsas parandus
 
-## Uus rakenduseparandus
+Teenuse pildid valmistatakse ühe kaupa ette juba vormi täitmise ajal. Esitamisel
+kasutatakse sama faili valmis baite; originaalid ja taastamise võimalus säilivad.
+Töövormi rubriikide ajutine lugemistõrge saab piiratud korduslugemise ning
+võimaliku avamistõrke lubatud tehniline põhjus on suletud lisateabe all.
+Kahe minuti täpset jaotust ega uut telefoni kiirust ettevalmistus ei tõenda.
 
-Pakett: `selqiro-teenuste-ja-too-tookindlus-20261206.zip`.
+## Üks käsk Macis
 
-Paki see Maci Downloads-kausta lahti. Seejärel käivita Terminalis:
+Laadi uus `selqiro-teenuse-fotod-ja-toovorm-20261207.zip` alla ja paki Downloads
+kausta. Peata projektis töötav arendusserver. Käivita üks kord:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuste-ja-too-tookindlus-20261206/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-fotod-ja-toovorm-20261207/uuenda.py" --publish
 ```
 
-Käsk kontrollib `/Users/taivo/selqiro` projekti, täpset `76e92fd` lähtealust, indeksit ja `main` kaugallikat. See rakendab ainult paketi faile, käivitab sihitud testid, tööüleandmise kontrolli ning ühe värske build’i ja teeb seejärel piiratud commit/push’i. Downloads-kausta tekib sama jooksu JSON-raport.
+Käsk kontrollib tegelikku projekti, täpset `cf059d4` alust, kõiki lähtefaile,
+indeksit, kinnitatud remote’i ja olemasolevaid sõltuvusi. Seejärel rakendab ta
+ainult paketis nimetatud faile, käivitab uue sisu sihitud kontrollid ning värske
+build’i ja teeb ühe piiratud commit’i ning non-force push’i. Andmebaasi,
+Storage’i, sõltuvuste paigaldust ega teenusepakkuja seadistust ei käivitata.
+macOS-i protsessikontroll sisaldab juba edukas jätkupakis kasutatud parandust.
 
-Uuendus ei käivita SQL-i, Storage-toiminguid, sõltuvuste paigaldust ega teenusepakkuja seadistamist. Juba vastu võetud andmebaasiparandust ei korrata.
+## Pärast käsku
 
-## Pärast tegelikku paigaldust
+Saada Finderis valitud **selle jooksu JSON-raport**. Kui lõpus on `VALMIS`, saada
+uue commit’i `Ready / Production` vaade. Varasemat `cf059d4` pilti pole vaja korrata.
 
-Võta vastu selle uue jooksu raport ja Vercelis sama commit’i `Ready / Production`. Seejärel kontrolli kasutaja jaoks uusi käitumisi:
+Uue versiooni järel ava töökuulutuse uus vorm ja kontrolli väljade avanemist.
+Kui tõrge kordub, ava „Tõrke lisateave” ning saada sealne etapp ja vealiik.
+Järgmise tavapärase teenuse lisamise ajal vali pildid enne teksti lõpuni täitmist
+ning jälgi, kui kaua kulub pärast „Avalda” vajutamist eduteateni. Ära esita
+avaldamist mitu korda ooteaja lühendamiseks. Juba õnnestunud tavakuulutuse
+kümne pildi katset selle muudatuse jaoks ei korrata.
 
-- Teenuse sisestatud väljad ja valitud pildid säilivad samas brauseris enne avaldamist tehtud lehe uuesti avamisel.
-- Teenuse avaldamise järel avaneb „Lisa järgmine teenus” kaudu uus vorm ilma vana veata.
-- Töökuulutuse sisestatud väljad/asukoht säilivad enne avaldamist. Avaldatud töö järel avaneb „Lisa järgmine tööpakkumine” kaudu uus vorm.
+Poolelioleva mustandi taastumist ei loeta avaldamise edust tõendatuks. Kui seda
+kontrollid, oota salvestamise kinnitust ning ava sama brauseri ja profiili vorm
+uuesti. See võimalus ei sünkrooni mustandit telefoni ja arvuti vahel.
 
-Töökuulutusel ei ole pildigalerii üleslaadimist. Mustandi kohalik taastamine ei ole seadmete vaheline sünkroonimine. Varasemat edukat tavakuulutuse kümne pildi testi pole selle muudatuse vastuvõtuks vaja uuesti teha.
+## Peatumine
 
-## Kui käsk peatub
-
-Säilita selle jooksu JSON-raport ja täpne `STOP`-rida. Päevikuid, brauseriandmeid, mustandeid, pooleliolevaid katseid, kuulutusi ega pilte ei kustutata tõrke kõrvaldamise nimel. Parandaja ei hakka kinnitamata testi, build’i ega tundmatu tulemusega kirjutust automaatselt kordama. Järgmine samm lähtub raportist.
-
-Varasemad kolm seisufaili on säilitatud kataloogis `history/before-service-job-reliability-20261206-76e92fd/`.
+Säilita täpne `PEATATUD`-rida, selle jooksu raport ja päevikud. Paigaldaja
+prindib `SAADA SEE FAIL:` ning avab Finderis just selle faili. Üldist reset’i,
+varasema paketi kordust, mustandite tühjendamist ega sisu kustutamist ei tehta.

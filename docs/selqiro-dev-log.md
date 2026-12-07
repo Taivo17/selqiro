@@ -1,3 +1,27 @@
+<!-- SELQIRO_SERVICE_PHOTOS_JOB_FORM_PREPARED_20261207 -->
+## 07.12.2026 — cf059d4 vastu võetud; teenuse fotod ja töövormi lugemine
+
+Tegelik jätkamisraport kinnitab varasemate 286 testi ja üleandmise tõendi
+säilimise, ühe värske build’i ning puhta commit/push’i `cf059d4` peale.
+3042 allikat, täpne 43 faili muudatus ja commit’i puu on sõltumatult võrreldud.
+Kasutaja matching Ready / Production ning teenuse 10 pildi + järgmise vormi
+ja töö avaldamise + järgmise vormi tulemus on vastu võetud.
+
+Töö esimene avamine vajas „Proovi uuesti”. Teenuse umbes kaks minutit kulusid
+kasutaja täpsustusel pärast „Avalda” vajutamist. Uus kitsas muudatus kasutab
+teenuse fotode jaoks tavakuulutuse varajast piiratud ettevalmistusjärjekorda
+ning lisab töö rubriikide ajutise lugemise taastumise, lõpliku ooteaja ja
+suletud ohutu vealisateabe. Algse tõrke täpset põhjust ega uut telefoni
+kogukiirust ei väideta. Originaalid, mustandid ja samade katsete taastamine
+säilivad; SQL-i ja Storage’i õigusi ei muudeta.
+
+Uue paketi testide/build’i täpne tõend on tarne `proof/validation` all.
+Maci/commit-push/Production tulemus on selle uue paketi järel veel ootel.
+Praegune üks käsk on `docs/continuity/HOSTED_PORTAL.md`-s; vanu lõpetatud
+paigaldajaid, SQL-i ja tavakuulutuse vastuvõetud katset ei korrata.
+
+---
+
 <!-- SELQIRO_PUBLICATION_RECOVERY_PREPARED_20261206 -->
 ## 06.12.2026 — automaatse kontrolli paigaldus vastu võetud; telefoni takerdumise taastamine
 

@@ -1,6 +1,7 @@
 import { completePublicationImage, publicationImageUploadOrigin, type PublicationImageJournal } from "../../listing/api/completePublicationImage";
-import { bindFilePreparations, preparePublicationFile, preparationMatchesUpload, restorePublicationFile,
+import { bindFilePreparations, preparationMatchesUpload, restorePublicationFile,
   type PublicationFilePreparation, type PrepareListingPhoto } from "../../listing/model/publicationFilePreparation";
+import { PublicationPhotoPreparationQueue } from "../../listing/model/publicationPhotoPreparationQueue";
 import type { PublicationActor } from "../../listing/model/publicationJourney";
 import { isUploadUuid } from "../../listing/model/privatePublicationUpload";
 import { measurePhotoTask } from "../../listing/model/photoPerformance";
@@ -98,13 +99,21 @@ export class ServicePublicationSession {
   private automaticReadAfter: {requestKey: string; time: number} | null = null;
   private failedRead: PublicationRecoveryDetail | null = null;
   private readonly uploadOrigin: string;
+  private readonly photoPreparation: PublicationPhotoPreparationQueue;
   private view: ServicePublicationView = initial();
   constructor(private readonly deps: ServicePublicationDeps) {
     this.uploadOrigin = publicationImageUploadOrigin(deps.projectOrigin, deps.storageOrigin);
+    this.photoPreparation = new PublicationPhotoPreparationQueue(deps);
   }
   getSnapshot = () => this.view;
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
-  invalidate() { this.abort.abort(); this.files.clear(); this.listeners.clear(); }
+  invalidate() { this.abort.abort(); this.files.clear(); this.photoPreparation.clear(); this.listeners.clear(); }
+  /** Optional local work only. The immutable command and every byte proof are
+   * still created by the explicit save after the actor and draft are checked. */
+  warmPhotos(selected: readonly Blob[]) {
+    if (!this.abort.signal.aborted && this.deps.canAct() && !this.operation && this.view.phase === "editing")
+      this.photoPreparation.warm(selected);
+  }
   private change(patch: Partial<ServicePublicationView>) {
     this.view = Object.freeze({...this.view, ...patch}); for (const fn of this.listeners) fn();
   }
@@ -358,6 +367,7 @@ export class ServicePublicationSession {
     }
     if (options.automatic) {try {const j = this.journal(); if (!j.terminal && this.cooling(j)) return Promise.resolve();} catch { /* Show the existing journal failure below. */ }}
     return this.run(async () => {
+      this.photoPreparation.clear();
       const j = this.journal();
       if (this.view.intent?.requestKey !== j.requestKey) {
         this.terminal = null; this.change({intent: j.command, result: null, confirmed: null, recoveryDraft: false, editorBinding: j.editorBinding ?? null});
@@ -374,16 +384,17 @@ export class ServicePublicationSession {
   };
   start(input: ServicePublicationStart, onIntentCreated?: EditableDraftSubmission, persistDraft?: () => Promise<void>): Promise<void> {
     if (this.operation) return this.operation;
+    if (this.abort.signal.aborted || !this.deps.canAct()) return Promise.resolve();
     // Capture every scalar and Blob synchronously, before the cross-tab lock.
     let captured: ServicePublicationStart, editorBinding: EditableDraftBinding | undefined;
     try {
+      if (input.gallery.length > 10) throw new Error("images_invalid");
+      const originals = this.photoPreparation.capture(input.gallery.flatMap(image => "imageId" in image ? [] : [image.file]));
+      let photoIndex = 0;
       captured = {...JSON.parse(JSON.stringify({...input, gallery: []})), gallery: input.gallery.map(image => {
         if ("imageId" in image) return {...image};
-        if (!(image.file instanceof Blob) || image.file.size < 1 || image.file.size > 25 * 1024 * 1024) throw new Error("images_invalid");
-        return {file: image.file.slice(0, image.file.size, image.file.type), isPrimary: image.isPrimary};
+        return {file: originals[photoIndex++], isPrimary: image.isPrimary};
       })};
-      if (captured.gallery.length > 10 || captured.gallery.reduce((n, image) => n + ("file" in image ? image.file.size : 0), 0) > 100 * 1024 * 1024)
-        throw new Error("images_invalid");
       editorBinding = onIntentCreated?.editorBinding ? bindEditableDraftBinding(onIntentCreated.editorBinding) : undefined;
     } catch { this.change({message: "checkImages", cleanupReport: null}); return Promise.resolve(); }
     return this.run(async () => {
@@ -392,6 +403,7 @@ export class ServicePublicationSession {
       if (this.hasJournal()) {
         const j = this.journal(), result = j.terminal ? await this.readResult(j.terminal.result, j) : await this.status(j);
         if (!(j.draftRecovery || j.locationRecovery === "editing") || result.state !== "cancelled") {
+          this.photoPreparation.clear();
           if (!this.recovery(j, result) && ["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
         }
         replacedJournal = j;
@@ -402,11 +414,12 @@ export class ServicePublicationSession {
       for (const image of captured.gallery) {
         if ("imageId" in image) { gallery.push(image); continue; }
         this.change({message: "preparingPhotos"});
-        const prepared = await preparePublicationFile(image.file, this.deps.uuid(), this.deps, {signal: this.abort.signal, checkContext: this.check});
+        const prepared = await this.photoPreparation.prepare(image.file, this.deps.uuid(), {signal: this.abort.signal, checkContext: this.check});
         this.check(); preparation.push(prepared.preparation); preparedFiles.set(prepared.preparation.clientFileId, prepared.bytes);
         gallery.push({clientFileId: prepared.preparation.clientFileId, byteLength: prepared.preparation.uploadBytes,
           sha256: prepared.preparation.uploadSha256, isPrimary: image.isPrimary});
       }
+      this.photoPreparation.clear();
       const command = bindServicePublicationIntent({expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId,
         requestKey, serviceId: this.deps.serviceId, expectedRevision: captured.expectedRevision,
         content: captured.content, gallery, policySnapshot: captured.policySnapshot,
@@ -436,6 +449,8 @@ export class ServicePublicationSession {
       if (captured.length > 10) throw new Error("images_invalid");
     } catch { this.change({message: "checkImages", cleanupReport: null}); return Promise.resolve(); }
     return this.run(async () => {
+      this.photoPreparation.clear();
+      await this.photoPreparation.waitForIdle({signal: this.abort.signal, checkContext: this.check});
       let j = this.journal();
       await this.restorePhotos(j);
       let result = j.terminal ? await this.readResult(j.terminal.result, j) : await this.status(j);
@@ -567,7 +582,7 @@ export class ServicePublicationSession {
         this.deps.clearJournal();
       }
       await this.forgetPhotos(expected);
-      this.files.clear(); this.filesRequest = null; this.terminal = null;
+      this.files.clear(); this.photoPreparation.clear(); this.filesRequest = null; this.terminal = null;
       this.change({...initial(), message});
     });
   };
@@ -612,7 +627,7 @@ export class ServicePublicationSession {
         this.deps.clearJournal();
       }
       await this.forgetPhotos(expected);
-      this.files.clear(); this.filesRequest = null; this.terminal = null; this.change(initial());
+      this.files.clear(); this.photoPreparation.clear(); this.filesRequest = null; this.terminal = null; this.change(initial());
     });
   };
 }

@@ -19,7 +19,7 @@ function owner(status='archived'){return {schema_version:1,content_type:'service
 const walk=node=>Array.isArray(node)?node.flatMap(walk):node&&typeof node==='object'?[node,...walk(node.props?.children)]:[];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false,profileDefault=null,publishWait=null,failPublish=false,draftDb=transactionalIndexedDB(),sharedStorage=null}={}){
- const cells=[],events=new Map(),storage=sharedStorage??new Map(),requests=[],adopted=[],frames=[],routes=[],confirmations=[],photoRecords=new Map(),uploaded=new Set();
+ const cells=[],events=new Map(),storage=sharedStorage??new Map(),requests=[],adopted=[],frames=[],routes=[],confirmations=[],photoRecords=new Map(),uploaded=new Set(),preparedPhotos=[];
  let confirmAllowed=true;
  let cursor=0,pendingEffects=[],needsRender=true,tree=null,serial=0,lockHeld=false,permitted=true,row=owner(status);
  if(legacy)row.content={...row.content,category:null,subcategory:null,priceType:'hourly',priceAmount:null};
@@ -82,7 +82,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   'src/entities/service/api/servicePublicationClient.ts':{servicePublicationRequest:request},
   'src/entities/service/api/serviceDraftPhotoStore.ts':{createServiceDraftPhotoStore:()=>({read:async key=>photoRecords.get(key)||[],write:async(key,photos)=>photoRecords.set(key,photos),clear:async key=>photoRecords.delete(key)})},
   'src/entities/listing/api/publicationJourneyClient.ts':{async putPublicationPart(url){uploaded.add(new URL(url).pathname.split('/').at(-2));}},
-  'src/entities/listing/model/listingPhotoPreparation.ts':{async prepareListingPhoto(bytes){return {bytes,recipe:'original-v1'};}},
+  'src/entities/listing/model/listingPhotoPreparation.ts':{async prepareListingPhoto(bytes){preparedPhotos.push(bytes);return {bytes,recipe:'original-v1'};}},
   'src/shared/config/v2Integration.ts':{publicationUploadOrigin:()=>undefined},
   'src/features/service-editor/components/ServiceFields.tsx':{__esModule:true,default:Fields},
   'src/features/service-editor/components/ServiceGalleryEditor.tsx':{__esModule:true,default:Gallery,serviceEditorPhotos:()=>[],serviceGalleryDirty:(_original,photos)=>photos.length>0},
@@ -147,7 +147,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   if(cached)photoRecords.set(command.requestKey,photos);return command;
  };
  const locality=()=>walk(componentNode(Fields)?.props.locationSlot).find(node=>node.props.kind==='service'&&node.props.draft);
- return {flush,context,requests,adopted,frames,storage,key,routes,draftDb,seedLocationRecovery,seedPending,confirmations,
+ return {flush,context,requests,adopted,frames,storage,key,routes,draftDb,seedLocationRecovery,seedPending,confirmations,preparedPhotos,
   confirm(value){confirmAllowed=value;},
   get locality(){return locality();},
   async chooseLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.selectOfferLocation(locality().props.draft,{location:{country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'',latitude:58.38,longitude:26.72,precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'},proof:'synthetic.proof',expires_at:2000000000}));await flush();},
@@ -470,5 +470,23 @@ test('clearing an exact submitted draft after selected-location recovery retires
   assert.deepEqual(JSON.parse(h.storage.get(h.key)).editorBinding,submitted);
   await h.clear();assert.equal(h.fields.props.form.title,'');assert.equal(h.gallery.props.photos.length,0);assert.equal(h.storage.has(h.key),false);
   assert.equal(h.locality.props.draft.placeQuery,'Paide');assert.equal(h.requests.filter(r=>r.action==='publish').length,1);
+ }finally{h.close();}
+});
+test('real service form warms ten selected originals without publishing and reuses their preparations on explicit submit',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection});try{
+  await h.flush();await h.change({title:'Ten locally prepared photos',category:'vehicle_machinery'});
+  const originals=Array.from({length:10},(_,i)=>({key:`dddddddd-dddd-4ddd-8ddd-${String(i+1).padStart(12,'0')}`,
+   file:new Blob(['original '+i]),isPrimary:i===4}));
+  h.gallery.props.onChange(originals);await h.flush();
+  assert.equal(h.preparedPhotos.length,10);assert.equal(h.requests.length,0);assert.equal(h.storage.has(h.key),false);
+  const draft=[...h.draftDb.records.values()].find(record=>record.draft?.photos.length===10).draft;
+  for(let i=0;i<10;i++)assert.equal(await draft.photos[i].bytes.text(),await originals[i].file.text());
+  await h.change({description:'Typing continues while photos are already prepared'});assert.equal(h.preparedPhotos.length,10);
+  h.action.props.onSubmit();await h.action.props.session.inspect();await h.flush();
+  assert.equal(h.action.props.view.phase,'published');assert.equal(h.preparedPhotos.length,10);
+  const prepared=h.requests.find(request=>request.action==='prepare-with-location');
+  assert.deepEqual(prepared.body.gallery.map(photo=>photo.isPrimary),originals.map(photo=>photo.isPrimary));
+  await h.next();assert.equal(h.gallery.props.photos.length,0);assert.equal(h.fields.props.form.title,'');
+  assert.equal(h.preparedPhotos.length,10);assert.equal(h.storage.has(h.key),false);
  }finally{h.close();}
 });

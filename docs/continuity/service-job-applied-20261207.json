@@ -1,0 +1,96 @@
+{
+  "format": "selqiro-service-job-applied-20261207-v1",
+  "recorded_on": "2026-12-07 Europe/Tallinn",
+  "checkpoint": "cf059d41c3c8dd013f00623074e744f7281f5832",
+  "tree": "802d960aaf51bcccdca973a3cdc76b9536de7bcd",
+  "sole_parent": "76e92fdfa3eaa62325e17f7f42628ba05be85eed",
+  "evidence": {
+    "resume_report_filename": "selqiro-teenused-too-jatka-20261207-raport-20261207-134233Z-035069e52b92.json",
+    "resume_report_sha256": "751caff9d88d729576699aa6b83624f58b97b5b2c1a8879655bf9fbd513b733b",
+    "offline_review": {
+      "status": "pass",
+      "scope": "independent offline reported-evidence and immutable commit/package comparison; no installer/tests executed",
+      "report_sha256": "751caff9d88d729576699aa6b83624f58b97b5b2c1a8879655bf9fbd513b733b",
+      "package_manifest_files": 158,
+      "original_manifest_artifacts": 89,
+      "payload_paths": 43,
+      "source_count_before": 3028,
+      "source_count_after": 3042,
+      "new_paths": 14,
+      "commit": "cf059d41c3c8dd013f00623074e744f7281f5832",
+      "tree": "802d960aaf51bcccdca973a3cdc76b9536de7bcd",
+      "parent": "76e92fdfa3eaa62325e17f7f42628ba05be85eed",
+      "tests_reused": 286,
+      "fresh_build": {
+        "status": "passed",
+        "bytes": 2683,
+        "sha256": "8aa04da3f0b5e78cf9bcd5f5ec1c0446767da4575bb372b2a38bcdd1defefb40",
+        "proof": {
+          "framework": "Next.js",
+          "version": "16.4.6",
+          "compiled_successfully": true
+        },
+        "inputs_sha256": "e436bbebb949301f4b7953c19082b9d66b81f8e8dfe8e7515a8aa086e493ec82",
+        "verified_at_utc": "2026-12-07T13:41:56.960+00:00"
+      },
+      "command_counts": {
+        "build": 1,
+        "git_add": 1,
+        "git_commit": 1,
+        "git_push": 1,
+        "service_job_reliability": 0,
+        "handoff": 0
+      },
+      "remote_records": 19,
+      "last_three_remote_records_match_commit": true,
+      "final_full_index_and_flags_match_commit": true,
+      "final_diff_and_untracked_empty": true,
+      "limitations": [
+        "Mac raw passed logs and build artifacts remain on Mac; recorded digests/results checked, not independently re-parsed from raw logs",
+        "No new current Mac/GitHub/Vercel/production command in this review",
+        "Actual app fixes not rerun or newly validated"
+      ]
+    },
+    "github_main_read": "Matched cf059d41c3c8dd013f00623074e744f7281f5832 during this preparation; not a current Mac worktree read.",
+    "deployment": {
+      "filename": "Screenshot 2026-12-07 at 16.46.25.webp",
+      "sha256": "e4a86c546c506617c4ec9439f8283580a878c002294c921a96e6aa59cc2a2b2b",
+      "visible_commit": "cf059d4",
+      "status": "Ready",
+      "environment": "Production",
+      "branch": "main",
+      "boundary": "User-provided screenshot, not a deployment API/full ID or a new rollout."
+    }
+  },
+  "user_acceptance": {
+    "ordinary_listing": {
+      "commit": "76e92fd",
+      "device": "phone",
+      "identity": "Garaaz",
+      "photos": 10,
+      "publication": "successful",
+      "next_form": "empty, no previous error or Check result obstruction",
+      "repeat_required": false
+    },
+    "service": {
+      "photos": 10,
+      "publication": "successful",
+      "next_form": "new service fields opened",
+      "phone_post_submit_seconds_approximate": 120,
+      "timing_clarification": "User explicitly confirmed the approximate two minutes was after pressing Avalda. No individual stage measurements supplied."
+    },
+    "job": {
+      "first_open": "fields did not open; Proovi uuesti recovered them",
+      "publication": "successful",
+      "next_form": "opened correctly",
+      "original_error_code": null
+    },
+    "unfinished_draft_restore": "Not explicitly demonstrated by the latest user report; do not infer reload/reopen restoration from successful publication."
+  },
+  "not_performed": [
+    "rerun of completed installers or historical tests",
+    "new production SQL or Storage operation",
+    "deletion of user accounts, listings, photos, messages or journals"
+  ],
+  "next_scope": "Bounded service photo preparation before submit; classified job category read recovery and safe first-load diagnostics. No proven attribution of the original job incident or all 120 seconds."
+}
