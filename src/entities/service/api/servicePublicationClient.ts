@@ -13,6 +13,8 @@ import { awaitBoundedRead } from "../../../shared/async/awaitBoundedRead";
 import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
 import { PublicationRecoveryError } from "../../listing/model/publicationRecovery";
 import { readPublicationStatusFailure, publicationStatusTransportFailure } from "../../listing/model/publicationStatusFailure";
+import { observeServicePublicationServerTiming, timeServicePublicationTask,
+  type ServicePublicationTimingObserver } from "../model/servicePublicationTiming";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read", "owner-list", "owner-set-status",
   "owner-activity-read", "owner-activity-list", "activity-read", "activity-renew", "prepare-with-location", "owner-read-with-location"]);
@@ -33,11 +35,22 @@ async function actorSession(actor: PublicationActor, signal: AbortSignal) {
 }
 /** Service UUIDs use only their own content authority. Every request rechecks
  * authentication; a network failure leaves the operation outcome unknown. */
-export async function servicePublicationRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal): Promise<unknown> {
+export async function servicePublicationRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal,
+  timing?: ServicePublicationTimingObserver): Promise<unknown> {
   if (!actions.has(action)) throw new Error("context_changed");
-  const session = await actorSession(actor, signal);
+  const session = await timeServicePublicationTask(timing, "auth", () => actorSession(actor, signal));
   const page = action === "owner-list" || action === "owner-activity-list";
-  const work = () => (page ? serviceOwnerPageHttp : privateUploadHttp)(fetch, window.location.origin + "/api/v2/service-publication/" + action, {
+  let observed = false, acceptingTiming = true;
+  const observedFetch = async (url: string, init: RequestInit) => {
+    const response = await fetch(url, init);
+    if (acceptingTiming) {
+      observed = true;
+      try { observeServicePublicationServerTiming(timing, response.headers.get("Server-Timing")); }
+      catch { observeServicePublicationServerTiming(timing, null); }
+    }
+    return response;
+  };
+  const work = () => (page ? serviceOwnerPageHttp : privateUploadHttp)(observedFetch, window.location.origin + "/api/v2/service-publication/" + action, {
     method: "POST", headers: { authorization: "Bearer " + session.access_token, "content-type": "application/json" }, body: JSON.stringify(body),
   }, { signal, timeoutMs: action === "status" ? PUBLICATION_STATUS_READ_BUDGET.httpMs : 120000,
     responseBytes: page ? 4 * 1024 * 1024 : 65536,
@@ -51,7 +64,7 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
     throw new PublicationRecoveryError("outcome_unknown", {code: "network_failure", stage: "status",
       ...(["outcome_unknown", "aborted", "invalid_response"].includes(String(code))
         ? {statusReport: publicationStatusTransportFailure(code as "outcome_unknown" | "aborted" | "invalid_response")} : {})});
-  }
+  } finally { acceptingTiming = false; if (!observed) observeServicePublicationServerTiming(timing, null); }
   if (result.status === 200) return result.json;
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
   const failed = (message: string) => serviceCleanupFailure(message,

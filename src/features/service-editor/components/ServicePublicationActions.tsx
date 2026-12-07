@@ -7,6 +7,8 @@ import { serviceEditorMessages, type ServiceMessageKey } from "../model/serviceE
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
 import ServiceCleanupReport from "./ServiceCleanupReport";
 import ServiceRecoveryDetails from "./ServiceRecoveryDetails";
+import ServicePublicationTimingDetails from "./ServicePublicationTimingDetails";
+import type { ServicePublicationTimingReport } from "../../../entities/service/model/servicePublicationTimingReport";
 
 const button = "min-h-12 rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-bold disabled:opacity-40";
 const messages: Record<string, ServiceMessageKey> = {
@@ -39,8 +41,10 @@ export function ServicePublicationProgress({view}: {view: ServicePublicationView
       : <a className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline" href="#service-publication-status">{t("saveStatusLink")}</a>}
   </section>;
 }
-export default function ServicePublicationActions({session, view, ready, canSubmit, publish, error, onSubmit, onNext, onClear, photoReview, separateDraft = false, announceFeedback = true}: {
+export default function ServicePublicationActions({session, view, timing, canDownloadTiming, ready, canSubmit, publish, error, onSubmit, onNext, onClear, photoReview, separateDraft = false, announceFeedback = true}: {
   session: ServicePublicationSession | null; view: ServicePublicationView; ready: boolean; canSubmit: boolean; publish: boolean;
+  timing?: ServicePublicationTimingReport | null;
+  canDownloadTiming?: () => boolean;
   error: ServiceMessageKey | null; onSubmit: () => void; onNext?: () => void; onClear?: () => void; separateDraft?: boolean;
   announceFeedback?: boolean;
   photoReview?: Readonly<{previous: number; count: number}>;
@@ -88,5 +92,6 @@ export default function ServicePublicationActions({session, view, ready, canSubm
       {view.phase === "closed" ? <><button type="button" disabled={!ready || !session} className={button} onClick={() => void session?.revise()}>{t("continueEditing")}</button>
         {onClear ? <button type="button" disabled={!ready || !session} className={button} onClick={onClear}>{t("clearFields")}</button> : null}</> : null}
     </div>
+    {view.phase !== "busy" ? <ServicePublicationTimingDetails report={timing} canDownload={canDownloadTiming} /> : null}
   </section>;
 }

@@ -1,42 +1,47 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "07.12.2026 Europe/Tallinn — bfbdead Production kinnitatud; hilisemad telefonipildid kinnitavad aegunud asukohavalikut; töövormi parandus r2 ette valmistatud",
+  "recorded_on": "07.12.2026 Europe/Tallinn — 25b6859 vastu võetud; teenuse avaldamise ajaraporti rakendus ette valmistatud",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
-  "checkpoint": "bfbdead paigaldusraport, täpne 3052 failiga Git-puu ja sama commit’i Ready / Production on kontrollitud. Teenuse kümne pildiga avaldamine õnnestus kasutaja teatel umbes 1 minuti 30 sekundiga pärast Avalda vajutamist. Telefonis Garaaz töövormi esimene avamine ebaõnnestus: policies / lock_not_available / HTTP 500; Proovi uuesti avas vormi. Hilisemad 18:42–18:43 kuvatõmmised näitavad avaldamist takistavat aegunud kohavaliku kinnituse teadet. Paide jäi roheliselt valituks, teade asus pika vormi kohal ja avaldamisnupp näis reageerimatu. Mustand säilis taaslaadimisel. Ette valmistatud parandus katab selle kinnitatud juhtumi ning eraldi reeglite lugemise lukutõrke.",
+  "checkpoint": "Telefonis Garaaz on 25b6859 tööparandus vastu võetud: asukoha uuesti valiku järel esimene töö ning järgmise eeltäidetud vormi teine töö avaldusid. Teenuse kümne pildi umbes 90-sekundilise ooteaja audit tuvastas puuduliku ajamõõtmise. Uus pakett lisab ühe teadliku salvestamise või jätkamise piiratud kohaliku ajaraporti ning parandab päris võrgukihi kadunud avaldamisvastuse äratundmist olemasoleva ühe seisulugemise jaoks. Kiiruse põhjuse ja ajavõidu kohta päris telefonilt etapiaegu veel pole.",
   "source": {
-    "Vastu võetud lähtealus": "bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32; puu 5dabbf999f95bd05db02f82526278e0aafd99a98; 3052 jälgitud faili; ainus vanem cf059d41c3c8dd013f00623074e744f7281f5832. Kõik failid vastavad väljastatud paketi 25 failiga muudatusele ning paigaldusraportile.",
-    "Paigaldustõend": "07.12 kell 15:31:53.970 UTC lõppenud raporti SHA-256 e83f681fc14a3ce696a40d3848906da329bdc2190ba65f7d13bc93270a4d4354; stage complete, 184/184 sihitud testi, handoff ja build passed, commit bfbdead ning push verified. Selles jooksus puudusid SQL-i, Storage’i, sõltuvuste ja teenusepakkuja muudatused.",
-    "Tegelik kasutustee": "Telefonis Garaaz: policies / lock_not_available / HTTP 500 on tõendatud; kordus avas vormi ja mustand säilis taaslaadimisel. Hilisemad kuus kuvatõmmist kinnitavad selectionExpired teate, säilinud Paide valiku ning tavapärase avaldamisnupu. Avaldamise edu ega serverikviitungit neist ei järeldata.",
-    "Lukuprobleemi leping": "get_my_job_policies_v1 läbib kirjutamise autoriteedilukud, sealhulgas profiilirea FOR UPDATE. Uus eraldi SQL-parandus muudab ainult selle lugemise; kirjutamise õigused, lukud, kviitungid ja avaldamistingimuste serverikontroll säilivad. Konkreetset päris blokeerivat tehingut ei ole vaadeldud.",
-    "Avaldamise tagasiside": "Tegelik selectionExpired teade on nüüd kuvatõmmiselt kinnitatud. Vana JobActionFeedback paikneb pika vormi kohal; sama aegunud kohatõendiga vajutus ei alusta uut kirjutust, kuid põhjus jääb nupust kaugele. Parandus toob teate nupu juurde ning Vali asukoht uuesti avab sama koha otsingu, säilitades teksti ja poolelioleva käsu. Kasutaja valib värske koha loendist.",
-    "Teenuse aeg": "Umbes 90 sekundit pärast Avalda vajutamist on kasutaja uus vaatlus. Varasem umbes 120 sekundit ei ole sama sisendi ja võrgu kontrollitud võrdlus. Teenuse eduka avaldamise kordust ei nõuta; serveri ja võrgu aja täpne jaotus jääb mõõtmata.",
-    "Ajalugu": "history/before-job-publication-recovery-20261207-bfbdead/ säilitab kolm eelmist seisufaili täpselt. Lõpetatud selqiro-teenuse-fotod-ja-toovorm-20261207 paigaldajat ning vanu SQL-pakette ei korrata.",
-    "Lõpliku paketi täpsustus": "R2 lisab pärast esimese paki sulgemist saabunud kuvatõmmiste tõendi ja täpsustab juhendit. Rakenduse, testide, SQL-i ja paigaldaja runtime’i baidid on samad; 72 rakendustesti, 49 SQL-katset, 12 kviitungikontrolli ja 55 paigaldajakontrolli säilivad oma täpsete räsidega. Uuendatud dokumentide lähtekaardile tehakse uus build. Varasemat suletud paketti ei muudeta."
+    "Tegelik lähtealus": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9; ainus vanem bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32; puu 2e1df9f6a8cbfc8f2852fd9b6fa597e9e5e287e7; 3072 faili; täpne r2 paketi 31 faili muudatus.",
+    "Maci paigaldusraport": "selqiro-too-avaldamise-parandus-20261207-raport-20261207-171004Z-99b502a4621d.json; SHA-256 d3fb1c649d2db8a6e8393840052a0a3fd3ac6222cf4df64767a02f4afaa92922; stage complete; commit/push verified. Vastuvõtt ei käivitanud paigaldajat, teste, build’i ega SQL-i uuesti.",
+    "Andmebaas": "Kaks täpset eellugemist, üks get_my_job_policies_v1 parandus ning eraldi järel-lugemine kinnitavad after-seisu. Autoriteedi sõrmejälg säilis. Muutus on tegelikult rakendatud; vana apply-käsku ei korrata.",
+    "Production": "Kasutaja 19:11:08 kuvatõmmis näitab 25b6859 / main / Ready / Production, kestus 26s. Eraldi Verceli API päringut ei tehtud.",
+    "Telefonis Garaaz": "Riigi ja linna uuesti valimise järel esimene töö avaldus. Järgmine vorm avanes eeltäidetud asukohaga ja teine töö avaldus. 19:16:33 avaliku loendi pildil on Garaaz / Test töö 2 ning Garaaz / vaja garaaž puhtaks teha, mõlemal Paide linn, Eesti. Töölaua vaataja Taivo Garaaz ei muuda telefoni Garaaz profiili omistust.",
+    "Teenuse avaldamise aeg": "Kasutaja viimane vaatlus: umbes 90 sekundit pärast Avalda vajutamist. Piltide tee on järjestikune ning uue teenuse lõpp ei oota omaniku uuesti laadimist ega koristust. Staatiline päringute loendus ei tõenda ajajaotust. Uus raport mõõdab kohalikku mustandit, allesjäänud ettevalmistust, räsimist, taastepiltide hoidmist, seanssi, üleslaadimist, serveri kontrolli ja lõplikku avaldamist.",
+    "Dokumentatsiooni piir": "Käesolev seisukirje, genereeritud üleandmine, arhitektuur, vastuvõtukirje ja päevikulisa kuuluvad uude ettevalmistatud paketti. Käesolevas keskkonnas Maci või pilve kirjutusi, commit/push’i ega deployment’i ei tehta. Tegelik viimane vastu võetud Production on 25b6859.",
+    "Ajalugu": "Enne vastuvõttu kehtinud kolm seisufaili säilivad bait-baidilt history/before-job-publication-acceptance-20261207-25b6859/ all. Kõik suletud paketid ja päevikud säilivad.",
+    "Ettevalmistatud pakett": "selqiro-teenuse-avaldamise-ajastus-20261207; täpne alus 25b6859ac6ae5f231fda5707d85cc8dbe8d191b9. Rakenduse/docs/testide pakett: SQL-i, Storage’i struktuuri, keskkonda ega sõltuvusi ei rakendata. Pakki saab sulgeda ainult muutumatute lähtefailidega läbitud testide, värske build’i ja üleandmise tõendi järel.",
+    "Mõõtmise piir": "Raport on ühe aktiivse brauserikontrolleri mälus, ainult fikseeritud nimetused, kestused, loendurid ja baitide kogused. Identifikaatoreid, sisu, asukohti, räsisid, URL-e ega pilte ei ekspordita. Jätkamine on eraldi osalõik; kattuvaid etappe ei liideta. Allalaadimine on kasutaja teadlik tegevus; automaatset saatmist pole.",
+    "Taastamise täpsustus": "Päris PrivateUploadError outcome_unknown klassifitseeritakse ka olemasolevas ühekordses avaldamisjärgses seisulugemises. Säilib sama muutumatu katse; uut avaldamist, PUT-i või võtit see ei tekita."
   },
   "local_test": [
-    "72/72 sihitud rakendustesti viiest failist läbisid, vahelejäetuid ega ebaõnnestunuid 0. Täpne tulemus asub paketi proof/validation/tests-result.json ja tests.tap failides. Need hõlmavad tegelikku JobSession-i, vormi, aegunud asukohavalikut, sama taotluse taastamist, avaldamise kinnitust, järgmise vormi avamist ja valuutaeelistust. Hilisema telefonitõendi tõttu koodi ei muudetud; sama läbitud jooksu tõend säilib.",
-    "Uue SQL-i 49/49 kohalikku PostgreSQL 17.6 katset läbisid. Vana policies lugemise 55P03 korrati päriselt hoitud profiilirea ja poliitikatabeli muutmise lukuga. Uus lugemine tagastas sama õige vastuse, säilitas keeldumised, snapshot’i ja kirjutamise kaitsed. Lisaks läbis 12/12 range SQL-kviitungi parsingu kontrolli. Katsed ei kasutanud tootmisandmeid ning eraldi kohalik klaster peatati.",
-    "Varasema valuuta vormikatse simuleeritud React-keskkond ei toetanud hiljem lisatud mustandihooki. Ainult selle fixture’i sõltuvuspiir korrigeeriti juba laetud mustandiks; ükski valuuta-, konto- ega poolelioleva taotluse kontrollväide ei eemaldatud. Tegelik mustandi taastamine on eraldi seansi/hooki katsetes.",
-    "Väljastamise tingimus on värske Next.js 16.4.6 build koos TypeScripti kontrolli ja genereeritud üleandmisega. Täpne build’i tulemus, route’ide artefaktid ja lähteräsid asuvad paketi proof/validation/ all. Uue paigaldaja kontrollid on seotud eraldi proof/framework-tests-result.json tõendiga.",
-    "Brauseri kontrolli keskkonnapiir jääb nähtavaks. Sünteetiline hook-/komponendikatse ei asenda telefoni tegelikku avaldamiskäiku. Uue versiooni kasutustee kinnitatakse pärast vastavat paigaldusraportit ja Ready / Productionit."
+    "Ühine lõppkontroll läbis 185/185 testi kümnest failist; fail/cancelled/skipped/todo kõik 0 ja täielik lähtekaart enne/pärast sama. Kontroll hõlmab päris klienti, kontrollerit, HTTP-kihti ja Reacti kuvamist sünteetiliste vastustega: kümme pilti, kadunud avaldamisvastus, sama katse jätkamine, kinnitatud tulemuse säilimine, mustand, allalaadimise privaatsus, vana profiili/ järgmise vormi raporti eemaldamine.",
+    "Täpsed testinimed, arvud, logid ja testi eelne/järgne lähtekaart asuvad suletava paketi proof/validation/tests-result.json ja tests.tap failides. Fail/cancelled/skipped/todo peavad kõik olema 0; lähtefailid testi ajal ei muutu.",
+    "Värske Next.js 16.4.6 build koos TypeScriptiga ja nõutud marsruutide artefaktidega seotakse kogu lõpliku lähtepuuga. Üleandmine peab olema sellest seisukirjest genereeritud. Pakki ei väljastata enne proof/validation/build-result.json ja handoff-result.json kinnitamist.",
+    "Uuendaja raamistik läbis 38/38 eraldi sihitud kontrolli ja sõltumatu ülevaatuse. Täpne 25b6859 alus, kogu tööpuu/index, kaitstud commit/push, üks privaatne jooksu raport ja piiratud Finderi avamine säilivad. SQL-i käivitajat selles paketis pole.",
+    "Kohaliku interaktiivse brauseri käitamist ei ole tõendatud: varasema brauserikäivituse keskkonnapiirang jääb kehtima. Sünteetilised renderdus- ja kontrolleritestid ei asenda telefoni tegelikku ajaraportit.",
+    "25b6859 eelmise paigalduse 72/72 testi, build, SQL ja kasutustee on varasemalt vastu võetud; paigaldajat ega SQL-i selle sammu tõttu ei korrata."
   ],
   "production": [
-    "bfbdead matching Ready / Production kuvatõmmis on vastu võetud. Paigaldusraport ja immutable Git-puu vastavad samale commit’ile.",
-    "Töövormi policies / lock_not_available / HTTP 500 ning hilisema salvestamise selectionExpired teade on kuvatõmmistel tõendatud. Täidetud mustand taastub samas telefoni brauseris Garaaz profiili all. Selle katse avaldamist ega järgmist tühja töövormi ei loeta õnnestunuks.",
-    "Teenuse kümne pildi avaldamine õnnestus kasutaja teatel umbes 1:30 jooksul pärast Avalda vajutamist. See ei tõenda kindlat jõudluse protsenti.",
-    "Uus töövormi SQL-i ja tagasiside parandus on ette valmistatud; Maci rakendamist, uue SQL-i järelseisu, commit/push’i ega deployment’i ei eeldata."
+    "25b6859 on raporti, immutable Git-commit’i ja matching Ready / Production kuvatõmmisega vastu võetud.",
+    "Töövormi lugemise kitsas SQL-parandus on ühe apply ning eraldi after-seisu lugemisega kinnitatud.",
+    "Telefonis Garaaz: aegunud koha uuesti valik → avaldamine → järgmine asukohaga eeltäidetud vorm → teine avaldamine on kasutaja kinnitatud.",
+    "Teenuse kümne pildi avaldamine ja järgmine vorm on varasemalt vastu võetud. Ligikaudu 90-sekundilise avaldamise ajajaotus jääb uurida.",
+    "Uus ajaraporti lähtekood on ette valmistatud. Selle Maci paigaldus, uus commit/push, matching Ready / Production ning telefonilt saadud etapiaegade raport on veel kinnitamata."
   ],
-  "next_action": "Käivita HOSTED_PORTAL.md üks uus selqiro-too-avaldamise-parandus-20261207-r2 pakett. See kontrollib bfbdead täpset alust, rakenduse kontrolle ja build’i ning rakendab ühe kitsalt piiritletud töövormi reeglite lugemise SQL-paranduse. Vastu võtta tuleb selle jooksu JSON-raport ja sama commit’i Ready / Production; seejärel jätkata sama Garaaz töövormiga: Vali asukoht uuesti → Paide valik pakutud loendist → avaldamine → Lisa järgmine. Sisestust ega brauseriandmeid ei tühjendata.",
-  "stop_rule": "STOP korral säilita sama jooksu täpne STOP-rida, raport ja päevikud. Paigaldaja prindib SAADA SEE FAIL: ning avab Finderis just selle jooksu raporti. Tundmatu SQL-kirjutuse järel tehakse ainult lubatud järel-lugemine; sama kirjutust automaatselt ei korrata. Brauseriandmeid, mustandeid, kuulutusi, pilte ega päevikuid ei kustutata.",
+  "next_action": "Laadi alla selqiro-teenuse-avaldamise-ajastus-20261207.zip, paki Downloads-kausta ja käivita HOSTED_PORTAL.md üks uus uuenda.py --publish käsk. Saada selle jooksu täpne JSON-raport ning uue commit’i Ready / Production kuvatõmmis. Seejärel tehakse telefonis Garaaz üks kümne pildi mõõtmine ja laaditakse Salvestamise ajad alt ajaraport alla enne järgmise teenuse alustamist. Selle jaotuse alusel valitakse järgmine kiirendus.",
+  "stop_rule": "Uus uuendaja peatub enne kirjutusi, kui tegelik Maci haru/HEAD/tööpuu/index/remote või failid ei vasta kinnitatud alusele. Saada siis selle jooksu raport; ära käivita vanu pakette ega SQL-i uuesti. Säilita kontod, kuulutused, pildid, mustandid ja päevikud. Mõõtmisviga ei tohi käivitada teist avaldamist ega varjata ebakindlat tulemust.",
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — käesoleva paketi üks juhis.",
-    "docs/architecture/job-policy-read-and-submit-feedback-20261207.md — uue lugemise ja avaldamistagasiside leping.",
-    "docs/continuity/service-photos-job-form-applied-20261207.json — bfbdead raporti, Git-puu ja telefonikatse vastuvõtt.",
-    "docs/architecture/service-job-publication-reliability-20261206.md — säiliv mustandi, kinnitatud tulemuse ning järgmise vormi leping."
+    "docs/continuity/HOSTED_PORTAL.md — käesoleva uue ajastuspaketi ainus Maci käsk ja tõendite järjekord.",
+    "docs/architecture/service-publication-timing-20261207.md — ajaraporti sisu, piirid, taastamisparandus ja järgnev mõõtmine.",
+    "docs/continuity/job-publication-accepted-20261207.json — tegelik 25b6859 Maci/SQL-i/Giti/Productioni/telefoni alus.",
+    "docs/architecture/service-photos-job-form-20261207.md — säiliv varajane piltide ettevalmistus."
   ],
   "boundaries": [
     "Kolm kontot kuuluvad kasutajale; ainult ühel on kaks identiteeti: Taivo Garaaz on eraisik ja Milline Vedu ettevõte. Uus tavakonto valib eraisiku VÕI ettevõtte. Ettevõte otsustab ise konto haldamise; töötajate/liikmete/rollide ning omandi üleandmise iseteenindust avamisse ei lisata. Serveri autentitud omanikukontroll ja senise testierandi õigused säilivad.",
@@ -63,8 +68,9 @@
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
   "environment": [
-    "Maci kinnitatud hoidla on /Users/taivo/selqiro, Taivo17/selqiro, main ning origin https://github.com/Taivo17/selqiro.git; viimane raport kinnitab bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32. Uus paigaldaja kontrollib tegelikku haru, HEAD-i, kogu lähtepuud/indexit ja kinnitatud remote’i enne kirjutusi. Vestluse ettevalmistus kasutab eraldi Git-worktree’d.",
+    "Maci raporti lõppseis: /Users/taivo/selqiro, main, HEAD 25b6859ac6ae5f231fda5707d85cc8dbe8d191b9, puhas tööpuu ja kinnitatud origin https://github.com/Taivo17/selqiro.git. Kolm lõpu remote-main vaatlust vastavad. See on raporti aja tõend; järgmine kirjutus vajab uut tegeliku seisu kontrolli.",
     "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.",
-    "Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta."
+    "Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.",
+    "Viimane tegelikult õnnestunud SQL-rakendus kasutas r2 paketi fikseeritud Supabase Management API rada olemasoleva projektiga. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalooline tõend, mitte uue login/repair/apply käsk."
   ]
 }

@@ -8,8 +8,23 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
     target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.CommonJS, esModuleInterop: true,
   }}).outputText, filename);
 const {createPublicationTiming, timePublicationStage} = require('../src/server/listing-publication/journey/publicationTiming.ts');
+const timingContract = require('../src/entities/listing/model/publicationTimingContract.ts');
 const {hostedPreviewConfig} = require('../src/server/listing-publication/journey/hostedPreviewConfig.ts');
 const {createJourneyRequestHandler} = require('../src/server/listing-publication/journey/createJourneyHandler.ts');
+
+test('server timing exposes one frozen bounded contract for passive client observations', () => {
+  assert.ok(Object.isFrozen(timingContract.PUBLICATION_TIMING_STAGES));
+  assert.ok(Object.isFrozen(timingContract.PUBLICATION_TIMING_HEADER_STAGES));
+  assert.equal(timingContract.PUBLICATION_TIMING_TOTAL_STAGE, 'total');
+  assert.equal(timingContract.PUBLICATION_TIMING_MAX_MILLISECONDS, 600000);
+  assert.equal(timingContract.PUBLICATION_TIMING_MAX_HEADER_BYTES, 512);
+  assert.equal(timingContract.PUBLICATION_TIMING_MAX_METRICS, 17);
+  const timing = createPublicationTiming(() => 0);
+  for (const stage of timingContract.PUBLICATION_TIMING_STAGES) timing.record(stage, 600000);
+  assert.deepEqual(timing.header().split(', ').map(value => value.split(';')[0]),
+    timingContract.PUBLICATION_TIMING_HEADER_STAGES);
+  assert.ok(Buffer.byteLength(timing.header(), 'ascii') <= timingContract.PUBLICATION_TIMING_MAX_HEADER_BYTES);
+});
 
 test('timing header uses fixed names, bounded durations and no request data', () => {
   let clock = 10;

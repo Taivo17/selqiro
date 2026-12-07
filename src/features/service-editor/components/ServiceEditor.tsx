@@ -227,7 +227,7 @@ export default function ServiceEditor({userId, serviceId}: {userId: string; serv
   const view = phase === "editing" && dirty && ["changesSaved", "changedAfterSave", "published"].includes(publication.view.message)
     ? {...publication.view, message: ""} : publication.view;
   const publicationActions = <ServicePublicationActions key={publication.view.intent?.requestKey ?? "form"}
-    session={session} view={view} ready={context.ready} publish={publish} error={error}
+    session={session} view={view} timing={publication.timing} canDownloadTiming={publication.canDownloadTiming} ready={context.ready} publish={publish} error={error}
     canSubmit={editable && offerLocation.valid && !activityBusy && context.ready && !requiresReload && !!policy.snapshot && (publish || dirty)} onSubmit={submit}
     photoReview={recoveryPhotos ? {previous: publication.view.intent?.gallery.length ?? 0, count: photos.length} : undefined}
     onNext={!serviceId ? nextService : undefined} onClear={!serviceId ? clearForm : undefined} separateDraft={separateDraft}

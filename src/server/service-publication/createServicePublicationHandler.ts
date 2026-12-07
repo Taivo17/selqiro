@@ -195,9 +195,9 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       await timePublicationStage(timing.record, "gate", () =>
         assertPublicationActor(config, token, input.expectedUserId, request.signal, fetcher));
       if (action === "prepare-with-location" && bound) {
-        bound.args.p_location_command = await prepareOfferLocationCommand(config, token,
+        bound.args.p_location_command = await timePublicationStage(timing.record, "location_prepare", () => prepareOfferLocationCommand(config, token,
           {userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId)}, "service",
-          String(input.requestKey), parseOfferLocationCommand(input.location), request.signal, {fetcher});
+          String(input.requestKey), parseOfferLocationCommand(input.location), request.signal, {fetcher}));
       }
       const ownerPage = action === "owner-list" || action === "owner-activity-list";
       const rpc = async (name: string, args: object) => (ownerPage ? serviceOwnerPageHttp : privateUploadHttp)(fetcher,
@@ -207,10 +207,12 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
         }, { signal: request.signal, responseBytes: ownerPage ? 4 * 1024 * 1024 : 65536,
           readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
       if (image) {
-        const auth = await rpc("get_my_service_publication_image_binding_v1", {
+        // For image actions this owner RPC proves the service-specific binding
+        // before the shared binary pipeline. Timing never supplies authority.
+        const auth = await timePublicationStage(timing.record, "owner_rpc", () => rpc("get_my_service_publication_image_binding_v1", {
           p_expected_user_id: image.expectedUserId, p_expected_identity_id: image.expectedIdentityId,
           p_attempt_id: image.attemptId, p_slot_id: image.slotId, p_client_file_id: image.requestKey,
-        });
+        }));
         if (auth.status !== 200) return reply(safeDatabaseError(auth.json) ?? { error: "outcome_unknown" }, 409);
         const b = uploadRecord(auth.json, ["schema_version", "content_type", "actor_user_id", "identity_id",
           "attempt_id", "slot_id", "client_file_id", "expected_bytes", "expected_sha256"]);
@@ -236,9 +238,9 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.
         // Confirmed upload cleanup permits one retry of these same arguments.
-        const completed = completeUploads ? await completeUploads(token, { expectedUserId: String(input.expectedUserId),
+        const completed = completeUploads ? await timePublicationStage(timing.record, "capacity_cleanup", () => completeUploads(token, { expectedUserId: String(input.expectedUserId),
           expectedIdentityId: String(input.expectedIdentityId) }, request.signal,
-          report => { cleanupReport = parseUploadCleanupReport(report); }) : 0;
+          report => { cleanupReport = parseUploadCleanupReport(report); })) : 0;
         if (!completeUploads) cleanupReport = createUnavailableUploadCleanupReport();
         if (completed > 0) call = await callBound();
       }

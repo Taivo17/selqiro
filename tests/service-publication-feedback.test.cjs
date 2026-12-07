@@ -22,7 +22,8 @@ function loader(language){
   vm.runInThisContext('(function(module,exports,require){'+compiled.outputText+'\n})',{filename:file})(module,module.exports,local);
   return module.exports;
  }
- return load('src/features/service-editor/components/ServicePublicationActions.tsx');
+ return {...load('src/features/service-editor/components/ServicePublicationActions.tsx'),
+  TimingDetails:load('src/features/service-editor/components/ServicePublicationTimingDetails.tsx').default};
 }
 const S='33333333-3333-4333-8333-333333333333';
 const intent={serviceId:null,content:{title:'Synthetic service',description:'Retained input',city:'Paide',country:'Eesti'},gallery:[]};
@@ -111,4 +112,55 @@ for(const language of ['et','en'])test(language+': bounded status failure has on
  assert.match(html,/query_canceled/);assert.match(html,/57014/);assert.doesNotMatch(html,/Retained input/);
  const malformed=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{...view,recovery:{...view.recovery,statusReport:{...statusReport,message:'private-token'}}},ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
  assert.doesNotMatch(malformed,/private-token|query_canceled/);
+});
+
+const timingReport=()=>({format:'selqiro-service-publication-timing-v1',action:'start',outcome:'published',totalMs:90000,limited:false,
+ photos:{prepared:10,uploaded:10,inputBytes:10000000,preparedBytes:2000000,uploadedBytes:2000000},
+ client:[{stage:'upload',count:10,timedCount:10,totalMs:20000,maxMs:4000},{stage:'image_verify',count:10,timedCount:10,totalMs:60000,maxMs:9000}],
+ server:[{stage:'sanitize',count:10,timedCount:10,totalMs:10000,maxMs:2000},{stage:'total',count:22,timedCount:22,totalMs:50000,maxMs:8000}],
+ responses:{withServerTiming:22,withoutServerTiming:0}});
+for(const language of ['et','en'])test(language+': completed service timing is collapsed, keeps all ten samples and downloads only the exact safe report',()=>{
+ const Actions=loader(language).default,report=timingReport();
+ const html=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{phase:'published',message:'published',result:{state:'published',service_id:S},intent},
+  timing:report,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){},onNext(){}}));
+ assert.equal((html.match(/<details\b/g)||[]).length,1);assert.doesNotMatch(html,/<details[^>]*open/);
+ assert.match(html,/data-service-timing-details="true"/);assert.match(html,/10 \/ 10/);assert.match(html,/90 s/);
+ assert.match(html,language==='et'?/Ridade aegu ei tohi kokku liita/:/Do not add the rows together/);
+ assert.match(html,language==='et'?/see ei kinnita, et pilt jõudis salvestusse/:/does not confirm that storage succeeded/);
+ assert.match(html,language==='et'?/enne järgmise teenuse lisamist või lehe taaslaadimist/:/before adding another service or reloading this page/);
+ const encoded=html.match(/download="selqiro-teenuse-ajakulu\.json" href="data:application\/json;charset=utf-8,([^"]+)"/);assert.ok(encoded);
+ const downloaded=JSON.parse(decodeURIComponent(encoded[1]));assert.deepEqual(downloaded,report);
+ for(const secret of ['Synthetic service','Retained input',S,'Paide','Eesti'])assert.ok(!JSON.stringify(downloaded).includes(secret));
+ assert.equal((html.match(/<button\b/g)||[]).length,1,'timings do not add another publication action');
+});
+for(const language of ['et','en'])test(language+': resumed timing states its partial scope and unavailable measurements never appear as zero',()=>{
+ const Actions=loader(language).default,report={...timingReport(),action:'resume',outcome:'unknown',totalMs:null,limited:true,
+  client:[{stage:'auth',count:2,timedCount:0,totalMs:null,maxMs:null}],server:[],responses:{withServerTiming:0,withoutServerTiming:2}};
+ const html=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{phase:'unknown',message:'unknown',result:{state:'prepared'},intent},
+  timing:report,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
+ assert.match(html,language==='et'?/Ainult see jätkamine/:/This continuation only/);
+ assert.match(html,language==='et'?/Varasem katse ja lehelt eemal oldud aeg ei kuulu mõõtmisse/:/earlier attempt and time spent away from the page are excluded/);
+ assert.match(html,language==='et'?/Puuduv aeg ei tähenda nulli/:/Missing timings are not zero/);
+ assert.match(html,language==='et'?/Kogukestus: <strong>Puudub/:/Elapsed time: <strong>Unavailable/);
+ assert.doesNotMatch(html,/>0 s</);assert.match(html,/0 \/ 2/);
+});
+test('service timing export rejects arbitrary properties, coerced values and nonfinite numbers and stays hidden while busy or after reset',()=>{
+ const Actions=loader('et').default,render=(report,phase='published')=>renderToStaticMarkup(React.createElement(Actions,{session:{},
+  view:{phase,message:'',result:null,intent},timing:report,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
+ let coercions=0;const coerced={toString(){coercions++;return 'start';},token:'private-token'};
+ for(const invalid of [{...timingReport(),token:'private-token'},{...timingReport(),action:coerced},{...timingReport(),totalMs:Infinity},
+  {...timingReport(),server:[{stage:'private-token',count:1,timedCount:1,totalMs:1,maxMs:1}]}]){
+  assert.doesNotMatch(render(invalid),/data-service-timing-details|selqiro-teenuse-ajakulu|private-token/);
+ }
+ assert.equal(coercions,0);assert.doesNotMatch(render(timingReport(),'busy'),/data-service-timing-details|selqiro-teenuse-ajakulu/);
+ assert.doesNotMatch(render(null,'editing'),/data-service-timing-details|selqiro-teenuse-ajakulu/);
+});
+test('a retained timing download link checks the live report lease at the actual click',()=>{
+ const {TimingDetails}=loader('et'),walk=node=>Array.isArray(node)?node.flatMap(walk):node&&typeof node==='object'?[node,...walk(node.props?.children)]:[];
+ let current=true,blocked=0;
+ const tree=TimingDetails({report:timingReport(),canDownload:()=>current}),link=walk(tree).find(node=>node.props?.download==='selqiro-teenuse-ajakulu.json');
+ assert.ok(link);link.props.onClick({preventDefault(){blocked++;}});assert.equal(blocked,0);
+ current=false;link.props.onClick({preventDefault(){blocked++;}});assert.equal(blocked,1,'an old link cannot download after its report is retired');
+ const failed=TimingDetails({report:timingReport(),canDownload(){throw Error('context unavailable');}});
+ walk(failed).find(node=>node.props?.download).props.onClick({preventDefault(){blocked++;}});assert.equal(blocked,2);
 });

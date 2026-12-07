@@ -1,0 +1,230 @@
+{
+  "format": "selqiro-job-publication-accepted-20261207-v1",
+  "status": "ACCEPTED",
+  "recorded_on": "2026-12-07 Europe/Tallinn",
+  "commit": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9",
+  "parent": "bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32",
+  "tree": "2e1df9f6a8cbfc8f2852fd9b6fa597e9e5e287e7",
+  "report": {
+    "file": "selqiro-too-avaldamise-parandus-20261207-raport-20261207-171004Z-99b502a4621d.json",
+    "bytes": 1529729,
+    "sha256": "d3fb1c649d2db8a6e8393840052a0a3fd3ac6222cf4df64767a02f4afaa92922",
+    "finished_at_tallinn": "2026-12-07T19:10:04.889000+02:00"
+  },
+  "release": {
+    "manifest_sha256": "166c5f310d8e5dc65e06d9b5a691f7d7c2360f68d0890dbf58d7153ccf844ea1",
+    "zip_sha256": "572254e3eaf9e2773745c96655f6ce14be33a5f225d313622377605288655d6b",
+    "payload_paths": 31,
+    "source_paths": 3072
+  },
+  "mac": {
+    "target": "/Users/taivo/selqiro",
+    "stage": "complete",
+    "tests": {
+      "reporter": "tap",
+      "required_tests": [
+        "form hydration finishes before currency/location defaults and preserves partial raw pay",
+        "fresh task/currency defaults survive effect replay and pagehide flushes the latest edit",
+        "identity invalidation makes stale field handlers unable to mutate or save the previous form",
+        "published result view exposes Next without edit/status controls and distinguishes historical confirmation",
+        "cached publication remains visible after identity validation when an ancillary policies read fails; Next rechecks policies",
+        "job editor keeps only a finite safe stage for an initial load failure",
+        "stalled identity read ends the local wait and cannot start policy reads after its deadline",
+        "manual initialization retry cancels the previous read and ignores its late response",
+        "identity change while initialization waits prevents old policies and removes old diagnostics",
+        "load diagnostics remain collapsed and reject unexpected fields",
+        "job action feedback stays beside the final controls and unresolved work has no inert publish button",
+        "native required-field refusal adds a nearby validation summary without clearing the entered form",
+        "expired save keeps the form and pending bytes until explicit reselection, then publishes and opens the next empty form",
+        "unknown save offers nearby recovery, and a user retry uses the exact original request through publication",
+        "confirmed first publication survives failing owner refresh and remount without another request",
+        "verified publication stays confirmed when local read fails after dispatch",
+        "verified publication stays confirmed when local write fails after dispatch",
+        "save receipt restoration is read-only and retains the original explicit publish key and policies",
+        "an unavailable automatic receipt stops once, preserves exact key and never opens a new publish",
+        "cached publication rejects a successful save, mismatched actor, request or job",
+        "Next retires the captured draft before clearing, then starts with no job or request",
+        "new pending work arriving during Next is never cleared",
+        "a same-identity suspension during Next releases the obsolete busy flag and permits a later local reset",
+        "actor invalidation during reset or publish does not clear local work or show a late success",
+        "known publish refusal retains the original draft binding for the next explicit attempt",
+        "editable data keeps all raw fields and the original location proof without accepting photos",
+        "unsent draft restores after reload with no session request and refuses a late conflicting tab save",
+        "exact retirement leaves a tombstone; a newer draft survives a different revision retirement",
+        "an exact retirement marker prevents revival after unavailable IndexedDB and does not erase another revision",
+        "storage failure keeps raw content in memory and never reports saved or overwrites an unknown record",
+        "closed or invalidated controller cannot save old actor data",
+        "restoring an older pending action cannot adopt and overwrite a newer tab draft after known refusal",
+        "global country and optional salary preserve exact values without a local country allowlist or floating-point rounding",
+        "public and owner records cannot cross job, identity or revision boundaries",
+        "bounded keyset pages reject duplicates, reversed order, wrong final cursors and ineligible expired items",
+        "versioned policy text retains original whitespace while request receipts must echo the exact original action",
+        "RPC calls bind filters, actor, revision and request; contact returns a decimal conversation without sending a message",
+        "one initial publish stores each exact intent and preserves its confirmed receipt without an owner read",
+        "lost create response survives remount and a receipt read never automatically publishes",
+        "not-found receipt allows only an explicit retry of the same immutable request",
+        "a known CAS conflict blocks another write until fresh owner data is explicitly loaded",
+        "late completion after account invalidation cannot publish, clear the pending action or claim success",
+        "a failed fresh read after acknowledged SQL keeps uncertainty and the same receipt key",
+        "historical receipt is not presented as the latest state when the current revision has moved on",
+        "known publication refusal retains the created draft and retries its existing UUID rather than creating another job",
+        "storage failure prevents a write, and corrupted cross-account recovery cannot become a new action",
+        "explicit status and renewal carry the shown revision/deadline and never extend from an ordinary content edit",
+        "a suspended older receipt read cannot override a later verification",
+        "job discovery exposes an honest empty state, enabled navigation and English fallback without fake employers",
+        "unknown action UI is distinct from conflict and only shows recovery actions that the session actually permits",
+        "public search URL round-trips every selected filter and discards untrusted destinations and invalid values",
+        "filtered empty state includes a direct clear action and its form is restored from the public URL selection",
+        "an unchanged renewal keeps its deadline and is described as no change rather than a false extension",
+        "expired resume and missing public profile provide exact guidance without a silent renewal or duplicate draft",
+        "preferences isolate offer type, account and active profile; a newer manual choice wins and unspecified clears it",
+        "invalid preferences and unavailable browser storage fall back without blocking the form",
+        "new job uses the remembered currency once and a manual replacement persists to the next new form",
+        "empty job currency is an explicit choice and does not immediately restore the old preference",
+        "saved job values and restored pending choices including unspecified win over a remembered default",
+        "a restored draft remains an unsaved change after a known save rejection releases its pending command",
+        "actor changes cannot write through a stale callback and each replacement actor receives only its own preference",
+        "disabled categories, unverified context and retired sessions cannot remember a selection",
+        "a job without pay omits currency from the request but preserves the choice for later paid jobs and tasks",
+        "denied local storage leaves fresh job forms usable and explicit values editable",
+        "legacy 13-key content and V1 pending bytes survive exactly; V2 is explicit and actor-bound",
+        "restored commands and manual choices outrank profile defaults, including empty legacy drafts",
+        "owner and V2 receipt parsers reject wrong points, changed intent and old/new schema mixing",
+        "new save persists V2 location intent before dispatch and publishes with the old separate command",
+        "lost V2 save restores the frozen point, checks receipt without publishing, and retains old publish key",
+        "first-save expired proof retains frozen draft across reload and demands explicit reselection",
+        "existing saved point edits use keep, then authoritative owner envelope supplies its independent point",
+        "legacy recovered save is retried without adding location or changing its immutable request bytes"
+      ],
+      "unselected_pattern_skips": 0,
+      "tests": 72,
+      "suites": 0,
+      "pass": 72,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed",
+    "build": {
+      "status": "passed",
+      "bytes": 2684,
+      "sha256": "d506fc085747efff73cf9a7c13ffdbb2c548b4411036aed624689c1a800cc8ac",
+      "proof": {
+        "framework": "Next.js",
+        "version": "16.4.6",
+        "compiled_successfully": true
+      },
+      "inputs_sha256": "166c5f310d8e5dc65e06d9b5a691f7d7c2360f68d0890dbf58d7153ccf844ea1",
+      "verified_at_utc": "2026-12-07T17:08:51.835+00:00"
+    },
+    "build_artifacts": 27,
+    "push": "verified",
+    "scope_limit": "Actual state as recorded in the returned run; no later direct Mac read."
+  },
+  "database": {
+    "state": "commit_verified",
+    "apply_count": 1,
+    "requests": 4,
+    "confirmation": {
+      "source": "independent_read_only_catalog_query",
+      "sequence": 4,
+      "run_nonce": "69ebe592e389acc07a23493a0cebbd11",
+      "query_sha256": "54f320cfa01cd74f57f61c539438acaa73c3874e5818d46965249e8fe207f1bd"
+    },
+    "authority_preserved": true,
+    "review_sha256": "6bb8dc5aba8b7262e6aec3320930db0044eaa087efc0674781ffe55f356b9617"
+  },
+  "phone_and_deployment": {
+    "format": "selqiro-job-publication-phone-acceptance-20261207-v1",
+    "recorded_on": "2026-12-07 Europe/Tallinn",
+    "evidence": {
+      "Screenshot 2026-12-07 at 19.11.08.webp": {
+        "bytes": 119534,
+        "sha256": "50d30a7a31c40049ac1cd104f5ea441367c64da017132f6519f0ee97ae792840"
+      },
+      "Screenshot 2026-12-07 at 19.16.33.webp": {
+        "bytes": 60740,
+        "sha256": "3680a63375e9dae1d8ad586170bf78fe8d16620ee26dc12c577bf3d7c61a72a6"
+      }
+    },
+    "vercel": {
+      "source": "Screenshot 2026-12-07 at 19.11.08.webp",
+      "commit": "25b6859",
+      "branch": "main",
+      "status": "Ready",
+      "environment": "Production",
+      "displayed_build_duration": "26s",
+      "independent_api_query": false
+    },
+    "user_report": {
+      "text": "telefonis lisamine õnnestus, kui tegin riigi ja linna valiku uuesti, järgmisel kuulutusel oli asukoht eeltäidetud ja töö lisamine õnnestus ka teisel korral telefonis",
+      "device": "phone",
+      "identity": "Garaaz",
+      "first_publication_after_country_and_city_reselection": "succeeded",
+      "next_form_location": "prefilled",
+      "second_publication": "succeeded"
+    },
+    "public_jobs_screenshot": {
+      "source": "Screenshot 2026-12-07 at 19.16.33.webp",
+      "visible_cards": [
+        {
+          "title": "Test töö 2",
+          "publisher": "Garaaz",
+          "location": "Paide linn, Eesti"
+        },
+        {
+          "title": "vaja garaaž puhtaks teha",
+          "publisher": "Garaaz",
+          "location": "Paide linn, Eesti"
+        }
+      ],
+      "viewer_identity": "Taivo Garaaz",
+      "viewing_device": "desktop",
+      "limit": "Desktop viewer identity does not change the separately reported phone Garaaz publisher identity. Image supports public card visibility, not exact request IDs or server receipts."
+    },
+    "acceptance": "Job publication recovery and sequential second publication with prefilled location accepted in the reported phone workflow. Do not repeat this successful test or the completed updater.",
+    "limits": [
+      "No fresh production data request or browser automation was executed in this acceptance review.",
+      "No claim that all possible policy-read failures, every device, or high concurrency were tested.",
+      "The user did not separately enumerate every field in the next form; next form opening, prefilled location and second publication are explicitly confirmed.",
+      "Service ten-photo publication remains last reported approximately 90 seconds after Publish, with no new stage timing or controlled comparison."
+    ]
+  },
+  "independent_reviews": {
+    "independent-installation-review.json": {
+      "sha256": "7aabbb84a8b31ea44ffbcfed6968283c9d8ea9ad2b39603bc532965e314ff104",
+      "result": "PASS"
+    },
+    "independent-database-review.json": {
+      "sha256": "6bb8dc5aba8b7262e6aec3320930db0044eaa087efc0674781ffe55f356b9617",
+      "result": "PASS"
+    }
+  },
+  "accepted_source_inventory_sha256": "584288d247905ed547b8c6f5ca9718df20948018ae21c65aa3ad53717c6b7ffc",
+  "acceptance_review_operations": {
+    "completed_updater_replayed": false,
+    "tests_rerun": false,
+    "build_rerun": false,
+    "database_requests": 0,
+    "storage_operations": 0,
+    "production_writes": 0,
+    "commit_push": 0,
+    "immutable_git_commit_fetched": true,
+    "source_changes": "Documentation preparation only in a separate local worktree."
+  },
+  "documentation_state": "Prepared for inclusion with the next justified source change; not installed on the Mac and not committed/pushed by this review.",
+  "next_action": "Audit the existing service ten-photo publication path and available stage timing to locate the reported approximately 90 seconds after Publish. Preserve privacy and image verification; request a new real publication only if a concrete measurement need remains.",
+  "do_not_repeat": [
+    "Completed r2 updater or SQL apply",
+    "Accepted ordinary listing ten-photo test",
+    "Accepted service ten-photo success test",
+    "Accepted two consecutive phone job publications"
+  ],
+  "remaining_limits": [
+    "Phone report confirms two successful publications and the next form location prefill, not every possible error or device.",
+    "Exact request identifiers and production listing rows were not read in this review.",
+    "Service publication latency is still a user observation; no stage durations or controlled speed comparison are available.",
+    "The Vercel screenshot confirms matching Ready / Production, not an independent Vercel API read."
+  ]
+}

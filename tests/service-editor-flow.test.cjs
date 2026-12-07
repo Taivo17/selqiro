@@ -204,9 +204,13 @@ test('publishing then adding the next service starts clean and still sends the c
  const h=harness({create:true,profileDefault:profileSelection});try{
   await h.flush();await h.currency('USD');await h.change({title:'Service with profile place',category:'vehicle_machinery'});await h.save();
   assert.equal(h.action.props.view.phase,'published');assert.equal(h.fields,undefined);
+  assert.equal(h.action.props.timing?.outcome,'published');assert.equal(h.action.props.timing.action,'start');
+  const canDownload=h.action.props.canDownloadTiming;assert.equal(canDownload(),true);
   const prepared=h.requests.find(request=>request.action==='prepare-with-location');assert.equal(prepared.body.location.action,'select');
   assert.deepEqual(prepared.body.location.selection,profileSelection);assert.equal(h.row.content.city,'Paide');
   await h.next();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'USD');assert.equal(h.locality.props.draft.placeQuery,'Paide');
+  assert.equal(h.action.props.timing,null,'a next form must not expose the preceding service timing');
+  assert.equal(canDownload(),false,'a stale download action must not outlive the completed report');
   assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);assert.equal(h.storage.has(h.key),false);
   await h.change({description:'A real next draft'});assert.ok(h.draftNotice);assert.equal(h.unloadBlocked,true);
  }finally{h.close();}
@@ -273,6 +277,13 @@ test('new service remains on its saved result until explicit next, then opens a 
 test('identity invalidation hides the owner form and prevents further writes',async()=>{
  const h=harness();await h.flush();await h.change({title:'Unsaved owner text'});const priorAction=h.action;await h.revoke();assert.equal(h.fields,undefined);priorAction.props.onSubmit();await h.flush();
  assert.equal(h.requests.some(r=>r.action==='prepare-with-location'||r.action==='publish'),false);h.close();
+});
+test('a completed timing download is retired when its service controller unmounts even for the same actor',async()=>{
+ const h=harness({create:true});await h.flush();await h.change({title:'Completed measured save',category:'vehicle_machinery'});await h.save();
+ const oldDownload=h.action.props.canDownloadTiming,oldSession=h.action.props.session;
+ assert.equal(oldDownload(),true);assert.equal(oldSession.getTimingSnapshot().outcome,'published');
+ h.close();assert.equal(h.context.canAct(),true,'same actor may remain active on another service route');
+ assert.equal(oldSession.getTimingSnapshot(),null);assert.equal(oldDownload(),false);
 });
 
 for(const status of ['published','archived'])test(status+': unrelated text edits retain legacy missing category and amount',async()=>{
@@ -479,14 +490,21 @@ test('real service form warms ten selected originals without publishing and reus
    file:new Blob(['original '+i]),isPrimary:i===4}));
   h.gallery.props.onChange(originals);await h.flush();
   assert.equal(h.preparedPhotos.length,10);assert.equal(h.requests.length,0);assert.equal(h.storage.has(h.key),false);
+  assert.equal(h.action.props.timing,null,'warming photos is not an explicit publication measurement');
   const draft=[...h.draftDb.records.values()].find(record=>record.draft?.photos.length===10).draft;
   for(let i=0;i<10;i++)assert.equal(await draft.photos[i].bytes.text(),await originals[i].file.text());
   await h.change({description:'Typing continues while photos are already prepared'});assert.equal(h.preparedPhotos.length,10);
   h.action.props.onSubmit();await h.action.props.session.inspect();await h.flush();
   assert.equal(h.action.props.view.phase,'published');assert.equal(h.preparedPhotos.length,10);
+  const timing=h.action.props.timing;assert.equal(timing?.outcome,'published');assert.equal(timing.photos.uploaded,10);
+  assert.equal(timing.client.find(metric=>metric.stage==='upload').count,10);
+  assert.equal(timing.client.find(metric=>metric.stage==='image_verify').count,10);
+  for(const value of h.storage.values())assert.ok(!value.includes('selqiro-service-publication-timing-v1'),'timing is not persisted in the publication journal or preferences');
+  await h.action.props.session.inspect({automatic:true});await h.flush();assert.deepEqual(h.action.props.timing,timing,'background reads retain the explicit completed report');
   const prepared=h.requests.find(request=>request.action==='prepare-with-location');
   assert.deepEqual(prepared.body.gallery.map(photo=>photo.isPrimary),originals.map(photo=>photo.isPrimary));
   await h.next();assert.equal(h.gallery.props.photos.length,0);assert.equal(h.fields.props.form.title,'');
+  assert.equal(h.action.props.timing,null);
   assert.equal(h.preparedPhotos.length,10);assert.equal(h.storage.has(h.key),false);
  }finally{h.close();}
 });

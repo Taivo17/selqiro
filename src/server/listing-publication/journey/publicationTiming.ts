@@ -1,12 +1,11 @@
+import { PUBLICATION_TIMING_STAGES as stages, PUBLICATION_TIMING_MAX_MILLISECONDS as maxMilliseconds,
+  PUBLICATION_TIMING_MAX_HEADER_BYTES, PUBLICATION_TIMING_TOTAL_STAGE,
+  type PublicationTimingStage } from "../../../entities/listing/model/publicationTimingContract";
+export type { PublicationTimingStage } from "../../../entities/listing/model/publicationTimingContract";
 /** Coarse request-local timings only. Labels are fixed; no request data is kept. */
-const stages = ["gate", "image_auth", "source_session", "source_finalize", "source_read",
-  "sanitize", "web_session", "web_write", "web_finalize", "web_read", "owner_rpc",
-  "location_prepare", "prepare_rpc", "capacity_cleanup", "status_rpc", "publish_rpc"] as const;
-export type PublicationTimingStage = typeof stages[number];
 export type PublicationTimingSink = (stage: PublicationTimingStage, milliseconds: number) => void;
 type Clock = () => number;
 const now: Clock = () => performance.now();
-const maxMilliseconds = 600_000;
 
 function readClock(clock: Clock): number | null {
   try { const value = clock(); return Number.isFinite(value) ? value : null; }
@@ -42,9 +41,10 @@ export function createPublicationTiming(clock: Clock = now) {
       });
       const ended = started === null ? null : readClock(clock);
       if (started !== null && ended !== null && ended >= started)
-        values.push(`total;dur=${Math.min(maxMilliseconds, ended - started).toFixed(1)}`);
+        values.push(`${PUBLICATION_TIMING_TOTAL_STAGE};dur=${Math.min(maxMilliseconds, ended - started).toFixed(1)}`);
       // At most 17 fixed metrics; no descriptions, URLs, IDs or arbitrary labels.
-      return values.join(", ");
+      const header = values.join(", ");
+      return header.length <= PUBLICATION_TIMING_MAX_HEADER_BYTES ? header : "";
     } catch { return ""; }
   }});
 }

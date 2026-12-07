@@ -1,3 +1,59 @@
+## 07.12.2026 — teenuse avaldamise kohalik ajaraport ette valmistatud
+
+25b6859 ja kaks järjestikust telefoni Garaaz töökuulutust on vastu võetud.
+Järgmisena uuriti kümne pildiga teenuse umbes 90-sekundilist aega pärast Avalda
+vajutamist. Senine piiratud mõõduajalugu ei anna kogu kümne pildi ja kohaliku
+salvestuse/seansi jaotust. Staatiline serveripäringute loendus on audit, mitte
+mõõdetud telefonilatentsus.
+
+Üks aktiivse profiiliga seotud kontroller mõõdab teadlikku start/resume lõiku,
+hoiab kümne pildi koondandmed ja kasutab olemasolevaid Server-Timing mõõte.
+Lisatud on puudunud teenuse pildiseose, asukoha ja mahupiiri taastamise ajad.
+Salvestamise ajad on suletud lisateabe all, piiratud JSON on kohaliku teadliku
+allalaadimisega. Sisu, identifikaatoreid, asukohti, pilte ega URL-e ei koguta;
+raport ei lähe päevikusse, andmebaasi ega automaatsesse võrguväljastusse.
+
+Kontrolleri päeviku-, taastepiltide ja readback-vastutus eraldati väikestesse
+moodulitesse, säilitades baidikinnitused, sama katse ja ühe PUT-i reegli.
+Päris transpordiga sünteetiline katse leidis, et PrivateUploadErrori kadunud
+avaldamisvastus ei jõudnud olemasoleva ühe seisukontrollini. Kitsas tüübi/koodi
+klassifitseerimine taastab selle kontrolli ilma teist avaldamist või üleslaadimist
+lisamata. Ajaandmete viga ei või muuta operatsiooni tulemust.
+
+Ühine lõppkontroll läbis 185/185 testi kümnest failist, ilma tõrgete või
+vahelejätmisteta; kogu lähtekaart enne/pärast on sama. Testide, genereeritud
+üleandmise ja värske TypeScriptiga build’i tõendid on paki proof/validation osas.
+Paigaldaja 38/38 kontrolli ja sõltumatu raamistikukontroll on läbitud. Pakett
+selqiro-teenuse-avaldamise-ajastus-20261207 on rakenduse/docs/testide muudatus;
+SQL-i, Storage’i struktuuri, keskkonda ega sõltuvusi ei muudeta. Uue paketi
+Maci rakendus, commit/push, Vercel ja päris telefoni ajaraport on veel ootel.
+Kohalik interaktiivne brauserikäivitus on keskkonnapiirangu tõttu kinnitamata.
+Arhitektuur: docs/architecture/service-publication-timing-20261207.md.
+
+---
+
+## 07.12.2026 — 25b6859 tootmises; kaks telefoni töökuulutust vastu võetud
+
+Tegelik r2 paigaldusraport lõpetas kell 19:10:04 Tallinn: 31 pakifaili,
+72/72 rakendustesti, handoff ja Next.js 16.4.6 build läbisid; üks SQL-apply
+ning eraldi järel-lugemine kinnitasid uue lugemisfunktsiooni. Commit/push
+25b6859 vastab 3072 failiga puule 2e1df9f6a8cbfc8f2852fd9b6fa597e9e5e287e7.
+Kolm lõpu remote-main vaatlust ja sama Ready / Production on vastu võetud.
+
+Kasutaja kinnitas telefonis Garaaz esimese töö avaldamist pärast riigi/linna
+uuesti valikut, järgmise vormi asukoha eeltäidet ning teise töö avaldamist.
+Avalikus loendis on Garaaz / Test töö 2 ja vaja garaaž puhtaks teha, Paide.
+Töö avaldamise taastamine ja järjestikune lisamine on selles kasutuskäigus vastu
+võetud. Täpsed raporti- ja pildiräsid on job-publication-accepted-20261207.json-is.
+
+Vastuvõtus paigaldajat, teste, build’i ega SQL-i ei korratud. Uut Maci või pilve
+kirjutust, commit’i ega deployment’i ei tehtud. Dokumentatsioon valmistati ette
+eraldi töökaustas järgmise sisulise sammu juurde. Teenuse kümne pildi ligikaudu
+90-sekundilise avaldamisaja etappide audit on järgmine põhjendatud töö; edukaid
+kuulutuskatseid ei korrata ilma konkreetse uue mõõtmisvajaduseta.
+
+---
+
 ## 07.12.2026 — hilisem telefonitõend kinnitab aegunud kohavaliku; lõplik r2
 
 Garaaz profiili 18:42–18:43 kuvatõmmised näitavad sõnaselget kohavaliku
