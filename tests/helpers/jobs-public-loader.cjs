@@ -1,7 +1,8 @@
 'use strict';
 // Run actual TS/TSX modules with installed TypeScript; no bundler, DOM or network.
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm'), ts=require('typescript');
-const {createHash}=require('node:crypto'), React=require('react');
+const {createHash}=require('node:crypto');
+const {React,jsxRuntime}=require('../publication-followup-v1/client-render-runtime.cjs');
 const root=path.resolve(__dirname,'../..');
 function loader(overrides={}) {
   const cache=new Map(), inputs=new Map();
@@ -19,6 +20,8 @@ function loader(overrides={}) {
       target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}});
     function local(name) {
       if(name==='server-only')return {};
+      if(name==='react')return React;
+      if(name==='react/jsx-runtime')return jsxRuntime;
       if(name==='next/link')return {__esModule:true,default:({children,prefetch,...props})=>React.createElement('a',props,children)};
       if(!name.startsWith('.')&&!name.startsWith('@/'))return require(name);
       const resolved=name.startsWith('@/')?path.resolve(root,name.slice(2)):path.resolve(path.dirname(file),name);

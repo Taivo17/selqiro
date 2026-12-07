@@ -6,6 +6,7 @@ import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { serviceEditorMessages, type ServiceMessageKey } from "../model/serviceEditorMessages";
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
 import ServiceCleanupReport from "./ServiceCleanupReport";
+import ServiceRecoveryDetails from "./ServiceRecoveryDetails";
 
 const button = "min-h-12 rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-bold disabled:opacity-40";
 const messages: Record<string, ServiceMessageKey> = {
@@ -18,6 +19,7 @@ const messages: Record<string, ServiceMessageKey> = {
   busyElsewhere: "busyElsewhere", unknown: "unknown", cancelled: "cancelled", resume: "resume",
   locationExpired: "locationExpired", reselectLocation: "reselectLocationHelp",
   publishedReadUnavailable: "publishedReadUnavailable", draftRestored: "draftRestored",
+  statusTimeout: "statusTimeout", authTimeout: "authTimeout",
 };
 const recoveryPhase = (view: ServicePublicationView) => ["resume", "needs_files", "unknown", "needs_attention"].includes(view.phase);
 function feedbackMessage(view: ServicePublicationView, error: ServiceMessageKey | null = null): ServiceMessageKey | null {
@@ -54,6 +56,7 @@ export default function ServicePublicationActions({session, view, ready, canSubm
     {feedback ? <p role={announceFeedback ? error || recovery ? "alert" : "status" : undefined} className="mb-4 text-sm leading-6">{t(feedback)}{view.currentImage != null ? ` (${view.currentImage})` : ""}</p> : null}
     {view.photoStorageUnavailable && !committed ? <p className="mb-4 text-sm text-amber-900">{t("photoStorageUnavailable")}</p> : null}
     {!committed && view.phase !== "busy" ? <ServiceCleanupReport report={view.cleanupReport} /> : null}
+    {!committed && view.phase !== "busy" && !view.cleanupReport ? <ServiceRecoveryDetails detail={view.recovery} /> : null}
     {view.phase === "editing" && photoReview ? <div role="alert" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
       <p>{t("recoveryPhotos")}</p><p className="mt-2 font-semibold">{t("photoReview", photoReview)}</p>
     </div> : null}

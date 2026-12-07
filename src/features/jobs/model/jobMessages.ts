@@ -1,5 +1,12 @@
 export const jobMessages = {
   en: {
+    publicationRecorded: "Publishing this job was confirmed. You can view it or add the next job.",
+    addNextJob: "Add the next job",
+    nextDraftError: "Your publication is confirmed. The next form could not be opened yet; try again. Your saved work is kept.",
+    draftLoading: "Loading your unfinished job…", draftSaving: "Saving the draft on this device…",
+    draftSaved: "Draft saved on this device for this profile.", draftLocal: "Your unfinished job will be saved on this device.",
+    draftUnavailable: "The draft could not be saved on this device. Keep this page open until you publish.",
+    draftConflict: "Another tab changed this draft. Your text is still here; this tab has not replaced the other draft.",
     jobs: "Jobs", addJob: "Add a job", editJob: "Edit job", myJobs: "My jobs", myArea: "My Area",
     intro: "Find a job or a specific task and contact the person or business offering the work.",
     searchPurpose: "What would you like to find?", lookForEmployment: "Find a job position", lookForTasks: "Find tasks and work",
@@ -75,6 +82,13 @@ export const jobMessages = {
     profile: "A public profile is needed before publishing. You can then continue with the same saved job.",
   },
   et: {
+    publicationRecorded: "Selle tööpakkumise avaldamine on kinnitatud. Saad pakkumist vaadata või lisada järgmise.",
+    addNextJob: "Lisa järgmine tööpakkumine",
+    nextDraftError: "Tööpakkumise avaldamine on kinnitatud. Järgmise vormi avamine ei õnnestunud veel; proovi uuesti. Salvestatud andmed on alles.",
+    draftLoading: "Laen pooleliolevat tööpakkumist…", draftSaving: "Salvestan mustandit selles seadmes…",
+    draftSaved: "Mustand on selles seadmes selle profiili jaoks salvestatud.", draftLocal: "Pooleliolev tööpakkumine salvestatakse selles seadmes.",
+    draftUnavailable: "Mustandi salvestamine sellesse seadmesse ei õnnestunud. Hoia leht avaldamiseni avatuna.",
+    draftConflict: "Teises vahekaardis muudeti seda mustandit. Sinu tekst on siin alles; teise vahekaardi mustandit ei ole üle kirjutatud.",
     jobs: "Töö", addJob: "Lisa tööpakkumine", editJob: "Muuda tööpakkumist", myJobs: "Minu tööpakkumised", myArea: "Minu ala",
     intro: "Leia töökoht või tööots ja võta töö pakkujaga otse ühendust.",
     searchPurpose: "Mida soovid leida?", lookForEmployment: "Otsin töökohta", lookForTasks: "Otsin tööotsi",

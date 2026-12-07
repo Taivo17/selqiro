@@ -10,7 +10,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
 function harness(overrides={}){
  const cells=[],cache=new Map(),requests=[];let cursor=0,effects=[],renderNeeded=true,view;
  const context={actor,serviceId:null,active:true,canAct:()=>true,snapshot:null,session:{},view:{phase:'editing',intent:null},...overrides};
- const react={useRef(initial){const n=cursor++;if(!cells[n])cells[n]={current:initial};return cells[n]},useState(initial){const n=cursor++;if(!cells[n])cells[n]={value:typeof initial==='function'?initial():initial};const cell=cells[n];
+ const react={useCallback(fn,deps){const n=cursor++,old=cells[n];if(!old||deps.some((v,i)=>!Object.is(v,old.deps[i])))cells[n]={deps,value:fn};return cells[n].value;},useRef(initial){const n=cursor++;if(!cells[n])cells[n]={current:initial};return cells[n]},useState(initial){const n=cursor++;if(!cells[n])cells[n]={value:typeof initial==='function'?initial():initial};const cell=cells[n];
   return[cell.value,next=>{const value=typeof next==='function'?next(cell.value):next;if(!Object.is(value,cell.value)){cell.value=value;renderNeeded=true}}]},
   useEffect(effect,deps){const n=cursor++,old=cells[n];if(!old||deps.some((v,i)=>!Object.is(v,old.deps[i])))effects.push(()=>{old?.cleanup?.();const cell={deps};cells[n]=cell;cell.cleanup=effect()})}};
  function load(file){file=path.resolve(file);if(cache.has(file))return cache.get(file).exports;

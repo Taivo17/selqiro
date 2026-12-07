@@ -180,3 +180,13 @@ test('owner-page large-envelope support does not loosen command or image grant l
  const controller=new AbortController();controller.abort();let requests=0;
  await assert.rejects(()=>serviceOwnerPageHttp(async()=>{requests++;return Response.json({})},API+'/rest/v1/rpc/read',{method:'POST',body:'{}'},{signal:controller.signal}));assert.equal(requests,0);
 });
+test('status alone preserves finite SQLSTATE/HTTP evidence without provider messages or automatic retry',async()=>{
+ for(const [sqlstate,code]of [['57014','query_canceled'],['55P03','lock_not_available']]){
+  const f=setup(()=>Response.json({code:sqlstate,message:'private query and identity',details:'private path'},{status:500}));
+  const r=await f.handle(request(scope),'status'),body=await r.json();assert.equal(r.status,503);
+  assert.deepEqual(body,{error:'outcome_unknown',statusReport:{format:'selqiro-publication-status-failure-v1',code,upstreamHttpStatus:500,sqlstate}});
+  assert.equal(f.calls.length,2);assert.ok(!JSON.stringify(body).includes('private'));
+ }
+ const f=setup(()=>Response.json({code:'42501',message:'private authorization'},{status:500}));const r=await f.handle(request(scope),'status');
+ assert.equal(r.status,403);assert.equal(Object.hasOwn(await r.json(),'statusReport'),false);
+});

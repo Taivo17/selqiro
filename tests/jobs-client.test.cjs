@@ -1,7 +1,8 @@
 'use strict';
 // Real TS validators/session/components. Auth, storage, HTTP and time-bearing SQL results are synthetic.
 const {test,after}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {createHash}=require('node:crypto'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const {createHash}=require('node:crypto');
+const {React,renderToStaticMarkup}=require('./publication-followup-v1/client-render-runtime.cjs');
 const {loader,root,language,U,I,J,P,job:publicJob,deferred}=require('./helpers/jobs-public-loader.cjs');
 const api='src/entities/job/api/jobClient.ts',model='src/entities/job/model/',feature='src/features/jobs/';
 const actor={userId:U,identityId:I},T='2026-11-16T12:00:00.000001Z',E='2026-12-16T12:00:00.000001Z';
@@ -103,14 +104,14 @@ scenario('RPC calls bind filters, actor, revision and request; contact returns a
   }
 });
 
-scenario('one initial publish stores each exact intent before save and publish then verifies the current owner record',async()=>{
+scenario('one initial publish stores each exact intent and preserves its confirmed receipt without an owner read',async()=>{
   const f=fixture();await f.session.submit(content,[policy]);
   assert.deepEqual(f.writes().map(row=>row.intent.operation),['save','publish']);
   assert.equal(f.writes()[0].intent.input.job_id,null);assert.deepEqual(f.writes()[0].intent.input.policy_snapshot,[]);
   assert.equal(f.writes()[1].intent.input.job_id,J);assert.equal(f.writes()[1].intent.input.expected_revision,'1');
   assert.equal(f.writes()[1].intent.requestKey,f.persisted[0].publishNext.requestKey);
-  assert.equal(f.session.getSnapshot().message,'published');assert.equal(f.session.getSnapshot().job.job_id,J);assert.equal(f.saved(),null);
-  assert.equal(f.calls.at(-1).kind,'owner');f.session.retire();
+  assert.equal(f.session.getSnapshot().message,'published');assert.equal(f.session.getSnapshot().job.job_id,J);assert.equal(f.saved().confirmedPublication.job.job_id,J);
+  assert.equal(f.calls.at(-1).kind,'write');assert.equal(f.session.getSnapshot().phase,'published');f.session.retire();
 });
 
 scenario('lost create response survives remount and a receipt read never automatically publishes',async()=>{

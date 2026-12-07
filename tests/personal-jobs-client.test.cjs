@@ -1,7 +1,8 @@
 'use strict';
 // Actual TS validators, request recovery and React SSR. Database/Auth/HTTP answers are synthetic.
 const {test,after}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {createHash}=require('node:crypto'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const {createHash}=require('node:crypto');
+const {React,renderToStaticMarkup}=require('./publication-followup-v1/client-render-runtime.cjs');
 const {loader,root,U,I,J,P,job}=require('./helpers/jobs-public-loader.cjs');
 const M='src/entities/job/model/',F='src/features/jobs/',API='src/entities/job/api/jobClient.ts';
 const actor={userId:U,identityId:I},T='2026-11-21T12:00:00Z',E='2026-12-21T12:00:00Z';
@@ -58,12 +59,12 @@ scenario('public publisher badge accepts only actual private or business values 
   assert.throws(()=>parsers.parsePublicJob(job({employer:{...job().employer,identity_type:'private',email:'private@example.invalid'}})));
 });
 
-scenario('private and business editor pages both render an enabled real form with appropriate initial choice',()=>{
+scenario('private and business editor pages retain their initial choice while draft hydration keeps inputs disabled',()=>{
   for(const type of ['private','business']){
     const identity={id:I,type,displayName:'My public name',avatarUrl:null,slug:'my-public-name'};
-    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{getActor:()=>actor}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
+    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{getActor:()=>actor,isCreate:()=>true,hasRecovery:()=>false,canUseDraft:()=>true}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
     const html=renderToStaticMarkup(React.createElement(l(F+'components/JobEditorPage.tsx').default));
-    assert.match(html,/<form/);assert.doesNotMatch(html,/<fieldset disabled/);assert.doesNotMatch(html,/vali ettevõtte identiteet/);
+    assert.match(html,/<form/);assert.match(html,/<fieldset disabled/);assert.doesNotMatch(html,/vali ettevõtte identiteet/);
     assert.match(html,new RegExp('name="job-purpose" checked="" value="'+(type==='private'?'task':'employment')+'"'));
     assert.match(html,type==='private'?/Eraisik/:/Ettevõte/);assert.match(html,/Otsin töö tegijat/);assert.match(html,/Otsin töötajat/);
   }

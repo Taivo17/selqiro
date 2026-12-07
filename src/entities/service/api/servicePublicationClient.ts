@@ -9,6 +9,10 @@ import { bindServiceActivityReceipt, bindServiceOwnerPage, isServiceRevision } f
 import { bindServiceOwnerLocationEnvelope } from "../model/serviceOfferLocation";
 import { publicationCapacityReason } from "../../listing/model/publicationCapacity";
 import { serviceCleanupFailure } from "../model/serviceCleanupFailure";
+import { awaitBoundedRead } from "../../../shared/async/awaitBoundedRead";
+import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
+import { PublicationRecoveryError } from "../../listing/model/publicationRecovery";
+import { readPublicationStatusFailure, publicationStatusTransportFailure } from "../../listing/model/publicationStatusFailure";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read", "owner-list", "owner-set-status",
   "owner-activity-read", "owner-activity-list", "activity-read", "activity-renew", "prepare-with-location", "owner-read-with-location"]);
@@ -17,8 +21,14 @@ const stages: Record<string, PhotoPerformanceStage> = { prepare: "prepare", stat
   "prepare-with-location": "prepare", "owner-read-with-location": "gallery" };
 async function actorSession(actor: PublicationActor, signal: AbortSignal) {
   if (!v2IntegrationEnabled() || signal.aborted || !isUploadUuid(actor.userId) || !isUploadUuid(actor.identityId)) throw new Error("context_changed");
-  const { data, error } = await supabaseBrowserClient.auth.getSession();
-  if (signal.aborted || error || data.session?.user.id !== actor.userId) throw new Error("context_changed");
+  const { data, error } = await awaitBoundedRead(() => supabaseBrowserClient.auth.getSession(), signal,
+    PUBLICATION_STATUS_READ_BUDGET.browserSessionMs, {
+      timeout: () => new PublicationRecoveryError("outcome_unknown", {code: "auth_timeout", stage: "auth"}),
+      aborted: () => new Error("context_changed"),
+    });
+  if (signal.aborted) throw new Error("context_changed");
+  if (error) throw new PublicationRecoveryError("outcome_unknown", {code: "auth_failed", stage: "auth"});
+  if (data.session?.user.id !== actor.userId || !data.session.access_token) throw new Error("context_changed");
   return data.session;
 }
 /** Service UUIDs use only their own content authority. Every request rechecks
@@ -29,9 +39,19 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
   const page = action === "owner-list" || action === "owner-activity-list";
   const work = () => (page ? serviceOwnerPageHttp : privateUploadHttp)(fetch, window.location.origin + "/api/v2/service-publication/" + action, {
     method: "POST", headers: { authorization: "Bearer " + session.access_token, "content-type": "application/json" }, body: JSON.stringify(body),
-  }, { signal, timeoutMs: 120000, responseBytes: page ? 4 * 1024 * 1024 : 65536,
-    readErrorStatuses: [400, 401, 403, 409, 422, 429, 503] });
-  const result = await (stages[action] ? measurePhotoTask(stages[action], work) : work());
+  }, { signal, timeoutMs: action === "status" ? PUBLICATION_STATUS_READ_BUDGET.httpMs : 120000,
+    responseBytes: page ? 4 * 1024 * 1024 : 65536,
+    readErrorStatuses: action === "status" ? [400, 401, 403, 409, 429, 500, 503, 504] : [400, 401, 403, 409, 422, 429, 503] });
+  let result;
+  try {result = await (stages[action] ? measurePhotoTask(stages[action], work) : work());}
+  catch (error) {
+    if (action !== "status") throw error;
+    if (signal.aborted) throw new Error("context_changed");
+    const code = error && typeof error === "object" && "code" in error ? error.code : null;
+    throw new PublicationRecoveryError("outcome_unknown", {code: "network_failure", stage: "status",
+      ...(["outcome_unknown", "aborted", "invalid_response"].includes(String(code))
+        ? {statusReport: publicationStatusTransportFailure(code as "outcome_unknown" | "aborted" | "invalid_response")} : {})});
+  }
   if (result.status === 200) return result.json;
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
   const failed = (message: string) => serviceCleanupFailure(message,
@@ -45,6 +65,11 @@ export async function servicePublicationRequest(actor: PublicationActor, action:
   }
   if (failure?.error === "refused") throw new Error("details_rejected");
   if (result.status === 401 || result.status === 403) throw new Error("context_changed");
+  if (action === "status") {
+    const statusReport = readPublicationStatusFailure(failure);
+    throw new PublicationRecoveryError("outcome_unknown", {code: result.status >= 500 ? "service_unavailable" : "request_refused",
+      stage: "status", httpStatus: result.status, ...(statusReport ? {statusReport} : {})});
+  }
   if (result.status === 429) throw new Error("temporarily_limited");
   throw failed("outcome_unknown");
 }

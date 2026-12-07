@@ -14,7 +14,7 @@ export default function JobEditorPage({jobId = null}: {jobId?: string | null}) {
   return <div className="mx-auto min-w-0 max-w-4xl space-y-6">
     <header className={`${jobPanel} ${getOfferTheme("job").border}`}>
       <Link className="text-sm font-bold text-blue-800 underline" href="/v2/my-area/jobs">{t("myJobs")}</Link>
-      <h1 className="mt-3 text-3xl font-black">{t(jobId || view.job ? "editJob" : "addJob")}</h1>
+      <h1 className="mt-3 text-3xl font-black">{t(jobId || view.job && view.phase !== "published" ? "editJob" : "addJob")}</h1>
       <p className="mt-3 text-sm leading-6 text-neutral-600">{t(jobId || view.job?.status !== undefined && view.job.status !== "draft" ? "ownerNotice" : "publishNotice")}</p>
       {ready && identity ? <div className="mt-5 rounded-2xl bg-blue-50 p-4"><p className="text-sm font-medium text-blue-800">{t("employer")}</p><p className="mt-1 break-words font-bold">{identity.displayName}</p><p className="mt-1 text-sm text-blue-800">{t(identity.type === "private" ? "privatePublisher" : "businessPublisher")}</p></div> : null}
     </header>
@@ -23,7 +23,7 @@ export default function JobEditorPage({jobId = null}: {jobId?: string | null}) {
       : !ready ? <p role="status" className={jobPanel}>{t("loading")}</p>
       : !canPublish ? <section className={jobPanel}><p>{t("chooseProfile")}</p></section> : null}
     {bound ? <div hidden={!ready || !canPublish}>
-      <JobEditorForm key={bound.key} session={bound.session} view={view} enabled={ready && canPublish} policies={editor.policies} reloadPolicies={editor.reload} defaultTask={identity?.type === "private"}/>
+      <JobEditorForm key={`${bound.key}:${view.createGeneration ?? 0}`} session={bound.session} view={view} enabled={ready && canPublish} policies={editor.policies} reloadPolicies={editor.reload} defaultTask={identity?.type === "private"}/>
     </div> : null}
   </div>;
 }

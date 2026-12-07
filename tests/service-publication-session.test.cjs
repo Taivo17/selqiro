@@ -260,7 +260,8 @@ test('uncertain PUT is verified once on reload without sending its bytes again',
   assert.ok(f.calls.some(c=>c.action==='image-verify'));
 });
 test('publish response loss resolves committed readback without a second publish',async()=>{
-  const f=fixture();f.hooks.afterPublish=async()=>{throw Error('outcome_unknown')};await f.session.start(input());assert.equal(f.session.getSnapshot().phase,'unknown');
+  const f=fixture();f.hooks.afterPublish=async()=>{throw Error('outcome_unknown')};await f.session.start(input());assert.equal(f.session.getSnapshot().phase,'published');
+  assert.equal(f.calls.filter(c=>c.action==='status').length,1);
   delete f.hooks.afterPublish;const recovered=new Session(f.deps);await recovered.inspect();assert.equal(recovered.getSnapshot().phase,'published');assert.equal(f.calls.filter(c=>c.action==='publish').length,1);
 });
 test('identity change after prepare prevents image and final publish; intent remains recoverable',async()=>{
@@ -338,15 +339,15 @@ test('completed create is proved by the bound receipt and never depends on a sep
  assert.equal(cleared,key);assert.equal(f.store.journal,null);assert.equal(f.session.getSnapshot().phase,'editing');
  assert.equal(f.calls.filter(c=>c.action==='publish').length,1);
 });
-test('a retained published create reconciles by status alone and stays saved when another tab retires it',async()=>{
+test('a cached published create restores without a server read and stays saved when another tab retires it',async()=>{
  const f=fixture();await f.session.start(input());const recovered=new Session(f.deps);f.calls.length=0;await recovered.inspect();
- assert.deepEqual(f.calls.map(c=>c.action),['status']);assert.equal(recovered.getSnapshot().phase,'published');
+ assert.deepEqual(f.calls.map(c=>c.action),[]);assert.equal(recovered.getSnapshot().phase,'published');
  f.store.journal=null;await recovered.inspect();assert.equal(recovered.getSnapshot().phase,'published');
  let reset=false;await recovered.reset(()=>{reset=true});assert.equal(reset,true);assert.equal(recovered.getSnapshot().phase,'editing');
- assert.deepEqual(f.calls.map(c=>c.action),['status']);
+ assert.deepEqual(f.calls.map(c=>c.action),[]);
 });
 test('new form reset reconciles a newer pending request without cancelling, clearing or submitting it',async()=>{
- const f=fixture();await f.session.start(input());const next=plain(f.store.journal);next.requestKey=Q;next.command.requestKey=Q;next.command.content.title='Newer unfinished service';
+ const f=fixture();await f.session.start(input());const next=plain(f.store.journal);next.requestKey=Q;next.command.requestKey=Q;next.command.content.title='Newer unfinished service';delete next.terminal;
  f.store.journal=next;f.store.result={...f.store.result,request_key:Q,state:'prepared',publication_event_id:null};f.calls.length=0;
  let reset=false;await f.session.reset(()=>{reset=true});assert.equal(reset,false);assert.equal(f.session.getSnapshot().phase,'resume');
  assert.equal(f.session.getSnapshot().intent.requestKey,Q);assert.equal(f.session.getSnapshot().intent.content.title,'Newer unfinished service');
@@ -371,7 +372,7 @@ for(const method of ['revise','discard'])test(method+': an unknown cancellation 
  const f=fixture();f.hooks.publish=()=>{throw Error('outcome_unknown')};await f.session.start(input());const before=plain(f.store.journal);
  f.hooks.cancel=()=>{throw Error('outcome_unknown')};let reset=false;await f.session[method](()=>{reset=true});assert.deepEqual(f.store.journal,method==='revise'?{...before,draftRecovery:true}:before);assert.equal(reset,false);
  f.hooks.cancel=()=>f.receipt('published');await f.session[method](()=>{reset=true});assert.equal(f.session.getSnapshot().phase,'published');
- assert.equal(reset,false);assert.deepEqual(f.store.journal,method==='revise'?{...before,draftRecovery:true}:before);assert.equal(f.calls.some(c=>c.action==='owner-read'),false);
+ assert.equal(reset,false);const {terminal,...retained}=f.store.journal;assert.equal(terminal.result.state,'published');assert.deepEqual(retained,method==='revise'?{...before,draftRecovery:true}:before);assert.equal(f.calls.some(c=>c.action==='owner-read'),false);
 });
 test('edit with failed owner read cannot retire its journal through the create reset path',async()=>{
  const f=fixture({edit:true});f.hooks['owner-read']=()=>{throw Error('outcome_unknown')};await f.session.start(input(true));
@@ -390,5 +391,52 @@ test('lost cancellation reply after Continue editing restores the durable comman
  await f.session.revise();assert.equal(f.session.getSnapshot().phase,'unknown');assert.deepEqual(f.store.journal.command,original);
  delete f.hooks.cancel;const restored=new Session(f.deps);f.calls.length=0;await restored.inspect();
  assert.equal(restored.getSnapshot().phase,'editing');assert.equal(restored.getSnapshot().recoveryDraft,true);assert.deepEqual(restored.getSnapshot().intent,original);
- assert.deepEqual(f.calls.map(c=>c.action),['status']);assert.ok(f.store.journal);
+ assert.deepEqual(f.calls.filter(c=>c.action!=='persist').map(c=>c.action),['status']);assert.equal(f.store.journal.terminal.result.state,'cancelled');assert.ok(f.store.journal);
+});
+
+test('terminal cache cannot be forged across actor, request, attempt or target and legacy journals still reconcile',async()=>{
+ for(const field of ['actor_user_id','identity_id','request_key','attempt_id','service_id']){
+  const f=fixture({edit:field==='service_id'});await f.session.start(input(field==='service_id'));f.store.journal.terminal.result[field]=Q;f.calls.length=0;const next=new Session(f.deps);await next.inspect();
+  assert.notEqual(next.getSnapshot().phase,'published');assert.equal(f.calls.length,0);next.invalidate();f.session.invalidate();
+ }
+ const f=fixture();await f.session.start(input());delete f.store.journal.terminal;f.calls.length=0;const old=new Session(f.deps);await old.inspect();
+ assert.equal(old.getSnapshot().phase,'published');assert.deepEqual(f.calls.filter(c=>c.action!=='persist').map(c=>c.action),['status']);old.invalidate();f.session.invalidate();
+});
+test('a confirmed terminal receipt stays published if local terminal-cache read or write fails',async()=>{
+ for(const fault of ['read','write']){
+  const f=fixture(),read=f.deps.readJournal,write=f.deps.writeJournal;let after=false;
+  f.hooks.afterPublish=async()=>{after=true;};f.deps.readJournal=()=>{if(after&&fault==='read')throw Error('cache unavailable');return read();};
+  f.deps.writeJournal=value=>{if(after&&fault==='write')throw Error('quota');write(value);};const s=new Session(f.deps);await s.start(input());
+  assert.equal(s.getSnapshot().phase,'published');assert.equal(s.getSnapshot().result.state,'published');assert.equal(f.calls.filter(c=>c.action==='publish').length,1);s.invalidate();
+ }
+});
+test('published cache restores offline without waiting for prepared-photo cache cleanup',async()=>{
+ const f=fixture();await f.session.start(input());const gate=deferred();f.deps.photoStore={read:async()=>assert.fail('confirmed cache needs no upload bytes'),write:async()=>{},clear:async()=>gate.promise};
+ f.deps.request=async()=>assert.fail('confirmed create needs no auth/status/owner request');const next=new Session(f.deps);await next.inspect();
+ assert.equal(next.getSnapshot().phase,'published');next.invalidate();gate.resolve();f.session.invalidate();
+});
+test('the command captures its exact editable revision before awaiting a local flush and never sends it to HTTP',async()=>{
+ const f=fixture(),gate=deferred(),binding={draftId:Q,contentRevision:OLD};const callback=Object.assign(()=>{}, {editorBinding:binding});
+ const work=f.session.start(input(),callback,()=>gate.promise);callback.editorBinding={draftId:Q,contentRevision:E};await Promise.resolve();
+ assert.equal(f.calls.length,0);gate.resolve();await work;assert.deepEqual(f.store.journal.editorBinding,binding);
+ for(const c of f.calls.filter(c=>c.body)){assert.equal(Object.hasOwn(c.body,'editorBinding'),false);assert.equal(Object.hasOwn(c.body,'draftId'),false);}f.session.invalidate();
+});
+for(const initiallyMissing of [false,true])test('reset preserves a newer request appearing during local retirement; initially absent='+initiallyMissing,async()=>{
+ const f=fixture();await f.session.start(input());const prior=plain(f.store.journal),gate=deferred();if(initiallyMissing)f.store.journal=null;
+ const work=f.session.reset(async()=>gate.promise);await new Promise(r=>setImmediate(r));const newer={...prior,requestKey:Q,command:{...prior.command,requestKey:Q,content:{...prior.command.content,title:'Newer request'}}};delete newer.terminal;
+ f.store.journal=newer;f.store.result={...f.store.result,request_key:Q,state:'prepared',publication_event_id:null};gate.resolve();await work;
+ assert.equal(f.store.journal.requestKey,Q);assert.equal(f.session.getSnapshot().phase,'resume');assert.equal(f.session.getSnapshot().intent.requestKey,Q);
+ assert.equal(f.calls.filter(c=>c.action==='publish').length,1);assert.equal(f.calls.filter(c=>c.action==='cancel').length,0);f.session.invalidate();
+});
+test('an uncertain publish performs one bounded read, suppresses automatic overlap and ignores a late reply',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});const f=fixture(),gate=deferred();f.hooks.publish=async()=>{throw Error('outcome_unknown');};f.hooks.status=()=>gate.promise;
+ const work=f.session.start(input());await until(()=>f.calls.some(c=>c.action==='status'));t.mock.timers.tick(55000);await work;
+ assert.equal(f.session.getSnapshot().phase,'unknown');assert.equal(f.session.getSnapshot().recovery.code,'status_timeout');assert.equal(f.session.canAutomaticallyInspect(),false);
+ await f.session.inspect({automatic:true});t.mock.timers.tick(250);assert.equal(f.calls.filter(c=>c.action==='status').length,1);
+ gate.resolve(f.receipt('published'));await new Promise(r=>setImmediate(r));assert.equal(f.session.getSnapshot().phase,'unknown');
+ assert.equal(f.calls.filter(c=>c.action==='publish').length,1);assert.ok(f.store.journal);f.session.invalidate();
+});
+test('a definitively rejected publish does not trigger an automatic status read or mutation replay',async()=>{
+ const f=fixture();f.hooks.publish=async()=>{throw Error('revision_conflict')};await f.session.start(input());
+ assert.equal(f.session.getSnapshot().phase,'needs_attention');assert.equal(f.calls.filter(c=>c.action==='status').length,0);assert.equal(f.calls.filter(c=>c.action==='publish').length,1);f.session.invalidate();
 });

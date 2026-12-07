@@ -36,12 +36,15 @@ export function useServicePublication(actor: PublicationActor | null, serviceId:
     const unsubscribe = controller.subscribe(() => {if (live) setView(controller.getSnapshot());});
     // Publish the newly subscribed controller only after commit; creating one
     // during render would leak its lock/storage lifecycle on abandoned renders.
-    setSession(controller); setView(controller.getSnapshot()); void controller.inspect();
-    const storage = (event: StorageEvent) => {if (event.key === key) void controller.inspect();};
+    setSession(controller); setView(controller.getSnapshot()); void controller.inspect({automatic: true});
+    const storage = (event: StorageEvent) => {if (event.key === key) void controller.inspect({automatic: true});};
+    const recover = () => {if (live && canAct() && controller.canAutomaticallyInspect()) void controller.inspect({automatic: true});};
     const unload = (event: BeforeUnloadEvent) => {const current = controller.getSnapshot();
       if (current.result?.state !== "published" && !["editing", "published", "closed"].includes(current.phase)) {event.preventDefault(); event.returnValue = "";}};
     window.addEventListener("storage", storage); window.addEventListener("beforeunload", unload);
-    return () => {live = false; unsubscribe(); controller.invalidate(); window.removeEventListener("storage", storage); window.removeEventListener("beforeunload", unload);};
+    window.addEventListener("focus", recover); window.addEventListener("online", recover);
+    return () => {live = false; unsubscribe(); controller.invalidate(); window.removeEventListener("storage", storage); window.removeEventListener("beforeunload", unload);
+      window.removeEventListener("focus", recover); window.removeEventListener("online", recover);};
   }, [userId, identityId, serviceId, active, canAct]);
   return {session, view};
 }

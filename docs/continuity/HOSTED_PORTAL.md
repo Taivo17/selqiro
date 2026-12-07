@@ -1,33 +1,37 @@
-# Selqiro — avaldamise seisu lugemise parandus
+# Selqiro — teenuste ja töö mustandi ning avaldamise ühtlustamine
 
-**752e7dd** tegelik paigaldusraport ja sama commit’i **Ready / Production** on vastu võetud. Viimane logilugemine õnnestus. Praegune töö parandab olukorda, kus Garaaz konto uue kuulutuse avamisel jääb ette varasema avaldamise „Kontrolli tulemust”.
+## Vastu võetud lähtealus
 
-## Üks uus käsk
+`76e92fd` tegelik Maci paigaldusraport, matching `Ready / Production` ja kasutaja telefoni Garaaz kümne pildiga kuulutus koos järgmise uue vormi veatu avanemisega on vastu võetud. Loomist katsetati ainult telefonis Garaaz alt. Arvuti avaliku loendi kuvatõmmis ei tähenda arvutis või Milline Vedu alt lisamise katset. Sama paigaldust ja õnnestunud tavakuulutuse katset ei korrata.
 
-Laadi alla ja paki Downloads-kausta lahti **selqiro-avaldamise-seisu-parandus-20261206.zip**. Käivita Maci terminalis:
+Tõend: `publication-status-applied-20261206.json`. Järgmine kokkulepitud töö on teenuste ja töö mustandite ning avaldamistulemuse taastamise ühtlustamine.
+
+## Uus rakenduseparandus
+
+Pakett: `selqiro-teenuste-ja-too-tookindlus-20261206.zip`.
+
+Paki see Maci Downloads-kausta lahti. Seejärel käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-avaldamise-seisu-parandus-20261206/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teenuste-ja-too-tookindlus-20261206/uuenda.py" --publish
 ```
 
-See pakett sisaldab rakenduse ja andmebaasi seisu lugemise parandust. Käivitaja kontrollib kõigepealt täpset 752e7dd lähtealust, indeksit, main-haru, origin’i ja olemasolevaid sõltuvusi. Seejärel paigaldab ta üle vaadatud failid, käivitab sihitud katsed ja tööüleandmise kontrolli ning teeb ühe värske tootmisbuild’i. Pärast nende õnnestumist rakendab ta ühe kontrollitud SQL-tehingu, kontrollib selle tulemust ning teeb commit’i ja tavalise push’i.
+Käsk kontrollib `/Users/taivo/selqiro` projekti, täpset `76e92fd` lähtealust, indeksit ja `main` kaugallikat. See rakendab ainult paketi faile, käivitab sihitud testid, tööüleandmise kontrolli ning ühe värske build’i ja teeb seejärel piiratud commit/push’i. Downloads-kausta tekib sama jooksu JSON-raport.
 
-SQL-tehing muudab kahe olemasoleva funktsiooni seisu lugemise teostust ning lisab ühe privaatse abifunktsiooni. Kuulutuste andmeid, kontosid, pilte, kvoote ja brauseri mustandeid ei kirjutata selle tehinguga ümber. Olemasolevat ühendust kasutatakse edasi; uut sisselogimist ega teenuse seadistamist ei ole selle sammu jaoks ette nähtud.
+Uuendus ei käivita SQL-i, Storage-toiminguid, sõltuvuste paigaldust ega teenusepakkuja seadistamist. Juba vastu võetud andmebaasiparandust ei korrata.
 
-Saada terminali **SAADA SEE FAIL** real näidatud JSON-raport. See kinnitab tegeliku SQL-tulemuse, testid, build’i ning loodud commit’i ja push’i. Seejärel tuleb kontrollida just selle uue commit’i **Ready / Production** seisu.
+## Pärast tegelikku paigaldust
+
+Võta vastu selle uue jooksu raport ja Vercelis sama commit’i `Ready / Production`. Seejärel kontrolli kasutaja jaoks uusi käitumisi:
+
+- Teenuse sisestatud väljad ja valitud pildid säilivad samas brauseris enne avaldamist tehtud lehe uuesti avamisel.
+- Teenuse avaldamise järel avaneb „Lisa järgmine teenus” kaudu uus vorm ilma vana veata.
+- Töökuulutuse sisestatud väljad/asukoht säilivad enne avaldamist. Avaldatud töö järel avaneb „Lisa järgmine tööpakkumine” kaudu uus vorm.
+
+Töökuulutusel ei ole pildigalerii üleslaadimist. Mustandi kohalik taastamine ei ole seadmete vaheline sünkroonimine. Varasemat edukat tavakuulutuse kümne pildi testi pole selle muudatuse vastuvõtuks vaja uuesti teha.
 
 ## Kui käsk peatub
 
-Saada sama jooksu raport või raporti puudumisel STOP-rida. Uut SQL-katset automaatselt ei tehta. Kui päringu vastus jääb teadmata, saab sama paketi eraldi `--verify-only` tee lugeda ainult ette määratud andmebaasifunktsioonide seisu. See ei muuda lähtekoodi, ei tee build’i ega commit/push’i. Selle käsu vajadus otsustatakse raporti järgi; seda ei ole vaja tavapärase paigalduse järel käivitada.
+Säilita selle jooksu JSON-raport ja täpne `STOP`-rida. Päevikuid, brauseriandmeid, mustandeid, pooleliolevaid katseid, kuulutusi ega pilte ei kustutata tõrke kõrvaldamise nimel. Parandaja ei hakka kinnitamata testi, build’i ega tundmatu tulemusega kirjutust automaatselt kordama. Järgmine samm lähtub raportist.
 
-## Esimene telefoni kontroll pärast juurutust
-
-1. Ava samas Chrome’is Garaaz konto kuulutuse lisamine.
-2. Oota automaatse kontrolli vastus ära. Kui eelmine avaldamine on kinnitatud, peab avanema selle kinnitus koos nupuga **Lisa järgmine kuulutus**.
-3. Vajuta **Lisa järgmine kuulutus** ja kontrolli, et saad uue kuulutuse vormi avada.
-
-Selle ummiku kontrollimiseks ei ole vaja uut kuulutust avaldada ega kümmet fotot uuesti lisada. Kui tõrge jääb alles, saada selle vaade või kopeeritud tõrkeinfo. Mustandit ega brauseri andmeid selleks ei kustutata.
-
-Järgmise tavapärase kasutuse käigus kontrollitakse mustandi taastumist, piltide saatmist ja avaldamise kinnitust. Teenuste ning töö voogude ühtlustamine järgneb tavakuulutuse vastuvõtule. Uus pakett ei ole enne tegelikku paigaldusraportit ja telefoni järelkontrolli tootmises kinnitatud parandus.
-
-Põhjused, kontrollid ja nende piirid on kirjas failis `docs/architecture/publication-status-read-20261206.md`.
+Varasemad kolm seisufaili on säilitatud kataloogis `history/before-service-job-reliability-20261206-76e92fd/`.

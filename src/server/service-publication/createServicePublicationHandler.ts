@@ -19,6 +19,7 @@ import { prepareOfferLocationCommand } from "../offer-location/selection";
 import { LocationError } from "../profile-location/errors";
 import { parseOfferLocationCommand } from "../../entities/location/model/offerLocation";
 import { waitForReadRetry } from "../../shared/async/waitForReadRetry";
+import { publicationStatusUpstreamFailure, publicationStatusTransportFailure } from "../../entities/listing/model/publicationStatusFailure";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "owner-read", "image-prepare", "image-verify",
   "owner-list", "owner-set-status", "prepare-with-location", "owner-read-with-location", ...serviceValidityActions]);
@@ -243,7 +244,10 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       }
       if (call.status !== 200) {
         const error = safeDatabaseError(call.json);
-        return reply(error ?? { error: "outcome_unknown" }, error ? error.error === "context_changed" ? 403 : 409 : 503);
+        const statusReport = action === "status" && error?.error !== "context_changed"
+          ? publicationStatusUpstreamFailure(call.status, call.json) : null;
+        return reply({... (error ?? {error: "outcome_unknown"}), ...(statusReport ? {statusReport} : {})},
+          error ? error.error === "context_changed" ? 403 : 409 : 503);
       }
       const actor = { userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId) };
       if (bindServiceValidityResponse(action, call.json, input)) return reply(call.json);
@@ -291,6 +295,8 @@ export function createServicePublicationRequestHandler(config: PublicationRuntim
       if (["integration_unverified", "unavailable"].includes(code)) return reply({ error: code }, 503);
       if (["unauthorized", "context_changed"].includes(code)) return reply({ error: code }, 403);
       if (["input", "invalid_input"].includes(code)) return reply({ error: "refused" }, 409);
+      if (action === "status" && ["outcome_unknown", "aborted", "invalid_response"].includes(code))
+        return reply({error: "outcome_unknown", statusReport: publicationStatusTransportFailure(code as "outcome_unknown" | "aborted" | "invalid_response")}, 503);
       return reply({ error: "outcome_unknown" }, 503);
     }
   };

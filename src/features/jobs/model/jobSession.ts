@@ -7,9 +7,12 @@ import type { SelectedLocation } from "../../../entities/location/model/location
 import type { OfferLocationCommand } from "../../../entities/location/model/offerLocation";
 import { parseJobPending, type JobPending, type JobPendingStore } from "./jobPending";
 import type { JobMessageKey } from "./jobMessages";
+import { parseJobMutation } from "../../../entities/job/model/jobParsers";
+import { bindEditableDraftBinding, type EditableDraftBinding } from "../../../shared/drafts/editableDraftStore";
 
-export type JobSessionView = Readonly<{phase: "editing" | "writing" | "checking" | "uncertain" | "retryable" | "continue" | "blocked" | "retired";
-  job: OwnerJob | null; location?: SelectedLocation | null; pending: JobIntent | null; message: JobMessageKey | null; completion: number}>;
+export type JobSessionView = Readonly<{phase: "editing" | "writing" | "checking" | "uncertain" | "retryable" | "continue" | "published" | "blocked" | "retired";
+  job: OwnerJob | null; location?: SelectedLocation | null; pending: JobIntent | null; message: JobMessageKey | null; completion: number;
+  createGeneration?: number; resetting?: boolean}>;
 type Client = Omit<typeof jobClient, "ownerLocation"> & Partial<Pick<typeof jobClient, "ownerLocation">>;
 type Options = {actor: JobActor; scope: string; initial?: OwnerJob | null; store: JobPendingStore;
   initialLocation?: SelectedLocation | null; token?: () => string | null;
@@ -22,17 +25,24 @@ export class JobSession {
   private listeners = new Set<() => void>();
   private live = true;
   private ticket = 0;
+  private restoredChecked = false;
   private client: Client;
   constructor(private readonly options: Options) {
     this.client = options.client ?? jobClient;
     this.view = {phase: "editing", job: options.initial ?? null, location: options.initialLocation ?? null, pending: null, message: null, completion: 0};
     try {this.work = parseJobPending(options.store.read(), options.actor, options.scope);
-      if (this.work?.intent) this.view = {...this.view, phase: this.work.reselectionRequired ? "editing" : "uncertain",
+      if (this.work?.confirmedPublication) this.view = {...this.view, phase: "published", job: this.work.confirmedPublication.job, message: "publicationRecorded"};
+      else if (this.work?.intent) this.view = {...this.view, phase: this.work.reselectionRequired ? "editing" : "uncertain",
         pending: this.work.intent, message: this.work.reselectionRequired ? "selectionExpired" : "pendingAction"};
     } catch {this.view = {...this.view, phase: "blocked", message: "storageError"};}
   }
   getSnapshot = () => this.view;
   getActor = () => this.options.actor;
+  isCreate = () => this.options.scope === "new";
+  canUseDraft = () => this.live && this.options.canAct();
+  hasRecovery = () => !!this.work?.intent;
+  getEditorBinding = () => this.work?.editorBinding;
+  canStoreCreateDraft = () => this.isCreate() && this.canEditContent() && !this.view.job;
   canEditContent = () => this.live && this.options.canAct() && this.view.phase === "editing";
   canRememberCurrency = () => this.canEditContent() && this.options.scope === "new" && !this.view.job;
   canPrefillLocation = () => this.live && this.options.canAct() && this.options.scope === "new" && !this.work && !this.view.job && this.view.phase === "editing";
@@ -48,9 +58,11 @@ export class JobSession {
     return parseJobIntent({...request, actor: this.options.actor, requestKey: key ?? (this.options.uuid ?? (() => crypto.randomUUID()))()}, this.options.actor);
   }
   /** A same-identity focus check retains the draft and pending action, and hides late completions. */
-  suspend() {++this.ticket; if (["writing", "checking"].includes(this.view.phase)) this.emit({phase: this.work?.intent ? "uncertain" : "blocked", message: "unknown"});}
+  suspend() {++this.ticket;
+    if (this.view.resetting) this.emit({resetting: false});
+    if (["writing", "checking"].includes(this.view.phase)) this.emit({phase: this.work?.intent ? "uncertain" : "blocked", message: "unknown"});}
   adopt(job: OwnerJob, location: SelectedLocation | null = null) {
-    if (!this.live || job.actor_user_id !== this.options.actor.userId || job.identity_id !== this.options.actor.identityId) return;
+    if (!this.live || this.view.phase === "published" || job.actor_user_id !== this.options.actor.userId || job.identity_id !== this.options.actor.identityId) return;
     this.emit({job, location});
   }
   private async owner(id: string, signal: AbortSignal): Promise<OwnerJobWithLocation> {
@@ -58,7 +70,7 @@ export class JobSession {
     return {job: await this.client.owner(this.options.actor, id, signal), location: null};
   }
   async reload() {
-    if (!this.live || !this.options.canAct() || ["writing", "checking"].includes(this.view.phase)) return;
+    if (!this.live || !this.options.canAct() || ["writing", "checking", "published"].includes(this.view.phase)) return;
     if (this.work?.intent) {if (!this.work.reselectionRequired) await this.check(); return;}
     const id = this.getJobId(), signal = this.options.signal(); if (!signal) return;
     if (!id) {this.emit({phase: "editing", message: null}); return;}
@@ -67,7 +79,7 @@ export class JobSession {
       if (this.current(ticket)) this.emit({...current, phase: "editing", message: null, completion: this.view.completion + 1});
     } catch (error) {if (this.current(ticket)) this.emit({phase: "blocked", message: error instanceof JobError && error.kind === "forbidden" ? "forbidden" : "loadError"});}
   }
-  async submit(content: JobContent, policies: readonly ShownJobPolicy[], location?: OfferLocationCommand) {
+  async submit(content: JobContent, policies: readonly ShownJobPolicy[], location?: OfferLocationCommand, editorBinding?: EditableDraftBinding) {
     if (!this.live || !this.options.canAct() || this.view.phase !== "editing" || this.work?.intent && !this.work.reselectionRequired) return;
     if (this.work?.reselectionRequired) {
       const previous = this.work.intent;
@@ -79,7 +91,7 @@ export class JobSession {
     const intent = this.intent({operation: "save", input: {job_id: job?.job_id ?? this.getJobId(), expected_revision: job?.edit_revision ?? null,
       content, policy_snapshot: firstPublication ? [] : policies, ...(location === undefined ? {} : {location})}});
     const next = firstPublication ? {requestKey: (this.options.uuid ?? (() => crypto.randomUUID()))(), policies} : null;
-    await this.start(intent, next);
+    await this.start(intent, next, editorBinding);
   }
   async status(status: "published" | "paused" | "closed") {
     const job = this.view.job;
@@ -91,10 +103,12 @@ export class JobSession {
     if (!job || !job.active_until || job.status === "draft" || this.view.phase !== "editing" || this.work?.intent) return;
     await this.start(this.intent({operation: "renew", input: {job_id: job.job_id, expected_revision: job.edit_revision, expected_active_until: job.active_until}}), null);
   }
-  private async start(intent: JobIntent, publishNext: JobPending["publishNext"]) {
+  private async start(intent: JobIntent, publishNext: JobPending["publishNext"], editorBinding?: EditableDraftBinding) {
     if (!this.live || !this.options.canAct() || this.view.phase !== "editing") return;
-    const work: JobPending = {version: hasJobLocation(intent) ? 2 : 1, actor: this.options.actor, scope: this.options.scope,
-      jobId: this.getJobId(), intent, publishNext};
+    const capturedBinding = editorBinding ?? this.work?.editorBinding;
+    const binding = capturedBinding && this.isCreate() ? bindEditableDraftBinding(capturedBinding) : undefined;
+    const work: JobPending = {version: binding ? 3 : hasJobLocation(intent) ? 2 : 1, actor: this.options.actor, scope: this.options.scope,
+      jobId: this.getJobId(), intent, publishNext, ...(binding ? {editorBinding: binding} : {})};
     if (!this.persist(work)) return;
     this.emit({pending: intent}); await this.dispatch(true);
   }
@@ -109,12 +123,14 @@ export class JobSession {
       const known = !acknowledged && error instanceof JobError && error.kind !== "unknown";
       if (known) {
         if (error.kind === "selectionExpired" && this.work && intent.operation === "save" && intent.input.location?.action === "select") {
-          if (this.persist({...this.work, version: 2, reselectionRequired: true}))
+          if (this.persist({...this.work, version: this.work.editorBinding ? 3 : 2, reselectionRequired: true}))
             this.emit({pending: intent, phase: "editing", message: "selectionExpired"});
           return;
         }
         const retained = this.getJobId();
-        if (!this.persist(retained && this.options.scope === "new" ? {version: 1, actor: this.options.actor, scope: "new", jobId: retained, intent: null, publishNext: null} : null)) return;
+        const editorBinding = this.work?.editorBinding;
+        if (!this.persist(retained && this.options.scope === "new" ? {version: editorBinding ? 3 : 1, actor: this.options.actor, scope: "new", jobId: retained,
+          intent: null, publishNext: null, ...(editorBinding ? {editorBinding} : {})} : null)) return;
         this.emit({pending: null, phase: error.kind === "conflict" || error.kind === "forbidden" ? "blocked" : "editing", message: error.kind === "policy" ? "policyChanged" : error.kind});
       } else this.emit({phase: "uncertain", message: "unknown"});
     }
@@ -129,6 +145,9 @@ export class JobSession {
       if (continueImmediately) await this.dispatch(true);
       return;
     }
+    if (saved.intent.operation === "publish" && this.isCreate()) {
+      this.rememberPublication(result, saved); return;
+    }
     // The receipt is historical. Only a separate owner read supplies current details.
     const current = await this.owner(result.job.job_id, signal);
     if (!this.current(ticket)) return;
@@ -138,9 +157,59 @@ export class JobSession {
     this.emit({...current, pending: null, phase: "editing", completion: this.view.completion + 1,
       message: !exact ? "changedElsewhere" : !result.changed ? "nothingChanged" : result.operation === "publish" ? "published" : result.operation === "renew" ? "renewed" : result.operation === "status" ? "stateChanged" : "saved"});
   }
+  /** This observation proves the named publication happened. It does not
+   * supply current edit authority or promise perpetual public visibility. */
+  private rememberPublication(result: JobWriteResult, saved: JobPending) {
+    if (saved.intent?.operation !== "publish") return;
+    const confirmedPublication = parseJobMutation(result, saved.intent);
+    const confirmed: JobPending = {...saved, version: 3, confirmedPublication};
+    let mayCache = false;
+    try {
+      const current = parseJobPending(this.options.store.read(), this.options.actor, this.options.scope);
+      // Never replace another action, including one created during an await.
+      if (current && (!sameJobValue(current.intent, saved.intent)
+        || !sameJobValue(current.editorBinding ?? null, saved.editorBinding ?? null))) {this.emit({phase: "blocked", message: "storageError"}); return;}
+      mayCache = current !== null;
+    } catch { /* The verified in-memory result survives unavailable local storage. */ }
+    if (mayCache) {try {this.options.store.write(confirmed);} catch { /* Keep the server confirmation. */ }}
+    this.work = confirmed;
+    this.emit({job: confirmedPublication.job, pending: null, phase: "published", message: "published"});
+  }
+  /** At most one automatic read per mounted recovery session; never a write. */
+  async restore() {
+    if (this.restoredChecked || !this.options.canAct() || !this.work?.intent || this.work.confirmedPublication
+      || this.work.reselectionRequired || !["uncertain", "retryable"].includes(this.view.phase)) return;
+    this.restoredChecked = true; await this.check();
+  }
+  /** Clearing a known completed local action is separate from changing SQL.
+   * A captured editable revision is retired before the exact action is cleared. */
+  async next(retireDraft: (binding: EditableDraftBinding) => Promise<void>): Promise<boolean> {
+    const saved = this.work;
+    if (!this.isCreate() || !this.live || !this.options.canAct() || this.view.phase !== "published"
+      || this.view.resetting || !saved?.confirmedPublication || saved.intent?.operation !== "publish") return false;
+    const ticket = ++this.ticket;
+    const sameSaved = () => {
+      const current = parseJobPending(this.options.store.read(), this.options.actor, this.options.scope);
+      return current === null || !!current.intent && sameJobValue(current.intent, saved.intent)
+        && sameJobValue(current.editorBinding ?? null, saved.editorBinding ?? null);
+    };
+    this.emit({resetting: true});
+    try {
+      if (!sameSaved()) throw new Error("job_storage_changed");
+      if (saved.editorBinding) await retireDraft(saved.editorBinding);
+      if (!this.current(ticket)) return false;
+      // Retirement can await IndexedDB. A later action must still win.
+      if (!sameSaved()) throw new Error("job_storage_changed");
+      this.options.store.clear(); this.work = null; this.restoredChecked = false;
+      this.emit({phase: "editing", job: null, location: null, pending: null, message: null, resetting: false,
+        completion: this.view.completion + 1, createGeneration: (this.view.createGeneration ?? 0) + 1});
+      return true;
+    } catch {if (this.current(ticket)) this.emit({message: "nextDraftError"}); return false;}
+    finally {if (this.current(ticket)) this.emit({resetting: false});}
+  }
   async check() {
     const intent = this.work?.intent, signal = this.options.signal();
-    if (!this.live || !this.options.canAct() || !intent || !signal || this.work?.reselectionRequired || ["writing", "checking"].includes(this.view.phase)) return;
+    if (!this.live || !this.options.canAct() || !intent || !signal || this.work?.reselectionRequired || ["writing", "checking", "published"].includes(this.view.phase)) return;
     const ticket = ++this.ticket; this.emit({phase: "checking", message: "checking"});
     try {const receipt = await this.client.receipt(intent, signal);
       if (!this.current(ticket)) return;

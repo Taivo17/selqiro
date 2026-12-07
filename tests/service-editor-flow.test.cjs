@@ -4,6 +4,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const {createHash,webcrypto}=require('node:crypto');
+const transactionalIndexedDB=require('./helpers/transactional-indexeddb.cjs');
 const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
 const U='11111111-1111-4111-8111-111111111111',I='22222222-2222-4222-8222-222222222222';
 const S='33333333-3333-4333-8333-333333333333',E='44444444-4444-4444-8444-444444444444',P='55555555-5555-4555-8555-555555555555';
@@ -17,8 +18,8 @@ function owner(status='archived'){return {schema_version:1,content_type:'service
  images:[],policy_snapshot:[{document_id:P,version:'1',content_hash:'a'.repeat(64)}],created_at:time,updated_at:time,published_at:status==='draft'?null:time,sort_order:0};}
 const walk=node=>Array.isArray(node)?node.flatMap(walk):node&&typeof node==='object'?[node,...walk(node.props?.children)]:[];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
-function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false,profileDefault=null,publishWait=null,failPublish=false}={}){
- const cells=[],events=new Map(),storage=new Map(),requests=[],adopted=[],frames=[],routes=[],confirmations=[],photoRecords=new Map(),uploaded=new Set();
+function harness({completed=false,staleInitialRead=false,failedRead=false,create=false,status='archived',language='et',legacy=false,cancelFails=false,profileDefault=null,publishWait=null,failPublish=false,draftDb=transactionalIndexedDB(),sharedStorage=null}={}){
+ const cells=[],events=new Map(),storage=sharedStorage??new Map(),requests=[],adopted=[],frames=[],routes=[],confirmations=[],photoRecords=new Map(),uploaded=new Set();
  let confirmAllowed=true;
  let cursor=0,pendingEffects=[],needsRender=true,tree=null,serial=0,lockHeld=false,permitted=true,row=owner(status);
  if(legacy)row.content={...row.content,category:null,subcategory:null,priceType:'hourly',priceAmount:null};
@@ -35,6 +36,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  const context={actor,active:true,ready:true,snapshot:null,canAct:()=>permitted,
   adopt(next){adopted.push(next);context.snapshot=next;needsRender=true;},reload(){context.snapshot={...bindSnapshot(row,actor,S),location:null};needsRender=true;},retry(){}};
  const window={localStorage,addEventListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);},removeEventListener(name,fn){events.get(name)?.delete(fn);},confirm(message){confirmations.push(message);return confirmAllowed;}};
+ const document={visibilityState:'visible',addEventListener:window.addEventListener,removeEventListener:window.removeEventListener};
  const navigator={locks:{async request(_key,_options,work){if(lockHeld)return work(null);lockHeld=true;try{return await work({name:_key});}finally{lockHeld=false;}}}};
  const router={replace:href=>routes.push(href)};
  const receipt=(command,state,attemptId,revision)=>({schema_version:1,content_type:'service',actor_user_id:U,identity_id:I,request_key:command.requestKey,
@@ -102,8 +104,8 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
    if(name==='next/link')return{__esModule:true,default:props=>({type:'a',props})};if(name==='next/navigation')return{useRouter:()=>router};
    assert.ok(name.startsWith('.'),'Unexpected dependency '+name);const resolved=path.resolve(path.dirname(file),name);return load(fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
   };
-  vm.runInThisContext('(function(module,exports,require,window,navigator,localStorage,process,crypto){'+output.outputText+'\n})',{filename:file,timeout:2000})
-   (module,module.exports,requireLocal,window,navigator,localStorage,{env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{randomUUID:uuid,subtle:webcrypto.subtle});
+  vm.runInThisContext('(function(module,exports,require,window,navigator,localStorage,process,crypto,document,indexedDB){'+output.outputText+'\n})',{filename:file,timeout:2000})
+   (module,module.exports,requireLocal,window,navigator,localStorage,{env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{randomUUID:uuid,subtle:webcrypto.subtle},document,draftDb.factory);
   return module.exports;
  }
  const {bindServiceOwnerSnapshot:bindSnapshot,bindServicePrepare}=load('src/entities/service/model/servicePublication.ts');
@@ -121,7 +123,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
  function render(){let count=0;while(needsRender){assert.ok(++count<40,'render settles');needsRender=false;cursor=0;pendingEffects=[];tree=Editor({userId:U,serviceId:create?null:S});
   const fields=componentNode(Fields),action=componentNode(Action);frames.push({disabled:fields?.props.disabled,title:fields?.props.form.title,revision:context.snapshot?.editRevision,phase:action?.props.view.phase,hasSession:!!action?.props.session});
   const effects=pendingEffects;pendingEffects=[];effects.forEach(effect=>effect());}}
- async function flush(){let idle=0;for(let n=0;n<80&&idle<3;n++){render();await tick();if(needsRender)idle=0;else idle++;}render();}
+ async function flush(){let idle=0;for(let n=0;n<120&&idle<12;n++){render();await tick();if(needsRender)idle=0;else idle++;}render();}
  const seedLocationRecovery=()=>{
   const location={country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'Tartumaa',latitude:58.38,longitude:26.72,
    precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'};
@@ -145,7 +147,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   if(cached)photoRecords.set(command.requestKey,photos);return command;
  };
  const locality=()=>walk(componentNode(Fields)?.props.locationSlot).find(node=>node.props.kind==='service'&&node.props.draft);
- return {flush,context,requests,adopted,frames,storage,key,routes,seedLocationRecovery,seedPending,confirmations,
+ return {flush,context,requests,adopted,frames,storage,key,routes,draftDb,seedLocationRecovery,seedPending,confirmations,
   confirm(value){confirmAllowed=value;},
   get locality(){return locality();},
   async chooseLocation(){const model=load('src/entities/location/model/offerLocation.ts');locality().props.onChange(model.selectOfferLocation(locality().props.draft,{location:{country_code:'EE',country_name:'Estonia',place_name:'Tartu',region_name:'',latitude:58.38,longitude:26.72,precision:'locality',source:'geoapify',source_id:'fixture:tartu',source_kind:'city'},proof:'synthetic.proof',expires_at:2000000000}));await flush();},
@@ -161,6 +163,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false,create
   get recoveryIsBeforeFields(){const nodes=walk(tree);return nodes.indexOf(componentNode(Action))<nodes.indexOf(componentNode(Fields));},
   get progressIsAfterPolicy(){const nodes=walk(tree);return nodes.indexOf(componentNode(Progress))>nodes.indexOf(componentNode(Gate));},
   get unsavedNotice(){return walk(tree).some(node=>node.type==='p'&&node.props.children===(language==='et'?'Muudatused ei ole veel salvestatud.':'You have unsaved changes.'));},
+ get draftNotice(){return walk(tree).find(node=>node.type==='p'&&typeof node.props.children==='string'&&/Mustand|mustand|draft/.test(node.props.children));},
   get clearButton(){return walk(tree).find(node=>node.type==='button'&&node.props.children===(language==='et'?'Tühjenda väljad':'Clear fields'));},
   get progress(){return componentNode(Progress);},
   get action(){return componentNode(Action);},get fields(){return componentNode(Fields);},get row(){return row;},
@@ -190,10 +193,10 @@ test('a fresh service with remembered currency and the profile place has no unsa
 test('clearing real service edits restores clean defaults, while explicitly removing the profile place is an unsaved change',async()=>{
  const h=harness({create:true,profileDefault:profileSelection});try{
   h.storage.set(`selqiro:v2:service-currency:1:${U}:${I}`,'SEK');await h.flush();
-  await h.change({title:'Unfinished service'});assert.equal(h.unsavedNotice,true);assert.ok(h.clearButton);assert.equal(h.unloadBlocked,true);
+  await h.change({title:'Unfinished service'});assert.ok(h.draftNotice);assert.ok(h.clearButton);assert.equal(h.unloadBlocked,true);
   await h.clear();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'SEK');assert.equal(h.locality.props.draft.placeQuery,'Paide');
   assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);
-  await h.clearLocation();assert.equal(h.locality.props.draft.placeQuery,'');assert.equal(h.unsavedNotice,true);assert.equal(h.unloadBlocked,true);
+  await h.clearLocation();assert.equal(h.locality.props.draft.placeQuery,'');assert.ok(h.draftNotice);assert.equal(h.unloadBlocked,true);
   await h.clear();assert.equal(h.locality.props.draft.placeQuery,'Paide');assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);
  }finally{h.close();}
 });
@@ -205,7 +208,7 @@ test('publishing then adding the next service starts clean and still sends the c
   assert.deepEqual(prepared.body.location.selection,profileSelection);assert.equal(h.row.content.city,'Paide');
   await h.next();assert.equal(h.fields.props.form.title,'');assert.equal(h.fields.props.form.currency,'USD');assert.equal(h.locality.props.draft.placeQuery,'Paide');
   assert.equal(h.unsavedNotice,false);assert.equal(h.clearButton,undefined);assert.equal(h.unloadBlocked,false);assert.equal(h.storage.has(h.key),false);
-  await h.change({description:'A real next draft'});assert.equal(h.unsavedNotice,true);assert.equal(h.unloadBlocked,true);
+  await h.change({description:'A real next draft'});assert.ok(h.draftNotice);assert.equal(h.unloadBlocked,true);
  }finally{h.close();}
 });
 for(const create of [false,true])test((create?'create':'edit')+': pending publication keeps noninteractive progress at the bottom submit position',async()=>{
@@ -430,5 +433,42 @@ test('clearing an expired location recovery immediately opens a clean form witho
   assert.equal(h.action.props.view.recoveryDraft,false,'clearing expired location recovery resets the same canonical view');
   assert.equal(h.clearButton,undefined);assert.equal(h.unsavedNotice,false);assert.equal(h.unloadBlocked,false);
   assert.equal(h.requests.some(r=>r.action==='publish'||r.action.startsWith('prepare')),false);
+ }finally{h.close();}
+});
+test('new-service draft restores title, deliberately cleared currency and ten original photos before publish',async()=>{
+ const first=harness({create:true,profileDefault:profileSelection});await first.flush();await first.change({title:'Draft before publish',category:'vehicle_machinery'});await first.currency('');
+ const photos=Array.from({length:10},(_,n)=>({key:`dddddddd-dddd-4ddd-8ddd-${String(n+1).padStart(12,'0')}`,
+ file:new File(['original '+n],`original-${n}.jpg`,{type:'image/jpeg',lastModified:1700000000000+n}),isPrimary:n===8}));
+ first.gallery.props.onChange(photos);await first.flush();assert.equal(first.requests.length,0);assert.ok(first.draftNotice);
+ const storage=first.storage,draftDb=first.draftDb;first.close();const next=harness({create:true,profileDefault:profileSelection,sharedStorage:storage,draftDb});
+ await next.flush();assert.equal(next.fields.props.form.title,'Draft before publish');assert.equal(next.fields.props.form.currency,'');assert.equal(next.gallery.props.photos.length,10);
+ assert.equal(next.gallery.props.photos[8].isPrimary,true);assert.equal(next.gallery.props.photos[9].file.name,'original-9.jpg');assert.equal(next.requests.length,0);next.close();
+});
+test('published create cache restores offline and exact next reset does not revive its original local draft',async()=>{
+ const first=harness({create:true});await first.flush();await first.change({title:'Published draft',category:'vehicle_machinery'});await first.save();assert.equal(first.action.props.view.phase,'published');
+ const storage=first.storage,draftDb=first.draftDb;first.close();const next=harness({create:true,sharedStorage:storage,draftDb});await next.flush();
+ assert.equal(next.action.props.view.phase,'published');assert.equal(next.requests.length,0);assert.equal(next.action.props.separateDraft,false);await next.next();
+ assert.equal(next.fields.props.form.title,'');assert.equal(next.storage.has(next.key),false);next.close();const again=harness({create:true,sharedStorage:storage,draftDb});await again.flush();
+ assert.equal(again.fields.props.form.title,'');assert.equal(again.action.props.view.phase,'editing');assert.equal(again.requests.length,0);again.close();
+});
+test('a newer local draft survives restoration and cancellation of an older immutable service request',async()=>{
+ const h=harness({create:true,failPublish:true});await h.flush();await h.change({title:'Old request',category:'vehicle_machinery'});await h.save();assert.equal(h.action.props.view.phase,'unknown');
+ const oldJournal=JSON.parse(h.storage.get(h.key));const draftDb=h.draftDb,storage=h.storage;h.close();
+ const record=[...draftDb.records.values()][0];record.draft.contentRevision='eeeeeeee-eeee-4eee-8eee-000000000001';const fields=JSON.parse(record.draft.fields);fields.form.title='Newer separate draft';record.draft.fields=JSON.stringify(fields);
+ const next=harness({create:true,sharedStorage:storage,draftDb});
+ // The fixture's remote outcome map is new after remount; retain a valid old request for cancellation.
+ next.seedPending('prepared','EUR',0,false);const newKey=JSON.parse(storage.get(next.key)).requestKey;
+ const old={...oldJournal,requestKey:newKey,command:{...oldJournal.command,requestKey:newKey}};old.attemptId=JSON.parse(storage.get(next.key)).attemptId;storage.set(next.key,JSON.stringify(old));
+ await next.flush();await next.revise();assert.equal(next.action.props.view.phase,'editing');assert.equal(next.fields.props.form.title,'Newer separate draft');
+ assert.notEqual(next.action.props.view.editorBinding.contentRevision,record.draft.contentRevision);next.close();
+});
+test('clearing an exact submitted draft after selected-location recovery retires its reselected revision',async()=>{
+ const h=harness({create:true,profileDefault:profileSelection,failPublish:true});try{
+  await h.flush();await h.change({title:'Selected location draft',category:'vehicle_machinery'});await h.save();assert.equal(h.action.props.view.phase,'unknown');
+  const submitted=JSON.parse(h.storage.get(h.key)).editorBinding;await h.revise();assert.equal(h.action.props.view.phase,'editing');
+  assert.equal(h.fields.props.form.title,'Selected location draft');assert.equal(h.locality.props.draft.mode,'editing');
+  assert.deepEqual(JSON.parse(h.storage.get(h.key)).editorBinding,submitted);
+  await h.clear();assert.equal(h.fields.props.form.title,'');assert.equal(h.gallery.props.photos.length,0);assert.equal(h.storage.has(h.key),false);
+  assert.equal(h.locality.props.draft.placeQuery,'Paide');assert.equal(h.requests.filter(r=>r.action==='publish').length,1);
  }finally{h.close();}
 });

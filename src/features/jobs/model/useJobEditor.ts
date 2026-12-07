@@ -18,6 +18,7 @@ export function useJobEditor(scope: string) {
   const permitted = useRef(false), generation = useRef(0);
   const [resource,setResource] = useState<{key: string; identity: IdentitySummary | null; policies: readonly JobPolicy[]; loading: boolean; error: boolean}>({key: "",identity: null,policies: [],loading: true,error: false});
   const [refresh,setRefresh] = useState(0);
+  const view = useSyncExternalStore(bound?.session.subscribe ?? noSubscribe,bound?.session.getSnapshot ?? (() => EMPTY),() => EMPTY);
   useEffect(() => {
     const actor = context.actor, ticket = ++generation.current; permitted.current = false;
     if (!actor) {
@@ -52,19 +53,29 @@ export function useJobEditor(scope: string) {
         // policy read before opening an existing job, so initialization cannot
         // compete with itself for the active identity's locks.
         const pair = {userId: actor.expectedUserId, identityId: actor.expectedIdentityId};
-        const policies = await getJobPolicies(pair, actor.signal);
+        let policies: readonly JobPolicy[];
+        try {policies = await getJobPolicies(pair, actor.signal);}
+        catch (error) {
+          if (!stillCurrent()) return;
+          // A historical publish observation does not require today's policy
+          // read. It enables only the result view and local Next transition.
+          if (session.getSnapshot().phase !== "published") throw error;
+          permitted.current = true; setResource({key,identity,policies: [],loading: false,error: false}); return;
+        }
         if (!stillCurrent()) return;
-        const job = !session.getSnapshot().job && session.getJobId()
+        const job = !session.hasRecovery() && !session.getSnapshot().job && session.getJobId()
           ? await getOwnerJobWithLocation(pair, session.getJobId()!, actor.signal) : null;
         if (!stillCurrent()) return;
         if (job) session.adopt(job.job, job.location);
         permitted.current = true; setResource({key,identity,policies,loading: false,error: false});
+        // One bounded receipt read can restore an unresolved action. A saved
+        // first draft still requires an explicit Continue before publishing.
+        void session.restore();
       } catch {if (stillCurrent()) setResource({key,identity: null,policies: [],loading: false,error: true});}
     })();
     return () => {actor.signal.removeEventListener("abort",abort);};
-  },[context.actor,context.anonymous,scope,refresh]);
+  },[context.actor,context.anonymous,scope,refresh,view.createGeneration]);
   useEffect(() => () => {++generation.current; permitted.current = false; binding.current?.session.retire();},[]);
-  const view = useSyncExternalStore(bound?.session.subscribe ?? noSubscribe,bound?.session.getSnapshot ?? (() => EMPTY),() => EMPTY);
   const actor = context.actor, key = actor ? `${actor.expectedUserId}:${actor.expectedIdentityId}:${scope}` : null;
   const ready = !!actor && context.isCurrent(actor) && resource.key === key && !resource.loading && !resource.error;
   return {context,bound,view,identity: resource.key === key ? resource.identity : null,policies: resource.key === key ? resource.policies : [],

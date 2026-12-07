@@ -1,4 +1,5 @@
 /** Same-browser editable drafts. These records are never publication authority. */
+export type EditableDraftNamespace = "ordinary" | "service-create" | "job-create";
 export type EditableDraftPhoto = Readonly<{id: string; name: string; type: string; lastModified: number; bytes: Blob}>;
 /** Opaque content revisions also distinguish two tabs editing the same base. */
 export type EditableDraftBinding = Readonly<{draftId: string; contentRevision: string}>;
@@ -49,7 +50,7 @@ function bindDraft(value: unknown): EditableDraftData | null {
 type Stored = EditableDraftRecord & Readonly<{key: string; version: 1; byteLength: number}>;
 function bindStored(value: unknown): Stored {
   if (!exact(value, ["key", "version", "revision", "savedAt", "draft", "byteLength"]) || value.version !== 1
-    || typeof value.key !== "string" || !/^ordinary\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/.test(value.key)
+    || typeof value.key !== "string" || !/^(?:ordinary|service-create|job-create)\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/.test(value.key)
     || !uuid(value.revision) || !Number.isSafeInteger(value.savedAt) || Number(value.savedAt) < 0) throw unavailable();
   const draft = bindDraft(value.draft), byteLength = draft?.photos.reduce((sum, photo) => sum + photo.bytes.size, 0) ?? 0;
   if (value.byteLength !== byteLength) throw unavailable();
@@ -61,9 +62,12 @@ function bindStored(value: unknown): Stored {
  * draft (the ABA problem). No other draft is evicted to satisfy these bounds. */
 export function createEditableDraftStore(actor: Readonly<{userId: string; identityId: string}>, options: {
   canAct: () => boolean; factory?: IDBFactory; now?: () => number; uuid?: () => string;
+  namespace?: EditableDraftNamespace;
 }): EditableDraftStore {
   if (!uuid(actor.userId) || !uuid(actor.identityId)) throw unavailable();
-  const key = `ordinary/${actor.userId}/${actor.identityId}`, now = options.now ?? Date.now;
+  const namespace = options.namespace ?? "ordinary";
+  if (!["ordinary", "service-create", "job-create"].includes(namespace)) throw unavailable();
+  const key = `${namespace}/${actor.userId}/${actor.identityId}`, now = options.now ?? Date.now;
   const nextId = options.uuid ?? (() => crypto.randomUUID());
   const check = () => {if (!options.canAct()) throw new Error("context_changed");};
   function transact<T>(mode: IDBTransactionMode,

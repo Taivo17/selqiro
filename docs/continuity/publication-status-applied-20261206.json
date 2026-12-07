@@ -1,0 +1,85 @@
+{
+  "format": "selqiro-publication-status-applied-20261206-v1",
+  "commit": "76e92fdfa3eaa62325e17f7f42628ba05be85eed",
+  "tree_oid": "7b5bb595f200063899322443e74ff0740ac2571b",
+  "source_count": 3028,
+  "report_sha256": "5f1ccb3ffc77aa0d864610eebc01e10de4952eb905aa95e7edf6ea732293af20",
+  "manifest_sha256": "68d0dd884b5ad173ad04146d94f88cdcca9b37be36fee22f5dc8413bb517719e",
+  "offline_acceptance_sha256": "130842066b4ee35472a2ac032d6dc35138f2d5adad9cc25aa636fed0542c00d5",
+  "accepted_inventory_sha256": "d5ff1ac2aca1a63532c72778e5ed5f14542f3556a5e81e0d34bb51a8ee20f321",
+  "database_review_sha256": "243643cfd77cf23ddb84d3f9e11d952b0b53b34186cd6dec9f27f1ff289e30fa",
+  "actual_mac": {
+    "tests": 117,
+    "failed": 0,
+    "skipped": 0,
+    "handoff": "passed",
+    "build": "passed",
+    "push": "verified",
+    "database_apply_count": 1,
+    "database_verify_retry_count": 0,
+    "storage_operations": 0
+  },
+  "database_contract_sha256": "f24620036c4f16a2dcd694b2ec0532e58bb9a18d64fbb469cb7391d674185043",
+  "user_evidence": {
+    "format": "selqiro-publication-status-user-acceptance-20261206-v1",
+    "recorded_date": "2026-12-06",
+    "timezone": "Europe/Tallinn",
+    "commit": "76e92fdfa3eaa62325e17f7f42628ba05be85eed",
+    "evidence": [
+      {
+        "type": "user_supplied_deployment_screenshot",
+        "commit_short": "76e92fd",
+        "title": "Bound publication status reads and preserve confirmed results",
+        "status": "Ready",
+        "environment": "Production",
+        "branch": "main",
+        "independently_queried": false
+      },
+      {
+        "type": "user_statement",
+        "device": "Xiaomi Redmi Note14 Pro",
+        "browser": "Chrome (earlier supplied phone screenshot)",
+        "identity": "Garaaz",
+        "creation_performed_on_phone_only": true,
+        "listing_photo_selection_count": 10,
+        "publication_succeeded": true,
+        "error_displayed": false,
+        "after_appearing_in_my_area_new_listing_opened_clean_form": true
+      },
+      {
+        "type": "user_supplied_public_listings_screenshot",
+        "title": "Test 3 10 pilti",
+        "publisher": "Garaaz",
+        "price_display": "259 €",
+        "location_display": "Paide linn · Eesti"
+      }
+    ],
+    "limits": [
+      "Creation on desktop or identity Milline Vedu was not tested; desktop public screenshot does not imply either.",
+      "No new measured upload duration was supplied.",
+      "Every image of this new gallery was not independently inspected.",
+      "Interrupted draft restoration, service publication and job publication are outside this phone acceptance."
+    ],
+    "followup": "Accept ordinary phone/Garaaz publish-and-open-next-form path. Continue already-authorized service/job alignment without repeating this test.",
+    "local_attachments": [
+      {
+        "name": "Screenshot 2026-12-06 at 22.29.50.webp",
+        "sha256": "5a03912a32641a8d7af869b7cf49f18875fb49ed127d42dfb6074ace6a585a37",
+        "bytes": 121600
+      },
+      {
+        "name": "Screenshot 2026-12-06 at 22.40.11.webp",
+        "sha256": "65ef707b80d4a1c5f4a7821e4ac0a004d33c3dac372216982062417f40867268",
+        "bytes": 143296
+      }
+    ]
+  },
+  "review_execution": {
+    "network": 0,
+    "database": 0,
+    "tests": 0,
+    "build": 0,
+    "installer": 0
+  },
+  "next_step": "Already-authorized service/job alignment in a separate app-only update. No repetition of the accepted database install or ordinary phone test."
+}

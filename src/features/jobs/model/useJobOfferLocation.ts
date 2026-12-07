@@ -6,7 +6,7 @@ import type { JobSession, JobSessionView } from "./jobSession";
 import { restoreJobLocationDraft } from "./jobLocationDraft";
 
 /** This component instance is bound to one account, identity and editor scope. */
-export function useJobOfferLocation(session: JobSession, view: JobSessionView, enabled: boolean) {
+export function useJobOfferLocation(session: JobSession, view: JobSessionView, enabled: boolean, restored?: OfferLocationDraft | null) {
   const [draft, setDraft] = useState<OfferLocationDraft>(newOfferLocationDraft), [defaultError, setDefaultError] = useState(false);
   const [contextError, setContextError] = useState(false);
   const [retryNumber, setRetryNumber] = useState(0);
@@ -19,6 +19,13 @@ export function useJobOfferLocation(session: JobSession, view: JobSessionView, e
     }
     if (contextBlocked.current || initialized.current && completed.current === view.completion) return;
     const first = !initialized.current;
+    if (first && restored && !view.pending && !view.job) {
+      setDraft(restored);
+      if (restored.initialized) {
+        initialized.current = true; completed.current = view.completion; manuallyChosen.current = true;
+        setDefaultError(false); setContextError(false); return;
+      }
+    }
     if (first && session.canPrefillLocation()) {
       const request = new AbortController();
       void readOfferLocationDefault(session.getActor(), "job", request.signal).then(selection => {
@@ -43,7 +50,7 @@ export function useJobOfferLocation(session: JobSession, view: JobSessionView, e
       setDraft(restoreJobLocationDraft(view.location ?? null, view.job?.content, first ? view.pending : null));
       setDefaultError(false); setContextError(false);
     }
-  }, [enabled, session, view.completion, view.job, view.location, view.pending, retryNumber]);
+  }, [enabled, session, view.completion, view.job, view.location, view.pending, retryNumber, restored]);
   const retryDefault = () => {
     if (!enabled || !defaultError || manuallyChosen.current || contextBlocked.current || contextError
       || view.phase !== "editing" || !session.canPrefillLocation()) return;

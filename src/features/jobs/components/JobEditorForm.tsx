@@ -17,42 +17,68 @@ import { offerLocationCommand, offerLocationDirty } from "../../../entities/loca
 import { useJobOfferLocation } from "../model/useJobOfferLocation";
 import { jobFormWithLocation } from "../model/jobLocationDraft";
 import { readOfferCurrencyPreference, rememberOfferCurrency } from "../../../shared/currency/offerCurrencyPreference";
+import { useJobEditableDraft } from "../model/useJobEditableDraft";
 type Props = {session: JobSession;view: JobSessionView;enabled: boolean;policies: readonly JobPolicy[];reloadPolicies: () => void;defaultTask?: boolean};
 export default function JobEditorForm({session,view,enabled,policies,reloadPolicies,defaultTask = false}: Props) {
   const {t} = useV2Translation(jobMessages), categories = useJobCategories();
-  const location = useJobOfferLocation(session, view, enabled);
+  const editableDraft = useJobEditableDraft(session, enabled);
+  const location = useJobOfferLocation(session, view, enabled && editableDraft.ready, editableDraft.initial?.location);
   const [form,setForm] = useState<JobForm>(() => emptyJobForm(defaultTask)), [accepted,setAccepted] = useState(false), [invalid,setInvalid] = useState(false);
+  const [formReady,setFormReady] = useState(false);
   const initialized = useRef(false), completed = useRef(view.completion), initialForm = useRef(emptyJobForm(defaultTask)), signature = JSON.stringify(policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash})));
   useEffect(() => {setAccepted(false);},[signature]);
   useEffect(() => {
-    if (!enabled || initialized.current && completed.current === view.completion) return;
+    if (!enabled || !editableDraft.ready || initialized.current && completed.current === view.completion) return;
     const content = !initialized.current && view.pending?.operation === "save" ? view.pending.input.content : view.job?.content;
+    const restored = !initialized.current && !content && !view.pending ? editableDraft.initial?.form : null;
     // The same fresh-draft guard as location defaults excludes saved and pending work.
-    const currency = !content && !initialized.current && !location.contextError && session.canPrefillLocation()
+    const currency = !content && !restored && !initialized.current && !location.contextError && session.canPrefillLocation()
       ? readOfferCurrencyPreference("job", session.getActor()) : "";
-    const next = content ? jobToForm(content) : {...emptyJobForm(defaultTask), salaryCurrency: currency};
+    const next = content ? jobToForm(content) : restored ?? {...emptyJobForm(defaultTask), salaryCurrency: currency};
     if (!content) initialForm.current = next;
-    setForm(next); initialized.current = true; completed.current = view.completion; setInvalid(false);
-  },[enabled,view.completion,view.job,view.pending,defaultTask,session,location.contextError]);
+    setForm(next); initialized.current = true; completed.current = view.completion; setInvalid(false); setFormReady(true);
+  },[enabled,editableDraft.ready,editableDraft.initial,view.completion,view.job,view.pending,defaultTask,session,location.contextError]);
+  useEffect(() => {
+    if (enabled && formReady && editableDraft.ready && session.canStoreCreateDraft())
+      editableDraft.controller?.update({form, location: location.draft});
+  }, [enabled, formReady, editableDraft.ready, editableDraft.controller, session, form, location.draft, view.phase]);
   let dirty = form.title !== "" || form.description !== "";
   try {const current = jobFormContent(jobFormWithLocation(form, location.draft)); dirty = !view.job || !sameJobValue(current,view.job.content);} catch {dirty = Object.keys(form).some(key => form[key as keyof JobForm] !== (view.job ? jobToForm(view.job.content) : initialForm.current)[key as keyof JobForm]);}
   dirty = dirty || offerLocationDirty(location.draft);
-  useEffect(() => {if (!dirty && !view.pending) return; const warn = (event: BeforeUnloadEvent) => {event.preventDefault(); event.returnValue = "";};
+  const unsaved = view.phase !== "published" && (view.pending !== null || dirty && (!session.isCreate() || editableDraft.status !== "saved"));
+  useEffect(() => {if (!unsaved) return; const warn = (event: BeforeUnloadEvent) => {event.preventDefault(); event.returnValue = "";};
     window.addEventListener("beforeunload",warn); return () => window.removeEventListener("beforeunload",warn);
-  },[dirty,view.pending]);
-  const editable = enabled && !location.contextError && view.phase === "editing", first = !view.job || view.job.status === "draft";
+  },[unsaved]);
+  const editable = enabled && formReady && editableDraft.ready && !location.contextError && view.phase === "editing", first = !view.job || view.job.status === "draft";
   const reload = () => {if (!dirty || window.confirm(t("reloadConfirm"))) void session.reload();};
-  const leave = (event: React.MouseEvent<HTMLAnchorElement>) => {if ((dirty || view.pending) && !window.confirm(t("leaveConfirm"))) event.preventDefault();};
+  const leave = (event: React.MouseEvent<HTMLAnchorElement>) => {if (unsaved && !window.confirm(t("leaveConfirm"))) event.preventDefault();};
   async function submit(event: React.FormEvent) {
     event.preventDefault(); if (!editable || !accepted || categories.loading || categories.error) return;
     try {const content = jobFormContent(jobFormWithLocation(form, location.draft)); setInvalid(false);
-      await session.submit(content,policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash,accepted: true})), offerLocationCommand(location.draft));
+      const binding = session.canStoreCreateDraft() ? editableDraft.controller?.update({form, location: location.draft}) : undefined;
+      if (binding) void editableDraft.controller?.flush();
+      await session.submit(content,policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash,accepted: true})), offerLocationCommand(location.draft), binding);
     } catch {setInvalid(true);}
   }
+  if (view.phase === "published") return <section className={jobPanel}>
+    <h2 className="text-xl font-black">{t("published")}</h2>
+    <p role="status" className="mt-3 text-sm leading-6">{t(view.message ?? "publicationRecorded")}</p>
+    <div className="mt-5 flex flex-wrap gap-3">
+      {view.job ? <Link className={jobSecondary} href={`/v2/job/${view.job.job_id}`}>{t("viewPublic")}</Link> : null}
+      <Link className={jobSecondary} href="/v2/my-area/jobs">{t("myJobs")}</Link>
+      <button type="button" className={jobButton} disabled={!enabled || view.resetting} onClick={() => void session.next(binding => {
+        if (!editableDraft.controller) return Promise.reject(new Error("editable_draft_unavailable"));
+        return editableDraft.controller.retire(binding);
+      })}>{t(view.resetting ? "loading" : "addNextJob")}</button>
+    </div>
+  </section>;
   return <div className="min-w-0 space-y-6">
     <JobActionFeedback session={session} view={view} enabled={enabled && !location.contextError} onReload={reload}/>
     {location.contextError ? <section role="alert" className={jobPanel}><p>{t("locationContextError")}</p>
       <button type="button" className={`${jobSecondary} mt-3`} disabled={!enabled} onClick={reloadPolicies}>{t("locationContextRecheck")}</button></section> : null}
+    {session.isCreate() && !view.pending && !view.job ? <p role="status" className="text-sm text-neutral-600">{t(
+      !editableDraft.ready ? "draftLoading" : editableDraft.status === "saved" ? "draftSaved" : editableDraft.status === "saving" ? "draftSaving"
+        : editableDraft.status === "conflict" ? "draftConflict" : editableDraft.status === "unavailable" ? "draftUnavailable" : "draftLocal")}</p> : null}
     <form onSubmit={event => void submit(event)} className="min-w-0 space-y-6">
       {categories.error ? <div role="alert" className={jobPanel}><p>{t("loadError")}</p><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
       <JobFields form={form} change={(key,value) => {

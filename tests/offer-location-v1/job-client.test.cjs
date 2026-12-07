@@ -86,12 +86,12 @@ function sessionFixture(options={}) {
 test('new save persists V2 location intent before dispatch and publishes with the old separate command',async()=>{
  const f=sessionFixture();assert.equal(f.session.canPrefillLocation(),true);
  await f.session.submit(content,[policy],{action:'select',selection:choice()});
- assert.deepEqual(f.calls.map(x=>x.kind),['write','write','owner']);
+ assert.deepEqual(f.calls.map(x=>x.kind),['write','write']);
  assert.equal(f.calls[0].intent.input.location.selection.location.place_name,'Paide');
  assert.equal(f.calls[0].token,'actor-token');assert.equal(f.calls[1].intent.operation,'publish');
  assert.equal(Object.hasOwn(f.calls[1].intent.input,'location'),false);
  assert.equal(f.session.getSnapshot().location.place_name,'Paide');assert.equal(f.session.getSnapshot().message,'published');
- assert.equal(f.saved(),null);assert.equal(f.session.canPrefillLocation(),false);f.session.retire();
+ assert.equal(f.saved().confirmedPublication.operation,'publish');assert.equal(f.session.canPrefillLocation(),false);f.session.retire();
 });
 test('lost V2 save restores the frozen point, checks receipt without publishing, and retains old publish key',async()=>{
  const f=sessionFixture({write:async()=>{throw new JobError('unknown');}});
@@ -102,7 +102,7 @@ test('lost V2 save restores the frozen point, checks receipt without publishing,
  assert.deepEqual(next.calls.map(x=>x.kind),['receipt']);assert.equal(next.session.getSnapshot().phase,'continue');
  assert.equal(next.session.getSnapshot().pending.requestKey,stored.publishNext.requestKey);
  assert.deepEqual(next.session.getSnapshot().location,point());
- await next.session.retrySame();assert.equal(next.calls[1].intent.operation,'publish');assert.equal(next.saved(),null);next.session.retire();
+ await next.session.retrySame();assert.equal(next.calls[1].intent.operation,'publish');assert.equal(next.saved().confirmedPublication.operation,'publish');next.session.retire();
 });
 test('first-save expired proof retains frozen draft across reload and demands explicit reselection',async()=>{
  const f=sessionFixture({write:async()=>{throw new JobError('selectionExpired');}}),command={action:'select',selection:choice({expires_at:1})};
@@ -118,7 +118,7 @@ test('first-save expired proof retains frozen draft across reload and demands ex
  await resumed.session.check();await resumed.session.retrySame();await resumed.session.submit(content,[policy],command);
  assert.equal(resumed.calls.length,0);
  await resumed.session.submit(content,[policy],{action:'select',selection:choice({proof:'new.confirmed.proof'})});
- assert.equal(resumed.calls[0].intent.input.location.selection.proof,'new.confirmed.proof');assert.equal(resumed.saved(),null);resumed.session.retire();
+ assert.equal(resumed.calls[0].intent.input.location.selection.proof,'new.confirmed.proof');assert.equal(resumed.saved().confirmedPublication.operation,'publish');resumed.session.retire();
 });
 test('existing saved point edits use keep, then authoritative owner envelope supplies its independent point',async()=>{
  const initial=owner({status:'published',published_at:stamp,active_until:'2026-12-30T10:00:00Z'}),f=sessionFixture({initial,initialLocation:point()});

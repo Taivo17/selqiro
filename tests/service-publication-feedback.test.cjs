@@ -2,7 +2,8 @@
 // Actual React DOM server rendering of the recovery controls, with only translation context replaced.
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
-const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const clientRuntime=require('./publication-followup-v1/client-render-runtime.cjs');
+const React=clientRuntime.React,{renderToStaticMarkup}=clientRuntime;
 const root=path.resolve(__dirname,'..');
 function loader(language){
  const cache=new Map();
@@ -13,7 +14,7 @@ function loader(language){
   const module={exports:{}};cache.set(file,module);
   const compiled=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   const local=name=>{
-   if(['react','react/jsx-runtime'].includes(name))return require(name);
+   if(['react','react/jsx-runtime'].includes(name))return name==='react'?clientRuntime.React:clientRuntime.jsxRuntime;
    if(name==='next/link')return {__esModule:true,default:props=>React.createElement('a',props)};
    assert.ok(name.startsWith('.'));const base=path.resolve(path.dirname(file),name);
    return load(fs.existsSync(base+'.ts')?base+'.ts':base+'.tsx');
@@ -101,4 +102,13 @@ for(const language of ['et','en'])test(language+': allocator capacity reasons ar
   assert.match(html,pattern);
   if(message!=='limited')assert.doesNotMatch(html,language==='et'?/Oota veidi/:/Wait a moment/);
  }
+});
+for(const language of ['et','en'])test(language+': bounded status failure has one collapsed finite diagnostic and no raw provider data',()=>{
+ const Actions=loader(language).default,statusReport={format:'selqiro-publication-status-failure-v1',code:'query_canceled',upstreamHttpStatus:500,sqlstate:'57014'};
+ const view={phase:'unknown',message:'statusTimeout',result:null,intent,recovery:{code:'status_timeout',stage:'status',httpStatus:503,statusReport}};
+ const html=renderToStaticMarkup(React.createElement(Actions,{session:{},view,ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
+ assert.match(html,language==='et'?/kontroll võttis liiga kaua/:/took too long/);assert.equal((html.match(/<details\b/g)||[]).length,1);assert.doesNotMatch(html,/<details[^>]*open/);
+ assert.match(html,/query_canceled/);assert.match(html,/57014/);assert.doesNotMatch(html,/Retained input/);
+ const malformed=renderToStaticMarkup(React.createElement(Actions,{session:{},view:{...view,recovery:{...view.recovery,statusReport:{...statusReport,message:'private-token'}}},ready:true,canSubmit:false,publish:true,error:null,onSubmit(){}}));
+ assert.doesNotMatch(malformed,/private-token|query_canceled/);
 });
