@@ -59,6 +59,9 @@ function formHarness({saved=storage(),identity=actor,initial=null,work=null,enab
   'src/features/jobs/components/JobActivityActions.tsx':{default:Nothing},
   'src/features/jobs/model/useJobCategories.ts':{useJobCategories:()=>categories},
   'src/features/jobs/model/useJobOfferLocation.ts':{useJobOfferLocation:()=>location},
+  // This suite isolates currency preference after draft hydration. Real draft
+  // loading/persistence is exercised by job-create-alignment-ui and job-publication-alignment.
+  'src/features/jobs/model/useJobEditableDraft.ts':{useJobEditableDraft:()=>({controller:null,ready:true,initial:null,status:'ready'})},
   'src/shared/location/OfferLocationFields.tsx':{default:Nothing},
   'src/shared/i18n/V2LanguageProvider.tsx':{useV2Translation:()=>({t:key=>key})},
  };

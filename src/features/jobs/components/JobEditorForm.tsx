@@ -14,7 +14,7 @@ import JobLoadDetails from "./JobLoadDetails";
 import JobActivityActions from "./JobActivityActions";
 import { jobButton,jobPanel,jobSecondary } from "./jobStyles";
 import OfferLocationFields from "../../../shared/location/OfferLocationFields";
-import { offerLocationCommand, offerLocationDirty } from "../../../entities/location/model/offerLocation";
+import { changeOfferLocationPlace, offerLocationCommand, offerLocationDirty } from "../../../entities/location/model/offerLocation";
 import { useJobOfferLocation } from "../model/useJobOfferLocation";
 import { jobFormWithLocation } from "../model/jobLocationDraft";
 import { readOfferCurrencyPreference, rememberOfferCurrency } from "../../../shared/currency/offerCurrencyPreference";
@@ -26,6 +26,7 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
   const location = useJobOfferLocation(session, view, enabled && editableDraft.ready, editableDraft.initial?.location);
   const [form,setForm] = useState<JobForm>(() => emptyJobForm(defaultTask)), [accepted,setAccepted] = useState(false), [invalid,setInvalid] = useState(false);
   const [formReady,setFormReady] = useState(false);
+  const locationFields = useRef<HTMLDivElement>(null);
   const initialized = useRef(false), completed = useRef(view.completion), initialForm = useRef(emptyJobForm(defaultTask)), signature = JSON.stringify(policies.map(({documentId,version,contentHash}) => ({documentId,version,contentHash})));
   useEffect(() => {setAccepted(false);},[signature]);
   useEffect(() => {
@@ -51,6 +52,15 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
     window.addEventListener("beforeunload",warn); return () => window.removeEventListener("beforeunload",warn);
   },[unsaved]);
   const editable = enabled && formReady && editableDraft.ready && !location.contextError && view.phase === "editing", first = !view.job || view.job.status === "draft";
+  let reviewLocation = session.needsLocationReselection();
+  try {reviewLocation = session.needsLocationReselection(offerLocationCommand(location.draft));} catch { /* An incomplete place still needs the location control. */ }
+  const showLocation = () => {
+    if (!editable || !session.canEditContent()) return;
+    location.change(changeOfferLocationPlace(location.draft, location.draft.placeQuery));
+    const fields = locationFields.current?.querySelectorAll<HTMLInputElement>('input[role="combobox"]');
+    const target = fields && Array.from(fields).reverse().find(field => !field.disabled);
+    target?.scrollIntoView({block: "center"}); target?.focus({preventScroll: true});
+  };
   const reload = () => {if (!dirty || window.confirm(t("reloadConfirm"))) void session.reload();};
   const leave = (event: React.MouseEvent<HTMLAnchorElement>) => {if (unsaved && !window.confirm(t("leaveConfirm"))) event.preventDefault();};
   async function submit(event: React.FormEvent) {
@@ -74,22 +84,21 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
     </div>
   </section>;
   return <div className="min-w-0 space-y-6">
-    <JobActionFeedback session={session} view={view} enabled={enabled && !location.contextError} onReload={reload}/>
     {location.contextError ? <section role="alert" className={jobPanel}><p>{t("locationContextError")}</p>
       <button type="button" className={`${jobSecondary} mt-3`} disabled={!enabled} onClick={reloadPolicies}>{t("locationContextRecheck")}</button></section> : null}
     {session.isCreate() && !view.pending && !view.job ? <p role="status" className="text-sm text-neutral-600">{t(
       !editableDraft.ready ? "draftLoading" : editableDraft.status === "saved" ? "draftSaved" : editableDraft.status === "saving" ? "draftSaving"
         : editableDraft.status === "conflict" ? "draftConflict" : editableDraft.status === "unavailable" ? "draftUnavailable" : "draftLocal")}</p> : null}
-    <form onSubmit={event => void submit(event)} className="min-w-0 space-y-6">
+    <form onSubmit={event => void submit(event)} onInvalidCapture={() => setInvalid(true)} className="min-w-0 space-y-6">
       {categories.error ? <div role="alert" className={jobPanel}><p>{t("categoriesLoadError")}</p><JobLoadDetails detail={categories.detail}/><button type="button" className={`${jobSecondary} mt-4`} onClick={categories.reload}>{t("retry")}</button></div> : null}
       <JobFields form={form} change={(key,value) => {
         if (!editable || categories.loading || categories.error || !session.canEditContent()) return;
         setForm(previous => changeJobFormField(previous,key,value)); setInvalid(false);
         if (key === "salaryCurrency" && session.canRememberCurrency()) rememberOfferCurrency("job", session.getActor(), value);
       }} categories={categories.items} disabled={!editable || categories.loading || categories.error}
-        locationFields={<><OfferLocationFields kind="job" actor={session.getActor()} draft={location.draft} disabled={!editable} invalid={invalid} onChange={next => {location.change(next); setInvalid(false);}}/>
+        locationFields={<div ref={locationFields}><OfferLocationFields kind="job" actor={session.getActor()} draft={location.draft} disabled={!editable} invalid={invalid || reviewLocation} onChange={next => {location.change(next); setInvalid(false);}}/>
           {location.defaultError ? <div className="mt-3 text-sm text-neutral-600"><p role="status">{t("locationDefaultError")}</p>
-            <button type="button" disabled={!editable} className={`${jobSecondary} mt-3`} onClick={location.retryDefault}>{t("locationDefaultRetry")}</button></div> : null}</>}/>
+            <button type="button" disabled={!editable} className={`${jobSecondary} mt-3`} onClick={location.retryDefault}>{t("locationDefaultRetry")}</button></div> : null}</div>}/>
       <section className={jobPanel}>
         <h2 className="text-xl font-black">{t("policyHeading")}</h2>
         {policies.map(policy => <details key={`${policy.documentId}:${policy.contentHash}`} className="mt-4 rounded-2xl border border-neutral-200 p-4"><summary className="cursor-pointer font-bold">{policy.title}</summary><div className="mt-3 max-h-72 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-6">{policy.body}</div></details>)}
@@ -97,8 +106,10 @@ export default function JobEditorForm({session,view,enabled,policies,reloadPolic
         {view.message === "policyChanged" ? <button type="button" className={`${jobSecondary} mt-3`} onClick={reloadPolicies}>{t("reload")}</button> : null}
       </section>
       {invalid ? <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{t("invalid")}</p> : null}
+      <JobActionFeedback session={session} view={view} enabled={enabled && !location.contextError} onReload={reload} locationNeedsReview={reviewLocation}/>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className={jobButton} disabled={!editable || !accepted || !policies.length || categories.loading || categories.error || !first && !dirty}>{t(view.phase === "writing" ? "saving" : first ? "publish" : "save")}</button>
+        {view.phase === "editing" && reviewLocation ? <button type="button" className={jobButton} disabled={!editable} onClick={showLocation}>{t("selectLocationAgain")}</button>
+          : ["editing", "writing"].includes(view.phase) ? <button type="submit" className={jobButton} disabled={!editable || !accepted || !policies.length || categories.loading || categories.error || !first && !dirty}>{t(view.phase === "writing" ? "saving" : first ? "publish" : "save")}</button> : null}
         <Link href="/v2/my-area/jobs" className={jobSecondary} onClick={leave}>{t("myJobs")}</Link>
         {view.job && view.job.status !== "draft" ? <Link className={jobSecondary} href={`/v2/job/${view.job.job_id}`} onClick={leave}>{t("viewPublic")}</Link> : null}
       </div>

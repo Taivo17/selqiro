@@ -113,6 +113,9 @@ test('first-save expired proof retains frozen draft across reload and demands ex
  const stored=f.saved();f.session.retire();
  const resumed=sessionFixture({saved:stored});assert.equal(resumed.session.getSnapshot().phase,'editing');
  assert.equal(resumed.session.canPrefillLocation(),false);
+ assert.equal(resumed.session.needsLocationReselection(),true);assert.equal(resumed.session.needsLocationReselection(command),true);
+ assert.equal(resumed.session.needsLocationReselection({action:'select',selection:choice({proof:'new.confirmed.proof'})}),false);
+ assert.equal(resumed.session.needsLocationReselection({action:'clear'}),false);
  const retained=restoreJobLocationDraft(null,undefined,resumed.session.getSnapshot().pending);
  assert.equal(retained.selection.proof,command.selection.proof);assert.equal(retained.placeQuery,'Paide');
  await resumed.session.check();await resumed.session.retrySame();await resumed.session.submit(content,[policy],command);

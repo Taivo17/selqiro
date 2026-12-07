@@ -1,0 +1,18 @@
+{
+  "format": "selqiro-job-policy-read-receipt-tests-v1",
+  "result": "PASS",
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_ms": 1.765,
+  "production_requests": 0,
+  "source_sha256": {
+    "sql_contract.py": "f6aab2f2cba37d44d0b89cfb8b379f9e910f1d2de5ac02d7c142929fd3990681",
+    "tests/test_sql_contract.py": "8c3c8fbe6ada6d6b16cf66b872ce3ea8d9f03b79e4e57cc5d7d912453a804c8c",
+    "preflight.sql": "fa144cdc564cd5e03c7def5f67f6ee5498e9cfff3419c51e3c1255f5f2814507",
+    "apply.sql": "809908f72c81a8daec13f9c15e115da14c548a752075159a8dd62920cff2a79e",
+    "verify.sql": "3c1201a9893bd9ac6b02fcfb0a5b0411575edee49454542a555f74101708695f"
+  },
+  "stdout_sha256": "e9cf7003caac3743268267c49d6a764924f4e49af25f81361b25eaf9a75b8f4f"
+}

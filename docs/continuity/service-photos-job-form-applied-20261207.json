@@ -1,0 +1,138 @@
+{
+  "accepted_dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+  "accepted_inventory_sha256": "dfbf369009dc3c5ad640d6ad63d9d72bd39fcf9ed0c994c73a862ae9d9c88699",
+  "build": {
+    "artifacts": 27,
+    "routes": 22,
+    "status": "passed",
+    "version": "16.4.6"
+  },
+  "commit": "bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32",
+  "database_apply_count": 0,
+  "dependency_installs": 0,
+  "entry_sha256": "de95d5ed2972683a1116a50fbb137de33330503419827e847db5ae40532e7581",
+  "format": "selqiro-bfbdead-applied-evidence-20261207-v1",
+  "framework_note": "New SQL scope requires a separately reviewed SQL transport and strict new release contract; the sealed app-only updater must not be changed or replayed.",
+  "handoff": "passed",
+  "manifest_sha256": "4b8a25315f51dfbf20fc23c0136785ea05e58b8b9e6c62b16ff679d84b35df24",
+  "matching_post_push_remote_observations": 3,
+  "parent": "cf059d41c3c8dd013f00623074e744f7281f5832",
+  "payload_paths": 25,
+  "push": "verified",
+  "report_bytes": 1115067,
+  "report_name": "selqiro-teenuse-fotod-ja-toovorm-20261207-raport-20261207-153154Z-f41f52fa561d.json",
+  "report_sha256": "e83f681fc14a3ce696a40d3848906da329bdc2190ba65f7d13bc93270a4d4354",
+  "review_execution": {
+    "build": 0,
+    "database_requests": 0,
+    "git_mutations": 0,
+    "immutable_local_git_reads": true,
+    "installer": 0,
+    "production_writes": 0,
+    "tests": 0
+  },
+  "source_count": 3052,
+  "status": "PASS",
+  "storage_operations": 0,
+  "tests": {
+    "cancelled": 0,
+    "fail": 0,
+    "files": 9,
+    "pass": 184,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tree_oid": "5dabbf999f95bd05db02f82526278e0aafd99a98",
+  "user_path": {
+    "controlled_performance_comparison": false,
+    "job_draft_after_refresh": "preserved",
+    "job_form_initial_read": "failed_policies_lock_not_available_500",
+    "job_form_manual_retry": "opened",
+    "job_publish": "not_accepted_location_confirmation_expired_message_visible_in_late_screenshots",
+    "job_server_write_outcome": "expired_location_refusal_visible; no_server_receipt_read_and_no_success_claimed",
+    "service_ten_photos_reported_seconds_after_publish": 90,
+    "job_save_obstacle": "selectionExpired_confirmed_by_user_screenshot"
+  },
+  "vercel": {
+    "branch": "main",
+    "commit_short": "bfbdead",
+    "displayed_duration": "34s",
+    "environment": "Production",
+    "independently_queried": false,
+    "sha256": "55b893d153406b27b2474f7020e2429a6434dc06164afeb239ba3f277998b05b",
+    "source": "Screenshot 2026-12-07 at 17.33.11.webp",
+    "status": "Ready"
+  },
+  "zip_files": 80,
+  "zip_sha256": "03c3fbfd6a966da9182790c75fdd9e84cc7dfd3afb4ac81a51a32f3f9442d0fe",
+  "evidence_limit": "Maci seis vastab tagastatud jooksule; Production on kasutaja kuvatõmmise tõend. Telefoni serveripäringute logisid ega viimase töökuulutuse kviitungit pole loetud.",
+  "source": "User-run sealed updater report, matching immutable Git commit, attached Vercel and phone screenshots, and user observations.",
+  "late_phone_evidence": {
+    "format": "selqiro-phone-location-expiry-confirmed-20261207-v1",
+    "date_context": "2026-12-07 Europe/Tallinn; screenshot clocks 18:42–18:43",
+    "source": "Six user-supplied phone screenshots, read directly; no remote account access.",
+    "base_commit": "bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32",
+    "active_identity": "Garaaz",
+    "visible_message": "Sinu valitud asukoht on alles. Otsi ja vali see enne salvestamist uuesti, sest kohavaliku kinnitus aegus.",
+    "application_message_key": "selectionExpired",
+    "confirmed": [
+      "The form reports an expired location confirmation as the obstacle to saving.",
+      "The selected Paide location is still visibly retained in the form.",
+      "The error is above the long form, away from the still ordinary blue publish button.",
+      "User-entered content and consent remain visible."
+    ],
+    "limits": [
+      "No server receipt, complete request log or production database content was read.",
+      "The screenshots do not prove a successful publication or a new empty form.",
+      "The exact transaction responsible for the separate policy-read lock was not observed.",
+      "This evidence confirms the already tested expiry recovery case; it does not require an application, SQL or runtime change."
+    ],
+    "screenshots": [
+      {
+        "file": "Screenshot_2026-12-07-18-42-54-594_com.android.chrome.webp",
+        "bytes": 47672,
+        "sha256": "00f608008334d8e5a26d787a27256efda2f137a202e437757d23421dcbf7264a",
+        "observation": "Expired location confirmation message above the form; Garaaz publisher."
+      },
+      {
+        "file": "Screenshot_2026-12-07-18-43-02-524_com.android.chrome.webp",
+        "bytes": 41952,
+        "sha256": "c7ae50872b30381334a32049641abc867f6733ebe9def3f165484afd5a44dbe1",
+        "observation": "Retained job purpose, Test töö 2 title, category and Test 2 description."
+      },
+      {
+        "file": "Screenshot_2026-12-07-18-43-19-268_com.android.chrome.webp",
+        "bytes": 28504,
+        "sha256": "f2f37a09f6ea978b9bf3f2129706ff72b570b1ef005e2e6992a6e0479fde1c2f",
+        "observation": "Retained country Eesti and place Paide linn."
+      },
+      {
+        "file": "Screenshot_2026-12-07-18-43-26-328_com.android.chrome.webp",
+        "bytes": 54112,
+        "sha256": "4b884ad468265d704a4776f347dfb09f8860dadf3691efee9627a7dd613bbee6",
+        "observation": "Green selected location Paide linn, Järva maakond, Eesti; mode Kohapeal."
+      },
+      {
+        "file": "Screenshot_2026-12-07-18-43-33-452_com.android.chrome.webp",
+        "bytes": 30664,
+        "sha256": "ad56c39940524912c8c0f473974a3888505d47ae591d24281bfcdc9878eceee5",
+        "observation": "Optional compensation empty; currency and period unspecified."
+      },
+      {
+        "file": "Screenshot_2026-12-07-18-43-44-956_com.android.chrome.webp",
+        "bytes": 38026,
+        "sha256": "0b0b5feb7a03411e15862629ed6c56b7a9bf3ce9ba8a4e00c43a7378feeb6762",
+        "observation": "Policy consent checked and ordinary blue publish button remains."
+      }
+    ],
+    "release_revision": {
+      "package": "selqiro-too-avaldamise-parandus-20261207-r2",
+      "reason": "Late phone evidence confirms the existing tested expiry-recovery case; update continuity and instructions only.",
+      "original_zip_sha256": "407bd1038388e223feb5d662511747986178efc5df8c0639c9034ca812fb58b4",
+      "original_package_preserved": true,
+      "application_sql_runtime_changes": 0,
+      "tests_reused_from_exact_unchanged_sources": true,
+      "new_build_required_for_updated_documentation_source_map": true
+    }
+  }
+}

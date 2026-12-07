@@ -46,6 +46,11 @@ export class JobSession {
   canEditContent = () => this.live && this.options.canAct() && this.view.phase === "editing";
   canRememberCurrency = () => this.canEditContent() && this.options.scope === "new" && !this.view.job;
   canPrefillLocation = () => this.live && this.options.canAct() && this.options.scope === "new" && !this.work && !this.view.job && this.view.phase === "editing";
+  needsLocationReselection(location?: OfferLocationCommand) {
+    const previous = this.work?.intent;
+    return !!this.work?.reselectionRequired && (!location || location.action === "select" && previous?.operation === "save"
+      && previous.input.location?.action === "select" && location.selection.proof === previous.input.location.selection.proof);
+  }
   subscribe = (listener: () => void) => {this.listeners.add(listener); return () => {this.listeners.delete(listener);};};
   getJobId = () => this.work?.jobId ?? this.view.job?.job_id ?? (this.options.scope === "new" ? null : this.options.scope);
   private emit(patch: Partial<JobSessionView>) {if (!this.live) return; this.view = Object.freeze({...this.view, ...patch}); for (const fn of this.listeners) fn();}
@@ -81,11 +86,7 @@ export class JobSession {
   }
   async submit(content: JobContent, policies: readonly ShownJobPolicy[], location?: OfferLocationCommand, editorBinding?: EditableDraftBinding) {
     if (!this.live || !this.options.canAct() || this.view.phase !== "editing" || this.work?.intent && !this.work.reselectionRequired) return;
-    if (this.work?.reselectionRequired) {
-      const previous = this.work.intent;
-      if (!location || location.action === "select" && previous?.operation === "save" && previous.input.location?.action === "select"
-        && location.selection.proof === previous.input.location.selection.proof) {this.emit({message: "selectionExpired"}); return;}
-    }
+    if (this.needsLocationReselection(location)) {this.emit({message: "selectionExpired"}); return;}
     const job = this.view.job, firstPublication = !job || job.status === "draft";
     if (!policies.length) {this.emit({message: "policyChanged"}); return;}
     const intent = this.intent({operation: "save", input: {job_id: job?.job_id ?? this.getJobId(), expected_revision: job?.edit_revision ?? null,

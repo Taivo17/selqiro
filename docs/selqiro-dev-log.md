@@ -1,3 +1,51 @@
+## 07.12.2026 — hilisem telefonitõend kinnitab aegunud kohavaliku; lõplik r2
+
+Garaaz profiili 18:42–18:43 kuvatõmmised näitavad sõnaselget kohavaliku
+kinnituse aegumise teadet. Paide roheline valik, tekst ja nõusolek säilivad;
+tavaline avaldamisnupp on vormi lõpus, teade vormi kohal. See kinnitab juba
+taastatud ja testitud `selectionExpired` kasutusvea. Serverikviitungit ega
+edukat avaldamist kuvatõmmisest ei järeldata.
+
+Lõplik r2 täpsustab seisukirjet ja juhendit: „Vali asukoht uuesti” avab sama
+koha otsingu, kasutaja valib Paide uuesti ning jätkab sama täidetud vormiga.
+Rakenduse, SQL-i ja paigaldaja runtime’i kood ei muutu. Säilivad täpsed läbitud
+72 rakendustesti, 49 PostgreSQL-katset, 12 kviitungikontrolli ja 55 paigaldaja
+kontrolli; neid hilise pildi tõttu ei korrata. Uuendatud dokumentidega täielik
+lähtepuu seotakse ühe uue build’i ja üleandmiskontrolliga. Varasem suletud ZIP
+ja selle tõendid säilivad muutmata. Maci/SQL-i rakendus ning deployment on veel
+ootel; järgmine käsk on HOSTED_PORTAL.md r2 käsk.
+
+---
+
+## 07.12.2026 — bfbdead vastu võetud; töövormi lugemislukk ja avaldamistagasiside
+
+Vastu on võetud teenuse fotode ja töövormi paketi tegelik raport (SHA-256
+`e83f681fc14a3ce696a40d3848906da329bdc2190ba65f7d13bc93270a4d4354`),
+`bfbdead` 3052 failiga Git-puu ning matching Ready / Production. Raport kinnitab
+184/184 testi, handoff’i, build’i ning commit/push’i. SQL-i ega Storage’i
+selles jooksus ei muudetud.
+
+Kasutaja uus telefonikatse Garaaz profiiliga kinnitab töövormi mustandi
+säilimise pärast taaslaadimist. Vormiavamine andis poliitikate lugemisel
+`lock_not_available / 500`; käsitsi kordus avas vormi. Avaldamise nupp tundus
+reageerimatu ja lõpptulemus jäi ebaselgeks. Teenuse kümne pildi avaldamine
+õnnestus umbes 1:30 jooksul pärast Avalda vajutamist; kontrollitud kiiruse
+võrdlust ei väideta.
+
+Ette on valmistatud üks kitsas uus poliitikate lugemise SQL-parandus ja
+avalduse tagasiside paigutus nupu juurde. Kirjutamise kontrollid, olemasolevad
+kviitungid, mustand ja sama katse taastamine säilivad. Täpne uus kontrolli- ning
+paigaldusseis on CURRENT_STATE.json-is ja uue paketi tõendites. Maci/SQL-i
+rakendust, uut commit/push’i ega deployment’i ettevalmistusest ei järeldata.
+
+SQL-i lõplik 49/49 PostgreSQL-katse ja 12/12 kviitungikontroll läbisid.
+Rakenduse lõppkontroll hõlmab 72 testi viiest failist. Vana valuutakatse
+React-fixture kohandati juba laetud mustandi sõltuvuspiiriga; selle kontrollväiteid
+ei eemaldatud. Väljastuse täpsed testid/build ja sõltumatu ülevaatus on seotud
+uue paketi räsidega.
+
+---
+
 <!-- SELQIRO_SERVICE_PHOTOS_JOB_FORM_PREPARED_20261207 -->
 ## 07.12.2026 — cf059d4 vastu võetud; teenuse fotod ja töövormi lugemine
 

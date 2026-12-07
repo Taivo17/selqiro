@@ -1,0 +1,51 @@
+{
+  "format": "selqiro-job-policy-read-lock-20261207-v1",
+  "source_commit": "bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32",
+  "target": "public.get_my_job_policies_v1(uuid,uuid)",
+  "changed_properties": [
+    "body",
+    "volatility"
+  ],
+  "retained_sources": [
+    {
+      "path": "supabase/repairs/20261122_job_owner_read_lock/catalog-pins.json",
+      "sha256": "3f4d52e201b04916bf4548dc77b16243cd3007d670c649c6cb7271bb5a3b0988"
+    },
+    {
+      "path": "supabase/releases/account-job-write-fence-v1/expected-contract.json",
+      "sha256": "195d742cf44245a4a417e8912a59d5dee8e737ac8d48e2fd93ee6ca10c8c6f30"
+    },
+    {
+      "path": "supabase/releases/offer-location-v1/job-baseline-expected.json",
+      "sha256": "360e668342a160fa76528965c5e1b823ca81301d14d477887a98d00142a59fa2"
+    },
+    {
+      "path": "supabase/repairs/20261122_job_owner_read_lock/generator/core.mjs",
+      "sha256": "3b5c6ed4b281d0e6cd50afe659726fb0b1ce62965c0cacce613e0d967ca54c50"
+    },
+    {
+      "path": "supabase/repairs/20261122_job_owner_read_lock/generator/authority.mjs",
+      "sha256": "9fe8ce8480442df3cdf1d4167d1383ed7d88a7a027b86c0a923a5fc231c5bfc4"
+    },
+    {
+      "path": "supabase/repairs/20261122_job_owner_read_lock/01_owner_read.sql",
+      "sha256": "015f4145826670c4cd36b54f3c382c77ccf647672530dcfff61694c1256de50e"
+    },
+    {
+      "path": "supabase/repairs/20261116_jobs_public/02_context.sql",
+      "sha256": "8ee59e7264f1d0c79d6ad167ffdeb6cbfc7893769952c2cb2b377b5ec4d88b12"
+    }
+  ],
+  "files": {
+    "01_policy_read.sql": "a4e2a6a674853151728dfaf26288d5b0bc77a9e6a62e314cf679ab1b5fd7a507",
+    "generator/build.mjs": "d4b4b72ae3cb77ed3ebb8fd657e1f69da6ac88858fbe33343a1554d29db027cc",
+    "catalog-query.sql": "11dc987b9418f9e586440b87d07efcbef18533dea31092ccead8c83298e2a183",
+    "expected-contract.json": "ac3e2cf30e6f98228b1feda34872440e6eae3dac707d4d4872e5c6471934781f",
+    "preflight.sql": "fa144cdc564cd5e03c7def5f67f6ee5498e9cfff3419c51e3c1255f5f2814507",
+    "apply.sql": "809908f72c81a8daec13f9c15e115da14c548a752075159a8dd62920cff2a79e",
+    "verify.sql": "3c1201a9893bd9ac6b02fcfb0a5b0411575edee49454542a555f74101708695f",
+    "sql_contract.py": "f6aab2f2cba37d44d0b89cfb8b379f9e910f1d2de5ac02d7c142929fd3990681",
+    "tests/native.mjs": "96b47af4385b05f9c0d556a85e92dbc4724af7153839dee7ee08e84d9896d126",
+    "tests/test_sql_contract.py": "8c3c8fbe6ada6d6b16cf66b872ce3ea8d9f03b79e4e57cc5d7d912453a804c8c"
+  }
+}

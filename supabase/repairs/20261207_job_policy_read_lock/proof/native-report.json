@@ -1,0 +1,275 @@
+{
+  "format": "selqiro-job-policy-read-native-tests-v1",
+  "production_executed": false,
+  "production_rows_used": false,
+  "tests": [
+    {
+      "name": "old policy envelope matches declared fixture",
+      "passed": true,
+      "duration_ms": 0
+    },
+    {
+      "name": "old refusal: expected account mismatch",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: missing expected identity",
+      "passed": true,
+      "duration_ms": 0
+    },
+    {
+      "name": "old refusal: inactive identity",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: identity owner mismatch",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: hosted disabled",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: hosted actor not allowed",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: business inactive",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: business membership inactive",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: no required policy",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "old refusal: country scoped active policy",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: missing general policy",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "old refusal: expired policy",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: future policy",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "old refusal: wrong locale",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "old policy RPC reproduces 55P03 behind held profile row",
+      "passed": true,
+      "duration_ms": 2003
+    },
+    {
+      "name": "old policy RPC reproduces 55P03 behind policy update",
+      "passed": true,
+      "duration_ms": 2005
+    },
+    {
+      "name": "PostgreSQL fingerprints match exact target pins",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "unmodified production preflight rejects synthetic Storage stub",
+      "passed": true,
+      "duration_ms": 14
+    },
+    {
+      "name": "fixture preflight is read only and recognizes exact old target",
+      "passed": true,
+      "duration_ms": 14
+    },
+    {
+      "name": "unexpected target ACL stops apply before DDL",
+      "passed": true,
+      "duration_ms": 32
+    },
+    {
+      "name": "failed apply rolls back schema change",
+      "passed": true,
+      "duration_ms": 46
+    },
+    {
+      "name": "authority metadata drift during apply is rejected and rolled back",
+      "passed": true,
+      "duration_ms": 43
+    },
+    {
+      "name": "one guarded apply emits one result after COMMIT",
+      "passed": true,
+      "duration_ms": 45
+    },
+    {
+      "name": "independent connection verifies committed after state",
+      "passed": true,
+      "duration_ms": 22
+    },
+    {
+      "name": "repeat apply is refused without any change",
+      "passed": true,
+      "duration_ms": 29
+    },
+    {
+      "name": "new private policy read returns exact old envelope",
+      "passed": true,
+      "duration_ms": 3
+    },
+    {
+      "name": "new business policy read returns same policy with its actor binding",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "policy read runs in READ COMMITTED READ ONLY transaction",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new same refusal: expected account mismatch",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: missing expected identity",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: inactive identity",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new same refusal: identity owner mismatch",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: hosted disabled",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: hosted actor not allowed",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: business inactive",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: business membership inactive",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: no required policy",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new same refusal: country scoped active policy",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new same refusal: missing general policy",
+      "passed": true,
+      "duration_ms": 3
+    },
+    {
+      "name": "new same refusal: expired policy",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new same refusal: future policy",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new same refusal: wrong locale",
+      "passed": true,
+      "duration_ms": 1
+    },
+    {
+      "name": "new policy read does not wait behind held profile row",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "new policy read does not wait behind policy update and sees committed snapshot",
+      "passed": true,
+      "duration_ms": 2
+    },
+    {
+      "name": "original job writes still wait behind held profile row",
+      "passed": true,
+      "duration_ms": 2011
+    },
+    {
+      "name": "policy acceptance still waits behind policy update",
+      "passed": true,
+      "duration_ms": 154
+    },
+    {
+      "name": "single snapshot retains prior authority and policy, next statement sees revocation",
+      "passed": true,
+      "duration_ms": 18
+    },
+    {
+      "name": "policy read creates no jobs, receipts or policy acceptances",
+      "passed": true,
+      "duration_ms": 1
+    }
+  ],
+  "postgres": "postgres (PostgreSQL) 17.6",
+  "fixture": {
+    "source": "supabase/releases/account-job-write-fence-v1/tests/fixture.sql",
+    "sha256": "b9385b7bcc6976cbc6f0e52d8d51497898c69f58ae526071537611c5c89175cc",
+    "substitutions": [
+      "Synthetic auth.uid JWT GUC reader",
+      "Synthetic Storage readiness predicate returns true",
+      "Minimal synthetic authority/identity/policy relations",
+      "Guard native install tests adapt ONLY expected base to actual fixture metadata; exact target body/ACL before/after pins stay unchanged"
+    ],
+    "unmodified_production_preflight_rejects_fixture": true
+  },
+  "result": "PASS",
+  "passed": 49,
+  "failed": 0,
+  "cluster_stopped": true,
+  "finished_at_utc": "2026-12-07T16:42:45.817Z",
+  "sql_sha256": {
+    "01_policy_read.sql": "a4e2a6a674853151728dfaf26288d5b0bc77a9e6a62e314cf679ab1b5fd7a507",
+    "preflight.sql": "fa144cdc564cd5e03c7def5f67f6ee5498e9cfff3419c51e3c1255f5f2814507",
+    "apply.sql": "809908f72c81a8daec13f9c15e115da14c548a752075159a8dd62920cff2a79e",
+    "verify.sql": "3c1201a9893bd9ac6b02fcfb0a5b0411575edee49454542a555f74101708695f"
+  }
+}

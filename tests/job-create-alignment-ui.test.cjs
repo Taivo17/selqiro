@@ -51,11 +51,11 @@ function harness(entry,{props,overrides={},storage={}}={}){
   nodes:()=>walk(tree),rerender(next=props){props=next;dirty=true;render();},replay(){for(const c of cells)if(c.effect)c.cleanup?.();for(const c of cells)if(c.effect)c.cleanup=c.effect();dirty=true;},
   close(){for(const c of cells)c.cleanup?.();},storage:memory};
 }
-function formFixture({record=null,readGate=null}={}){
- let current=record,allowed=true,writes=0,defaults=0;const state={phase:'editing',job:null,pending:null,message:null,completion:0};
- const session={getActor:()=>actor,isCreate:()=>true,hasRecovery:()=>!!state.pending,getEditorBinding:()=>undefined,canUseDraft:()=>allowed,
+function formFixture({record=null,readGate=null,session:provided=null}={}){
+ let current=record,allowed=true,writes=0,defaults=0;const state=provided?.getSnapshot()??{phase:'editing',job:null,pending:null,message:null,completion:0};
+ const session=provided??{getActor:()=>actor,isCreate:()=>true,hasRecovery:()=>!!state.pending,getEditorBinding:()=>undefined,canUseDraft:()=>allowed,
   canStoreCreateDraft:()=>allowed&&state.phase==='editing'&&!state.job,canPrefillLocation:()=>allowed&&!state.pending&&!state.job,
-  canEditContent:()=>allowed&&state.phase==='editing',canRememberCurrency:()=>true};
+  canEditContent:()=>allowed&&state.phase==='editing',canRememberCurrency:()=>true,needsLocationReselection:()=>false};
  const store={async read(){if(readGate)await readGate.promise;return current;},async compareAndWrite(revision,draft){
   assert.equal(revision,current?.revision??null);current={revision:'ffffffff-ffff-4fff-8fff-ffffffffffff',savedAt:1,draft};writes++;return current;}};
  const overrides={
@@ -161,4 +161,94 @@ test('load diagnostics remain collapsed and reject unexpected fields',()=>{
  assert.match(html,/<details class=/);assert.doesNotMatch(html,/<details[^>]*\bopen(?:=|\s|>)/);
  assert.match(html,/selqiro-job-load-v1/);assert.match(html,/lock_not_available/);
  assert.equal(renderToStaticMarkup(React.createElement(Details,{detail:{stage:'policies',code:'timeout',secret:'private'}})),'');
+});
+test('job action feedback stays beside the final controls and unresolved work has no inert publish button',async()=>{
+ for(const [phase,message] of [['writing','saving'],['checking','checking'],['uncertain','unknown'],['retryable','notFoundRequest'],['continue','continuePublish'],['blocked','conflict']]){
+  const f=formFixture();await f.h.flush();f.state.phase=phase;f.state.message=message;f.h.rerender();await f.h.flush();
+  const form=f.h.nodes().find(n=>n.type==='form'),children=form.props.children.flat().filter(Boolean);
+  const feedback=children.findIndex(n=>n.type==='job-feedback');
+  assert.ok(feedback>children.findIndex(n=>n.type==='job-fields'));
+  assert.equal(feedback,children.length-2);assert.equal(children[feedback].props.view.message,message);
+  const submit=walk(form).filter(n=>n.type==='button'&&n.props.type==='submit');
+  if(phase==='writing'){assert.equal(submit.length,1);assert.equal(submit[0].props.disabled,true);assert.equal(text(submit[0]),'Saving…');}
+  else assert.equal(submit.length,0);
+  assert.equal(f.fields().props.disabled,true);f.h.close();
+ }
+});
+test('native required-field refusal adds a nearby validation summary without clearing the entered form',async()=>{
+ const f=formFixture();await f.h.flush();f.fields().props.change('title','Keep my title');await f.h.flush();
+ const form=f.h.nodes().find(n=>n.type==='form');assert.equal(form.props.noValidate,undefined);
+ form.props.onInvalidCapture();await f.h.flush();
+ assert.match(text(f.h.tree),/Check the title, description, category, location and pay details/);
+ assert.equal(f.fields().props.form.title,'Keep my title');assert.equal(f.state.pending,null);f.h.close();
+});
+const testSelection={location:{country_code:'EE',country_name:'Eesti',place_name:'Paide',region_name:'Järvamaa',latitude:58.885,longitude:25.558,
+ precision:'locality',source:'geoapify',source_id:'synthetic-paide',source_kind:'city'},proof:'old.proof',expires_at:1};
+function actionFormFixture(firstError){
+ const {JobSession}=dataLoad(F+'model/jobSession.ts'),{JobError}=dataLoad('src/entities/job/model/types.ts');
+ let saved=null,sequence=0,job=null;const calls=[],stamp='2026-12-07T17:00:00Z';
+ const session=new JobSession({actor,scope:'new',canAct:()=>true,signal:()=>new AbortController().signal,
+  uuid:()=>`${String(++sequence).padStart(8,'0')}-aaaa-4aaa-8aaa-aaaaaaaaaaaa`,
+  store:{read:()=>saved,write:value=>{saved=structuredClone(value);},clear:()=>{saved=null;}},
+  client:{async write(intent){calls.push({kind:'write',intent});
+    if(calls.length===1)throw new JobError(firstError);
+    if(intent.operation==='save')job={schema_version:1,content_type:'job',actor_user_id:U,identity_id:I,job_id:J,
+     edit_revision:'1',status:'draft',content:intent.input.content,created_at:stamp,updated_at:stamp,published_at:null,active_until:null,last_confirmed_at:null};
+    else job={...job,status:'published',edit_revision:'2',published_at:stamp,active_until:'2027-01-07T17:00:00Z',last_confirmed_at:stamp};
+    return {schema_version:intent.operation==='save'?2:1,actor_user_id:U,identity_id:I,request_key:intent.requestKey,operation:intent.operation,
+     job,changed:true,...(intent.operation==='save'?{location:intent.input.location.action==='select'?intent.input.location.selection.location:null}:{})};},
+   async receipt(intent){calls.push({kind:'receipt',intent});return {found:false,result:null};},async owner(){throw Error('confirmed publication must not require owner refresh');}}});
+ const f=formFixture({session});const unsubscribe=session.subscribe(()=>f.h.rerender({...f.props,view:session.getSnapshot()}));
+ const Feedback=loader({'src/shared/i18n/V2LanguageProvider.tsx':{useV2Translation:catalog=>({t:key=>catalog.en[key]})}})(F+'components/JobActionFeedback.tsx').default;
+ return {...f,session,calls,get saved(){return saved;},
+  feedback:()=>Feedback(f.h.nodes().find(n=>n.type==='job-feedback').props),
+  location:()=>walk(f.fields().props.locationFields).find(n=>n.type==='offer-location'),
+  async fill(){await f.h.flush();for(const key of ['title','description','category'])f.fields().props.change(key,publicJob().content[key]);await f.h.flush();
+   const check=f.h.nodes().find(n=>n.type==='input'&&n.props.type==='checkbox');check.props.onChange({target:{checked:true}});await f.h.flush();},
+  async submit(){f.h.nodes().find(n=>n.type==='form').props.onSubmit({preventDefault(){}});await f.h.flush();},
+  close(){unsubscribe();f.h.close();session.retire();}};
+}
+test('expired save keeps the form and pending bytes until explicit reselection, then publishes and opens the next empty form',async()=>{
+ const f=actionFormFixture('selectionExpired');await f.fill();
+ f.location().props.onChange(locationModel.selectOfferLocation(f.location().props.draft,testSelection));await f.h.flush();await f.submit();
+ assert.equal(f.session.getSnapshot().phase,'editing');assert.equal(f.calls.length,1);const pending=JSON.stringify(f.saved);
+ assert.equal(f.saved.reselectionRequired,true);assert.match(text(f.feedback()),/confirmation has expired/);
+ const action=f.h.nodes().find(n=>n.type==='button'&&text(n)==='Select the location again');
+ assert.ok(action);assert.equal(action.props.type,'button');assert.equal(action.props.disabled,false);
+ assert.equal(f.h.nodes().some(n=>n.type==='button'&&n.props.type==='submit'),false);
+ const wrap=f.fields().props.locationFields;let scrolled=0,focused=0;
+ wrap.props.ref.current={querySelectorAll:()=>[{disabled:false,scrollIntoView:()=>{throw Error('country should not be focused');}},
+  {disabled:false,scrollIntoView:options=>{assert.equal(options.block,'center');scrolled++;},focus:options=>{assert.equal(options.preventScroll,true);focused++;}}]};
+ action.props.onClick();await f.h.flush();assert.equal(scrolled,1);assert.equal(focused,1);
+ assert.equal(f.location().props.draft.mode,'editing');assert.equal(f.location().props.draft.placeQuery,'Paide');
+ assert.equal(f.location().props.draft.countryCode,'EE');assert.equal(f.location().props.draft.selection,null);
+ assert.equal(JSON.stringify(f.saved),pending);
+ await f.submit();assert.equal(f.calls.length,1);assert.equal(JSON.stringify(f.saved),pending);
+ f.location().props.onChange(locationModel.selectOfferLocation(f.location().props.draft,{...testSelection,proof:'new.proof',expires_at:2000000000}));await f.h.flush();
+ const publish=f.h.nodes().find(n=>n.type==='button'&&n.props.type==='submit');assert.ok(publish);assert.equal(publish.props.disabled,false);
+ assert.doesNotMatch(text(f.feedback()),/confirmation has expired/);assert.equal(JSON.stringify(f.saved),pending);
+ assert.equal(f.fields().props.form.title,publicJob().content.title);await f.submit();
+ assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.saved.confirmedPublication.operation,'publish');
+ assert.deepEqual(f.calls.map(c=>c.intent.operation),['save','save','publish']);assert.notEqual(f.calls[1].intent.requestKey,f.calls[0].intent.requestKey);
+ f.h.nodes().find(n=>n.type==='button'&&text(n)==='Add the next job').props.onClick();await f.h.flush();
+ assert.equal(f.session.getSnapshot().createGeneration,1);assert.equal(f.session.getSnapshot().job,null);assert.equal(f.saved,null);
+ const next=formFixture({session:f.session,record:f.current});await next.h.flush();
+ assert.equal(next.fields().props.form.title,'');assert.equal(next.fields().props.form.description,'');assert.equal(next.fields().props.form.category,'');
+ assert.equal(next.h.nodes().find(n=>n.type==='job-feedback').props.view.message,null);next.h.close();f.close();
+});
+test('unknown save offers nearby recovery, and a user retry uses the exact original request through publication',async()=>{
+ const f=actionFormFixture('unknown');await f.fill();await f.submit();
+ assert.equal(f.session.getSnapshot().phase,'uncertain');const pending=structuredClone(f.saved);
+ assert.equal(f.h.nodes().some(n=>n.type==='button'&&n.props.type==='submit'),false);
+ const check=walk(f.feedback()).find(n=>n.type==='button'&&text(n)==='Check saved result');assert.ok(check);
+ assert.equal(walk(f.feedback()).some(n=>n.type==='button'&&text(n)==='Retry the same action'),false);
+ check.props.onClick();await f.h.flush();assert.equal(f.session.getSnapshot().phase,'retryable');
+ assert.deepEqual(f.calls.map(c=>c.kind),['write','receipt']);assert.deepEqual(f.saved,pending);
+ walk(f.feedback()).find(n=>n.type==='button'&&text(n)==='Retry the same action').props.onClick();await f.h.flush();
+ assert.equal(f.session.getSnapshot().phase,'continue');assert.deepEqual(f.calls[2].intent,pending.intent);
+ assert.equal(f.saved.intent.requestKey,pending.publishNext.requestKey);assert.equal(f.h.nodes().some(n=>n.type==='button'&&n.props.type==='submit'),false);
+ walk(f.feedback()).find(n=>n.type==='button'&&text(n)==='Continue publishing').props.onClick();await f.h.flush();
+ assert.equal(f.session.getSnapshot().phase,'published');assert.equal(f.calls[3].intent.requestKey,pending.publishNext.requestKey);
+ const count=f.calls.length;await f.session.check();await f.session.reload();await f.session.restore();assert.equal(f.calls.length,count);
+ assert.equal(f.saved.confirmedPublication.operation,'publish');f.close();
 });
