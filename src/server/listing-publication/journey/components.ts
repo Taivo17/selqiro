@@ -6,13 +6,13 @@ import { localIntegrationConfig } from "./localIntegration";
 import { publicationRuntimeConfig, isHostedPublicationRuntime, type PublicationRuntimeConfig } from "./integrationRuntime";
 import { createJourneyRequestHandler } from "./createJourneyHandler";
 import { createMultipartPublicationImages, createHostedMultipartPublicationImages,
-  type MultipartSettlementCommand } from "../multipart/multipartPublicationImages";
+  type MultipartSettlementCommand, type MultipartImageOptions } from "../multipart/multipartPublicationImages";
 import { copyWebCommand } from "../web/webImageContract";
 import { createSettleHostedCleanupOne } from "../final/settleHostedSourceOne";
 import type { sanitizeListingImage as Sanitize } from "../images/sanitize.cjs";
 import type { MultipartPublicationImages } from "./journeyTypes";
 
-function nativeMultipartImages(c: PublicationRuntimeConfig) {
+function nativeMultipartImages(c: PublicationRuntimeConfig, options?: MultipartImageOptions) {
   // Run the reviewed native worker as a real isolated child, with its original byte
   // protocol. Do not bundle it into the route or replace native decoding with a mock.
   // Resolve Node's own loader at runtime. A direct createRequire(cwd) call is
@@ -21,14 +21,14 @@ function nativeMultipartImages(c: PublicationRuntimeConfig) {
   const nativeRequire = createNativeRequire(path.join(process.cwd(), "package.json"));
   const {sanitizeListingImage} = nativeRequire("./src/server/listing-publication/images/sanitize.cjs") as {sanitizeListingImage: typeof Sanitize};
   return isHostedPublicationRuntime(c)
-    ? createHostedMultipartPublicationImages(c, sanitizeListingImage)
-    : createMultipartPublicationImages({...c, integrationScope: "disposable-v2"}, sanitizeListingImage);
+    ? createHostedMultipartPublicationImages(c, sanitizeListingImage, fetch, options)
+    : createMultipartPublicationImages({...c, integrationScope: "disposable-v2"}, sanitizeListingImage, fetch, options);
 }
 
 /** Shared native implementation, with no domain publication or deletion authority.
  * Each domain authorizes its immutable attempt before reaching this processor. */
-export function createPublicationImageProcessor(c: PublicationRuntimeConfig): Pick<MultipartPublicationImages, "prepare" | "verify"> {
-  const images = nativeMultipartImages(c);
+export function createPublicationImageProcessor(c: PublicationRuntimeConfig, options?: MultipartImageOptions): Pick<MultipartPublicationImages, "prepare" | "verify"> {
+  const images = nativeMultipartImages(c, options);
   return {
     prepare: (token, input, signal, timing) => images.prepare(token, copyWebCommand(input), signal, timing),
     verify: (token, input, signal, timing) => images.verify(token, copyWebCommand(input), signal, timing),

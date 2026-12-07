@@ -1,0 +1,88 @@
+{
+  "format": "selqiro_atomic_web_finalization_preparation_v1",
+  "recorded_on": "2026-12-07 Europe/Tallinn",
+  "base_commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+  "base_tree": "7280474a4a1a54fea17575b6d25ba0b15e036118",
+  "accepted_mac_report_sha256": "41cc63be0d3bf6c31fa384bd7d90dfefd86445766606cec8738303d50f6bac7d",
+  "status": "locally_prepared_for_guarded_install",
+  "scope": {
+    "application": "Service publication opts into the atomic RPC at trusted server composition; default listing and horse paths remain unchanged.",
+    "database": "One additive SECURITY INVOKER function; the old verified and ready functions retain their exact bodies, ACLs and owners.",
+    "unchanged": [
+      "full authenticated object GET and byte/hash proof",
+      "SOURCE path",
+      "single-PUT recovery",
+      "image order",
+      "native sanitizer",
+      "process gate",
+      "quota and cleanup contracts"
+    ]
+  },
+  "application_sha256": {
+    "src/server/listing-publication/multipart/multipartPublicationImages.ts": "36ad4c701bafc51d74472a3b8dfe6177498f4a7061b090a3ec51cb295e1c9a53",
+    "src/server/listing-publication/journey/components.ts": "95f2db5dc3b1407cb391629562f1eab1ac9b1bb98a7f28b60426376b0f58d076",
+    "src/server/service-publication/components.ts": "0ef5df50e227c7f610045b8f324b7d37ad50d0cefccbc43db3352aad96c14541"
+  },
+  "atomic_sql_sha256": "4d3515e0429328024f11dc861e75d970eea79cdbfa869ae2e8afa4970fb68f97",
+  "proofs": {
+    "application": {
+      "tests": 38,
+      "files": 4,
+      "failed": 0,
+      "skipped": 0,
+      "tests_tap_sha256": "d7ba2cabc2f8d5ddc660f501688adb58e250b6e50c773b0789f538f2be0abf3d",
+      "result_sha256": "4e309be917c17994634424d0fa1e412a33ec690b1146dd9f39a80d6bda485831"
+    },
+    "native_sql": {
+      "passed": 30,
+      "failed": 0,
+      "postgres": "17.6",
+      "path": "supabase/repairs/20261207_atomic_web_finalization/proof/native-report.json",
+      "sha256": "2440be789aa761865d6601999cf3259e0ec948ffaa8ee10dccd488401566bda3",
+      "boundary": "Retained service declaration fixture with synthetic auth, provider metadata and data; all 26 effective transitive dependency bodies and ACLs exact. Hosted guard rejects synthetic auth; installation tests substitute only observed fixture base in memory. Actual HTTP object GET/hash and provider operations are separate app proof."
+    },
+    "sql_receipt_parser": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "path": "supabase/repairs/20261207_atomic_web_finalization/proof/sql-contract-tests.json",
+      "sha256": "5415e3afb13f247f782c1e035a3ddaee673cce7bf56f9530152fab748bb9ebb7"
+    },
+    "build_and_handoff": {
+      "required_before_package_sealing": true,
+      "build_proof_in_package": "proof/validation/build-result.json",
+      "handoff_proof_in_package": "proof/validation/handoff-result.json",
+      "binding": "Final source must equal source before and after the fresh build."
+    },
+    "updater": {
+      "required_before_package_sealing": true,
+      "proof_in_package": "proof/framework-tests-result.json",
+      "boundary": "Offline synthetic tests; the Mac updater is not executed during preparation."
+    }
+  },
+  "database_guard": {
+    "original_preflight_authority_bound_inside_apply": true,
+    "maximum_apply_count": 1,
+    "independent_readback_before_commit_push": true,
+    "unknown_apply": "Readback only; no automatic reapply or legacy fallback."
+  },
+  "performance": {
+    "one_fewer_server_database_rpc_per_successful_photo": true,
+    "actual_duration_gain_proven": false,
+    "timing_boundary": "Legacy web_read included the verified-record RPC; atomic moves that write into web_finalize. Compare total duration and image verification as a whole."
+  },
+  "execution_boundary": {
+    "developer_cloud_or_mac_writes": 0,
+    "new_database_function_hosted_verified": false,
+    "new_commit_push_verified": false,
+    "new_production_verified": false,
+    "last_accepted_production_commit": "cf2f72b"
+  },
+  "next_action": {
+    "command": "python3 -I -B \"$HOME/Downloads/selqiro-pildi-lopukinnitus-20261207/uuenda.py\" --publish",
+    "return": [
+      "Exact current-run Mac JSON report",
+      "Matching new commit Ready / Production screenshot"
+    ]
+  }
+}

@@ -1,0 +1,1339 @@
+{
+  "format": "selqiro-service-timing-accepted-20261207-v1",
+  "status": "ACCEPTED_WITH_MEASURED_PERFORMANCE_FOLLOWUP",
+  "recorded_on": "2026-12-07 Europe/Tallinn",
+  "commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+  "parent": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9",
+  "tree": "7280474a4a1a54fea17575b6d25ba0b15e036118",
+  "report": {
+    "bytes": 1131258,
+    "finished_at_tallinn": "2026-12-07T20:14:41.654000+02:00",
+    "finished_at_utc": "2026-12-07T18:14:41.654+00:00",
+    "path": "/workspace/scratch/24a6fdfdbce6/upload/selqiro-teenuse-avaldamise-ajastus-20261207-raport-20261207-181441Z-a58c68557a37.json",
+    "sha256": "41cc63be0d3bf6c31fa384bd7d90dfefd86445766606cec8738303d50f6bac7d",
+    "started_at_utc": "2026-12-07T18:13:28.010+00:00"
+  },
+  "release": {
+    "all_package_and_zip_bytes_checked": true,
+    "entry_sha256": "1c8d2708b42898f09a2def346fd2078249a12a119e4e2926c888ee079b0de985",
+    "manifest_sha256": "0f029d5c84c82f6342d8ab3625079f0635b05819a96cf486093749c0b3f8c6d0",
+    "name": "selqiro-teenuse-avaldamise-ajastus-20261207",
+    "payload_paths": 32,
+    "runtime_modules": 14,
+    "sql_execution_path": false,
+    "zip_entries": 84,
+    "zip_sha256": "daf4dee4c570f12b69cefba382da31128e97ea301a46aa4cd9fd82188b25f6cd"
+  },
+  "mac": {
+    "target": "/Users/taivo/selqiro",
+    "branch": "main",
+    "stage": "complete",
+    "tests": {
+      "cancelled": 0,
+      "command_stdout_sha256": "3ddbdab7effeeeebf40f660e974152d71fdfe30fb3c8f63dd6039b41ef505374",
+      "fail": 0,
+      "files": 10,
+      "names_equal_exact_sealed_catalog": true,
+      "pass": 185,
+      "single_run": true,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed_and_exact_output_hash_verified",
+    "build": {
+      "artifact_paths_equal_sealed_contract": true,
+      "artifacts": 27,
+      "command_stdout_sha256": "318c5bf3a91c034001b277bb5818f5d26d4c7215004e70b9ca30f1511728a195",
+      "framework": "Next.js",
+      "routes": 22,
+      "seconds": 3.583,
+      "single_run": true,
+      "status": "passed",
+      "version": "16.4.6"
+    },
+    "git": {
+      "added_paths": 18,
+      "base": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9",
+      "commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+      "commit_count": 1,
+      "complete_payload_staged_blob_digests_checked": 32,
+      "complete_source_paths": 3090,
+      "delta_paths": 32,
+      "final_index_command_matches": 9,
+      "final_tree_command_matches": 5,
+      "immutable_git_verified_here": false,
+      "initial_complete_index_hash_verified": true,
+      "initial_index_command_matches": 26,
+      "initial_raw_index_matches_prior_accepted_report": true,
+      "initial_tree_command_matches": 15,
+      "matching_post_push_remote_observations": 3,
+      "matching_pre_push_base_remote_observations": 21,
+      "post_push_complete_source_and_clean_worktree_observed": true,
+      "push": "verified",
+      "push_count": 1,
+      "removed_paths": 0,
+      "reported_committed_index_sha256": "5b10e733371e5df772294cc199f75c62d34ea524a6f8fecd34a90b3e70fadf47",
+      "reported_initial_index_sha256": "8075a3a1cd744b08f0e886ddd06d8804e4a982c59255ffce128d8070e656cca8",
+      "reported_staged_index_sha256": "c17eb59b35ee3e77abefa73bf7bcf9cca134b952c57ae9f6ecc42c9ac6568b90",
+      "single_parent_command_matches": 5,
+      "stage_count": 1,
+      "subject": "Measure service publication phases without private data",
+      "subject_command_matches": 5,
+      "tree": "7280474a4a1a54fea17575b6d25ba0b15e036118"
+    },
+    "evidence_boundary": {
+      "actual_mac_report_hash_bound_not_direct_machine_access": true,
+      "immutable_git": "Full expected source tree is reconstructed here. Parent agent owns the independent immutable Git commit/parent/tree comparison.",
+      "mac_build_artifact_hashes": "Artifact path set and digest shape are checked against the sealed route contract. Mac binaries/build IDs are not expected to equal Linux preparation output, and Mac artifact bytes were not separately uploaded.",
+      "phone_and_desktop": "User success reports are separate evidence reviewed by parent, not inferred from installer.",
+      "raw_mac_test_and_build_stdout_not_in_receipt": "The exact sealed runtime validated durable local logs before passing and publication. The uploaded JSON retains complete-output digests and parsed finite proofs; this review checks their consistency without independently parsing or rerunning the unavailable Mac logs.",
+      "vercel": "The updater correctly records READY_NOT_CHECKED; any matching deployment screenshot is separate evidence."
+    }
+  },
+  "immutable_git": {
+    "format": "selqiro-cf2f72b-immutable-git-review-v1",
+    "result": "PASS",
+    "repository": "Taivo17/selqiro",
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+    "parent": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9",
+    "tree": "7280474a4a1a54fea17575b6d25ba0b15e036118",
+    "subject": "Measure service publication phases without private data",
+    "source_files_verified": 3090,
+    "payload_paths_verified": 32,
+    "complete_inventory_sha256": "ece7d94fcd9c65a8920257523b6dab1929c9308f9caff1ed7dbf7fcde5728ccf",
+    "fetched_exact_commit": true,
+    "actual_commit_available_from_connector": true,
+    "clean_isolated_worktree_before_documentation": true,
+    "changed_paths": [
+      "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+      "docs/architecture/service-publication-timing-20261207.md",
+      "docs/continuity/CURRENT_STATE.json",
+      "docs/continuity/HOSTED_PORTAL.md",
+      "docs/continuity/history/before-job-publication-acceptance-20261207-25b6859/99_V2_HANDOFF_NEXT_CHAT.md",
+      "docs/continuity/history/before-job-publication-acceptance-20261207-25b6859/CURRENT_STATE.json",
+      "docs/continuity/history/before-job-publication-acceptance-20261207-25b6859/HOSTED_PORTAL.md",
+      "docs/continuity/job-publication-accepted-20261207.json",
+      "docs/selqiro-dev-log.md",
+      "src/entities/listing/model/publicationTimingContract.ts",
+      "src/entities/service/api/servicePublicationClient.ts",
+      "src/entities/service/model/servicePublicationOutcomeRecovery.ts",
+      "src/entities/service/model/servicePublicationPhotoCache.ts",
+      "src/entities/service/model/servicePublicationReadback.ts",
+      "src/entities/service/model/servicePublicationSession.ts",
+      "src/entities/service/model/servicePublicationSessionState.ts",
+      "src/entities/service/model/servicePublicationTiming.ts",
+      "src/entities/service/model/servicePublicationTimingEffects.ts",
+      "src/entities/service/model/servicePublicationTimingReport.ts",
+      "src/features/service-editor/components/ServiceEditor.tsx",
+      "src/features/service-editor/components/ServicePublicationActions.tsx",
+      "src/features/service-editor/components/ServicePublicationTimingDetails.tsx",
+      "src/features/service-editor/model/serviceTimingMessages.ts",
+      "src/features/service-editor/model/useServicePublication.ts",
+      "src/server/listing-publication/journey/publicationTiming.ts",
+      "src/server/service-publication/createServicePublicationHandler.ts",
+      "tests/helpers/service-publication-timing-fixture.cjs",
+      "tests/publication-timing.test.cjs",
+      "tests/service-editor-flow.test.cjs",
+      "tests/service-publication-client-timing.test.cjs",
+      "tests/service-publication-feedback.test.cjs",
+      "tests/service-publication-timing.test.cjs"
+    ],
+    "operations": {
+      "remote_writes": 0,
+      "pushes": 0,
+      "new_commits": 0,
+      "database_requests": 0,
+      "storage_requests": 0,
+      "test_runs": 0,
+      "build_runs": 0
+    },
+    "evidence_limit": "Read-only exact Git fetch plus local source checks; Mac receipt, Vercel screenshot and user phone/desktop results are independently recorded evidence."
+  },
+  "database": {
+    "apply_count": 0,
+    "requests": 0,
+    "status": "not_performed"
+  },
+  "deployment": {
+    "file_name": "Screenshot 2026-12-07 at 20.15.46.webp",
+    "sha256": "a49dd06111fa2e80af5a489897ee2a34bcf8f9be644cfece72ba46b532b25eaf",
+    "bytes": 121600,
+    "observed": {
+      "subject": "Measure service publication phases without private data",
+      "commit_short": "cf2f72b",
+      "branch": "main",
+      "status": "Ready",
+      "environment": "Production",
+      "environment_label_color": "blue",
+      "displayed_duration": "25s"
+    },
+    "method": "Direct visual inspection of user-supplied Vercel dashboard screenshot",
+    "scope_limit": "Displayed matching deployment; no independent Vercel API call and no deployment identifier read."
+  },
+  "user_confirmation": {
+    "text": "testisin telefonis ja arvutis, kuulutuste avaldamine õnnestus",
+    "phone_identity": "Garaaz",
+    "desktop_identity": "Taivo Garaaz",
+    "scope": "Successful publications reported by user; timing screenshots specifically show successful ten-photo service actions."
+  },
+  "measured_actions": {
+    "desktop_taivo_garaaz": {
+      "action_displayed": "See salvestamine",
+      "active_identity_as_displayed": "Taivo Garaaz",
+      "byte_totals": null,
+      "byte_totals_reason": "The screenshot UI does not display byte totals; the downloadable application timing JSON was not supplied.",
+      "client": [
+        {
+          "count": 1,
+          "displayed_label_et": "Kohaliku mustandi salvestamine",
+          "displayed_maximum": "0 s",
+          "displayed_total": "0 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.0,
+          "measured_count": 1,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "draft_store",
+          "total_seconds": 0.0
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide ettevalmistuse lõpetamine",
+          "displayed_maximum": "0,013 s",
+          "displayed_total": "0,0637 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.013,
+          "measured_count": 10,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "preparation",
+          "total_seconds": 0.0637
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Piltide räsimine",
+          "displayed_maximum": "0,0112 s",
+          "displayed_total": "0,0617 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.0112,
+          "measured_count": 20,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "hash",
+          "total_seconds": 0.0617
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Taastepiltide salvestamine",
+          "displayed_maximum": "0,0086 s",
+          "displayed_total": "0,0086 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.0086,
+          "measured_count": 1,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "photo_cache_write",
+          "total_seconds": 0.0086
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Seansi kontroll",
+          "displayed_maximum": "0,0074 s",
+          "displayed_total": "0,0787 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.0074,
+          "measured_count": 22,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "auth",
+          "total_seconds": 0.0787
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Avaldamise ettevalmistus",
+          "displayed_maximum": "5,5195 s",
+          "displayed_total": "5,5195 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 5.5195,
+          "measured_count": 1,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "prepare",
+          "total_seconds": 5.5195
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide üleslaadimise ettevalmistus",
+          "displayed_maximum": "3,9942 s",
+          "displayed_total": "12,2081 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 3.9942,
+          "measured_count": 10,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "image_prepare",
+          "total_seconds": 12.2081
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide saatmine",
+          "displayed_maximum": "1,6744 s",
+          "displayed_total": "6,7908 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 1.6744,
+          "measured_count": 10,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "upload",
+          "total_seconds": 6.7908
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide kinnitamine",
+          "displayed_maximum": "6,1425 s",
+          "displayed_total": "36,8788 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 6.1425,
+          "measured_count": 10,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "image_verify",
+          "total_seconds": 36.8788
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Lõplik salvestamispäring",
+          "displayed_maximum": "0,7456 s",
+          "displayed_total": "0,7456 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.7456,
+          "measured_count": 1,
+          "source_images": [
+            "D1"
+          ],
+          "stage": "publish",
+          "total_seconds": 0.7456
+        }
+      ],
+      "counts_note": "Upload dispatch is counted at send start; final confirmation is evidenced separately by the displayed confirmed result.",
+      "device": "desktop browser",
+      "displayed_elapsed": "62,2494 s",
+      "elapsed_seconds": 62.2494,
+      "identity_source_images": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "prepared_photos_current_action": 10,
+      "requests_counted_for_server_timing": 22,
+      "result_displayed": "Salvestamine kinnitatud",
+      "server": [
+        {
+          "count": 22,
+          "displayed_label_et": "Ligipääsu kontroll",
+          "displayed_maximum": "0,4619 s",
+          "displayed_total": "3,645 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.4619,
+          "measured_count": 22,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "gate",
+          "total_seconds": 3.645
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Pildi ligipääsu kontroll",
+          "displayed_maximum": "0,098 s",
+          "displayed_total": "0,864 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.098,
+          "measured_count": 20,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "image_auth",
+          "total_seconds": 0.864
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Algpildi üleslaadimise avamine",
+          "displayed_maximum": "3,0058 s",
+          "displayed_total": "9,0415 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 3.0058,
+          "measured_count": 20,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "source_session",
+          "total_seconds": 9.0415
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Algpildi üleslaadimise lõpetamine",
+          "displayed_maximum": "0,6196 s",
+          "displayed_total": "3,4321 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.6196,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "source_finalize",
+          "total_seconds": 3.4321
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Algpildi baitide lugemine",
+          "displayed_maximum": "0,7728 s",
+          "displayed_total": "3,9104 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.7728,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "source_read",
+          "total_seconds": 3.9104
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide töötlemine",
+          "displayed_maximum": "1,0805 s",
+          "displayed_total": "8,046 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 1.0805,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "sanitize",
+          "total_seconds": 8.046
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud pildi üleslaadimise avamine",
+          "displayed_maximum": "0,9323 s",
+          "displayed_total": "4,4515 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.9323,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "web_session",
+          "total_seconds": 4.4515
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud piltide kirjutamine",
+          "displayed_maximum": "0,2601 s",
+          "displayed_total": "1,4139 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.2601,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "web_write",
+          "total_seconds": 1.4139
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud pildi üleslaadimise lõpetamine",
+          "displayed_maximum": "1,2418 s",
+          "displayed_total": "5,5649 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 1.2418,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "web_finalize",
+          "total_seconds": 5.5649
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud baitide kontroll",
+          "displayed_maximum": "0,6102 s",
+          "displayed_total": "3,6881 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.6102,
+          "measured_count": 10,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "web_read",
+          "total_seconds": 3.6881
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Omaniku ja pildiseose kontroll",
+          "displayed_maximum": "4,4567 s",
+          "displayed_total": "6,4995 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 4.4567,
+          "measured_count": 22,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "owner_rpc",
+          "total_seconds": 6.4995
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Asukoha ettevalmistus",
+          "displayed_maximum": "0,3884 s",
+          "displayed_total": "0,3884 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 0.3884,
+          "measured_count": 1,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "location_prepare",
+          "total_seconds": 0.3884
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Serveri päringute töötlemine",
+          "displayed_maximum": "5,7549 s",
+          "displayed_total": "51,004 s",
+          "maximum_observation": "fully legible",
+          "maximum_seconds": 5.7549,
+          "measured_count": 22,
+          "source_images": [
+            "D2"
+          ],
+          "stage": "total",
+          "total_seconds": 51.004
+        }
+      ],
+      "server_timed_requests": 22,
+      "upload_dispatches_current_action": 10
+    },
+    "phone_garaaz": {
+      "action_displayed": "See salvestamine",
+      "active_identity_as_displayed": "Garaaz",
+      "byte_totals": null,
+      "byte_totals_reason": "The screenshot UI does not display byte totals; the downloadable application timing JSON was not supplied.",
+      "client": [
+        {
+          "count": 1,
+          "displayed_label_et": "Kohaliku mustandi salvestamine",
+          "displayed_maximum": null,
+          "displayed_total": "0 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 1,
+          "source_images": [
+            "P1",
+            "P2"
+          ],
+          "stage": "draft_store",
+          "total_seconds": 0.0
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide ettevalmistuse lõpetamine",
+          "displayed_maximum": null,
+          "displayed_total": "25,6709 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "preparation",
+          "total_seconds": 25.6709
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Piltide räsimine",
+          "displayed_maximum": null,
+          "displayed_total": "1,3192 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 20,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "hash",
+          "total_seconds": 1.3192
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Taastepiltide salvestamine",
+          "displayed_maximum": null,
+          "displayed_total": "0,0641 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 1,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "photo_cache_write",
+          "total_seconds": 0.0641
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Seansi kontroll",
+          "displayed_maximum": null,
+          "displayed_total": "0,3775 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 22,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "auth",
+          "total_seconds": 0.3775
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Avaldamise ettevalmistus",
+          "displayed_maximum": null,
+          "displayed_total": "2,9819 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 1,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "prepare",
+          "total_seconds": 2.9819
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide üleslaadimise ettevalmistus",
+          "displayed_maximum": null,
+          "displayed_total": "8,8532 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "image_prepare",
+          "total_seconds": 8.8532
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide saatmine",
+          "displayed_maximum": null,
+          "displayed_total": "10,1765 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "upload",
+          "total_seconds": 10.1765
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide kinnitamine",
+          "displayed_maximum": null,
+          "displayed_total": "32,9552 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P2"
+          ],
+          "stage": "image_verify",
+          "total_seconds": 32.9552
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Lõplik salvestamispäring",
+          "displayed_maximum": null,
+          "displayed_total": "0,797 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 1,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "publish",
+          "total_seconds": 0.797
+        }
+      ],
+      "counts_note": "Upload dispatch is counted at send start; final confirmation is evidenced separately by the displayed confirmed result.",
+      "device": "phone Android Chrome",
+      "displayed_elapsed": "81,6541 s",
+      "elapsed_seconds": 81.6541,
+      "identity_source_images": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "prepared_photos_current_action": 10,
+      "requests_counted_for_server_timing": 22,
+      "result_displayed": "Salvestamine kinnitatud",
+      "server": [
+        {
+          "count": 22,
+          "displayed_label_et": "Ligipääsu kontroll",
+          "displayed_maximum": null,
+          "displayed_total": "3,1559 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 22,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "gate",
+          "total_seconds": 3.1559
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Pildi ligipääsu kontroll",
+          "displayed_maximum": null,
+          "displayed_total": "0,9571 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 20,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "image_auth",
+          "total_seconds": 0.9571
+        },
+        {
+          "count": 20,
+          "displayed_label_et": "Algpildi üleslaadimise avamine",
+          "displayed_maximum": null,
+          "displayed_total": "6,003 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 20,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "source_session",
+          "total_seconds": 6.003
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Algpildi üleslaadimise lõpetamine",
+          "displayed_maximum": null,
+          "displayed_total": "3,7187 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "source_finalize",
+          "total_seconds": 3.7187
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Algpildi baitide lugemine",
+          "displayed_maximum": null,
+          "displayed_total": "2,6714 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P3"
+          ],
+          "stage": "source_read",
+          "total_seconds": 2.6714
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Piltide töötlemine",
+          "displayed_maximum": null,
+          "displayed_total": "6,9469 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "sanitize",
+          "total_seconds": 6.9469
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud pildi üleslaadimise avamine",
+          "displayed_maximum": null,
+          "displayed_total": "3,9224 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "web_session",
+          "total_seconds": 3.9224
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud piltide kirjutamine",
+          "displayed_maximum": null,
+          "displayed_total": "1,2966 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "web_write",
+          "total_seconds": 1.2966
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud pildi üleslaadimise lõpetamine",
+          "displayed_maximum": null,
+          "displayed_total": "4,8415 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "web_finalize",
+          "total_seconds": 4.8415
+        },
+        {
+          "count": 10,
+          "displayed_label_et": "Töödeldud baitide kontroll",
+          "displayed_maximum": null,
+          "displayed_total": "3,3207 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 10,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "web_read",
+          "total_seconds": 3.3207
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Omaniku ja pildiseose kontroll",
+          "displayed_maximum": null,
+          "displayed_total": "3,3926 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 22,
+          "source_images": [
+            "P4"
+          ],
+          "stage": "owner_rpc",
+          "total_seconds": 3.3926
+        },
+        {
+          "count": 1,
+          "displayed_label_et": "Asukoha ettevalmistus",
+          "displayed_maximum": null,
+          "displayed_total": "0,5842 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 1,
+          "source_images": [
+            "P4",
+            "P5"
+          ],
+          "stage": "location_prepare",
+          "total_seconds": 0.5842
+        },
+        {
+          "count": 22,
+          "displayed_label_et": "Serveri päringute töötlemine",
+          "displayed_maximum": null,
+          "displayed_total": "40,8605 s",
+          "maximum_observation": "horizontally clipped; exact value unavailable",
+          "maximum_seconds": null,
+          "measured_count": 22,
+          "source_images": [
+            "P5"
+          ],
+          "stage": "total",
+          "total_seconds": 40.8605
+        }
+      ],
+      "server_timed_requests": 22,
+      "upload_dispatches_current_action": 10
+    }
+  },
+  "analysis": {
+    "desktop_taivo_garaaz": {
+      "assigned_fraction_percent": 99.9449,
+      "image_transfer_and_confirmation_seconds": 55.8777,
+      "image_transfer_and_confirmation_share_percent": 89.7642,
+      "image_verification_average_seconds_per_image": 3.68788,
+      "portal_request_elapsed_sum_seconds": 55.352,
+      "portal_request_minus_server_total_seconds": 4.348,
+      "preparation_including_nested_hash_seconds": 0.0637,
+      "preparation_minus_nested_hash_seconds": 0.002,
+      "preparation_remainder_note": "This difference includes waiting for the local preparation queue and bookkeeping. It is not a direct CPU-encoding measurement.",
+      "residual_note": "The portal/server residual includes client authentication, dispatch/response and transport overhead; it is not an isolated network-latency measurement.",
+      "sequential_client_stage_sum_seconds": 62.2151,
+      "sequential_client_stages": [
+        "draft_store",
+        "preparation",
+        "photo_cache_write",
+        "prepare",
+        "image_prepare",
+        "upload",
+        "image_verify",
+        "publish"
+      ],
+      "server_request_total_sum_seconds": 51.004,
+      "server_timed_request_count_accounting": {
+        "image_prepare": 10,
+        "image_verify": 10,
+        "prepare": 1,
+        "publish": 1,
+        "sum": 22
+      },
+      "stage_share_of_action_percent": {
+        "draft_store": 0.0,
+        "image_prepare": 19.6116,
+        "image_verify": 59.2436,
+        "photo_cache_write": 0.0138,
+        "preparation": 0.1023,
+        "prepare": 8.8668,
+        "publish": 1.1978,
+        "upload": 10.909
+      },
+      "storage_put_dispatch_count_separate_from_server_timing": 10,
+      "unassigned_action_time_seconds": 0.0343
+    },
+    "phone_garaaz": {
+      "assigned_fraction_percent": 99.8098,
+      "image_transfer_and_confirmation_seconds": 51.9849,
+      "image_transfer_and_confirmation_share_percent": 63.6648,
+      "image_verification_average_seconds_per_image": 3.29552,
+      "portal_request_elapsed_sum_seconds": 45.5873,
+      "portal_request_minus_server_total_seconds": 4.7268,
+      "preparation_including_nested_hash_seconds": 25.6709,
+      "preparation_minus_nested_hash_seconds": 24.3517,
+      "preparation_remainder_note": "This difference includes waiting for the local preparation queue and bookkeeping. It is not a direct CPU-encoding measurement.",
+      "residual_note": "The portal/server residual includes client authentication, dispatch/response and transport overhead; it is not an isolated network-latency measurement.",
+      "sequential_client_stage_sum_seconds": 81.4988,
+      "sequential_client_stages": [
+        "draft_store",
+        "preparation",
+        "photo_cache_write",
+        "prepare",
+        "image_prepare",
+        "upload",
+        "image_verify",
+        "publish"
+      ],
+      "server_request_total_sum_seconds": 40.8605,
+      "server_timed_request_count_accounting": {
+        "image_prepare": 10,
+        "image_verify": 10,
+        "prepare": 1,
+        "publish": 1,
+        "sum": 22
+      },
+      "stage_share_of_action_percent": {
+        "draft_store": 0.0,
+        "image_prepare": 10.8423,
+        "image_verify": 40.3595,
+        "photo_cache_write": 0.0785,
+        "preparation": 31.4386,
+        "prepare": 3.6519,
+        "publish": 0.9761,
+        "upload": 12.4629
+      },
+      "storage_put_dispatch_count_separate_from_server_timing": 10,
+      "unassigned_action_time_seconds": 0.1553
+    }
+  },
+  "public_results": {
+    "active_identity": "Taivo Garaaz",
+    "limit": "These are visible public cards, not an identifier-level binding between either timing sample and a specific service or ten gallery images.",
+    "source_image": "D3",
+    "visible_cards": [
+      {
+        "location": "Türi linn · Eesti",
+        "owner": "Taivo Garaaz",
+        "title": "Test teenus lisamise aeg"
+      },
+      {
+        "location": "Paide linn · Eesti",
+        "owner": "Garaaz",
+        "title": "Lisamise ajatest"
+      },
+      {
+        "location": "Paide linn · Eesti",
+        "owner": "Garaaz",
+        "title": "Test teenus aeg"
+      }
+    ],
+    "visible_total_services": 22
+  },
+  "screenshot_sources": {
+    "D1": {
+      "bytes": 61426,
+      "file_name": "Screenshot 2026-12-07 at 20.35.19.webp",
+      "height_px": 1194,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot 2026-12-07 at 20.35.19.webp",
+      "sha256": "967f431d3a9d4579a92fc7369488716a7b486f29d6b911a901c655c44932cf2b",
+      "width_px": 2047
+    },
+    "D2": {
+      "bytes": 67898,
+      "file_name": "Screenshot 2026-12-07 at 20.35.33.webp",
+      "height_px": 1192,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot 2026-12-07 at 20.35.33.webp",
+      "sha256": "ac71805d99be14f8d76cc43a51450b790d747797cb366f83db4e2d229ee488cb",
+      "width_px": 2047
+    },
+    "D3": {
+      "bytes": 125346,
+      "file_name": "Screenshot 2026-12-07 at 20.36.30.webp",
+      "height_px": 1192,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot 2026-12-07 at 20.36.30.webp",
+      "sha256": "51753fe0b4e0e25dd816d4228eefa95e689453bde2406d58610569ffbe19b06e",
+      "width_px": 2047
+    },
+    "P1": {
+      "bytes": 59654,
+      "file_name": "Screenshot_2026-12-07-20-21-39-853_com.android.chrome.webp",
+      "height_px": 2048,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot_2026-12-07-20-21-39-853_com.android.chrome.webp",
+      "sha256": "c66dfb3c432e2f23cf41efd95c5ede3972a3f7dad95d1d433dd03165ab07a5d2",
+      "width_px": 921
+    },
+    "P2": {
+      "bytes": 45724,
+      "file_name": "Screenshot_2026-12-07-20-21-50-087_com.android.chrome.webp",
+      "height_px": 2048,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot_2026-12-07-20-21-50-087_com.android.chrome.webp",
+      "sha256": "41408251ad9abf9f50f24ef5363e0e239ed8d891a98723cbfdddd0d92f9b221c",
+      "width_px": 921
+    },
+    "P3": {
+      "bytes": 43984,
+      "file_name": "Screenshot_2026-12-07-20-22-01-637_com.android.chrome.webp",
+      "height_px": 2048,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot_2026-12-07-20-22-01-637_com.android.chrome.webp",
+      "sha256": "1432bf0bd261a29784904554cb6e06fd80dfd4313477588cea325888483ee291",
+      "width_px": 921
+    },
+    "P4": {
+      "bytes": 45726,
+      "file_name": "Screenshot_2026-12-07-20-22-11-652_com.android.chrome.webp",
+      "height_px": 2048,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot_2026-12-07-20-22-11-652_com.android.chrome.webp",
+      "sha256": "4bf9ff0e280c795aeabf613717bbe9ca3ecda906412da8e30cb451ffa361f001",
+      "width_px": 921
+    },
+    "P5": {
+      "bytes": 65522,
+      "file_name": "Screenshot_2026-12-07-20-22-26-370_com.android.chrome.webp",
+      "height_px": 2048,
+      "method": "direct visual inspection of original image; no OCR or image modification",
+      "path": "/workspace/scratch/24a6fdfdbce6/upload/Screenshot_2026-12-07-20-22-26-370_com.android.chrome.webp",
+      "sha256": "a8c6d94cb52aa744f7ca8a337c9ba6a716fa73df3d91fee04363428466ba1e65",
+      "width_px": 921
+    }
+  },
+  "measurement_limits": [
+    "Phone maximum-duration column is clipped horizontally in all five images. Exact maxima remain null; partial prefixes were not guessed.",
+    "No application timing JSON was supplied, so byte totals, exact structured report fields and private identifier-free source binding cannot be verified from an uploaded report.",
+    "The screenshots do not prove that the two devices used identical photos, byte sizes, warm-up wait, network path, cache state or server conditions.",
+    "There is one visible timed action per device. No controlled before/after speed improvement or statistically representative latency is established.",
+    "No image sizes, throughput estimate, per-image ordering, full latency distribution or exact CPU-versus-wait split can be recovered from aggregate screenshot values.",
+    "The UI-displayed zero seconds for draft flush is the recorded rounded observation, not proof that no local draft work ever occurred.",
+    "The public results screenshot confirms visible cards, not the complete ten-image gallery or successful next-empty-form behavior.",
+    "This review does not itself verify the active deployment commit; root separately audits the installer report, Git commit and deployment screenshot."
+  ],
+  "source_review": {
+    "format": "selqiro-next-optimization-source-review-v1",
+    "reviewer": "job_publish_investigation",
+    "accepted_application_commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+    "review_mode": "Read-only source review plus this review record; no source edits, tests, production reads/writes, SQL or deployment.",
+    "observed_timing_source": "Parent-transcribed user timing screenshots; no assumption of identical photos/device/network or controlled benchmark.",
+    "observations_seconds": {
+      "phone": {
+        "total": 81.6541,
+        "preparation": 25.6709,
+        "nested_hash": 1.3192,
+        "image_verify": 32.9552,
+        "server_total": 40.8605,
+        "source_session": 6.003,
+        "source_finalize": 3.7187,
+        "source_read": 2.6714,
+        "sanitize": 6.9469,
+        "web_session": 3.9224,
+        "web_write": 1.2966,
+        "web_finalize": 4.8415,
+        "web_read": 3.3207,
+        "owner_rpc": 3.3926
+      },
+      "desktop": {
+        "total": 62.2494,
+        "preparation": 0.0637,
+        "nested_hash": 0.0617,
+        "image_verify": 36.8788,
+        "server_total": 51.004,
+        "source_session": 9.0415,
+        "source_finalize": 3.4321,
+        "source_read": 3.9104,
+        "sanitize": 8.046,
+        "web_session": 4.4515,
+        "web_write": 1.4139,
+        "web_finalize": 5.5649,
+        "web_read": 3.6881,
+        "owner_rpc": 6.4995
+      },
+      "counts": {
+        "photos": 10,
+        "source_session_requests": 20,
+        "server_requests": 22
+      },
+      "interpretation": "Server/client stages are nested and not additive; source_session is an aggregate spanning prepare and verify requests, not a count of redundant logical preparations."
+    },
+    "recommendation": {
+      "one_next_task": "Offline bounded design and native contract proof for one server-only WEB finalization RPC replacing the adjacent WEB verification-record and WEB-ready-record RPCs.",
+      "existing_sequence": [
+        "Complete the exact WEB multipart session under existing once-only completion claim.",
+        "Perform the existing authenticated whole-object GET; verify exact byte length and SHA-256.",
+        "Call record_listing_multipart_verified_v2(kind=web) and await it.",
+        "Call record_listing_web_ready_v1 and bind its exact receipt."
+      ],
+      "candidate_sequence": [
+        "Retain the exact complete, GET, byte-length and SHA-256 proof steps.",
+        "One new service-role-only RPC performs the same WEB verified-record and ready-record checks/updates in one short database transaction, returning bounded exact session/receipt evidence.",
+        "Retain the existing immutable request/slot/attempt binding and final publication after all images are ready."
+      ],
+      "intended_structural_gain": "One fewer application-to-database HTTP round trip per successfully finalized photo (10 fewer for a 10-photo attempt), if the proof passes.",
+      "speedup_status": "Unproven; current aggregate stage timers do not isolate this individual RPC cost. No duration or percentage saving promised.",
+      "reason_for_this_boundary": "Both records follow an already completed WEB object and actual byte proof. This avoids changing the SOURCE once-only processing claim, image concurrency, browser PUT count or sanitizer recipe.",
+      "implementation_authorized_now": false,
+      "production_ready": false
+    },
+    "proof_requirements": [
+      "Pin the actual accepted installed definitions, grants, ownership, search paths, timeouts, trigger fences and relevant preservation catalog before implementation; repository fragments alone are not new live database evidence.",
+      "Preserve actor/account/profile/identity/attempt/policy/version checks, their lock order, immutable keys, terminal fences, exact object/slot membership and byte/hash checks.",
+      "Prove function ownership/execute privileges are service-role-only and nested helper execution does not widen caller authority.",
+      "Prove canonical success, existing-ready replay, mismatch/refusal, concurrent closure/actor change, corrupted object proof, lost reply and same-key explicit recovery against the native contract.",
+      "Account explicitly for changed rollback boundary: if the ready step refuses, the new combined transaction also rolls back the prior verified marker; no incorrect success, takeover, second writer or leaked quota may follow.",
+      "No provider HTTP or native image processing inside a database transaction; no relaxed NOWAIT/lock-timeout guards.",
+      "Only after local proof, compare exact call counts and a controlled deployed timing sample before claiming latency improvement."
+    ],
+    "rejected_shortcuts": [
+      {
+        "shortcut": "Treat source_session count20 as duplicated preparation for10 photos",
+        "reason": "Fresh flow needs image-prepare and later image-verify; their internal source-session work is separately observed."
+      },
+      {
+        "shortcut": "Skip provider ListParts whenever part_allowed=true",
+        "reason": "claim_listing_multipart_part_v2 returns allowed OR p_kind=source. SOURCE true also recovers the exact existing presign; it does not prove first use. A prior part_key=null snapshot can become stale across server instances."
+      },
+      {
+        "shortcut": "Run two complete image pipelines or prepare/verify HTTP calls concurrently",
+        "reason": "The module-level active binary-work gate returns pending under overlap. SOURCE PUT admission and verifier RPCs share actor/profile/attempt context locks. Correctness under installed timeout/NOWAIT and cancellation behavior is not proved; naive Promise.all is not an authorized optimization."
+      },
+      {
+        "shortcut": "Remove source/final WEB GET/hash, actor gates, processing claims or change image quality to reduce measured time",
+        "reason": "These are safety/ownership/receipt/resource contracts, not demonstrated redundant work."
+      }
+    ],
+    "client_warm_queue_finding": {
+      "proven_invalidation_defect": false,
+      "reason": "Same Blob identities survive ordinary text edits and autosave state updates; queue reuses original entry and awaits remaining background work. Soft focus retains owner/active on success.",
+      "phone_non_hash_preparation_seconds": 24.3517,
+      "unresolved": "No ready/working/queued-at-click or codec-substage evidence; early click, unfinished work and previous warm failure cannot be distinguished. Prepared count10 is not an encode-count."
+    },
+    "sources": [
+      {
+        "path": "src/server/listing-publication/multipart/multipartPublicationImages.ts",
+        "sha256": "2de5fe3d75b87cbe9b8ed1fe325b95fb57b94f8a65bf8aef903e093df53baa95",
+        "anchors": [
+          "run:53",
+          "active gate:61",
+          "verifyBytes:127",
+          "finishWeb:143",
+          "source preparation/recovery:160",
+          "web processing claim:189"
+        ]
+      },
+      {
+        "path": "src/server/listing-publication/multipart/s3Transport.ts",
+        "sha256": "c4ee70bf512d93342b3a2a8cf6665bd14b50b2bd6f904b3e7c7f3e7527cde2a9",
+        "anchors": [
+          "presignSourcePart:141",
+          "listOnePart:173",
+          "complete:185"
+        ]
+      },
+      {
+        "path": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+        "sha256": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+        "anchors": [
+          "lock_multipart_context:259",
+          "lock_multipart_object:264",
+          "claim_listing_multipart_part_v2:342",
+          "record_listing_multipart_verified_v2:411",
+          "claim_listing_web_image_v1:446",
+          "record_listing_web_ready_v1:477"
+        ]
+      },
+      {
+        "path": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+        "sha256": "7e92d34dc4979ce38c9328168ab527add01e4a23299f6cb0f1225eefb703b510",
+        "anchors": [
+          "listing_source_part_allowed_hosted_v1:49",
+          "shared multipart actor/attempt lock:96"
+        ]
+      },
+      {
+        "path": "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql",
+        "sha256": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+        "anchors": [
+          "lock_listing_creation_actor_v1:550",
+          "profile FOR UPDATE:560"
+        ]
+      },
+      {
+        "path": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+        "sha256": "915c959aaec954f88852196e97c9b1c8cb400ebed500ec7f5e3096843994020d",
+        "anchors": [
+          "lock_web_context:97"
+        ]
+      },
+      {
+        "path": "src/entities/listing/api/completePublicationImage.ts",
+        "sha256": "aac02ab2ff63c519c937b0f9ef7b863f6e47ff280f756cf22b209edaf19461d8",
+        "anchors": [
+          "completePublicationImage:34",
+          "durable dispatched journal before PUT:62"
+        ]
+      },
+      {
+        "path": "src/entities/service/model/servicePublicationSession.ts",
+        "sha256": "f2976558673c57eee5b711d90bb9147f2088d429915af118a879ea4094e663cb",
+        "anchors": [
+          "complete:322"
+        ]
+      },
+      {
+        "path": "src/entities/listing/model/publicationPhotoPreparationQueue.ts",
+        "sha256": "a417ed686b23c7eb29846192e315cbc8c2300ea09db0be14938f09bfac14c2e9",
+        "anchors": [
+          "capture:24",
+          "remaining warm result wait:59",
+          "single codec pump:107"
+        ]
+      },
+      {
+        "path": "src/features/service-editor/model/serviceEditableDraft.ts",
+        "sha256": "496b96172aaaa26b4ccab9c7946664af525e6eaa398f9bbfe4ca0e91fdfddc23",
+        "anchors": [
+          "retain live value/Blob identities:132",
+          "autosave state-only update:159"
+        ]
+      }
+    ]
+  },
+  "next_action": {
+    "format": "selqiro-next-performance-step-v1",
+    "decision": "Offline proof of one atomic WEB verification/readiness transaction",
+    "status": "RECOMMENDED_NOT_IMPLEMENTED",
+    "next_action_et": "Järgmine arendussamm on kohalik tõestus, et töödeldud pildi baitide kontrolli tulemuse ja valmisoleku kaks järjestikust andmebaasikinnitust saab koondada üheks serveri tehinguks. Säilivad täisbaitide lugemine ja räsi kontroll, omanik, katse, õigused, poliitika, versioonid ning sama katse taastamine. See vähendaks ühe eduka pildi kohta ühe päringuringi; tegelikku ajavõitu veel ei lubata. Muudatus jõuab paketti alles pärast kohaliku lepingu ja tõrgete kontrolli. Vastu võetud avaldamiskatseid selle kavandi jaoks ei korrata.",
+    "scope": [
+      "record_listing_multipart_verified_v2 with kind=web followed by record_listing_web_ready_v1",
+      "One trusted server entry point and one database transaction only after equivalence and failure/recovery proof",
+      "Use exact cf2f72b application and current SQL as the baseline"
+    ],
+    "expected_operation_change": {
+      "database_round_trips_removed_per_successful_photo_if_proved": 1,
+      "for_10_photos": 10,
+      "measured_latency_improvement": null
+    },
+    "required_proof": [
+      "Same actor/identity and immutable attempt/version/policy checks",
+      "Exact verified full WEB bytes and digest remain required",
+      "Transaction rollback at the intermediate failure boundary",
+      "Idempotent replay after a lost response and compatibility with already-recorded partial states",
+      "Same quotas and operation authority; no new publication/PUT or deletion permission"
+    ],
+    "excluded_from_this_first_step": [
+      "Two simultaneous photos under unproven shared locking",
+      "Skipping source-session ListParts or recovery probes",
+      "Skipping full stored-object verification",
+      "Claiming all phone preparation was a duplicate codec run",
+      "Replaying the completed timing updater or policy SQL"
+    ],
+    "implementation_this_review": false,
+    "production_change_this_review": false
+  },
+  "review_files": {
+    "independent-installation-review.json": {
+      "sha256": "7d7066e8b36ebff5cf24bdd9fb8ef5062fd79ff594895d5af65e62b29542796d"
+    },
+    "immutable-git-review.json": {
+      "sha256": "d7e1e56df2af76ac250049259a4d1b1e86b1429180a6ae3447a411181f4662f1"
+    },
+    "timing-screenshot-evidence.json": {
+      "sha256": "a003603d79c15e16d69ba90628348b3d2794732be450488143edb404e54f61d6"
+    },
+    "deployment-evidence.json": {
+      "sha256": "e47df3aa88c74d7be0a9dace7219300c7009a2dc7e331c6d6a47ad14ea61cfe6"
+    },
+    "next-optimization-source-review.json": {
+      "sha256": "fd5609a6204edf02468685dab134087d3f427f61140049f643e5794cef33126c"
+    },
+    "next-step-decision.json": {
+      "sha256": "4769a4d0b94e571f1705daae459d38c166b6e0e73022bdab32edc72c7fde6bbb"
+    },
+    "accepted-cf2f72b-inventory.json": {
+      "sha256": "ece7d94fcd9c65a8920257523b6dab1929c9308f9caff1ed7dbf7fcde5728ccf"
+    },
+    "accepted-dependencies.json": {
+      "sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e"
+    }
+  },
+  "review_operations": {
+    "installer_replayed": false,
+    "application_tests_rerun": false,
+    "application_build_rerun": false,
+    "database_requests": 0,
+    "storage_requests": 0,
+    "production_writes": 0,
+    "new_commit_push": 0,
+    "exact_git_commit_fetched": true,
+    "new_application_changes": false,
+    "documentation_prepared_in_isolated_worktree": true
+  },
+  "documentation_boundary": "Current state, generated handoff and development log are prepared in a separate worktree for the next justified source package. This review does not install those documentation changes on the Mac or commit/push them.",
+  "do_not_repeat": [
+    "Completed timing updater",
+    "Earlier job policy SQL apply",
+    "Already accepted ordinary, job and service publication tests without a concrete new validation need"
+  ],
+  "historical_acceptance_preserved": "25b6859 phone Garaaz: first job after selecting location again, then next prefilled-location job. These earlier results are not newly inferred from service timing screenshots."
+}

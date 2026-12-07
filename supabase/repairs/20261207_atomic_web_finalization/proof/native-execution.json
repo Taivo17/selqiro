@@ -1,0 +1,21 @@
+{
+  "format": "selqiro-atomic-web-native-execution-v1",
+  "result": "PASS",
+  "exit_code": 0,
+  "cluster_stopped": true,
+  "cluster_stop_evidence": "run-native.mjs completed bounded pg_ctl stop successfully, then emitted cluster_stopped:true; observed tool result exit0",
+  "run_directory": "/tmp/selqiro-atomic-web-egTvjF",
+  "postgres_version": "17.6",
+  "test_cases": 30,
+  "stdout_sha256": "1057989624db44e5be54ccaaef1a8f418f0f42d232f6017bf1821bb4ec9efa4a",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_report_sha256": "2440be789aa761865d6601999cf3259e0ec948ffaa8ee10dccd488401566bda3",
+  "runner_sha256": "dc9dd5cf99748010a107d08041c420527bcc19869935b8a08c178627da803b69",
+  "failed_development_runs_preserved": [
+    "/tmp/selqiro-atomic-web-41sCCg",
+    "/tmp/selqiro-atomic-web-3qMozb"
+  ],
+  "production_or_existing_cluster_used": false,
+  "external_network_requests": 0,
+  "credential_reads": 0
+}

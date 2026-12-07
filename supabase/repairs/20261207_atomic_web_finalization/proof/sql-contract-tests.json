@@ -1,0 +1,31 @@
+{
+  "format": "selqiro-atomic-web-sql-contract-tests-v1",
+  "result": "PASS",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    "atomic_contract_tests.Contract.test_base_and_authority_drift_raise",
+    "atomic_contract_tests.Contract.test_context_or_authority_false_requires_unknown",
+    "atomic_contract_tests.Contract.test_duplicate_keys_and_non_json_numbers",
+    "atomic_contract_tests.Contract.test_exact_finite_fields_and_booleans",
+    "atomic_contract_tests.Contract.test_exact_three_stages",
+    "atomic_contract_tests.Contract.test_malformed_envelopes_utf8_and_size",
+    "atomic_contract_tests.Contract.test_mutation_or_export_flags_rejected",
+    "atomic_contract_tests.Contract.test_query_files_have_single_nonce_and_postcommit_apply_receipt",
+    "atomic_contract_tests.Contract.test_stage_and_commit_ack_must_match",
+    "atomic_contract_tests.Contract.test_strict_nonce_and_hashes",
+    "atomic_contract_tests.Contract.test_unknown_preflight_is_never_trusted",
+    "atomic_contract_tests.Contract.test_unknown_verify_and_apply_rejected"
+  ],
+  "source_inputs_sha256": {
+    "supabase/repairs/20261207_atomic_web_finalization/sql_contract.py": "cd4e81ba185b24b75b899f1c364ec0dde2d749c23d841739fa43caaef1e08f6b",
+    "supabase/repairs/20261207_atomic_web_finalization/tests/test_sql_contract.py": "f64e2a366e82460e57a6488a4222a51d1b0c77d9ee6ec5b654cf4406f5cf8b6f",
+    "supabase/repairs/20261207_atomic_web_finalization/preflight.sql": "42b5a6249f88516e478eba55bf7634e8b801fa50d29a33c520ed33a6673c0421",
+    "supabase/repairs/20261207_atomic_web_finalization/apply.sql": "7596ea5fd57d37a0d8e45160a9d750a3abee7d5318031522ddf990b2cc8fc25d",
+    "supabase/repairs/20261207_atomic_web_finalization/verify.sql": "a03dfc389acbec8ec99845c2bdfa5f0ca27133862827807feafdc0f0d780338a"
+  },
+  "log_sha256": "fcbb63cd0dcd0c74dc644161c6c1dca8f29efa6161ca6b8dbb14750c23d745cb",
+  "production_executed": false,
+  "completed_at_utc": "2026-12-07T19:26:31.702018+00:00"
+}

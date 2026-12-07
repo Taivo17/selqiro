@@ -1,0 +1,75 @@
+{
+  "database_row_writes": 0,
+  "files": {
+    "01_atomic_web.sql": "4d3515e0429328024f11dc861e75d970eea79cdbfa869ae2e8afa4970fb68f97",
+    "README.md": "d2ac13003ad0126d09b2f1eb7290a94252cb8676fff1299fa47030931c3168ae",
+    "apply.sql": "7596ea5fd57d37a0d8e45160a9d750a3abee7d5318031522ddf990b2cc8fc25d",
+    "catalog-query.sql": "dcf8cb9632e9f880b51775a37bbaf91d4f2f1f6d68767ed3503fa2c1d898b00f",
+    "dependency-pins.json": "9d4bab776950dc44c4f97fc66320e5321d9fac715593e2bea703f09ca33ce4b6",
+    "expected-contract.json": "3035694beb942a7036dd32afc941c39fb321dacf694582a9591607d045910060",
+    "generator/authority.mjs": "652c970a79292e6dd173c7dc966b1ba93fc262dcdc90a91c68a21d649f6c4255",
+    "generator/build.mjs": "8e174b8e9f35788297966bfe16f46c743b5674e1ff91b8ba020f0379efdefead",
+    "generator/dependencies.mjs": "25aa0ea28dfab4fea552a0eb9630c3a790d2cbeb45efb7a455a9d3ebd2ef15bc",
+    "preflight.sql": "42b5a6249f88516e478eba55bf7634e8b801fa50d29a33c520ed33a6673c0421",
+    "proof/native-execution.json": "2fa2ce1a9502c4d10da7feaadfbf61107e916980def2efe0c847d09cc8beba59",
+    "proof/native-report.json": "2440be789aa761865d6601999cf3259e0ec948ffaa8ee10dccd488401566bda3",
+    "proof/sql-contract-tests.json": "5415e3afb13f247f782c1e035a3ddaee673cce7bf56f9530152fab748bb9ebb7",
+    "proof/sql-contract-tests.log": "fcbb63cd0dcd0c74dc644161c6c1dca8f29efa6161ca6b8dbb14750c23d745cb",
+    "sql_contract.py": "cd4e81ba185b24b75b899f1c364ec0dde2d749c23d841739fa43caaef1e08f6b",
+    "tests/native-backend.mjs": "26331706df54d29dbf9070e3756c66d71f68b6b59cd9053ad1ceefc5413f7c22",
+    "tests/native.mjs": "36f4a13b5239711a429d443b1c0d668c5fb9b7599e0f26b0401a8de2636bdd1c",
+    "tests/run-native.mjs": "dc9dd5cf99748010a107d08041c420527bcc19869935b8a08c178627da803b69",
+    "tests/test_sql_contract.py": "f64e2a366e82460e57a6488a4222a51d1b0c77d9ee6ec5b654cf4406f5cf8b6f",
+    "verify.sql": "a03dfc389acbec8ec99845c2bdfa5f0ca27133862827807feafdc0f0d780338a"
+  },
+  "fingerprints": {
+    "after": "29029551b5dcb64adf7dd2e99cc128b2dea8034ef406a05aa80240a689f7e9d8",
+    "base": "f9ab28dd8394b17564f6fa62b834680cf2f2ebc07148078199176d7f228858f8",
+    "before": "123da9d0a1139109891490bd64ec6edbd10dc42ebc8185ca28c6289c30141b73"
+  },
+  "format": "selqiro-atomic-web-source-pins-v1",
+  "modified_existing_functions": 0,
+  "new_functions": 1,
+  "new_runtime_dependencies": 0,
+  "proofs": {
+    "contract": {
+      "failed": 0,
+      "format": "selqiro-atomic-web-sql-contract-tests-v1",
+      "passed": 12,
+      "path": "proof/sql-contract-tests.json",
+      "sha256": "5415e3afb13f247f782c1e035a3ddaee673cce7bf56f9530152fab748bb9ebb7"
+    },
+    "native": {
+      "failed": 0,
+      "format": "selqiro-atomic-web-native-tests-v1",
+      "passed": 30,
+      "path": "proof/native-report.json",
+      "sha256": "2440be789aa761865d6601999cf3259e0ec948ffaa8ee10dccd488401566bda3"
+    },
+    "native_execution": {
+      "path": "proof/native-execution.json",
+      "sha256": "2fa2ce1a9502c4d10da7feaadfbf61107e916980def2efe0c847d09cc8beba59"
+    }
+  },
+  "retained_sources": {
+    "supabase/migrations/20260722173530_baseline_20260722.sql": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+    "supabase/migrations/20260822130000_add_publication_policy_acceptance_foundation.sql": "92197bafc2dc79494a9db48bdff072384680dc7c9fbbc91c507b9f3a02104431",
+    "supabase/releases/account-job-write-fence-v1/expected-contract.json": "195d742cf44245a4a417e8912a59d5dee8e737ac8d48e2fd93ee6ca10c8c6f30",
+    "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql": "69c6005ed959afeb22bd1db3e597f23d17e7dfe86c968a35f512f94f34c995c8",
+    "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+    "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "supabase/releases/listing-publication-hosted-preview-v1/60_preview_authority.sql": "bee78747b8932504c6960b9dba9b5b6673d06c5876dc76508b2322e48f6789bb",
+    "supabase/repairs/20261108_horse_publication/01_policy_schema.sql": "be0654b2469343f66a8003cccc3dc6ca5c6e737a643f75f02abb4ffc51b5f2f6",
+    "supabase/repairs/20261108_horse_publication/04_media_bridge.sql": "915c959aaec954f88852196e97c9b1c8cb400ebed500ec7f5e3096843994020d",
+    "supabase/repairs/20261108_service_publication/01_state.sql": "b0a8a744befacab337eb81bb41c985387056c6aa9e1c577f4a2e7b6fb92e22d9",
+    "supabase/repairs/20261108_service_publication/05_media_bridge.sql": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "supabase/repairs/20261108_service_publication/08_authority.sql": "ef12f384aa3923a7bd9617c3e14a5fc6f78dcb5b4e778ac981ff4769962ebf96",
+    "supabase/repairs/20261122_job_owner_read_lock/generator/core.mjs": "3b5c6ed4b281d0e6cd50afe659726fb0b1ce62965c0cacce613e0d967ca54c50",
+    "supabase/repairs/20261204_terminal_upload_cleanup/02_terminal_worker.sql": "c4a889fdf9173e40f947068d76ed962ff65f07e988e7d197e0c1aa14adda2d71",
+    "supabase/repairs/20261207_job_policy_read_lock/expected-contract.json": "ac3e2cf30e6f98228b1feda34872440e6eae3dac707d4d4872e5c6471934781f"
+  },
+  "source_commit": "cf2f72ba279fab35997d5cc89e71485adc6e6efd",
+  "storage_operations": 0,
+  "target": "public.record_listing_multipart_web_ready_v1(uuid,uuid,uuid,uuid,uuid,uuid,text,integer)"
+}

@@ -19,6 +19,8 @@ export type MultipartImageResult = Readonly<{ kind: "ready"; receipt: WebReceipt
     reason?: "image_rejected" | "image_processor_unavailable" }>;
 export type MultipartSettlementCommand = Readonly<{ expectedUserId: string; expectedIdentityId: string; attemptId: string; requestKey: string }>;
 export type MultipartSettlementResult = Readonly<{ kind: "pending" | "needs_attention" | "settled"; attemptId: string; filesRemaining: number | null }>;
+export type MultipartImageOptions = Readonly<{ webFinalization: "separate-v1" | "atomic-v1" }>;
+const defaultOptions: MultipartImageOptions = Object.freeze({ webFinalization: "separate-v1" });
 type Sanitizer = (input: Buffer) => Promise<SanitizedListingImage>;
 type Rpc = (name: string, body: object, detached?: boolean) => Promise<unknown>;
 let active = false; // Same bounded native/binary rule as the accepted WEB verifier.
@@ -30,24 +32,26 @@ let active = false; // Same bounded native/binary rule as the accepted WEB verif
  * The existing attempt, intent, web receipt, publication and cleanup contracts stay
  * in the same flow. Auxiliary part deletion remains separately unproved here. */
 export function createMultipartPublicationImages(config: MultipartPublicationConfig,
-    sanitizer: Sanitizer, fetcher: UploadFetch = fetch) {
+    sanitizer: Sanitizer, fetcher: UploadFetch = fetch, options: MultipartImageOptions = defaultOptions) {
   const { origin } = multipartConfig(config);
-  return createMultipartImageFlow(config, sanitizer, fetcher, origin, origin, createMultipartS3Transport(config), false);
+  return createMultipartImageFlow(config, sanitizer, fetcher, origin, origin, createMultipartS3Transport(config), false, options);
 }
 
 /** Managed preview uses the same verified SOURCE -> native WEB protocol. Its
  * cleanup entrypoint only reads retained state: no provider finality is invented. */
 export function createHostedMultipartPublicationImages(config: HostedPreviewConfig,
-    sanitizer: Sanitizer, fetcher: UploadFetch = fetch) {
+    sanitizer: Sanitizer, fetcher: UploadFetch = fetch, options: MultipartImageOptions = defaultOptions) {
   if (!isHostedPreviewConfig(config)) return webFail("configuration");
   return createMultipartImageFlow(config, sanitizer, fetcher, config.projectOrigin, config.storageOrigin,
-    createHostedMultipartS3Transport(config), true);
+    createHostedMultipartS3Transport(config), true, options);
 }
 
 function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceKey: string }>,
     sanitizer: Sanitizer, fetcher: UploadFetch, origin: string, objectOrigin: string,
-    s3: ReturnType<typeof createMultipartS3Transport>, holdCleanup: boolean) {
+    s3: ReturnType<typeof createMultipartS3Transport>, holdCleanup: boolean, options: MultipartImageOptions) {
   if (typeof sanitizer !== "function" || typeof fetcher !== "function") return webFail("configuration");
+  const webFinalization = options.webFinalization;
+  if (webFinalization !== "separate-v1" && webFinalization !== "atomic-v1") return webFail("configuration");
   const serviceHeaders = { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}`, "content-type": "application/json" };
 
   async function run(accessToken: string, input: WebCommand, allowSourcePart: boolean,
@@ -124,7 +128,7 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         return null;
       }
     }
-    async function verifyBytes(session: MultipartSession): Promise<{ session: MultipartSession; bytes: Buffer } | null> {
+    async function readVerifiedBytes(session: MultipartSession): Promise<{ bytes: Buffer; sha256: string } | null> {
       if (!session.completed || session.problem !== null) return null;
       const bytes = await readWebObjectBytes(fetcher,
         `${objectOrigin}/storage/v1/object/authenticated/${session.bucket_id}/${session.object_path}`,
@@ -135,10 +139,15 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         await problem(session, session.kind === "source" ? "source_mismatch" : "web_mismatch");
         return null;
       }
+      return { bytes, sha256: observed };
+    }
+    async function verifyBytes(session: MultipartSession): Promise<{ session: MultipartSession; bytes: Buffer } | null> {
+      const observed = await readVerifiedBytes(session);
+      if (observed === null) return null;
       session = parse(await rpc("record_listing_multipart_verified_v2", { ...commandArgs, p_kind: session.kind,
-        p_observed_sha256: observed, p_observed_bytes: bytes.length }), session.kind);
+        p_observed_sha256: observed.sha256, p_observed_bytes: observed.bytes.length }), session.kind);
       if (!session.completed || !session.verified) return webFail("invalid_response");
-      return { session, bytes };
+      return { session, bytes: observed.bytes };
     }
     async function finishWeb(binding: WebBinding, intent: WebIntent, web: MultipartSession): Promise<MultipartImageResult> {
       if (web.problem !== null || web.state === "needs_attention") return attention(web.problem);
@@ -146,6 +155,17 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
       if (!done) return pending();
       if (done.expected_sha256 !== intent.web_sha256 || done.expected_bytes !== intent.web_bytes ||
           done.object_id !== binding.web_object_id) return webFail("invalid_response");
+      if (webFinalization === "atomic-v1") {
+        const observed = await timePublicationStage(timing, "web_read", () => readVerifiedBytes(done));
+        if (observed === null) return pending();
+        // Selected by trusted server composition before this request. The additive
+        // RPC must be installed before deployment; failure never selects old writes.
+        const ready = webRecord(await timePublicationStage(timing, "web_finalize", () => rpc("record_listing_multipart_web_ready_v1", {
+          ...commandArgs, p_job_id: binding.job_id, p_observed_sha256: observed.sha256, p_observed_bytes: observed.bytes.length,
+        })), ["session", "receipt"]);
+        if (!sameRecord(parse(ready.session, "web"), { ...done, verified: true })) return webFail("invalid_response");
+        return Object.freeze({ kind: "ready", receipt: copyWebReceipt(ready.receipt, binding, intent) });
+      }
       const observed = await timePublicationStage(timing, "web_read", () => verifyBytes(done));
       if (!observed) return pending();
       const ready = webRecord(await timePublicationStage(timing, "web_finalize", () => rpc("record_listing_web_ready_v1", { ...args, p_job_id: binding.job_id,

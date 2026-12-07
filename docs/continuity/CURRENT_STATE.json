@@ -1,47 +1,41 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "07.12.2026 Europe/Tallinn — 25b6859 vastu võetud; teenuse avaldamise ajaraporti rakendus ette valmistatud",
+  "recorded_on": "07.12.2026 Europe/Tallinn — teenuse pildi ühine lõppkinnitus kohalikult ette valmistatud; Maci/SQL-i/Productioni rakendamine ootel",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
-  "checkpoint": "Telefonis Garaaz on 25b6859 tööparandus vastu võetud: asukoha uuesti valiku järel esimene töö ning järgmise eeltäidetud vormi teine töö avaldusid. Teenuse kümne pildi umbes 90-sekundilise ooteaja audit tuvastas puuduliku ajamõõtmise. Uus pakett lisab ühe teadliku salvestamise või jätkamise piiratud kohaliku ajaraporti ning parandab päris võrgukihi kadunud avaldamisvastuse äratundmist olemasoleva ühe seisulugemise jaoks. Kiiruse põhjuse ja ajavõidu kohta päris telefonilt etapiaegu veel pole.",
+  "checkpoint": "Vastu võetud alus on cf2f72b. Järgmine muudatus ühendab ainult teenuse serveriteel töödeldud pildi baitide kinnituse ja valmisoleku üheks RPC-päringuks ning andmebaasitehinguks. 38 rakendustesti neljast failist, 30 kohaliku PostgreSQL-i kontrolli ja 12 SQL-kviitungi kontrolli läbisid. Pakett väljastatakse ainult värske build’i, genereeritud üleandmise ja paigaldaja tõendite kinnitamisel. Kasutaja Macis ja pilves pole uut sammu veel tehtud; ajavõit on mõõtmata.",
   "source": {
-    "Tegelik lähtealus": "25b6859ac6ae5f231fda5707d85cc8dbe8d191b9; ainus vanem bfbdeadde71b2e0a4bcdf3ffd769b950c5097b32; puu 2e1df9f6a8cbfc8f2852fd9b6fa597e9e5e287e7; 3072 faili; täpne r2 paketi 31 faili muudatus.",
-    "Maci paigaldusraport": "selqiro-too-avaldamise-parandus-20261207-raport-20261207-171004Z-99b502a4621d.json; SHA-256 d3fb1c649d2db8a6e8393840052a0a3fd3ac6222cf4df64767a02f4afaa92922; stage complete; commit/push verified. Vastuvõtt ei käivitanud paigaldajat, teste, build’i ega SQL-i uuesti.",
-    "Andmebaas": "Kaks täpset eellugemist, üks get_my_job_policies_v1 parandus ning eraldi järel-lugemine kinnitavad after-seisu. Autoriteedi sõrmejälg säilis. Muutus on tegelikult rakendatud; vana apply-käsku ei korrata.",
-    "Production": "Kasutaja 19:11:08 kuvatõmmis näitab 25b6859 / main / Ready / Production, kestus 26s. Eraldi Verceli API päringut ei tehtud.",
-    "Telefonis Garaaz": "Riigi ja linna uuesti valimise järel esimene töö avaldus. Järgmine vorm avanes eeltäidetud asukohaga ja teine töö avaldus. 19:16:33 avaliku loendi pildil on Garaaz / Test töö 2 ning Garaaz / vaja garaaž puhtaks teha, mõlemal Paide linn, Eesti. Töölaua vaataja Taivo Garaaz ei muuda telefoni Garaaz profiili omistust.",
-    "Teenuse avaldamise aeg": "Kasutaja viimane vaatlus: umbes 90 sekundit pärast Avalda vajutamist. Piltide tee on järjestikune ning uue teenuse lõpp ei oota omaniku uuesti laadimist ega koristust. Staatiline päringute loendus ei tõenda ajajaotust. Uus raport mõõdab kohalikku mustandit, allesjäänud ettevalmistust, räsimist, taastepiltide hoidmist, seanssi, üleslaadimist, serveri kontrolli ja lõplikku avaldamist.",
-    "Dokumentatsiooni piir": "Käesolev seisukirje, genereeritud üleandmine, arhitektuur, vastuvõtukirje ja päevikulisa kuuluvad uude ettevalmistatud paketti. Käesolevas keskkonnas Maci või pilve kirjutusi, commit/push’i ega deployment’i ei tehta. Tegelik viimane vastu võetud Production on 25b6859.",
-    "Ajalugu": "Enne vastuvõttu kehtinud kolm seisufaili säilivad bait-baidilt history/before-job-publication-acceptance-20261207-25b6859/ all. Kõik suletud paketid ja päevikud säilivad.",
-    "Ettevalmistatud pakett": "selqiro-teenuse-avaldamise-ajastus-20261207; täpne alus 25b6859ac6ae5f231fda5707d85cc8dbe8d191b9. Rakenduse/docs/testide pakett: SQL-i, Storage’i struktuuri, keskkonda ega sõltuvusi ei rakendata. Pakki saab sulgeda ainult muutumatute lähtefailidega läbitud testide, värske build’i ja üleandmise tõendi järel.",
-    "Mõõtmise piir": "Raport on ühe aktiivse brauserikontrolleri mälus, ainult fikseeritud nimetused, kestused, loendurid ja baitide kogused. Identifikaatoreid, sisu, asukohti, räsisid, URL-e ega pilte ei ekspordita. Jätkamine on eraldi osalõik; kattuvaid etappe ei liideta. Allalaadimine on kasutaja teadlik tegevus; automaatset saatmist pole.",
-    "Taastamise täpsustus": "Päris PrivateUploadError outcome_unknown klassifitseeritakse ka olemasolevas ühekordses avaldamisjärgses seisulugemises. Säilib sama muutumatu katse; uut avaldamist, PUT-i või võtit see ei tekita."
+    "Tegelik lähtealus": "cf2f72ba279fab35997d5cc89e71485adc6e6efd; puu 7280474a4a1a54fea17575b6d25ba0b15e036118; 3090 vastu võetud lähtefaili. Maci raport, täpne Git-puu ja sama Ready / Production on varem kontrollitud.",
+    "Ette valmistatud rakendus": "Kolm serverifaili ja kaks uut rakendustesti faili. Teenus valib atomic-v1 protsessori loomisel; vaikimisi tavakuulutuse ja hobuse tee jääb separate-v1. Töökuulutuse tee ei muutu.",
+    "Andmebaas": "Üks uus record_listing_multipart_web_ready_v1 kutsub samas tehingus kahte säilivat kaitstud funktsiooni. SECURITY INVOKER; serveri teenuserolli käivitus. Vana töövormi SQL-i ei korrata. Uus hosted rakendus ja järel-lugemine on veel tegemata.",
+    "Taastamine": "Täielik GET, baitide arv, räsi, sama katse/pildikoha/võtme/töö/versiooni side ja täpne kviitung säilivad. Kadunud vastus ei vali automaatselt vana teed ega uut PUT-i. Vana verified, kuid veel mitte ready seis on kaetud.",
+    "Paigaldusleping": "Täielik cf2f72b lähte-, tööpuu-, indexi-, sõltuvuste- ja remote-kontroll. Algne andmebaasi metaandmete räsi on seotud muutmise tehingu eeltingimusega. Üks apply, seejärel eraldi lugemine; teadmata tulemus ei luba uut apply’d ega commit/push’i.",
+    "Ajastuse piir": "Ühe eduka pildi kohta üks serveri/andmebaasi RPC-ring vähem; sekundites ajavõitu ei ole tõendatud. web_read ja web_finalize sisemine piir muutub. Võrreldakse kogukestust ja piltide kinnitamise terviketappi, kattuvaid aegu ei liideta.",
+    "Varem vastu võetud mõõtmine": "Telefonis Garaaz 81,6541 s, arvutis Taivo Garaaz 62,2494 s; mõlemal kümne pildiga teenuse avaldamine õnnestus. Need on kahe üksiku katse kuvatõmmiste andmed, mitte uus mõõtmine ega sama sisendi/võrgu tõend.",
+    "Tõend ja ajalugu": "docs/continuity/atomic-web-finalization-prepared-20261207.json seob uue sammu kontrollid. service-timing-accepted-20261207.json ning enne vastuvõttu säilitatud history-failid jäävad alles. Täpsed build’i ja pakendi kontrolltõendid on väljastatava paketi proof-kaustas."
   },
   "local_test": [
-    "Ühine lõppkontroll läbis 185/185 testi kümnest failist; fail/cancelled/skipped/todo kõik 0 ja täielik lähtekaart enne/pärast sama. Kontroll hõlmab päris klienti, kontrollerit, HTTP-kihti ja Reacti kuvamist sünteetiliste vastustega: kümme pilti, kadunud avaldamisvastus, sama katse jätkamine, kinnitatud tulemuse säilimine, mustand, allalaadimise privaatsus, vana profiili/ järgmise vormi raporti eemaldamine.",
-    "Täpsed testinimed, arvud, logid ja testi eelne/järgne lähtekaart asuvad suletava paketi proof/validation/tests-result.json ja tests.tap failides. Fail/cancelled/skipped/todo peavad kõik olema 0; lähtefailid testi ajal ei muutu.",
-    "Värske Next.js 16.4.6 build koos TypeScriptiga ja nõutud marsruutide artefaktidega seotakse kogu lõpliku lähtepuuga. Üleandmine peab olema sellest seisukirjest genereeritud. Pakki ei väljastata enne proof/validation/build-result.json ja handoff-result.json kinnitamist.",
-    "Uuendaja raamistik läbis 38/38 eraldi sihitud kontrolli ja sõltumatu ülevaatuse. Täpne 25b6859 alus, kogu tööpuu/index, kaitstud commit/push, üks privaatne jooksu raport ja piiratud Finderi avamine säilivad. SQL-i käivitajat selles paketis pole.",
-    "Kohaliku interaktiivse brauseri käitamist ei ole tõendatud: varasema brauserikäivituse keskkonnapiirang jääb kehtima. Sünteetilised renderdus- ja kontrolleritestid ei asenda telefoni tegelikku ajaraportit.",
-    "25b6859 eelmise paigalduse 72/72 testi, build, SQL ja kasutustee on varasemalt vastu võetud; paigaldajat ega SQL-i selle sammu tõttu ei korrata."
+    "38/38 rakendustesti neljast failist; fail/cancelled/skipped/todo kõik 0. Uus tehingu haru, täisbaitide kontroll, täpne vastus, vana osaline seis, kadunud vastus ja tegelik serverikoost on kaetud.",
+    "Kohalik PostgreSQL 17.6: 30/30 kontrolli. Sünteetiline Auth/Storage ja andmed; 26 sõltuva funktsiooni tegelikud säilitatud definitsioonid ning õigused. See pole hosted täislepingu ega päris fotode pilvekatse.",
+    "Kaks päris PostgreSQL-i ühendust kontrollisid vana ja uue kinnitustee lukkude koostoimet mõlemas suunas. Piiratud lukutõrge pöörab uue kirjutuse tagasi. Teise sammu keeldumise järel ei püsi esimese uus kinnitus.",
+    "SQL-kviitungi parser: 12/12 kontrolli; puuduvad, lisatud, korduvad või valed väljad, etapp/nonce, tundmatu seis ja lepingu erinevus ei anna usaldatud tulemust.",
+    "Paketi sulgemine nõuab sama lähtepuu värsket Next.js build’i ja HANDOFF_CHECK=PASS tulemust; tegelikud logid, lähteräsid ja 22 marsruudi artefaktid seotakse proof/validation all. Eraldi brauseri kasutuskatset ettevalmistuses tehtuks ei loeta."
   ],
   "production": [
-    "25b6859 on raporti, immutable Git-commit’i ja matching Ready / Production kuvatõmmisega vastu võetud.",
-    "Töövormi lugemise kitsas SQL-parandus on ühe apply ning eraldi after-seisu lugemisega kinnitatud.",
-    "Telefonis Garaaz: aegunud koha uuesti valik → avaldamine → järgmine asukohaga eeltäidetud vorm → teine avaldamine on kasutaja kinnitatud.",
-    "Teenuse kümne pildi avaldamine ja järgmine vorm on varasemalt vastu võetud. Ligikaudu 90-sekundilise avaldamise ajajaotus jääb uurida.",
-    "Uus ajaraporti lähtekood on ette valmistatud. Selle Maci paigaldus, uus commit/push, matching Ready / Production ning telefonilt saadud etapiaegade raport on veel kinnitamata."
+    "Viimane vastu võetud versioon on cf2f72b / main / Ready / Production; kasutaja kinnitas avaldamise edu telefonis ja arvutis.",
+    "Uue ühise lõppkinnituse lähtekood ja kohalikud katsed ei tõenda selle rakendamist Macis ega pilves. Uut SQL-i, commit/push’i või Verceli paigaldust pole selles ettevalmistuses tehtud.",
+    "Pärast uut Maci raportit ja sama commit’i Ready / Production kinnitust tehakse üks kümne pildiga teenuse katse, galerii järjekorra ning järgmise vormi kontroll ja salvestatakse ajaraport."
   ],
-  "next_action": "Laadi alla selqiro-teenuse-avaldamise-ajastus-20261207.zip, paki Downloads-kausta ja käivita HOSTED_PORTAL.md üks uus uuenda.py --publish käsk. Saada selle jooksu täpne JSON-raport ning uue commit’i Ready / Production kuvatõmmis. Seejärel tehakse telefonis Garaaz üks kümne pildi mõõtmine ja laaditakse Salvestamise ajad alt ajaraport alla enne järgmise teenuse alustamist. Selle jaotuse alusel valitakse järgmine kiirendus.",
-  "stop_rule": "Uus uuendaja peatub enne kirjutusi, kui tegelik Maci haru/HEAD/tööpuu/index/remote või failid ei vasta kinnitatud alusele. Saada siis selle jooksu raport; ära käivita vanu pakette ega SQL-i uuesti. Säilita kontod, kuulutused, pildid, mustandid ja päevikud. Mõõtmisviga ei tohi käivitada teist avaldamist ega varjata ebakindlat tulemust.",
+  "next_action": "Laadi alla selqiro-pildi-lopukinnitus-20261207.zip, paki Downloads-kaustas lahti ja käivita üks kord: python3 -I -B \"$HOME/Downloads/selqiro-pildi-lopukinnitus-20261207/uuenda.py\" --publish. Saada selle jooksu Finderis valitud JSON-raport ning VALMIS korral sama uue commit’i Verceli Ready / Production vaade. STOP korral saada raport; käsku ei korrata pimesi.",
+  "stop_rule": "Juba lõpetatud paigaldajaid, vana SQL-i ega vastu võetud katsete seeriat ei korrata. Kasutaja failid, sisu, mustandid ja päevikud säilivad. Tundmatu andmebaasileping peatab enne uut kirjutust; teadmata apply järel on lubatud ainult sama katse eraldi lugemine. Maci tegelik haru/HEAD/tööpuu/index/lähtepuu/remote kontrollitakse iga uue kirjutuse eel.",
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — käesoleva uue ajastuspaketi ainus Maci käsk ja tõendite järjekord.",
-    "docs/architecture/service-publication-timing-20261207.md — ajaraporti sisu, piirid, taastamisparandus ja järgnev mõõtmine.",
-    "docs/continuity/job-publication-accepted-20261207.json — tegelik 25b6859 Maci/SQL-i/Giti/Productioni/telefoni alus.",
-    "docs/architecture/service-photos-job-form-20261207.md — säiliv varajane piltide ettevalmistus."
+    "docs/continuity/HOSTED_PORTAL.md — käesoleva uue paketi ainus Maci käsk ja tagastatav tõend.",
+    "docs/continuity/atomic-web-finalization-prepared-20261207.json — tegelikud kohalikud kontrollid ja veel tegemata Maci/pilve piir.",
+    "docs/architecture/service-web-finalization-20261207.md — uus tehing, säilivad kaitsed, taastamine ja ajastuse tähendus.",
+    "supabase/repairs/20261207_atomic_web_finalization/README.md — uus lisav funktsioon ning kohaliku ja hosted lepingu tõendi piir."
   ],
   "boundaries": [
     "Kolm kontot kuuluvad kasutajale; ainult ühel on kaks identiteeti: Taivo Garaaz on eraisik ja Milline Vedu ettevõte. Uus tavakonto valib eraisiku VÕI ettevõtte. Ettevõte otsustab ise konto haldamise; töötajate/liikmete/rollide ning omandi üleandmise iseteenindust avamisse ei lisata. Serveri autentitud omanikukontroll ja senise testierandi õigused säilivad.",
@@ -68,7 +62,7 @@
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
   "environment": [
-    "Maci raporti lõppseis: /Users/taivo/selqiro, main, HEAD 25b6859ac6ae5f231fda5707d85cc8dbe8d191b9, puhas tööpuu ja kinnitatud origin https://github.com/Taivo17/selqiro.git. Kolm lõpu remote-main vaatlust vastavad. See on raporti aja tõend; järgmine kirjutus vajab uut tegeliku seisu kontrolli.",
+    "Maci viimane vastu võetud raport: /Users/taivo/selqiro, main, HEAD cf2f72ba279fab35997d5cc89e71485adc6e6efd, puhas lõppseis ning origin https://github.com/Taivo17/selqiro.git. Uus muudatus on eraldi arenduse töökaustas ja allalaaditavas paketis; Maci tegelik seis kontrollitakse käivitamisel värskelt.",
     "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.",
     "Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.",
     "Viimane tegelikult õnnestunud SQL-rakendus kasutas r2 paketi fikseeritud Supabase Management API rada olemasoleva projektiga. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalooline tõend, mitte uue login/repair/apply käsk."

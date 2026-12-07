@@ -1,3 +1,57 @@
+## 07.12.2026 — teenuse pildi ühise lõppkinnituse ettevalmistus
+
+- Alus: vastu võetud cf2f72b, tegelik Maci raport, sama Ready / Production ja
+  edukad kümne pildiga teenusekatsed telefonis ning arvutis.
+- Teenus valib serveris uue atomic-v1 tee. Täielik GET/räsi kontroll säilib;
+  kaks senist andmebaasifunktsiooni kutsutakse ühe lisava SECURITY INVOKER
+  funktsiooni sees. Teise sammu keeldumine pöörab selle kutse esimese uue
+  kinnituse tagasi. Teiste avaldamisliikide vaikimisi tee säilib.
+- Sama katse, võtme, pildikoha, versiooni ja kviitungi kontroll ning vana
+  verified-but-not-ready taastamine on kaetud. Tundmatu vastus ei ava uut
+  PUT-i ega lülita automaatselt vanale kinnitusteele.
+- 38/38 sihitud rakendustesti neljast failist, 30/30 kohaliku PostgreSQL 17.6
+  kontrolli ja 12/12 SQL-kviitungi kontrolli läbisid. SQL-fixture kasutab
+  sünteetilist Auth/Storage'i ja andmeid; pilve ei kasutatud.
+- Sõltumatu ülevaatus leidis paigaldaja eelkontrolli ja muutmise vahelise
+  lepingumuutuse võimaluse. Algse metaandmete räsi kontroll lisati muutmise
+  tehingu sisse; native katse kontrollib keeldumist enne funktsiooni loomist.
+- Uue ZIP-i sulgemine nõuab sama lähtepuu värsket build'i, genereeritud
+  üleandmist ja paigaldaja offline-kontrolle. Tegelikud tulemused on paketi
+  proof-kaustas; Maci/SQL-i/commit/push'i/Productioni uut sammu ei tehta siin.
+- Kümne eduka pildi kohta kümme RPC-ringkäiku vähem on teostuse omadus,
+  sekundites ajavõit on mõõtmata. web_read/web_finalize sisemine piir nihkub;
+  võrdluseks kasutatakse kogukestust ja piltide kinnitamise terviketappi.
+- Uus pakett: selqiro-pildi-lopukinnitus-20261207. Järgmine tegevus on selle
+  üks Maci käsk, siis uus raport ja sama commit'i Ready / Production.
+  Kontod, sisu, mustandid ja päevikud säilivad.
+
+## 07.12.2026 — cf2f72b ja tegelikud teenuse avaldamise ajad vastu võetud
+
+Maci ajastuspaketi jooks lõpetas kell 20:14:41 Tallinn: 32 kavandatud faili,
+185/185 testi kümnest failist, üleandmine ja Next.js 16.4.6 build läbisid.
+Commit/push cf2f72b vastab täielikule 3090 failiga puule
+7280474a4a1a54fea17575b6d25ba0b15e036118. Sama Ready / Production on kinnitatud.
+SQL-i, Storage’i struktuuri, keskkonda ega sõltuvusi selle paketiga ei muudetud.
+
+Kasutaja kinnitas eduka avaldamise telefonis ja arvutis. Teenuse kümne pildi
+ajavaated: Garaaz telefonis 81,6541 s; Taivo Garaaz arvutis 62,2494 s.
+Piltide kinnitamine kestis 32,9552 / 36,8788 s; ettevalmistuse lõpetamine
+25,6709 / 0,0637 s; lõplik avaldamine 0,797 / 0,7456 s. Mõlemas katses on
+10 ettevalmistatud pilti, 10 saatmiskatset ja 22/22 serveriajaga päringut.
+Kattuvaid etappe ei liideta. JSON-i baitide kogused ja telefoni maksimumid
+puuduvad; samade sisendite või kontrollitud kiiruseparanduse väidet ei tehta.
+
+Järgmine arendussamm on kohalik tõestus, et töödeldud pildi baitide kontrolli tulemuse ja valmisoleku kaks järjestikust andmebaasikinnitust saab koondada üheks serveri tehinguks. Säilivad täisbaitide lugemine ja räsi kontroll, omanik, katse, õigused, poliitika, versioonid ning sama katse taastamine. See vähendaks ühe eduka pildi kohta ühe päringuringi; tegelikku ajavõitu veel ei lubata. Muudatus jõuab paketti alles pärast kohaliku lepingu ja tõrgete kontrolli. Vastu võetud avaldamiskatseid selle kavandi jaoks ei korrata.
+
+Vastuvõtus paigaldajat, rakendusteste, build’i ega SQL-i ei korratud; uusi
+tootmiskirjutusi ega commit/push’i ei tehtud. Ainult vastuvõtudokumendid on
+ette valmistatud järgmise sisulise sammu juurde. Kolm senist seisufaili on
+säilitatud muutmata history/before-service-timing-acceptance-20261207-cf2f72b/
+all. Täpsed raporti- ja pildiräsid, mõõtmiste piirid ning sõltumatud kontrollid
+on service-timing-accepted-20261207.json-is.
+
+---
+
 ## 07.12.2026 — teenuse avaldamise kohalik ajaraport ette valmistatud
 
 25b6859 ja kaks järjestikust telefoni Garaaz töökuulutust on vastu võetud.

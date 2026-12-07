@@ -1,61 +1,49 @@
-# Teenuse avaldamise ajaraport — uus rakenduse pakett
+# Selqiro — teenuse pildi lõppkinnituse paigaldamine
 
-## Vastu võetud alus
+Praegune autoriteetne seis on `CURRENT_STATE.json`; loetav üleandmine
+genereeritakse sellest. Lähtealus on vastu võetud `cf2f72b`.
 
-Tegelik viimane kinnitatud versioon on **25b6859**: Maci raport, üks töövormi
-SQL-parandus, commit/push ning sama **Ready / Production** vastavad. Telefonis
-Garaaz avaldusid kaks järjestikust tööd; teise vormi asukoht oli eeltäidetud.
-Vana paigaldajat ega SQL-i uuesti ei käivitata.
+## Uus samm
 
-Teenuse kümne pildi avaldamine töötab, kuid viimane kasutaja vaatlus oli umbes
-90 sekundit pärast „Avalda” vajutamist. Etappide tegelik jaotus on veel mõõtmata.
-Uus pakett teeb selle nähtavaks ja parandab kitsalt kadunud avaldamisvastuse
-äratundmist juba olemasoleva ühekordse seisukontrolli jaoks.
+Teenuse serveritee ühendab töödeldud pildi baitide kinnituse ja valmisoleku
+üheks RPC-ks ning tehinguks. Vana kinnitatud leping jääb teistele avaldamise
+liikidele alles. Täisbaitide lugemine, räsi, õigused, sama katse taastamine ja
+ühe PUT-i reegel säilivad. Ajavõit tuleb veel päris telefonis mõõta.
 
-## Üks uus käsk Macis
+## Käivita Macis üks kord
 
-Laadi alla **selqiro-teenuse-avaldamise-ajastus-20261207.zip** ja paki lahti
-Downloads-kausta. Seejärel käivita üks kord:
+Laadi alla `selqiro-pildi-lopukinnitus-20261207.zip` ja paki Downloads-kaustas
+lahti. Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuse-avaldamise-ajastus-20261207/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-pildi-lopukinnitus-20261207/uuenda.py" --publish
 ```
 
-Käsk kontrollib tegelikku projekti, kinnitatud remote’i, main-haru, täpset
-25b6859 HEAD-i ning kogu tööpuud ja indexit. Seejärel rakendab ta ainult
-kavandatud rakenduse, testide ja dokumentide muudatuse, teeb sihitud testid,
-üleandmise kontrolli ning värske build’i ja kinnitatud commit/push’i.
-Sõltuvusi ei paigaldata; SQL-i, keskkonnaseadeid ega Storage’i struktuuri ei muudeta.
+Pakett kontrollib tegelikku projekti, haru, HEAD-i, kogu tööpuud ja indexit,
+sõltuvusi ning kinnitatud remote'i. Uued sihitud testid, üleandmine ja build
+peavad läbima. Lisatakse üks uus andmebaasifunktsioon, mille eelkontrolli
+leping kontrollitakse ka muutmise tehingus. Pärast eraldi järel-lugemist
+tehakse commit ja push. Vana töövormi SQL-i ega paigaldajaid ei korrata.
 
-Lõpus valitakse Finderis täpselt selle jooksu uus privaatne JSON-raport ja
-Terminal prindib `SAADA SEE FAIL: <absoluutne tee>`. Saada see fail. Kui lõpus
-on `VALMIS`, saada ka sama uue commit’i **Ready / Production** kuvatõmmis.
-`STOP` korral saada selle jooksu raport; raporti puudumisel täpne STOP-rida.
-Varasemat suletud paketti ega päevikut ei asendata.
+Tundmatu või vahepeal muutunud leping peatab kirjutuse. Kadunud apply-vastus
+ei luba uut apply'd; sama katse taastamine saab ainult eraldi seisu lugeda.
+Olemasolevaid kuulutusi, pilte, kontosid, mustandeid ega päevikuid ei kustutata.
 
-## Üks põhjendatud telefoni mõõtmine
+## Saada pärast käsku
 
-Pärast uue raporti ja matching Production kinnitamist:
+Saada jooksu lõpus täpselt see uus JSON-raport, millele viitab `SAADA SEE FAIL:`
+ja mille Finder valib. `VALMIS` korral saada ka sama uue commit'i Verceli
+Ready / Production vaade. Peatumisel saada raport; raporti puudumisel STOP
+rida. Ära vali vanimat/viimast faili oletuse järgi ega korda käsku pimesi.
 
-1. Ava telefonis Garaaz profiiliga uus teenus ja lisa kümme pilti.
-2. Täida vorm tavapäraselt ning vajuta „Avalda”.
-3. Pärast eduteadet ava suletud **„Salvestamise ajad”**.
-4. Vajuta **„Laadi ajaraport alla”** ja saada `selqiro-teenuse-ajakulu.json`.
-5. Alles seejärel vajuta „Lisa uus teenus”, kui soovid järgmisega jätkata.
+## Pärast paigalduse kinnitamist
 
-Raport on ainult selle lehe mälus: laadi see alla enne lehe taaslaadimist või
-järgmise vormi avamist. See sisaldab etappide aegu, loendureid ja baitide koguseid,
-mitte kontoandmeid, kuulutuse teksti, asukohti, pildi sisu, linke ega autentimisandmeid.
-Automaatset saatmist pole. Kui avaldamine vajab jätkamist, mõõdetakse jätkamist
-eraldi; varasema katse aega ei peideta jätkamise lühikese tulemuse sisse.
+Üks kümne pildiga teenuse avaldamine telefonis Garaaz profiiliga; kinnitatud
+tulemus, piltide järjekord ja järgmine vorm. Laadi Salvestamise ajad alt
+ajaraport alla enne järgmist teenust või taaslaadimist. Võrdleme kogukestust
+ja kinnitamise terviketappi. `web_read` sisemine ajapiir muutus, mistõttu
+selle üksik lühenemine ei tõenda kiirusevõitu.
 
-See on konkreetse ajajaotuse kogumine. Varem vastu võetud tavakuulutuse ja töö
-katseid ei korrata. Kiiruse paranemist ei loeta tõendatuks enne uut mõõtmist.
-
-## Ettevalmistuse ja rakenduse piir
-
-Lähtekood on ette valmistatud eraldi töökaustas. Lõplikud muutumatute lähtefailide
-kontrollid asuvad suletud paki `proof/validation/` all. Kohalik interaktiivne
-brauserikatse ei ole selles keskkonnas kinnitatud; päris telefonitee järgneb
-uue versiooni paigaldusele. Praegune vastuvõetud Production jääb 25b6859-ks,
-kuni uus Maci raport ja sellele vastav deployment on kontrollitud.
+Maci rakendus, uus SQL, commit/push, Vercel ja päris kasutustee on eraldi
+tõendid. Praegu on uus pakett kohaliku kontrolli etapis; viimane vastu võetud
+Production on cf2f72b. Täpsed sulgemise kontrolltõendid on paketi proof-kaustas.

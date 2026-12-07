@@ -6,5 +6,5 @@ import { createServicePublicationRequestHandler } from "./createServicePublicati
 
 export function servicePublicationHandler() {
   const config = publicationRuntimeConfig();
-  return config ? createServicePublicationRequestHandler(config, createPublicationImageProcessor(config), fetch, after) : null;
+  return config ? createServicePublicationRequestHandler(config, createPublicationImageProcessor(config, {webFinalization: "atomic-v1"}), fetch, after) : null;
 }
