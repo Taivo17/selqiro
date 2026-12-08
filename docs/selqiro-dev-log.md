@@ -3769,3 +3769,25 @@ on ettevalmistuse kontrollid, mitte uus Maci või pilve rakendustõend.
 - Lõplikus 12 faili jooksus läbis 269/269 sihitud testi, 0 vahelejäetut. 28 muudetud rakenduse/testi faili lõplik ülevaatus ei jätnud kohustuslikke parandusi. Handoff ja värske Next.js 16.4.6 build läbisid; kood testimise ja build’i ajal ei muutunud. Algne välise node_modules lingi keskkonnatõrge säilitati ja lahendati samade sõltuvuste kohaliku koopiaga. Pakendaja 18/18 runtime-kontrolli ja eraldi üks prefiksikontroll läbisid; neid ei esitata ühe 19-testilise jooksuna. Lõplik paketi pitser on eraldi välises tõendis. Päris brauseri/IndexedDB ja telefoni katset siin ei tehtud.
 - Ettevalmistus ei teinud Maci/Giti võrgu/pilveandmete/Storage’i toiminguid. Uus paigaldus, selle commit/push, matching Vercel ning päris telefoni säilimise ja kümne pildiga avaldamise kontroll on järgmised eraldi tõendid. Serverimustand, sõltumatu ajastatud koristaja ning teenuste/töö vormid sellesse sammu ei kuulu.
 - Kolm eelmist seisufaili säilivad täpselt `docs/continuity/history/before-listing-reliability-20261206-caccfc8/` all. Uue sammu tehniline piir on `docs/architecture/listing-reliability-20261206.md`; üks uus käsk ja raporti tagastus on `docs/continuity/HOSTED_PORTAL.md` failis.
+
+
+## 08.12.2026 — hobuse fotode ettevalmistus ja serveri kinnitamine
+
+c7d6496 tegelik Maci paigaldus (186/186 testi, build, commit/push), sama
+commit'i Ready / Production ning hobuse telefoni 67,0664 s ja arvuti
+70,2174 s mõõtmised on vastu võetud. Kasutaja tellis töökindlust säilitava
+kiirenduse. Uus kandidaat valib ainult hosted hobuse jaoks kolm olemasolevat
+serveri optimeeritud haru ning lisab hobuse loomise fotode kohaliku
+ettevalmistuse vormi täitmise ajal. Räsid, õigused, EE/poliitika, piltide
+järjekord, katkestusest taastamine ja lõplik tagasilugemine säilivad.
+
+Loomise režiimide vahetamine vajab ühte aktiivset kohalikku pilditöötlust
+ja aegunud järjekorra tulemuste kõrvalejätmist. Enne Avalda ei lisandu
+serverisse saatmist. Uuendaja nõuab kaht värsket täpset ainult lugemise DB
+kontrolli; SQL-i rakendamisi on 0. Uue paketi tegelik Maci/Productioni jooks
+ja mõõdetud kiirusevõit on ootel. Väljastamine nõuab lõpliku lähtepuu teste,
+eraldi PostgreSQL-i kontrolli, handoff'i, build'i ja pakiraamistiku tõendit.
+
+Praegune seis ja üks järgmine tegevus: docs/continuity/CURRENT_STATE.json.
+Ulatus: docs/architecture/horse-publication-performance-20261208.md.
+Käsk: docs/continuity/HOSTED_PORTAL.md. Lõpetatud uuendajaid ei korrata.

@@ -22,12 +22,14 @@ function clientHookHarness(overrides = {}) {
   function load(name) {
     const file = path.resolve(root, name), relative = path.relative(root, file).split(path.sep).join('/');
     if (Object.hasOwn(overrides, relative)) return overrides[relative];
+    if (file.endsWith('.json')) return JSON.parse(fs.readFileSync(file, 'utf8'));
     if (cache.has(file)) return cache.get(file).exports;
     const module = {exports: {}}; cache.set(file, module);
     const compiled = ts.transpileModule(fs.readFileSync(file, 'utf8'), {fileName: file,
       compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX}});
     const local = request => {
       if (request === 'react') return React;
+      if (Object.hasOwn(overrides, request)) return overrides[request];
       if (!request.startsWith('.')) return require(request);
       const resolved = path.resolve(path.dirname(file), request);
       return load(fs.existsSync(resolved) ? resolved : fs.existsSync(resolved+'.ts') ? resolved+'.ts' : resolved+'.tsx');
@@ -38,6 +40,7 @@ function clientHookHarness(overrides = {}) {
   function draw() {let n = 0; while (dirty) {if (++n > 50) throw Error('hook_did_not_settle'); dirty = false; cursor = 0;
     current = render(); pending.splice(0).forEach(effect => effect());} return current;}
   return {load, get current() {return current;}, mount(fn) {render = fn; draw();},
+    rerender(fn) {if (fn) render = fn; dirty = true; return draw();},
     // Inspect a real render boundary before React commits its queued effects.
     // Tests using this mode close the harness without committing that render.
     renderWithoutEffects(fn) {render = fn; dirty = false; cursor = 0; current = render(); return current;},

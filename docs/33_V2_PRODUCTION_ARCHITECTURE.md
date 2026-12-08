@@ -10267,3 +10267,25 @@ pole neid Maci kirjutatud ega commit/push tehtud. Vanu pakette ei muudeta.
 - Pärast kinnitatud saatmist järgmised tekstid, pildid ja vastused kaarti automaatselt ei korda. Päis tuleb viimati tegelikult jagatud kaardist. Eraldi Lisa link uuesti valikut ei lisata.
 - Uue muudatuse sihitud kohalikud kontrollid on seotud ettevalmistustõenditega. Uue paketi Maci rakendamine, Verceli tulemus ja tegelik nelja pakkumisliigi kontroll on ootel.
 - Pakett: selqiro-sonumite-pakkumise-link-20261124. Konto active-only alus ja varasem ajalugu säilivad. Kontoelutsükkel → Uudised → esiletõstmine → reklaamid.
+
+
+## 08.12.2026 — hobuse fotode ettevalmistus ja serveri kinnitamine
+
+c7d6496 tegelik Maci paigaldus (186/186 testi, build, commit/push), sama
+commit'i Ready / Production ning hobuse telefoni 67,0664 s ja arvuti
+70,2174 s mõõtmised on vastu võetud. Kasutaja tellis töökindlust säilitava
+kiirenduse. Uus kandidaat valib ainult hosted hobuse jaoks kolm olemasolevat
+serveri optimeeritud haru ning lisab hobuse loomise fotode kohaliku
+ettevalmistuse vormi täitmise ajal. Räsid, õigused, EE/poliitika, piltide
+järjekord, katkestusest taastamine ja lõplik tagasilugemine säilivad.
+
+Loomise režiimide vahetamine vajab ühte aktiivset kohalikku pilditöötlust
+ja aegunud järjekorra tulemuste kõrvalejätmist. Enne Avalda ei lisandu
+serverisse saatmist. Uuendaja nõuab kaht värsket täpset ainult lugemise DB
+kontrolli; SQL-i rakendamisi on 0. Uue paketi tegelik Maci/Productioni jooks
+ja mõõdetud kiirusevõit on ootel. Väljastamine nõuab lõpliku lähtepuu teste,
+eraldi PostgreSQL-i kontrolli, handoff'i, build'i ja pakiraamistiku tõendit.
+
+Praegune seis ja üks järgmine tegevus: docs/continuity/CURRENT_STATE.json.
+Ulatus: docs/architecture/horse-publication-performance-20261208.md.
+Käsk: docs/continuity/HOSTED_PORTAL.md. Lõpetatud uuendajaid ei korrata.

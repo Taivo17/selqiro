@@ -8618,3 +8618,25 @@ Kasutaja on ainus testija ja lubas V1 lehe ning vanade brauseriversioonide toe k
 Üldkuulutuse tehinguliik on hinnast ja esemekategooriast eraldi. Uus kuulutus vajab selget valikut: müük, ost, tasuta üleandmine või sobiva kategooria rent. Vana kirje teadmata liiki ei tuletata pealkirjast ega hinnast. Ost näitab eelarvet; fikseeritud rent näitab perioodi. Liigi ja hinna muutmine kasutab ühist tehingut ning mõlema versioonikontrolli.
 
 Kataloog kinnitas listings/listing_images laia avaliku SELECT-õiguse. V2 poe-rubriikide muutmisel on veel listings-otseSELECT. Selle asendamine piiratud RPC-ga ja avalike otseteede sulgemine on eraldi konkreetne turvatöö, mitte selle tehinguliigi funktsiooni tõendatud kõrvalmõju.
+
+
+## 08.12.2026 — hobuse fotode ettevalmistus ja serveri kinnitamine
+
+c7d6496 tegelik Maci paigaldus (186/186 testi, build, commit/push), sama
+commit'i Ready / Production ning hobuse telefoni 67,0664 s ja arvuti
+70,2174 s mõõtmised on vastu võetud. Kasutaja tellis töökindlust säilitava
+kiirenduse. Uus kandidaat valib ainult hosted hobuse jaoks kolm olemasolevat
+serveri optimeeritud haru ning lisab hobuse loomise fotode kohaliku
+ettevalmistuse vormi täitmise ajal. Räsid, õigused, EE/poliitika, piltide
+järjekord, katkestusest taastamine ja lõplik tagasilugemine säilivad.
+
+Loomise režiimide vahetamine vajab ühte aktiivset kohalikku pilditöötlust
+ja aegunud järjekorra tulemuste kõrvalejätmist. Enne Avalda ei lisandu
+serverisse saatmist. Uuendaja nõuab kaht värsket täpset ainult lugemise DB
+kontrolli; SQL-i rakendamisi on 0. Uue paketi tegelik Maci/Productioni jooks
+ja mõõdetud kiirusevõit on ootel. Väljastamine nõuab lõpliku lähtepuu teste,
+eraldi PostgreSQL-i kontrolli, handoff'i, build'i ja pakiraamistiku tõendit.
+
+Praegune seis ja üks järgmine tegevus: docs/continuity/CURRENT_STATE.json.
+Ulatus: docs/architecture/horse-publication-performance-20261208.md.
+Käsk: docs/continuity/HOSTED_PORTAL.md. Lõpetatud uuendajaid ei korrata.

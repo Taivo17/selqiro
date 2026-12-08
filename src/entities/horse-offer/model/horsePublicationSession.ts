@@ -13,6 +13,7 @@ import { prepareOwnerHorseDraftForm } from "../../../features/horse-offer-edit/m
 import { HorsePublicationTiming, type HorsePublicationTimingObserver } from "./horsePublicationTiming";
 import type { HorsePublicationTimingOutcome } from "./horsePublicationTimingReport";
 import { horsePublicationTimingEffects, horsePublicationTimingOutcome } from "./horsePublicationTimingEffects";
+import { PublicationPhotoPreparationQueue } from "../../listing/model/publicationPhotoPreparationQueue";
 
 export type HorseSelectedImage = Readonly<{imageId: string; isPrimary: boolean} | {file: Blob; isPrimary: boolean}>;
 export type HorsePublicationStart = Readonly<{
@@ -38,6 +39,8 @@ export type HorsePublicationDeps = {
   canAct: () => boolean;
   timingClock?: () => number;
   canObserveTiming?: () => boolean;
+  /** Create-form local work only. Owner editing and recovery never warm photos. */
+  canWarmPhoto?: (selected: Blob) => boolean;
 };
 const initial = (): HorsePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
@@ -82,12 +85,20 @@ export class HorsePublicationSession {
   private readonly uploadOrigin: string;
   private readonly timing: HorsePublicationTiming;
   private readonly effects: ReturnType<typeof horsePublicationTimingEffects>;
+  private readonly photoPreparation: PublicationPhotoPreparationQueue;
+  private preparationObserver: ReturnType<HorsePublicationTiming["capturePhotoPreparation"]>;
+  private capturingPhotos = false;
   private timingRequestKey: string | null = null;
   private view: HorsePublicationView = initial();
   constructor(private readonly deps: HorsePublicationDeps) {
     this.uploadOrigin = publicationImageUploadOrigin(deps.projectOrigin, deps.storageOrigin);
     this.timing = new HorsePublicationTiming(deps.timingClock);
     this.effects = horsePublicationTimingEffects(deps, this.timing);
+    this.photoPreparation = new PublicationPhotoPreparationQueue({...deps, digest: this.effects.digest},
+      {createTrace: this.timing.createPhotoPreparationTrace}, selected => {
+        this.check();
+        return this.capturingPhotos || !!this.operation || !!this.deps.canWarmPhoto?.(selected);
+      });
   }
   getSnapshot = () => this.view;
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
@@ -102,9 +113,10 @@ export class HorsePublicationSession {
     let finish: (outcome: HorsePublicationTimingOutcome) => void = () => {};
     try {
       finish = this.timing.begin(action); this.timingRequestKey = null;
-      if (action === "start") this.timing.capturePhotoPreparation({atStart: {
-        selected: selected.length, ready: 0, working: 0, queued: 0, failed: 0, untracked: selected.length,
-      }, traces: [], limited: false});
+      this.preparationObserver = action === "start" ? this.timing.capturePhotoPreparation(
+        this.deps.offerId === null ? this.photoPreparation.inspect(selected) : {atStart: {
+          selected: selected.length, ready: 0, working: 0, queued: 0, failed: 0, untracked: selected.length,
+        }, traces: [], limited: false}) : undefined;
     } catch { /* Optional evidence cannot control capture or publication. */ }
     return outcome => {try {
       if (this.deps.canObserveTiming && !this.deps.canObserveTiming()) {this.clearTiming(); return;}
@@ -114,8 +126,22 @@ export class HorsePublicationSession {
   private finishTimingOperation(operation: Promise<void>, finish: () => void) {
     void operation.then(finish, finish); return operation;
   }
-  private clearTiming() {this.timing.clear(); this.timingRequestKey = null;}
-  invalidate() { this.abort.abort(); this.timing.invalidate(); this.files.clear(); this.listeners.clear(); }
+  private clearTiming() {this.timing.clear(); this.preparationObserver = undefined; this.timingRequestKey = null;}
+  invalidate() { this.abort.abort(); this.timing.invalidate(); this.preparationObserver = undefined;
+    this.photoPreparation.clear(); this.files.clear(); this.listeners.clear(); }
+  warmPhotos(selected: readonly Blob[]): void {
+    if (this.deps.offerId !== null || this.operation || this.view.phase !== "editing" || this.hasJournal()) return;
+    try {
+      this.check();
+      if (!selected.every(file => this.deps.canWarmPhoto?.(file))) {this.photoPreparation.clear(); return;}
+      this.photoPreparation.warm(selected);
+    } catch { this.photoPreparation.clear(); }
+  }
+  /** Clear optional work when the form becomes inactive; an explicit immutable
+   * publication keeps its captured queue until it finishes. */
+  pausePhotoPreparation(): void {
+    if (!this.operation && this.view.phase === "editing") this.photoPreparation.clear();
+  }
   private change(patch: Partial<HorsePublicationView>) {
     this.view = Object.freeze({...this.view, ...patch}); for (const fn of this.listeners) fn();
   }
@@ -191,6 +217,7 @@ export class HorsePublicationSession {
       if (this.deps.offerId && this.view.phase === "published" && this.view.confirmed) return Promise.resolve();
       this.clearTiming(); this.change(initial()); return Promise.resolve();
     }
+    this.photoPreparation.clear();
     return this.run(async () => {
       const j = this.journal();
       const result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
@@ -206,6 +233,9 @@ export class HorsePublicationSession {
     // Capture every scalar and Blob synchronously, before the cross-tab lock.
     let captured: HorsePublicationStart;
     try {
+      if (!Array.isArray(input.gallery) || input.gallery.length > 10
+        || Object.keys(input.gallery).length !== input.gallery.length
+        || Object.keys(input.gallery).some((key, index) => key !== String(index))) throw new Error("images_invalid");
       captured = {...JSON.parse(JSON.stringify({...input, gallery: []})), gallery: input.gallery.map(image => {
         if ("imageId" in image) return {...image};
         if (!(image.file instanceof Blob) || image.file.size < 1 || image.file.size > 25 * 1024 * 1024) throw new Error("images_invalid");
@@ -213,9 +243,20 @@ export class HorsePublicationSession {
       })};
       if (captured.gallery.length > 10 || captured.gallery.reduce((n, image) => n + ("file" in image ? image.file.size : 0), 0) > 100 * 1024 * 1024)
         throw new Error("images_invalid");
+      if (this.deps.offerId === null && !this.hasJournal()) {
+        // Consume this queue's immutable snapshot, not an unrelated Blob slice
+        // which would repeat the codec work. Preserve mixed-gallery ordering.
+        this.capturingPhotos = true;
+        const snapshots = this.photoPreparation.capture(selected, this.preparationObserver);
+        let next = 0;
+        captured = {...captured, gallery: captured.gallery.map(image => "file" in image
+          ? {file: snapshots[next++], isPrimary: image.isPrimary} : image)};
+      }
     } catch { this.change({message: "checkImages"}); finishTiming("refused"); return Promise.resolve(); }
+    finally { this.capturingPhotos = false; }
     return this.finishTimingOperation(this.run(async () => {
       if (this.hasJournal()) {
+        this.photoPreparation.clear();
         const j = this.journal(), result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
         if (["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
       }
@@ -223,8 +264,10 @@ export class HorsePublicationSession {
       for (const image of captured.gallery) {
         if ("imageId" in image) { gallery.push(image); continue; }
         this.change({message: "preparingPhotos"});
-        const prepared = await this.timing.measure("preparation", () => preparePublicationFile(image.file, this.deps.uuid(),
-          {...this.deps, digest: this.effects.digest, preparePhoto: this.effects.preparePhoto}, {signal: this.abort.signal, checkContext: this.check}));
+        const prepared = await this.timing.measure("preparation", () => this.deps.offerId === null
+          ? this.photoPreparation.prepare(image.file, this.deps.uuid(), {signal: this.abort.signal, checkContext: this.check})
+          : preparePublicationFile(image.file, this.deps.uuid(), {...this.deps, digest: this.effects.digest,
+            preparePhoto: this.effects.preparePhoto}, {signal: this.abort.signal, checkContext: this.check}));
         this.check(); this.timing.prepared(image.file.size, prepared.bytes.size); preparation.push(prepared.preparation); this.files.set(prepared.preparation.clientFileId, prepared.bytes);
         gallery.push({clientFileId: prepared.preparation.clientFileId, byteLength: prepared.preparation.uploadBytes,
           sha256: prepared.preparation.uploadSha256, isPrimary: image.isPrimary});
@@ -251,6 +294,8 @@ export class HorsePublicationSession {
       if (captured.length > 10) throw new Error("images_invalid");
     } catch { this.change({message: "checkImages"}); finishTiming("refused"); return Promise.resolve(); }
     return this.finishTimingOperation(this.run(async () => {
+      this.photoPreparation.clear();
+      await this.photoPreparation.waitForIdle({signal: this.abort.signal, checkContext: this.check}); this.check();
       let j = this.journal();
       let result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
       if (result.state === "not_found") {
@@ -291,6 +336,7 @@ export class HorsePublicationSession {
     await this.readResult(await this.effects.request("publish", this.scope(this.journal()), this.abort.signal), this.journal());
   }
   cancel = (): Promise<void> => this.run(async () => {
+    this.photoPreparation.clear();
     const j = this.journal();
     const result = await this.readResult(await this.effects.request("cancel", this.scope(j), this.abort.signal), j);
     if (!["cancelled", "published"].includes(result.state)) throw new Error("outcome_unknown");
@@ -318,7 +364,7 @@ export class HorsePublicationSession {
           || JSON.stringify(journal.command) !== JSON.stringify(intent)) throw new Error("context_changed");
         this.deps.clearJournal();
       }
-      this.files.clear(); this.terminal = null;
+      this.files.clear(); this.photoPreparation.clear(); this.terminal = null;
       this.change({...initial(), message});
     });
   };
@@ -327,7 +373,7 @@ export class HorsePublicationSession {
     const expected = this.terminal;
     return this.run(async () => {
       const j = this.journal(); if (j.requestKey !== expected) throw new Error("context_changed");
-      this.deps.clearJournal(); this.clearTiming(); this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
+      this.deps.clearJournal(); this.clearTiming(); this.files.clear(); this.photoPreparation.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
     });
   };
 }

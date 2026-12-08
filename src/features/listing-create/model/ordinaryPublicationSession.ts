@@ -42,6 +42,7 @@ export type PublicationSessionDeps = {
   putPart: (url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) => Promise<void>;
   uuid: () => string; digest: (bytes: Blob) => Promise<string>; preparePhoto?: PrepareListingPhoto;
   timingClock?: () => number;
+  canOwnForm?: () => boolean;
 };
 const initial = (): PublicationView => ({phase: "editing", message: "", snapshot: null, receipt: null});
 function recoveryMessage(detail: PublicationRecoveryDetail, fallback: string): string {
@@ -75,6 +76,8 @@ export class OrdinaryPublicationSession {
   private readonly photoPreparation: PublicationPhotoPreparationQueue;
   private readonly timing: OrdinaryPublicationTiming;
   private readonly effects: ReturnType<typeof ordinaryPublicationTimingEffects>;
+  private warmPermission: ((file: Blob) => boolean) | undefined;
+  private photoCapturePending = false;
   private preparationObserver: ReturnType<OrdinaryPublicationTiming["capturePhotoPreparation"]>;
   private timingRequestKey: string | null = null;
   view: PublicationView = initial();
@@ -84,7 +87,10 @@ export class OrdinaryPublicationSession {
     this.timing = new OrdinaryPublicationTiming(deps.timingClock);
     this.effects = ordinaryPublicationTimingEffects(this.deps, this.timing);
     this.photoPreparation = new PublicationPhotoPreparationQueue({...this.deps, digest: this.effects.digest},
-      {createTrace: this.timing.createPhotoPreparationTrace});
+      {createTrace: this.timing.createPhotoPreparationTrace}, file => {
+        this.checkGeneration(this.generation);
+        return !!this.operation || this.photoCapturePending || !this.warmPermission || this.warmPermission(file);
+      });
   }
   subscribe(fn: (view: PublicationView) => void) { this.listener = fn; fn(this.view); return () => { this.listener = () => {}; }; }
   getTimingSnapshot = () => this.timing.getSnapshot();
@@ -109,17 +115,30 @@ export class OrdinaryPublicationSession {
     void operation.then(finish, finish); return operation;
   }
   invalidate() { this.generation++; this.abort.abort(); this.timing.invalidate(); this.preparationObserver = undefined;
-    this.listener = () => {}; this.files.clear(); this.photoPreparation.clear(); }
-  warmPhotos(selected: readonly Blob[]) {
-    if (!this.abort.signal.aborted && !this.operation && this.view.phase === "editing") this.photoPreparation.warm(selected);
+    this.photoCapturePending = false; this.listener = () => {}; this.files.clear(); this.photoPreparation.clear(); }
+  warmPhotos(selected: readonly Blob[], permitted?: (file: Blob) => boolean) {
+    if (!this.abort.signal.aborted && !this.operation && !this.photoCapturePending && this.view.phase === "editing") {
+      this.warmPermission = permitted; this.photoPreparation.warm(selected);
+    }
+  }
+  /** The shared create form can change to horse mode without discarding its
+   * ordinary controller or journal. Retire only optional, unsubmitted work. */
+  pausePhotoPreparation(): void {
+    if (!this.operation && !this.photoCapturePending && this.view.phase === "editing") this.photoPreparation.clear();
   }
   capturePhotos(selected: readonly Blob[]): Blob[] {
-    if (this.abort.signal.aborted) throw new Error("context_changed");
-    return this.photoPreparation.capture(selected, this.preparationObserver);
+    this.checkGeneration(this.generation);
+    this.photoCapturePending = true;
+    try {return this.photoPreparation.capture(selected, this.preparationObserver);}
+    catch (error) {this.photoCapturePending = false; throw error;}
   }
+  /** The explicit action owns captured bytes across its draft/policy waits.
+   * Refusal releases this local lease; it never grants actor ownership. */
+  releasePhotoCapture(): void {this.photoCapturePending = false;}
   private change(patch: Partial<PublicationView>) { this.view = Object.freeze({...this.view, ...patch,
     ...(Object.hasOwn(patch, "message") ? {messageParams: patch.messageParams, recovery: patch.recovery} : {})}); this.listener(this.view); }
-  private checkGeneration(g: number) { if (g !== this.generation || this.abort.signal.aborted) throw new Error("context_changed"); }
+  private checkGeneration(g: number) { if (g !== this.generation || this.abort.signal.aborted
+    || (this.deps.canOwnForm && !this.deps.canOwnForm())) throw new Error("context_changed"); }
   private args(j: JourneyJournal) { return {expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey}; }
   private journal(): JourneyJournal {
     try { const journal = bindOrdinaryPublicationJournal(this.deps.readJournal(), this.deps.actor);
@@ -267,7 +286,7 @@ export class OrdinaryPublicationSession {
       try { await (measureTotal ? measurePhotoTask("total", () => work(g)) : work(g)); }
       catch (error) { this.failed(g, error, "outcomeUnknown"); }
     }).catch(error => { this.failed(g, error, "busyElsewhere", "lock"); });
-    this.operation = operation.finally(() => { this.operation = null; }); return this.operation;
+    this.operation = operation.finally(() => { this.operation = null; this.releasePhotoCapture(); }); return this.operation;
   }
   private async status(g: number, j: JourneyJournal, signal = this.abort.signal, expectedAttemptId?: string) {
     this.stage = "status";
@@ -362,6 +381,7 @@ export class OrdinaryPublicationSession {
       if (problem) throw new Error(problem);
       captured = this.capturePhotos(selected);
     } catch (error) {
+      this.releasePhotoCapture();
       if (error instanceof Error && error.message === "offer_location_expired" && !this.hasIntent()) {
         this.change({phase: "editing", message: "locationSelectionExpired"}); finishTiming("refused"); return Promise.resolve();
       }

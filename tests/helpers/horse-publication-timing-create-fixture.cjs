@@ -3,14 +3,15 @@ const assert = require('node:assert/strict');
 const {clientHookHarness} = require('./horse-publication-timing-hook-harness.cjs');
 const {fixture, draft, policies, actor} = require('./horse-publication-timing-fixture.cjs');
 const {HorsePublicationSession} = require('../../src/entities/horse-offer/model/horsePublicationSession.ts');
+const {PublicationPhotoPreparationLane} = require('../../src/entities/listing/model/publicationPhotoPreparationLane.ts');
 const nodes = tree => Array.isArray(tree) ? tree.flatMap(nodes) : tree && typeof tree === 'object' ? [tree, ...nodes(tree.props?.children)] : [];
 
 /** Real hook and create onSubmit; child fields are inert JSX tokens so the test
  * exercises orchestration without claiming a browser render or user gesture. */
-async function createFixture(work, {count = 1, capture} = {}) {
+async function createFixture(work, {count = 1, capture, beforeMount} = {}) {
   const f = fixture(count), form = draft(), saved = new Map(), controllers = [];
   form.files = f.originals; const previous = Object.fromEntries(['localStorage', 'navigator'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
-  const origin = process.env.NEXT_PUBLIC_SUPABASE_URL; let allowed = true, captures = 0;
+  const origin = process.env.NEXT_PUBLIC_SUPABASE_URL; let allowed = true, captures = 0, hashes = 0, ids = 0;
   Object.defineProperty(globalThis, 'localStorage', {configurable: true, value: {
     getItem: key => saved.get(key) ?? null,
     setItem: (key, value) => {saved.set(key, value); f.deps.writeJournal(JSON.parse(value));},
@@ -20,7 +21,8 @@ async function createFixture(work, {count = 1, capture} = {}) {
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://abcdefghijklmnopqrst.supabase.co';
   const overrides = {
     'src/entities/horse-offer/model/horsePublicationSession.ts': {HorsePublicationSession: class extends HorsePublicationSession {
-      constructor(deps) {super({...deps, timingClock: f.deps.timingClock}); controllers.push(this);}
+      constructor(deps) {super({...deps, timingClock: f.deps.timingClock,
+        digest: bytes => {hashes++; return deps.digest(bytes);}, uuid: () => {ids++; return deps.uuid();}}); controllers.push(this);}
     }},
     'src/entities/horse-offer/api/horsePublicationClient.ts': f.clients.horse,
     'src/entities/listing/api/publicationJourneyClient.ts': f.clients.parts,
@@ -38,16 +40,19 @@ async function createFixture(work, {count = 1, capture} = {}) {
     overrides[`src/features/listing-create/components/${component}.tsx`] = {__esModule: true, default: component};
   overrides['src/features/horse-publication/components/HorsePublicationAction.tsx'] = {__esModule: true, default: 'HorsePublicationAction'};
   const h = clientHookHarness(overrides);
+  const lane = new PublicationPhotoPreparationLane(f.deps.preparePhoto);
   const props = {userId: actor.userId, entry: {actor, captureSubmission() {captures++; capture?.(f); return () => {};}, finishHorse() {}},
     publication: {ownsForm: () => allowed, canAct: () => allowed, contextReady: true, contextError: null, enabled: true,
-      view: {phase: 'editing'}, retryContext() {}}};
+      view: {phase: 'editing'}, retryContext() {}, prepareLocalPhoto: lane.preparePhoto}};
   try {
+    beforeMount?.({f, form, props, lane});
     const Form = h.load('src/features/listing-create/components/ListingCreateIdentityForm.tsx').default;
     h.mount(() => Form(props)); await h.flush();
     const action = () => nodes(h.current).find(node => node.type === 'HorsePublicationAction').props;
     const accept = async () => {nodes(h.current).find(node => node.type === 'HorseOfferPublicationGate').props.onPoliciesChange(policies()); await h.flush();};
-    await work({f, form, props, h, action, accept, controllers, saved,
-      get captures() {return captures;}, set allowed(value) {allowed = value;},
+    await work({f, form, props, h, action, accept, controllers, saved, lane,
+      get captures() {return captures;}, get hashes() {return hashes;}, get ids() {return ids;}, set allowed(value) {allowed = value;},
+      rerender: changes => {if (changes) Object.assign(props, changes); return h.rerender(() => Form(props));},
       renderBeforeEffects: changes => h.renderWithoutEffects(() => Form({...props, ...changes}))});
   } finally {
     h.close(); f.session.invalidate(); assert.equal(h.listenerCount('storage'), 0); assert.equal(h.listenerCount('beforeunload'), 0);

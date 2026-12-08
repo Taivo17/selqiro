@@ -10,8 +10,9 @@ const {actor, id, deferred, until} = require('./helpers/horse-publication-timing
 const {HorsePublicationTiming} = require('../src/entities/horse-offer/model/horsePublicationTiming.ts');
 const metric = (report, stage) => report.client.find(item => item.stage === stage);
 
-test('horse actual create click starts before submission capture and excludes earlier policy and form time', async () => {
+test('horse actual create click reuses early local preparation and starts before submission capture', async () => {
   await createFixture(async h => {
+    assert.equal(h.f.encodes, 1); assert.equal(h.hashes, 0); assert.equal(h.ids, 0); assert.equal(h.f.journal, null);
     h.f.advance(500); assert.equal(h.action().canSubmit, false); await h.action().onSubmit();
     assert.equal(h.captures, 0); assert.equal(h.action().session.getTimingSnapshot(), null); assert.equal(h.f.calls.length, 0);
     await h.accept(); assert.equal(h.action().canSubmit, true); const before = h.f.clock;
@@ -19,8 +20,10 @@ test('horse actual create click starts before submission capture and excludes ea
     const report = h.action().timing;
     assert.equal(report.outcome, 'published'); assert.equal(report.totalMs, h.f.clock - before); assert.ok(report.totalMs >= 25);
     assert.equal(h.captures, 1); assert.equal(h.f.journal.command.content.title, 'Private horse title');
-    assert.deepEqual(report.photoPreparation.atStart, {selected: 1, ready: 0, working: 0, queued: 0, failed: 0, untracked: 1});
-    assert.equal(report.photoPreparation.phases.find(item => item.stage === 'prepare').afterStartCount, 1);
+    assert.deepEqual(report.photoPreparation.atStart, {selected: 1, ready: 1, working: 0, queued: 0, failed: 0, untracked: 0});
+    const preparation = report.photoPreparation.phases.find(item => item.stage === 'prepare');
+    assert.equal(preparation.beforeStartCount, 1); assert.equal(preparation.afterStartCount, 0);
+    assert.equal(preparation.afterStartMs, 0); assert.equal(h.f.encodes, 1); assert.equal(h.hashes, 2);
     assert.equal(metric(report, 'policy'), undefined); assert.equal(metric(report, 'owner_read').count, 1);
     assert.equal(h.action().canDownloadTiming(), true); assert.equal(h.f.calls.filter(call => call.action === 'prepare').length, 1);
   }, {capture: f => f.advance(25)});
@@ -46,24 +49,26 @@ test('horse actual create invalid details close timing without creating an immut
   }, {count: 0});
 });
 
-test('horse actual create duplicate clicks keep one session operation and preserve the first captured content', async () => {
+test('horse actual create duplicate clicks join in-flight local preparation and preserve the first captured content', async () => {
+  const gate = deferred();
   await createFixture(async h => {
-    const gate = deferred(); h.f.hooks.codec = () => gate.promise; await h.accept();
+    await h.accept();
     const first = h.action().onSubmit(), second = h.action().onSubmit(); assert.equal(first, second);
     h.form.title.value = 'Later private title'; gate.resolve(); await first; await h.h.flush();
     assert.equal(h.action().timing.outcome, 'published'); assert.equal(h.action().timing.photos.prepared, 1);
     assert.equal(h.f.journal.command.content.title, 'Private horse title'); assert.equal(h.f.calls.filter(call => call.action === 'prepare').length, 1);
-  });
+  }, {beforeMount: ({f}) => {f.hooks.codec = () => gate.promise;}});
 });
 
 test('horse actual create reports an interrupted context after an awaited codec without sending a new intent', async () => {
+  const gate = deferred();
   await createFixture(async h => {
-    const gate = deferred(); h.f.hooks.codec = () => gate.promise; await h.accept();
+    await h.accept();
     const session = h.action().session, work = h.action().onSubmit(); await until(() => h.f.encodes === 1);
     h.allowed = false; gate.resolve(); await work; assert.equal(session.getTimingSnapshot().outcome, 'aborted');
     await h.h.flush(); assert.equal(h.action().timing, null); assert.equal(h.action().canDownloadTiming(), false);
     assert.equal(h.f.journal, null); assert.equal(h.f.calls.length, 0);
-  });
+  }, {beforeMount: ({f}) => {f.hooks.codec = () => gate.promise;}});
 });
 
 test('horse actual create does not relabel verified publication when a later consumer rejects the returned Promise', async () => {
@@ -129,7 +134,7 @@ test('horse timing UI shows real preparation and owner readback in both language
     assert.match(html, language === 'en' ? /Checking the saved horse listing/ : /Salvestatud hobusekuulutuse kontroll/);
     assert.match(html, language === 'en' ? /Saving recovery data/ : /Taasteandmete salvestamine/);
     assert.match(html, language === 'en' ? /Not yet prepared: 1/ : /Veel ette valmistamata: 1/);
-    assert.match(html, language === 'en' ? /Earlier form filling and accepting the terms are excluded/ : /Varasem vormi täitmine ja tingimustega nõustumine ei kuulu kogukestusse/);
+    assert.match(html, language === 'en' ? /Earlier photo preparation, form filling and accepting the terms are excluded/ : /Varasem piltide ettevalmistus, vormi täitmine ja tingimustega nõustumine ei kuulu kogukestusse/);
     const exported = JSON.parse(decodeURIComponent(html.match(/href="data:application\/json;charset=utf-8,([^"]+)"/)[1]));
     assert.deepEqual(exported, report); assert.equal(h.render({report: {...report, content: 'private'}}), '');
   }

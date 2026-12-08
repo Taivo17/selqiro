@@ -1,6 +1,7 @@
 "use client";
 
 import {prepareListingPhoto} from "../../../entities/listing/model/listingPhotoPreparation";
+import {PublicationPhotoPreparationLane} from "../../../entities/listing/model/publicationPhotoPreparationLane";
 import type { OrdinaryPublicationTimingReport } from "../../../entities/listing/model/ordinaryPublicationTimingReport";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { v2IntegrationEnabled, publicationUploadOrigin } from "../../../shared/config/v2Integration";
@@ -35,6 +36,9 @@ const journalKey = (a: PublicationActor) => `selqiro:v2:publication:1:${a.userId
  * change retires commands synchronously before asynchronous context reads. */
 export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}) {
   const session = useRef<OrdinaryPublicationSession | null>(null), epoch = useRef(0);
+  const preparationLane = useRef<PublicationPhotoPreparationLane | null>(null);
+  if (!preparationLane.current) preparationLane.current = new PublicationPhotoPreparationLane(prepareListingPhoto);
+  const prepareLocalPhoto = preparationLane.current.preparePhoto;
   const owner = useRef<PublicationActor | null>(null), ready = useRef(false);
   // Hide old diagnostics and revoke their captured download handlers during a
   // new-account render, before effect cleanup has retired the old session.
@@ -52,9 +56,9 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
   const rejectedOwner = useRef<PublicationActor | null>(null);
   const contextFailure = useRef<(expected: PublicationActor, detail?: PublicationRecoveryDetail) => void>(() => {});
   const enabled = v2IntegrationEnabled();
-  const canAct = useCallback((expected: PublicationActor) => ready.current && sameActor(owner.current, expected)
+  const canAct = useCallback((expected: PublicationActor) => expected.userId === userId && renderedUserId.current === userId && ready.current && sameActor(owner.current, expected)
     && !identityChangePending(userId), [userId]);
-  const ownsForm = useCallback((expected: PublicationActor) => sameActor(owner.current, expected)
+  const ownsForm = useCallback((expected: PublicationActor) => expected.userId === userId && renderedUserId.current === userId && sameActor(owner.current, expected)
     && !identityChangePending(userId), [userId]);
   const rejectContext = useCallback((expected: PublicationActor) => contextFailure.current(expected), []);
 
@@ -114,7 +118,8 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
               onContextRejected: detail => {
                 if (alive && epoch.current === generation && session.current === s) reject(stableActor, detail);
               },
-              putPart: putPublicationPart, uuid: () => crypto.randomUUID(), preparePhoto: prepareListingPhoto,
+              putPart: putPublicationPart, uuid: () => crypto.randomUUID(), preparePhoto: prepareLocalPhoto,
+              canOwnForm: () => ownsForm(stableActor),
               digest: async bytes => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await bytes.arrayBuffer())), b => b.toString(16).padStart(2, "0")).join(""),
             });
             session.current = s;
@@ -180,6 +185,6 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
   const canDownloadTiming = () => {try {return !!actor && actor.userId === renderedUserId.current && canAct(actor)
     && timing !== null && session.current?.getTimingSnapshot() === timing;}
     catch {return false;}};
-  return {enabled, actor, view, timing, canDownloadTiming, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext,
+  return {enabled, actor, view, timing, canDownloadTiming, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext, prepareLocalPhoto,
     retryContext: () => { if (contextError) setContextRequest(value => value + 1); }};
 }

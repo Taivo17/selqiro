@@ -1,44 +1,45 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 08.12.2026 Europe/Tallinn — b1194b8 vastu võetud; hobusekuulutuse ajamõõtmine
+Seisukirje: 08.12.2026 Europe/Tallinn — c7d6496 vastu võetud; hobuse piltide kiirendus
 
 ## Praegune checkpoint
 
-b1194b8 tegelik Maci raport, täielik puu, matching Ready / Production ning telefoni/arvuti tavakuulutuse ajad on vastu võetud. Kasutaja soovib nüüd mõõta hobusekuulutuse lisamist. Uue mõõtmispaketi tegelik Maci jooks ja hobuse ajavõrdlus on ootel.
+Hobuse ajamõõtmise c7d6496 tegelik Maci paigaldus, sama commit’i Ready / Production ning telefoni ja arvuti mõõtmised on vastu võetud. Kasutaja tellis serveri korduvate pöördumiste vähendamise ja fotode kohaliku ettevalmistuse enne Avalda vajutamist. Käesolev uus pakett vajab eraldi tegelikku Maci jooksu ja järelmõõtmist.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** docs/continuity/history/before-horse-timing-20261208-b1194b8 säilitab kolm eelmist seisufaili. Neli põhidokumenti säilitavad kogu varasema teksti dateeritud lisanduse järel.
-- **Kinnitatud alus:** b1194b8ff83aa495e7cc000721924a7aaf5b63f3; puu 7d2c7b5fd841de38631f3279e180cdb97ff23526; 3206 faili. Maci 216 testi 16 failis, handoff, build, kaks ainult lugemise kontrolli ja commit/push vastu võetud; sõltumatu vastuvõtt 28/28.
-- **Lähtepakett:** selqiro-hobuse-ajakulu-20261208; scope horse_publication_timing; ainult mõõtmine, SQL-ühendusi ja -kirjutusi 0.
-- **Mõõtmine:** Tavakuulutuse JSON on kasutaja sõnul telefonist: 55,1799 s; arvuti kuvatõmmis 50,0839 s. Mõlemal kümme fotot valmis klõpsuhetkel. Hobuse tegelikku aega veel ei ole.
-- **Parandus:** Hobuse loomise Avalda klõpsust algav mälus ajaraport, sealhulgas olemasolev ettevalmistus ja nõutav owner-read lõppkontroll. Serveri olemasolevate etappide täpsemad nimed.
-- **Töökindlus:** Hobuse piltide järjestikune ettevalmistus/saatmine, muutumatu käsk, andmekontrollid, taastamine, piiratud kordusreeglid, avaldamise kviitung ja sisu/pildijärjestuse tagasilugemine säilivad.
-- **Ulatus:** Hobuse loomise ajaraporti kasutajaliides ja jagatud hobuse sessiooni passiivne vaatlus. Omaniku muutmise vaate esitlus ning teiste pakkumisliikide käitumine säilivad.
+- **Ajalugu:** docs/continuity/history/before-horse-performance-20261208-c7d6496 säilitab kolm eelmist seisufaili. Varasemad lõpetatud uuendajad ei ole uued käivitamisjuhised.
+- **Kinnitatud alus:** c7d649665922f346b37e68bc4f714cf8ebd75236; puu b5650581794605c6183a5004e09a1f1f54482bff; 3225 faili. Maci 186/186 testi, handoff, build ja commit/push ning sõltumatu vastuvõtt 28/28. Ajastuse pakett tegi 0 SQL-päringut.
+- **Klient:** Hobuse loomise fotode kohalik ettevalmistus toimub valiku järel; Avalda seob muutumatu valiku, töötlusretsepti ja räsi. Loomise režiimide järjekorrad jagavad ühe aktiivse pilditöötluse piiri. Konto/režiimi/valiku vahetus ei taaskasuta aegunud tööd.
+- **Lähtepakett:** selqiro-hobuse-kiirendus-20261208; scope horse_publication_performance. Kaks eraldi kontrollitud osa, üks terviklik rakenduspakett.
+- **Mõõtmine:** Hobuse telefoniraport 67,0664 s; arvuti kuvatõmmised 70,2174 s; kümme fotot. Klõpsuhetkel polnud ühtegi ette valmistatud. Telefonis ettevalmistus 16,0948 s ja kinnitamine 31,5843 s, arvutis 2,5426 s ja 44,9244 s. Üksikkatsed ei määra lubatavat kiirusevõitu.
+- **Server:** Ainult hosted hobuse pilditöötlus valib olemasoleva atomic-v1 WEB-finaliseerimise, atomic-v1 SOURCE-kinnituse/töötlusõiguse ja acknowledged-v1 failiosa kviitungi. Taastumise ja ebaselge saatmise ListParts-kontroll säilib.
+- **Töökindlus:** SOURCE/WEB tegelike baitide kontroll, õigused, EE/poliitika, pildijärjekord, katkestusest taastamine, korduse piirid ja salvestatud hobuse tagasilugemine säilivad. Enne Avalda ei saadeta pilte serverisse.
 
 ## Tegelik kohalik katse
 
-- Väljastamine nõuab lõpliku lähtepuu sihitud kliendi/serveri katseid, üleandmise kontrolli, värsket Next build’i ning pakiraamistiku kontrolli. Täpsed käsud ja räsid asuvad proof/validation all.
-- b1194b8 vastuvõtuks varasemat uuendajat, teste, build’i ega SQL-i ei korratud. Uus kandidaat rekonstrueeriti täpsest Git-objektist ja kontrollitud 3206 failist.
+- Väljastamine nõuab täpse lähtepuu sihitud kliendi/serveri teste, eraldi PostgreSQL-i kontrolli, üleandmise kooskõla, värsket Next build’i ja uuendaja piiratud raamistikuteste. Tulemused ja räsid on paketi proof/validation all.
+- Uus kandidaat põhineb kontrollitud c7d6496 puul ja tegelikul Git-objektil. Varasemaid Maci uuendajaid ja SQL-i ei korratud. Kohalikud sünteetilised katsed ei ole päris Production-kasutuskatse.
+- Kohalik pärisbrauseri katse jäi käivitamata, sest testikeskkonnas puudub Chromiumi käivitusfail. Brauseri pildikoodeki läbimist ega telefoni/arvuti kasutuskatset ei väideta; need kinnitatakse uue paigalduse järel.
 
 ## Production / kasutajaliides
 
-- b1194b8 on kasutaja kuvatõmmisel Ready 36s / Production. 36 s on deployment, mitte kuulutuse avaldamisaeg. Telefon ja arvuti kinnitasid kümne fotoga tavakuulutuse.
-- Hobuse ajamõõtmine on ettevalmistatud muudatus. Maci jooks, sama uue commit’i Ready / Production ning tegelik hobuse ajaraport on ootel.
+- c7d6496 on kasutaja kuvatõmmisel Ready 38s / Production. 38 s on deployment, mitte kuulutuse avaldamisaeg. Mõlema seadme hobuse avaldamise tulemus oli kinnitatud.
+- Uue kiirenduse tegelik Maci jooks, kaks värsket täpset ainult lugemise andmebaasikontrolli, sama uue commit’i Ready / Production ja telefoni/arvuti järelmõõtmine on ootel. Uut SQL-i ei rakendata.
 
 ## Üks järgmine töö
 
-Käivitada hobuse ajakulu pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON ja sama commit’i Ready / Production; seejärel hobusekuulutuse JSON-ajaraport telefonist ja arvutist samade kümne fotoga ning seadme märge.
+Käivitada uus hobuse kiirenduse pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON ja sama uue commit’i Ready / Production; seejärel võrreldavad kümne fotoga hobuse ajaraportid telefonist ja arvutist.
 
-**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset b1194b8 HEAD-i, kogu tööpuu/indexi ja sõltuvuste vastavust ning kinnitatud remote’i. Ebaselget jooksu ei korrata pimesi. Varasemat SQL-i ei taasesitata.
+**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset c7d6496 HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust, kinnitatud remote’i ning värsket täpset andmebaasi lugemiskontrolli. Puuduvat andmebaasivõimet ei parandata automaatselt. Ebaselget jooksu ei korrata pimesi.
 
 ## Loe ainult vajalikku
 
 - docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.
-- docs/architecture/horse-publication-timing-20261208.md — ajastuse ja lõppkontrolli ulatus.
-- docs/continuity/horse-timing-prepared-20261208.json — väljastamise leping.
-- docs/continuity/listing-timing-accepted-20261208.json — b1194b8 tegelik vastuvõtt.
+- docs/architecture/horse-publication-performance-20261208.md — muudatuse ulatus ja kaitsete säilimine.
+- docs/continuity/horse-performance-prepared-20261208.json — väljastamise leping.
+- docs/continuity/horse-timing-accepted-20261208.json — c7d6496 ja mõõtmiste vastuvõtt.
 
 ## Säilivad piirid
 
@@ -67,9 +68,9 @@ Käivitada hobuse ajakulu pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON ja s
 
 ## Keskkond
 
-- Maci kinnitatud seis: /Users/taivo/selqiro, main, HEAD b1194b8ff83aa495e7cc000721924a7aaf5b63f3, origin https://github.com/Taivo17/selqiro.git. Uus pakett kontrollib tegelikku seisu enne kirjutust.
-- Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2 säilivad; see ajastuspakett SQL-ühendust ei ava.
-- Sõltuvused, SQL-lähtefailid, pildiprotsessori režiimid ja teenusepakkuja seadistus säilivad. Kohalik sünteetiline katse ei ole tegelik kasutaja avaldamine.
+- Viimane tegelik Maci seis raportist: 08.12.2026 kell 19.48 Europe/Tallinn, /Users/taivo/selqiro, puhas main, c7d6496; origin https://github.com/Taivo17/selqiro.git. Uuendaja kontrollib uut tegelikku seisu enne kirjutust.
+- Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2 säilivad. Kaks kontrolli on ainult lugemiseks; rakendamiste arv 0.
+- Sõltuvusi, SQL-lähtefaile, teenusepakkuja seadistust, teiste sisutüüpide serverirežiime ega kontoandmeid ei muudeta.
 
 ## Ajalugu (mitte praegused käsud)
 

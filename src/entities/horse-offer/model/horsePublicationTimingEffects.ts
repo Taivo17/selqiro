@@ -1,7 +1,7 @@
 import type { HorsePublicationDeps, HorsePublicationView } from "./horsePublicationSession";
 import { HorsePublicationTiming } from "./horsePublicationTiming";
 import type { HorsePublicationClientStage, HorsePublicationTimingOutcome } from "./horsePublicationTimingReport";
-import { timePhotoPreparationTask } from "../../../shared/media/photoPreparationTiming";
+import { timePhotoPreparationTask, type PhotoPreparationObserver } from "../../../shared/media/photoPreparationTiming";
 
 const stages: Readonly<Record<string, HorsePublicationClientStage>> = Object.freeze({
   prepare: "prepare", status: "status", publish: "publish", "image-prepare": "image_prepare",
@@ -12,10 +12,10 @@ const stages: Readonly<Record<string, HorsePublicationClientStage>> = Object.fre
 export function horsePublicationTimingEffects(deps: HorsePublicationDeps, timing: HorsePublicationTiming) {
   return {
     digest: (bytes: Blob) => timing.measure("hash", () => deps.digest(bytes)),
-    preparePhoto: deps.preparePhoto ? (bytes: Blob, signal?: AbortSignal) => {
+    preparePhoto: deps.preparePhoto ? (bytes: Blob, signal?: AbortSignal, _observer?: PhotoPreparationObserver, checkContext?: () => void) => {
       let trace: ReturnType<HorsePublicationTiming["createPreparationTrace"]>;
       try {trace = timing.createPreparationTrace();} catch { /* Optional evidence. */ }
-      return timePhotoPreparationTask(trace, "prepare", () => deps.preparePhoto!(bytes, signal, trace));
+      return timePhotoPreparationTask(trace, "prepare", () => deps.preparePhoto!(bytes, signal, trace, checkContext));
     } : undefined,
     writeJournal: (journal: Parameters<HorsePublicationDeps["writeJournal"]>[0]) =>
       timing.measureSync("journal_store", () => deps.writeJournal(journal)),

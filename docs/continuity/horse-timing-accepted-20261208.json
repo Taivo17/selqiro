@@ -1,0 +1,28 @@
+{
+  "acceptance_checks": 28,
+  "actual_mac_report_sha256": "fe68a16acd64797d2037212eca9795ec951bfbe5548bc845cbac247ead63d731",
+  "build": "passed",
+  "commit": "c7d649665922f346b37e68bc4f714cf8ebd75236",
+  "database_apply_count": 0,
+  "database_requests": 0,
+  "deployment": "matching user screenshot Ready / Production; not Vercel API proof",
+  "desktop": {
+    "evidence": "user screenshots",
+    "outcome": "confirmed",
+    "totalMs": 70217.4
+  },
+  "do_not_rerun": "Completed horse timing updater and earlier accepted installers.",
+  "files": 3225,
+  "format": "selqiro-horse-timing-accepted-20261208-v1",
+  "installation_review_sha256": "53135ba356b69eec1fd8555ca8b6747cc4d5a1732d1b3442fc37fa5fed8866a4",
+  "mac_observation": "2026-12-08 19:48 Europe/Tallinn",
+  "mac_tests": 186,
+  "measurement_limits": "One trial per device; photo preparation after click; overlapping phase totals; desktop byte volumes not supplied.",
+  "phone": {
+    "json_sha256": "e5d32dc2ba4fc836f860c541be0181e77b4dbb046448dfdb0d1564fa0c3d0846",
+    "outcome": "published",
+    "totalMs": 67066.4
+  },
+  "push": "verified",
+  "tree": "b5650581794605c6183a5004e09a1f1f54482bff"
+}

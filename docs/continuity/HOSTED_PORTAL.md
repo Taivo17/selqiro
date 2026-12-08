@@ -1,66 +1,50 @@
-# Hobusekuulutuse lisamise ajaraport
+# Hobusekuulutuse piltide ettevalmistuse ja kinnitamise parandused
 
-## Senine tulemus
+## Mida pakett teeb
 
-Tavakuulutuse paigaldus b1194b8 ja sama versiooni Ready / Production on
-saadetud raporti ning kuvatõmmise järgi kinnitatud. Kümne fotoga avaldamine
-võttis telefonis **55,18 s** ja arvutis **50,08 s**. Mõlemal olid kõik
-fotod Avalda hetkel valmis. Erinevus oli **5,10 s**. Need on üksikud
-kasutuskatsed; nende põhjal ei saa määrata kindlat kiiruse alampiiri.
+Hobuse fotode kohalik ettevalmistus algab pärast fotode valimist, samal
+ajal kui täidad vormi. Avaldamisel kasutatakse selle täpse valiku valmis
+tulemusi. Kui töö on veel pooleli, oodatakse selle lõppu. Piltide saatmine
+algab endiselt avaldamisel.
 
-## Mida uus pakett teeb
-
-Hobusekuulutuse lisamise juurde tuleb **Salvestamise ajad** ning käsitsi
-allalaaditav **selqiro-hobuse-ajakulu.json**. Mõõtmine hõlmab Avalda
-vajutamisest kinnitatud tulemuseni kulunud aega, sealhulgas piltide
-ettevalmistust, saatmist, kinnitamist ja salvestatud kuulutuse lõppkontrolli.
-
-Hobuse praegune piltide ettevalmistus toimub pärast Avalda vajutamist.
-See kajastub kogukestuses. Tingimustega nõustumine toimub olemasolevas
-vormis enne avaldamist ning jääb sellest mõõtmisest välja.
-
-Pakett lisab ajamõõtmise. Senine salvestamine, fotode kontroll ja
-katkestusest taastamine jätkavad sama tööloogikaga. Hobuse võimalikud
-kiirendusmuudatused valime hiljem tema tegeliku raporti põhjal.
+Server kasutab hobuse puhul samu kolme pildikinnituse parandust, mis on
+teenustel ja tavakuulutustel juba olemas. Piltide sisu ja räsi kontroll,
+katkestusest taastamine ja salvestatud kuulutuse lõppkontroll säilivad.
 
 ## Paigaldamine
 
-1. Laadi ZIP alla ja paki lahti kausta **Downloads / Allalaadimised**.
-2. Ava lahtipakitud kaust **selqiro-hobuse-ajakulu-20261208** ning veendu,
-   et selle sees on fail **uuenda.py**.
+1. Laadi ZIP alla ning paki lahti kausta **Downloads / Allalaadimised**.
+2. Veendu, et kaustas **selqiro-hobuse-kiirendus-20261208** on **uuenda.py**.
 3. Käivita Terminalis üks käsk:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-hobuse-ajakulu-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-hobuse-kiirendus-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib kinnitatud lähteversiooni ja kogu lähtepuud, paigaldab
-muudetud failid, käivitab sihitud testid, üleandmise kontrolli ning värske
-build'i ja teeb kontrollitud commit/push'i. Andmebaasi selle paketi jaoks
-ei muudeta. Lõpus näitab **SAADA SEE FAIL** paigalduse JSON-raportit ja
-valib selle Finderis.
+Uuendaja kontrollib täpset c7d6496 lähteversiooni ja kogu lähtepuud,
+vajalikke andmebaasifunktsioone ainult lugemisega, paigaldab paketi failid,
+käivitab sihitud testid, üleandmise kontrolli ning värske build’i. Enne
+commit/push’i teeb see teise ainult lugemise kontrolli. Andmebaasi sisu,
+skeemi ega sõltuvusi selle paketiga ei muudeta.
 
-Saada paigalduse raport ja sama uue commit'i Vercel **Ready / Production**
-kuvatõmmis. Kui tuleb STOP või ebaselge tulemus, saada jooksu raport ning
-Terminali lõpp; säilita sama jooksu failid.
+Lõpus näitab **SAADA SEE FAIL** jooksu JSON-raportit ja valib selle Finderis.
+Saada see raport ning sama uue commit’i Verceli **Ready / Production**
+kuvatõmmis. STOP või ebaselge tulemuse korral saada sama jooksu raport ja
+Terminali lõpp ning säilita jooksu failid.
 
-## Hobuse lisamise mõõtmine
+## Võrdlus pärast paigaldamist
 
-Pärast uue versiooni Ready / Production kinnitust ava leht uuesti.
+Pärast uue versiooni Ready / Production kinnitust ava leht uuesti ning
+lisa hobusekuulutus samade kümne fotoga. Täida vorm tavapäraselt ja vajuta
+Avalda. Laadi kinnitatud tulemuse alt alla **selqiro-hobuse-ajakulu.json**.
+Tee võrreldav katse telefonis ja arvutis ning märgi, kummast seadmest
+raport pärineb. Laadi raport alla enne järgmist kuulutust või taaslaadimist.
 
-1. Lisa hobusekuulutus samade **10 fotoga**, mida kasutasid tavakuulutuse
-   katses, ning täida hobusevormi nõutud väljad.
-2. Vajuta Avalda ja oota kinnitatud tulemust.
-3. Ava **Salvestamise ajad** ja vali **Laadi ajaraport alla**.
-4. Tee sama katse teises seadmes. Saada mõlemad JSON-failid koos märkega
-   **telefon** või **arvuti**. Kui kasutad erinevaid fotosid või pildikogust,
-   lisa see märkus võrdluse juurde.
+Võrdlusalus: telefon **67,07 s**, arvuti **70,22 s**. Need on üksikkatsed,
+mitte lubatud kiirusevõit. Uus raport eristab enne ja pärast Avalda tehtud
+kohalikku tööd. Etappide ajad kattuvad ning neid ei liideta kogukestuseks.
 
-Laadi kumbki raport alla enne järgmise kuulutuse alustamist või lehe
-taaslaadimist. Raportis on kestused, loendurid ja baitide mahud; kontoandmeid,
-kuulutuse teksti, pilte ega linke seal ei ole ning raportit ei saadeta
-automaatselt.
-
-Võrdleme eraldi kohalikku ettevalmistust, saatmist, kinnitamist ja lõppkontrolli.
-Etappide ajad kattuvad ning neid ei liideta kogukestuseks. Verceli Ready aeg
-kirjeldab koodi paigaldamist, mitte hobusekuulutuse lisamise kestust.
+Telefonis võttis kohalik ettevalmistus varem koos räsimisega 16,09 s,
+arvutis 2,54 s. Varasem ettevalmistus võib osa nupuvajutusjärgsest ootamisest
+ära hoida; töö ise tuleb siiski teha. Serveri paranduse tegelikku mõju
+näitavad uued kinnitatud mõõtmised.

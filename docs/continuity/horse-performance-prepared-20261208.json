@@ -1,0 +1,37 @@
+{
+  "accepted_previous_release": "docs/continuity/horse-timing-accepted-20261208.json",
+  "base_commit": "c7d649665922f346b37e68bc4f714cf8ebd75236",
+  "base_files": 3225,
+  "base_tree": "b5650581794605c6183a5004e09a1f1f54482bff",
+  "browser_validation": {
+    "production_or_device_success_claimed": false,
+    "reason": "Chromium executable absent in local test environment",
+    "status": "NOT_RUN"
+  },
+  "client_scope": "horse create local photo warm-up with cross-mode serialization and lifecycle cleanup",
+  "database": {
+    "apply_count": 0,
+    "preflight": "exact read-only before source and before publish"
+  },
+  "dependency_changes": 0,
+  "early_remote_uploads": 0,
+  "format": "selqiro-horse-performance-prepared-20261208-v1",
+  "package_name": "selqiro-hobuse-kiirendus-20261208",
+  "production_status": "pending actual Mac run, matching Ready/Production and comparative horse timing",
+  "retained": [
+    "source/web byte verification",
+    "owner/account/policy/EE checks",
+    "once-only requests",
+    "uncertain-send verification",
+    "exact-recipe recovery",
+    "final owner content/gallery readback"
+  ],
+  "scope": "horse_publication_performance",
+  "server_options": {
+    "sourceClaim": "atomic-v1",
+    "webFinalization": "atomic-v1",
+    "webPartReceipt": "acknowledged-v1"
+  },
+  "server_scope": "hosted horse create and owner edit new-photo processing; other compositions unchanged",
+  "validation": "Exact final source tests, native PostgreSQL proof, handoff, build and guarded framework checks are required and hash-bound in package proof."
+}

@@ -22,7 +22,8 @@ export class PublicationPhotoPreparationQueue {
   private working = false;
   private active: Entry | null = null;
   constructor(private readonly deps: PhotoPreparationDeps,
-    private readonly observations?: Readonly<{createTrace: () => PhotoPreparationTrace}>) {}
+    private readonly observations?: Readonly<{createTrace: () => PhotoPreparationTrace}>,
+    private readonly permitted?: (selected: Blob) => boolean) {}
 
   /** Read synchronously before explicit capture can enqueue or retry anything.
    * Counts describe selected slots; a shared Blob has one preparation trace. */
@@ -43,6 +44,10 @@ export class PublicationPhotoPreparationQueue {
   }
 
   capture(selected: readonly Blob[], observe?: (trace: PhotoPreparationTrace | undefined) => void): Blob[] {
+    return this.retain(selected, true, observe);
+  }
+
+  private retain(selected: readonly Blob[], retryFailed: boolean, observe?: (trace: PhotoPreparationTrace | undefined) => void): Blob[] {
     const values = Array.from(selected);
     if (values.length > 10 || values.some(file => !(file instanceof Blob)
       || file.size < 1 || file.size > PRIVATE_UPLOAD.maxSourceBytes)
@@ -53,7 +58,7 @@ export class PublicationPhotoPreparationQueue {
       let entry = this.aliases.get(file);
       // An optional warm-up failure must not permanently poison a selected file.
       // The next explicit capture may try local preparation again.
-      if (!entry || entry.abort.signal.aborted || entry.state === "failed") entry = this.create(file);
+      if (!entry || entry.abort.signal.aborted || (retryFailed && entry.state === "failed")) entry = this.create(file);
       try { observe?.(entry.trace); } catch { /* Optional evidence cannot change preparation. */ }
       retained.add(entry);
       return entry.original;
@@ -66,7 +71,7 @@ export class PublicationPhotoPreparationQueue {
   warm(selected: readonly Blob[]): void {
     // Selection validation remains visible through the existing form/Publish
     // path. Optional early preparation must never create an unhandled rejection.
-    try { this.capture(selected); } catch { /* Publish validates the same set. */ }
+    try { this.retain(selected, false); } catch { /* Publish validates the same set. */ }
   }
 
   async prepare(original: Blob, clientFileId: string, context: PhotoPreparationContext) {
@@ -133,12 +138,16 @@ export class PublicationPhotoPreparationQueue {
     if (!entry) return;
     this.working = true; this.active = entry; entry.state = "working";
     void (async () => {
+      const checkContext = () => {
+        if (entry.abort.signal.aborted || (this.permitted && !this.permitted(entry.selected))) throw new Error("context_changed");
+      };
       try {
+        checkContext();
         const prepared = this.deps.preparePhoto
           ? await timePhotoPreparationTask(entry.trace, "prepare",
-            () => this.deps.preparePhoto!(entry.original, entry.abort.signal, entry.trace))
+            () => this.deps.preparePhoto!(entry.original, entry.abort.signal, entry.trace, checkContext))
           : {bytes: entry.original, recipe: "original-v1" as const};
-        if (entry.abort.signal.aborted) throw new Error("context_changed");
+        checkContext();
         entry.state = "done"; entry.resolve(prepared);
       } catch (error) { entry.state = "failed"; entry.reject(error); }
       finally { entry.finish(); this.active = null; this.working = false; this.pump(); }

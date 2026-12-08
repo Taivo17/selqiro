@@ -1,7 +1,7 @@
 import type { PublicationSessionDeps, PublicationView } from "./ordinaryPublicationSession";
 import { OrdinaryPublicationTiming } from "../../../entities/listing/model/ordinaryPublicationTiming";
 import type { OrdinaryPublicationClientStage, OrdinaryPublicationTimingOutcome } from "../../../entities/listing/model/ordinaryPublicationTimingReport";
-import { timePhotoPreparationTask } from "../../../shared/media/photoPreparationTiming";
+import { timePhotoPreparationTask, type PhotoPreparationObserver } from "../../../shared/media/photoPreparationTiming";
 
 const requestStages: Readonly<Record<string, OrdinaryPublicationClientStage>> = Object.freeze({
   "prepare-with-terms": "prepare", "image-prepare": "image_prepare", "image-verify": "image_verify",
@@ -12,10 +12,10 @@ const requestStages: Readonly<Record<string, OrdinaryPublicationClientStage>> = 
 export function ordinaryPublicationTimingEffects(deps: PublicationSessionDeps, timing: OrdinaryPublicationTiming) {
   return {
     digest: (bytes: Blob) => timing.measure("hash", () => deps.digest(bytes)),
-    prepareRecoveryPhoto: deps.preparePhoto ? (bytes: Blob, signal?: AbortSignal) => {
+    prepareRecoveryPhoto: deps.preparePhoto ? (bytes: Blob, signal?: AbortSignal, _observer?: PhotoPreparationObserver, checkContext?: () => void) => {
       let trace: ReturnType<OrdinaryPublicationTiming["createRecoveryPreparationTrace"]>;
       try {trace = timing.createRecoveryPreparationTrace();} catch { /* Optional evidence. */ }
-      return timePhotoPreparationTask(trace, "prepare", () => deps.preparePhoto!(bytes, signal, trace));
+      return timePhotoPreparationTask(trace, "prepare", () => deps.preparePhoto!(bytes, signal, trace, checkContext));
     } : undefined,
     request: (action: string, body: object, signal: AbortSignal) => {
       const observer = timing.observer(), work = () => deps.request(action, body, signal, observer);

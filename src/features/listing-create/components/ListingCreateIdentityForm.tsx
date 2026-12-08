@@ -1,7 +1,7 @@
 "use client";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { listingCreateMessages, translateListingCreateMessage } from "../model/listingCreateMessages";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { useListingCreateDraft } from "../model/useListingCreateDraft";
 import { useOrdinaryListingLocation } from "../model/useOrdinaryListingLocation";
@@ -55,6 +55,17 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const horseMode =
     liveAnimalCapability?.species ===
     LIVE_ANIMAL_SPECIES.horse;
+  // The old ordinary action may still await its effect cleanup when this form
+  // renders horse mode, another actor or a changed selection. Local dispatch
+  // reads this current scope even through the previous render's callback.
+  const photoScope = useRef({horseMode, files, userId, actor: entry.actor, publication});
+  photoScope.current = {horseMode, files, userId, actor: entry.actor, publication};
+  const canWarmOrdinaryPhoto = useCallback((file: Blob) => {
+    const current = photoScope.current;
+    return current.actor.userId === entry.actor.userId && current.actor.identityId === entry.actor.identityId
+      && !current.horseMode && current.userId === current.actor.userId && current.publication.canAct(current.actor)
+      && current.files.includes(file as File);
+  }, [entry.actor.userId, entry.actor.identityId]);
   useOrdinaryListingLocation(entry, publication, !horseMode);
   const chooseCurrency = useOrdinaryListingCurrency(entry, publication, !horseMode);
 
@@ -69,8 +80,18 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const [policies, setPolicies] = useState<readonly HorsePolicySnapshot[] | null>(null);
   const [horseError, setHorseError] = useState("");
   const horsePublication = useHorsePublication(entry.actor, null, publication.ownsForm(entry.actor),
-    () => publication.ownsForm(entry.actor), userId);
+    () => publication.ownsForm(entry.actor), userId, {
+      preparePhoto: publication.prepareLocalPhoto,
+      canWarmPhoto: file => horseMode && userId === entry.actor.userId && publication.canAct(entry.actor)
+        && files.includes(file as File),
+    });
   const horseLocked = horsePublication.view.phase !== "editing";
+  useEffect(() => {
+    const session = horsePublication.session;
+    if (horseMode && !horseLocked && publication.contextReady && userId === entry.actor.userId && publication.canAct(entry.actor))
+      session?.warmPhotos(files);
+    else session?.pausePhotoPreparation();
+  }, [horseMode, horseLocked, horsePublication.session, publication.contextReady, publication.canAct, userId, entry.actor, files]);
   const submitHorse = () => {
     if (!horseOfferType || !policies || !horsePublication.session || !publication.canAct(entry.actor)) return;
     setHorseError("");
@@ -318,6 +339,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         ? <fieldset disabled={publicationSubmitting || !publication.contextReady}><ListingCreateImageFields files={files} setFiles={setFiles} /></fieldset> : null}
       {!horseMode ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}
         description={description.value} files={files} location={ordinaryLocation} onSubmittingChange={setPublicationSubmitting}
+        canWarmPhoto={canWarmOrdinaryPhoto}
         onCaptureSubmission={() => entry.captureSubmission()} onNew={entry.finishOrdinaryAndPersist}
         onFlushDraft={entry.flushLocalDraft} /> : null}
     </div>

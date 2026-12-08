@@ -90,7 +90,9 @@ test('real horse ten-photo publication measures actual post-click preparation an
     assert.deepEqual(r.photoPreparation.atStart, {selected: 10, ready: 0, working: 0, queued: 0, failed: 0, untracked: 10});
     const prepare = r.photoPreparation.phases.find(item => item.stage === 'prepare');
     assert.equal(prepare.count, 10); assert.equal(prepare.beforeStartCount, 0); assert.equal(prepare.afterStartCount, 10);
-    assert.equal(prepare.afterStartMs, 100); assert.equal(prepare.beforeStartMs, 0);
+    // The local queue now continues its serial codec work while hashes for the
+    // preceding photo settle; each observed duration includes that elapsed time.
+    assert.ok(prepare.afterStartMs >= 100 && prepare.afterStartMs <= r.totalMs); assert.equal(prepare.beforeStartMs, 0);
     for (const stage of ['preparation', 'image_prepare', 'upload', 'image_verify']) assert.equal(metric(r, stage).count, 10, stage);
     assert.equal(metric(r, 'hash').count, 20); assert.equal(metric(r, 'auth').count, 23);
     assert.equal(metric(r, 'prepare').count, 1); assert.equal(metric(r, 'publish').count, 1); assert.equal(metric(r, 'owner_read').count, 1);

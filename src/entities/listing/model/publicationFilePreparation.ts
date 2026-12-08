@@ -5,7 +5,9 @@ export const LISTING_PHOTO_RECIPE = "webp-2048-q90-v1" as const;
 export type PhotoPreparationRecipe = "original-v1" | typeof LISTING_PHOTO_RECIPE;
 export type PreparedListingPhoto = Readonly<{bytes: Blob; recipe: PhotoPreparationRecipe}>;
 export type PrepareListingPhoto = (file: Blob, signal?: AbortSignal,
-  observer?: import("../../../shared/media/photoPreparationTiming").PhotoPreparationObserver) => Promise<PreparedListingPhoto>;
+  observer?: import("../../../shared/media/photoPreparationTiming").PhotoPreparationObserver,
+  /** Deferred local work rechecks its owner immediately before the codec starts. */
+  checkContext?: () => void) => Promise<PreparedListingPhoto>;
 /** Metadata only. No image bytes, filenames, URLs or account details are stored. */
 export type PublicationFilePreparation = Readonly<{
   version: 1; clientFileId: string; recipe: PhotoPreparationRecipe;
@@ -51,7 +53,7 @@ export async function preparePublicationFile(original: Blob, clientFileId: strin
   return measurePhotoTask("preparation", async () => {
     context.checkContext();
     const originalSha256 = await deps.digest(original); context.checkContext();
-    const prepared = deps.preparePhoto ? await deps.preparePhoto(original, context.signal)
+    const prepared = deps.preparePhoto ? await deps.preparePhoto(original, context.signal, undefined, context.checkContext)
       : {bytes: original, recipe: "original-v1" as const};
     context.checkContext();
     if (!(prepared.bytes instanceof Blob) || !size(prepared.bytes.size)) return invalid();
@@ -77,7 +79,7 @@ export async function restorePublicationFile(original: Blob, preparation: Public
     if (originalHash !== preparation.originalSha256) throw new Error("files_required");
     if (preparation.recipe === "original-v1") { sizes.outputBytes = original.size; return original; }
     if (!deps.preparePhoto) throw new Error("photo_preparation_changed");
-    const result = await deps.preparePhoto(original, context.signal); context.checkContext();
+    const result = await deps.preparePhoto(original, context.signal, undefined, context.checkContext); context.checkContext();
     if (!(result.bytes instanceof Blob) || result.recipe !== preparation.recipe || result.bytes.size !== preparation.uploadBytes)
       throw new Error("photo_preparation_changed");
     const bytes = result.bytes.slice(0, result.bytes.size, "application/octet-stream");

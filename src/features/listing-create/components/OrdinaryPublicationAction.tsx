@@ -25,6 +25,7 @@ type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: Ord
   onFlushDraft?: () => Promise<void>;
   location?: OfferLocationDraft;
   onCaptureSubmission: () => EditableDraftSubmission;
+  canWarmPhoto?: (file: Blob) => boolean;
   onSubmittingChange: (submitting: boolean) => void};
 
 // A policy read may fail without discarding the listing form. Late responses are
@@ -38,7 +39,7 @@ function policySnapshot(policies: readonly PublicationPolicyStatus[]): string {
   return JSON.stringify(policies.map(p => [p.policyKey, p.policyDocumentId, p.policyVersion, p.contentHash]).sort());
 }
 
-export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, location, onNew, onCaptureSubmission, onSubmittingChange, onFlushDraft}: Props) {
+export default function OrdinaryPublicationAction({controller: c, fields, title, description, files, location, onNew, onCaptureSubmission, onSubmittingChange, onFlushDraft, canWarmPhoto}: Props) {
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const [policies, setPolicies] = useState<PublicationPolicyStatus[] | null>(null);
@@ -51,8 +52,13 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     // Work on local immutable copies while the user finishes the form. This
     // performs no upload, policy acceptance or publication command.
     if (c.enabled && c.contextReady && c.actor && c.canAct(c.actor) && c.view.phase === "editing")
-      c.session.current?.warmPhotos(files);
-  }, [c.enabled, c.contextReady, c.actor, c.canAct, c.view.phase, c.session, files]);
+      c.session.current?.warmPhotos(files, canWarmPhoto);
+    else c.session.current?.pausePhotoPreparation();
+  }, [c.enabled, c.contextReady, c.actor, c.canAct, c.view.phase, c.session, files, canWarmPhoto]);
+  useEffect(() => {
+    const session = c.session.current;
+    return () => {session?.releasePhotoCapture?.(); session?.pausePhotoPreparation();};
+  }, [c.session, c.actor]);
   useEffect(() => {
     let active = true;
     const epoch = c.epoch.current;
@@ -104,7 +110,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       }
       input = buildOrdinaryListingInput(fields, title, description);
     } }
-    catch (error) { setMessage(error instanceof Error ? error.message : "checkForm"); finishTiming("refused"); return; }
+    catch (error) { session.releasePhotoCapture?.(); setMessage(error instanceof Error ? error.message : "checkForm"); finishTiming("refused"); return; }
     // Block a second click synchronously, before React renders the busy state.
     const operation = {};
     submission.current = operation; setAccepting(true); onSubmittingChange(true);
@@ -179,6 +185,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         }
       }
     } finally {
+      session.releasePhotoCapture?.();
       finishTiming(session.view?.phase === "published" && session.view.receipt?.state === "published"
         ? undefined : !current() ? "aborted" : timingOutcome);
       if (submission.current === operation) {
