@@ -3,7 +3,7 @@
 const {test,after}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const {React,renderToStaticMarkup}=require('./publication-followup-v1/client-render-runtime.cjs');
-const {loader,root,U,I,J,P,job}=require('./helpers/jobs-public-loader.cjs');
+const {loader,root,U,I,J,P,project,job}=require('./helpers/jobs-public-loader.cjs');
 const M='src/entities/job/model/',F='src/features/jobs/',API='src/entities/job/api/jobClient.ts';
 const actor={userId:U,identityId:I},T='2026-11-21T12:00:00Z',E='2026-12-21T12:00:00Z';
 const inputHashes=new Map(),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -62,7 +62,7 @@ scenario('public publisher badge accepts only actual private or business values 
 scenario('private and business editor pages retain their initial choice while draft hydration keeps inputs disabled',()=>{
   for(const type of ['private','business']){
     const identity={id:I,type,displayName:'My public name',avatarUrl:null,slug:'my-public-name'};
-    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{getActor:()=>actor,isCreate:()=>true,hasRecovery:()=>false,canUseDraft:()=>true}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
+    const l=load({[F+'model/useJobCategories.ts']:categories,[F+'model/useJobEditor.ts']:{useJobEditor:()=>({context:{anonymous:false},identity,bound:{key:I,session:{getActor:()=>actor,isCreate:()=>true,hasRecovery:()=>false,canUseDraft:()=>true,needsLocationReselection:()=>false}},view:{phase:'editing',job:null,pending:null,message:null,completion:0},ready:true,error:false,policies:[],reload(){}})}});
     const html=renderToStaticMarkup(React.createElement(l(F+'components/JobEditorPage.tsx').default));
     assert.match(html,/<form/);assert.match(html,/<fieldset disabled/);assert.doesNotMatch(html,/vali ettevõtte identiteet/);
     assert.match(html,new RegExp('name="job-purpose" checked="" value="'+(type==='private'?'task':'employment')+'"'));
@@ -92,11 +92,28 @@ scenario('task fields expose a full-task payment option without hidden employee 
 
 scenario('public task card shows actual publisher type, neutral navigation and the total rather than a monthly amount',()=>{
   const Card=base(F+'components/JobCard.tsx').default;
-  for(const identity_type of ['private','business']){
-    const html=renderToStaticMarkup(React.createElement(Card,{job:job({content:task,employer:{...job().employer,identity_type}})}));
-    assert.match(html,/Tööots/);assert.match(html,/75.5 EUR kogu töö eest/);assert.match(html,identity_type==='private'?/Eraisik/:/Ettevõte/);assert.match(html,new RegExp('href="/v2/job/'+J+'"'));
+  const previousProject=process.env.NEXT_PUBLIC_SUPABASE_URL;
+  process.env.NEXT_PUBLIC_SUPABASE_URL=project;
+  try {
+    const avatar=project+'/storage/v1/object/public/identity-media/managed-profile-v1/'+I+'/'+P+'.webp';
+    for(const identity_type of ['private','business']){
+      const item=parsers.parsePublicJob(job({content:task,employer:{...job().employer,identity_type,logo_url:avatar}}));
+      const html=renderToStaticMarkup(React.createElement(Card,{job:item}));
+      assert.match(html,/Tööots/);assert.match(html,/75.5 EUR kogu töö eest/);assert.match(html,identity_type==='private'?/Eraisik/:/Ettevõte/);
+      assert.ok(html.includes('src="'+avatar+'"'));assert.match(html,/object-fit:contain/);
+      assert.equal((html.match(/<a /g)||[]).length,1);assert.match(html,new RegExp('href="/v2/job/'+J+'"'));
+      assert.doesNotMatch(html,/href="\/v2\/profile\//);
+    }
+    for(const logo_url of [null,'https://tracker.invalid/avatar.webp',project+'/storage/v1/object/sign/identity-media/private.webp?token=private','data:image/png;base64,AA==']){
+      const html=renderToStaticMarkup(React.createElement(Card,{job:job({content:task,employer:{...job().employer,logo_url}})}));
+      assert.doesNotMatch(html,/<img|tracker\.invalid|token=private|data:image/);
+      assert.match(html,/>P<\/span>/);assert.match(html,/Public employer/);assert.match(html,/Lume lükkamine/);
+    }
+    const legacy=renderToStaticMarkup(React.createElement(Card,{job:job()}));assert.match(legacy,/Töökoht/);assert.doesNotMatch(legacy,/Eraisik|Ettevõte/);
+  } finally {
+    if(previousProject===undefined)delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL=previousProject;
   }
-  const legacy=renderToStaticMarkup(React.createElement(Card,{job:job()}));assert.match(legacy,/Töökoht/);assert.doesNotMatch(legacy,/Eraisik|Ettevõte/);
 });
 
 scenario('task search round-trips the existing employment filter and sends no invented RPC arguments',async()=>{

@@ -1,3 +1,33 @@
+## 08.12.2026 — Töökaartide avaldajapilt ja 9ac2226 vastuvõtt
+
+Kasutaja määras järgmise töö: avaldaja profiilipilt töökaartidele, seejärel
+kaaluda väikest pilti tavakuulutustel ja teenustel. Teostus kasutab
+olemasolevat employer.logo_url välja ja ProfileAvatar-it: 40-piksline ring,
+logo tervikuna, esitähe asendus ning üks link töö detaili. Ainult töökaart
+annab uued valikulised lazy/async vihjed. Avalikku API-t ega SQL-i ei muudeta.
+
+Maci valmis paigaldus 9ac2226 on vastu võetud: 86/86 testi, üleandmine,
+build ja commit/push; 3133 failiga Git-puu vastab eelmise suletud paketi
+lõppseisule. 594 käsukirje lõpetamine ja 3 runtime-vaatlust on kontrollitud.
+SQL-i rakendusi 0. Kasutaja ekraanipildil sama commit Ready 34s/Production/main.
+Varasemat paigaldust või kontrolle ei korratud. Täpne vastuvõtt on failis
+service-photo-readiness-accepted-20261208.json.
+
+Saadetud ajaraporti tegelik v2 parser kinnitas: published 90,1694 s, 10 pilti,
+alguses valmis 3 / töös 1 / ootel 6. Päise lugemise etapp pärast algust 27,9009 s
+on edasise teenuse jõudlusuuringu lähtekoht. Kattuvaid aegu ei liideta ning
+seadet ega kiirusevõitu ei tuletata. Teenuse kiirustööd siin ei muudeta.
+
+Töökaartide lõplik sihitud kontroll läbis 11/11 testi; raamistik 47/47
+offline-kontrolli. Esialgne 10/11 tulemus leidis vanas vormi testiseadistuses
+puuduva needsLocationReselection meetodi; puhta vormi stub täiendati ilma
+rakendust või väiteid muutmata. Algne tõend säilib. Paketi väljastamine
+nõuab veel täpse lähtekaardiga seotud handoff'i ja värsket build'i;
+tulemused on proof/validation/ all.
+See ettevalmistus ei käivita päris Maci uuendajat ega tee pilvekirjutusi.
+Eelnevad kolm seisufaili on säilitatud history/before-job-publisher-avatar-
+20261208-9ac2226/ all. Kõik 22 püsivat piiri ja varasem päevik säilivad.
+
 ## 07.12.2026 — Teenuse piltide valmidus ja eelvaated
 
 Kasutaja lubas järgmise teenuse sammu ning määras sellele järgnevaks tööks

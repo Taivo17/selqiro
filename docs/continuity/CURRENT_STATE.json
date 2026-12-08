@@ -28,41 +28,41 @@
     "V1 kasutajaliidese tugi lõpeb kasutaja otsusel. See ei anna sisu kustutamise luba ega luba lõhkuda V2 kasutuses olevaid jagatud funktsioone. Praegune muutus ei lisa uut mitme liikme ettevõttekonto süsteemi.",
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
-  "checkpoint": "Teenuse piltide valmidus, v2 ajaraport ja kohalike eelvaadete lazy/async vihjed on teostatud. Lõplik sihitud kontroll läbis 86/86 testi seitsmest failist ning TypeScripti kontroll läbis. Paketi väljastamine on seotud eraldi eduka üleandmiskontrolli ja värske build’i tõendiga; koostaja keeldub puuduva või sobimatu tõendi korral. Viimane vastu võetud Production-alus jääb e6e1c38-ks. Uut Maci jooksu ega mõõdetud kiirusevõitu veel ei kinnitata.",
+  "checkpoint": "Teenuse piltide valmiduse pakett 9ac2226 on Maci raporti, täieliku Git-puu ja sama Ready / Production vaate ulatuses vastu võetud. Töökaartidel on teostatud 40-piksline avaldaja profiilipilt/logo. Sihitud test läbis 11/11 juhtu ning pakiraamistik 47/47 kontrolli. Väljastamine nõuab veel täpse lähtekaardiga seotud üleandmise ja värske build’i tõendeid; uut Maci jooksu ega Productionit siin ei kinnitata.",
   "environment": [
-    "Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9, origin https://github.com/Taivo17/selqiro.git. Uus lähtekoodipakett kontrollib tegelikku seisu enne kirjutust. Kohalik candidate ei ole Mac ega Production.",
+    "Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD 9ac2226b46ec0355dce3be713fb68ca2b7845c72, origin https://github.com/Taivo17/selqiro.git. Uus lähtekoodipakett kontrollib tegelikku seisu enne kirjutust. Kohalik candidate ei ole Mac ega Production.",
     "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.",
-    "Praegune samm valmistab ette lähtekoodipakki. SQL-i, Storage’i toiminguid, sõltuvuste paigaldamist ega uut pilveühendust ei tehta. Tegelik Maci commit/push toimub ainult kasutaja käivitatud kaitstud paketiga.",
+    "Praegune samm valmistab ette lähtekoodipakki. Maci paketis ei tehta SQL-i, Storage’i toiminguid, sõltuvuste paigaldamist ega uut pilveühendust. Kohalik eraldatud kontroll kasutab olemasoleva lock-faili sõltuvusi. Maci commit/push toimub kasutaja käivitatud kaitstud paketiga.",
     "Viimane kinnitatud SQL-rakendus on e6e1c38 paketi üks apply koos eraldi readback’iga olemasoleva projekti fikseeritud Management API rajal. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalugu, mitte uus login/repair/apply juhis."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "86/86 lõplikku testi seitsmest failist: serialiseeritud node --conditions=react-server --test --test-concurrency=1 --test-reporter=tap. Fail/cancelled/skipped/todo kõik 0; täielik lähtekaart oli testi alguses ja lõpus sama.",
-    "Testid katavad valmiduse enne draft-flush’i, sooja töö korduskasutuse, nurjunud töö teadliku korduskatse, sama retsepti taastamise, tegelikud dekodeerimis-/kodeerimiskutsed, v1/v2 ranged raportid, hilinenud callback’i eraldamise ja fotovaliku/eelvaadete elutsükli. Need on kohalikud sünteetilised piirid, mitte telefoni jõudluskatse.",
-    "TypeScript --noEmit --incremental false läbis. Esimese integreeritud katse kaks vana fotovaliku testikeskkonna lünka parandati: document-lifecycle ja varem vastu võetud kohaliku warmup’i tõetruu stub. Algne ebaõnnestunud tõend säilib; rakenduse käitumist selle jaoks ei muudetud.",
-    "Uuendaja raamistik läbis 47/47 offline-kontrolli. Väljastamisel nõuab koostaja edukat handoff’i ning värsket build’i koos täpse lähtekaardi, 27 artefakti ja 22 marsruudi tõendiga; tegelikud tulemused on paketi proof/validation/ all. Maci uuendajat siin ei käivitatud."
+    "11/11 juhtu olemasolevast personal-jobs-client failist läbis, fail/cancelled/skipped/todo kõik 0 ning täielik lähtekaart oli testi alguses ja lõpus sama. Raamistik läbis 47/47 offline-kontrolli. Koostaja nõuab enne väljastamist eraldi edukat handoff’i ning värsket build’i; tõendid on ZIP-i proof/validation/ all.",
+    "Olemasoleva personal-jobs-client testi kaardistsenaarium kontrollib avalikku parserit, eraisiku/ettevõtte pilti, keelatud URL-i asendust ja ühe töölingi säilimist. Sünteetiline renderdus ei kinnita pärisbrauseri pikslipaigutust.",
+    "Eelmine paigaldus võeti vastu olemasoleva raporti abil, ilma selle uuendajat, rakendusteste, build’i või SQL-i uuesti käivitamata. Uue ajaraporti tegelik v2 parser võttis sisendi muutumatult vastu.",
+    "Esimene sihitud katse leidis vanas editori SSR-stubis puuduva needsLocationReselection meetodi. Ainult puhta vormi testiseadistust täiendati; rakenduse koodi ega assertions-e selle vea tõttu ei muudetud. Algne tõend säilib eraldi."
   ],
-  "next_action": "Käivitada suletud paketi üks Maci käsk HOSTED_PORTAL-i järgi; saata selle jooksu JSON-raport ja sama uue commit’i Ready / Production. Seejärel üks tavapärane kümne pildiga teenuse avaldamine telefonis ning allalaaditud ajaraport. Uut ettevalmistuse valmidust hinnata enne järgmise optimeerimissammu valikut. Kui teenus on lõpetatud, võtta ette tavakuulutuse lisamisaeg; töökaartide väike avaldajapilt jääb hilisemaks eraldi ettepanekuks.",
+  "next_action": "Käivitada suletud töökaartide paketi üks Maci käsk HOSTED_PORTAL-i järgi ning saata selle jooksu raport ja sama commit’i Ready / Production. Vaadata olemasolevaid töökaarte telefonis/arvutis. Seejärel kaaluda 28–32-pikslist avaldajapilti tavakuulutuste ja teenuste nime kõrval. Teenuse varasemat testi ei korrata selle kujundussammu tõttu.",
   "production": [
-    "Viimane kinnitatud Production on e6e1c38. Uus pakett on kasutaja Macis käivitamiseks; uus commit ja Production kinnitatakse alles selle jooksu raporti ning sama commit’i Ready / Production vaatega.",
-    "Kasutaja varasemad edukad telefonis/arvutis avaldamised jäävad kehtima. Üks uue versiooni tavapärane kümne pildiga teenusekatse telefonis peab andma allalaaditud v2 ajaraporti; piltide olemasolu ja järjekord kontrollitakse sama tulemusega."
+    "Viimane kinnitatud Production on 9ac2226, kasutaja 08.12.2026 ekraanipildil Ready 34s / Production / main. Uue töökaartide muudatuse commit ja avaldamine ootavad kasutaja Maci jooksu.",
+    "Kasutaja varasemad edukad telefonis/arvutis avaldamised jäävad kehtima. Uus ajaraport on edukas published katse; galerii järjekord ei ole selles privaatses raportis tõendatud."
   ],
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — käesoleva paketi üks käsk ja tõendi piir.",
-    "docs/architecture/service-photo-readiness-20261207.md — valmidus, ajaraport ja eelvaadete kitsas muudatus.",
-    "docs/continuity/service-photo-readiness-prepared-20261207.json — sammu alus, ulatus ja kontrolliseis.",
-    "docs/continuity/atomic-web-finalization-accepted-20261207.json — eelneva paigalduse vastuvõtt ja ajakatsete lähtealus."
+    "docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.",
+    "docs/architecture/job-publisher-avatar-20261208.md — kujundus, olemasolev pildiallikas ja järgmise sammu piir.",
+    "docs/continuity/job-publisher-avatar-prepared-20261208.json — sammu alus ja kontrollide tõendid.",
+    "docs/continuity/service-photo-readiness-accepted-20261208.json — 9ac2226 paigalduse vastuvõtt ja uus v2 ajaraport."
   ],
-  "recorded_on": "07.12.2026 Europe/Tallinn — teenuse piltide valmiduse lähtekoodipakett; paigaldamine ootab kasutaja Maci jooksu",
+  "recorded_on": "08.12.2026 Europe/Tallinn — 9ac2226 vastu võetud; töökaartide avaldajapildi lähtekoodipakett",
   "source": {
-    "Aja piir": "V2 vaatlus jagab ettevalmistuse enne ja pärast algust. Juba alanud töö loetakse üheks kutseks. completedCount tähendab ka veaga lõppenud kutset; pooleli arv on count miinus completedCount. Puuduvad ajad on null, mitte 0. Taastamisel algse valiku valmidust ei tuletata; loetakse ainult tegelik uus taastamistöö. V1 range lugemine säilib.",
-    "Ajalugu": "atomic-web-finalization-accepted-20261207.json säilitab tegeliku Maci/Giti/SQL-i vastuvõtu ja kolm ajakatset. Enne uut sammu vastu võetud kohalikud seisud on history/before-service-photo-readiness-20261207-e6e1c38/ all.",
-    "Eelvaated": "Kohaliku pildi img saab loading=lazy ja decoding=async. Sama Blob-URL ja 4:3 pildiala säilivad; brauser otsustab edasilükkamise. Väikest uut pisipilti ei kodeerita ning mõõdetud kiirusevõitu veel ei lubata.",
-    "Kasutaja tööjärjekord": "Lõpetada teenus; seejärel uurida tavakuulutuse lisamisaega. Töökaartide väikese avaldajapildi ettepanek jääb eraldi hilisemaks tööks. Käesolev samm töökuulutuste kujundust ei muuda.",
-    "Kinnitatud alus": "e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9; puu 5afdbdd1cc2ac498bba843f2b17bae0f2080945c; 3119 lähtefaili. Eelmine atomic WEB paigaldus ja üks SQL-rakendus on vastu võetud.",
-    "Lähtepakett": "selqiro-teenuse-pildiettevalmistus-20261207; scope service_photo_readiness; üks app-only --publish voog. 14 moodulit, täpne e6 lähtealus, täielik index/lähtepuu, sõltuvuste ja kinnitatud remote’i kontroll. Uue jooksu database_apply_count jääb 0-ks; eelmine SQL on ainult ajalooline tõend.",
-    "Selle sammu piir": "Teenuse kohalik ettevalmistus, valikuline ajaraport ja kohalike eelvaadete laadimisvihjed. Avaldamise serverirajad, kvaliteet, serialiseerimine, baidid, mustand ja täpne taastamine säilivad. Uus andmebaasirakenduste arv on null.",
-    "Valmiduse mõõtmine": "Valitud kohalike fotode seis jäädvustatakse enne selle nupuvajutuse capture/retry tegevust: valmis, töös, järjekorras, ebaõnnestunud, jälgimata. Tegelikud ettevalmistuse, päise, bitmap-avamise, varuavamise ja kodeerimise kutsed loetakse eraldi. Sama Blob-i mitu fotokohta võivad jagada üht tööd."
+    "Ajalugu": "Enne töökaartide sammu seis säilib history/before-job-publisher-avatar-20261208-9ac2226/ all; varasem päevik säilib bait-baidilt. Eelnevad atomic WEB ja teenuse avaldamise parandused jäävad kehtima.",
+    "Avaldaja pilt": "JobCard kasutab olemasolevat employer.logo_url väärtust ja jagatud ProfileAvatar-it. 40 × 40 ring, logo tervikuna, neutraalne esitäht puuduva või laadimata pildi korral; pilt ja nimi on ühe töölingi sees.",
+    "Kasutaja tööjärjekord": "Teostada töökaartide profiilipilt, seejärel kaaluda väikest profiilipilti tavakuulutustel ja teenustel. Teenuse kiiruse uurimine ja selle järel tavakuulutuste lisamisaja ülevaatus jäävad eraldi jätkutööks.",
+    "Kinnitatud alus": "9ac2226b46ec0355dce3be713fb68ca2b7845c72; puu 717ba799bc48d02531055338b8863a64bbd6e55a; 3133 lähtefaili. Uus tegelik Maci raport kinnitab 86/86 testi, build’i, commit/push’i ja SQL-rakendusi 0.",
+    "Laadimine": "Töökaart annab lazy/async vihjed. Uued valikulised ProfileAvatar props-id jätavad teiste kutsujate vaikeväärtused samaks. Uut kaardipõhist RPC-d, pildifaili ega pisipildi kodeerimist ei lisata.",
+    "Lähtepakett": "selqiro-too-avaldajapilt-20261208; scope job_publisher_avatar; üks SQL-ita --publish voog. Kontrollitakse täpset alust, kogu indexit/lähtepuud, sõltuvusi, kinnitatud remote’i ja seotud protsesse.",
+    "Selle sammu piir": "Töökaart ja jagatud avatari valikulised laadimisvihjed. Töö avalik API, SQL, avaldamine, teenuse ja tavakuulutuse kaardid ning sõltuvusleping säilivad.",
+    "Teenuse uus ajaraport": "90,1694 s, published, 10 pilti; alguses valmis 3, töös 1, järjekorras 6. Pärast algust päise etapis 27,9009 s. Alametapid kattuvad; seadet ega kontrollitud kiirusevõitu raport ei tõenda."
   },
-  "stop_rule": "Selle sammu tõrke korral säilitada sama jooksu raport, päevik, mustandid ja fotod. Eelmise atomic WEB paketi SQL-i ei korrata. Järgmine Maci kirjutus peab kontrollima main-haru, täpset e6e1c38 HEAD-i, kogu tööpuud/indexit, sõltuvusi ja kinnitatud remote’i. Tundmatu seis ei luba kirjutust ega automaatset uut jooksu."
+  "stop_rule": "STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset 9ac2226 HEAD-i, kogu tööpuud/indexit, sõltuvusi ja kinnitatud remote’i. Tundmatu seis ei luba kirjutust ega automaatset uut jooksu. Eelmiste pakettide SQL-i ei korrata."
 }

@@ -1,0 +1,23 @@
+{
+  "base_commit": "9ac2226b46ec0355dce3be713fb68ca2b7845c72",
+  "files": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 13424,
+      "sha256": "b47a8eab52f4672091409eba07a12c5161392c4b73bd45979b175453e741636e",
+      "stored_as": "99_V2_HANDOFF_NEXT_CHAT.md"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 13389,
+      "sha256": "688a3b1ce186ee6b081fd5cf900a32d8a287f7dbdd451eb2b49c996573d592d6",
+      "stored_as": "CURRENT_STATE.json"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 2117,
+      "sha256": "99219f34ce1795dd20f980f62b67e16991480722d9825891a20b5d6b3b15ed14",
+      "stored_as": "HOSTED_PORTAL.md"
+    }
+  },
+  "format": "selqiro-continuity-preservation-v1",
+  "purpose": "Historical instructions only; current work order is publisher avatars on job cards, then consider other cards.",
+  "recorded_on": "2026-12-08 Europe/Tallinn"
+}

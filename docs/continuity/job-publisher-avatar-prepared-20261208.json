@@ -1,0 +1,110 @@
+{
+  "accepted_mac_report_sha256": "2024423b979fb3f00438a6a0728890f656d8c9fd15665ee2d4434c10428aa683",
+  "accepted_source_count": 3133,
+  "application_source_sha256": {
+    "src/features/jobs/components/JobCard.tsx": "5fe6e63b2de5d81c8e58a80b98c7e1ba51075aaf1bd693e362708eb356b2e31d",
+    "src/shared/profile-media/ProfileAvatar.tsx": "31fd862265db58e1a3abf2b287311a6f0d2c5294cb5e40ba79e0b1aaca6c523d",
+    "tests/personal-jobs-client.test.cjs": "57e44e1e08939a3ed3727a25453a0b1f738f8f115062ec1faa7d636e0e3e3772"
+  },
+  "application_validation": {
+    "build_gate": {
+      "must_match_final_source": true,
+      "proof": "proof/validation/build-result.json",
+      "required_artifacts": 27,
+      "required_routes": 22,
+      "status": "required_before_package_release"
+    },
+    "cancelled": 0,
+    "command": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "tests/personal-jobs-client.test.cjs"
+    ],
+    "failed": 0,
+    "full_source_bound": true,
+    "handoff_gate": {
+      "proof": "proof/validation/handoff-result.json",
+      "status": "required_before_package_release"
+    },
+    "passed": 11,
+    "skipped": 0,
+    "source_unchanged_during_tests": true,
+    "status": "passed",
+    "test_gate": "proof/validation/tests-result.json",
+    "test_output_sha256": "ff61e15c712aa4b1bc950c76441093ddb6ecee142297ac6fefeddaf2f2965afc",
+    "test_source_snapshot_sha256": "850c2cd92693c91aab188cebc67c0b1c2224d0126d13a62c1962c2a9d87961f3",
+    "tests": 11,
+    "todo": 0
+  },
+  "base_commit": "9ac2226b46ec0355dce3be713fb68ca2b7845c72",
+  "base_tree": "717ba799bc48d02531055338b8863a64bbd6e55a",
+  "display": {
+    "decoding": "async",
+    "fallback": "existing_safe_name_initial",
+    "fit": "contain",
+    "image_bytes_reencoded": false,
+    "image_source": "PublicJob.employer.logo_url",
+    "loading": "lazy",
+    "navigation": "one_whole_card_link_to_job",
+    "per_card_profile_rpc_added": false,
+    "position": "beside_publisher_name",
+    "shape": "circle",
+    "size_css_px": 40
+  },
+  "followup": "Evaluate a smaller publisher avatar beside the name on listing/service cards after reviewing job cards; not implemented in this package.",
+  "format": "selqiro-job-publisher-avatar-prepared-v1",
+  "framework_validation": {
+    "errors": 0,
+    "failures": 0,
+    "proof": "proof/framework-tests-result.json",
+    "skipped": 0,
+    "status": "passed",
+    "tests": 47
+  },
+  "history": "docs/continuity/history/before-job-publisher-avatar-20261208-9ac2226",
+  "initial_validation": {
+    "application_changed_for_failure": false,
+    "cause": "Pre-existing SSR editor session stub lacked needsLocationReselection added in an earlier accepted job recovery change.",
+    "correction": "Provide false needsLocationReselection for the clean fresh editing session in the existing stub. Assertions, expected enabled state and application code unchanged.",
+    "failed_case": "private and business editor pages retain their initial choice while draft hydration keeps inputs disabled",
+    "format": "selqiro-job-avatar-fixture-correction-20261208-v1",
+    "next_validation": "Fresh full selected test file with no skip and a new source snapshot.",
+    "original_evidence": "proof/development/initial-validation",
+    "original_fail": 1,
+    "original_pass": 10,
+    "original_test_count": 11,
+    "test_after_sha256": "57e44e1e08939a3ed3727a25453a0b1f738f8f115062ec1faa7d636e0e3e3772",
+    "test_before_sha256": "2cb9e2bae7c112f957d9f48a3de12b80f06a925078392f078f3ff0c6c31586ad"
+  },
+  "package_name": "selqiro-too-avaldajapilt-20261208",
+  "production": {
+    "accepted_base": "9ac2226",
+    "new_commit": "not_created_here",
+    "status": "await_user_mac_run"
+  },
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "scope": [
+    "public_job_card_publisher_avatar",
+    "optional_shared_avatar_loading_hints"
+  ],
+  "scope_boundaries": {
+    "database_requests": 0,
+    "dependency_changes": 0,
+    "ordinary_listing_or_service_card_changes": 0,
+    "public_api_changes": 0,
+    "publication_flow_changes": 0,
+    "sql_files": 0,
+    "storage_operations": 0
+  },
+  "source_changes": [
+    "src/features/jobs/components/JobCard.tsx",
+    "src/shared/profile-media/ProfileAvatar.tsx"
+  ],
+  "state": "prepared_source_validated_release_requires_bound_build",
+  "test_changes": [
+    "tests/personal-jobs-client.test.cjs"
+  ]
+}

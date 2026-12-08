@@ -1,42 +1,48 @@
-# Teenuse piltide ettevalmistus ja eelvaated
+# Töökaartide avaldaja profiilipilt
 
-Uus lähtekoodipakett lähtub vastu võetud **e6e1c38** versioonist. Teostus ja
-86/86 sihitud rakendustesti on valmis. Paketi koostaja nõuab enne suletud ZIP-i
-loomist eraldi edukat üleandmiskontrolli ja värsket build’i koos täieliku
-lähtekaardiga; tulemused on ZIP-is `proof/validation/` all.
-Viimane kinnitatud Production jääb e6e1c38-ks kuni uue Maci jooksu vastuvõtuni.
+Uus pakett lisab töökaardile avaldaja nime kõrvale 40 × 40 piksli suuruse
+ümara profiilipildi või ettevõtte logo. Puuduva või laadimata pildi korral
+näidatakse neutraalset esitähe asendust. Kogu kaart avab töö detailvaate.
 
-## Selle sammu tulemus
+Sihitud kontroll läbis 11/11 testi ning pakiraamistik 47/47 kontrolli.
+Suletud paketi väljastamine nõuab ka täpse lõpliku lähtepuu edukat build’i;
+tulemus on ZIP-i proof/validation/build-result.json failis.
 
-Teenuse ajaraport eristab Avalda vajutamisel valmis, töös ja ootel fotosid
-ning tegelikke ettevalmistuse etappe enne/pärast vajutust. Kohalikud eelvaated
-saavad brauseri lazy/async vihjed. Kogukestuse algus, fotode kvaliteet ja täpse
-taastamise leping säilivad. Selle paketi tegelikku kiirusevõitu veel ei teata.
+Alus on 08.12.2026 vastu võetud **9ac2226**: Maci raport, täielik Git-puu ja
+kasutaja sama commit'i **Ready / Production** vaade on kontrollitud.
 
 ## Üks Maci käsk
 
-Laadi suletud ZIP alla ning paki see Downloads-kausta. Käivita Terminalis:
+Laadi uus ZIP alla ning paki selle samanimeline kaust Downloads-kausta.
+Käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildiettevalmistus-20261207/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-too-avaldajapilt-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib kogu kinnitatud lähtepuud, indexit, main-haru, HEAD-i,
-remote’i ja olemasolevaid sõltuvusi. Seejärel rakendab täpsed failid ning teeb
-ühe sihitud testikäigu, üleandmiskontrolli, värske build’i ja kaitstud commit/push’i.
-SQL-i ega Storage’i tegevusi selles sammus ei ole.
+Uuendaja kontrollib kinnitatud lähteversiooni, kogu tööpuud ja indexit,
+sõltuvusi ning remote'i. Seejärel paigaldab täpsed failid, teeb sihitud
+testikäigu, üleandmiskontrolli ja värske build'i ning commit/push'i.
+Lähtekoodipakett ei vaja SQL-i ega sõltuvuste uuendamist.
 
-Lõpus näitab uuendaja jooksu JSON-raportit Finderis ja prindib `SAADA SEE FAIL`.
-Saada see raport ning sama uue commit’i Verceli **Ready / Production** vaade.
-STOP korral saada sama jooksu raport; varasemad andmed ja päevikud säilivad.
+Lõpus avaneb Finderis selle jooksu JSON-raport ja Terminal prindib
+`SAADA SEE FAIL`. Saada raport ning sama uue commit'i Ready / Production vaade.
+STOP korral saada sama raport, et jätkata tuvastatud seisust.
 
-## Tegeliku ajastuse kontroll
+## Kujunduse vaatamine
 
-Uuel Production-versioonil piisab ühest teenuse kümne pildiga avaldamisest
-telefonis: täida vorm ja avalda tavapäraselt. Ära oota enne vajutust ainult
-mõõdiku parandamiseks. Ava Salvestamise ajad ja salvesta allalaaditav ajaraport
-enne järgmist kuulutust või taaslaadimist. Kontrolli ka kõigi piltide olemasolu
-ning nende järjekorda. Arvuti vana edukat katset pole vaja automaatselt korrata.
+Ava uue Production-versiooni **Töö** loend telefonis ja arvutis. Vaata
+olemasoleva eraisiku pildiga kaarti, ettevõtte logoga kaarti ja võimalusel
+pildita kaarti. Profiilipildile vajutamine avab sama töökuulutuse nagu
+ülejäänud kaart. Uusi testkuulutusi selle kontrolli jaoks pole vaja luua.
 
-Kui teenuse töö on kinnitatud, jätkame tavakuulutuste lisamisajaga. Avaldaja
-väike profiilipilt töökaardil on eraldi hilisem kujundusettepanek.
+Seejärel hindame, kas tavakuulutuste ja teenuste avaldaja nime kõrval
+sobiks väiksem, umbes 28–32-piksline profiilipilt.
+
+## Teenuse viimase katse vastuvõtt
+
+Saadetud v2 ajaraporti avaldamine õnnestus 90,1694 sekundiga. Alguses oli
+10 pildist valmis 3, töös 1 ja ootel 6. Kohaliku ettevalmistuse päise
+lugemise etapp vajab edasist uurimist. Selle sammu töökuulutuse kujundus
+teenuse avaldamisaega ei muuda. Eelmist paigaldust või teenusekatset pole
+selle paketi jaoks vaja uuesti teha.

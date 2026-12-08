@@ -1,0 +1,346 @@
+{
+  "commit": "9ac2226b46ec0355dce3be713fb68ca2b7845c72",
+  "evidence_limits": [
+    "Mac structured report and command digests verified; separate raw command logs and binary index bytes were not attached.",
+    "Timing outcome published confirms this attempt; full gallery order is not represented in this private timing report.",
+    "Input report records no device model; it is not labelled a phone benchmark.",
+    "Nested phase totals and server time are not additive to elapsed time.",
+    "No controlled before/after speed improvement is inferred."
+  ],
+  "format": "selqiro-service-photo-readiness-accepted-20261208-v1",
+  "independent_review": {
+    "accepted_dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "accepted_inventory_sha256": "0c97543874372adbe367df7e75a8818c4b4ee1c2e02cc5f8054885f74093abec",
+    "actual_git_commit_tree_matches_sealed_final_source": true,
+    "checks": 21,
+    "sha256": "d1cc5be7bc86d1610877595ca65187ee9c9d48ec4ffccabf68db9b87420bc8fd",
+    "status": "PASS"
+  },
+  "mac_report": {
+    "build": "passed",
+    "bytes": 1104010,
+    "cancelled": 0,
+    "commands": 594,
+    "database_apply_count": 0,
+    "database_requests": [],
+    "failed": 0,
+    "filename": "selqiro-teenuse-pildiettevalmistus-20261207-raport-20261208-104513Z-7a6fc2e2893e.json",
+    "finished_at_utc": "2026-12-08T10:45:13.306+00:00",
+    "handoff": "passed",
+    "installed_paths": 33,
+    "passed": 86,
+    "push": "verified",
+    "runtime_observations": 3,
+    "scope": "service_photo_readiness",
+    "sha256": "2024423b979fb3f00438a6a0728890f656d8c9fd15665ee2d4434c10428aa683",
+    "skipped": 0,
+    "stage": "complete",
+    "tests": 86
+  },
+  "operations_here": {
+    "database_requests": 0,
+    "installer_executed": false,
+    "old_application_tests_repeated": false,
+    "old_build_repeated": false,
+    "production_writes": 0
+  },
+  "parent": "e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9",
+  "performance_backlog": [
+    "inspect_service_source_header_reads_and_preparation_wait",
+    "ordinary_listing_publication_timing_after_service_work"
+  ],
+  "production": {
+    "branch": "main",
+    "build_display": "34s",
+    "commit_short": "9ac2226",
+    "environment": "Production",
+    "evidence": "user screenshot inspected locally",
+    "filename": "Screenshot 2026-12-08 at 12.49.56.webp",
+    "live_vercel_check_performed": false,
+    "sha256": "9b576047e21fd5981a266ff4a8aecb71d76c378c5ec7899046d3f2b8f20de5bf",
+    "status": "Ready"
+  },
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "sealed_package": {
+    "filename": "selqiro-teenuse-pildiettevalmistus-20261207.zip",
+    "files": 99,
+    "manifest_sha256": "14c91d694ac7b40b8b543556c586e00793ddaefe244031f8d6ea5bbf273b0037",
+    "payload_files": 33,
+    "zip_sha256": "7e31ad4f1ce3fa37956063b44a8cf895853eb20282b81445792dc91a8f121aee"
+  },
+  "source_count": 3133,
+  "status": "accepted_with_evidence_limits",
+  "timing": {
+    "interpretation": {
+      "after_click_header_seconds": 27.9009,
+      "at_click": {
+        "failed": 0,
+        "queued": 6,
+        "ready": 3,
+        "selected": 10,
+        "untracked": 0,
+        "working": 1
+      },
+      "comparative_speed_improvement": "not_established",
+      "device": "not_recorded_by_private_report",
+      "elapsed_seconds": 90.1694,
+      "gallery_order": "not_observed_in_report",
+      "largest_after_click_local_subphase": "header",
+      "next_performance_investigation": "Inspect bounded source header reads when resuming service performance work; no performance edit in job avatar package.",
+      "stage_durations_not_summed": true,
+      "stages_nested": true
+    },
+    "report": {
+      "action": "start",
+      "client": [
+        {
+          "count": 1,
+          "maxMs": 0.1,
+          "stage": "draft_store",
+          "timedCount": 1,
+          "totalMs": 0.1
+        },
+        {
+          "count": 10,
+          "maxMs": 6295,
+          "stage": "preparation",
+          "timedCount": 10,
+          "totalMs": 35911.9
+        },
+        {
+          "count": 20,
+          "maxMs": 183.2,
+          "stage": "hash",
+          "timedCount": 20,
+          "totalMs": 1634.9
+        },
+        {
+          "count": 1,
+          "maxMs": 67.3,
+          "stage": "photo_cache_write",
+          "timedCount": 1,
+          "totalMs": 67.3
+        },
+        {
+          "count": 22,
+          "maxMs": 51.2,
+          "stage": "auth",
+          "timedCount": 22,
+          "totalMs": 410.5
+        },
+        {
+          "count": 1,
+          "maxMs": 3196.4,
+          "stage": "prepare",
+          "timedCount": 1,
+          "totalMs": 3196.4
+        },
+        {
+          "count": 10,
+          "maxMs": 1675.9,
+          "stage": "image_prepare",
+          "timedCount": 10,
+          "totalMs": 7887.7
+        },
+        {
+          "count": 10,
+          "maxMs": 1830.8,
+          "stage": "upload",
+          "timedCount": 10,
+          "totalMs": 11805.5
+        },
+        {
+          "count": 10,
+          "maxMs": 3602.6,
+          "stage": "image_verify",
+          "timedCount": 10,
+          "totalMs": 30341.5
+        },
+        {
+          "count": 1,
+          "maxMs": 799.4,
+          "stage": "publish",
+          "timedCount": 1,
+          "totalMs": 799.4
+        }
+      ],
+      "format": "selqiro-service-publication-timing-v2",
+      "limited": false,
+      "outcome": "published",
+      "photoPreparation": {
+        "atStart": {
+          "failed": 0,
+          "queued": 6,
+          "ready": 3,
+          "selected": 10,
+          "untracked": 0,
+          "working": 1
+        },
+        "limited": false,
+        "phases": [
+          {
+            "activeAtStartCount": 1,
+            "afterStartCount": 6,
+            "afterStartMs": 35925.4,
+            "beforeStartCount": 4,
+            "beforeStartMs": 14487.9,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "prepare",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 6,
+            "afterStartMs": 27900.9,
+            "beforeStartCount": 4,
+            "beforeStartMs": 10588.3,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "header",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 6,
+            "afterStartMs": 4081.5,
+            "beforeStartCount": 4,
+            "beforeStartMs": 1893.4,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "decode_bitmap",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 1,
+            "afterStartCount": 6,
+            "afterStartMs": 3930.4,
+            "beforeStartCount": 4,
+            "beforeStartMs": 1990.9,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "encode",
+            "timedCount": 10
+          }
+        ],
+        "scope": "selection"
+      },
+      "photos": {
+        "inputBytes": 40058788,
+        "prepared": 10,
+        "preparedBytes": 6734392,
+        "uploaded": 10,
+        "uploadedBytes": 6734392
+      },
+      "responses": {
+        "withServerTiming": 22,
+        "withoutServerTiming": 0
+      },
+      "server": [
+        {
+          "count": 22,
+          "maxMs": 379.2,
+          "stage": "gate",
+          "timedCount": 22,
+          "totalMs": 1916.5
+        },
+        {
+          "count": 20,
+          "maxMs": 45.2,
+          "stage": "image_auth",
+          "timedCount": 20,
+          "totalMs": 484.1
+        },
+        {
+          "count": 20,
+          "maxMs": 1047.9,
+          "stage": "source_session",
+          "timedCount": 20,
+          "totalMs": 5311.4
+        },
+        {
+          "count": 10,
+          "maxMs": 580.1,
+          "stage": "source_finalize",
+          "timedCount": 10,
+          "totalMs": 3779
+        },
+        {
+          "count": 10,
+          "maxMs": 506.8,
+          "stage": "source_read",
+          "timedCount": 10,
+          "totalMs": 2957.8
+        },
+        {
+          "count": 10,
+          "maxMs": 1021,
+          "stage": "sanitize",
+          "timedCount": 10,
+          "totalMs": 8033.1
+        },
+        {
+          "count": 10,
+          "maxMs": 528.4,
+          "stage": "web_session",
+          "timedCount": 10,
+          "totalMs": 3573.9
+        },
+        {
+          "count": 10,
+          "maxMs": 235.4,
+          "stage": "web_write",
+          "timedCount": 10,
+          "totalMs": 1382.3
+        },
+        {
+          "count": 10,
+          "maxMs": 492.9,
+          "stage": "web_finalize",
+          "timedCount": 10,
+          "totalMs": 4012.1
+        },
+        {
+          "count": 10,
+          "maxMs": 442.8,
+          "stage": "web_read",
+          "timedCount": 10,
+          "totalMs": 2623
+        },
+        {
+          "count": 22,
+          "maxMs": 1722.2,
+          "stage": "owner_rpc",
+          "timedCount": 22,
+          "totalMs": 2929.6
+        },
+        {
+          "count": 1,
+          "maxMs": 569.7,
+          "stage": "location_prepare",
+          "timedCount": 1,
+          "totalMs": 569.7
+        },
+        {
+          "count": 22,
+          "maxMs": 3392.9,
+          "stage": "total",
+          "timedCount": 22,
+          "totalMs": 37636.9
+        }
+      ],
+      "totalMs": 90169.4
+    },
+    "source": {
+      "bytes": 4763,
+      "filename": "selqiro-teenuse-ajakulu (1).json",
+      "sha256": "d72e07b62136efe15e4db100c7c9feec4fea0a183de15eb875d5b7b9ac3fb633"
+    },
+    "validation": "Accepted by the actual strict v2 parser with an identical projection."
+  },
+  "tree": "717ba799bc48d02531055338b8863a64bbd6e55a",
+  "user_work_order": [
+    "job_publisher_avatar",
+    "consider_small_publisher_avatars_for_listings_and_services"
+  ]
+}
