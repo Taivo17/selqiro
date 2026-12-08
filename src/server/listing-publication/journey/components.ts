@@ -35,8 +35,8 @@ export function createPublicationImageProcessor(c: PublicationRuntimeConfig, opt
   };
 }
 
-function journeyHandler(c: PublicationRuntimeConfig) {
-  const images = nativeMultipartImages(c);
+function journeyHandler(c: PublicationRuntimeConfig, options?: MultipartImageOptions) {
+  const images = nativeMultipartImages(c, options);
   const settle = isHostedPublicationRuntime(c) ? createSettleHostedCleanupOne(c) : images.settle;
   return createJourneyRequestHandler(c, {
     prepare: (token, input, signal, timing) => images.prepare(token, copyWebCommand(input), signal, timing),
@@ -52,5 +52,9 @@ export function localJourneyHandler() {
 
 export function publicationJourneyHandler() {
   const c = publicationRuntimeConfig();
-  return c ? journeyHandler(c) : null;
+  // The hosted ordinary route uses the already installed, reviewed capabilities.
+  // Local fixtures and the shared factory's other domain callers keep defaults.
+  return c ? journeyHandler(c, isHostedPublicationRuntime(c) ? {
+    webFinalization: "atomic-v1", sourceClaim: "atomic-v1", webPartReceipt: "acknowledged-v1",
+  } : undefined) : null;
 }

@@ -1,3 +1,38 @@
+<!-- SELQIRO_LISTING_TIMING_PREPARED_20261208 -->
+## 08.12.2026 — teenuse tulemus vastu võetud; tavakuulutuse ajad ja pilditee
+
+e2f5c4a tegelik Maci paigaldus, 70 sihitud testi, värske build, üleandmine,
+commit/push ja sama commit'i Ready / Production on vastu võetud. Kontrolliti
+kogu 3188 failiga lähtepuud. Paigaldus tegi kaks ainult lugemisega
+ühilduvuskontrolli ja null SQL-rakendust. Varasemat uuendajat ei korratud.
+
+Kasutaja täpsustas: uus JSON on telefonist, pildid arvutist. Telefonis
+kinnitati kümne fotoga teenus 67,4192 sekundiga, arvutis 53,1105 sekundiga.
+Telefonis olid Avalda hetkel valmis 7 fotot, arvutis 10. Need on eraldi
+kasutuskatsed; neist ei järeldu eraldi muudatuse ajavõit ega kiiruse alampiir.
+
+Järgmine kasutaja soov on tavakuulutuste lisamisaja ülevaatus ja teenuses
+kasutatud töökindlate paranduste ülevõtmine. Varane kohalik ettevalmistus
+ja korduvate päiselugemiste vähendamine olid juba ühised. Uus pakett lisab
+tavakuulutusele mälus hoitava allalaaditava ajaraporti ning ühendab hosted
+tavakuulutuse pilditee olemasolevate kontrollitud serverivalikutega.
+Mõõtmine algab Avalda/Jätka vajutamisel, hõlmates mustandi ja tingimuste
+ooted; serveri ajad loetakse olemasolevatest Server-Timing päistest.
+
+Piltide täiskontrollid, kinnitatud avaldamistulemus, omanik ja katse seos,
+katkestusest taastamine ning järjestikune töötlemine jäävad nõutuks.
+Kasutaja tingimus: kiirus ei tohi tulla töökindluse arvelt. SQL-i ega
+sõltuvusi selles paketis ei muudeta. Pakett kontrollib olemasolevate
+funktsioonide ja salvestuse metaandmete täpset lepingut ainult lugemisega.
+Uue versiooni tegelik avaldamisaeg vajab kasutaja järgmist ajaraportit.
+
+Praegune juhis: docs/continuity/HOSTED_PORTAL.md. Täpne ulatus:
+docs/architecture/listing-publication-timing-20261208.md. Töökaartide
+avaldajapildid on heaks kiidetud; teenuse ja tavakuulutuse väike avaldajapilt
+jääb hilisemaks kaalumiseks. Kõik varasemad otsused säilivad allpool.
+
+---
+
 <!-- SELQIRO_SERVICE_WEB_RECEIPT_PREPARED_20261208 -->
 ## 08.12.2026 — teenuse järgmine kiirendus säilitab töökindluse
 

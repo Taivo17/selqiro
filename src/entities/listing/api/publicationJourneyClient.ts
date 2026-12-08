@@ -8,6 +8,8 @@ import { isListingLocationExpiryResponse } from "../model/listingOfferLocationCo
 import { PublicationRecoveryError, readPublicationCleanupReport, type PublicationRecoveryStage } from "../model/publicationRecovery";
 import { readPublicationStatusFailure } from "../model/publicationStatusFailure";
 import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
+import { observeOrdinaryPublicationServerTiming, timeOrdinaryPublicationTask,
+  type OrdinaryPublicationTimingObserver } from "../model/ordinaryPublicationTiming";
 
 function photoRequestStage(action: string): PhotoPerformanceStage | null {
   switch (action) {
@@ -55,16 +57,27 @@ async function publicationSession(signal: AbortSignal) {
   } finally { clearTimeout(timer); signal.removeEventListener("abort", abort); }
 }
 
-export async function publicationJourneyRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal) {
+export async function publicationJourneyRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal,
+  timing?: OrdinaryPublicationTimingObserver) {
   if (!v2IntegrationEnabled()) throw new PublicationRecoveryError("context_changed", {code: "context_refused", stage: "auth"});
-  const {data, error} = await publicationSession(signal);
+  const {data, error} = await timeOrdinaryPublicationTask(timing, "auth", () => publicationSession(signal));
   if (signal.aborted) throw new PublicationRecoveryError("outcome_unknown", {code: "unknown", stage: "auth"});
   if (error) throw new PublicationRecoveryError("outcome_unknown", {code: "auth_failed", stage: "auth"});
   if (data.session?.user.id !== actor.userId || typeof data.session.access_token !== "string" || !data.session.access_token)
     throw new PublicationRecoveryError("context_changed", {code: "context_refused", stage: "auth"});
   const accessToken = data.session.access_token;
   const cleanupResponse = ["prepare-with-terms", "owner-images-add-prepare", "owner-cleanup-continue"].includes(action);
-  const request = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/publication/" + action, {
+  let observed = false, acceptingTiming = true;
+  const observedFetch = async (url: string, init: RequestInit) => {
+    const response = await fetch(url, init);
+    if (acceptingTiming && !observed) {
+      observed = true;
+      try { observeOrdinaryPublicationServerTiming(timing, response.headers.get("Server-Timing")); }
+      catch { observeOrdinaryPublicationServerTiming(timing, null); }
+    }
+    return response;
+  };
+  const request = () => privateUploadHttp(timing ? observedFetch : fetch, window.location.origin + "/api/v2/publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + accessToken, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: action === "status" ? PUBLICATION_STATUS_READ_BUDGET.httpMs : 120000, responseBytes: 65536,
     ...(action === "owner-edit-details-read" || action === "owner-edit-details-save"
@@ -73,7 +86,9 @@ export async function publicationJourneyRequest(actor: PublicationActor, action:
       : cleanupResponse ? {readErrorStatuses: action === "owner-images-add-prepare" ? [403, 409, 503] : [409, 503]}
       : action.startsWith("owner-") ? {readErrorStatuses: [403, 409]} : {})});
   const stage = photoRequestStage(action);
-  const r = await (stage ? measurePhotoTask(stage, request) : request());
+  let r;
+  try { r = await (stage ? measurePhotoTask(stage, request) : request()); }
+  finally { acceptingTiming = false; if (!observed) observeOrdinaryPublicationServerTiming(timing, null); }
   const cleanupReport = cleanupResponse && r.status !== 401 && r.status !== 403
     ? readPublicationCleanupReport(r.json) : null;
   const statusReport = action === "status" && r.status >= 400 && r.status !== 401 && r.status !== 403

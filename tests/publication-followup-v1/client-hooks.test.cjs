@@ -41,6 +41,7 @@ async function fixture(work) {
   try {
     const {useOrdinaryPublication} = h.load('src/features/listing-create/model/useOrdinaryPublication.ts');
     await work({h, saved, calls, journal, mount: () => h.mount(() => useOrdinaryPublication(actor.userId)),
+      renderUserBeforeEffects: userId => h.renderWithoutEffects(() => useOrdinaryPublication(userId)),
       reply(fn) {reply = fn;}, actor(who) {actualActor = who;}, get writes() {return writes;}, get actorReads() {return actorReads;}});
   } finally {
     h.close(); assert.equal(h.listenerCount('online'), 0); assert.equal(h.listenerCount('focus'), 0);
@@ -73,6 +74,7 @@ test('a saved terminal observation mounts without requesting a result even when 
     f.reply(async () => assert.fail('Cached confirmation performed HTTP'));
     f.mount(); await f.h.flush(); assert.equal(f.h.current.view.phase, 'published');
     assert.equal(f.h.current.view.message, 'previouslyPublished'); assert.equal(f.h.current.contextReady, true);
+    assert.equal(f.h.current.timing, null); assert.equal(f.h.current.canDownloadTiming(), false);
     f.h.event('online'); f.h.event('focus'); await f.h.flush(); assert.equal(f.calls.length, 0); assert.equal(f.writes, 0);
   });
 });
@@ -98,5 +100,48 @@ test('an identity change during event recovery cannot persist a late receipt or 
     assert.equal(f.saved.get(key(actor)), original); assert.equal(f.saved.has(key(other)), false);
     assert.equal(f.writes, 0); assert.equal(f.h.current.view.receipt, null);
     assert.equal(f.h.current.view.phase, 'editing');
+  });
+});
+
+test('ordinary timing download follows the exact active actor and report across focus recheck and identity replacement', async () => {
+  await fixture(async f => {
+    f.mount(); await f.h.flush(); assert.equal(f.h.current.timing, null);
+    f.reply(async () => structuredClone(journey)); const session = f.h.current.session.current;
+    await session.resume([]); await f.h.flush();
+    const report = f.h.current.timing, download = f.h.current.canDownloadTiming;
+    assert.equal(report.action, 'resume'); assert.equal(report.outcome, 'published'); assert.equal(download(), true);
+    f.h.event('focus'); assert.equal(download(), false); assert.equal(f.h.current.timing, report);
+    await f.h.flush(); assert.equal(f.h.current.timing, report); assert.equal(download(), true);
+    f.h.event('changing'); assert.equal(download(), false); assert.equal(f.h.current.timing, null); assert.equal(session.getTimingSnapshot(), null);
+    const other = {...actor, identityId: uuid(9)}; f.actor(other); f.h.event('changed'); await f.h.flush();
+    assert.deepEqual(f.h.current.actor, other); assert.equal(f.h.current.timing, null); assert.equal(f.h.current.canDownloadTiming(), false);
+    assert.equal(download(), false); assert.equal(f.calls.filter(call => call.action === 'status').length, 2);
+  });
+});
+
+test('ordinary timing reset retires the captured download and unmount cannot expose stale evidence', async () => {
+  await fixture(async f => {
+    f.mount(); await f.h.flush(); f.reply(async () => structuredClone(journey));
+    await f.h.current.session.current.resume([]); await f.h.flush();
+    const download = f.h.current.canDownloadTiming, session = f.h.current.session.current;
+    assert.equal(download(), true); await session.reset(); await f.h.flush();
+    assert.equal(f.h.current.timing, null); assert.equal(download(), false); assert.equal(f.h.current.view.phase, 'editing');
+    const finish = session.beginTiming('start'); finish('refused'); await f.h.flush();
+    const currentDownload = f.h.current.canDownloadTiming; assert.equal(currentDownload(), true);
+    f.h.close(); assert.equal(currentDownload(), false); assert.equal(session.getTimingSnapshot(), null);
+  });
+});
+
+test('ordinary timing hides the former account and revokes captured downloads in a new-user render before effect cleanup', async () => {
+  await fixture(async f => {
+    f.mount(); await f.h.flush(); f.reply(async () => structuredClone(journey));
+    await f.h.current.session.current.resume([]); await f.h.flush();
+    const old = f.h.current, download = old.canDownloadTiming, report = old.timing, session = old.session.current;
+    assert.equal(report.outcome, 'published'); assert.equal(download(), true);
+    const next = f.renderUserBeforeEffects(uuid(99));
+    assert.equal(next.actor.userId, actor.userId, 'old hook state is intentionally retained until effect cleanup');
+    assert.equal(next.session.current, session); assert.equal(session.getTimingSnapshot(), report);
+    assert.equal(next.timing, null); assert.equal(next.canDownloadTiming(), false); assert.equal(download(), false);
+    assert.equal(f.calls.length, 2, 'render scope check must not request or retry publication');
   });
 });

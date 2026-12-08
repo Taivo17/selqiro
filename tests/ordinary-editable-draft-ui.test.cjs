@@ -109,6 +109,7 @@ function actionHarness() {
     if (spec.endsWith('/acceptPublicationPolicy')) return {acceptPublicationPolicy: async () => assert.fail('Already accepted policy was written again')};
     if (spec.endsWith('/useOrdinaryPublication')) return {awaitPublicationReadiness: promise => promise};
     if (spec === './PublicationRecoveryDetails') return {default: () => null};
+    if (spec === './OrdinaryPublicationTimingDetails') return {default: () => null};
     assert.ok(spec.startsWith('.')); return require(path.resolve(path.dirname(filename), spec)+'.ts');
   };
   vm.runInNewContext(code, {module, exports: module.exports, require: localRequire, console}, {filename});

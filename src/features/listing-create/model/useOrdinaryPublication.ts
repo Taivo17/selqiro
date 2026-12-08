@@ -1,6 +1,7 @@
 "use client";
 
 import {prepareListingPhoto} from "../../../entities/listing/model/listingPhotoPreparation";
+import type { OrdinaryPublicationTimingReport } from "../../../entities/listing/model/ordinaryPublicationTimingReport";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { v2IntegrationEnabled, publicationUploadOrigin } from "../../../shared/config/v2Integration";
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
@@ -35,9 +36,13 @@ const journalKey = (a: PublicationActor) => `selqiro:v2:publication:1:${a.userId
 export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}) {
   const session = useRef<OrdinaryPublicationSession | null>(null), epoch = useRef(0);
   const owner = useRef<PublicationActor | null>(null), ready = useRef(false);
+  // Hide old diagnostics and revoke their captured download handlers during a
+  // new-account render, before effect cleanup has retired the old session.
+  const renderedUserId = useRef(userId); renderedUserId.current = userId;
   const callbacksRef = useRef(callbacks); callbacksRef.current = callbacks;
   const [actor, setActor] = useState<PublicationActor | null>(null);
   const [view, setView] = useState<PublicationView>(initialView);
+  const [timingState, setTimingState] = useState<Readonly<{session: OrdinaryPublicationSession; report: OrdinaryPublicationTimingReport | null}> | null>(null);
   const [contextReady, setContextReady] = useState(false);
   const [, setContextVersion] = useState(0);
   const [contextError, setContextError] = useState<string | null>(null);
@@ -57,7 +62,7 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
     let alive = true, accountClosed = false, readVersion = 0, recoveryEventPending = false;
     const suspend = () => {
       ++epoch.current; ready.current = false; owner.current = null;
-      session.current?.invalidate(); session.current = null;
+      session.current?.invalidate(); session.current = null; setTimingState(null);
       callbacksRef.current.suspend?.(); setContextReady(false);
       // A focus read may already have set ready=false. The owner ref still
       // changed, so always repaint the wrapper that hides the previous actor.
@@ -105,7 +110,7 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
                 if (!navigator.locks) throw new Error("lock_unavailable");
                 return navigator.locks.request(key, {ifAvailable: true}, lock => { if (!lock) throw new Error("busy_elsewhere"); return work(); });
               },
-              request: (action, body, signal) => publicationJourneyRequest(stableActor, action, body, signal),
+              request: (action, body, signal, observer) => publicationJourneyRequest(stableActor, action, body, signal, observer),
               onContextRejected: detail => {
                 if (alive && epoch.current === generation && session.current === s) reject(stableActor, detail);
               },
@@ -114,6 +119,9 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
             });
             session.current = s;
             s.subscribe(next => { if (alive && epoch.current === generation && session.current === s) setView(next); });
+            s.subscribeTiming(() => { if (alive && epoch.current === generation && session.current === s)
+              setTimingState({session: s, report: s.getTimingSnapshot()}); });
+            setTimingState({session: s, report: s.getTimingSnapshot()});
             // Returning to the form reconciles its saved command automatically.
             // Temporary read failure gets one bounded retry, never a new publish.
             await s.inspect({automatic: true});
@@ -167,6 +175,11 @@ export function useOrdinaryPublication(userId: string, callbacks: Callbacks = {}
       window.removeEventListener("storage", storage); window.removeEventListener("focus", focus); window.removeEventListener("online", online); auth.unsubscribe();
     };
   }, [enabled, userId, contextRequest]);
-  return {enabled, actor, view, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext,
+  // Hide old evidence even in the render before a new identity's effect runs.
+  const timing = actor && actor.userId === userId && ownsForm(actor) && timingState?.session === session.current ? timingState.report : null;
+  const canDownloadTiming = () => {try {return !!actor && actor.userId === renderedUserId.current && canAct(actor)
+    && timing !== null && session.current?.getTimingSnapshot() === timing;}
+    catch {return false;}};
+  return {enabled, actor, view, timing, canDownloadTiming, contextReady, contextError, contextRecovery, contextNotice, session, epoch, canAct, ownsForm, rejectContext,
     retryContext: () => { if (contextError) setContextRequest(value => value + 1); }};
 }

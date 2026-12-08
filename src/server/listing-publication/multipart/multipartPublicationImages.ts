@@ -228,7 +228,7 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         if (!observed) return pending();
         verifiedSource = observed;
         // The full authenticated SOURCE byte proof still precedes both writes.
-        // Only trusted service composition opts in; an absent capability or lost
+        // Only trusted server composition opts in; an absent capability or lost
         // response keeps this attempt pending and never selects the old writes.
         const combined = webRecord(await timePublicationStage(timing, "web_session", () => rpc("record_listing_multipart_source_claim_v1", {
           ...commandArgs, p_observed_sha256: observed.sha256, p_observed_bytes: observed.bytes.length,

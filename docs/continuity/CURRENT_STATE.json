@@ -28,37 +28,38 @@
     "V1 kasutajaliidese tugi lõpeb kasutaja otsusel. See ei anna sisu kustutamise luba ega luba lõhkuda V2 kasutuses olevaid jagatud funktsioone. Praegune muutus ei lisa uut mitme liikme ettevõttekonto süsteemi.",
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
-  "checkpoint": "1b51bb6 tegelik Maci paigaldus, täielik puu ja sama commit’i Ready / Production on vastu võetud. Kasutaja lubas väikese kiirenduse töökindluse säilitamise tingimusel. Uus teenuse tee jätab ainult värske kontrollitud WEB-saatmise järel ühe korduva loendipäringu ära. Väljastamine on seotud lõpliku lähtepuu testide, build’i ja paketi tõenditega; uue Productioni tulemus ning ajavõit ootavad Maci jooksu.",
+  "checkpoint": "e2f5c4a tegelik Maci raport, täielik puu, matching Ready / Production ning telefoni/arvuti ajad on vastu võetud. Kasutaja soovib järgmise sammuna tavakuulutuste ajastust ja teenuse töökindlate paranduste ülevõtmist. Uue paketi tegelik Maci jooks ja ajavõrdlus on ootel.",
   "environment": [
-    "Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD 1b51bb6b68e6ccab7e2306fae53e70a47cc32fdb, origin https://github.com/Taivo17/selqiro.git. Uus pakett kontrollib tegelikku seisu enne kirjutust. Kohalik kandidaat ei ole Mac ega Production.",
+    "Maci kinnitatud seis: /Users/taivo/selqiro, main, HEAD e2f5c4ac4cebefe1d2f916663708bcfb9a8e1457, origin https://github.com/Taivo17/selqiro.git. Uus pakett kontrollib tegelikku seisu enne kirjutust.",
     "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2; senine kontrollitud ühendus.",
-    "See samm ei rakenda Productioni SQL-i. Maci pakett loeb täpset olemasolevat lepingut enne muutust ja enne commit/push’i. Viimane kinnitatud SQL-muutus on 1b51bb6 SOURCE/WEB-claim ühendus koos eraldi readback’iga.",
-    "Sõltuvused, SQL-lähtefailid ja salvestusteenuse seadistus jäävad samaks. Kohalik sünteetiline katse ei ole kasutaja teenuse tegelik avaldamine."
+    "See samm ei rakenda Productioni SQL-i. Kaks fikseeritud kataloogilugemist kontrollivad olemasolevaid atomic funktsioone/sõltuvusi ja receipt-metaandmeid.",
+    "Sõltuvused, SQL-lähtefailid ja teenusepakkuja seadistus säilivad. Kohalik sünteetiline katse ei ole tegelik kasutaja avaldamine."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "Väljastatav pakett nõuab sama lõpliku lähtepuu sihitud rakenduse ja päris SDK transpordikatseid, üleandmise kontrolli ning värsket Next build’i. Käsud, tulemused ja enne/pärast räsid asuvad proof/validation/ all; raamistik kontrollitakse eraldi. Päris võrgu kiirust ei tuletata sünteetilistest katsetest.",
-    "Eelmise 1b51bb6 vastuvõtuks varasemat uuendajat ega selle SQL-i ei korratud. Uus puhas kandidaat rekonstrueeriti täpsest Git-objektist ja kontrollitud failidest; värske main-lugemine vastas alusele."
+    "Väljastamine nõuab lõpliku lähtepuu sihitud kliendi/serveri katseid, ordinary ajutise SQL-i tõendeid, üleandmise kontrolli, värsket Next build’i ning pakiraamistiku kontrolli. Täpsed käsud ja räsid asuvad proof/validation all.",
+    "e2f5c4a vastuvõtuks varasemat uuendajat, teste, build’i ega SQL-i ei korratud. Uus kandidaat rekonstrueeriti täpsest Git-objektist ja kontrollitud 3188 failist."
   ],
-  "next_action": "Käivitada suletud teenuse pildikviitungi pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON-raport ja sama commit’i Ready / Production; seejärel üks uus teenuse JSON-ajaraport samade kümne fotoga ning seadme märge. Teenuse järel vaadata tavakuulutuste lisamisaega.",
+  "next_action": "Käivitada suletud tavakuulutuse ajakulu pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON ja sama commit’i Ready / Production; seejärel tavakuulutuse JSON-ajaraport telefonist ja arvutist samade kümne fotoga ning seadme märge.",
   "production": [
-    "1b51bb6 main on kasutaja kuvatõmmisel Ready 58s / Production. 58 s on deployment, mitte teenuse avaldamisaeg. Kasutaja kinnitas avaldamise nii telefonis kui arvutis.",
-    "WEB-vastuse taaskasutus on uus ettevalmistatud muudatus. Selle Maci kontrollid, commit/push, matching Ready / Production ja tegelik ajavõrdlus on ootel."
+    "e2f5c4a on kasutaja kuvatõmmisel Ready 26s / Production. 26 s on deployment, mitte teenuse avaldamisaeg. Telefon ja arvuti kinnitasid kümne fotoga teenuse.",
+    "Tavakuulutuse ajastus/optimeerimisvalikud on ettevalmistatud muudatus. Maci jooks, sama uue commit’i Ready / Production ning tegelik ajaraport on ootel."
   ],
   "read_next": [
     "docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.",
-    "docs/architecture/service-web-upload-receipt-20261208.md — täpne seos ja taastamise piirid.",
-    "docs/continuity/service-web-receipt-prepared-20261208.json — väljastamise leping.",
-    "docs/continuity/service-source-claim-accepted-20261208.json — 1b51bb6 tegelik vastuvõtt."
+    "docs/architecture/listing-publication-timing-20261208.md — ajastuse ja serveritee ulatus.",
+    "docs/continuity/listing-timing-prepared-20261208.json — väljastamise leping.",
+    "docs/continuity/service-web-receipt-accepted-20261208.json — e2f5c4a tegelik vastuvõtt."
   ],
-  "recorded_on": "08.12.2026 Europe/Tallinn — 1b51bb6 vastu võetud; teenuse WEB-vastuse taaskasutus",
+  "recorded_on": "08.12.2026 Europe/Tallinn — e2f5c4a vastu võetud; tavakuulutuse ajastus ja pilditee",
   "source": {
-    "Ajalugu": "docs/continuity/history/before-service-web-receipt-20261208-1b51bb6/ säilitab kolm eelmist seisufaili. Varasem päevik ja kolm põhidokumenti säilivad uue dateeritud lõigu järel muutmata.",
-    "Kinnitatud alus": "1b51bb6b68e6ccab7e2306fae53e70a47cc32fdb; puu 176e5b384985c989263cdc5c1252bc0da8b7fefd; 3179 kontrollitud faili. Maci 27/27 testi, build, üleandmine, üks SQL-apply koos eraldi lugemisega ning commit/push vastu võetud; sõltumatu vastuvõtt 29/29.",
-    "Lähtepakett": "selqiro-teenuse-pildikviitung-20261208; scope service_web_receipt; SQL-kirjutusi 0, täpse olemasoleva lepingu lugemine enne failimuutust ja enne commit/push’i.",
-    "Mõõtmine": "Viimane JSON 55,3817 s (seade kirjas ei ole); arvuti pilt 50,976 s. Mõlemad kümne fotoga. Ühe loendipäringu eraldi aega ega uue koodi võitu pole mõõdetud; kattuvaid ridu ei liideta.",
-    "Parandus": "Ainult teenuse värske serveri WEB UploadPart vastuse ETag taaskasutatakse muutumatu täpse seosega. Taastatud või varem saadetud pilt kasutab senist ListParts-teed.",
-    "Töökindlus": "Täielikud SOURCE/WEB baitide pikkuse ja räsi kontrollid, värske lõpetamisõigus, päris Complete, lõplik ready, järjestikune töö ning mustandi/katkestuse taastamine säilivad."
+    "Ajalugu": "docs/continuity/history/before-listing-timing-20261208-e2f5c4a säilitab kolm eelmist seisufaili. Neli põhidokumenti säilitavad kogu varasema teksti dateeritud lisanduse järel.",
+    "Kinnitatud alus": "e2f5c4ac4cebefe1d2f916663708bcfb9a8e1457; puu ab6dfb3105ffe75f70468c48fa1fb73c344626c8; 3188 faili. Maci 70 testi 6 failis, handoff, build, kaks ainult lugemise kontrolli ja commit/push vastu võetud; sõltumatu vastuvõtt 28/28.",
+    "Lähtepakett": "selqiro-kuulutuse-ajakulu-20261208; scope listing_publication_timing; SQL-kirjutusi 0, olemasoleva täpse lepingu lugemine enne failimuutust ja enne commit/push.",
+    "Mõõtmine": "Uus teenuse JSON (4) on kasutaja sõnul telefonist: 67,4192 s. Arvuti kuvatõmmis: 53,1105 s. Mõlemad kümne fotoga. Tavakuulutuse tegelikku aega veel ei ole.",
+    "Parandus": "Tavakuulutuse klõpsust algav mälus ajaraport; hosted pilditeel olemasolev atomic WEB, atomic SOURCE/claim ja värske WEB-vastuse taaskasutus. Varane ettevalmistus/päiselugemine olid juba ühised.",
+    "Töökindlus": "Täielikud SOURCE/WEB räsi- ja pikkusekontrollid, ühekordne lõpetamisõigus, päris Complete, lõplik ready, järjestikune töö ja taastamine säilivad.",
+    "Ulatus": "Üldine hosted tavakuulutuse pildi endpoint, ka senine omaniku piltide lisamine; generaalne tehas ning kohalik/hobuse composition säilitavad vaikimised."
   },
-  "stop_rule": "STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset 1b51bb6 HEAD-i, kogu tööpuu/indexi ja sõltuvuste vastavust, kinnitatud remote’i ning ainult lugemisega kontrollitud olemasolevat SQL-lepingut. Ebaselget või peatunud jooksu ei korrata pimesi. Eelmiste pakettide SQL-i ei taasesitata."
+  "stop_rule": "STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset e2f5c4a HEAD-i, kogu tööpuu/indexi ja sõltuvuste vastavust, kinnitatud remote’i ning ainult lugemisega kontrollitud olemasolevaid lepinguid. Ebaselget jooksu ei korrata pimesi. Varasemat SQL-i ei taasesitata."
 }

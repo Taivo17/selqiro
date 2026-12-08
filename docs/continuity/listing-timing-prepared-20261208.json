@@ -1,0 +1,51 @@
+{
+  "base_commit": "e2f5c4ac4cebefe1d2f916663708bcfb9a8e1457",
+  "base_files": 3188,
+  "base_tree": "ab6dfb3105ffe75f70468c48fa1fb73c344626c8",
+  "database": {
+    "new_functions": 0,
+    "reads": "Exact existing atomic wrappers/dependencies and receipt catalogs before installation and before commit/push",
+    "writes": 0
+  },
+  "format": "selqiro-listing-timing-prepared-20261208-v1",
+  "history": "docs/continuity/history/before-listing-timing-20261208-e2f5c4a",
+  "package_name": "selqiro-kuulutuse-ajakulu-20261208",
+  "performance_claim": "No actual ordinary-listing duration or speedup has been measured yet.",
+  "production": "awaiting_user_execution_matching_deployment_and_listing_timing",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "reliability": {
+    "exact_attempt_actor_binding": true,
+    "fresh_completion_authority": true,
+    "full_source_and_web_read_hash_length": true,
+    "new_automatic_write_retries": false,
+    "real_completion_and_ready": true,
+    "recovery_list_path": true,
+    "sequential_photo_processing": true
+  },
+  "report": {
+    "automatic_upload": false,
+    "begins_at": "explicit click before capture and policy waits",
+    "download": "selqiro-kuulutuse-ajakulu.json",
+    "durable_storage": false,
+    "format": "selqiro-listing-publication-timing-v1",
+    "time_unit": "milliseconds"
+  },
+  "scope": "listing_publication_timing",
+  "scope_boundary": "Hosted ordinary image endpoint, including existing managed image additions; generic factory/local/horse defaults retained.",
+  "server_options": {
+    "sourceClaim": "atomic-v1",
+    "webFinalization": "atomic-v1",
+    "webPartReceipt": "acknowledged-v1"
+  },
+  "validation": {
+    "application_proof": "proof/validation/tests-result.json",
+    "build_proof": "proof/validation/build-result.json",
+    "requires": [
+      "targeted_client_and_server_tests",
+      "ordinary_disposable_sql_cases",
+      "handoff_check",
+      "fresh_build",
+      "sealed_framework_checks"
+    ]
+  }
+}

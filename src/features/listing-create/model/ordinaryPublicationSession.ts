@@ -19,6 +19,9 @@ import { bindOrdinaryPublicationJournal, bindPublicationTerminalObservation, loc
 import { readOrdinaryPublicationResult } from "./ordinaryPublicationResult";
 import { readRestoredOrdinaryPublication } from "./ordinaryPublicationRestore";
 import { bindEditableDraftBinding, type EditableDraftBinding, type EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
+import { OrdinaryPublicationTiming, type OrdinaryPublicationTimingObserver } from "../../../entities/listing/model/ordinaryPublicationTiming";
+import type { OrdinaryPublicationClientStage, OrdinaryPublicationTimingOutcome } from "../../../entities/listing/model/ordinaryPublicationTimingReport";
+import { ordinaryPublicationTimingEffects, ordinaryPublicationTimingOutcome } from "./ordinaryPublicationTimingEffects";
 import { PublicationPhotoPreparationQueue } from "./publicationPhotoPreparationQueue";
 import { PUBLICATION_STATUS_READ_BUDGET } from "../../../shared/config/publicationStatusReadBudget";
 export type { JourneyJournal } from "./ordinaryPublicationJournal";
@@ -34,10 +37,11 @@ export type PublicationSessionDeps = {
   storageOrigin?: string;
   readJournal: () => JourneyJournal | null; writeJournal: (journal: JourneyJournal) => void; clearJournal: () => void;
   withLock: <T>(work: () => Promise<T>) => Promise<T>;
-  request: (action: string, body: object, signal: AbortSignal) => Promise<unknown>;
+  request: (action: string, body: object, signal: AbortSignal, timing?: OrdinaryPublicationTimingObserver) => Promise<unknown>;
   onContextRejected?: (detail: PublicationRecoveryDetail) => void;
   putPart: (url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) => Promise<void>;
   uuid: () => string; digest: (bytes: Blob) => Promise<string>; preparePhoto?: PrepareListingPhoto;
+  timingClock?: () => number;
 };
 const initial = (): PublicationView => ({phase: "editing", message: "", snapshot: null, receipt: null});
 function recoveryMessage(detail: PublicationRecoveryDetail, fallback: string): string {
@@ -69,27 +73,58 @@ export class OrdinaryPublicationSession {
   private readonly deps: PublicationSessionDeps;
   private readonly uploadOrigin: string;
   private readonly photoPreparation: PublicationPhotoPreparationQueue;
+  private readonly timing: OrdinaryPublicationTiming;
+  private readonly effects: ReturnType<typeof ordinaryPublicationTimingEffects>;
+  private preparationObserver: ReturnType<OrdinaryPublicationTiming["capturePhotoPreparation"]>;
+  private timingRequestKey: string | null = null;
   view: PublicationView = initial();
   constructor(deps: PublicationSessionDeps) {
     this.uploadOrigin = publicationImageUploadOrigin(deps.projectOrigin, deps.storageOrigin);
     this.deps = {...deps, actor: Object.freeze({...deps.actor})};
-    this.photoPreparation = new PublicationPhotoPreparationQueue(this.deps);
+    this.timing = new OrdinaryPublicationTiming(deps.timingClock);
+    this.effects = ordinaryPublicationTimingEffects(this.deps, this.timing);
+    this.photoPreparation = new PublicationPhotoPreparationQueue({...this.deps, digest: this.effects.digest},
+      {createTrace: this.timing.createPhotoPreparationTrace});
   }
   subscribe(fn: (view: PublicationView) => void) { this.listener = fn; fn(this.view); return () => { this.listener = () => {}; }; }
-  invalidate() { this.generation++; this.abort.abort(); this.listener = () => {}; this.files.clear(); this.photoPreparation.clear(); }
+  getTimingSnapshot = () => this.timing.getSnapshot();
+  subscribeTiming = (listener: () => void) => this.timing.subscribe(listener);
+  measureTiming<T>(stage: OrdinaryPublicationClientStage, work: () => Promise<T>) { return this.timing.measure(stage, work); }
+  /** Called by the action before its first capture/draft/policy wait. Direct
+   * session callers use the same boundary below. An existing segment is owned
+   * by its first caller; nested start/resume cannot finish or replace it. */
+  beginTiming(action: "start" | "resume", selected: readonly Blob[] = []): (outcome?: OrdinaryPublicationTimingOutcome) => void {
+    if (this.operation || this.abort.signal.aborted || this.timing.isActive()) return () => {};
+    let finish: (outcome: OrdinaryPublicationTimingOutcome) => void = () => {};
+    try {
+      finish = this.timing.begin(action); this.timingRequestKey = null;
+      this.preparationObserver = action === "start" ? this.timing.capturePhotoPreparation(this.photoPreparation.inspect(selected)) : undefined;
+    } catch { /* Optional evidence never controls capture or publication. */ }
+    return outcome => { try { finish(outcome ?? ordinaryPublicationTimingOutcome(this.view, () => !this.abort.signal.aborted)); }
+      catch { /* Preserve the operation's result. */ } };
+  }
+  private clearTiming() {this.timing.clear(); this.preparationObserver = undefined; this.timingRequestKey = null;}
+  private finishTimingOperation(operation: Promise<void>, finish: () => void) {
+    // Keep the original operation Promise identity for duplicate callers.
+    void operation.then(finish, finish); return operation;
+  }
+  invalidate() { this.generation++; this.abort.abort(); this.timing.invalidate(); this.preparationObserver = undefined;
+    this.listener = () => {}; this.files.clear(); this.photoPreparation.clear(); }
   warmPhotos(selected: readonly Blob[]) {
     if (!this.abort.signal.aborted && !this.operation && this.view.phase === "editing") this.photoPreparation.warm(selected);
   }
   capturePhotos(selected: readonly Blob[]): Blob[] {
     if (this.abort.signal.aborted) throw new Error("context_changed");
-    return this.photoPreparation.capture(selected);
+    return this.photoPreparation.capture(selected, this.preparationObserver);
   }
   private change(patch: Partial<PublicationView>) { this.view = Object.freeze({...this.view, ...patch,
     ...(Object.hasOwn(patch, "message") ? {messageParams: patch.messageParams, recovery: patch.recovery} : {})}); this.listener(this.view); }
   private checkGeneration(g: number) { if (g !== this.generation || this.abort.signal.aborted) throw new Error("context_changed"); }
   private args(j: JourneyJournal) { return {expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey}; }
   private journal(): JourneyJournal {
-    try { return bindOrdinaryPublicationJournal(this.deps.readJournal(), this.deps.actor); }
+    try { const journal = bindOrdinaryPublicationJournal(this.deps.readJournal(), this.deps.actor);
+      if (this.timingRequestKey && this.timingRequestKey !== journal.requestKey) this.clearTiming();
+      return journal; }
     catch { throw new PublicationRecoveryError("outcome_unknown", {code: "journal_invalid", stage: "journal"}); }
   }
   rejectedLocationCommand(): OfferLocationCommand | null {
@@ -236,7 +271,8 @@ export class OrdinaryPublicationSession {
   }
   private async status(g: number, j: JourneyJournal, signal = this.abort.signal, expectedAttemptId?: string) {
     this.stage = "status";
-    const value = await this.deps.request("status", this.args(j), signal); this.checkGeneration(g);
+    if (this.timing.isActive() && !this.timingRequestKey) this.timingRequestKey = j.requestKey;
+    const value = await this.effects.request("status", this.args(j), signal); this.checkGeneration(g);
     // The bounded reconciliation deadline may expire even if a transport ignores
     // abort. Its late reply must not overwrite the visible uncertain result.
     if (signal.aborted) throw new Error("context_changed");
@@ -270,7 +306,7 @@ export class OrdinaryPublicationSession {
       this.failed(this.generation, new PublicationRecoveryError("outcome_unknown", {code: "journal_invalid", stage: "journal"}), "outcomeUnknown");
       return Promise.resolve();
     }
-    if (!saved) { this.change(initial()); return Promise.resolve(); }
+    if (!saved) { this.clearTiming(); this.change(initial()); return Promise.resolve(); }
     if (saved.version === 2) {
       try { const journal = this.journal(); if (journal.version === 2 && preparationRejected(journal)) {
         this.showPreparationRejected(journal.prepareRejected!, true); return Promise.resolve();
@@ -313,6 +349,7 @@ export class OrdinaryPublicationSession {
   start(listing: ListingCreationInput, selected: readonly Blob[], terms: ListingOfferTerms,
     onIntentCreated?: EditableDraftSubmission, locationCommand: OfferLocationCommand = {action: "keep"}): Promise<void> {
     if (this.operation) return this.operation;
+    const finishTiming = this.beginTiming("start", selected);
     // Capture at the user action boundary, before even the cross-tab lock awaits.
     // A caller may replace or mutate its form state while another tab holds it.
     let j: JourneyJournal, capturedListing: ListingCreationInput, capturedTerms: ListingOfferTerms, captured: Blob[];
@@ -326,11 +363,11 @@ export class OrdinaryPublicationSession {
       captured = this.capturePhotos(selected);
     } catch (error) {
       if (error instanceof Error && error.message === "offer_location_expired" && !this.hasIntent()) {
-        this.change({phase: "editing", message: "locationSelectionExpired"}); return Promise.resolve();
+        this.change({phase: "editing", message: "locationSelectionExpired"}); finishTiming("refused"); return Promise.resolve();
       }
-      return this.captureFailed();
+      const failed = this.captureFailed(); finishTiming("refused"); return failed;
     }
-    return this.run(async g => {
+    return this.finishTimingOperation(this.run(async g => {
       if (this.deps.readJournal() && !preparationRejected(this.journal())) { this.photoPreparation.clear(); const s = await this.status(g, this.journal());
         if (s) this.change({phase: "resume", message: "identityAttemptOpen"}); return; }
       this.files.clear();
@@ -338,21 +375,22 @@ export class OrdinaryPublicationSession {
       for (const bytes of captured) {
         this.stage = "image";
         this.change({message: "preparingPhotos"});
-        const prepared = await this.photoPreparation.prepare(bytes, this.deps.uuid(),
-          {signal: this.abort.signal, checkContext: () => this.checkGeneration(g)}); this.checkGeneration(g);
-        preparation.push(prepared.preparation);
+        const prepared = await this.timing.measure("preparation", () => this.photoPreparation.prepare(bytes, this.deps.uuid(),
+          {signal: this.abort.signal, checkContext: () => this.checkGeneration(g)})); this.checkGeneration(g);
+        this.timing.prepared(bytes.size, prepared.bytes.size); preparation.push(prepared.preparation);
         this.files.set(prepared.preparation.clientFileId, prepared.bytes); images.push(preparedImageDescriptor(prepared.preparation));
       }
       j = {...j, preparation};
       const bound = bindPrepareListingPublicationCommand({...this.args(j), listing: capturedListing, images});
       if (j.version === 2) captureListingOfferLocation(j.locationCommand);
       this.deps.writeJournal(j); // Persist before dispatch. v2 adds only the captured coarse location command.
+      this.timingRequestKey = j.requestKey;
       this.remoteIntent = true;
       onIntentCreated?.(j.requestKey);
       let value: unknown;
       try {
         this.stage = "prepare";
-        value = await this.deps.request("prepare-with-terms",
+        value = await this.effects.request("prepare-with-terms",
           {...this.args(j), listing: bound.p_input, images: bound.p_images, terms: capturedTerms,
             locationCommand: j.version === 2 ? j.locationCommand : {action: "keep"}}, this.abort.signal);
       } catch (error) {
@@ -372,13 +410,14 @@ export class OrdinaryPublicationSession {
       if (!listingOfferTermsEqual(s.terms, capturedTerms)) throw new Error("publication_response");
       this.change({snapshot: s});
       await this.complete(g, j, s);
-    }, true, "prepare");
+    }, true, "prepare"), () => finishTiming());
   }
   resume(selected: readonly Blob[]): Promise<void> {
     if (this.operation) return this.operation;
+    const finishTiming = this.beginTiming("resume");
     let captured: Blob[];
-    try { captured = this.captureFiles(selected); } catch { return this.captureFailed(); }
-    return this.run(async g => {
+    try { captured = this.captureFiles(selected); } catch { const failed = this.captureFailed(); finishTiming("refused"); return failed; }
+    return this.finishTimingOperation(this.run(async g => {
       // Recovery keeps its original hash/recipe path. Drain optional local
       // preparation before it can start a second native image decoder.
       this.photoPreparation.clear();
@@ -388,21 +427,22 @@ export class OrdinaryPublicationSession {
       this.stage = "image";
       const waiting = s.slots.filter(slot => !j.dispatched.includes(slot.slot_id));
       for (const bytes of waiting.length ? captured : []) {
-        const hash = await this.deps.digest(bytes); this.checkGeneration(g);
+        const hash = await this.effects.digest(bytes); this.checkGeneration(g);
         for (const slot of waiting) {
           if (j.preparation) {
             const proof = j.preparation.find(item => item.clientFileId === slot.client_file_id);
             if (!proof || !preparationMatchesUpload(proof, slot.client_file_id, slot.expected_bytes, slot.expected_sha256))
               throw new Error("photo_preparation_invalid");
             if (proof.originalBytes !== bytes.size || proof.originalSha256 !== hash) continue;
-            const prepared = await restorePublicationFile(bytes, proof, this.deps,
-              {signal: this.abort.signal, checkContext: () => this.checkGeneration(g)}, hash);
-            this.files.set(slot.client_file_id, prepared);
+            const prepared = await this.timing.measure("preparation", () => restorePublicationFile(bytes, proof,
+              {...this.deps, digest: this.effects.digest, preparePhoto: this.effects.prepareRecoveryPhoto},
+              {signal: this.abort.signal, checkContext: () => this.checkGeneration(g)}, hash));
+            this.timing.prepared(bytes.size, prepared.size); this.files.set(slot.client_file_id, prepared);
           } else if (slot.expected_bytes === bytes.size && slot.expected_sha256 === hash) this.files.set(slot.client_file_id, bytes);
         }
       }
       await this.complete(g, j, s);
-    }, true, "image");
+    }, true, "image"), () => finishTiming());
   }
   private async complete(g: number, journal: JourneyJournal, s: PublicationSnapshot) {
     if (s.state !== "open" || !s.payload) { await this.status(g, journal); return; }
@@ -420,8 +460,8 @@ export class OrdinaryPublicationSession {
           this.deps.writeJournal({...latest, dispatched: value.dispatched});
         },
         readBytes: () => this.files.get(slot.client_file_id),
-        request: (action, body, signal) => this.deps.request(action, body, signal),
-        putPart: (url, headers, bytes, signal) => this.deps.putPart(url, headers, bytes, signal),
+        request: (action, body, signal) => this.effects.request(action, body, signal),
+        putPart: (url, headers, bytes, signal) => this.effects.putPart(url, headers, bytes, signal),
         checkContext: () => this.checkGeneration(g),
         onUpload: () => this.change({message: "uploadingImage", messageParams: {number: slot.ordinal + 1, count: s.slots.length}}),
       });
@@ -431,7 +471,7 @@ export class OrdinaryPublicationSession {
     let r: FinalReceipt;
     try {
       this.stage = "publish";
-      const result = await this.deps.request("publish", {...this.args(journal), attemptId: s.attempt_id, expectedPrice: s.payload.price}, this.abort.signal);
+      const result = await this.effects.request("publish", {...this.args(journal), attemptId: s.attempt_id, expectedPrice: s.payload.price}, this.abort.signal);
       this.checkGeneration(g);
       r = receipt(result, {identityId: this.deps.actor.identityId, userId: this.deps.actor.userId, attemptId: s.attempt_id, requestKey: journal.requestKey}, Object.hasOwn(uploadRecord(result), "replayed"));
     } catch (error) {
@@ -453,7 +493,7 @@ export class OrdinaryPublicationSession {
     return this.run(async g => {
       const j = this.journal();
       this.stage = "cancel";
-      const value = await this.deps.request("cancel", this.args(j), this.abort.signal); this.checkGeneration(g);
+      const value = await this.effects.request("cancel", this.args(j), this.abort.signal); this.checkGeneration(g);
       const result = publicationJourney(value, this.deps.actor, j.requestKey);
       // Publication may have committed before the cancellation's actor lock.
       // Its exact receipt wins; cancellation must not misreport it as removed.
@@ -503,7 +543,7 @@ export class OrdinaryPublicationSession {
         this.deps.clearJournal();
       }
       this.checkGeneration(generation);
-      this.files.clear(); this.photoPreparation.clear(); this.remoteIntent = false; this.terminalRequestKey = null;
+      this.clearTiming(); this.files.clear(); this.photoPreparation.clear(); this.remoteIntent = false; this.terminalRequestKey = null;
       this.automaticReadAfter = null;
       // Editing reopens after both the exact cache retirement and journal clear.
       cleared = expected; this.change(initial());

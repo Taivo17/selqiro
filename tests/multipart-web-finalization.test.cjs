@@ -170,7 +170,7 @@ function compiled(relative, overrides) {
   return mod.exports;
 }
 
-test('actual server composition opts in only services; listing and horse keep the legacy default for both runtimes', () => {
+test('actual server composition opts in services and hosted ordinary listings; horse and local listing defaults stay separate', () => {
   for (const hosted of [false, true]) {
     const choices = [], config = {}, runtime = {publicationRuntimeConfig: () => config, isHostedPublicationRuntime: () => hosted};
     const native = {createRequire: () => () => ({sanitizeListingImage: () => {}})};
@@ -195,7 +195,8 @@ test('actual server composition opts in only services; listing and horse keep th
       component[`${domain}PublicationHandler`]();
     }
     shared.publicationJourneyHandler(); shared.localJourneyHandler();
-    assert.deepEqual(choices, [{web: 'atomic-v1', source: 'atomic-v1', part: 'acknowledged-v1'}, ...Array.from({length: 3},
-      () => ({web: 'separate-v1', source: 'separate-v1', part: 'list-v1'}))]);
+    const optimized = {web: 'atomic-v1', source: 'atomic-v1', part: 'acknowledged-v1'};
+    const separate = {web: 'separate-v1', source: 'separate-v1', part: 'list-v1'};
+    assert.deepEqual(choices, [optimized, separate, hosted ? optimized : separate, separate]);
   }
 });

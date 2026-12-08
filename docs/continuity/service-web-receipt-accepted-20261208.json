@@ -1,0 +1,44 @@
+{
+  "application_tests": 70,
+  "build": "passed",
+  "commit": "e2f5c4ac4cebefe1d2f916663708bcfb9a8e1457",
+  "commit_push": "verified",
+  "database_apply_count": 0,
+  "deployment": {
+    "commit_short": "e2f5c4a",
+    "deployment_seconds": 26,
+    "meaning": "Build/deployment duration, not listing upload duration",
+    "production": true,
+    "ready": true,
+    "source": "user screenshot 2026-12-08 17.45.01"
+  },
+  "evidence": {
+    "accepted-dependencies.json": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "accepted-e2f5c4a-inventory.json": "144f38975bf1cc484ed6a1e512a3a8a39ed5f3ec40a896dbdb3967eddda57db4",
+    "github-git-commit.json": "33c3f8c37b0a5eb18009099ad14918c4856c21de06927a69d78262d9a15c9f91",
+    "github-main-observation.json": "f2925ca0b0d0052567115ec2b77c6d799073f4c74a6e6b8c9edfc85eba54e25a",
+    "installation-review.json": "75f3c10f17204e05145eed56c2017c814f321d65cdd361dec4420948926b0ab0",
+    "timing-review.json": "2472baae39f54d2ef467170fcae87b2657ddea1778e4901dafe86f484b20a48a"
+  },
+  "format": "selqiro-service-web-receipt-accepted-20261208-v1",
+  "handoff": "passed",
+  "independent_evidence_checks": 28,
+  "installation": "accepted_actual_mac_report",
+  "limits": [
+    "The completed installer, SQL and build were not rerun merely to accept this result.",
+    "Deployment 26 s is not the time needed to publish a service.",
+    "Device labels apply to the supplied JSON (4) and matching desktop screenshots.",
+    "One run per device cannot isolate a single change or prove a minimum achievable time."
+  ],
+  "source_files": 3188,
+  "successful_readonly_checks": 2,
+  "test_files": 6,
+  "timing": {
+    "causal_benchmark": false,
+    "desktop_seconds": 53.1105,
+    "device_labels": "Explicitly stated by user",
+    "phone_seconds": 67.4192,
+    "photos_per_run": 10
+  },
+  "tree": "ab6dfb3105ffe75f70468c48fa1fb73c344626c8"
+}

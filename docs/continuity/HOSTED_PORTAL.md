@@ -1,52 +1,68 @@
-# Teenuse piltide kinnitamise väike kiirendus
+# Tavakuulutuse ajaraport ja piltide kinnitamise parandused
 
-Pakett: **selqiro-teenuse-pildikviitung-20261208**  
-Alus: **1b51bb6**  
-Uue commit'i pealkiri: **Reuse acknowledged service WEB upload receipts**
+Pakett: **selqiro-kuulutuse-ajakulu-20261208**
 
-## Mida parandus teeb?
+Kinnitatud lähteversioon: **e2f5c4a**.
 
-Server kasutab äsja edukalt üles laaditud teenusepildi kontrollitud vastust,
-et jätta ära üks korduv salvestusteenuse päring. Kümne värske eduka pildi
-korral tähendab see kümmet päringut vähem. Tegelik ajavõit selgub pärast
-paigaldamist samade piltidega tehtud katsest.
+Uue commit'i pealkiri: **Measure listing publication and reuse verified image steps**.
 
-Pildi sisu, pikkus ja räsi kontrollitakse endiselt tervikuna. Ka omanik,
-avalduse ja pildi seos, tegelik salvestuse lõpetamine ning lõplik avaldamine
-peavad kinnituse saama. Pooleli jäänud katse taastamisel kasutatakse senist
-olekukontrolli. Piltide kvaliteet ja järjestikune saatmine säilivad.
+## Mis muutub?
 
-Uuendaja kontrollib olemasolevat andmebaasilepingut ainult lugemisega.
-Selle paketiga uusi andmebaasifunktsioone ei paigaldata. Kui tegelik
-lähteversioon või kontrollitav leping ei vasta paketi alusele, peatub
-uuendaja koos raportiga.
+Tavakuulutuse avaldamise juurde tuleb teenusega võrreldav „Salvestamise ajad”
+ja allalaaditav **selqiro-kuulutuse-ajakulu.json**. Mõõtmine hõlmab „Avalda”
+või „Jätka” vajutamisest kinnitatud tulemuseni kulunud aega, sealhulgas
+mustandi salvestamise ja tingimuste kontrollimise ootamist. Piltide
+valmisolek vajutamise hetkel ja varem tehtud ettevalmistus on eraldi näha.
+
+Tavakuulutuse pilditee kasutab teenuse olemasolevaid kinnitamise parandusi:
+seotud andmebaasitoimingud tehakse koos ning värske kontrollitud
+salvestusvastus väldib üht korduvat loendipäringut. Piltide varasem
+ettevalmistus ja korduvate faililugemiste vähendamine olid juba ühised.
+
+Piltide sisu, pikkus ja räsi kontrollitakse endiselt tervikuna. Ka omanik,
+avaldamise ja pildi seos, tegelik salvestuse lõpetamine ning lõplik
+avaldamine vajavad kinnitust. Katkestuste taastamine ja järjestikune töö
+säilivad. Tegelik ajavõit selgub pärast paigaldamist tehtud katsest.
+
+Uuendaja kontrollib olemasolevaid andmebaasifunktsioone ja salvestuse
+metaandmete lepingut ainult lugemisega. Selle paketiga SQL-i ega sõltuvusi
+ei muudeta. Kui kinnitatud lähteversioon või vajalik leping ei vasta
+oodatule, peatub uuendaja raportiga.
 
 ## Paigaldamine
 
-1. Laadi alla **selqiro-teenuse-pildikviitung-20261208.zip**.
-2. Ava ZIP topeltklõpsuga. Downloads-kaustas peab tekkima kaust
-   **selqiro-teenuse-pildikviitung-20261208**, mille sees on **uuenda.py**.
-3. Käivita Terminalis üks käsk:
+1. Laadi ZIP alla ja paki lahti kausta **Downloads / Allalaadimised**.
+2. Kontrolli, et lahtipakitud kaust on **selqiro-kuulutuse-ajakulu-20261208**
+   ja selle sees on fail **uuenda.py**.
+3. Käivita Terminalis järgmine üks käsk:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildikviitung-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-kuulutuse-ajakulu-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib Git-seisu ja sõltuvusi, rakendab piiratud failimuudatuse,
-käivitab sihitud testid, üleandmise kontrolli ning värske build'i ja
-kontrollib andmebaasilepingut uuesti enne commit/push'i. Lõpus näitab
-Terminal **SAADA SEE FAIL** ning valib selle jooksu JSON-raporti Finderis.
+Uuendaja kontrollib lähtepuud ja ühilduvust, rakendab failid, käivitab
+sihitud testid, üleandmise kontrolli ning värske build'i ja teeb kontrollitud
+commit/push'i. Lõpus näitab „SAADA SEE FAIL” täpset JSON-raportit ning
+valib selle Finderis. Saada see raport ja sama uue commit'i Vercel
+**Ready / Production** kuvatõmmis.
 
-Saada see raport ja sama uue commit'i **Ready / Production** vaade.
-Kui jooks peatub **STOP** teatega, saada sama jooksu raport. Alles see
-näitab, kuhu töö jõudis; varasemaid parandusi pole vaja uuesti käivitada.
+Kui näed **STOP** või ebaselget tulemust, saada selle jooksu raport ja
+Terminali lõpp. Sama käsku pole vaja pimesi korrata; olemasolev päevik
+säilitab tehtud tegevused ja kontrollitava seisu.
 
-## Ajavõrdlus pärast paigaldamist
+## Esimene ajavõrdlus
 
-Lisa üks teenus võimaluse korral samade kümne fotoga. Oota kõigi piltide
-kinnitamist ning laadi alla **teenuse JSON-ajaraport** enne lehe sulgemist
-või uue teenuse lisamist. Märgi juurde, kas katse oli telefonis või arvutis.
+Pärast uue versiooni Ready / Production kinnitust ava leht uuesti ning
+lisa üks **tavakuulutus** samade kümne fotoga telefonis ja üks arvutis.
+Ühtlaseks võrdluseks lase fotode ettevalmistusel enne „Avalda” vajutamist
+lõppeda. Raport näitab, mitu fotot sellel hetkel tegelikult valmis oli.
 
-Võrdleme kogukestust, piltide kinnitamise aega, failide mahtu ja seda, mitu
-pilti olid Avalda vajutamisel valmis. Töökindluse tunnuseks on kinnitatud
-avaldamine kõigi kümne pildiga. Verceli ehitamise sekundid on eraldi näitaja.
+Mõlema katse järel ava „Salvestamise ajad” ja vali „Laadi ajaraport alla”.
+Saada mõlemad JSON-failid koos märkega **telefon** või **arvuti**. Laadi
+raport alla enne järgmise kuulutuse alustamist või lehe taaslaadimist.
+Raportis ei ole kontoandmeid, kuulutuse teksti, pildisisu ega linke.
+
+Võrdleme kogukestust, piltide valmisolekut, failimahtusid, saatmist ja
+kinnitamist. Etappide ajad kattuvad ning neid ei liideta kogukestuseks.
+Verceli „Ready 26s” näitab koodi paigaldamise kestust, mitte kasutaja
+kuulutuse avaldamisaega.

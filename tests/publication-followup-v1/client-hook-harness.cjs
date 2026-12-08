@@ -38,6 +38,9 @@ function clientHookHarness(overrides = {}) {
   function draw() {let n = 0; while (dirty) {if (++n > 50) throw Error('hook_did_not_settle'); dirty = false; cursor = 0;
     current = render(); pending.splice(0).forEach(effect => effect());} return current;}
   return {load, get current() {return current;}, mount(fn) {render = fn; draw();},
+    // Inspect a real render boundary before React commits its queued effects.
+    // Tests using this mode close the harness without committing that render.
+    renderWithoutEffects(fn) {render = fn; dirty = false; cursor = 0; current = render(); return current;},
     event(type, detail = {}) {for (const fn of [...listeners.get(type) ?? []]) fn(detail); draw();},
     async flush() {for (let n = 0; n < 6; n++) {draw(); await tick();} draw();},
     close() {for (const cell of cells) cell?.cleanup?.();},

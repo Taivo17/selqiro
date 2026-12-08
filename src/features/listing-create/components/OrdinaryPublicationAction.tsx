@@ -16,6 +16,8 @@ import type { ListingOfferTerms } from "../../../entities/listing/model/listingO
 import { listingTransactionKindLabel, listingRentalPeriodLabel } from "../../../entities/listing/model/listingOfferTermsMessages";
 import { ordinaryListingPriceSummary } from "../model/ordinaryListingPriceSummary";
 import PublicationRecoveryDetails from "./PublicationRecoveryDetails";
+import OrdinaryPublicationTimingDetails from "./OrdinaryPublicationTimingDetails";
+import type { OrdinaryPublicationTimingOutcome } from "../../../entities/listing/model/ordinaryPublicationTimingReport";
 import type { EditableDraftBinding, EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
 
 type Props = {controller: ReturnType<typeof useOrdinaryPublication>; fields: OrdinaryListingFieldState;
@@ -77,11 +79,21 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
   const submit = async (resume: boolean) => {
     if (submission.current || busy || !ready || c.contextError || !c.actor || !policies || !c.session.current) return;
     const epoch = c.epoch.current, session = c.session.current, actor = c.actor;
+    // Observe the actual click before capture can enqueue/retry photos and before
+    // any local draft or policy wait. Timing has no publication authority.
+    let finishTiming: ReturnType<typeof session.beginTiming> = () => {};
+    try { const finish = session.beginTiming?.(resume ? "resume" : "start", files);
+      if (finish) finishTiming = outcome => {try {finish(outcome);} catch { /* Optional evidence. */ }};
+    } catch { /* Optional evidence. */ }
+    let timingOutcome: OrdinaryPublicationTimingOutcome | undefined;
+    const measure = <T,>(stage: "draft_store" | "policy", work: () => Promise<T>) =>
+      session.measureTiming ? session.measureTiming(stage, work) : work();
     setMessage(null);
     let input, capturedTerms: ListingOfferTerms | undefined, capturedLocation: OfferLocationCommand | undefined;
     // Keep the selected bytes from this click across policy acceptance awaits.
     let capturedFiles: readonly Blob[];
-    const markSubmitted = onCaptureSubmission();
+    let markSubmitted: EditableDraftSubmission;
+    try { markSubmitted = onCaptureSubmission(); } catch (error) { finishTiming("refused"); throw error; }
     try { capturedFiles = resume ? files.map(file => file.slice(0, file.size, "application/octet-stream"))
       : session.capturePhotos(files); if (!resume) {
       capturedTerms = buildOrdinaryListingTerms(fields);
@@ -92,7 +104,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       }
       input = buildOrdinaryListingInput(fields, title, description);
     } }
-    catch (error) { setMessage(error instanceof Error ? error.message : "checkForm"); return; }
+    catch (error) { setMessage(error instanceof Error ? error.message : "checkForm"); finishTiming("refused"); return; }
     // Block a second click synchronously, before React renders the busy state.
     const operation = {};
     submission.current = operation; setAccepting(true); onSubmittingChange(true);
@@ -100,51 +112,61 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     try {
       // Best-effort bounded persistence before publication preparation. A failed
       // local save leaves the warning visible and does not prevent publishing.
-      await onFlushDraft?.();
+      await measure("draft_store", async () => { await onFlushDraft?.(); });
       if (!current()) return;
-      setMessage("checkingPolicies");
-      const reviewed = await readPolicies();
-      if (!current()) return;
-      setPolicies(reviewed);
-      if (!reviewed.some(p => p.policyKey === "marketplace-general")) {
-        setChecked(false); setPolicyState("error"); setMessage("policiesMissing"); return;
-      }
-      if (policySnapshot(reviewed) !== policySnapshot(policies) || (reviewed.some(p => !p.accepted) && !checked)) {
-        setChecked(false); setMessage("policiesChanged"); return;
-      }
-      const missing = reviewed.filter(p => !p.accepted);
-      for (const policy of missing) {
-        if (!current()) return;
-        setMessage("savingAcceptance");
-        await awaitPublicationReadiness(acceptPublicationPolicy({policyDocumentId: policy.policyDocumentId, policyVersion: policy.policyVersion,
-          contentHash: policy.contentHash, identityId: actor.identityId}));
-      }
-      if (!current()) return;
-      if (missing.length > 0) {
-        // Keep the real server acceptance state, including partial success. A new
-        // policy snapshot needs another explicit review/click before publishing.
-        const fresh = await readPolicies();
-        if (!current()) return;
-        setPolicies(fresh); setChecked(false);
-        if (!fresh.some(p => p.policyKey === "marketplace-general")) {
-          setPolicyState("error"); setMessage("policiesMissing"); return;
+      const policiesReady = await measure("policy", async () => {
+        setMessage("checkingPolicies");
+        const reviewed = await readPolicies();
+        if (!current()) return false;
+        setPolicies(reviewed);
+        if (!reviewed.some(p => p.policyKey === "marketplace-general")) {
+          setChecked(false); setPolicyState("error"); setMessage("policiesMissing"); return false;
         }
-        setPolicyState("ready");
-        if (policySnapshot(fresh) !== policySnapshot(reviewed) || fresh.some(p => !p.accepted)) {
-          setMessage("acceptanceIncomplete"); return;
+        if (policySnapshot(reviewed) !== policySnapshot(policies) || (reviewed.some(p => !p.accepted) && !checked)) {
+          setChecked(false); setMessage("policiesChanged"); return false;
         }
-      }
+        const missing = reviewed.filter(p => !p.accepted);
+        for (const policy of missing) {
+          if (!current()) return false;
+          setMessage("savingAcceptance");
+          await awaitPublicationReadiness(acceptPublicationPolicy({policyDocumentId: policy.policyDocumentId, policyVersion: policy.policyVersion,
+            contentHash: policy.contentHash, identityId: actor.identityId}));
+        }
+        if (!current()) return false;
+        if (missing.length > 0) {
+          // Keep the real server acceptance state, including partial success. A new
+          // policy snapshot needs another explicit review/click before publishing.
+          const fresh = await readPolicies();
+          if (!current()) return false;
+          setPolicies(fresh); setChecked(false);
+          if (!fresh.some(p => p.policyKey === "marketplace-general")) {
+            setPolicyState("error"); setMessage("policiesMissing"); return false;
+          }
+          setPolicyState("ready");
+          if (policySnapshot(fresh) !== policySnapshot(reviewed) || fresh.some(p => !p.accepted)) {
+            setMessage("acceptanceIncomplete"); return false;
+          }
+        }
+        return true;
+      });
+      // The timing wrapper settles in another microtask; context may have been
+      // suspended since the policy task's final check.
+      if (!current()) return;
+      if (!policiesReady) { timingOutcome = "refused"; return; }
       setMessage(null);
       if (resume) await session.resume(capturedFiles);
       else if (input && capturedTerms) await session.start(input, capturedFiles, capturedTerms, markSubmitted, capturedLocation);
     } catch {
+      // A lost policy/acceptance reply is uncertain, even while the form remains
+      // editable. The report must not manufacture an authoritative refusal.
+      timingOutcome = "unknown";
       if (current()) {
         setPolicies(null); setChecked(false); setPolicyState("loading");
         setMessage("preparationUnconfirmed");
         // A lost acceptance response is uncertain, not a failed remote write.
         // Read once to reconcile; even a successful read requires another click.
         try {
-          const fresh = await readPolicies();
+          const fresh = await measure("policy", readPolicies);
           if (!current()) return;
           setPolicies(fresh);
           setPolicyState(fresh.some(p => p.policyKey === "marketplace-general") ? "ready" : "error");
@@ -157,6 +179,8 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
         }
       }
     } finally {
+      finishTiming(session.view?.phase === "published" && session.view.receipt?.state === "published"
+        ? undefined : !current() ? "aborted" : timingOutcome);
       if (submission.current === operation) {
         submission.current = null; setAccepting(false); onSubmittingChange(false);
       }
@@ -223,6 +247,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
     <p role="status" aria-live="polite" className="text-sm">{translateListingCreateMessage(language, c.contextError || transientMessage || c.view.message, c.contextError || transientMessage ? undefined : c.view.messageParams)}</p>
     {busy && !terminal && !readingResult ? <p className="text-sm text-neutral-600">{t("keepPublicationPageOpen")}</p> : null}
     {!terminal && !busy ? <PublicationRecoveryDetails detail={c.contextRecovery ?? c.view.recovery} /> : null}
+    {!busy ? <OrdinaryPublicationTimingDetails report={c.timing} canDownload={c.canDownloadTiming} /> : null}
     {!terminal && c.contextError ? <button type="button" disabled={busy}
       className="rounded-full border px-5 py-3 font-bold disabled:opacity-50"
       onClick={c.retryContext}>{t("checkIdentity")}</button> : null}
@@ -238,7 +263,7 @@ export default function OrdinaryPublicationAction({controller: c, fields, title,
       {c.view.phase === "unknown" ? <button type="button" disabled={busy || !c.contextReady || !!c.contextError || !c.actor}
         onClick={() => { void checkResult(); }} className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
         {busy ? t("checkingPublication") : t("checkPublicationResult")}
-      </button> : c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => { void submit(c.view.phase !== "editing"); }}
+      </button> : c.view.phase !== "needs_attention" ? <button type="button" disabled={busy || !ready || !!c.contextError} onClick={() => submit(c.view.phase !== "editing")}
         className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>
         {busy ? t(readingResult ? "checkingPublication" : "publicationInProgress") : c.view.phase === "editing" ? t("publishListing") : t("checkContinue")}
       </button> : null}
