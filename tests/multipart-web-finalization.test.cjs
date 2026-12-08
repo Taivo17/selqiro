@@ -175,7 +175,8 @@ test('actual server composition opts in only services; listing and horse keep th
     const choices = [], config = {}, runtime = {publicationRuntimeConfig: () => config, isHostedPublicationRuntime: () => hosted};
     const native = {createRequire: () => () => ({sanitizeListingImage: () => {}})};
     const factory = (_config, _sanitize, _fetch, options) => {
-      choices.push(options?.webFinalization ?? 'separate-v1'); return {prepare() {}, verify() {}, settle() {}};
+      choices.push({web: options?.webFinalization ?? 'separate-v1', source: options?.sourceClaim ?? 'separate-v1'});
+      return {prepare() {}, verify() {}, settle() {}};
     };
     const common = {'server-only': {}, 'next/server': {after() {}}};
     const shared = compiled('src/server/listing-publication/journey/components.ts', {...common,
@@ -193,6 +194,7 @@ test('actual server composition opts in only services; listing and horse keep th
       component[`${domain}PublicationHandler`]();
     }
     shared.publicationJourneyHandler(); shared.localJourneyHandler();
-    assert.deepEqual(choices, ['atomic-v1', 'separate-v1', 'separate-v1', 'separate-v1']);
+    assert.deepEqual(choices, [{web: 'atomic-v1', source: 'atomic-v1'}, ...Array.from({length: 3},
+      () => ({web: 'separate-v1', source: 'separate-v1'}))]);
   }
 });

@@ -1,0 +1,81 @@
+{
+  "accepted_mac_report_sha256": "160e4afe12380eca1d7de539ba58f4579b836629c22f82a87349b26997921abc",
+  "accepted_source_files": 3148,
+  "base_commit": "cd5de70a2f3add79028d8180c59f7fd64378b392",
+  "base_tree": "b5fda255a8619624d822cfbcdd813bc44de32c34",
+  "behavior": {
+    "new_db_round_trips_removed_per_photo": 1,
+    "ordinary_listing_default_unchanged": true,
+    "service_only_opt_in": true,
+    "single_native_processor_retained": true,
+    "source_download_and_hash_retained": true,
+    "unknown_response_write_fallback": false,
+    "web_readback_retained": true
+  },
+  "composition": [
+    "record_listing_multipart_verified_v2 with source and genuinely observed byte length/hash",
+    "claim_listing_web_image_v1 with the same captured publication command"
+  ],
+  "execution_boundary": {
+    "content_migrations": 0,
+    "dependency_changes": 0,
+    "installation": "One additive function, exact recognized dependency and authority metadata, once-only apply intent, separate post-commit readback before commit/push.",
+    "previous_completed_installers_replayed": false,
+    "production_sql_performed_here": false,
+    "storage_operations": 0
+  },
+  "format": "selqiro-service-source-claim-prepared-20261208-v1",
+  "history": "docs/continuity/history/before-service-source-claim-20261208-cd5de70",
+  "input_timing": {
+    "filename": "selqiro-teenuse-ajakulu (2).json",
+    "image_verify_ms": 33651.9,
+    "limit": "No measured speedup for this new server change yet; nested stage totals are not additive.",
+    "photos": 10,
+    "publish_ms": 761.1,
+    "published": true,
+    "ready_at_start": 10,
+    "sha256": "3e4b37fe503ef3a0155b82690b8207557864e8ccaeaa7c7f9c467969e4f877f7",
+    "total_ms": 56159.8
+  },
+  "measurement_boundary": "Combined SQL call is timed under web_session; source_read now includes the real SOURCE byte GET/hash only. Compare full image_verify and total; individual shifted server-stage labels are not isolated speedups.",
+  "new_capability": "public.record_listing_multipart_source_claim_v1(uuid,uuid,uuid,uuid,uuid,text,integer)",
+  "next": "Install once, return the actual execution report and matching Ready/Production, compare a new ten-photo timing with input sizes and readiness. Ordinary listing timing follows service work.",
+  "package_name": "selqiro-teenuse-pildikinnitus-20261208",
+  "production": "Prepared only. Actual Mac run, committed SQL readback, commit/push and new service timing follow the user-run package.",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "scope": "service_source_claim",
+  "source_changes": [
+    "src/server/listing-publication/multipart/multipartPublicationImages.ts",
+    "src/server/service-publication/components.ts"
+  ],
+  "sql_root": "supabase/repairs/20261208_atomic_source_claim",
+  "state": "prepared_local_source_tests_passed_release_bound_to_package_proofs",
+  "validation": {
+    "application_proof": "proof/validation/tests-result.json",
+    "application_tests": {
+      "failed": 0,
+      "files": 2,
+      "passed": 27,
+      "skipped": 0,
+      "source_unchanged_during_tests": true
+    },
+    "build_proof": "proof/validation/build-result.json",
+    "framework_proof": "proof/framework-tests-result.json",
+    "handoff_proof": "proof/validation/handoff-result.json",
+    "native_tests": {
+      "failed": 0,
+      "passed": 37,
+      "postgres": "17.6",
+      "synthetic_data_only": true
+    },
+    "receipt_parser_tests": {
+      "failed": 0,
+      "passed": 12,
+      "skipped": 0
+    },
+    "retained_dependency_functions": 31,
+    "sql_native_proof": "supabase/repairs/20261208_atomic_source_claim/proof/native-report.json",
+    "sql_receipt_proof": "supabase/repairs/20261208_atomic_source_claim/proof/sql-contract-tests.json",
+    "status": "27_application_37_native_12_parser_passed_release_requires_bound_build_framework_and_seal"
+  }
+}

@@ -1,45 +1,44 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 08.12.2026 Europe/Tallinn — 4b95886 vastu võetud; teenuse pildipäiste lugemise parandus
+Seisukirje: 08.12.2026 Europe/Tallinn — cd5de70 vastu võetud; teenuse piltide kinnitamise järgmine samm
 
 ## Praegune checkpoint
 
-Töökaartide avaldajapildi paigaldus 4b95886 on Maci raporti ja täieliku Git-puu alusel vastu võetud; kasutaja kiitis nähtava tulemuse heaks. Teenuse pildipäiste lugemise parandus läbis 66/66 sihitud testi ja raamistik 47/47 kontrolli. Vana/uue lugeja viie testipildi tulemused olid bait-baidilt samad ning lugemisi jäi vähemaks. Väljastamine nõuab täpse lõpliku lähtepuu üleandmis- ja värske build’i tõendeid; telefoni ajavõit selgub pärast uue versiooni katset.
+cd5de70 Maci paigaldus, täielik Git-puu ja sama commit’i Ready / Production on vastu võetud. Uus teenuse ajaraport kinnitab published 56,1598 s ning kasutaja märkas kiirenemist. Järgmine pakett ühendab kaks järjestikust andmebaasikõnet, säilitades nende kontrollid. Kohalikud 27 rakenduse, 37 PostgreSQLi ja 12 SQL-kviitungi kontrolli läbisid. Paketi väljastamine nõuab lisaks täpse lõpliku lähtepuuga build’i, raamistikukontrolle ja suletud tõendipaketti; uus Productioni paigaldus ja ajavõit ootavad kasutaja jooksu.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** docs/continuity/history/before-service-photo-header-reads-20261208-4b95886/ säilitab eelmised kolm seisufaili; kogu varasem päevik säilib bait-baidilt.
-- **Kinnitatud alus:** 4b958860a0f8f8c2a7043121f25cdbbc96c241fd; puu 1d2d03f683a462e4cf239bdf6e24d7dc6db6c797; 3140 lähtefaili. Maci raport: 11/11 testi, build, üleandmine ja commit/push läbisid; SQL-rakendusi 0.
-- **Lähtepakett:** selqiro-teenuse-pildilugemine-20261208; scope service_photo_header_reads; üks SQL-ita --publish voog. Kontrollitakse täpset alust, kogu indexit/lähtepuud, olemasolevaid sõltuvusi ja kinnitatud remote’i.
-- **Mõju ja piir:** Sama lugejat kasutavad teenused, tavakuulutused, sõnumi- ja profiilipildid. Pildi kvaliteet ja retsept, avaldamise protokoll, serveri kontroll ning SQL säilivad. Tavakuulutuse eraldi ajamõõtmine on hilisem töö.
-- **Parandus:** Jagatud kohaliku JPEG/PNG/WebP päise lugeja piiratud ettelugemine. Senine loogiline 1 MiB ja 8192 segmendi piir, lisaks kokku kuni 64 KiB etteloetavaid baite faili kohta. Puhvri tulemus on täpne nullnihkega koopia.
-- **Teenuse lähtekatse:** published 90,1694 s, 10 pilti; alguses valmis 3 / töös 1 / ootel 6. Ettevalmistuse lõpetamine 35,9119 s; päise etapp pärast algust 27,9009 s; piltide kinnitamine 30,3415 s; lõplik päring 0,7994 s. Ajad kattuvad.
-- **Töökaartide vastuvõtt:** Kasutaja pildil on avaldaja ümarad profiilipildid ning tagasiside on „nii on väga hea“. See on tegeliku vaate kinnitus; eraldi uue commit’i Verceli olekut sellest ei tuletata.
+- **Ajalugu:** docs/continuity/history/before-service-source-claim-20261208-cd5de70/ säilitab eelmised kolm seisufaili; kogu varasem päevik säilib bait-baidilt.
+- **Kinnitatud alus:** cd5de70a2f3add79028d8180c59f7fd64378b392; puu b5fda255a8619624d822cfbcdd813bc44de32c34; 3148 lähtefaili. Maci raport: 66/66 testi, build, üleandmine ja commit/push läbisid; SQL-rakendusi 0. Sõltumatu vastuvõtt 23/23.
+- **Lähtepakett:** selqiro-teenuse-pildikinnitus-20261208; scope service_source_claim; maksimaalselt üks SQL-rakendus, eraldi readback ja alles seejärel commit/push.
+- **Mõju ja piir:** Üks andmebaasi HTTP-päring pildi kohta vähem. Päris ajavõit on mõõtmata. Kvaliteet, räsi/baitide kontroll, taastamine, järjekord ning töötlemise piirmäär säilivad.
+- **Parandus:** Üks additive service_role-only SECURITY INVOKER funktsioon seob tegelike SOURCE baitide kinnitamise ja olemasoleva WEB töötlemisõiguse. Service valib uue tee; tundmatu vastus ei käivita vana kirjutustee fallback’i.
+- **Tegelik tulemus:** Kasutaja ütles „seekord oli laadimine kiirem“. Täpne uus v2 ajaraport: published 56,1598 s; 10 pilti, kõik 10 enne nupule vajutamist valmis. Piltide kinnitamine 33,6519 s; lõplik päring 0,7611 s.
+- **Võrdluse piir:** 90,1694→56,1598 s on tegelike katsete võrdlus. Fotode maht ja valmidus erinesid; kogu 38% paranemist ei omistata eraldiseisvalt koodile. Päise täielik etapp 38,4892→0,927 s; kattuvaid ridu ei liideta.
 
 ## Tegelik kohalik katse
 
-- Sihitud kontroll läbis 66/66 testi, katkestusi ja vahelejätmisi 0; raamistik 47/47. Viie tegeliku kohaliku Blob-pildi vana/uue lugeja võrdlus läbis: samad tulemuse baidid, JPEG 25→1, EXIF-PNG 9→1 ja EXIF-WebP 7→1 lugemist. See ei ole mõõdetud telefoni ajavõit. Väljastamine nõuab lõpliku lähtepuuga seotud üleandmise ja värske build’i tõendeid proof/validation/ all.
-- Testivalik katab jagatud päise lugeja, listing/service piltide ettevalmistuse, ajamõõtmise ja profiilipildi sobituse. Tulemused ei asenda telefoni tegelikku ajaraportit.
-- 4b95886 vastuvõtuks loeti olemasolevat raportit ja Git-objekte; selle uuendajat, rakendusteste, build’i ega SQL-i uuesti ei käivitatud.
+- Lõpliku muutumatu rakenduse lähtepuuga 27/27 sihitud katset läbisid. Eraldatud PostgreSQL 17.6 sünteetilises andmebaasis läbis 37/37 tehingu- ja õigustekatset; range SQL-kviitungi parser läbis 12/12. Väljastatav pakett seob need täpsete failiräsidega ning nõuab ka raamistiku, üleandmise ja värske lõpliku build’i tõendeid proof/ all. Päris avaldamisaega siin ei mõõdetud.
+- cd5de70 vastuvõtuks loeti tegelikku raportit ja Git-objekte; selle uuendajat, rakendusteste, build’i ega SQL-i vastuvõtu pärast uuesti ei käivitatud.
 
 ## Production / kasutajaliides
 
-- Kasutaja kinnitas töökaartide profiilipildid tegeliku vaate ja heakskiiduga. Maci raport ning remote Git kinnitavad 4b95886 commit/push’i. Uue commit’i eraldi Ready / Production ekraanipilti ei ole antud ega välja mõeldud.
-- Käesolev pildilugemise parandus ootab uut kasutaja Maci jooksu ja järgnevat tegelikku teenuse ajaraportit. Varasem published-katse jääb võrdlusaluseks.
+- cd5de70 main on kasutaja kuvatõmmisel Ready 23s / Production; 23 s on deployment, mitte teenuse avaldamisaeg. Töökaartide profiilipildid on varasemalt kasutaja poolt heaks kiidetud.
+- Uus SOURCE/claim koostamine on ettevalmistus. Tegelik uus SQL/readback, Maci commit/push, matching Vercel ja järgmine ajaraport järgnevad kasutaja käivitatud paketile.
 
 ## Üks järgmine töö
 
-Käivitada suletud pildilugemise pakett HOSTED_PORTAL-i käsuga. Pärast uut avaldamist saata Maci raport, sama commit’i Ready / Production ning üks uus teenuse ajaraport võimaluse korral samade kümne fotoga. Vaadata päise, ettevalmistuse ja kogukestuse muutust koos valmis piltide arvuga. Seejärel hinnata teenuse allesjäänud kinnitamise kulu ning hiljem tavakuulutuste lisamisaega.
+Käivitada suletud teenuse pildikinnituse pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu raport, sama commit’i Ready / Production ja üks uus teenuse JSON-ajaraport võimaluse korral samade kümne fotoga. Võrrelda kogukestust ning piltide kinnitamist koos mahtude ja valmidusega. Seejärel vaadata tavakuulutuste lisamisaega.
 
-**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset 4b95886 HEAD-i, kogu tööpuud/indexit, olemasolevaid sõltuvusi ja kinnitatud remote’i. Tundmatu seis ei luba kirjutust ega automaatset uut jooksu. Eelmiste pakettide SQL-i ei korrata.
+**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset cd5de70 HEAD-i, kogu tööpuud/indexit, olemasolevaid sõltuvusi, kinnitatud remote’i ja täpset SQL-lepingut. Teadmata apply-tulemuse järel ainult eraldi lugemine; kordusrakendust ei lubata. Eelmiste pakettide SQL-i ei korrata.
 
 ## Loe ainult vajalikku
 
 - docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.
-- docs/architecture/service-photo-header-reads-20261208.md — mõõtmine, piiratud lugemisaken ja kontrollid.
-- docs/continuity/service-photo-header-reads-prepared-20261208.json — lähtepaketi leping ja tõendid.
-- docs/continuity/job-publisher-avatar-accepted-20261208.json — 4b95886 vastuvõtt ja tõendite ulatus.
+- docs/architecture/service-source-claim-20261208.md — mõõtmine, tehing ja taastamise piirid.
+- docs/continuity/service-source-claim-prepared-20261208.json — lähtepaketi leping ja tõendid.
+- docs/continuity/service-photo-header-reads-accepted-20261208.json — cd5de70 vastuvõtt ja ajavõrdluse ulatus.
 
 ## Säilivad piirid
 
@@ -68,9 +67,9 @@ Käivitada suletud pildilugemise pakett HOSTED_PORTAL-i käsuga. Pärast uut ava
 
 ## Keskkond
 
-- Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD 4b958860a0f8f8c2a7043121f25cdbbc96c241fd, origin https://github.com/Taivo17/selqiro.git. Uus pakett kontrollib tegelikku seisu enne kirjutust. Kohalik candidate ei ole Mac ega Production.
+- Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD cd5de70a2f3add79028d8180c59f7fd64378b392, origin https://github.com/Taivo17/selqiro.git. Uus pakett kontrollib tegelikku seisu enne kirjutust. Kohalik kandidaat ei ole Mac ega Production.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
-- Praegune samm valmistab ette lähtekoodipakki. Maci paketis ei tehta SQL-i, Storage’i toiminguid, sõltuvuste paigaldamist ega uut pilveühendust. Kohalik eraldatud kontroll kasutab olemasoleva lock-faili sõltuvusi. Maci commit/push toimub kasutaja käivitatud kaitstud paketiga.
+- Käesolev samm valmistab ette lähtekoodi ja ühe additive SQL-funktsiooni paketti. Kasutaja Macis kasutatakse olemasolevat kontrollitud ühendust; selles ettevalmistuses Productioni SQL-i ei tehta. Kohalik eraldatud PostgreSQL katse kasutab sünteetilisi andmeid. Projekti sõltuvusi ei muudeta.
 - Viimane kinnitatud SQL-rakendus on e6e1c38 paketi üks apply koos eraldi readback’iga olemasoleva projekti fikseeritud Management API rajal. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalugu, mitte uus login/repair/apply juhis.
 
 ## Ajalugu (mitte praegused käsud)

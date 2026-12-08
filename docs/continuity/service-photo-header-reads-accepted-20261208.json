@@ -1,0 +1,83 @@
+{
+  "commit": "cd5de70a2f3add79028d8180c59f7fd64378b392",
+  "comparison": {
+    "after_full_header_seconds": 0.927,
+    "after_total_seconds": 56.1598,
+    "before_full_header_seconds": 38.4892,
+    "before_total_seconds": 90.1694,
+    "limits": [
+      "Different input byte counts and readiness; not a controlled same-input causal benchmark.",
+      "Local preparation traces include before and after the publication click.",
+      "Nested stage durations must not be added; server times are inside client request times.",
+      "Timing JSON does not contain device, network or commit identity."
+    ],
+    "observed_reduction_seconds": 34.0096
+  },
+  "deployment": {
+    "filename": "Screenshot 2026-12-08 at 14.34.37.webp",
+    "limit": "Not an independent Vercel API deployment-id observation.",
+    "observation": "Matching cd5de70, main, Ready 23s, blue Production. 23s is deployment duration.",
+    "sha256": "0f981aca264c447f3a7f0e88f9698bc5d47b82f00dbcd7ec60e14972d78bf985",
+    "source": "user-supplied Vercel screenshot, separately viewed"
+  },
+  "format": "selqiro-service-photo-header-reads-accepted-20261208-v1",
+  "independent_review": {
+    "checks_passed": 23,
+    "sha256": "e9db431328e1c43d427ea0b7bceddaaf46736395739362363930448f90944800",
+    "source_inventory_sha256": "0d17ef1f2150ba191c717486c2ff36ec50b027d8a48ab4000806e738a4d4cfc6"
+  },
+  "mac_report": {
+    "build": "passed",
+    "bytes": 1058103,
+    "commands": 574,
+    "database_apply_count": 0,
+    "database_requests": [],
+    "failed": 0,
+    "filename": "selqiro-teenuse-pildilugemine-20261208-raport-20261208-123328Z-30c9f3fdc4ba.json",
+    "finished_at_utc": "2026-12-08T12:33:27.980+00:00",
+    "handoff": "passed",
+    "installed_paths": 13,
+    "passed": 66,
+    "push": "verified",
+    "scope": "service_photo_header_reads",
+    "sha256": "160e4afe12380eca1d7de539ba58f4579b836629c22f82a87349b26997921abc",
+    "skipped": 0,
+    "stage": "complete",
+    "tests": 66
+  },
+  "operations_here": {
+    "database_requests": 0,
+    "old_build_repeated": false,
+    "old_tests_repeated": false,
+    "production_writes": 0,
+    "updater_replayed": false
+  },
+  "parent": "4b958860a0f8f8c2a7043121f25cdbbc96c241fd",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "sealed_package": {
+    "filename": "selqiro-teenuse-pildilugemine-20261208.zip",
+    "manifest_sha256": "e07ba4b810e5ae9b6112d9382da6654f1870c2314c70255261208ed5c60f7f83",
+    "payload_files": 13,
+    "sha256": "fe185e6bbc9178b1801e5ee86e0c967ab599ea7cfbdf9c4dc06c9d7d793eeb8a"
+  },
+  "source_files": 3148,
+  "status": "accepted_with_evidence_limits",
+  "timing": {
+    "filename": "selqiro-teenuse-ajakulu (2).json",
+    "final_publish_seconds": 0.7611,
+    "image_verify_seconds": 33.6519,
+    "local_header_total_seconds": 0.927,
+    "local_preparation_total_seconds": 11.2662,
+    "outcome": "published",
+    "photos": 10,
+    "queued_at_click": 0,
+    "ready_at_click": 10,
+    "sha256": "3e4b37fe503ef3a0155b82690b8207557864e8ccaeaa7c7f9c467969e4f877f7",
+    "source_bytes": 31776311,
+    "total_seconds": 56.1598,
+    "upload_bytes": 4850570,
+    "user_feedback": "seekord oli laadimine kiirem",
+    "working_at_click": 0
+  },
+  "tree": "b5fda255a8619624d822cfbcdd813bc44de32c34"
+}

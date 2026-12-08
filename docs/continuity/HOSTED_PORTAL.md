@@ -1,49 +1,38 @@
-# Teenuse pildipäiste lugemise parandus
+# Teenuse piltide kinnitamise kiirendus
 
-Uus pakett vähendab väikeste järjestikuste faililugemiste arvu piltide
-ettevalmistamisel. See kasutab ühe faili piires piiratud lugemisakent.
-Kinnitatud lähteversioon on 4b95886: töökaartide profiilipildi Maci raport
-ja täpne Git-puu on kontrollitud; kasutaja on kaartide välimuse heaks kiitnud.
-
-Sihitud testid läbisid 66/66 ja pakiraamistiku kontrollid 47/47. Viie
-kohaliku testipildi võrdlus kinnitas samad tulemuse baidid ning vähem
-faililugemisi. Väljastamine nõuab ka lõpliku lähtepuu värske build’i tõendit.
+Kinnitatud alus on cd5de70. Viimases katses õnnestus kümne pildiga teenuse
+avaldamine 56,1598 sekundiga; piltide kinnitamise osa oli 33,6519 sekundit.
+Uus pakett ühendab algpildi kinnituse ja töötlemisõiguse küsimise üheks
+andmebaasitehinguks. Kõik senised kontrollid jäävad alles.
 
 ## Paigaldamine
 
-Laadi alla selqiro-teenuse-pildilugemine-20261208.zip ja ava ZIP topeltklõpsuga.
-Downloads-kaustas peab tekkima kaust selqiro-teenuse-pildilugemine-20261208,
+Laadi alla selqiro-teenuse-pildikinnitus-20261208.zip ja ava ZIP topeltklõpsuga.
+Downloads-kaustas peab tekkima kaust selqiro-teenuse-pildikinnitus-20261208,
 mille sees on uuenda.py. Seejärel käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildilugemine-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildikinnitus-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib main-haru, täpset alust, kogu tööpuud ja indexit,
-sõltuvusi ning remote'i. Järgnevad täpsed failid, sihitud testikäik,
-üleandmise kontroll, värske build ning commit/push. Pakett ei rakenda SQL-i
-ega paigalda sõltuvusi. Commit'i pealkiri on
-**Reduce repeated local photo header reads**.
+Uuendaja kontrollib täpset lähteversiooni ja andmebaasi seisu, rakendab
+piiratud muudatuse ning käivitab sihitud testid ja värske build'i. Uus
+andmebaasifunktsioon paigaldatakse ühe tehinguga. Selle tulemus kinnitatakse
+eraldi lugemisega enne commit/push'i. Commit'i pealkiri on
+**Combine source verification and WEB processing claims**.
 
-Lõpus avaneb Finderis selle jooksu JSON-raport; Terminal näitab
+Lõpus avaneb Finderis selle jooksu JSON-raport ja Terminal näitab
 SAADA SEE FAIL. Saada raport ja uue commit'i Ready / Production vaade.
-STOP korral saada sama jooksu raport, et jätkata tuvastatud seisust.
+Kui näed STOP teadet, saada sama jooksu raport; ära käivita vana parandust
+ega proovi SQL-i käsitsi korrata.
 
-## Teenuse järgmine ajamõõtmine
+## Järgmine ajamõõtmine
 
-Kui uus versioon on avaldatud, tee telefonis üks teenuse lisamise katse
-võimaluse korral samade kümne fotoga. Salvesta uus JSON-ajaraport enne
-lehe taaslaadimist. Raport näitab, mitu pilti oli avaldamise alguses valmis.
-Eraldi arvesta ka piltide valimise ja avaldamise vahelist aega; valmis
-piltidega alustamine võib osa tööd lihtsalt nupule vajutamise ette nihutada.
+Pärast uue versiooni valmimist lisa üks teenus võimaluse korral samade
+kümne fotoga. Laadi pärast õnnestumist alla teenuse JSON-ajaraport enne
+lehe taaslaadimist. Võrdleme kogukestust ja piltide kinnitamise aega koos
+failide mahu ning avaldamise alguseks valmis piltide arvuga.
 
-Kõrvutame päise lugemist, ettevalmistuse lõpetamist ja kogukestust.
-Piltide kinnitamise kulu jääb eraldi uurimiskohaks. Varasemaid paigaldusi
-ega nende teste ei korrata. Töökaartide vastuvõtt on lõpetatud.
-
-## Tõendid
-
-Täpsed sihitud testid, lähtekaardid, üleandmine ja build on ZIP-i
-proof/validation/ all. Päris failide lugemiste võrdlus on
-proof/header-read-comparison.json. Võrdlus kinnitab lugemiste arvu ja
-tulemuse säilimist; telefoni ajavõit selgub pärast uue versiooni katset.
+Kümne pildi puhul jääb ära kümme serveri ja andmebaasi vahelist päringut.
+Tegelik ajavõit selgub sellest uuest katsest. Tavakuulutuste lisamisaja
+vaatame üle pärast teenuse sammu.

@@ -19,7 +19,8 @@ export type MultipartImageResult = Readonly<{ kind: "ready"; receipt: WebReceipt
     reason?: "image_rejected" | "image_processor_unavailable" }>;
 export type MultipartSettlementCommand = Readonly<{ expectedUserId: string; expectedIdentityId: string; attemptId: string; requestKey: string }>;
 export type MultipartSettlementResult = Readonly<{ kind: "pending" | "needs_attention" | "settled"; attemptId: string; filesRemaining: number | null }>;
-export type MultipartImageOptions = Readonly<{ webFinalization: "separate-v1" | "atomic-v1" }>;
+export type MultipartImageOptions = Readonly<{ webFinalization: "separate-v1" | "atomic-v1";
+  sourceClaim?: "separate-v1" | "atomic-v1" }>;
 const defaultOptions: MultipartImageOptions = Object.freeze({ webFinalization: "separate-v1" });
 type Sanitizer = (input: Buffer) => Promise<SanitizedListingImage>;
 type Rpc = (name: string, body: object, detached?: boolean) => Promise<unknown>;
@@ -52,6 +53,8 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
   if (typeof sanitizer !== "function" || typeof fetcher !== "function") return webFail("configuration");
   const webFinalization = options.webFinalization;
   if (webFinalization !== "separate-v1" && webFinalization !== "atomic-v1") return webFail("configuration");
+  const sourceClaim = options.sourceClaim === undefined ? "separate-v1" : options.sourceClaim;
+  if (sourceClaim !== "separate-v1" && sourceClaim !== "atomic-v1") return webFail("configuration");
   const serviceHeaders = { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}`, "content-type": "application/json" };
 
   async function run(accessToken: string, input: WebCommand, allowSourcePart: boolean,
@@ -204,9 +207,25 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         if (!completed) return pending();
         source = completed;
       }
-      const verifiedSource = await timePublicationStage(timing, "source_read", () => verifyBytes(source!));
-      if (!verifiedSource) return pending();
-      const claim = webRecord(await timePublicationStage(timing, "web_session", () => rpc("claim_listing_web_image_v1", commandArgs)),
+      let verifiedSource: { bytes: Buffer } | null, claimed: unknown;
+      if (sourceClaim === "atomic-v1") {
+        const observed = await timePublicationStage(timing, "source_read", () => readVerifiedBytes(source!));
+        if (!observed) return pending();
+        verifiedSource = observed;
+        // The full authenticated SOURCE byte proof still precedes both writes.
+        // Only trusted service composition opts in; an absent capability or lost
+        // response keeps this attempt pending and never selects the old writes.
+        const combined = webRecord(await timePublicationStage(timing, "web_session", () => rpc("record_listing_multipart_source_claim_v1", {
+          ...commandArgs, p_observed_sha256: observed.sha256, p_observed_bytes: observed.bytes.length,
+        })), ["session", "claim"]);
+        if (!sameRecord(parse(combined.session, "source"), { ...source, verified: true })) return webFail("invalid_response");
+        claimed = combined.claim;
+      } else {
+        verifiedSource = await timePublicationStage(timing, "source_read", () => verifyBytes(source!));
+        if (!verifiedSource) return pending();
+        claimed = await timePublicationStage(timing, "web_session", () => rpc("claim_listing_web_image_v1", commandArgs));
+      }
+      const claim = webRecord(claimed,
         ["binding", "state", "process_allowed", "claim_id", "process_before_epoch", "intent", "receipt"]);
       const binding = copyWebBinding(claim.binding, cmd);
       if (binding.source_object_id !== source.object_id || binding.source_sha256 !== source.expected_sha256 ||

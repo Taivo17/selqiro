@@ -1,3 +1,28 @@
+## 08.12.2026 — Pildipäiste vastuvõtt ja teenuse kinnitamise järgmine samm
+
+cd5de70 on vastu võetud: tegelik Maci raport, kogu 3148-failine Git-puu,
+66/66 sihitud testi, värske build, handoff ja commit/push. Sõltumatu
+vastuvõtt läbis 23/23 kontrolli; sama commit'i Ready / Production on
+kasutaja kuvatõmmisel. Vana uuendajat ega selle SQL-i ei korratud.
+
+Viimane kümne pildiga teenuse ajaraport lõppes published 56,1598 s.
+Varasem katse oli 90,1694 s. Täielik kohaliku päise aeg oli 38,4892→0,927 s;
+sisendmaht ja valmis piltide arv erinesid, mistõttu kogu kiirenemist ei
+omistata isoleeritult ühele muudatusele. Piltide kinnitamise allesjäänud
+33,6519 s on järgmise paranduse lähtepunkt.
+
+Kasutaja kinnitas järgmise töö. Uus piiritletud pakett ühendab olemasoleva
+SOURCE kinnitamise ja WEB töötlemisõiguse üheks service_role tehinguks.
+Päris salvestatud baitide lugemine, pikkus/räsi, olemasolevad allfunktsioonid,
+korduvkatse piirid ja üks korraga töötav native-protsessor säilivad.
+Üks DB HTTP-päring jääb pildi kohta ära; tulevast sekundites võitu ei lubata.
+
+Lõpliku paketi väljastamine nõuab rakenduse ja SQL-i sihitud kontrolle,
+eraldatud PostgreSQLi tehingukatseid ning täpse lõpliku lähtepuuga värsket
+build'i. Productioni muutus toimub kasutaja Maci kaitstud jooksuga:
+täpne eelkontroll, maksimaalselt üks apply, eraldi readback, commit/push.
+Vana päevik, püsivad piirid ja kolm eelmist seisufaili on säilitatud.
+
 ## 08.12.2026 — Töökaartide vastuvõtt ja teenuse pildipäiste lugemine
 
 Kasutaja kiitis töökaartide profiilipildid heaks ning palus jätkata teenuse

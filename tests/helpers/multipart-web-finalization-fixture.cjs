@@ -17,6 +17,7 @@ const config = {projectOrigin: ORIGIN, publicKey: 'synthetic-public-key', servic
   s3Endpoint: ORIGIN + '/storage/v1/s3', s3Region: 'local', s3TenantId: 'local-tenant',
   s3AccessKeyId: 'synthetic-access', s3SecretAccessKey: 'synthetic-secret', integrationScope: 'disposable-v2'};
 const ATOMIC_RPC = 'record_listing_multipart_web_ready_v1';
+const SOURCE_ATOMIC_RPC = 'record_listing_multipart_source_claim_v1';
 
 function harness(options = {}) {
   const sourceBytes = Buffer.from('synthetic-private-source-bytes');
@@ -39,11 +40,17 @@ function harness(options = {}) {
   const receipt = {schema_version: 1, receipt_id: id(60), job_id: binding.job_id, attempt_id: command.attemptId,
     slot_id: command.slotId, web_sha256: webHash(webBytes), web_bytes: webBytes.length, width: 2, height: 2,
     pipeline_version: 'listing-web-v1'};
-  const state = {webState: 'unclaimed', intent: null, atomicAttempts: 0};
+  const state = {webState: 'unclaimed', intent: null, atomicAttempts: 0, sourceAtomicAttempts: 0};
   const calls = [], payloads = [];
   function finish(kind) {
     sessions[kind] = {...sessions[kind], state: 'completed', complete_key: id(kind === 'source' ? 70 : 71),
       part_etag: 'synthetic-etag', completed: true, storage_object_id: id(kind === 'source' ? 80 : 81)};
+  }
+  function claimSource() {
+    const process = state.webState === 'unclaimed'; if (process) state.webState = 'processing';
+    return {binding, state: state.webState, process_allowed: process, claim_id: process ? id(90) : null,
+      process_before_epoch: Math.floor(Date.now() / 1000) + 120, intent: state.intent,
+      receipt: state.webState === 'ready' ? receipt : null};
   }
   const s3 = {
     create: async () => {throw Error('Unexpected new multipart session');},
@@ -73,6 +80,8 @@ function harness(options = {}) {
       assert.equal(init.headers.get('accept-encoding'), 'identity'); assert.equal(init.cache, 'no-store');
       const originalBytes = kind === 'source' ? sourceBytes : webBytes;
       let bytes = Buffer.from(originalBytes);
+      if (kind === 'source' && options.sourceBytes) bytes = options.sourceBytes(bytes);
+      if (kind === 'source' && options.sourceRead) return options.sourceRead(bytes, init);
       if (kind === 'web' && options.webBytes) bytes = options.webBytes(bytes);
       if (kind === 'web' && options.webRead) return options.webRead(bytes, init);
       return new Response(bytes, {headers: {'content-length': String(bytes.length),
@@ -104,10 +113,16 @@ function harness(options = {}) {
       sessions[kind] = {...sessions[kind], verified: true}; return Response.json(sessions[kind]);
     }
     if (name === 'claim_listing_web_image_v1') {
-      const process = state.webState === 'unclaimed'; if (process) state.webState = 'processing';
-      return Response.json({binding, state: state.webState, process_allowed: process, claim_id: process ? id(90) : null,
-        process_before_epoch: Math.floor(Date.now() / 1000) + 120, intent: state.intent,
-        receipt: state.webState === 'ready' ? receipt : null});
+      if (options.legacyClaim) return options.legacyClaim();
+      return Response.json(claimSource());
+    }
+    if (name === SOURCE_ATOMIC_RPC) {
+      state.sourceAtomicAttempts++;
+      assert.equal(body.p_observed_sha256, webHash(sourceBytes)); assert.equal(body.p_observed_bytes, sourceBytes.length);
+      assert.equal(sessions.source.completed, true);
+      const commit = () => {sessions.source = {...sessions.source, verified: true}; return {session: sessions.source, claim: claimSource()};};
+      if (options.sourceAtomic) return options.sourceAtomic({body, state, sessions, binding, receipt, commit, signal: init.signal});
+      return Response.json(commit());
     }
     if (name === 'prepare_listing_web_write_v1') {
       state.intent = body.p_intent; state.webState = 'prepared';
@@ -133,6 +148,7 @@ function harness(options = {}) {
   };
   const sanitizer = async bytes => {
     calls.push('sanitize'); assert.deepEqual(bytes, sourceBytes);
+    if (options.sanitize) return options.sanitize(bytes);
     return {buffer: webBytes, contentType: 'image/webp', byteLength: webBytes.length, width: 2, height: 2,
       sha256: webHash(webBytes), sourceSha256: webHash(sourceBytes), sourceByteLength: sourceBytes.length,
       sourceFormat: 'jpeg', pipelineVersion: 'listing-web-v1', engine: {sharp: '0.35.5', libvips: '8.18.2'}};
@@ -144,6 +160,6 @@ function harness(options = {}) {
       return createMultipartPublicationImages(config, sanitizer, fetcher, mode);
     } finally {transports.createMultipartS3Transport = original;}
   }
-  return {flow: createFlow(options.mode), createFlow, calls, payloads, receipt, sessions, state, binding, webBytes, finish};
+  return {flow: createFlow(options.mode), createFlow, calls, payloads, receipt, sessions, state, binding, sourceBytes, webBytes, finish};
 }
-module.exports = {harness, command, TOKEN, ATOMIC_RPC, id};
+module.exports = {harness, command, TOKEN, ATOMIC_RPC, SOURCE_ATOMIC_RPC, id};

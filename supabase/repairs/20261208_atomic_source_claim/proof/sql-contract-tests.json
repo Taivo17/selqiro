@@ -1,0 +1,31 @@
+{
+  "format": "selqiro-atomic-source-claim-sql-contract-tests-v1",
+  "result": "PASS",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    "atomic_source_claim_contract_tests.Contract.test_base_and_authority_drift_raise",
+    "atomic_source_claim_contract_tests.Contract.test_context_or_authority_false_requires_unknown",
+    "atomic_source_claim_contract_tests.Contract.test_duplicate_keys_and_non_json_numbers",
+    "atomic_source_claim_contract_tests.Contract.test_exact_finite_fields_and_booleans",
+    "atomic_source_claim_contract_tests.Contract.test_exact_three_stages",
+    "atomic_source_claim_contract_tests.Contract.test_malformed_envelopes_utf8_and_size",
+    "atomic_source_claim_contract_tests.Contract.test_mutation_or_export_flags_rejected",
+    "atomic_source_claim_contract_tests.Contract.test_query_files_have_single_nonce_and_postcommit_apply_receipt",
+    "atomic_source_claim_contract_tests.Contract.test_stage_and_commit_ack_must_match",
+    "atomic_source_claim_contract_tests.Contract.test_strict_nonce_and_hashes",
+    "atomic_source_claim_contract_tests.Contract.test_unknown_preflight_is_never_trusted",
+    "atomic_source_claim_contract_tests.Contract.test_unknown_verify_and_apply_rejected"
+  ],
+  "source_inputs_sha256": {
+    "supabase/repairs/20261208_atomic_source_claim/sql_contract.py": "8d5d897ea1115b92aeb24a9753983e92ec37481e1a1f4162fcc3661a1cb10701",
+    "supabase/repairs/20261208_atomic_source_claim/tests/test_sql_contract.py": "7fc739180791ba9abdcf4dcfcbaba1c0afe0a075011653f35c38d91f0ccd756c",
+    "supabase/repairs/20261208_atomic_source_claim/preflight.sql": "90232be8f3baffab2bd04b8c84d94fef40072585b8ec4ebb6ec2adb3d83a59b4",
+    "supabase/repairs/20261208_atomic_source_claim/apply.sql": "581d4dbfb298cb74e84b8383ed05730b139d5c0bc6829c576de5365318d0ed0c",
+    "supabase/repairs/20261208_atomic_source_claim/verify.sql": "f588f8aa4cac7af58369907b287f7e9e0186ad8665687d4d6ab976375ced0e25"
+  },
+  "log_sha256": "211e7e0dad0e3e5c5b2b14165852d1ced6796d3fd666e0f793400de62f10ef37",
+  "production_executed": false,
+  "completed_at_utc": "2026-12-08T13:08:22.677298+00:00"
+}

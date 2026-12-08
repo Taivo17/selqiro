@@ -1,0 +1,21 @@
+{
+  "format": "selqiro-atomic-source-claim-native-execution-v1",
+  "result": "PASS",
+  "exit_code": 0,
+  "cluster_stopped": true,
+  "cluster_stop_evidence": "run-native.mjs completed bounded pg_ctl stop, emitted cluster_stopped:true and exited 0 in the observed tool result",
+  "run_directory": "/tmp/selqiro-atomic-source-claim-PQ4lTg",
+  "postgres_version": "17.6",
+  "test_cases": 37,
+  "stdout_sha256": "1813afa649f9dd21e95029acef8e19ce118271919432c6dcedd3e30b24ff436f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_report_sha256": "4755cc2603f3b23bd0ab3c8e5cf4dfa54f6612dd3c55cf4a3618ca65fb2e7437",
+  "runner_sha256": "75496629699e67d0ae742605e604f7192b3e4f253de37db00bc2c808806b6f18",
+  "failed_development_runs_preserved": [
+    "/tmp/selqiro-atomic-source-claim-vB3Sa0",
+    "/tmp/selqiro-atomic-source-claim-uGni6K"
+  ],
+  "production_or_existing_cluster_used": false,
+  "external_network_requests": 0,
+  "credential_reads": 0
+}

@@ -1,0 +1,23 @@
+{
+  "base_commit": "cd5de70a2f3add79028d8180c59f7fd64378b392",
+  "files": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 12218,
+      "sha256": "fe621b82048f9ba0525c6deec0cba6b00c0c6d953513f2079adf19330200a2b8",
+      "stored_as": "99_V2_HANDOFF_NEXT_CHAT.md"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 12175,
+      "sha256": "72c9383159ef867348643c92b717e9adf24c02c6600322e6f80d8e5c4aedfcd2",
+      "stored_as": "CURRENT_STATE.json"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 2357,
+      "sha256": "66315e14066d34dc239704a05e1ab4df2943743df32e877ae94434e60a1175ba",
+      "stored_as": "HOSTED_PORTAL.md"
+    }
+  },
+  "format": "selqiro-continuity-preservation-v1",
+  "purpose": "Historical instructions only. Header update cd5de70 is accepted; user authorizes the next bounded service confirmation improvement.",
+  "recorded_on": "2026-12-08 Europe/Tallinn"
+}
