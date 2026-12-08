@@ -1,0 +1,58 @@
+{
+  "commit": "4b958860a0f8f8c2a7043121f25cdbbc96c241fd",
+  "deployment_evidence_limit": "This screenshot is the job list, not a Vercel Ready/Production view. No new-commit Vercel status is inferred; the Mac report records that separate verification as not checked.",
+  "evidence_limits": [
+    "Structured Mac command evidence is verified against the sealed package and actual Git objects; separate raw Mac logs and binary index bytes were not attached.",
+    "Visual approval is a user observation, not an automated full browser journey."
+  ],
+  "format": "selqiro-job-publisher-avatar-accepted-20261208-v1",
+  "independent_review": {
+    "checks_passed": 21,
+    "sha256": "432e8fa56740a9aa385ea9888179e95983f3d050b81420aef9307d2ae782a4fe",
+    "source_inventory_sha256": "dec670c8af00b2051513707e5b2239c8798004eb41bda6d494f5866413b279b0"
+  },
+  "mac_report": {
+    "build": "passed",
+    "bytes": 1044088,
+    "commands": 575,
+    "database_apply_count": 0,
+    "database_requests": [],
+    "failed": 0,
+    "filename": "selqiro-too-avaldajapilt-20261208-raport-20261208-115528Z-58909478b4c6.json",
+    "finished_at_utc": "2026-12-08T11:55:28.711+00:00",
+    "handoff": "passed",
+    "installed_paths": 14,
+    "passed": 11,
+    "push": "verified",
+    "scope": "job_publisher_avatar",
+    "sha256": "ad09214b26bbf724e5274caa0e4c62da65a4a3c4601d6a30667325f0cc403c93",
+    "skipped": 0,
+    "stage": "complete",
+    "tests": 11
+  },
+  "operations_here": {
+    "database_requests": 0,
+    "old_build_repeated": false,
+    "old_tests_repeated": false,
+    "production_writes": 0,
+    "updater_executed": false
+  },
+  "parent": "9ac2226b46ec0355dce3be713fb68ca2b7845c72",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "sealed_package": {
+    "filename": "selqiro-too-avaldajapilt-20261208.zip",
+    "manifest_sha256": "b1ec8125e3c51d4221182886085710e585020dca904cf2963b51fe5503465d7f",
+    "payload_files": 14,
+    "sha256": "23ad3c8d82d9fd6861898f746a53096dae7e886d880ded130466f595189a6b59"
+  },
+  "source_files": 3140,
+  "status": "accepted_with_evidence_limits",
+  "tree": "1d2d03f683a462e4cf239bdf6e24d7dc6db6c797",
+  "visual_acceptance": {
+    "filename": "Screenshot 2026-12-08 at 14.00.04.webp",
+    "observation": "Round publisher avatars are visible on the job cards.",
+    "sha256": "dd098ecb68c545d6176c1ef27f99becf90b262fffb424384ab4b084a784037f0",
+    "source": "user-supplied rendered job-list screenshot and user approval",
+    "user_feedback": "nii on väga hea"
+  }
+}

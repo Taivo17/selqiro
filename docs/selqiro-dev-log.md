@@ -1,3 +1,34 @@
+## 08.12.2026 — Töökaartide vastuvõtt ja teenuse pildipäiste lugemine
+
+Kasutaja kiitis töökaartide profiilipildid heaks ning palus jätkata teenuse
+lisamise kiirusega. Tegelik Maci raport kinnitab 4b95886: 11/11 testi,
+üleandmine, build ja commit/push; 14 payload-faili ja kogu 3140-failine
+Git-puu vastavad suletud paketile. 575 käsukirjet ning 21 sõltumatut
+vastuvõtukontrolli läbisid. SQL-i rakendusi oli null. Ekraanipilt näitab
+töökaartide pärisvaadet; see ei ole Verceli Ready / Production tõend.
+
+Teenuse saadetud v2 ajaraport: published 90,1694 s, 10 pilti. Alguses oli
+valmis 3, töös 1 ja ootel 6. Päise lugemise etapis kulus pärast algust
+27,9009 s; see sisaldub ettevalmistuses. Kood luges iga väikese päisevälja
+eraldi faililõiguna. Uus piiratud ettelugemine taaskasutab lähestikku
+olevaid baite ühe faili piires. Senised 1 MiB loogilise lugemise ja 8192
+segmendi piirid säilivad; ettelugemise lisabaite on kokku kuni 64 KiB.
+
+Muudatus puudutab jagatud lugejat, mida kasutavad ka listing/message/profile
+pildid. Nullnihkega puhvritulemused, EXIF-i käsitlus, animatsiooni tuvastus,
+vigaste pikkuste tõrjumine ning katkestamine kuuluvad sihitud kontrolli.
+Pildi retsepti ja kvaliteeti, serveri avaldamist ega SQL-i ei muudeta.
+Mõõdetud telefonikiiruse võitu veel ei väideta; selle annab järgmine
+tegelik ajaraport. Piltide kinnitamise kulu jääb järgmiseks uurimiskohaks.
+
+Sihitud kontroll läbis 66/66 testi ja raamistik 47/47. Viie tegeliku Blob-i
+võrdluses säilisid tulemuse baidid; JPEG-i lugemisi oli 25 asemel 1.
+
+Paketi väljastamine nõuab täpse lähtepuuga seotud teste, üleandmist ja
+värsket build'i. Päris Maci uuendajat siin ei käivitata. Eelmised kolm
+seisufaili on säilitatud history/before-service-photo-header-reads-20261208-
+4b95886/ all ning kõik 22 püsivat piiri ja varasem päevik säilivad.
+
 ## 08.12.2026 — Töökaartide avaldajapilt ja 9ac2226 vastuvõtt
 
 Kasutaja määras järgmise töö: avaldaja profiilipilt töökaartidele, seejärel

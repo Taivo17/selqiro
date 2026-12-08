@@ -1,6 +1,7 @@
 /** Bounded local JPEG/PNG/WebP header inspection, shared by photo features.
  * This is a browser resource guard; server decoders remain authoritative. */
 export const LOCAL_IMAGE_HEADER_LIMITS = Object.freeze({headerBytes: 1024 * 1024, chunks: 8192});
+const READ_AHEAD_BYTES = 64 * 1024;
 
 export type SelectedImageInfo = Readonly<{
   mime: "image/jpeg" | "image/png" | "image/webp";
@@ -51,15 +52,27 @@ function exifOrientation(bytes: Uint8Array): number | null {
  * The decoder still validates compressed content; headers only cap local work. */
 export async function readSelectedImageInfo(file: Blob, checkAbort: () => void): Promise<SelectedImageInfo> {
   let readBytes = 0;
+  let windowStart = 0, window = new Uint8Array(0), readAheadRemaining = READ_AHEAD_BYTES;
   const read = async (offset: number, length: number) => {
     checkAbort();
     if (offset < 0 || length < 0 || offset + length > file.size ||
         readBytes + length > LOCAL_IMAGE_HEADER_LIMITS.headerBytes) return invalid();
     readBytes += length;
-    const bytes = new Uint8Array(await file.slice(offset, offset + length).arrayBuffer());
+    if (offset < windowStart || offset + length > windowStart + window.length) {
+      // Nearby marker/length/EXIF reads share a small window. Speculation has a
+      // per-file budget, not a per-chunk allowance: sparse PNG/WebP chunks fall
+      // back to exact reads after it is spent. The original logical inspection
+      // limit remains unchanged; total physical reads cannot exceed it +64 KiB.
+      const extra = Math.min(readAheadRemaining, Math.max(0, READ_AHEAD_BYTES - length), file.size - offset - length);
+      readAheadRemaining -= extra;
+      window = new Uint8Array(await file.slice(offset, offset + length + extra).arrayBuffer());
+      windowStart = offset;
+      checkAbort();
+      if (window.length !== length + extra) return invalid();
+    }
     checkAbort();
-    if (bytes.length !== length) return invalid();
-    return bytes;
+    // Keep an independent zero-offset buffer for existing DataView consumers.
+    return window.slice(offset - windowStart, offset - windowStart + length);
   };
   const signature = await read(0, Math.min(file.size, 16));
   let orientation: number | null = null;

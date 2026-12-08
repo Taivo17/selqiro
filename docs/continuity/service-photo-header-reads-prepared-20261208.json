@@ -1,0 +1,95 @@
+{
+  "accepted_mac_report_sha256": "ad09214b26bbf724e5274caa0e4c62da65a4a3c4601d6a30667325f0cc403c93",
+  "accepted_source_files": 3140,
+  "algorithm": {
+    "cache_lifetime": "one readSelectedImageInfo invocation",
+    "cached_result": "copied exact-length Uint8Array with zero byteOffset",
+    "global_extra_budget_replenished": false,
+    "logical_requested_header_bytes": 1048576,
+    "max_segments": 8192,
+    "physical_requested_byte_upper_bound": 1114112,
+    "sparse_chunk_behavior": "bounded read-ahead, then exact-range reads",
+    "speculative_read_ahead_bytes_per_file": 65536
+  },
+  "base_commit": "4b958860a0f8f8c2a7043121f25cdbbc96c241fd",
+  "base_tree": "1d2d03f683a462e4cf239bdf6e24d7dc6db6c797",
+  "format": "selqiro-service-photo-header-reads-prepared-20261208-v1",
+  "history": "docs/continuity/history/before-service-photo-header-reads-20261208-4b95886",
+  "input_timing": {
+    "at_start": {
+      "queued": 6,
+      "ready": 3,
+      "selected": 10,
+      "working": 1
+    },
+    "filename": "selqiro-teenuse-ajakulu (1).json",
+    "header_after_start_ms": 27900.9,
+    "image_verify_ms": 30341.5,
+    "limits": "Overlapping phase times are not additive. The report does not name a device or establish a controlled speed gain.",
+    "photos": 10,
+    "preparation_client_ms": 35911.9,
+    "publish_ms": 799.4,
+    "published": true,
+    "sha256": "d72e07b62136efe15e4db100c7c9feec4fea0a183de15eb875d5b7b9ac3fb633",
+    "total_ms": 90169.4
+  },
+  "next": "After installing, capture a new service timing JSON with comparable photos and note readiness at Publish. Then assess remaining confirmation cost before ordinary-listing timing work.",
+  "package_name": "selqiro-teenuse-pildilugemine-20261208",
+  "production": "Prepared only; actual Mac update and production timing follow the user-run package.",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "scope": "service_photo_header_reads",
+  "scope_boundaries": {
+    "database_requests": 0,
+    "dependency_changes": 0,
+    "global_caches_added": 0,
+    "image_quality_changes": 0,
+    "image_recipe_changes": 0,
+    "server_publication_protocol_changes": 0,
+    "sql_changes": 0
+  },
+  "shared_callers": [
+    "listing photo preparation used by services and listings",
+    "message image preparation",
+    "profile image preparation"
+  ],
+  "source_changes": [
+    "src/shared/media/localImageHeader.ts"
+  ],
+  "state": "targeted_tests_passed_release_requires_bound_build_proof",
+  "test_changes": [
+    "tests/local-image-header-read-ahead.test.cjs"
+  ],
+  "validation": {
+    "application_proof": "proof/validation/tests-result.json",
+    "build_proof": "proof/validation/build-result.json",
+    "build_status": "See exact final-source-bound proof/validation/build-result.json; assembler refuses release without a passing fresh build.",
+    "cancelled": 0,
+    "command": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "tests/local-image-header-read-ahead.test.cjs",
+      "tests/listing-photo-preparation.test.cjs",
+      "tests/service-photo-preparation.test.cjs",
+      "tests/service-photo-preparation-timing.test.cjs",
+      "tests/profile-avatar-fit.test.cjs"
+    ],
+    "failed": 0,
+    "fixture_comparison": "proof/header-read-comparison.json",
+    "fixture_comparison_count": 5,
+    "fixture_comparison_sha256": "5ccdfc1406916d2afaf87b52ff3d2140e293c53aea85572ca40545e6572643dd",
+    "fixture_comparison_status": "PASS",
+    "framework_passed": 47,
+    "framework_proof": "proof/framework-tests-result.json",
+    "framework_tests": 47,
+    "handoff_proof": "proof/validation/handoff-result.json",
+    "passed": 66,
+    "skipped": 0,
+    "status": "targeted_tests_passed",
+    "test_source_map_sha256": "9ab4a64a8f39da079fa9792088ab1c2f8dcd22b257fff349691317ff43e01373",
+    "test_stdout_sha256": "835ee1843ceef54b15a9052a3aa6e27a461492f87f54e40cad1be77c3952703f",
+    "tests": 66
+  }
+}

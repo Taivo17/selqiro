@@ -1,0 +1,23 @@
+{
+  "base_commit": "4b958860a0f8f8c2a7043121f25cdbbc96c241fd",
+  "files": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 12639,
+      "sha256": "2d76af8076bd0bbb4c980f82184acbcc8c4bada88bb2380468c3a1e59f33265f",
+      "stored_as": "99_V2_HANDOFF_NEXT_CHAT.md"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 12604,
+      "sha256": "2f1a553741fdf0e75e6dc50ab578a75799da8ae2c45be2c3fbeeacfb907721a5",
+      "stored_as": "CURRENT_STATE.json"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 2172,
+      "sha256": "9152d2fa443639bdcdeb9a96cd3a61ed2580d81089c48216da096d4ce05577df",
+      "stored_as": "HOSTED_PORTAL.md"
+    }
+  },
+  "format": "selqiro-continuity-preservation-v1",
+  "purpose": "Historical instructions only; the user accepted job avatars and requested further service publication speed work.",
+  "recorded_on": "2026-12-08 Europe/Tallinn"
+}
