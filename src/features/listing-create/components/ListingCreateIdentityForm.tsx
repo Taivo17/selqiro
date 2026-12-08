@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { useOrdinaryPublication } from "../model/useOrdinaryPublication";
 import { useListingCreateDraft } from "../model/useListingCreateDraft";
 import { useOrdinaryListingLocation } from "../model/useOrdinaryListingLocation";
+import { useHorseOfferLocationDefault } from "../model/useHorseOfferLocationDefault";
 import { useOrdinaryListingCurrency } from "../model/useOrdinaryListingCurrency";
 import type { ListingCreateDraftEntry } from "../model/listingCreateDrafts";
 import { buildHorseOfferDraftSaveInput } from "../model/horseOfferDraftSave";
@@ -36,6 +37,8 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const { language, t } = useV2Translation(listingCreateMessages);
 
   const [publicationSubmitting, setPublicationSubmitting] = useState(false);
+  const formHeading = useRef<HTMLHeadingElement>(null);
+  const focusNextHorseForm = useRef(false);
   const { ordinaryFields, setOrdinaryFields, ordinaryLocation, setOrdinaryLocation, contentType, setContentType, horseOfferType, setHorseOfferType,
     horseOfferFields, setHorseOfferFields, horseOfferUseFields, setHorseOfferUseFields,
     horseOfferDisclosureFields, setHorseOfferDisclosureFields, horseOfferPriceFields, setHorseOfferPriceFields,
@@ -86,6 +89,15 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         && files.includes(file as File),
     });
   const horseLocked = horsePublication.view.phase !== "editing";
+  useHorseOfferLocationDefault(entry, publication, horsePublication, horseMode);
+  useEffect(() => {
+    if (horseLocked || !focusNextHorseForm.current) return;
+    focusNextHorseForm.current = false;
+    if (userId === entry.actor.userId && publication.canAct(entry.actor)) {
+      formHeading.current?.focus();
+      formHeading.current?.scrollIntoView({block: "start"});
+    }
+  }, [horseLocked, userId, entry.actor, publication.canAct]);
   useEffect(() => {
     const session = horsePublication.session;
     if (horseMode && !horseLocked && publication.contextReady && userId === entry.actor.userId && publication.canAct(entry.actor))
@@ -110,6 +122,19 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
     } catch { finishTiming("refused"); setHorseError("checkDetails"); }
   };
 
+  // A restored or finished operation owns its own result/recovery controls.
+  // Keep them before the form so an intentionally locked draft cannot look
+  // unresponsive. Only the exact successful reset brings the form back.
+  const horseAction = (horseMode && horseOfferType) || horseLocked ? <HorsePublicationAction
+    session={horsePublication.session} view={horsePublication.view} ready={publication.contextReady}
+    timing={horsePublication.timing} canDownloadTiming={horsePublication.canDownloadTiming}
+    canSubmit={horseMode && !!horseOfferType && !!policies && getHorseOfferPublicationConfirmationProgress(horseOfferType!, horseOfferPublicationConfirmations).complete}
+    onSubmit={submitHorse} localError={horseError}
+    onReset={requestKey => {
+      entry.finishHorse(requestKey, horsePublication.view.phase === "published");
+      setHorseError(""); focusNextHorseForm.current = true;
+    }} /> : null;
+
   return (
     <div
       className="min-w-0 space-y-6"
@@ -129,7 +154,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.26em] text-amber-700">{t("newListing")}</p>
 
-              <h1 className="mt-3 break-words text-4xl font-black tracking-tight sm:text-5xl">{t("addListing")}</h1>
+              <h1 ref={formHeading} tabIndex={-1} className="mt-3 scroll-mt-48 break-words text-4xl font-black tracking-tight sm:text-5xl">{t("addListing")}</h1>
 
               <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-600 sm:text-base">
                 {textGuidance.heroDescription}
@@ -154,8 +179,10 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         {publication.contextError ? <button type="button" className="mt-3 font-bold underline" onClick={publication.retryContext}>{t("checkIdentity")}</button> : null}
       </section> : null}
 
+      {horseLocked ? horseAction : null}
+
       <fieldset className="min-w-0 space-y-6"
-        hidden={!horseMode && publication.enabled && publication.view.phase !== "editing"}
+        hidden={horseMode ? horseLocked : publication.enabled && publication.view.phase !== "editing"}
         disabled={!publication.contextReady || (horseMode && horseLocked) || (!horseMode && publication.enabled && (publicationSubmitting || publication.view.phase !== "editing"))}>
       {!horseMode ? <LocalListingDraftStatus entry={entry} /> : null}
       <ListingCreateContentTypeSelector
@@ -299,6 +326,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         <HorseOfferLocationFields
           offerType={horseOfferType}
           value={horseOfferLocationFields}
+          profileDefaultHint
           onChange={(change) =>
             setHorseOfferLocationFields(
               (current) =>
@@ -329,12 +357,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         />
       ) : null}
       </fieldset>
-      {(horseMode && horseOfferType) || horseLocked ? <HorsePublicationAction
-        session={horsePublication.session} view={horsePublication.view} ready={publication.contextReady}
-        timing={horsePublication.timing} canDownloadTiming={horsePublication.canDownloadTiming}
-        canSubmit={horseMode && !!horseOfferType && !!policies && getHorseOfferPublicationConfirmationProgress(horseOfferType!, horseOfferPublicationConfirmations).complete}
-        onSubmit={submitHorse} localError={horseError}
-        onReset={requestKey => { entry.finishHorse(requestKey, horsePublication.view.phase === "published"); setHorseError(""); }} /> : null}
+      {!horseLocked ? horseAction : null}
       {!horseMode && publication.enabled && ["needs_files", "resume"].includes(publication.view.phase)
         ? <fieldset disabled={publicationSubmitting || !publication.contextReady}><ListingCreateImageFields files={files} setFiles={setFiles} /></fieldset> : null}
       {!horseMode ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}

@@ -8640,3 +8640,31 @@ eraldi PostgreSQL-i kontrolli, handoff'i, build'i ja pakiraamistiku tõendit.
 Praegune seis ja üks järgmine tegevus: docs/continuity/CURRENT_STATE.json.
 Ulatus: docs/architecture/horse-publication-performance-20261208.md.
 Käsk: docs/continuity/HOSTED_PORTAL.md. Lõpetatud uuendajaid ei korrata.
+
+
+## 08.12.2026 — hobuse järgmise kuulutuse alustamine ja asukoha eeltäide
+
+Kiirenduse 72cc75c tegelik Maci jooks läbis 293 testi, handoff'i ja build'i;
+commit/push ning puhas main on raportist vastu võetud. Telefonis mõõdeti
+55,2253 s varasema 67,0664 s asemel; arvutis 55,9003 s varasema 70,2174 s
+asemel. Kõik kümme pilti olid klõpsuhetkel valmis. Need on üksikkatsed;
+telefoni piltide kinnitamine jäi ligikaudu 31,6 sekundile. Uut sama commit'i
+Ready / Production kuvatõmmist selles lisade komplektis ei olnud.
+
+Kasutaja leidis, et taastatud avaldamistulemus lukustas hobusevormi, kuid
+Lisa järgmine kuulutus oli pika vormi all. Uus kasutusparandus toob tulemuse
+ja taastamise paneeli vormi ette, peidab lukustatud hobuseväljad ja teeb
+järgmise kuulutuse alustamise peamiseks tegevuseks. Eduka täpse reset-järel
+liigub fookus vormi algusse. Ebaselget/pooleliolevat päevikut ei nullita.
+
+Uue hobusevormi asula/piirkonna eeltäide tuleb ainult aktiivse profiili
+salvestatud Eesti asukohast. See on muudetav; hobuse tegeliku asukoha ja
+otsingu soovitud piirkonna tähendus säilib. Käsitsi valik või tühjendus,
+taastatud käsk, omaniku muutmine ja konto/režiimi vahetus on ülimuslikud.
+Täpset aadressi ega GPS-koordinaate üle ei võeta. Uus valikuline lugemistee
+kasutab olemasolevat omaniku RPC-d; SQL-i ega avaldamislepingut ei muudeta.
+
+Uus pakett: selqiro-hobuse-vormi-parandus-20261208. Uuendaja ei tee DB/Storage
+toiminguid. Praegune seis ja üks järgmine tegevus on CURRENT_STATE.json;
+käsk on HOSTED_PORTAL.md. Väljastamine nõuab täpse lõpliku lähtepuu teste,
+värsket build'i ja paketi kontrolli. Vana kiirenduse uuendajat ei korrata.

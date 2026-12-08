@@ -27,6 +27,7 @@ export default function HorsePublicationAction({session, view, editing = false, 
   return <section className="rounded-[28px] border border-amber-200 bg-white p-6" aria-busy={working} data-horse-publication-phase={view.phase}>
     {translated ? <p role={view.phase === "unknown" || view.phase === "needs_attention" ? "alert" : "status"} aria-live="polite" className="text-sm leading-6">
       {translated}{view.currentImage ? ` (${view.currentImage})` : ""}</p> : null}
+    {view.phase === "published" && !ownerEdit && !editing ? <p className="mt-2 text-sm leading-6 text-neutral-600">{t("nextListingHelp")}</p> : null}
     {recoverable && view.intent ? <details className="mt-4 rounded-2xl border border-zinc-200 p-4">
       <summary className="cursor-pointer font-bold">{t("operationDetails")}</summary>
       <p className="my-3 text-sm">{t("count", {count: view.intent.gallery.length})}</p>
@@ -38,6 +39,11 @@ export default function HorsePublicationAction({session, view, editing = false, 
       {files.length ? <span className="ml-3 text-sm">{files.length}</span> : null}
     </div> : null}
     <div className="mt-4 flex flex-wrap gap-3">
+      {(view.phase === "published" && !ownerEdit) || view.phase === "closed" ? <button type="button"
+        className={view.phase === "published" && !editing ? `${offerButtonLayout} ${getOfferTheme("horse").button}` : button}
+        disabled={!session || !ready}
+        onClick={() => { void session?.reset(key => { setFiles([]); onReset?.(key); }); }}>
+        {t(view.phase === "closed" ? "returnForm" : editing ? "editAgain" : "newListing")}</button> : null}
       {view.phase === "editing" ? <button type="button" className={`${offerButtonLayout} ${getOfferTheme("horse").button}`}
         disabled={!session || !ready || !canSubmit} onClick={onSubmit}>{t(editing ? "save" : "publish")}</button> : null}
       {recoverable ? <>
@@ -50,9 +56,6 @@ export default function HorsePublicationAction({session, view, editing = false, 
         {view.confirmed?.detail.status === "published" ? <Link className={button} href={`/v2/horse-offer/${view.result.horse_offer_id}`}>{t("publicView")}</Link> : null}
         <Link className={button} href={`/v2/my-area/horse-offers/${view.result.horse_offer_id}`}>{t("ownerView")}</Link>
       </> : null}
-      {(view.phase === "published" && !ownerEdit) || view.phase === "closed" ? <button type="button" className={button} disabled={!session || !ready}
-        onClick={() => { void session?.reset(key => { setFiles([]); onReset?.(key); }); }}>
-        {t(view.phase === "closed" ? "returnForm" : editing ? "editAgain" : "newListing")}</button> : null}
     </div>
     {!ownerEdit && !working ? <HorsePublicationTimingDetails report={timing} canDownload={canDownloadTiming} /> : null}
   </section>;

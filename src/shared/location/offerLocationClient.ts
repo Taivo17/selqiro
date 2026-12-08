@@ -3,10 +3,11 @@ import { exactLocationKeys, type LocationSuggestion } from "../../entities/locat
 import { OfferLocationError, parseOfferLocationSuggestion, type OfferLocationActor,
   type OfferLocationFailure, type OfferLocationKind } from "../../entities/location/model/offerLocation";
 import { LocationLookupFailure, parseLocationSuggestions, type LocationLookupRequest } from "./lookupSession";
+import { parseHorseOfferLocationDefault, type HorseOfferLocationDefault } from "../../entities/horse-offer/model/horseOfferLocationDefault";
 
 const failures: readonly OfferLocationFailure[] = ["invalid", "selectionExpired", "authChanged", "actorChanged",
   "forbidden", "conflict", "rateLimited", "unavailable", "unknown"];
-async function post(actor: OfferLocationActor, action: "initial" | "suggest", input: object, signal: AbortSignal): Promise<unknown> {
+async function post(actor: OfferLocationActor, action: "initial" | "suggest" | "horse-default", input: object, signal: AbortSignal): Promise<unknown> {
   if (signal.aborted) throw new OfferLocationError("unknown");
   const {data, error} = await supabaseBrowserClient.auth.getSession();
   if (error || !data.session?.access_token || data.session.user.id !== actor.userId) throw new OfferLocationError("authChanged");
@@ -43,6 +44,12 @@ export async function readOfferLocationDefault(actor: OfferLocationActor, kind: 
   const value = await post(actor, "initial", {offer_kind: kind}, signal);
   if (!exactLocationKeys(value, ["selection"])) throw new OfferLocationError("unknown");
   return value.selection === null ? null : parseOfferLocationSuggestion(value.selection);
+}
+export async function readHorseOfferLocationDefault(actor: OfferLocationActor,
+  signal: AbortSignal): Promise<HorseOfferLocationDefault | null> {
+  const value = await post(actor, "horse-default", {}, signal);
+  if (!exactLocationKeys(value, ["location"])) throw new OfferLocationError("unknown");
+  return parseHorseOfferLocationDefault(value.location);
 }
 export async function suggestOfferLocation(actor: OfferLocationActor, kind: OfferLocationKind, request: LocationLookupRequest) {
   try {

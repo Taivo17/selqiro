@@ -32,6 +32,7 @@ async function createFixture(work, {count = 1, capture, beforeMount} = {}) {
     'src/features/listing-create/model/useListingCreateDraft.ts': {useListingCreateDraft: () => ({...form,
       ...Object.fromEntries(Object.keys(form).map(key => ['set' + key[0].toUpperCase() + key.slice(1), () => {}]))})},
     'src/features/listing-create/model/useOrdinaryListingLocation.ts': {useOrdinaryListingLocation() {}},
+    'src/features/listing-create/model/useHorseOfferLocationDefault.ts': {useHorseOfferLocationDefault() {}},
     'src/features/listing-create/model/useOrdinaryListingCurrency.ts': {useOrdinaryListingCurrency: () => () => {}},
   };
   for (const component of ['OrdinaryPublicationAction', 'OrdinaryListingFields', 'ListingCreateContentTypeSelector', 'HorseOfferTypeSelector',

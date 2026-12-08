@@ -18,6 +18,7 @@ import {
 type HorseOfferLocationFieldsProps = {
   offerType: HorseOfferType;
   value: HorseOfferLocationFieldState;
+  profileDefaultHint?: boolean;
   onChange: (
     change: HorseOfferLocationFieldChange
   ) => void;
@@ -27,6 +28,7 @@ export default function
 HorseOfferLocationFields({
   offerType,
   value,
+  profileDefaultHint = false,
   onChange,
 }: HorseOfferLocationFieldsProps) {
   const { language, r } = useMarketplaceTranslation();
@@ -75,6 +77,11 @@ HorseOfferLocationFields({
           ? marketplaceMessage("horse.enter_the_estonian_town_municipality_or_region_where.f903e5")
           : marketplaceMessage("horse.enter_the_estonian_town_or_municipality_and_county.53d2c5"))}
       </p>
+
+      {profileDefaultHint ? <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-600">
+        {r(wanted ? marketplaceMessage("horse.profile_location_search_default_hint")
+          : marketplaceMessage("horse.profile_location_actual_default_hint"))}
+      </p> : null}
 
       <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
         <div className="rounded-[20px] border border-neutral-200 bg-[#fbfbfa] p-4">

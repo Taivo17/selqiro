@@ -1,0 +1,140 @@
+{
+  "format": "selqiro-horse-performance-acceptance-20261208-v1",
+  "status": "PASS_WITH_BROWSER_UX_FINDINGS",
+  "report_sha256": "400ad01e95d3377b6ab842615aeb9a41b0a2dc05cd6890c84496bfd813848fb9",
+  "report_bytes": 1407881,
+  "base_commit": "c7d649665922f346b37e68bc4f714cf8ebd75236",
+  "commit": "72cc75c6b4db34f30fe587eddd57878f07d48e13",
+  "tree_oid": "1348c3ebd6971aa0cbd2b197257a7b9c7ca83ba9",
+  "source_count": 3241,
+  "payload_count": 41,
+  "complete_command_receipts": 720,
+  "tests": 293,
+  "build": "Next.js 16.4.6 passed on Mac",
+  "handoff": "passed on Mac",
+  "build_artifact_count": 31,
+  "source_published_at_utc": "2026-12-08T19:16:51.309+00:00",
+  "last_observation_utc": "2026-12-08T19:16:55.874+00:00",
+  "recorded_git_state": {
+    "branch": "main",
+    "worktree": "clean",
+    "index": "matches complete final tree",
+    "remote_main": "matches final commit",
+    "parent": "exactly c7d6496",
+    "subject": "Improve horse photo preparation and verified image finalization"
+  },
+  "database_reads": [
+    {
+      "purpose": "before_source",
+      "query_sha256": "40fe4870a54a7c5a8c4cc23480082328c6f8f3ef15a0a525ecafdd2d183abbbe",
+      "status": "complete",
+      "command_index": 58,
+      "checked_at_utc": "2026-12-08T19:15:21.738+00:00"
+    },
+    {
+      "purpose": "before_publish",
+      "query_sha256": "2a332aad88273889319ffc104e4d18f38566661c6ee5b6a75c0f200b8ed80ec5",
+      "status": "complete",
+      "command_index": 390,
+      "checked_at_utc": "2026-12-08T19:16:10.903+00:00"
+    }
+  ],
+  "database_applies": 0,
+  "timing": {
+    "phone": {
+      "before_s": 67.06639999999999,
+      "after_s": 55.225300000000004,
+      "saved_s": 11.8411,
+      "reduction_pct": 17.66
+    },
+    "desktop": {
+      "before_s": 70.2174,
+      "after_s": 55.9003,
+      "saved_s": 14.3171,
+      "reduction_pct": 20.39
+    }
+  },
+  "phone_report_sha256": "2487f9f6ed94527b3c14d861c8b2392abd8e6336e36256544e41eb50c4f2f227",
+  "prior_phone_report_sha256": "e5d32dc2ba4fc836f860c541be0181e77b4dbb046448dfdb0d1564fa0c3d0846",
+  "phone_photo_preparation_at_click": {
+    "selected": 10,
+    "ready": 10,
+    "working": 0,
+    "queued": 0,
+    "failed": 0,
+    "untracked": 0
+  },
+  "phone_actual_codec_preparation_before_click_s": 11.2047,
+  "phone_actual_codec_preparation_after_click_s": 0.0,
+  "phone_client_stage_seconds": {
+    "journal_store": 0.0077,
+    "preparation": 2.3251,
+    "hash": 2.3023000000000002,
+    "auth": 0.2555,
+    "prepare": 3.4098,
+    "image_prepare": 8.1832,
+    "upload": 8.2826,
+    "image_verify": 31.618299999999998,
+    "publish": 0.7609,
+    "owner_read": 0.4845
+  },
+  "prior_phone_client_stage_seconds": {
+    "journal_store": 0.0072,
+    "preparation": 16.0948,
+    "hash": 2.2420999999999998,
+    "auth": 0.2697,
+    "prepare": 2.606,
+    "image_prepare": 7.586399999999999,
+    "upload": 7.9515,
+    "image_verify": 31.5843,
+    "publish": 0.5987,
+    "owner_read": 0.4783
+  },
+  "phone_photo_bytes": {
+    "prepared": 10,
+    "uploaded": 10,
+    "inputBytes": 31776311,
+    "preparedBytes": 4850570,
+    "uploadedBytes": 4850570
+  },
+  "limitations": [
+    "Offline inspection only; no installer, build, tests, network or database execution here.",
+    "Mac raw build/TAP logs are not exported; command digests and parsed required-test evidence are consistent with sealed contracts.",
+    "No fresh Mac or remote observation after recorded run; no raw new commit object verification here.",
+    "No matching Vercel Ready/Production screenshot in newly attached files; 21.35.08 is the completed form.",
+    "User phone/desktop publication evidence confirms successful runs, but user reports terminal form hidden-action usability defect and missing location prefill.",
+    "Speed results are one run per device; equal aggregate photo byte counts do not prove identical photos. Stage totals overlap; do not sum them.",
+    "Phone image verification stayed approximately31.6s, so this sample supports moved local preparation rather than an independently measured server speedup."
+  ],
+  "screenshot_evidence": [
+    {
+      "path": "upload/Screenshot 2026-12-08 at 21.35.08.webp",
+      "sha256": "004fa91bb236088075b2172d65c23ad7114978a3d77c173b24001c3b7835ea32",
+      "observation": "Published result and next listing action remain below the cleared horse form; this is not a Vercel deployment view."
+    },
+    {
+      "path": "upload/Screenshot 2026-12-08 at 21.41.43.webp",
+      "sha256": "2f69a829c2784b2d6c501fc212261437eb758b17ead97279c6bd7103a099fb2d",
+      "observation": "Desktop published confirmation, 55.9003 seconds; all 10 images ready at publication click."
+    },
+    {
+      "path": "upload/Screenshot 2026-12-08 at 21.41.58.webp",
+      "sha256": "f2624c53c1f6f87b4b5cfa4b87d98abf3f1e1eb2c6af09acb4741ddb41842584",
+      "observation": "Desktop actual image preparation before click; image confirmation total 33.0519 seconds."
+    },
+    {
+      "path": "upload/Screenshot 2026-12-08 at 21.42.10.webp",
+      "sha256": "d690660a25713c441e826c12d5e4f82b2346e4d2844a830d9db01959887ad6d7",
+      "observation": "Desktop server responses have timing coverage 23/23; nested server processing total 41.7573 seconds."
+    }
+  ],
+  "browser_findings": [
+    "User reports next horse listing form remained noninteractive until the lower next-listing action was selected on both desktop and phone.",
+    "User reports Estonia selected but more specific horse location not preselected."
+  ],
+  "deployment_verification": {
+    "vercel_ready_production": "NOT_CHECKED",
+    "matching_deployment_screenshot_provided": false,
+    "runtime_flow": "Successful user publication and timing evidence, with explicit UX defects; not a claim that all browser behavior passed."
+  }
+}

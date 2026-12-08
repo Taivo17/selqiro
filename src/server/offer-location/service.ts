@@ -8,6 +8,7 @@ import { locationFail } from "../profile-location/errors";
 import { createLocationProvider } from "../profile-location/provider";
 import { createOfferLocationProofs } from "./proof";
 import { createOfferLocationTransport } from "./transport";
+import { horseOfferLocationDefault } from "../../entities/horse-offer/model/horseOfferLocationDefault";
 
 type Options = {fetcher?: MessageMediaFetch; now?: () => number; provider?: ReturnType<typeof createLocationProvider>;
   transport?: ReturnType<typeof createOfferLocationTransport>};
@@ -29,6 +30,12 @@ export function createOfferLocationService(config: MessageMediaConfig & {appOrig
     return {userId: value.user_id, identityId: value.identity_id};
   }
   return Object.freeze({
+    async "horse-default"(token: string, value: unknown, signal: AbortSignal) {
+      if (!exactLocationKeys(value, ["user_id", "identity_id"])) return locationFail("invalid");
+      const location = await current(token, parseActor(value), signal);
+      if (signal.aborted) return locationFail("unknown");
+      return {location: horseOfferLocationDefault(location)};
+    },
     async initial(token: string, value: unknown, signal: AbortSignal) {
       if (!exactLocationKeys(value, ["user_id", "identity_id", "offer_kind"]) || !isOfferLocationKind(value.offer_kind)) return locationFail("invalid");
       const actor = parseActor(value), location = await current(token, actor, signal);

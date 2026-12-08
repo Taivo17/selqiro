@@ -7,6 +7,8 @@ import { getListingCurrency } from "../../../shared/currency/listingCurrencies.g
 import { bindEditableDraftBinding, type EditableDraftBinding, type EditableDraftData, type EditableDraftStore,
   type EditableDraftSubmission } from "../../../shared/drafts/editableDraftStore";
 import { captureOrdinaryEditableDraft, restoreOrdinaryEditableDraft, sameEditableDraftBinding } from "./ordinaryEditableDraft";
+import { getHorseOfferLocationBranch, type HorseOfferLocationBranch } from "./horseOfferLocationFields";
+import { parseHorseOfferLocationDefault, type HorseOfferLocationDefault } from "../../../entities/horse-offer/model/horseOfferLocationDefault";
 
 export type LocalDraftState = "loading" | "idle" | "saving" | "saved" | "unavailable" | "conflict";
 type Snapshot = Readonly<{ value: ListingCreateDraft; generation: number; submittedRequestKey: string | null;
@@ -24,6 +26,7 @@ export class ListingCreateDraftEntry {
   private closed = false;
   private submittedValue: ListingCreateDraft | null = null;
   private currencyInitialized = false;
+  private horseLocationInitialized = {specific: false, wanted: false};
   private readonly store: EditableDraftStore | null;
   private binding: EditableDraftBinding | null = null;
   private revision: string | null = null;
@@ -154,6 +157,11 @@ export class ListingCreateDraftEntry {
       if (fields.country !== current.ordinaryFields.country || fields.city !== current.ordinaryFields.city)
         ordinaryLocation = restoredOfferLocationDraft(null, {country: fields.country, city: fields.city});
     }
+    if (key === "horseOfferLocationFields") {
+      const location = next as ListingCreateDraft["horseOfferLocationFields"];
+      for (const branch of ["specific", "wanted"] as const)
+        if (location[branch] !== current.horseOfferLocationFields[branch]) this.horseLocationInitialized[branch] = true;
+    }
     this.set({ ...this.snapshot, value: { ...current, ordinaryLocation, [key]: next } });
     if (next !== current[key]) this.saveOrdinary(key === "files");
   }
@@ -201,6 +209,24 @@ export class ListingCreateDraftEntry {
       || this.snapshot.value.ordinaryLocation.initialized) return;
     const fields = this.snapshot.value.ordinaryFields;
     this.changeOrdinaryLocation(generation, restoredOfferLocationDraft(null, {country: fields.country, city: fields.city}));
+  }
+  canPrefillHorseLocation(generation: number, branch: HorseOfferLocationBranch): boolean {
+    const current = this.snapshot.value, location = current.horseOfferLocationFields[branch];
+    return !this.closed && generation === this.snapshot.generation && this.snapshot.submittedRequestKey === null
+      && current.contentType === "horse_offer" && !!current.horseOfferType
+      && getHorseOfferLocationBranch(current.horseOfferType) === branch && !this.horseLocationInitialized[branch]
+      && !location.cityOrMunicipality && !location.region;
+  }
+  /** Manual edits/clears and other draft generations always precede a late
+   * profile hint. The two horse branches retain independent choices. */
+  prefillHorseLocation(generation: number, branch: HorseOfferLocationBranch, value: HorseOfferLocationDefault | null) {
+    if (!this.canPrefillHorseLocation(generation, branch)) return;
+    const location = parseHorseOfferLocationDefault(value);
+    this.horseLocationInitialized[branch] = true;
+    if (!location) return;
+    const current = this.snapshot.value;
+    this.set({...this.snapshot, value: {...current,
+      horseOfferLocationFields: {...current.horseOfferLocationFields, [branch]: {...location}}}});
   }
   markSubmitted(requestKey: string, value = this.snapshot.value) {
     if (this.closed) return;
@@ -257,7 +283,10 @@ export class ListingCreateDraftEntry {
     const owned = this.snapshot.value.contentType === "horse_offer" && this.snapshot.value === this.submittedValue;
     this.submittedValue = null;
     const fresh = createListingCreateDraft();
-    if (published && owned) this.currencyInitialized = false;
+    if (published && owned) {
+      this.currencyInitialized = false;
+      this.horseLocationInitialized = {specific: false, wanted: false};
+    }
     this.set({...this.snapshot, submittedRequestKey: null, generation: this.snapshot.generation + 1,
       value: published && owned ? {...fresh, contentType: "horse_offer", horseOfferType: this.snapshot.value.horseOfferType} : this.snapshot.value});
     return true;

@@ -1,45 +1,45 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 08.12.2026 Europe/Tallinn — c7d6496 vastu võetud; hobuse piltide kiirendus
+Seisukirje: 08.12.2026 Europe/Tallinn — 72cc75c vastu võetud; hobuse järgmine kuulutus ja asukoha eeltäide
 
 ## Praegune checkpoint
 
-Hobuse ajamõõtmise c7d6496 tegelik Maci paigaldus, sama commit’i Ready / Production ning telefoni ja arvuti mõõtmised on vastu võetud. Kasutaja tellis serveri korduvate pöördumiste vähendamise ja fotode kohaliku ettevalmistuse enne Avalda vajutamist. Käesolev uus pakett vajab eraldi tegelikku Maci jooksu ja järelmõõtmist.
+Hobuse kiirenduse 72cc75c tegelik Maci paigaldus ja avaldamine on raporti põhjal vastu võetud. Telefonis avaldati 10 fotoga 55,2253 s ja arvuti kuvatõmmisel 55,9003 s. Kasutaja leidis avaldamise järel peidetud järgmise kuulutuse tegevuse ja puuduva asula eeltäite. Käesolev pakett parandab neid loomise vormi kasutuskohti.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** docs/continuity/history/before-horse-performance-20261208-c7d6496 säilitab kolm eelmist seisufaili. Varasemad lõpetatud uuendajad ei ole uued käivitamisjuhised.
-- **Kinnitatud alus:** c7d649665922f346b37e68bc4f714cf8ebd75236; puu b5650581794605c6183a5004e09a1f1f54482bff; 3225 faili. Maci 186/186 testi, handoff, build ja commit/push ning sõltumatu vastuvõtt 28/28. Ajastuse pakett tegi 0 SQL-päringut.
-- **Klient:** Hobuse loomise fotode kohalik ettevalmistus toimub valiku järel; Avalda seob muutumatu valiku, töötlusretsepti ja räsi. Loomise režiimide järjekorrad jagavad ühe aktiivse pilditöötluse piiri. Konto/režiimi/valiku vahetus ei taaskasuta aegunud tööd.
-- **Lähtepakett:** selqiro-hobuse-kiirendus-20261208; scope horse_publication_performance. Kaks eraldi kontrollitud osa, üks terviklik rakenduspakett.
-- **Mõõtmine:** Hobuse telefoniraport 67,0664 s; arvuti kuvatõmmised 70,2174 s; kümme fotot. Klõpsuhetkel polnud ühtegi ette valmistatud. Telefonis ettevalmistus 16,0948 s ja kinnitamine 31,5843 s, arvutis 2,5426 s ja 44,9244 s. Üksikkatsed ei määra lubatavat kiirusevõitu.
-- **Server:** Ainult hosted hobuse pilditöötlus valib olemasoleva atomic-v1 WEB-finaliseerimise, atomic-v1 SOURCE-kinnituse/töötlusõiguse ja acknowledged-v1 failiosa kviitungi. Taastumise ja ebaselge saatmise ListParts-kontroll säilib.
-- **Töökindlus:** SOURCE/WEB tegelike baitide kontroll, õigused, EE/poliitika, pildijärjekord, katkestusest taastamine, korduse piirid ja salvestatud hobuse tagasilugemine säilivad. Enne Avalda ei saadeta pilte serverisse.
+- **Ajalugu:** docs/continuity/history/before-horse-form-20261208-72cc75c säilitab kolm eelmist seisufaili. Eelmist kiirenduse uuendajat ei korrata.
+- **Asukoht:** Aktiivse profiili salvestatud Eesti asula/piirkond on värske hobusevormi muudetav ühekordne eeltäide. Välisriik ja puuduv asukoht ei anna vaikeväärtust. Konkreetse hobuse ja otsingu asukohad on eraldi; käsitsi tekst/tühjendus, taastatud käsk, omanikumuutmine ja uus konto/režiim/põlvkond on ülimuslikud. Täpset aadressi, koordinaate ega otsingukohta ei võeta vaikimisi üle.
+- **Kinnitatud alus:** 72cc75c6b4db34f30fe587eddd57878f07d48e13; puu 1348c3ebd6971aa0cbd2b197257a7b9c7ca83ba9; 3241 faili. Tegelik Maci raport: 293 testi, handoff, build, commit/push; puhas main. Täielik lähtepuu, 41 eelmist payload-faili ja GitHubi main/commit on eraldi lugemisega kokku viidud.
+- **Lähtepakett:** selqiro-hobuse-vormi-parandus-20261208; horse_form_usability. Ainult rakenduse/testide/dokumentide muudatus. Read-only horse-default tegevus kasutab olemasolevat omaniku asukoha lugemise RPC-d; generic location proof ega hobuse salvestusleping ei muutu.
+- **Mõõtmine:** Telefon 67,0664 → 55,2253 s (−11,8411 s); arvuti 70,2174 → 55,9003 s (−14,3171 s). Üksikkatsed. Mõlemal 10 pilti valmis Avalda hetkel; telefonis tegelik kohalik ettevalmistus 11,2047 s enne klõpsu ja 0 pärast. Räsimine 2,3023 s jääb kontrollitavaks tööks klõpsu järel. Telefoni kinnitamine on ligikaudu sama 31,6 s; eraldi serveri kiirusevõitu sellest katsest ei järeldata.
+- **Töökindlus:** Avaldamise, pildi sisu/räsi, EE/poliitika, katkestusest taastamise, kontoõiguse ja salvestatud hobuse tagasilugemise kaitsed ning 72cc75c pildiettevalmistus säilivad. Ebaselge või pooleliolev toiming ei paku järgmise kuulutuse reset-tegevust.
+- **Vorm:** Hobuse tulemuse, edenemise ja taastamise paneel on vormi ees. Lukustatud hobuseväljad peidetakse. Lisa järgmine kuulutus on kinnitatud tulemuse peamine tegevus; täpse eduka reset-järel viiakse fookus vormi pealkirjale. Päevikut ei kustutata lehe avamise ega suvalise navigeerimise tõttu.
 
 ## Tegelik kohalik katse
 
-- Väljastamine nõuab täpse lähtepuu sihitud kliendi/serveri teste, eraldi PostgreSQL-i kontrolli, üleandmise kooskõla, värsket Next build’i ja uuendaja piiratud raamistikuteste. Tulemused ja räsid on paketi proof/validation all.
-- Uus kandidaat põhineb kontrollitud c7d6496 puul ja tegelikul Git-objektil. Varasemaid Maci uuendajaid ja SQL-i ei korratud. Kohalikud sünteetilised katsed ei ole päris Production-kasutuskatse.
-- Kohalik pärisbrauseri katse jäi käivitamata, sest testikeskkonnas puudub Chromiumi käivitusfail. Brauseri pildikoodeki läbimist ega telefoni/arvuti kasutuskatset ei väideta; need kinnitatakse uue paigalduse järel.
+- Lõpliku rakenduse ja testikoodi 174 sihitud testi 13 failis läbisid: fail/cancelled/skipped/todo kõik 0, enne/pärast lähtepuu sama. Paketi väljastamine nõuab lisaks handoff-kooskõla, värsket Next.js build’i ja uuendaja kontrollide läbimist. Täpsed käsud, loendurid ja lähtepuu räsid on paketi proof/validation all; koostaja keeldub muutunud rakenduse allikast.
+- Kliendi- ja komponendikatsed kasutavad juhitavaid transpordi/DOM-piire. Pärisbrauseri uut katset siin ei väideta: olemasolev Chromiumi käivitusümbris viitab puuduvale binaarile. Tegelik vormi kasutus telefonis ja arvutis kinnitatakse uue paigalduse järel.
+- SQL-i ei muudeta ega rakendata. Selle vormipaketi uuendaja ei tee andmebaasi-/Storage-päringuid ega paigalda sõltuvusi. Varasema kiirenduse kaks edukat lugemiskontrolli on ajalooline tõend, mitte uue jooksu toiming.
+- Täiendavas vanas offer-location-v1/listing-client testifailis kordusid samad seitse tavakuulutuse fixture-viga muutmata 72cc75c alusel ja kandidaadil. Seda faili ega tavakuulutuse avaldamissessiooni ei muudetud; üldise testikogu täielikku läbimist ei väideta. Mõlemad algsed logid ja täpne võrdlus on paketi location ülevaate tõendites.
 
 ## Production / kasutajaliides
 
-- c7d6496 on kasutaja kuvatõmmisel Ready 38s / Production. 38 s on deployment, mitte kuulutuse avaldamisaeg. Mõlema seadme hobuse avaldamise tulemus oli kinnitatud.
-- Uue kiirenduse tegelik Maci jooks, kaks värsket täpset ainult lugemise andmebaasikontrolli, sama uue commit’i Ready / Production ja telefoni/arvuti järelmõõtmine on ootel. Uut SQL-i ei rakendata.
+- 72cc75c on tegeliku Maci raporti ja GitHubi main-lugemise järgi avaldatud lähtekood. Uued telefoni/arvuti kasutuskatsed lõppesid kinnitatud avaldamisega, kuid paljastasid vormi järgmise tegevuse leitavuse vea. Uut matching Verceli Ready / Production kuvatõmmist ei olnud selles lisade komplektis; seda ei esitata kontrollituna.
+- Uue vormiparanduse tegelik Maci jooks, uus commit/push, sama commit’i Ready / Production ja parandatud vormi kasutuskatse on järgmised eraldi tõendid.
 
 ## Üks järgmine töö
 
-Käivitada uus hobuse kiirenduse pakett HOSTED_PORTAL-i käsuga. Saata jooksu JSON ja sama uue commit’i Ready / Production; seejärel võrreldavad kümne fotoga hobuse ajaraportid telefonist ja arvutist.
+Käivitada uus hobuse vormiparanduse pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu JSON ja sama uue commit’i Ready / Production. Kontrollida telefonis/arvutis kohe leitavat Lisa järgmine kuulutus tegevust ning muudetavat Eesti asula eeltäidet.
 
-**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset c7d6496 HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust, kinnitatud remote’i ning värsket täpset andmebaasi lugemiskontrolli. Puuduvat andmebaasivõimet ei parandata automaatselt. Ebaselget jooksu ei korrata pimesi.
+**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset 72cc75c HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust ja kinnitatud remote’i. Eelmist kiirenduse paketti ei korrata; ebaselget uut jooksu ei korrata pimesi.
 
 ## Loe ainult vajalikku
 
 - docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.
-- docs/architecture/horse-publication-performance-20261208.md — muudatuse ulatus ja kaitsete säilimine.
-- docs/continuity/horse-performance-prepared-20261208.json — väljastamise leping.
-- docs/continuity/horse-timing-accepted-20261208.json — c7d6496 ja mõõtmiste vastuvõtt.
+- docs/architecture/horse-create-usability-20261208.md — kasutusloogika, eeltäite allikas ja kaitsed.
+- docs/continuity/horse-performance-accepted-20261208.json — 72cc75c tegeliku paigalduse ja mõõtmiste vastuvõtt.
 
 ## Säilivad piirid
 
@@ -68,8 +68,8 @@ Käivitada uus hobuse kiirenduse pakett HOSTED_PORTAL-i käsuga. Saata jooksu JS
 
 ## Keskkond
 
-- Viimane tegelik Maci seis raportist: 08.12.2026 kell 19.48 Europe/Tallinn, /Users/taivo/selqiro, puhas main, c7d6496; origin https://github.com/Taivo17/selqiro.git. Uuendaja kontrollib uut tegelikku seisu enne kirjutust.
-- Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2 säilivad. Kaks kontrolli on ainult lugemiseks; rakendamiste arv 0.
+- Viimane tegelik Maci seis raportist: 08.12.2026 kell 21.16.55 Europe/Tallinn, /Users/taivo/selqiro, puhas main, 72cc75c; origin https://github.com/Taivo17/selqiro.git. Järgnev GitHubi lugemine kinnitas sama main/commit/puu; Maci tööpuu uut seisu see ei tõenda. Uus uuendaja kontrollib tegelikku seisu enne kirjutust.
+- Olemasolev Supabase projekt ja instance säilivad. Vormi uuendaja ei tee andmebaasipäringuid. Rakenduse uus valikuline vaikekoha lugemine kasutab sama omaniku RPC-d ja kasutaja mandaati nagu olemasolev tavakuulutuse/teenuse eeltäide.
 - Sõltuvusi, SQL-lähtefaile, teenusepakkuja seadistust, teiste sisutüüpide serverirežiime ega kontoandmeid ei muudeta.
 
 ## Ajalugu (mitte praegused käsud)

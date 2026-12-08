@@ -35,7 +35,7 @@ export function createOfferLocationHandler(config: PublicationRuntimeConfig, api
   const environment = options.environmentGuard ?? guard, deadlineMs = options.deadlineMs ?? 25000;
   if (!Number.isSafeInteger(deadlineMs) || deadlineMs < 1 || deadlineMs > 25000) return locationFail("unknown");
   return async (request: Request, action: string): Promise<Response> => {
-    if (action !== "initial" && action !== "suggest") return reply({error: "unavailable"}, 404);
+    if (action !== "initial" && action !== "suggest" && action !== "horse-default") return reply({error: "unavailable"}, 404);
     if (request.method !== "POST") return reply({error: "invalid"}, 405);
     if (request.headers.get("origin") !== config.appOrigin || request.headers.get("host") !== new URL(config.appOrigin).host)
       return reply({error: "forbidden"}, 403);

@@ -1,50 +1,40 @@
-# Hobusekuulutuse piltide ettevalmistuse ja kinnitamise parandused
+# Selqiro — praegune Maci jätkamine
 
-## Mida pakett teeb
+## Kinnitatud alus
 
-Hobuse fotode kohalik ettevalmistus algab pärast fotode valimist, samal
-ajal kui täidad vormi. Avaldamisel kasutatakse selle täpse valiku valmis
-tulemusi. Kui töö on veel pooleli, oodatakse selle lõppu. Piltide saatmine
-algab endiselt avaldamisel.
+`72cc75c6b4db34f30fe587eddd57878f07d48e13`, puu
+`1348c3ebd6971aa0cbd2b197257a7b9c7ca83ba9`, 3241 lähtefaili.
+08.12.2026 kell 21.16.55 Tallinn: puhas main, 293 testi, build, handoff,
+commit/push kinnitatud. Eelmise kiirenduse kaks DB-kontrolli olid ainult
+lugemiseks; rakendamisi 0. Uus vormiparandus ei korda neid kontrolle.
 
-Server kasutab hobuse puhul samu kolme pildikinnituse parandust, mis on
-teenustel ja tavakuulutustel juba olemas. Piltide sisu ja räsi kontroll,
-katkestusest taastamine ja salvestatud kuulutuse lõppkontroll säilivad.
+## Üks uus käsk
 
-## Paigaldamine
-
-1. Laadi ZIP alla ning paki lahti kausta **Downloads / Allalaadimised**.
-2. Veendu, et kaustas **selqiro-hobuse-kiirendus-20261208** on **uuenda.py**.
-3. Käivita Terminalis üks käsk:
+Paki `selqiro-hobuse-vormi-parandus-20261208.zip` Downloads-kausta. Veendu,
+et samanimelises kaustas on `uuenda.py`. Käivita projekti Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-hobuse-kiirendus-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-hobuse-vormi-parandus-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib täpset c7d6496 lähteversiooni ja kogu lähtepuud,
-vajalikke andmebaasifunktsioone ainult lugemisega, paigaldab paketi failid,
-käivitab sihitud testid, üleandmise kontrolli ning värske build’i. Enne
-commit/push’i teeb see teise ainult lugemise kontrolli. Andmebaasi sisu,
-skeemi ega sõltuvusi selle paketiga ei muudeta.
+Uuendaja kontrollib tegelikku lähtekoodi, main-haru, indexit, tööpuud,
+sõltuvusi ja kinnitatud remote'i, rakendab ainult täpse paketi, teeb
+sihitud testid, handoff-kontrolli ja värske build'i ning commit/push'i.
+SQL-i, Storage'i ega sõltuvuste paigaldamist ei käivitata.
 
-Lõpus näitab **SAADA SEE FAIL** jooksu JSON-raportit ja valib selle Finderis.
-Saada see raport ning sama uue commit’i Verceli **Ready / Production**
-kuvatõmmis. STOP või ebaselge tulemuse korral saada sama jooksu raport ja
-Terminali lõpp ning säilita jooksu failid.
+Saada lõpus `SAADA SEE FAIL` real nimetatud JSON ja sama uue commit'i
+Ready / Production kuvatõmmis. STOP korral saada sama raport ja Terminali
+lõpp; säilita päevik ja olemasolev töö. Lõpetatud uuendajaid ei korrata.
 
-## Võrdlus pärast paigaldamist
+## Kasutuskatse pärast uut versiooni
 
-Pärast uue versiooni Ready / Production kinnitust ava leht uuesti ning
-lisa hobusekuulutus samade kümne fotoga. Täida vorm tavapäraselt ja vajuta
-Avalda. Laadi kinnitatud tulemuse alt alla **selqiro-hobuse-ajakulu.json**.
-Tee võrreldav katse telefonis ja arvutis ning märgi, kummast seadmest
-raport pärineb. Laadi raport alla enne järgmist kuulutust või taaslaadimist.
-
-Võrdlusalus: telefon **67,07 s**, arvuti **70,22 s**. Need on üksikkatsed,
-mitte lubatud kiirusevõit. Uus raport eristab enne ja pärast Avalda tehtud
-kohalikku tööd. Etappide ajad kattuvad ning neid ei liideta kogukestuseks.
-
-Telefonis võttis kohalik ettevalmistus varem koos räsimisega 16,09 s,
-arvutis 2,54 s. Varasem ettevalmistus võib osa nupuvajutusjärgsest ootamisest
-ära hoida; töö ise tuleb siiski teha. Serveri paranduse tegelikku mõju
-näitavad uued kinnitatud mõõtmised.
+- Ava lisamine pärast juba avaldatud hobusekuulutust: tulemus ja
+  Lisa järgmine kuulutus peavad olema kohe vormi alguses leitavad.
+- Järgmise kuulutuse nupu järel avaneb kasutatav vorm ja fookus liigub
+  algusse. Eelmise avaldamise tulemust ei näidata redigeeritava tühja vormina.
+- Eesti asulaga profiil annab muudetava asula/piirkonna eeltäite.
+  Puuduva/välismaise profiilikoha puhul saab asukoha käsitsi sisestada.
+- Käsitsi muudetud või tühjendatud asukoht säilib ka hilise vaikekoha
+  vastuse korral. Võrdle konkreetset hobust ja hobuse otsingukuulutust.
+- Mõlemat põhikäitumist kinnita telefonis ja arvutis. Uus ajaraport on
+  võrdluseks valikuline; kiirendus ise jäi samaks.

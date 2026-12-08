@@ -161,6 +161,12 @@ export class HorsePublicationSession {
     return {...j, command, preparation};
   }
   private hasJournal() { try { return this.deps.readJournal() !== null; } catch { return true; } }
+  /** Only a fresh create form may adopt an optional profile locality. A journal
+   * appearing in another tab blocks a late hint before its storage event runs. */
+  canPrefillLocation(): boolean {
+    if (this.deps.offerId !== null || this.view.phase !== "editing" || this.view.intent !== null || this.hasJournal()) return false;
+    try {this.check(); return true;} catch {return false;}
+  }
   private scope(j: HorsePublicationJournal) { return {expectedUserId: this.deps.actor.userId,
     expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey, attemptId: j.attemptId}; }
   private async readResult(value: unknown, j: HorsePublicationJournal) {
