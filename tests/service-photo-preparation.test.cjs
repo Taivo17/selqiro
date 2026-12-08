@@ -87,6 +87,8 @@ test('reordering and retained owner images preserve gallery order; same-sized re
     assert.deepEqual(f.journal.preparation.map(proof=>proof.originalSha256),await Promise.all([originals[2],replacement,originals[0]].map(hash)));
     assert.deepEqual(f.journal.command.gallery.map(image=>image.isPrimary),[false,true,false,false]);
     assert.equal(f.calls.filter(call=>call.action==='prepare').length,1);assert.equal(f.uploads.length,0);
+    assert.equal(f.session.getTimingSnapshot().photoPreparation.atStart.selected,3,'retained server images have no local readiness slot');
+    assert.equal(f.session.getTimingSnapshot().photoPreparation.phases.find(item=>item.stage==='prepare').count,3,'removed file work is not attributed to this selection');
   }finally{f.session.invalidate();}
 });
 
@@ -121,6 +123,9 @@ test('optional preparation failure does not retry in the background and an expli
     assert.equal(encodes,1);assert.equal(f.journal,null);assert.deepEqual(f.calls,[]);
     f.input.gallery=[{file:original,isPrimary:true}];await f.session.start(f.input);
     assert.equal(f.session.getSnapshot().phase,'published');assert.equal(encodes,2);assert.equal(f.uploads.length,1);
+    const report=f.session.getTimingSnapshot(),phase=report.photoPreparation.phases.find(item=>item.stage==='prepare');
+    assert.deepEqual(report.photoPreparation.atStart,{selected:1,ready:0,working:0,queued:0,failed:1,untracked:0});
+    assert.equal(phase.count,2);assert.equal(phase.beforeStartCount,1);assert.equal(phase.afterStartCount,1);assert.equal(phase.completedCount,2);
   }finally{f.session.invalidate();}
 });
 
@@ -145,7 +150,41 @@ test('resume drains a removed codec before its exact-recipe recovery and keeps a
     gate.resolve();await work;assert.equal(reopened.getSnapshot().phase,'published');assert.equal(encodes,1);
     assert.equal(f.uploads.length,1);assert.equal(f.calls.filter(call=>call.action==='image-prepare').length,1);
     assert.equal(f.calls.filter(call=>call.action==='image-verify').length,1);
+    assert.deepEqual(reopened.getTimingSnapshot().photoPreparation,{scope:'recovery',atStart:null,limited:false,phases:[]},'old warm job is not attributed to recovery');
   }finally{gate.resolve();reopened.invalidate();}
+});
+
+test('Publish captures ready, working, queued and not-yet-queued photos before draft flushing can let them finish',async()=>{
+  const codec=deferred(),flush=deferred(),files=['ready','working','queued','new'].map(source);let calls=0;
+  const f=fixture({edit:true,preparePhoto:async bytes=>{if(++calls===2)await codec.promise;return{bytes,recipe:'original-v1'};}});
+  try{
+    f.session.warmPhotos(files.slice(0,3));await until(()=>calls===2);
+    f.input.gallery=[{imageId:id(9),isPrimary:false},...files.map((file,i)=>({file,isPrimary:i===0}))];
+    const saving=f.session.start(f.input,undefined,()=>flush.promise);
+    codec.resolve();await until(()=>calls===4);await tick();assert.equal(f.journal,null);
+    flush.resolve();await saving;assert.equal(f.session.getSnapshot().phase,'published');assert.equal(calls,4);
+    const evidence=f.session.getTimingSnapshot().photoPreparation,phase=evidence.phases.find(item=>item.stage==='prepare');
+    assert.deepEqual(evidence.atStart,{selected:4,ready:1,working:1,queued:1,failed:0,untracked:1});
+    assert.equal(phase.count,4);assert.equal(phase.beforeStartCount,2);assert.equal(phase.afterStartCount,2);
+    assert.equal(phase.activeAtStartCount,1);assert.equal(phase.completedCount,4);assert.equal(f.uploads.length,4);
+  }finally{codec.resolve();flush.resolve();f.session.invalidate();}
+});
+
+test('explicit recovery counts only its exact-recipe reconstruction and retains the original byte proof and request key',async()=>{
+  const original=source('rebuild'),prepared=new Blob(['same-prepared-bytes']);let calls=0;
+  const f=fixture({preparePhoto:async(_bytes,_signal,observer)=>{calls++;const end=observer?.begin('header');end?.();return{bytes:prepared,recipe:'webp-2048-q90-v1'};}});
+  f.input.gallery=[{file:original,isPrimary:true}];f.hooks['image-prepare']=async()=>{throw Error('outcome_unknown');};
+  await f.session.start(f.input);assert.equal(f.session.getSnapshot().phase,'unknown');const key=f.journal.requestKey,proof=clone(f.journal.preparation);
+  f.session.invalidate();f.cache.clear();delete f.hooks['image-prepare'];const reopened=new ServicePublicationSession(f.deps);
+  try{
+    await reopened.resume([original]);assert.equal(reopened.getSnapshot().phase,'published');assert.equal(calls,2);
+    const evidence=reopened.getTimingSnapshot().photoPreparation;
+    assert.equal(evidence.scope,'recovery');assert.equal(evidence.atStart,null);
+    for(const phase of evidence.phases){assert.equal(phase.count,1);assert.equal(phase.beforeStartCount,0);assert.equal(phase.afterStartCount,1);assert.equal(phase.beforeStartMs,0);}
+    assert.deepEqual(evidence.phases.map(item=>item.stage),['prepare','header']);
+    assert.equal(f.journal.requestKey,key);assert.deepEqual(f.journal.preparation,proof);assert.equal(f.uploads.length,1);
+    assert.equal(await hash(f.uploads[0]),proof[0].uploadSha256);assert.ok(!JSON.stringify(f.journal).includes('photoPreparation'));
+  }finally{reopened.invalidate();}
 });
 
 test('ten-photo limits reject oversized or empty selection before local preparation or any write',async()=>{

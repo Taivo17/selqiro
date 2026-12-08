@@ -1,6 +1,8 @@
 import { PUBLICATION_TIMING_HEADER_STAGES, PUBLICATION_TIMING_MAX_HEADER_BYTES,
   PUBLICATION_TIMING_MAX_METRICS, PUBLICATION_TIMING_MAX_MILLISECONDS,
   type PublicationTimingStage } from "../../listing/model/publicationTimingContract";
+import {PHOTO_PREPARATION_PHASES, type PhotoPreparationReadiness} from "../../../shared/media/photoPreparationTiming";
+import type {ServicePhotoPreparationEvidence, ServicePhotoPreparationPhase} from "./servicePhotoPreparationObservation";
 
 export const SERVICE_PUBLICATION_CLIENT_STAGES = Object.freeze([
   "draft_store", "preparation", "hash", "photo_cache_read", "photo_cache_write", "auth",
@@ -17,8 +19,7 @@ export type ServicePublicationTimingMetric<Stage extends string = string> = Read
 }>;
 /** Only this explicit action segment. Hash/auth/server durations are nested in
  * client spans; neither list is additive to totalMs. No wall-clock time or IDs. */
-export type ServicePublicationTimingReport = Readonly<{
-  format: "selqiro-service-publication-timing-v1";
+type ServicePublicationTimingBase = Readonly<{
   action: ServicePublicationTimingAction; outcome: ServicePublicationTimingOutcome;
   totalMs: number | null; limited: boolean;
   photos: Readonly<{prepared: number; uploaded: number; inputBytes: number; preparedBytes: number; uploadedBytes: number}>;
@@ -26,6 +27,10 @@ export type ServicePublicationTimingReport = Readonly<{
   server: readonly ServicePublicationTimingMetric<ServicePublicationServerStage>[];
   responses: Readonly<{withServerTiming: number; withoutServerTiming: number}>;
 }>;
+export type ServicePublicationTimingReport = ServicePublicationTimingBase & (
+  Readonly<{format: "selqiro-service-publication-timing-v1"}>
+  | Readonly<{format: "selqiro-service-publication-timing-v2"; photoPreparation: ServicePhotoPreparationEvidence}>
+);
 
 function record(value: unknown, keys: readonly string[]): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -57,12 +62,52 @@ function metrics<Stage extends string>(value: unknown, stages: readonly Stage[])
   return Object.freeze(output);
 }
 
+function preparationEvidence(value: unknown, action: string): ServicePhotoPreparationEvidence | null {
+  const r = record(value, ["scope", "atStart", "limited", "phases"]);
+  if (!r || r.scope !== (action === "start" ? "selection" : "recovery") || typeof r.limited !== "boolean") return null;
+  let atStart: PhotoPreparationReadiness | null = null;
+  if (r.atStart !== null) {
+    const state = record(r.atStart, ["selected", "ready", "working", "queued", "failed", "untracked"]);
+    if (r.scope !== "selection" || !state || Object.values(state).some(value => !count(value) || value > 10)
+      || state.selected !== Number(state.ready) + Number(state.working) + Number(state.queued) + Number(state.failed) + Number(state.untracked)) return null;
+    atStart = Object.freeze(state) as PhotoPreparationReadiness;
+  }
+  const phases = r.phases;
+  if (!Array.isArray(phases) || phases.length > PHOTO_PREPARATION_PHASES.length
+    || Object.keys(phases).length !== phases.length || Object.getOwnPropertySymbols(phases).length) return null;
+  const output: ServicePhotoPreparationPhase[] = [], seen = new Set<string>();
+  for (let index = 0; index < phases.length; index++) {
+    const descriptor = Object.getOwnPropertyDescriptor(phases, String(index));
+    if (!descriptor || !("value" in descriptor)) return null;
+    const phase = record(descriptor.value, ["stage", "count", "beforeStartCount", "afterStartCount", "activeAtStartCount",
+      "completedCount", "timedCount", "beforeStartMs", "afterStartMs"]);
+    if (!phase || typeof phase.stage !== "string" || !PHOTO_PREPARATION_PHASES.includes(phase.stage as typeof PHOTO_PREPARATION_PHASES[number])
+      || seen.has(phase.stage) || !count(phase.count) || phase.count < 1
+      || !count(phase.beforeStartCount) || !count(phase.afterStartCount) || phase.beforeStartCount + phase.afterStartCount !== phase.count
+      || !count(phase.activeAtStartCount) || phase.activeAtStartCount > phase.beforeStartCount
+      || !count(phase.completedCount) || phase.completedCount > phase.count
+      || phase.completedCount < phase.beforeStartCount - phase.activeAtStartCount
+      || !count(phase.timedCount) || phase.timedCount > phase.count
+      || (phase.timedCount === 0 ? phase.beforeStartMs !== null || phase.afterStartMs !== null
+        : !duration(phase.beforeStartMs) || !duration(phase.afterStartMs))
+      || (phase.timedCount > 0 && (phase.beforeStartCount === 0 && phase.beforeStartMs !== 0
+        || phase.afterStartCount === 0 && phase.activeAtStartCount === 0 && phase.afterStartMs !== 0))
+      || (r.scope === "recovery" && (phase.beforeStartCount !== 0 || phase.activeAtStartCount !== 0
+        || phase.beforeStartMs !== (phase.timedCount === 0 ? null : 0)))) return null;
+    seen.add(phase.stage); output.push(Object.freeze(phase) as ServicePhotoPreparationPhase);
+  }
+  return Object.freeze({scope: r.scope, atStart, limited: r.limited, phases: Object.freeze(output)}) as ServicePhotoPreparationEvidence;
+}
+
 /** Use this same strict projection for the UI and downloadable JSON. An invalid
  * object is unavailable, never repaired into plausible-looking measurements. */
 export function parseServicePublicationTimingReport(value: unknown): ServicePublicationTimingReport | null {
   try {
-    const r = record(value, ["format", "action", "outcome", "totalMs", "limited", "photos", "client", "server", "responses"]);
-    if (!r || r.format !== "selqiro-service-publication-timing-v1" || typeof r.action !== "string" || !["start", "resume"].includes(r.action)
+    const keys = ["format", "action", "outcome", "totalMs", "limited", "photos", "client", "server", "responses"];
+    const r = record(value, keys) ?? record(value, [...keys, "photoPreparation"]);
+    if (!r || (r.format !== "selqiro-service-publication-timing-v1" && r.format !== "selqiro-service-publication-timing-v2")
+      || (r.format === "selqiro-service-publication-timing-v2") !== Object.hasOwn(r, "photoPreparation")
+      || typeof r.action !== "string" || !["start", "resume"].includes(r.action)
       || typeof r.outcome !== "string" || !["published", "cancelled", "refused", "unknown", "aborted"].includes(r.outcome)
       || r.totalMs !== null && !duration(r.totalMs) || typeof r.limited !== "boolean") return null;
     const photos = record(r.photos, ["prepared", "uploaded", "inputBytes", "preparedBytes", "uploadedBytes"]);
@@ -73,7 +118,10 @@ export function parseServicePublicationTimingReport(value: unknown): ServicePubl
     const client = metrics(r.client, SERVICE_PUBLICATION_CLIENT_STAGES), server = metrics(r.server, PUBLICATION_TIMING_HEADER_STAGES);
     if (!client || !server || (responses.withServerTiming === 0 && server.length > 0)
       || server.some(metric => metric.count > Number(responses.withServerTiming))) return null;
-    return Object.freeze({...r, photos: Object.freeze(photos), responses: Object.freeze(responses), client, server}) as ServicePublicationTimingReport;
+    const photoPreparation = r.format === "selqiro-service-publication-timing-v2" ? preparationEvidence(r.photoPreparation, r.action) : null;
+    if (r.format === "selqiro-service-publication-timing-v2" && !photoPreparation) return null;
+    return Object.freeze({...r, photos: Object.freeze(photos), responses: Object.freeze(responses), client, server,
+      ...(photoPreparation ? {photoPreparation} : {})}) as ServicePublicationTimingReport;
   } catch { return null; }
 }
 

@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 13352,
+      "preserved": "docs/continuity/history/before-service-photo-readiness-20261207-e6e1c38/99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "0f7b34d963f6e460ff937cbee9dca6e39e3792250c59c61c8912f3c9e8595d67",
+      "source": "docs/99_V2_HANDOFF_NEXT_CHAT.md"
+    },
+    {
+      "bytes": 13327,
+      "preserved": "docs/continuity/history/before-service-photo-readiness-20261207-e6e1c38/CURRENT_STATE.json",
+      "sha256": "1817cf8da7c3311cdd3315c2a2100482dadc47cb9ab76f752ccad48558e1d5ac",
+      "source": "docs/continuity/CURRENT_STATE.json"
+    },
+    {
+      "bytes": 2380,
+      "preserved": "docs/continuity/history/before-service-photo-readiness-20261207-e6e1c38/HOSTED_PORTAL.md",
+      "sha256": "cafe9d0695fc864d4e89e3c8c8ad0cafdd3468e4ed63ab7afe924881fd64cf58",
+      "source": "docs/continuity/HOSTED_PORTAL.md"
+    }
+  ],
+  "format": "selqiro-local-acceptance-document-preservation-v1",
+  "source_base_commit": "e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9",
+  "source_state": "Accepted local e6 documentation overlay, not yet committed or installed on the Mac."
+}

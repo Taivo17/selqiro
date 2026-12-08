@@ -1,4 +1,6 @@
 import { PUBLICATION_TIMING_HEADER_STAGES, PUBLICATION_TIMING_MAX_MILLISECONDS } from "../../listing/model/publicationTimingContract";
+import {PhotoPreparationTrace, type PhotoPreparationReadiness} from "../../../shared/media/photoPreparationTiming";
+import {ServicePhotoPreparationObservation, type ServicePhotoPreparationEvidence} from "./servicePhotoPreparationObservation";
 import { SERVICE_PUBLICATION_CLIENT_STAGES, SERVICE_PUBLICATION_TIMING_MAX_BYTES, SERVICE_PUBLICATION_TIMING_MAX_COUNT,
   parseServicePublicationServerTiming, parseServicePublicationTimingReport,
   type ServicePublicationClientStage, type ServicePublicationServerStage, type ServicePublicationTimingAction,
@@ -17,6 +19,7 @@ type Segment = {
   pending: Set<() => void>;
   photos: {prepared: number; uploaded: number; inputBytes: number; preparedBytes: number; uploadedBytes: number};
   responses: {withServerTiming: number; withoutServerTiming: number};
+  preparation: ServicePhotoPreparationObservation;
 };
 const noop = () => {};
 const monotonic = () => performance.now();
@@ -51,11 +54,33 @@ export class ServicePublicationTiming {
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => {this.listeners.delete(listener);}; };
   private notify() { for (const listener of this.listeners) {try {listener();} catch { /* An observer cannot affect publication. */ }} }
   begin(action: ServicePublicationTimingAction): (outcome: ServicePublicationTimingOutcome) => void {
-    const segment: Segment = {action, started: safeTime(this.clock), limited: false, client: new Map(), server: new Map(), pending: new Set(),
+    const started = safeTime(this.clock);
+    const segment: Segment = {action, started, limited: false, client: new Map(), server: new Map(), pending: new Set(),
       photos: {prepared: 0, uploaded: 0, inputBytes: 0, preparedBytes: 0, uploadedBytes: 0},
-      responses: {withServerTiming: 0, withoutServerTiming: 0}};
+      responses: {withServerTiming: 0, withoutServerTiming: 0},
+      preparation: new ServicePhotoPreparationObservation(action === "start" ? "selection" : "recovery", started)};
     this.active = segment; this.report = null; this.notify();
     return outcome => {if (this.active === segment) this.finish(outcome);};
+  }
+  /** Queue creation is service-scoped and can precede the explicit click. */
+  createPhotoPreparationTrace = () => new PhotoPreparationTrace(this.clock);
+  capturePhotoPreparation(state: Readonly<{atStart: PhotoPreparationReadiness; traces: readonly PhotoPreparationTrace[]; limited: boolean}>) {
+    const segment = this.active;
+    if (!segment || segment.action !== "start") return undefined;
+    try { segment.preparation.capture(state.atStart, state.traces, state.limited); }
+    catch { segment.preparation.include(undefined); }
+    return (trace: PhotoPreparationTrace | undefined) => {
+      if (this.active === segment) segment.preparation.include(trace);
+    };
+  }
+  /** A recovery reports only newly invoked exact-recipe preparation. Warm jobs
+   * from a previous action are drained separately, never presented as known. */
+  createRecoveryPreparationTrace() {
+    const segment = this.active;
+    if (!segment || segment.action !== "resume") return undefined;
+    const trace = this.createPhotoPreparationTrace();
+    segment.preparation.include(trace);
+    return trace;
   }
   private sum(segment: Segment, value: number, addition: number, maximum: number): number {
     if (!Number.isFinite(addition) || addition < 0) return value;
@@ -116,15 +141,18 @@ export class ServicePublicationTiming {
     // On abort, describe only the observed part of an in-flight wait. Its later
     // completion has no authority to alter this report or a new segment.
     for (const end of Array.from(segment.pending)) end();
-    const duration = elapsed(segment.started, safeTime(this.clock));
+    const ended = safeTime(this.clock), duration = elapsed(segment.started, ended);
     if (duration !== null && duration > PUBLICATION_TIMING_MAX_MILLISECONDS) segment.limited = true;
     const list = <Stage extends string>(map: Map<Stage, Metric>, stages: readonly Stage[]): ServicePublicationTimingMetric<Stage>[] =>
       stages.flatMap(stage => { const metric = map.get(stage); return metric ? [{stage, count: metric.count, timedCount: metric.timedCount,
         totalMs: metric.timedCount ? round(metric.totalMs) : null, maxMs: metric.timedCount ? round(metric.maxMs) : null}] : []; });
-    this.report = parseServicePublicationTimingReport({format: "selqiro-service-publication-timing-v1", action: segment.action, outcome,
+    let photoPreparation: ServicePhotoPreparationEvidence;
+    try { photoPreparation = segment.preparation.freeze(ended); }
+    catch { photoPreparation = Object.freeze({scope: segment.action === "start" ? "selection" : "recovery", atStart: null, limited: true, phases: Object.freeze([])}); }
+    this.report = parseServicePublicationTimingReport({format: "selqiro-service-publication-timing-v2", action: segment.action, outcome,
       totalMs: duration === null ? null : round(Math.min(duration, PUBLICATION_TIMING_MAX_MILLISECONDS)), limited: segment.limited,
       photos: {...segment.photos}, client: list(segment.client, SERVICE_PUBLICATION_CLIENT_STAGES),
-      server: list(segment.server, PUBLICATION_TIMING_HEADER_STAGES), responses: {...segment.responses}});
+      server: list(segment.server, PUBLICATION_TIMING_HEADER_STAGES), responses: {...segment.responses}, photoPreparation});
     this.active = null; this.notify();
   }
   clear() { this.active = null; this.report = null; this.notify(); }

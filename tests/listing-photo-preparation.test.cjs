@@ -9,6 +9,7 @@ const shared=require('../src/shared/media/localImageHeader.ts');
 const message=require('../src/entities/conversation/model/messageImageSelection.ts');
 const {prepareListingPhoto}=require('../src/entities/listing/model/listingPhotoPreparation.ts');
 const proofs=require('../src/entities/listing/model/publicationFilePreparation.ts');
+const {decodeLocalImage}=require('../src/shared/media/localImageDecode.ts');
 const fixtures=path.join(__dirname,'fixtures/listing-publication-images-v1');
 const source=name=>new Blob([fs.readFileSync(path.join(fixtures,name))],{type:'application/octet-stream'});
 const noop=()=>{};
@@ -82,4 +83,33 @@ test('preparation journal metadata rejects unsupported versions, hidden fields a
     const value=structuredClone(good);change(value);assert.throws(()=>proofs.bindFilePreparation(value));
   }
   assert.throws(()=>proofs.bindFilePreparations([good,good]));assert.throws(()=>proofs.bindFilePreparations(new Array(1)));
+});
+
+test('observations count the real header, bitmap and encode calls while small originals skip both codecs',async t=>{
+  const phases=[],finished=[],observer={begin:phase=>{phases.push(phase);return()=>finished.push(phase);}};
+  const b=browserStub(t),original=await raster(4000,3000,6),prepared=await prepareListingPhoto(original,undefined,observer);
+  assert.equal(prepared.recipe,'webp-2048-q90-v1');assert.deepEqual(phases,['header','decode_bitmap','encode']);
+  assert.deepEqual(finished,phases);assert.equal(b.calls,1);assert.equal(b.closed,1);assert.deepEqual(b.encoding,{width:1536,height:2048});
+  phases.length=0;finished.length=0;const small=source('plain.webp'),result=await prepareListingPhoto(small,undefined,observer);
+  assert.equal(result.bytes,small);assert.deepEqual(phases,['header']);assert.deepEqual(finished,['header']);assert.equal(b.calls,1);
+});
+
+test('bitmap rejection and image-element fallback are separate actual decode attempts with unchanged cleanup',async t=>{
+  const prior={bitmap:global.createImageBitmap,Image:global.Image},phases=[],finished=[];let bitmapCalls=0,imageCalls=0,disposed=0;
+  global.createImageBitmap=async()=>{bitmapCalls++;throw Error('decoder unavailable');};
+  global.Image=class{constructor(){imageCalls++;this.naturalWidth=400;this.naturalHeight=300;}set src(_value){queueMicrotask(()=>this.onload?.());}removeAttribute(){disposed++;}};
+  t.after(()=>{if(prior.bitmap===undefined)delete global.createImageBitmap;else global.createImageBitmap=prior.bitmap;
+    if(prior.Image===undefined)delete global.Image;else global.Image=prior.Image;});
+  const result=await decodeLocalImage({source:new Blob(['local-only']),width:400,height:300},200,150,undefined,
+    {begin:phase=>{phases.push(phase);return()=>finished.push(phase);}});
+  assert.equal(bitmapCalls,1);assert.equal(imageCalls,1);assert.deepEqual(phases,['decode_bitmap','decode_fallback']);assert.deepEqual(finished,phases);
+  assert.equal(result.width,400);assert.equal(result.height,300);result.dispose();result.dispose();assert.equal(disposed,1);
+});
+
+test('throwing observation callbacks preserve the same recipe, quality, bytes and single codec call',async t=>{
+  const output=new Blob(['same-webp'],{type:'image/webp'}),b=browserStub(t,{output}),original=await raster();
+  for(const observer of [{begin(){throw Error('optional');}},{begin(){return()=>{throw Error('optional');};}}]){
+    const result=await prepareListingPhoto(original,undefined,observer);assert.equal(result.bytes,output);assert.equal(result.recipe,'webp-2048-q90-v1');
+  }
+  assert.equal(b.calls,2);assert.equal(b.closed,2);assert.equal(b.canvas.width,0);
 });

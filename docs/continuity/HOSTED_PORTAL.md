@@ -1,49 +1,42 @@
-# Selqiro — teenuse pildi lõppkinnituse paigaldamine
+# Teenuse piltide ettevalmistus ja eelvaated
 
-Praegune autoriteetne seis on `CURRENT_STATE.json`; loetav üleandmine
-genereeritakse sellest. Lähtealus on vastu võetud `cf2f72b`.
+Uus lähtekoodipakett lähtub vastu võetud **e6e1c38** versioonist. Teostus ja
+86/86 sihitud rakendustesti on valmis. Paketi koostaja nõuab enne suletud ZIP-i
+loomist eraldi edukat üleandmiskontrolli ja värsket build’i koos täieliku
+lähtekaardiga; tulemused on ZIP-is `proof/validation/` all.
+Viimane kinnitatud Production jääb e6e1c38-ks kuni uue Maci jooksu vastuvõtuni.
 
-## Uus samm
+## Selle sammu tulemus
 
-Teenuse serveritee ühendab töödeldud pildi baitide kinnituse ja valmisoleku
-üheks RPC-ks ning tehinguks. Vana kinnitatud leping jääb teistele avaldamise
-liikidele alles. Täisbaitide lugemine, räsi, õigused, sama katse taastamine ja
-ühe PUT-i reegel säilivad. Ajavõit tuleb veel päris telefonis mõõta.
+Teenuse ajaraport eristab Avalda vajutamisel valmis, töös ja ootel fotosid
+ning tegelikke ettevalmistuse etappe enne/pärast vajutust. Kohalikud eelvaated
+saavad brauseri lazy/async vihjed. Kogukestuse algus, fotode kvaliteet ja täpse
+taastamise leping säilivad. Selle paketi tegelikku kiirusevõitu veel ei teata.
 
-## Käivita Macis üks kord
+## Üks Maci käsk
 
-Laadi alla `selqiro-pildi-lopukinnitus-20261207.zip` ja paki Downloads-kaustas
-lahti. Terminalis:
+Laadi suletud ZIP alla ning paki see Downloads-kausta. Käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-pildi-lopukinnitus-20261207/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildiettevalmistus-20261207/uuenda.py" --publish
 ```
 
-Pakett kontrollib tegelikku projekti, haru, HEAD-i, kogu tööpuud ja indexit,
-sõltuvusi ning kinnitatud remote'i. Uued sihitud testid, üleandmine ja build
-peavad läbima. Lisatakse üks uus andmebaasifunktsioon, mille eelkontrolli
-leping kontrollitakse ka muutmise tehingus. Pärast eraldi järel-lugemist
-tehakse commit ja push. Vana töövormi SQL-i ega paigaldajaid ei korrata.
+Uuendaja kontrollib kogu kinnitatud lähtepuud, indexit, main-haru, HEAD-i,
+remote’i ja olemasolevaid sõltuvusi. Seejärel rakendab täpsed failid ning teeb
+ühe sihitud testikäigu, üleandmiskontrolli, värske build’i ja kaitstud commit/push’i.
+SQL-i ega Storage’i tegevusi selles sammus ei ole.
 
-Tundmatu või vahepeal muutunud leping peatab kirjutuse. Kadunud apply-vastus
-ei luba uut apply'd; sama katse taastamine saab ainult eraldi seisu lugeda.
-Olemasolevaid kuulutusi, pilte, kontosid, mustandeid ega päevikuid ei kustutata.
+Lõpus näitab uuendaja jooksu JSON-raportit Finderis ja prindib `SAADA SEE FAIL`.
+Saada see raport ning sama uue commit’i Verceli **Ready / Production** vaade.
+STOP korral saada sama jooksu raport; varasemad andmed ja päevikud säilivad.
 
-## Saada pärast käsku
+## Tegeliku ajastuse kontroll
 
-Saada jooksu lõpus täpselt see uus JSON-raport, millele viitab `SAADA SEE FAIL:`
-ja mille Finder valib. `VALMIS` korral saada ka sama uue commit'i Verceli
-Ready / Production vaade. Peatumisel saada raport; raporti puudumisel STOP
-rida. Ära vali vanimat/viimast faili oletuse järgi ega korda käsku pimesi.
+Uuel Production-versioonil piisab ühest teenuse kümne pildiga avaldamisest
+telefonis: täida vorm ja avalda tavapäraselt. Ära oota enne vajutust ainult
+mõõdiku parandamiseks. Ava Salvestamise ajad ja salvesta allalaaditav ajaraport
+enne järgmist kuulutust või taaslaadimist. Kontrolli ka kõigi piltide olemasolu
+ning nende järjekorda. Arvuti vana edukat katset pole vaja automaatselt korrata.
 
-## Pärast paigalduse kinnitamist
-
-Üks kümne pildiga teenuse avaldamine telefonis Garaaz profiiliga; kinnitatud
-tulemus, piltide järjekord ja järgmine vorm. Laadi Salvestamise ajad alt
-ajaraport alla enne järgmist teenust või taaslaadimist. Võrdleme kogukestust
-ja kinnitamise terviketappi. `web_read` sisemine ajapiir muutus, mistõttu
-selle üksik lühenemine ei tõenda kiirusevõitu.
-
-Maci rakendus, uus SQL, commit/push, Vercel ja päris kasutustee on eraldi
-tõendid. Praegu on uus pakett kohaliku kontrolli etapis; viimane vastu võetud
-Production on cf2f72b. Täpsed sulgemise kontrolltõendid on paketi proof-kaustas.
+Kui teenuse töö on kinnitatud, jätkame tavakuulutuste lisamisajaga. Avaldaja
+väike profiilipilt töökaardil on eraldi hilisem kujundusettepanek.

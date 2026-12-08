@@ -1,3 +1,72 @@
+## 07.12.2026 — Teenuse piltide valmidus ja eelvaated
+
+Kasutaja lubas järgmise teenuse sammu ning määras sellele järgnevaks tööks
+tavakuulutuste lisamisaja. Töökaartide väike avaldaja profiilipilt või
+ettevõtte logo nime kõrval on eraldi hilisem ettepanek.
+
+Kinnitatud alus on e6e1c38. Uus service_photo_readiness pakett on SQL-ita:
+vaadeldakse valitud kohalike fotode seis enne Avalda capture/retry tegevust,
+loetakse tegelikud ettevalmistuse/dekodeerimise/kodeerimise kutsed ning
+eristatakse alguspiiri eelne ja järgne aeg. V2 raport säilitab v1 lugemise,
+senise kogukestuse ja privaatsete andmeteta valikulise allalaadimise.
+Taastamine ei mõtle välja algse valiku valmidust. Hilised callback’id ei
+muuda lõpetatud raportit. Kohalik eelvaade saab lazy/async vihjed; sama Blob,
+kvaliteet, üks kodeerimine, järjestikune järjekord ja täpne taastamine säilivad.
+
+Lõplik sihitud kontroll: 86/86 testi seitsmest failist, kõik läbitud,
+vahelejätmisi ega katkestusi pole. Täielik lähtekaart jäi testi jooksul samaks.
+TypeScript noEmit läbis. Esimese lõppkatse kaks vana valiku-testikeskkonna
+lünka parandati ilma rakenduse käitumist muutmata; vana tõend säilib.
+Uuendaja offline-raamistik läbis 47/47 testi. Suletud paketi koostamine nõuab
+eraldi edukat handoff’i ja värsket build’i ning kontrollib nende täpset
+lähtekaarti, 27 artefakti ja 22 marsruuti. Tegelikud build’i tulemused on
+paketi proof/validation/ all ja salvestuvad pärast tegeliku jooksu lõppu.
+
+Uut Maci paigaldust, commit/push’i, SQL-i ega Productionit siin ei tehta.
+Järgmine tegevus on üks kaitstud Maci käsk, selle jooksu raport, sama commit’i
+Ready / Production ja üks uus telefonikatse koos v2 ajaraportiga. Mõõdetud
+kiirusevõitu sellest sammust veel ei väideta.
+
+Vastu võetud kohalik dokumentatsioon säilib kaustas
+`docs/continuity/history/before-service-photo-readiness-20261207-e6e1c38/`.
+Täielik varasem päevik säilib järgnevalt bait-baidilt.
+
+## 07.12.2026 — e6e1c38 vastu võetud; kolm teenuse avaldamise mõõtmist
+
+Maci pildi ühise lõppkinnituse jooks lõpetas kell 21:47:58 Tallinn. 36
+kavandatud muudatust, 38/38 testi neljast failist, üleandmine ja Next.js
+16.4.6 build läbisid. Täpne commit e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9,
+vanem cf2f72ba279fab35997d5cc89e71485adc6e6efd ja 3119 failiga puu
+5afdbdd1cc2ac498bba843f2b17bae0f2080945c on sõltumatult kontrollitud.
+Sama commit on kasutaja pildil Ready / Production. SQL-i ahelas on algne
+preflight, sama alusega preapply, üks apply ja eraldi kinnitav readback.
+Sisu, vanu funktsioone, sõltuvusi ja teenusepakkuja seadistust ei muudetud.
+
+Kümne pildi teenuse kuvatõmmised kinnitavad kolm edukat salvestust:
+telefon Garaaz 21:55 86,7045 s, arvuti Taivo Garaaz 22:04 46,3843 s ning
+telefon Garaaz 22:16 56,4538 s. Viimase eel tegi kasutaja enda sõnul restardi.
+Ettevalmistuse jääk on vastavalt 39,1266 / 0,0681 / 9,24 s, muud aega
+47,5779 / 46,3162 / 47,2138 s. Telefoni 30,2507 s koguerinevusest langeb
+29,8866 s arvutuslikult ettevalmistuse reale. Serveri summa on kõigis kolmes
+umbes 36–37 s ja sisaldub brauseripäringutes. Põhjuslikku restardi või
+versiooni kiiruseprotsenti ei omistata; sisendid ja valimise-aeg pole seotud.
+
+Lähtekoodis on varajane ühekaupa ettevalmistus ja sama Blob-iga tulemuse
+taaskasutus olemas; tavaline vormimuutus ei asenda elusaid Blob-objekte.
+Valmis piltide loendur ei ole uute kodeerimiste loendur. Kõik originaalide
+eelvaated laaditakse praegu kohe; selle tegelik ajakulu on mõõtmata.
+Järgmine piiritletud töö on järjekorra valmidus ja kodeerimisetappide tõend
+telefonis, võimaliku ekraanist väljas eelvaadete edasilükkamisega. Uut
+rakendusmuudatust või paigalduspaketti selles vastuvõtus ei loodud.
+
+Vastuvõtus paigaldajat, rakendusteste, build’i ega SQL-i ei korratud ning uut
+commit/push’i ei tehtud. Kolm senist seisufaili on muutmata säilitatud
+history/before-atomic-web-acceptance-20261207-e6e1c38/ all. Kõik 22 püsivat
+piiri ja vana päevik jäävad alles. Täpsed raporti- ja pildiräsid, mõõtmiste
+piirid ning sõltumatud kontrollid on atomic-web-finalization-accepted-20261207.json-is.
+
+---
+
 ## 07.12.2026 — teenuse pildi ühise lõppkinnituse ettevalmistus
 
 - Alus: vastu võetud cf2f72b, tegelik Maci raport, sama Ready / Production ja

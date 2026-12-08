@@ -26,8 +26,11 @@ function LocalServicePhoto({file, alt}: {file: Blob; alt: string}) {
   }, [file]);
   if (!preview || preview.file !== file) return <span className="block aspect-[4/3] rounded-xl bg-neutral-100" />;
   // Browser-local original files cannot be sent to Next's image optimizer.
+  // Native loading/decoding hints leave viewport scheduling to the browser;
+  // the existing aspect box and Blob URL lifetime stay unchanged.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={preview.url} alt={alt} className="aspect-[4/3] w-full rounded-xl object-cover" />;
+  return <img src={preview.url} alt={alt} loading="lazy" decoding="async"
+    className="aspect-[4/3] w-full rounded-xl object-cover" />;
 }
 export default function ServiceGalleryEditor({photos, disabled, onChange, title, actor}: {
   photos: readonly ServiceEditorPhoto[]; disabled: boolean; onChange: (next: ServiceEditorPhoto[]) => void; title: string; actor: PublicationActor | null;

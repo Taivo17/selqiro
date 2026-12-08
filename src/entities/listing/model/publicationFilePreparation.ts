@@ -4,7 +4,8 @@ import {measurePhotoTask} from "./photoPerformance";
 export const LISTING_PHOTO_RECIPE = "webp-2048-q90-v1" as const;
 export type PhotoPreparationRecipe = "original-v1" | typeof LISTING_PHOTO_RECIPE;
 export type PreparedListingPhoto = Readonly<{bytes: Blob; recipe: PhotoPreparationRecipe}>;
-export type PrepareListingPhoto = (file: Blob, signal?: AbortSignal) => Promise<PreparedListingPhoto>;
+export type PrepareListingPhoto = (file: Blob, signal?: AbortSignal,
+  observer?: import("../../../shared/media/photoPreparationTiming").PhotoPreparationObserver) => Promise<PreparedListingPhoto>;
 /** Metadata only. No image bytes, filenames, URLs or account details are stored. */
 export type PublicationFilePreparation = Readonly<{
   version: 1; clientFileId: string; recipe: PhotoPreparationRecipe;

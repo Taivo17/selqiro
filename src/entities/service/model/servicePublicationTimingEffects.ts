@@ -1,6 +1,7 @@
 import type { ServicePublicationDeps, ServicePublicationView } from "./servicePublicationSessionState";
 import { ServicePublicationTiming } from "./servicePublicationTiming";
 import type { ServicePublicationClientStage, ServicePublicationTimingOutcome } from "./servicePublicationTimingReport";
+import {timePhotoPreparationTask} from "../../../shared/media/photoPreparationTiming";
 
 const requestStages: Readonly<Record<string, ServicePublicationClientStage>> = Object.freeze({
   prepare: "prepare", "prepare-with-location": "prepare", "image-prepare": "image_prepare", "image-verify": "image_verify",
@@ -12,6 +13,11 @@ const requestStages: Readonly<Record<string, ServicePublicationClientStage>> = O
 export function servicePublicationTimingEffects(deps: ServicePublicationDeps, timing: ServicePublicationTiming) {
   return {
     digest: (bytes: Blob) => timing.measure("hash", () => deps.digest(bytes)),
+    prepareRecoveryPhoto: deps.preparePhoto ? (bytes: Blob, signal?: AbortSignal) => {
+      let trace: ReturnType<ServicePublicationTiming["createRecoveryPreparationTrace"]>;
+      try { trace = timing.createRecoveryPreparationTrace(); } catch { /* Optional evidence. */ }
+      return timePhotoPreparationTask(trace, "prepare", () => deps.preparePhoto!(bytes, signal, trace));
+    } : undefined,
     request: (action: string, body: object, signal: AbortSignal) => {
       const observer = timing.observer(), work = () => deps.request(action, body, signal, observer);
       return requestStages[action] ? timing.measure(requestStages[action], work) : work();

@@ -95,6 +95,10 @@ test('real ten-photo service action includes draft/cache/hash/auth and all 10 PU
   let flushes=0;await f.session.start(f.input,undefined,async()=>{flushes++;});
   assert.equal(f.session.getSnapshot().phase,'published');const r=f.session.getTimingSnapshot();
   assert.equal(r.action,'start');assert.equal(r.outcome,'published');assert.equal(f.encodes,10);assert.equal(flushes,1);
+  assert.deepEqual(r.photoPreparation.atStart,{selected:10,ready:10,working:0,queued:0,failed:0,untracked:0});
+  const preparation=r.photoPreparation.phases.find(item=>item.stage==='prepare');
+  assert.equal(preparation.count,10);assert.equal(preparation.beforeStartCount,10);assert.equal(preparation.afterStartCount,0);
+  assert.equal(preparation.activeAtStartCount,0);assert.equal(preparation.completedCount,10);assert.equal(preparation.afterStartMs,0);
   for(const stage of ['preparation','image_prepare','upload','image_verify'])assert.equal(metric(r,stage).count,10,stage);
   assert.equal(metric(r,'hash').count,20);assert.equal(metric(r,'auth').count,22);
   assert.equal(metric(r,'draft_store').count,1);assert.equal(metric(r,'photo_cache_write').count,1);
@@ -116,6 +120,7 @@ test('lost PUT and explicit resume produce separate partial reports, preserve th
   assert.equal(first.outcome,'unknown');assert.equal(first.photos.uploaded,1);assert.equal(metric(first,'upload').count,1);
   delete f.hooks.put;await f.session.resume();const next=f.session.getTimingSnapshot();
   assert.equal(next.action,'resume');assert.equal(next.outcome,'published');assert.equal(next.photos.uploaded,0);assert.equal(next.photos.prepared,0);
+  assert.deepEqual(next.photoPreparation,{scope:'recovery',atStart:null,limited:false,phases:[]});
   assert.equal(metric(next,'upload'),undefined);assert.equal(metric(next,'image_verify').count,1);assert.equal(metric(next,'status').count,1);
   assert.equal(f.journal.requestKey,key);assert.equal(f.calls.filter(call=>call.action==='put').length,1);
   assert.equal(f.calls.filter(call=>call.action==='prepare').length,1);assert.equal(f.calls.filter(call=>call.action==='publish').length,1);

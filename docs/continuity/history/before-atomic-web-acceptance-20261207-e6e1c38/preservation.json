@@ -1,0 +1,18 @@
+{
+  "base_commit": "e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9",
+  "files": {
+    "docs/continuity/CURRENT_STATE.json": {
+      "sha256": "b8f2e8f6436c65ee58fb322cf501e47fa0c126d2116ed0f3b1bd1a6abbeffa35",
+      "bytes": 13262
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "sha256": "8cd8ef5227754d4270deae1916efe7afafd99576af9241fa844d237658900e0f",
+      "bytes": 2343
+    },
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "sha256": "630e9c42e6decf45d185753dc31ace171c981965af677344f969158021b0684c",
+      "bytes": 13285
+    }
+  },
+  "reason": "Preserve pending-install instructions as history before recording completed acceptance."
+}

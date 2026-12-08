@@ -1,4 +1,5 @@
 import type { SelectedImageInfo } from "./localImageHeader";
+import {timePhotoPreparationTask, type PhotoPreparationObserver} from "./photoPreparationTiming";
 
 export type DecodedLocalImage = Readonly<{
   source: CanvasImageSource;
@@ -17,16 +18,16 @@ function checkAbort(signal?: AbortSignal) {
  * Either browser decoder may allocate source buffers internally. The caller
  * must draw into its bounded canvas and dispose this resource in a finally. */
 export async function decodeLocalImage(info: SelectedImageInfo, targetWidth: number,
-  targetHeight: number, signal?: AbortSignal): Promise<DecodedLocalImage> {
+  targetHeight: number, signal?: AbortSignal, observer?: PhotoPreparationObserver): Promise<DecodedLocalImage> {
   checkAbort(signal);
   if (typeof createImageBitmap === "function") {
     let bitmap: ImageBitmap | null = null;
     try {
       // EXIF has already been removed. Default orientation is portable; the
       // obsolete "none" option can itself reject a perfectly readable photo.
-      bitmap = await createImageBitmap(info.source, {
+      bitmap = await timePhotoPreparationTask(observer, "decode_bitmap", () => createImageBitmap(info.source, {
         resizeWidth: targetWidth, resizeHeight: targetHeight, resizeQuality: "high",
-      });
+      }));
       checkAbort(signal);
       if (bitmap.width === targetWidth && bitmap.height === targetHeight) {
         const decoded = bitmap;
@@ -42,7 +43,7 @@ export async function decodeLocalImage(info: SelectedImageInfo, targetWidth: num
     } finally { bitmap?.close(); }
   }
   checkAbort(signal);
-  return decodeWithImageElement(info, signal);
+  return timePhotoPreparationTask(observer, "decode_fallback", () => decodeWithImageElement(info, signal));
 }
 
 function decodeWithImageElement(info: SelectedImageInfo, signal?: AbortSignal): Promise<DecodedLocalImage> {

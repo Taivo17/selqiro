@@ -1,0 +1,141 @@
+{
+  "accepted_mac_report_sha256": "3d781344e17386ec21d2e294d0de174934412d2d5ddfa92f34e135c3f72aaae5",
+  "accepted_source_count": 3119,
+  "application_source_sha256": {
+    "src/entities/listing/model/listingPhotoPreparation.ts": "44c5e104d8f8c6b69436e9d9c8c40681829a8cd43d8e2470eca737196bad98a5",
+    "src/entities/listing/model/publicationFilePreparation.ts": "6f27608bddb41b53966e2d83c1d5e6d3c65e92e05209132e0e60dc539513512b",
+    "src/entities/listing/model/publicationPhotoPreparationQueue.ts": "09f68b80f750bfa13bc3eaf5c07b60305a442c740554ac020ef821408bd76e00",
+    "src/entities/service/model/servicePhotoPreparationObservation.ts": "66c625f8029a5c697e30648f39f998f567aee6b4e198d7561fa7f74b1aa4bd81",
+    "src/entities/service/model/servicePublicationSession.ts": "996a6f5e927f2eed424c2bb6caeb5f43dbe10d1d52b0f6639ce7a81fb6b83c10",
+    "src/entities/service/model/servicePublicationTiming.ts": "0ace9f44efa00842670b596afd7c86238744724c362790fea890f1551c11bfdc",
+    "src/entities/service/model/servicePublicationTimingEffects.ts": "b689d349f4c63958474fad5ce7162277928423b3b1a210a06fb841adb058e706",
+    "src/entities/service/model/servicePublicationTimingReport.ts": "3212203f5d6bbfab6d7f15b3488c8558171f188a4840c12c33b3fc3164d2f049",
+    "src/features/service-editor/components/ServiceGalleryEditor.tsx": "9140d5c4a02e9c2414636e50f9af779236f5acf31b1ef46e89500c6e4dbd13e8",
+    "src/features/service-editor/components/ServicePublicationTimingDetails.tsx": "6dcb44a3f7870b68038699b4ca0f36d111532c1ff0c41948be7400149e9c7253",
+    "src/features/service-editor/model/serviceTimingMessages.ts": "38f0dd0854eeb8540a14cf50fd38d83fb7ceb8cbe84b50e20906369ca382d380",
+    "src/shared/media/localImageDecode.ts": "34f3ac3e9a73872eaf606d64b8552be4dfe9995402cdf489d6fff1abb322dc54",
+    "src/shared/media/photoPreparationTiming.ts": "ccdbfe137af84072adfb20e8f20053143f1fa240d6c42a86bb8f4875208b3272",
+    "tests/listing-photo-preparation.test.cjs": "1bad1e4446c624265ef2ef4aed19315b33177821966c9262cccef5c641401857",
+    "tests/service-photo-preparation-timing.test.cjs": "98951eb3b5f74743481249bb9172f102d6ee0d2deb25dada1e0503bf2459378d",
+    "tests/service-photo-preparation.test.cjs": "fad197bdb5d51a4d68458c8aafe8aef4d0e237cbbc96554c0aa3660579186ddf",
+    "tests/service-photo-selection.test.cjs": "7cea01c0b1ad254612967b202f5a6eb2ecfecc646471a0603ab76754257b8bc1",
+    "tests/service-publication-client-timing.test.cjs": "7e64a1ab7286979e07ebb0eccd678a784fbd39d113c49a97de4e24dccb4d3ee1"
+  },
+  "application_validation": {
+    "build_gate": {
+      "must_match_final_source": true,
+      "proof": "proof/validation/build-result.json",
+      "required_artifacts": 27,
+      "required_routes": 22,
+      "status": "required_before_package_release"
+    },
+    "cancelled": 0,
+    "command": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "tests/service-photo-preparation-timing.test.cjs",
+      "tests/service-photo-preparation.test.cjs",
+      "tests/service-publication-client-timing.test.cjs",
+      "tests/publication-photo-preparation-queue.test.cjs",
+      "tests/listing-photo-preparation.test.cjs",
+      "tests/service-photo-selection.test.cjs",
+      "tests/service-publication-feedback.test.cjs"
+    ],
+    "failed": 0,
+    "handoff_gate": {
+      "proof": "proof/validation/handoff-result.json",
+      "status": "required_before_package_release"
+    },
+    "passed": 86,
+    "skipped": 0,
+    "source_unchanged_during_tests": true,
+    "status": "passed",
+    "test_files": [
+      "tests/service-photo-preparation-timing.test.cjs",
+      "tests/service-photo-preparation.test.cjs",
+      "tests/service-publication-client-timing.test.cjs",
+      "tests/publication-photo-preparation-queue.test.cjs",
+      "tests/listing-photo-preparation.test.cjs",
+      "tests/service-photo-selection.test.cjs",
+      "tests/service-publication-feedback.test.cjs"
+    ],
+    "test_output_sha256": "cd4d9b9acf270d5a24fdd78aa071fb9ea1f559a49e4208d55886a79afe00212a",
+    "test_source_snapshot_sha256": "6ff166872c0eb7375bd4f05ec38c34040aff408bc8b0234897cbebffab64f43c",
+    "tests": 86,
+    "todo": 0,
+    "typescript_no_emit": {
+      "incremental": false,
+      "status": "passed"
+    }
+  },
+  "base_commit": "e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9",
+  "base_tree": "5afdbdd1cc2ac498bba843f2b17bae0f2080945c",
+  "changes_to_database": false,
+  "cloud_writes": 0,
+  "first_integrated_attempt": {
+    "cause": "existing selection harness lacked document; harness also retained a swallowed assertion contradicting accepted early preparation",
+    "correction": "isolated document event lifecycle and identity-preserving counted local preparer; no weaker publication/upload assertions",
+    "failed": 2,
+    "original_evidence_retained": true,
+    "passed": 84,
+    "tests": 86
+  },
+  "format": "selqiro-service-photo-readiness-prepared-v1",
+  "framework_validation": {
+    "errors": 0,
+    "failures": 0,
+    "scope": "offline_no_sql_framework",
+    "skipped": 0,
+    "tests": 47
+  },
+  "history": "docs/continuity/history/before-service-photo-readiness-20261207-e6e1c38",
+  "installer_executed": false,
+  "job_card_avatar": {
+    "proposal": "Small circular publisher photo or company logo beside name, with neutral fallback; reuse existing public employer.logo_url without per-card profile RPC.",
+    "status": "future_proposal_only"
+  },
+  "package_name": "selqiro-teenuse-pildiettevalmistus-20261207",
+  "performance_claim": "No measured speed improvement from this change yet. Native lazy/async hints remain browser-controlled.",
+  "recorded_on": "2026-12-07 Europe/Tallinn",
+  "scope": [
+    "service_photo_preparation_observation",
+    "service_timing_report",
+    "local_service_preview_hints"
+  ],
+  "state": "prepared_source_validated_release_requires_bound_build",
+  "timing_contract": {
+    "accepted_legacy": "selqiro-service-publication-timing-v1",
+    "automatic_report_send": false,
+    "completion_means": "invocation settled; may have failed",
+    "emitted_format": "selqiro-service-publication-timing-v2",
+    "limits": {
+      "spans_per_trace": 32,
+      "traces_per_observation": 32
+    },
+    "phases": [
+      "prepare",
+      "header",
+      "decode_bitmap",
+      "decode_fallback",
+      "encode"
+    ],
+    "raw_timestamps_exported": false,
+    "readiness": [
+      "selected",
+      "ready",
+      "working",
+      "queued",
+      "failed",
+      "untracked"
+    ],
+    "recovery": "prior readiness unavailable, only newly invoked exact-recipe reconstruction observed",
+    "split_boundary": "same explicit action start as existing elapsed timer"
+  },
+  "user_work_order": [
+    "finish_service_publication",
+    "ordinary_listing_publication_timing"
+  ]
+}

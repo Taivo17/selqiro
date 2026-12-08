@@ -1,49 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 07.12.2026 Europe/Tallinn — teenuse pildi ühine lõppkinnitus kohalikult ette valmistatud; Maci/SQL-i/Productioni rakendamine ootel
+Seisukirje: 07.12.2026 Europe/Tallinn — teenuse piltide valmiduse lähtekoodipakett; paigaldamine ootab kasutaja Maci jooksu
 
 ## Praegune checkpoint
 
-Vastu võetud alus on cf2f72b. Järgmine muudatus ühendab ainult teenuse serveriteel töödeldud pildi baitide kinnituse ja valmisoleku üheks RPC-päringuks ning andmebaasitehinguks. 38 rakendustesti neljast failist, 30 kohaliku PostgreSQL-i kontrolli ja 12 SQL-kviitungi kontrolli läbisid. Pakett väljastatakse ainult värske build’i, genereeritud üleandmise ja paigaldaja tõendite kinnitamisel. Kasutaja Macis ja pilves pole uut sammu veel tehtud; ajavõit on mõõtmata.
+Teenuse piltide valmidus, v2 ajaraport ja kohalike eelvaadete lazy/async vihjed on teostatud. Lõplik sihitud kontroll läbis 86/86 testi seitsmest failist ning TypeScripti kontroll läbis. Paketi väljastamine on seotud eraldi eduka üleandmiskontrolli ja värske build’i tõendiga; koostaja keeldub puuduva või sobimatu tõendi korral. Viimane vastu võetud Production-alus jääb e6e1c38-ks. Uut Maci jooksu ega mõõdetud kiirusevõitu veel ei kinnitata.
 
 ## Lähtekood ja tõendi piir
 
-- **Tegelik lähtealus:** cf2f72ba279fab35997d5cc89e71485adc6e6efd; puu 7280474a4a1a54fea17575b6d25ba0b15e036118; 3090 vastu võetud lähtefaili. Maci raport, täpne Git-puu ja sama Ready / Production on varem kontrollitud.
-- **Ette valmistatud rakendus:** Kolm serverifaili ja kaks uut rakendustesti faili. Teenus valib atomic-v1 protsessori loomisel; vaikimisi tavakuulutuse ja hobuse tee jääb separate-v1. Töökuulutuse tee ei muutu.
-- **Andmebaas:** Üks uus record_listing_multipart_web_ready_v1 kutsub samas tehingus kahte säilivat kaitstud funktsiooni. SECURITY INVOKER; serveri teenuserolli käivitus. Vana töövormi SQL-i ei korrata. Uus hosted rakendus ja järel-lugemine on veel tegemata.
-- **Taastamine:** Täielik GET, baitide arv, räsi, sama katse/pildikoha/võtme/töö/versiooni side ja täpne kviitung säilivad. Kadunud vastus ei vali automaatselt vana teed ega uut PUT-i. Vana verified, kuid veel mitte ready seis on kaetud.
-- **Paigaldusleping:** Täielik cf2f72b lähte-, tööpuu-, indexi-, sõltuvuste- ja remote-kontroll. Algne andmebaasi metaandmete räsi on seotud muutmise tehingu eeltingimusega. Üks apply, seejärel eraldi lugemine; teadmata tulemus ei luba uut apply’d ega commit/push’i.
-- **Ajastuse piir:** Ühe eduka pildi kohta üks serveri/andmebaasi RPC-ring vähem; sekundites ajavõitu ei ole tõendatud. web_read ja web_finalize sisemine piir muutub. Võrreldakse kogukestust ja piltide kinnitamise terviketappi, kattuvaid aegu ei liideta.
-- **Varem vastu võetud mõõtmine:** Telefonis Garaaz 81,6541 s, arvutis Taivo Garaaz 62,2494 s; mõlemal kümne pildiga teenuse avaldamine õnnestus. Need on kahe üksiku katse kuvatõmmiste andmed, mitte uus mõõtmine ega sama sisendi/võrgu tõend.
-- **Tõend ja ajalugu:** docs/continuity/atomic-web-finalization-prepared-20261207.json seob uue sammu kontrollid. service-timing-accepted-20261207.json ning enne vastuvõttu säilitatud history-failid jäävad alles. Täpsed build’i ja pakendi kontrolltõendid on väljastatava paketi proof-kaustas.
+- **Aja piir:** V2 vaatlus jagab ettevalmistuse enne ja pärast algust. Juba alanud töö loetakse üheks kutseks. completedCount tähendab ka veaga lõppenud kutset; pooleli arv on count miinus completedCount. Puuduvad ajad on null, mitte 0. Taastamisel algse valiku valmidust ei tuletata; loetakse ainult tegelik uus taastamistöö. V1 range lugemine säilib.
+- **Ajalugu:** atomic-web-finalization-accepted-20261207.json säilitab tegeliku Maci/Giti/SQL-i vastuvõtu ja kolm ajakatset. Enne uut sammu vastu võetud kohalikud seisud on history/before-service-photo-readiness-20261207-e6e1c38/ all.
+- **Eelvaated:** Kohaliku pildi img saab loading=lazy ja decoding=async. Sama Blob-URL ja 4:3 pildiala säilivad; brauser otsustab edasilükkamise. Väikest uut pisipilti ei kodeerita ning mõõdetud kiirusevõitu veel ei lubata.
+- **Kasutaja tööjärjekord:** Lõpetada teenus; seejärel uurida tavakuulutuse lisamisaega. Töökaartide väikese avaldajapildi ettepanek jääb eraldi hilisemaks tööks. Käesolev samm töökuulutuste kujundust ei muuda.
+- **Kinnitatud alus:** e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9; puu 5afdbdd1cc2ac498bba843f2b17bae0f2080945c; 3119 lähtefaili. Eelmine atomic WEB paigaldus ja üks SQL-rakendus on vastu võetud.
+- **Lähtepakett:** selqiro-teenuse-pildiettevalmistus-20261207; scope service_photo_readiness; üks app-only --publish voog. 14 moodulit, täpne e6 lähtealus, täielik index/lähtepuu, sõltuvuste ja kinnitatud remote’i kontroll. Uue jooksu database_apply_count jääb 0-ks; eelmine SQL on ainult ajalooline tõend.
+- **Selle sammu piir:** Teenuse kohalik ettevalmistus, valikuline ajaraport ja kohalike eelvaadete laadimisvihjed. Avaldamise serverirajad, kvaliteet, serialiseerimine, baidid, mustand ja täpne taastamine säilivad. Uus andmebaasirakenduste arv on null.
+- **Valmiduse mõõtmine:** Valitud kohalike fotode seis jäädvustatakse enne selle nupuvajutuse capture/retry tegevust: valmis, töös, järjekorras, ebaõnnestunud, jälgimata. Tegelikud ettevalmistuse, päise, bitmap-avamise, varuavamise ja kodeerimise kutsed loetakse eraldi. Sama Blob-i mitu fotokohta võivad jagada üht tööd.
 
 ## Tegelik kohalik katse
 
-- 38/38 rakendustesti neljast failist; fail/cancelled/skipped/todo kõik 0. Uus tehingu haru, täisbaitide kontroll, täpne vastus, vana osaline seis, kadunud vastus ja tegelik serverikoost on kaetud.
-- Kohalik PostgreSQL 17.6: 30/30 kontrolli. Sünteetiline Auth/Storage ja andmed; 26 sõltuva funktsiooni tegelikud säilitatud definitsioonid ning õigused. See pole hosted täislepingu ega päris fotode pilvekatse.
-- Kaks päris PostgreSQL-i ühendust kontrollisid vana ja uue kinnitustee lukkude koostoimet mõlemas suunas. Piiratud lukutõrge pöörab uue kirjutuse tagasi. Teise sammu keeldumise järel ei püsi esimese uus kinnitus.
-- SQL-kviitungi parser: 12/12 kontrolli; puuduvad, lisatud, korduvad või valed väljad, etapp/nonce, tundmatu seis ja lepingu erinevus ei anna usaldatud tulemust.
-- Paketi sulgemine nõuab sama lähtepuu värsket Next.js build’i ja HANDOFF_CHECK=PASS tulemust; tegelikud logid, lähteräsid ja 22 marsruudi artefaktid seotakse proof/validation all. Eraldi brauseri kasutuskatset ettevalmistuses tehtuks ei loeta.
+- 86/86 lõplikku testi seitsmest failist: serialiseeritud node --conditions=react-server --test --test-concurrency=1 --test-reporter=tap. Fail/cancelled/skipped/todo kõik 0; täielik lähtekaart oli testi alguses ja lõpus sama.
+- Testid katavad valmiduse enne draft-flush’i, sooja töö korduskasutuse, nurjunud töö teadliku korduskatse, sama retsepti taastamise, tegelikud dekodeerimis-/kodeerimiskutsed, v1/v2 ranged raportid, hilinenud callback’i eraldamise ja fotovaliku/eelvaadete elutsükli. Need on kohalikud sünteetilised piirid, mitte telefoni jõudluskatse.
+- TypeScript --noEmit --incremental false läbis. Esimese integreeritud katse kaks vana fotovaliku testikeskkonna lünka parandati: document-lifecycle ja varem vastu võetud kohaliku warmup’i tõetruu stub. Algne ebaõnnestunud tõend säilib; rakenduse käitumist selle jaoks ei muudetud.
+- Uuendaja raamistik läbis 47/47 offline-kontrolli. Väljastamisel nõuab koostaja edukat handoff’i ning värsket build’i koos täpse lähtekaardi, 27 artefakti ja 22 marsruudi tõendiga; tegelikud tulemused on paketi proof/validation/ all. Maci uuendajat siin ei käivitatud.
 
 ## Production / kasutajaliides
 
-- Viimane vastu võetud versioon on cf2f72b / main / Ready / Production; kasutaja kinnitas avaldamise edu telefonis ja arvutis.
-- Uue ühise lõppkinnituse lähtekood ja kohalikud katsed ei tõenda selle rakendamist Macis ega pilves. Uut SQL-i, commit/push’i või Verceli paigaldust pole selles ettevalmistuses tehtud.
-- Pärast uut Maci raportit ja sama commit’i Ready / Production kinnitust tehakse üks kümne pildiga teenuse katse, galerii järjekorra ning järgmise vormi kontroll ja salvestatakse ajaraport.
+- Viimane kinnitatud Production on e6e1c38. Uus pakett on kasutaja Macis käivitamiseks; uus commit ja Production kinnitatakse alles selle jooksu raporti ning sama commit’i Ready / Production vaatega.
+- Kasutaja varasemad edukad telefonis/arvutis avaldamised jäävad kehtima. Üks uue versiooni tavapärane kümne pildiga teenusekatse telefonis peab andma allalaaditud v2 ajaraporti; piltide olemasolu ja järjekord kontrollitakse sama tulemusega.
 
 ## Üks järgmine töö
 
-Laadi alla selqiro-pildi-lopukinnitus-20261207.zip, paki Downloads-kaustas lahti ja käivita üks kord: python3 -I -B "$HOME/Downloads/selqiro-pildi-lopukinnitus-20261207/uuenda.py" --publish. Saada selle jooksu Finderis valitud JSON-raport ning VALMIS korral sama uue commit’i Verceli Ready / Production vaade. STOP korral saada raport; käsku ei korrata pimesi.
+Käivitada suletud paketi üks Maci käsk HOSTED_PORTAL-i järgi; saata selle jooksu JSON-raport ja sama uue commit’i Ready / Production. Seejärel üks tavapärane kümne pildiga teenuse avaldamine telefonis ning allalaaditud ajaraport. Uut ettevalmistuse valmidust hinnata enne järgmise optimeerimissammu valikut. Kui teenus on lõpetatud, võtta ette tavakuulutuse lisamisaeg; töökaartide väike avaldajapilt jääb hilisemaks eraldi ettepanekuks.
 
-**Peatumisel:** Juba lõpetatud paigaldajaid, vana SQL-i ega vastu võetud katsete seeriat ei korrata. Kasutaja failid, sisu, mustandid ja päevikud säilivad. Tundmatu andmebaasileping peatab enne uut kirjutust; teadmata apply järel on lubatud ainult sama katse eraldi lugemine. Maci tegelik haru/HEAD/tööpuu/index/lähtepuu/remote kontrollitakse iga uue kirjutuse eel.
+**Peatumisel:** Selle sammu tõrke korral säilitada sama jooksu raport, päevik, mustandid ja fotod. Eelmise atomic WEB paketi SQL-i ei korrata. Järgmine Maci kirjutus peab kontrollima main-haru, täpset e6e1c38 HEAD-i, kogu tööpuud/indexit, sõltuvusi ja kinnitatud remote’i. Tundmatu seis ei luba kirjutust ega automaatset uut jooksu.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva uue paketi ainus Maci käsk ja tagastatav tõend.
-- docs/continuity/atomic-web-finalization-prepared-20261207.json — tegelikud kohalikud kontrollid ja veel tegemata Maci/pilve piir.
-- docs/architecture/service-web-finalization-20261207.md — uus tehing, säilivad kaitsed, taastamine ja ajastuse tähendus.
-- supabase/repairs/20261207_atomic_web_finalization/README.md — uus lisav funktsioon ning kohaliku ja hosted lepingu tõendi piir.
+- docs/continuity/HOSTED_PORTAL.md — käesoleva paketi üks käsk ja tõendi piir.
+- docs/architecture/service-photo-readiness-20261207.md — valmidus, ajaraport ja eelvaadete kitsas muudatus.
+- docs/continuity/service-photo-readiness-prepared-20261207.json — sammu alus, ulatus ja kontrolliseis.
+- docs/continuity/atomic-web-finalization-accepted-20261207.json — eelneva paigalduse vastuvõtt ja ajakatsete lähtealus.
 
 ## Säilivad piirid
 
@@ -72,10 +70,10 @@ Laadi alla selqiro-pildi-lopukinnitus-20261207.zip, paki Downloads-kaustas lahti
 
 ## Keskkond
 
-- Maci viimane vastu võetud raport: /Users/taivo/selqiro, main, HEAD cf2f72ba279fab35997d5cc89e71485adc6e6efd, puhas lõppseis ning origin https://github.com/Taivo17/selqiro.git. Uus muudatus on eraldi arenduse töökaustas ja allalaaditavas paketis; Maci tegelik seis kontrollitakse käivitamisel värskelt.
+- Maci viimane kinnitatud seis: /Users/taivo/selqiro, main, HEAD e6e1c386f17c6c5202d3a2fec0a24fc26e0196f9, origin https://github.com/Taivo17/selqiro.git. Uus lähtekoodipakett kontrollib tegelikku seisu enne kirjutust. Kohalik candidate ei ole Mac ega Production.
 - Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja instance 2d088814-0900-448a-a9d1-7b05470cb1d2. Uut ühendust, kontot ega teenusepaketti ei looda.
-- Ettevalmistuses kasutatakse eraldi sünteetilisi andmeid. Kasutaja pilve, Maci, sisu ja Storage’i selles ettevalmistuses ei muudeta.
-- Viimane tegelikult õnnestunud SQL-rakendus kasutas r2 paketi fikseeritud Supabase Management API rada olemasoleva projektiga. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalooline tõend, mitte uue login/repair/apply käsk.
+- Praegune samm valmistab ette lähtekoodipakki. SQL-i, Storage’i toiminguid, sõltuvuste paigaldamist ega uut pilveühendust ei tehta. Tegelik Maci commit/push toimub ainult kasutaja käivitatud kaitstud paketiga.
+- Viimane kinnitatud SQL-rakendus on e6e1c38 paketi üks apply koos eraldi readback’iga olemasoleva projekti fikseeritud Management API rajal. SERVICE_ACCESS.json vanad CLI-kuupäevad on ajalugu, mitte uus login/repair/apply juhis.
 
 ## Ajalugu (mitte praegused käsud)
 

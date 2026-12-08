@@ -43,7 +43,8 @@ export class ServicePublicationSession {
   constructor(private readonly deps: ServicePublicationDeps) {
     this.uploadOrigin = publicationImageUploadOrigin(deps.projectOrigin, deps.storageOrigin);
     const effects = this.effects = servicePublicationTimingEffects(deps, this.timing);
-    this.photoPreparation = new PublicationPhotoPreparationQueue({...deps, digest: effects.digest});
+    this.photoPreparation = new PublicationPhotoPreparationQueue({...deps, digest: effects.digest},
+      {createTrace: this.timing.createPhotoPreparationTrace});
     this.photoCache = new ServicePublicationPhotoCache({digest: effects.digest, get photoStore() {return effects.photoStore;},
       sameJournal: j => this.sameJournal(j), check: this.check, change: patch => this.change(patch)});
   }
@@ -236,7 +237,13 @@ export class ServicePublicationSession {
     // Capture every scalar and Blob synchronously, before the cross-tab lock.
     let captured: ServicePublicationStart, editorBinding: EditableDraftBinding | undefined;
     try {
-      ({captured, editorBinding} = captureServicePublicationStart(input, onIntentCreated, photos => this.photoPreparation.capture(photos)));
+      ({captured, editorBinding} = captureServicePublicationStart(input, onIntentCreated, photos => {
+        // Same synchronous input boundary, before capture may enqueue/retry a
+        // file and before any draft persistence, lock or transport can await.
+        let observe: ReturnType<ServicePublicationTiming["capturePhotoPreparation"]>;
+        try { observe = this.timing.capturePhotoPreparation(this.photoPreparation.inspect(photos)); } catch { /* Optional evidence. */ }
+        return this.photoPreparation.capture(photos, observe);
+      }));
     } catch { this.change({message: "checkImages", cleanupReport: null}); finishTiming("refused"); return Promise.resolve(); }
     return this.run(async () => {
       if (persistDraft) await this.timing.measure("draft_store", persistDraft); this.check();
@@ -310,7 +317,8 @@ export class ServicePublicationSession {
         for (const slot of waiting) {
           const proof = j.preparation.find(p => p.clientFileId === slot.client_file_id)!;
           if (proof.originalBytes !== bytes.size || proof.originalSha256 !== hash) continue;
-          const prepared = await this.timing.measure("preparation", () => restorePublicationFile(bytes, proof, {...this.deps, digest: this.effects.digest},
+          const prepared = await this.timing.measure("preparation", () => restorePublicationFile(bytes, proof,
+            {...this.deps, digest: this.effects.digest, preparePhoto: this.effects.prepareRecoveryPhoto},
             {signal: this.abort.signal, checkContext: this.check}, hash)); this.check();
           this.timing.prepared(bytes.size, prepared.size); this.photoCache.files.set(slot.client_file_id, prepared);
         }

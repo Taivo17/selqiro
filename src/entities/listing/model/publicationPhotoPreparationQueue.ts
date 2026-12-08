@@ -1,6 +1,7 @@
 import {PRIVATE_UPLOAD} from "./privatePublicationUpload";
 import {preparePublicationFile, type PhotoPreparationContext, type PhotoPreparationDeps,
   type PreparedListingPhoto} from "./publicationFilePreparation";
+import {timePhotoPreparationTask, type PhotoPreparationTrace, type PhotoPreparationReadiness} from "../../../shared/media/photoPreparationTiming";
 
 type Entry = {
   selected: Blob; original: Blob; abort: AbortController;
@@ -8,6 +9,7 @@ type Entry = {
   result: Promise<PreparedListingPhoto>;
   resolve: (value: PreparedListingPhoto) => void; reject: (error: unknown) => void;
   finished: Promise<void>; finish: () => void;
+  trace?: PhotoPreparationTrace;
 };
 
 /** Local preparation belongs to one form/session. It has no transport or journal
@@ -19,9 +21,28 @@ export class PublicationPhotoPreparationQueue {
   private entries = new Set<Entry>();
   private working = false;
   private active: Entry | null = null;
-  constructor(private readonly deps: PhotoPreparationDeps) {}
+  constructor(private readonly deps: PhotoPreparationDeps,
+    private readonly observations?: Readonly<{createTrace: () => PhotoPreparationTrace}>) {}
 
-  capture(selected: readonly Blob[]): Blob[] {
+  /** Read synchronously before explicit capture can enqueue or retry anything.
+   * Counts describe selected slots; a shared Blob has one preparation trace. */
+  inspect(selected: readonly Blob[]): Readonly<{atStart: PhotoPreparationReadiness; traces: readonly PhotoPreparationTrace[]; limited: boolean}> {
+    const atStart = {selected: selected.length, ready: 0, working: 0, queued: 0, failed: 0, untracked: 0};
+    const traces = new Set<PhotoPreparationTrace>();
+    let limited = false;
+    for (const file of selected) {
+      const entry = this.aliases.get(file);
+      if (!entry || entry.abort.signal.aborted) atStart.untracked++;
+      else {
+        atStart[entry.state === "done" ? "ready" : entry.state]++;
+        if (entry.trace) traces.add(entry.trace);
+        else limited = true;
+      }
+    }
+    return Object.freeze({atStart: Object.freeze(atStart), traces: Object.freeze(Array.from(traces)), limited});
+  }
+
+  capture(selected: readonly Blob[], observe?: (trace: PhotoPreparationTrace | undefined) => void): Blob[] {
     const values = Array.from(selected);
     if (values.length > 10 || values.some(file => !(file instanceof Blob)
       || file.size < 1 || file.size > PRIVATE_UPLOAD.maxSourceBytes)
@@ -33,6 +54,7 @@ export class PublicationPhotoPreparationQueue {
       // An optional warm-up failure must not permanently poison a selected file.
       // The next explicit capture may try local preparation again.
       if (!entry || entry.abort.signal.aborted || entry.state === "failed") entry = this.create(file);
+      try { observe?.(entry.trace); } catch { /* Optional evidence cannot change preparation. */ }
       retained.add(entry);
       return entry.original;
     });
@@ -91,6 +113,7 @@ export class PublicationPhotoPreparationQueue {
     // A user may remove a file or leave the form before ever awaiting it.
     void result.catch(() => {});
     const entry: Entry = {selected, original, abort: new AbortController(), state: "queued", result, resolve, reject, finished, finish};
+    try { if (this.observations) entry.trace = this.observations.createTrace(); } catch { /* Optional evidence. */ }
     this.aliases.set(selected, entry); this.aliases.set(original, entry); this.entries.add(entry);
     return entry;
   }
@@ -112,7 +135,8 @@ export class PublicationPhotoPreparationQueue {
     void (async () => {
       try {
         const prepared = this.deps.preparePhoto
-          ? await this.deps.preparePhoto(entry.original, entry.abort.signal)
+          ? await timePhotoPreparationTask(entry.trace, "prepare",
+            () => this.deps.preparePhoto!(entry.original, entry.abort.signal, entry.trace))
           : {bytes: entry.original, recipe: "original-v1" as const};
         if (entry.abort.signal.aborted) throw new Error("context_changed");
         entry.state = "done"; entry.resolve(prepared);

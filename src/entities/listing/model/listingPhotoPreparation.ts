@@ -1,5 +1,6 @@
 import {readSelectedImageInfo} from "../../../shared/media/localImageHeader";
 import {decodeLocalImage} from "../../../shared/media/localImageDecode";
+import {timePhotoPreparationTask, type PhotoPreparationObserver} from "../../../shared/media/photoPreparationTiming";
 import {PRIVATE_UPLOAD} from "./privatePublicationUpload";
 import {LISTING_PHOTO_RECIPE, type PreparedListingPhoto} from "./publicationFilePreparation";
 
@@ -8,10 +9,10 @@ function checkAbort(signal?: AbortSignal) { if (signal?.aborted) throw new Error
 /** Pinned browser recipe shared by new listings and later photo additions.
  * The local original stays untouched. The server still validates every upload,
  * strips metadata and owns final WEB publication and authorization. */
-export async function prepareListingPhoto(file: Blob, signal?: AbortSignal): Promise<PreparedListingPhoto> {
+export async function prepareListingPhoto(file: Blob, signal?: AbortSignal, observer?: PhotoPreparationObserver): Promise<PreparedListingPhoto> {
   checkAbort(signal);
   if (!(file instanceof Blob) || file.size < 1 || file.size > PRIVATE_UPLOAD.maxSourceBytes) throw new Error("image_rejected");
-  const info = await readSelectedImageInfo(file, () => checkAbort(signal)); checkAbort(signal);
+  const info = await timePhotoPreparationTask(observer, "header", () => readSelectedImageInfo(file, () => checkAbort(signal))); checkAbort(signal);
   if (info.animated || info.width < 1 || info.height < 1 || info.width > LIMITS.sourceEdge || info.height > LIMITS.sourceEdge
     || info.width * info.height > LIMITS.sourcePixels) throw new Error("image_rejected");
   const original = (): PreparedListingPhoto => ({bytes: file, recipe: "original-v1"});
@@ -20,7 +21,7 @@ export async function prepareListingPhoto(file: Blob, signal?: AbortSignal): Pro
   if (Math.max(info.width, info.height) <= LIMITS.edge && file.size <= LIMITS.smallBytes) return original();
   const scale = Math.min(1, LIMITS.edge / Math.max(info.width, info.height));
   const targetWidth = Math.max(1, Math.round(info.width * scale)), targetHeight = Math.max(1, Math.round(info.height * scale));
-  const decoded = await decodeLocalImage(info, targetWidth, targetHeight, signal);
+  const decoded = await decodeLocalImage(info, targetWidth, targetHeight, signal, observer);
   const canvas = document.createElement("canvas");
   try {
     checkAbort(signal);
@@ -39,7 +40,8 @@ export async function prepareListingPhoto(file: Blob, signal?: AbortSignal): Pro
       case 8: context.transform(0, -1, 1, 0, 0, canvas.height); break;
     }
     context.drawImage(decoded.source, 0, 0, width, height);
-    const bytes = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/webp", LIMITS.quality));
+    const bytes = await timePhotoPreparationTask(observer, "encode",
+      () => new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/webp", LIMITS.quality)));
     checkAbort(signal);
     // One encode only. Unsupported encoders or an unhelpful size increase keep
     // the original; transparent PNG/WebP is never flattened onto JPEG or white.

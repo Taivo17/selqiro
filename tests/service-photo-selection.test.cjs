@@ -4,6 +4,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const {File}=require('node:buffer'),{webcrypto}=require('node:crypto');
+const {getEventListeners}=require('node:events');
 const root=path.resolve(__dirname,'..'),tick=()=>new Promise(resolve=>setImmediate(resolve));
 const U='11111111-1111-4111-8111-111111111111',I='22222222-2222-4222-8222-222222222222';
 const S='33333333-3333-4333-8333-333333333333',P='55555555-5555-4555-8555-555555555555';
@@ -14,11 +15,13 @@ const text=node=>Array.isArray(node)?node.map(text).join(''):node&&typeof node==
 
 function harness({create=false,language='et'}={}){
   const events=new Map(),storage=new Map(),instances=new Map(),doms=new Map(),cache=new Map();
-  const actorGates=[],allGates=[],requests=[],created=[],revoked=[],components=new Map();
-  let activeInstance=null,cursor=0,pending=[],dirty=true,tree,seen,serial=0,authCallback,actorReads=0,chooserOpens=0;
+  const actorGates=[],allGates=[],requests=[],prepared=[],created=[],revoked=[],components=new Map();
+  let activeInstance=null,cursor=0,pending=[],dirty=true,tree,seen,serial=0,authCallback,actorReads=0,chooserOpens=0,uploadAttempts=0;
   const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
   const window={localStorage,addEventListener(name,fn){if(!events.has(name))events.set(name,new Set());events.get(name).add(fn);},
     removeEventListener(name,fn){events.get(name)?.delete(fn);},dispatchEvent(event){for(const fn of events.get(event.type)??[])fn(event);return true;},confirm:()=>true};
+  // The create-draft lifecycle observes document visibility independently of window events.
+  const document=Object.assign(new EventTarget(),{visibilityState:'visible'});
   class PreviewURL extends URL{
     static createObjectURL(file){const url=`blob:service-test-${created.length+1}`;created.push({file,url});return url;}
     static revokeObjectURL(url){revoked.push(url);}
@@ -49,8 +52,9 @@ function harness({create=false,language='et'}={}){
       readServiceOwner:async(bound,id)=>{requests.push({action:'owner-read',actor:bound,id});return {...bindOwner(rawOwner,bound,id),location:null};},
       servicePublicationRequest:async(_actor,action)=>{requests.push({action});throw Error('No publication is requested in this selection test');},
     },
-    'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart:()=>assert.fail('Selecting a photo must not upload it')},
-    'src/entities/listing/model/listingPhotoPreparation.ts':{prepareListingPhoto:()=>assert.fail('Selecting a photo must not prepare it for upload')},
+    'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart:()=>{uploadAttempts++;assert.fail('Selecting a photo must not upload it');}},
+    // Selection may prepare locally; only an explicit publication may dispatch bytes.
+    'src/entities/listing/model/listingPhotoPreparation.ts':{prepareListingPhoto:async bytes=>{prepared.push(bytes);return{bytes,recipe:'original-v1'};}},
     'src/shared/config/v2Integration.ts':{publicationUploadOrigin:()=>undefined},
     'src/features/service-editor/model/useServicePolicy.ts':{useServicePolicy:()=>policy},
     'src/shared/location/offerLocationClient.ts':{readOfferLocationDefault:async()=>null},
@@ -76,8 +80,8 @@ function harness({create=false,language='et'}={}){
       assert.ok(name.startsWith('.'),'Unexpected dependency '+name);const resolved=path.resolve(path.dirname(file),name);
       return load(fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
     };
-    vm.runInThisContext('(function(module,exports,require,window,navigator,localStorage,process,crypto,URL,File){'+output.outputText+'\n})',{filename:file,timeout:2000})
-      (module,module.exports,requireLocal,window,{locks:{request:async(_key,_options,work)=>work({})}},localStorage,
+    vm.runInThisContext('(function(module,exports,require,window,document,navigator,localStorage,process,crypto,URL,File){'+output.outputText+'\n})',{filename:file,timeout:2000})
+      (module,module.exports,requireLocal,window,document,{locks:{request:async(_key,_options,work)=>work({})}},localStorage,
         {env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{...webcrypto,randomUUID:()=>`aaaaaaaa-aaaa-4aaa-8aaa-${String(++serial).padStart(12,'0')}`},PreviewURL,File);
     return module.exports;
   }
@@ -113,18 +117,22 @@ function harness({create=false,language='et'}={}){
     if(element.value===value&&element.files[0]===file)return false;
     element.files=[file];element.value=value;eventNode.props.onChange({currentTarget:element});return true;
   }
-  return{flush,render,requests,created,revoked,photos,input,button,select,components,identities,window,
+  return{flush,render,requests,prepared,created,revoked,photos,input,button,select,components,identities,window,document,
     get actorReads(){return actorReads;},get chooserOpens(){return chooserOpens;},get tree(){return tree;},
     title:()=>nodes().find(node=>node.props.name==='service-title'),save:()=>button(language==='et'?'Salvesta muudatused':create?'Publish':'Save changes')??button('Avalda'),
     focus(){window.dispatchEvent(new Event('focus'));},deferActor(){const gate=deferred();actorGates.push(gate);allGates.push(gate);return gate;},
     signOut(){authCallback('SIGNED_OUT',null);},
-    close(){for(const instance of instances.values()){instance.mounted=false;for(const cell of instance.cells)cell?.cleanup?.();}instances.clear();for(const gate of allGates)gate.resolve({...actor});},
+    close(){for(const instance of instances.values()){instance.mounted=false;for(const cell of instance.cells)cell?.cleanup?.();}instances.clear();for(const gate of allGates)gate.resolve({...actor});
+      assert.equal(getEventListeners(document,'visibilitychange').length,0,'draft cleanup releases its document listener');
+      assert.equal(uploadAttempts,0,'local selection and warmup never dispatch image bytes');
+      assert.ok(requests.every(request=>request.action==='owner-read'),'local selection and warmup never publish');},
   };
 }
 
 for(const create of [false,true])for(const language of ['et','en'])test(`${language} ${create?'create':'edit'}: focus before file change retains local photo and text while save waits for the same actor`,async()=>{
   const h=harness({create,language});try{
-    await h.flush();h.title().props.onChange({target:{value:'Unsaved service title'}});await h.flush();
+    await h.flush();assert.equal(getEventListeners(h.document,'visibilitychange').length,create?1:0);
+    h.title().props.onChange({target:{value:'Unsaved service title'}});await h.flush();
     const picker=h.input(),session=h.components.get('ServicePublicationActions').session,reads=h.actorReads;
     h.button(language==='et'?'Lisa fotosid':'Add photos').props.onClick();assert.equal(h.chooserOpens,1);
     const gate=h.deferActor();h.focus();await h.flush();assert.equal(h.actorReads,reads+1);assert.equal(h.save().element.disabled,true);
@@ -145,9 +153,10 @@ test('removing a local photo and choosing the exact same File again fires change
   const h=harness();try{
     await h.flush();const file=new File(['same photo'],'same.jpg',{type:'image/jpeg'}),picker=h.input();
     assert.equal(h.select(file),true);await h.flush();assert.equal(picker.element.value,'');assert.equal(h.photos().length,1);
+    assert.equal(h.prepared.length,1);assert.equal(await h.prepared[0].text(),await file.text());
     h.button('Eemalda').props.onClick();await h.flush();assert.equal(h.photos().length,0);assert.deepEqual(h.revoked,[h.created[0].url]);
     assert.equal(h.select(file),true);await h.flush();assert.equal(h.photos()[0].file,file);assert.equal(h.created.length,2);
-    assert.notEqual(h.created[0].url,h.created[1].url);assert.equal(h.revoked.includes(h.created[1].url),false);
+    assert.notEqual(h.created[0].url,h.created[1].url);assert.equal(h.revoked.includes(h.created[1].url),false);assert.equal(h.prepared.length,2);
   }finally{h.close();}assert.deepEqual(h.revoked,h.created.map(item=>item.url));
 });
 
