@@ -7,11 +7,14 @@ import { horsePublicationMessages, type HorsePublicationMessageKey } from "../mo
 import { horsePublicationReviewForm } from "../model/horsePublicationReviewForm";
 import OwnerHorseOfferEditFields from "../../horse-offer-edit/components/OwnerHorseOfferEditFields";
 import { getOfferTheme, offerButtonLayout } from "../../../shared/marketplace/offerTheme";
+import HorsePublicationTimingDetails from "./HorsePublicationTimingDetails";
+import type { HorsePublicationTimingReport } from "../../../entities/horse-offer/model/horsePublicationTimingReport";
 
 const button = "rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm font-black disabled:cursor-not-allowed disabled:opacity-40";
-export default function HorsePublicationAction({session, view, editing = false, ownerEdit = false, canSubmit, onSubmit, onReset, ready = true, localError = ""}: {
+export default function HorsePublicationAction({session, view, editing = false, ownerEdit = false, canSubmit, onSubmit, onReset, ready = true, localError = "", timing, canDownloadTiming}: {
   session: HorsePublicationSession | null; view: HorsePublicationView; editing?: boolean; ownerEdit?: boolean; canSubmit: boolean;
   onSubmit: () => void; onReset?: (key: string) => void; ready?: boolean; localError?: string;
+  timing?: HorsePublicationTimingReport | null; canDownloadTiming?: () => boolean;
 }) {
   const { t } = useV2Translation(horsePublicationMessages);
   const [files, setFiles] = useState<File[]>([]);
@@ -51,5 +54,6 @@ export default function HorsePublicationAction({session, view, editing = false, 
         onClick={() => { void session?.reset(key => { setFiles([]); onReset?.(key); }); }}>
         {t(view.phase === "closed" ? "returnForm" : editing ? "editAgain" : "newListing")}</button> : null}
     </div>
+    {!ownerEdit && !working ? <HorsePublicationTimingDetails report={timing} canDownload={canDownloadTiming} /> : null}
   </section>;
 }

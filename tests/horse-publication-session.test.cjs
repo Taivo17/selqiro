@@ -16,9 +16,10 @@ const plain=x=>JSON.parse(JSON.stringify(x));
 function realm(){
  const cache=new Map();
  function load(rel){const file=path.resolve(root,rel);assert.ok(file.startsWith(root+path.sep));if(cache.has(file))return cache.get(file).exports;
+  if(file.endsWith('.json')){const m={exports:JSON.parse(fs.readFileSync(file,'utf8'))};cache.set(file,m);return m.exports;}
   const source=fs.readFileSync(file,'utf8'),out=ts.transpileModule(source,{fileName:file,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   assert.deepEqual(out.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error),[]);
-  const m={exports:{}};cache.set(file,m);const req=name=>{assert.ok(name.startsWith('.'),'No external imports: '+name);const p=path.resolve(path.dirname(file),name);return load(fs.existsSync(p+'.ts')?p+'.ts':p+'.tsx');};
+  const m={exports:{}};cache.set(file,m);const req=name=>{assert.ok(name.startsWith('.'),'No external imports: '+name);const p=path.resolve(path.dirname(file),name);return load(fs.existsSync(p)?p:fs.existsSync(p+'.ts')?p+'.ts':p+'.tsx');};
   vm.runInThisContext('(function(module,exports,require){'+out.outputText+'\n})',{filename:file,timeout:2000})(m,m.exports,req);return m.exports;
  }return load;
 }
@@ -272,7 +273,7 @@ test('all runtime feedback exists in English and Estonian without changing retai
 
 /* Render the actual action/field components with only language/auth boundaries
  * injected. This is SSR coverage; no browser engine is installed here. */
-const React=require('react'), {renderToStaticMarkup}=require('react-dom/server');
+const {React,jsxRuntime,renderToStaticMarkup}=require('./publication-followup-v1/client-render-runtime.cjs');
 const translate=load('lib/i18n/useTranslation.ts').getCatalogTranslation;
 const renderMessage=load('src/shared/i18n/marketplaceMessages.ts').renderMarketplaceMessage;
 function renderRealm(language){
@@ -281,8 +282,9 @@ function renderRealm(language){
   if(file.endsWith('/src/shared/i18n/V2LanguageProvider.tsx'))return{useV2Translation:catalog=>({language,t:(key,params)=>translate(language,catalog,key,params)}),useV2Language:()=>({language})};
   if(file.endsWith('/src/shared/i18n/useMarketplaceTranslation.ts'))return{useMarketplaceTranslation:()=>({language,r:value=>renderMessage(language,value)})};
   if(cache.has(file))return cache.get(file).exports;
+  if(file.endsWith('.json')){const m={exports:JSON.parse(fs.readFileSync(file,'utf8'))};cache.set(file,m);return m.exports;}
   const m={exports:{}};cache.set(file,m);const out=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
-  const req=name=>{if(!name.startsWith('.')){assert.ok(['react','react/jsx-runtime','next/link'].includes(name));return require(name)}const p=path.resolve(path.dirname(file),name);return loader(fs.existsSync(p+'.ts')?p+'.ts':p+'.tsx')};
+  const req=name=>{if(!name.startsWith('.')){if(name==='react')return React;if(name==='react/jsx-runtime')return jsxRuntime;if(name==='next/link')return{__esModule:true,default:'a'};assert.fail('Unexpected UI dependency '+name)}const p=path.resolve(path.dirname(file),name);return loader(fs.existsSync(p)?p:fs.existsSync(p+'.ts')?p+'.ts':p+'.tsx')};
   vm.runInThisContext('(function(module,exports,require){'+out.outputText+'\n})',{filename:file,timeout:2000})(m,m.exports,req);return m.exports;
  };return loader;
 }

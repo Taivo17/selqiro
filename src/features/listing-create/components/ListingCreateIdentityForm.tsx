@@ -69,19 +69,24 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const [policies, setPolicies] = useState<readonly HorsePolicySnapshot[] | null>(null);
   const [horseError, setHorseError] = useState("");
   const horsePublication = useHorsePublication(entry.actor, null, publication.ownsForm(entry.actor),
-    () => publication.ownsForm(entry.actor));
+    () => publication.ownsForm(entry.actor), userId);
   const horseLocked = horsePublication.view.phase !== "editing";
   const submitHorse = () => {
     if (!horseOfferType || !policies || !horsePublication.session || !publication.canAct(entry.actor)) return;
     setHorseError("");
+    const session = horsePublication.session;
+    // Policies were accepted by the separate gate before this click. Capture
+    // the actual start here, before validating/capturing the form and draft.
+    const finishTiming = session.beginTiming("start", files);
     try {
       const content = buildHorseOfferDraftSaveInput({offerType: horseOfferType, title: title.value, description: description.value,
         basicFields: horseOfferFields, useFields: horseOfferUseFields, disclosureFields: horseOfferDisclosureFields,
         priceFields: horseOfferPriceFields, locationFields: horseOfferLocationFields});
-      void horsePublication.session.start({content, expectedRevision: null,
+      const operation = session.start({content, expectedRevision: null,
         gallery: files.map((file, index) => ({file, isPrimary: index === 0})),
         confirmations: horseOfferPublicationConfirmations, policySnapshot: policies}, entry.captureSubmission());
-    } catch { setHorseError("checkDetails"); }
+      void operation.then(() => finishTiming(), () => finishTiming()); return operation;
+    } catch { finishTiming("refused"); setHorseError("checkDetails"); }
   };
 
   return (
@@ -305,6 +310,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       </fieldset>
       {(horseMode && horseOfferType) || horseLocked ? <HorsePublicationAction
         session={horsePublication.session} view={horsePublication.view} ready={publication.contextReady}
+        timing={horsePublication.timing} canDownloadTiming={horsePublication.canDownloadTiming}
         canSubmit={horseMode && !!horseOfferType && !!policies && getHorseOfferPublicationConfirmationProgress(horseOfferType!, horseOfferPublicationConfirmations).complete}
         onSubmit={submitHorse} localError={horseError}
         onReset={requestKey => { entry.finishHorse(requestKey, horsePublication.view.phase === "published"); setHorseError(""); }} /> : null}

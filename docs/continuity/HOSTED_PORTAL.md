@@ -1,68 +1,66 @@
-# Tavakuulutuse ajaraport ja piltide kinnitamise parandused
+# Hobusekuulutuse lisamise ajaraport
 
-Pakett: **selqiro-kuulutuse-ajakulu-20261208**
+## Senine tulemus
 
-Kinnitatud lähteversioon: **e2f5c4a**.
+Tavakuulutuse paigaldus b1194b8 ja sama versiooni Ready / Production on
+saadetud raporti ning kuvatõmmise järgi kinnitatud. Kümne fotoga avaldamine
+võttis telefonis **55,18 s** ja arvutis **50,08 s**. Mõlemal olid kõik
+fotod Avalda hetkel valmis. Erinevus oli **5,10 s**. Need on üksikud
+kasutuskatsed; nende põhjal ei saa määrata kindlat kiiruse alampiiri.
 
-Uue commit'i pealkiri: **Measure listing publication and reuse verified image steps**.
+## Mida uus pakett teeb
 
-## Mis muutub?
+Hobusekuulutuse lisamise juurde tuleb **Salvestamise ajad** ning käsitsi
+allalaaditav **selqiro-hobuse-ajakulu.json**. Mõõtmine hõlmab Avalda
+vajutamisest kinnitatud tulemuseni kulunud aega, sealhulgas piltide
+ettevalmistust, saatmist, kinnitamist ja salvestatud kuulutuse lõppkontrolli.
 
-Tavakuulutuse avaldamise juurde tuleb teenusega võrreldav „Salvestamise ajad”
-ja allalaaditav **selqiro-kuulutuse-ajakulu.json**. Mõõtmine hõlmab „Avalda”
-või „Jätka” vajutamisest kinnitatud tulemuseni kulunud aega, sealhulgas
-mustandi salvestamise ja tingimuste kontrollimise ootamist. Piltide
-valmisolek vajutamise hetkel ja varem tehtud ettevalmistus on eraldi näha.
+Hobuse praegune piltide ettevalmistus toimub pärast Avalda vajutamist.
+See kajastub kogukestuses. Tingimustega nõustumine toimub olemasolevas
+vormis enne avaldamist ning jääb sellest mõõtmisest välja.
 
-Tavakuulutuse pilditee kasutab teenuse olemasolevaid kinnitamise parandusi:
-seotud andmebaasitoimingud tehakse koos ning värske kontrollitud
-salvestusvastus väldib üht korduvat loendipäringut. Piltide varasem
-ettevalmistus ja korduvate faililugemiste vähendamine olid juba ühised.
-
-Piltide sisu, pikkus ja räsi kontrollitakse endiselt tervikuna. Ka omanik,
-avaldamise ja pildi seos, tegelik salvestuse lõpetamine ning lõplik
-avaldamine vajavad kinnitust. Katkestuste taastamine ja järjestikune töö
-säilivad. Tegelik ajavõit selgub pärast paigaldamist tehtud katsest.
-
-Uuendaja kontrollib olemasolevaid andmebaasifunktsioone ja salvestuse
-metaandmete lepingut ainult lugemisega. Selle paketiga SQL-i ega sõltuvusi
-ei muudeta. Kui kinnitatud lähteversioon või vajalik leping ei vasta
-oodatule, peatub uuendaja raportiga.
+Pakett lisab ajamõõtmise. Senine salvestamine, fotode kontroll ja
+katkestusest taastamine jätkavad sama tööloogikaga. Hobuse võimalikud
+kiirendusmuudatused valime hiljem tema tegeliku raporti põhjal.
 
 ## Paigaldamine
 
 1. Laadi ZIP alla ja paki lahti kausta **Downloads / Allalaadimised**.
-2. Kontrolli, et lahtipakitud kaust on **selqiro-kuulutuse-ajakulu-20261208**
-   ja selle sees on fail **uuenda.py**.
-3. Käivita Terminalis järgmine üks käsk:
+2. Ava lahtipakitud kaust **selqiro-hobuse-ajakulu-20261208** ning veendu,
+   et selle sees on fail **uuenda.py**.
+3. Käivita Terminalis üks käsk:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-kuulutuse-ajakulu-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-hobuse-ajakulu-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib lähtepuud ja ühilduvust, rakendab failid, käivitab
-sihitud testid, üleandmise kontrolli ning värske build'i ja teeb kontrollitud
-commit/push'i. Lõpus näitab „SAADA SEE FAIL” täpset JSON-raportit ning
-valib selle Finderis. Saada see raport ja sama uue commit'i Vercel
-**Ready / Production** kuvatõmmis.
+Uuendaja kontrollib kinnitatud lähteversiooni ja kogu lähtepuud, paigaldab
+muudetud failid, käivitab sihitud testid, üleandmise kontrolli ning värske
+build'i ja teeb kontrollitud commit/push'i. Andmebaasi selle paketi jaoks
+ei muudeta. Lõpus näitab **SAADA SEE FAIL** paigalduse JSON-raportit ja
+valib selle Finderis.
 
-Kui näed **STOP** või ebaselget tulemust, saada selle jooksu raport ja
-Terminali lõpp. Sama käsku pole vaja pimesi korrata; olemasolev päevik
-säilitab tehtud tegevused ja kontrollitava seisu.
+Saada paigalduse raport ja sama uue commit'i Vercel **Ready / Production**
+kuvatõmmis. Kui tuleb STOP või ebaselge tulemus, saada jooksu raport ning
+Terminali lõpp; säilita sama jooksu failid.
 
-## Esimene ajavõrdlus
+## Hobuse lisamise mõõtmine
 
-Pärast uue versiooni Ready / Production kinnitust ava leht uuesti ning
-lisa üks **tavakuulutus** samade kümne fotoga telefonis ja üks arvutis.
-Ühtlaseks võrdluseks lase fotode ettevalmistusel enne „Avalda” vajutamist
-lõppeda. Raport näitab, mitu fotot sellel hetkel tegelikult valmis oli.
+Pärast uue versiooni Ready / Production kinnitust ava leht uuesti.
 
-Mõlema katse järel ava „Salvestamise ajad” ja vali „Laadi ajaraport alla”.
-Saada mõlemad JSON-failid koos märkega **telefon** või **arvuti**. Laadi
-raport alla enne järgmise kuulutuse alustamist või lehe taaslaadimist.
-Raportis ei ole kontoandmeid, kuulutuse teksti, pildisisu ega linke.
+1. Lisa hobusekuulutus samade **10 fotoga**, mida kasutasid tavakuulutuse
+   katses, ning täida hobusevormi nõutud väljad.
+2. Vajuta Avalda ja oota kinnitatud tulemust.
+3. Ava **Salvestamise ajad** ja vali **Laadi ajaraport alla**.
+4. Tee sama katse teises seadmes. Saada mõlemad JSON-failid koos märkega
+   **telefon** või **arvuti**. Kui kasutad erinevaid fotosid või pildikogust,
+   lisa see märkus võrdluse juurde.
 
-Võrdleme kogukestust, piltide valmisolekut, failimahtusid, saatmist ja
-kinnitamist. Etappide ajad kattuvad ning neid ei liideta kogukestuseks.
-Verceli „Ready 26s” näitab koodi paigaldamise kestust, mitte kasutaja
-kuulutuse avaldamisaega.
+Laadi kumbki raport alla enne järgmise kuulutuse alustamist või lehe
+taaslaadimist. Raportis on kestused, loendurid ja baitide mahud; kontoandmeid,
+kuulutuse teksti, pilte ega linke seal ei ole ning raportit ei saadeta
+automaatselt.
+
+Võrdleme eraldi kohalikku ettevalmistust, saatmist, kinnitamist ja lõppkontrolli.
+Etappide ajad kattuvad ning neid ei liideta kogukestuseks. Verceli Ready aeg
+kirjeldab koodi paigaldamist, mitte hobusekuulutuse lisamise kestust.

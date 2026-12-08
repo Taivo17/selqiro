@@ -1,3 +1,38 @@
+<!-- SELQIRO_HORSE_TIMING_PREPARED_20261208 -->
+## 08.12.2026 — tavakuulutuse tulemus vastu võetud; hobusekuulutuse ajad
+
+b1194b8 tegelik Maci paigaldus, 216 sihitud testi, värske build, üleandmine,
+commit/push ja sama commit'i Ready / Production on vastu võetud. Kontrolliti
+kogu 3206 failiga lähtepuud. Paigaldus tegi kaks ainult lugemisega
+ühilduvuskontrolli ja null SQL-rakendust. Varasemat uuendajat ei korratud.
+
+Kasutaja täpsustas: selqiro-kuulutuse-ajakulu.json on telefonist ning uued
+kuvatõmmised arvuti tavakuulutusest. Telefonis kinnitati kümne fotoga
+tavakuulutus 55,1799 sekundiga, arvutis 50,0839 sekundiga. Kõik kümme fotot
+olid mõlemal Avalda hetkel valmis. Vahe on 5,096 sekundit; üks katse seadme
+kohta ei tõenda kindlat ajavõitu ega jõudluse alampiiri. Ajad kattuvad.
+
+Kasutaja järgmine soov on mõõta ka hobusekuulutuse lisamist. Uus pakett
+lisab hobuse loomisele mälus hoitava, käsitsi allalaaditava ajaraporti.
+Mõõtmine hõlmab tegelikku avaldamisnupu vajutust, olemasolevat kohalikku
+piltide ettevalmistust, taastamispäevikut, saatmist, kinnitamist, avaldamist
+ning nõutavat salvestatud kuulutuse ja pildijärjestuse tagasilugemist.
+Hobuse senine tingimustega nõustumine toimub enne avaldamisnupu lubamist;
+seda aega ei esitata klõpsujärgse avaldamise osana.
+
+Hobuse ettevalmistus käivitub senisel teel pärast vajutust. Varajast
+ettevalmistust, uut paralleelsust ega teenuse serveri optimeerimisvalikuid
+selle mõõtmise käigus juurde ei lisata. SQL, sõltuvused, kinnitused,
+katkestusest taastamine ja fotode kontrollid säilivad. Kasutaja tingimus
+on endiselt töökindluse säilitamine. Hobuse tegelik ajaraport on ootel.
+
+Praegune juhis: docs/continuity/HOSTED_PORTAL.md. Täpne ulatus:
+docs/architecture/horse-publication-timing-20261208.md. Töökaartide
+avaldajapildid on heaks kiidetud; teenuse ja tavakuulutuse väike avaldajapilt
+jääb hilisemaks kaalumiseks. Kõik varasemad otsused säilivad allpool.
+
+---
+
 <!-- SELQIRO_LISTING_TIMING_PREPARED_20261208 -->
 ## 08.12.2026 — teenuse tulemus vastu võetud; tavakuulutuse ajad ja pilditee
 

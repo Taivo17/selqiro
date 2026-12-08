@@ -214,10 +214,10 @@ export function createHorsePublicationRequestHandler(config: PublicationRuntimeC
         }, { signal: request.signal, responseBytes: 65536,
           readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503] });
       if (image) {
-        const auth = await rpc("get_my_horse_publication_image_binding_v1", {
+        const auth = await timePublicationStage(timing.record, "owner_rpc", () => rpc("get_my_horse_publication_image_binding_v1", {
           p_expected_user_id: image.expectedUserId, p_expected_identity_id: image.expectedIdentityId,
           p_attempt_id: image.attemptId, p_slot_id: image.slotId, p_client_file_id: image.requestKey,
-        });
+        }));
         if (auth.status !== 200) return reply(safeDatabaseError(auth.json) ?? { error: "outcome_unknown" }, 409);
         const b = uploadRecord(auth.json, ["schema_version", "content_type", "actor_user_id", "identity_id",
           "attempt_id", "slot_id", "client_file_id", "expected_bytes", "expected_sha256"]);
@@ -229,14 +229,17 @@ export function createHorsePublicationRequestHandler(config: PublicationRuntimeC
         return reply(await images[action === "image-prepare" ? "prepare" : "verify"](token, image, request.signal, timing.record));
       }
       if (!bound) throw new Error("input");
-      const callBound = () => timePublicationStage(timing.record, "owner_rpc", () => rpc(bound.name, bound.args));
+      const stage = action === "prepare" ? "prepare_rpc" : action === "status" ? "status_rpc"
+        : action === "publish" ? "publish_rpc" : "owner_rpc";
+      const callBound = () => timePublicationStage(timing.record, stage, () => rpc(bound.name, bound.args));
       let call = await callBound();
       if (action === "prepare" && call.status !== 200 && completeUploads && isPublicationCapacityError(call.json)
         && call.json.message === "publication_retained_bytes_limit") {
         // This known allocator exception rolls back before creating the attempt.
         // Confirmed upload cleanup permits one retry of these same arguments.
-        if (await completeUploads(token, { expectedUserId: String(input.expectedUserId),
-          expectedIdentityId: String(input.expectedIdentityId) }, request.signal) > 0) call = await callBound();
+        if (await timePublicationStage(timing.record, "capacity_cleanup", () => completeUploads(token, {
+          expectedUserId: String(input.expectedUserId), expectedIdentityId: String(input.expectedIdentityId),
+        }, request.signal)) > 0) call = await callBound();
       }
       if (call.status !== 200) {
         const error = safeDatabaseError(call.json);

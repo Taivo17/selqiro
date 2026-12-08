@@ -1,0 +1,26 @@
+{
+  "accepted_previous_release": "docs/continuity/listing-timing-accepted-20261208.json",
+  "base_commit": "b1194b8ff83aa495e7cc000721924a7aaf5b63f3",
+  "base_files": 3206,
+  "base_tree": "7d2c7b5fd841de38631f3279e180cdb97ff23526",
+  "dependency_changes": 0,
+  "format": "selqiro-horse-timing-prepared-20261208-v1",
+  "horse_photo_pipeline": "unchanged; no warm-up, concurrency or optimization-mode change",
+  "new_network_requests": 0,
+  "package_name": "selqiro-hobuse-ajakulu-20261208",
+  "production_status": "pending actual Mac run, matching Ready/Production and horse timing",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "report": {
+    "automatic_upload": false,
+    "begins_at": "explicit publication action before create capture",
+    "download": "selqiro-hobuse-ajakulu.json",
+    "durable_storage": false,
+    "format": "selqiro-horse-publication-timing-v1",
+    "policy_acceptance": "existing pre-click gate, outside total",
+    "success_requires": "existing receipt plus matching or later owner readback",
+    "time_unit": "milliseconds"
+  },
+  "scope": "horse_publication_timing",
+  "sql_operations": 0,
+  "validation": "Exact final source tests, handoff and build are required and bound in package proof."
+}

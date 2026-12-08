@@ -19,6 +19,7 @@ function realm(overrides={}) {
   if(relative==='src/shared/i18n/useMarketplaceTranslation.ts')return {useMarketplaceTranslation:()=>({language,r:value=>load('src/shared/i18n/marketplaceMessages.ts').renderMarketplaceMessage(language,value)})};
   if(relative==='src/shared/supabase/browserClient.ts')throw Error('Unexpected live transport');
   if(cache.has(file))return cache.get(file).exports;
+  if(file.endsWith('.json')){const module={exports:JSON.parse(fs.readFileSync(file,'utf8'))};cache.set(file,module);return module.exports;}
   const module={exports:{}};cache.set(file,module);
   const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   assert.equal(output.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
@@ -27,7 +28,7 @@ function realm(overrides={}) {
    if(name==='react/jsx-runtime')return {jsx:(type,props,key)=>({type,props:props||{},key}),jsxs:(type,props,key)=>({type,props:props||{},key}),Fragment:'fragment'};
    if(name==='next/link')return {__esModule:true,default:props=>({type:'a',props})};
    assert.ok(name.startsWith('.'),'Unexpected dependency '+name);
-   const resolved=path.resolve(path.dirname(file),name);return load(fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
+   const resolved=path.resolve(path.dirname(file),name);return load(fs.existsSync(resolved)?resolved:fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
   };
   vm.runInNewContext(output.outputText,{module,exports:module.exports,require:requireLocal,Date,Intl,Number,String,Object,Array,Set,Map,JSON,BigInt,Promise,Error,URL,Blob,AbortController,Uint8Array,TextEncoder},{filename:file,timeout:2000});
   return module.exports;
@@ -108,9 +109,15 @@ test('a saved factual confirmation never accepts changed policy documents',()=>{
 function editor({saved=true,accepted=true,dirty=true,status='paused',active=true}={}) {
  const s=snapshot({status,saved_confirmation:saved?evidence():null}),base=prepareForm(s.detail),form=plain(base);
  if(dirty)form.title='Updated title';const calls=[];
- const states=[base,form,[],confirmation.createHorseOfferPublicationConfirmationState(),accepted?policies().map(p=>({documentId:p.policyDocumentId,version:p.policyVersion,contentHash:p.contentHash,accepted:true})):null,'',s];
+ // Include the current editor's independent category pending/reload cells so
+ // the owner snapshot still occupies its actual useState position.
+ const states=[base,form,[],confirmation.createHorseOfferPublicationConfirmationState(),accepted?policies().map(p=>({documentId:p.policyDocumentId,version:p.policyVersion,contentHash:p.contentHash,accepted:true})):null,'',false,0,s];
  let cursor=0;const Action=()=>null;
  const l=realm({react:{useState:()=>[states[cursor++],()=>{}],useEffect:()=>{},useRef:v=>({current:v})},
+  // Category reads/writes are outside the saved-confirmation contract.
+  'src/features/horse-offer-edit/model/useHorseStoreCategories.ts':{useHorseStoreCategories:()=>({loading:false,loaded:true,error:null,
+   categories:[],selectedCategoryIds:[],savedCategoryIds:[],dirty:false,saving:false,reviewRequired:false,missingCategoryCount:0,
+   disabled:true,canSave:false,refresh:async()=>{},saveSelection:async()=>{assert.fail('Unrelated category write');}})},
   'src/features/horse-offer-edit/model/useHorseOwnerContext.ts':{useHorseOwnerContext:()=>({actor,active,ready:active,snapshot:s,canAct:()=>active,reload(){},adopt(){}})},
   'src/features/horse-publication/model/useHorsePublication.ts':{useHorsePublication:()=>({view:{phase:'editing'},session:{start:input=>calls.push(plain(input))}})},
   'src/features/horse-offer-edit/components/OwnerHorseOfferEditFields.tsx':{__esModule:true,default:()=>null},

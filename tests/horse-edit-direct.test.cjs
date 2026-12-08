@@ -64,6 +64,11 @@ function harness({completed=false,staleInitialRead=false,failedRead=false}={}){
  };
  const Fields=()=>null,Gallery=()=>null,Gate=()=>null,Action=()=>null;
  const overrides={
+  // Store category reads are independent of publication/edit handoff. Keep
+  // their import boundary inert in this synthetic owner-editor lifecycle.
+  'src/features/horse-offer-edit/model/useHorseStoreCategories.ts':{useHorseStoreCategories:()=>({loading:false,loaded:true,error:null,
+   categories:[],selectedCategoryIds:[],savedCategoryIds:[],dirty:false,saving:false,reviewRequired:false,missingCategoryCount:0,
+   disabled:true,canSave:false,refresh:async()=>{},saveSelection:async()=>{assert.fail('Unrelated category write');}})},
   'src/features/horse-offer-edit/model/useHorseOwnerContext.ts':{useHorseOwnerContext:()=>context},
   'src/entities/horse-offer/api/horsePublicationClient.ts':{horsePublicationRequest:request},
   'src/entities/listing/api/publicationJourneyClient.ts':{putPublicationPart(){assert.fail('No new photo in this fixture');}},
@@ -80,6 +85,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false}={}){
   if(Object.hasOwn(overrides,relative))return overrides[relative];
   if(relative==='src/shared/i18n/V2LanguageProvider.tsx')return {useV2Translation:catalog=>({language:'et',t:key=>catalog.et[key]})};
   if(cache.has(file))return cache.get(file).exports;
+  if(file.endsWith('.json')){const module={exports:JSON.parse(fs.readFileSync(file,'utf8'))};cache.set(file,module);return module.exports;}
   const module={exports:{}};cache.set(file,module);
   const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}});
   assert.equal(output.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
@@ -88,7 +94,7 @@ function harness({completed=false,staleInitialRead=false,failedRead=false}={}){
    if(name==='react/jsx-runtime')return {jsx:(type,props,key)=>({type,props:props||{},key}),jsxs:(type,props,key)=>({type,props:props||{},key}),Fragment:'fragment'};
    if(name==='next/link')return {__esModule:true,default:props=>({type:'a',props})};
    assert.ok(name.startsWith('.'),'Unexpected dependency '+name);const resolved=path.resolve(path.dirname(file),name);
-   return load(fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
+   return load(fs.existsSync(resolved)?resolved:fs.existsSync(resolved+'.ts')?resolved+'.ts':resolved+'.tsx');
   };
   vm.runInThisContext('(function(module,exports,require,window,navigator,localStorage,process,crypto){'+output.outputText+'\n})',{filename:file,timeout:2000})
    (module,module.exports,requireLocal,window,navigator,localStorage,{env:{NEXT_PUBLIC_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co'}},{randomUUID:uuid});

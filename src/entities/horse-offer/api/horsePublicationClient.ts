@@ -3,6 +3,8 @@ import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 import { privateUploadHttp } from "../../listing/api/privateUploadHttp";
 import type { PublicationActor } from "../../listing/model/publicationJourney";
 import { measurePhotoTask, type PhotoPerformanceStage } from "../../listing/model/photoPerformance";
+import { observeHorsePublicationServerTiming, timeHorsePublicationTask,
+  type HorsePublicationTimingObserver } from "../model/horsePublicationTiming";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read",
   "owner-activity", "owner-set-status", "owner-renew"]);
@@ -11,14 +13,27 @@ const stages: Record<string, PhotoPerformanceStage> = {prepare: "prepare", statu
 
 /** Horse UUIDs never enter the ordinary listing transport. Authentication is
  * checked again for every step; transport failure never implies rollback. */
-export async function horsePublicationRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal) {
+export async function horsePublicationRequest(actor: PublicationActor, action: string, body: object, signal: AbortSignal,
+  timing?: HorsePublicationTimingObserver) {
   if (!actions.has(action) || !v2IntegrationEnabled() || signal.aborted) throw new Error("context_changed");
-  const {data, error} = await supabaseBrowserClient.auth.getSession();
+  const {data, error} = await timeHorsePublicationTask(timing, "auth", () => supabaseBrowserClient.auth.getSession());
   if (signal.aborted || error || data.session?.user.id !== actor.userId) throw new Error("context_changed");
-  const work = () => privateUploadHttp(fetch, window.location.origin + "/api/v2/horse-publication/" + action, {
+  let observed = false, acceptingTiming = true;
+  const observedFetch = async (url: string, init: RequestInit) => {
+    const response = await fetch(url, init);
+    if (acceptingTiming && !observed) {
+      observed = true;
+      try {observeHorsePublicationServerTiming(timing, response.headers.get("Server-Timing"));}
+      catch {observeHorsePublicationServerTiming(timing, null);}
+    }
+    return response;
+  };
+  const work = () => privateUploadHttp(timing ? observedFetch : fetch, window.location.origin + "/api/v2/horse-publication/" + action, {
     method: "POST", headers: {authorization: "Bearer " + data.session!.access_token, "content-type": "application/json"}, body: JSON.stringify(body),
   }, {signal, timeoutMs: 120000, responseBytes: 65536, readErrorStatuses: [400, 403, 409, 422, 429, 503]});
-  const result = await (stages[action] ? measurePhotoTask(stages[action], work) : work());
+  let result;
+  try {result = await (stages[action] ? measurePhotoTask(stages[action], work) : work());}
+  finally {acceptingTiming = false; if (!observed) observeHorsePublicationServerTiming(timing, null);}
   if (result.status === 200) return result.json;
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
   if (failure?.error === "policy_changed") throw new Error("policies_changed");

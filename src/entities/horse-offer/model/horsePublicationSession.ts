@@ -10,6 +10,9 @@ import { bindHorseOwnerSnapshot, bindHorsePrepare, bindHorsePublicationResult, t
   type HorsePrepareCommand, type HorsePublicationResult, type HorseGalleryIntent, type HorseConfirmationSelection } from "./publication";
 import { buildHorseOfferDraftSaveInput } from "../../../features/listing-create/model/horseOfferDraftSave";
 import { prepareOwnerHorseDraftForm } from "../../../features/horse-offer-edit/model/ownerHorseDraftForm";
+import { HorsePublicationTiming, type HorsePublicationTimingObserver } from "./horsePublicationTiming";
+import type { HorsePublicationTimingOutcome } from "./horsePublicationTimingReport";
+import { horsePublicationTimingEffects, horsePublicationTimingOutcome } from "./horsePublicationTimingEffects";
 
 export type HorseSelectedImage = Readonly<{imageId: string; isPrimary: boolean} | {file: Blob; isPrimary: boolean}>;
 export type HorsePublicationStart = Readonly<{
@@ -29,10 +32,12 @@ export type HorsePublicationDeps = {
   actor: PublicationActor; offerId: string | null; projectOrigin: string; storageOrigin?: string;
   readJournal: () => HorsePublicationJournal | null; writeJournal: (journal: HorsePublicationJournal) => void;
   clearJournal: () => void; withLock: <T>(work: () => Promise<T>) => Promise<T>;
-  request: (action: string, body: object, signal: AbortSignal) => Promise<unknown>;
+  request: (action: string, body: object, signal: AbortSignal, timing?: HorsePublicationTimingObserver) => Promise<unknown>;
   putPart: (url: string, headers: Record<string, string>, bytes: Blob, signal: AbortSignal) => Promise<void>;
   uuid: () => string; digest: (bytes: Blob) => Promise<string>; preparePhoto?: PrepareListingPhoto;
   canAct: () => boolean;
+  timingClock?: () => number;
+  canObserveTiming?: () => boolean;
 };
 const initial = (): HorsePublicationView => ({phase: "editing", message: "", result: null, confirmed: null, currentImage: null, intent: null});
 const normalized = (value: unknown) => typeof value === "string" ? value.trim() || null : value;
@@ -75,13 +80,42 @@ export class HorsePublicationSession {
   private files = new Map<string, Blob>();
   private terminal: string | null = null;
   private readonly uploadOrigin: string;
+  private readonly timing: HorsePublicationTiming;
+  private readonly effects: ReturnType<typeof horsePublicationTimingEffects>;
+  private timingRequestKey: string | null = null;
   private view: HorsePublicationView = initial();
   constructor(private readonly deps: HorsePublicationDeps) {
     this.uploadOrigin = publicationImageUploadOrigin(deps.projectOrigin, deps.storageOrigin);
+    this.timing = new HorsePublicationTiming(deps.timingClock);
+    this.effects = horsePublicationTimingEffects(deps, this.timing);
   }
   getSnapshot = () => this.view;
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
-  invalidate() { this.abort.abort(); this.files.clear(); this.listeners.clear(); }
+  getTimingSnapshot = () => this.timing.getSnapshot();
+  subscribeTiming = (listener: () => void) => this.timing.subscribe(listener);
+  /** The create action calls this before content/submission capture. Direct
+   * session callers use the same fallback boundary. Existing segments retain
+   * their first owner, so nested start/resume cannot replace or finish them. */
+  beginTiming(action: "start" | "resume", selected: readonly Blob[] = []): (outcome?: HorsePublicationTimingOutcome) => void {
+    if (this.operation || this.abort.signal.aborted || this.timing.isActive()) return () => {};
+    try {if (this.deps.canObserveTiming && !this.deps.canObserveTiming()) return () => {};} catch {return () => {};}
+    let finish: (outcome: HorsePublicationTimingOutcome) => void = () => {};
+    try {
+      finish = this.timing.begin(action); this.timingRequestKey = null;
+      if (action === "start") this.timing.capturePhotoPreparation({atStart: {
+        selected: selected.length, ready: 0, working: 0, queued: 0, failed: 0, untracked: selected.length,
+      }, traces: [], limited: false});
+    } catch { /* Optional evidence cannot control capture or publication. */ }
+    return outcome => {try {
+      if (this.deps.canObserveTiming && !this.deps.canObserveTiming()) {this.clearTiming(); return;}
+      finish(outcome ?? horsePublicationTimingOutcome(this.view, () => !this.abort.signal.aborted && this.deps.canAct()));}
+      catch { /* Preserve the original outcome. */ }};
+  }
+  private finishTimingOperation(operation: Promise<void>, finish: () => void) {
+    void operation.then(finish, finish); return operation;
+  }
+  private clearTiming() {this.timing.clear(); this.timingRequestKey = null;}
+  invalidate() { this.abort.abort(); this.timing.invalidate(); this.files.clear(); this.listeners.clear(); }
   private change(patch: Partial<HorsePublicationView>) {
     this.view = Object.freeze({...this.view, ...patch}); for (const fn of this.listeners) fn();
   }
@@ -97,6 +131,7 @@ export class HorsePublicationSession {
     const images = command.gallery.filter(image => "clientFileId" in image);
     if (preparation.length !== images.length || images.some(image => !("clientFileId" in image)
       || !preparation.some(p => preparationMatchesUpload(p, image.clientFileId, image.byteLength, image.sha256)))) throw new Error("journal_missing");
+    if (this.timingRequestKey && this.timingRequestKey !== j.requestKey) this.clearTiming();
     return {...j, command, preparation};
   }
   private hasJournal() { try { return this.deps.readJournal() !== null; } catch { return true; } }
@@ -104,14 +139,15 @@ export class HorsePublicationSession {
     expectedIdentityId: this.deps.actor.identityId, requestKey: j.requestKey, attemptId: j.attemptId}; }
   private async readResult(value: unknown, j: HorsePublicationJournal) {
     this.check();
+    if (this.timing.isActive() && !this.timingRequestKey) this.timingRequestKey = j.requestKey;
     const result = bindHorsePublicationResult(value, j.command, j.attemptId);
     if (result.attempt_id && !j.attemptId) {
       const latest = this.journal(); if (latest.requestKey !== j.requestKey) throw new Error("context_changed");
-      this.deps.writeJournal({...latest, attemptId: result.attempt_id});
+      this.effects.writeJournal({...latest, attemptId: result.attempt_id});
     }
     this.change({result, intent: j.command});
     if (result.state === "published") {
-      const data = await this.deps.request("owner-read", {expectedUserId: this.deps.actor.userId,
+      const data = await this.effects.request("owner-read", {expectedUserId: this.deps.actor.userId,
         expectedIdentityId: this.deps.actor.identityId, offerId: result.horse_offer_id}, this.abort.signal);
       this.check();
       const confirmed = bindHorseOwnerSnapshot(data, this.deps.actor, result.horse_offer_id!);
@@ -153,16 +189,20 @@ export class HorsePublicationSession {
       // Another tab may retire the same completed edit while its verified
       // snapshot is still being adopted here. Keep the handoff observable.
       if (this.deps.offerId && this.view.phase === "published" && this.view.confirmed) return Promise.resolve();
-      this.change(initial()); return Promise.resolve();
+      this.clearTiming(); this.change(initial()); return Promise.resolve();
     }
     return this.run(async () => {
       const j = this.journal();
-      const result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
+      const result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
       if (["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"});
     });
   };
   start(input: HorsePublicationStart, onIntentCreated?: (key: string) => void): Promise<void> {
     if (this.operation) return this.operation;
+    let selected: Blob[] = [];
+    try {selected = input.gallery.filter(image => "file" in image).map(image => (image as {file: Blob}).file);}
+    catch { /* The established capture boundary below owns invalid input. */ }
+    const finishTiming = this.beginTiming("start", selected);
     // Capture every scalar and Blob synchronously, before the cross-tab lock.
     let captured: HorsePublicationStart;
     try {
@@ -173,18 +213,19 @@ export class HorsePublicationSession {
       })};
       if (captured.gallery.length > 10 || captured.gallery.reduce((n, image) => n + ("file" in image ? image.file.size : 0), 0) > 100 * 1024 * 1024)
         throw new Error("images_invalid");
-    } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
-    return this.run(async () => {
+    } catch { this.change({message: "checkImages"}); finishTiming("refused"); return Promise.resolve(); }
+    return this.finishTimingOperation(this.run(async () => {
       if (this.hasJournal()) {
-        const j = this.journal(), result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
+        const j = this.journal(), result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
         if (["prepared", "not_found"].includes(result.state)) this.change({phase: "resume", message: "resume"}); return;
       }
       const requestKey = this.deps.uuid(), preparation: PublicationFilePreparation[] = [], gallery: HorseGalleryIntent[] = [];
       for (const image of captured.gallery) {
         if ("imageId" in image) { gallery.push(image); continue; }
         this.change({message: "preparingPhotos"});
-        const prepared = await preparePublicationFile(image.file, this.deps.uuid(), this.deps, {signal: this.abort.signal, checkContext: this.check});
-        this.check(); preparation.push(prepared.preparation); this.files.set(prepared.preparation.clientFileId, prepared.bytes);
+        const prepared = await this.timing.measure("preparation", () => preparePublicationFile(image.file, this.deps.uuid(),
+          {...this.deps, digest: this.effects.digest, preparePhoto: this.effects.preparePhoto}, {signal: this.abort.signal, checkContext: this.check}));
+        this.check(); this.timing.prepared(image.file.size, prepared.bytes.size); preparation.push(prepared.preparation); this.files.set(prepared.preparation.clientFileId, prepared.bytes);
         gallery.push({clientFileId: prepared.preparation.clientFileId, byteLength: prepared.preparation.uploadBytes,
           sha256: prepared.preparation.uploadSha256, isPrimary: image.isPrimary});
       }
@@ -192,14 +233,15 @@ export class HorsePublicationSession {
         requestKey, offerId: this.deps.offerId, expectedRevision: captured.expectedRevision,
         content: captured.content, gallery, confirmations: captured.confirmations, policySnapshot: captured.policySnapshot}, this.deps.actor, this.deps.offerId);
       const j: HorsePublicationJournal = {version: 1, requestKey, dispatched: [], command, attemptId: null, preparation};
-      this.deps.writeJournal(j); // Exact content/policies and byte proofs BEFORE any server mutation.
+      this.effects.writeJournal(j); this.timingRequestKey = j.requestKey; // Exact content/policies and byte proofs BEFORE any server mutation.
       this.change({intent: j.command});
       onIntentCreated?.(requestKey); this.check();
-      const result = await this.readResult(await this.deps.request("prepare", command, this.abort.signal), j);
+      const result = await this.readResult(await this.effects.request("prepare", command, this.abort.signal), j);
       if (result.state === "prepared") await this.complete(this.journal(), result);
-    }, true);
+    }, true), () => finishTiming());
   }
   resume = (selected: readonly Blob[] = []): Promise<void> => {
+    const finishTiming = this.beginTiming("resume");
     let captured: Blob[];
     try {
       captured = Array.from(selected, file => {
@@ -207,29 +249,31 @@ export class HorsePublicationSession {
         return file.slice(0, file.size, file.type);
       });
       if (captured.length > 10) throw new Error("images_invalid");
-    } catch { this.change({message: "checkImages"}); return Promise.resolve(); }
-    return this.run(async () => {
+    } catch { this.change({message: "checkImages"}); finishTiming("refused"); return Promise.resolve(); }
+    return this.finishTimingOperation(this.run(async () => {
       let j = this.journal();
-      let result = await this.readResult(await this.deps.request("status", this.scope(j), this.abort.signal), j);
+      let result = await this.readResult(await this.effects.request("status", this.scope(j), this.abort.signal), j);
       if (result.state === "not_found") {
         // Same immutable request; cancelled intents have durable tombstones and
         // cannot be resurrected by this explicit reconciliation path.
-        result = await this.readResult(await this.deps.request("prepare", j.command, this.abort.signal), j);
+        result = await this.readResult(await this.effects.request("prepare", j.command, this.abort.signal), j);
       }
       if (result.state !== "prepared") return;
       j = this.journal();
       const waiting = result.slots.filter(slot => !j.dispatched.includes(slot.slot_id));
       for (const bytes of waiting.length ? captured : []) {
-        const hash = await this.deps.digest(bytes); this.check();
+        const hash = await this.effects.digest(bytes); this.check();
         for (const slot of waiting) {
           const proof = j.preparation.find(p => p.clientFileId === slot.client_file_id)!;
           if (proof.originalBytes !== bytes.size || proof.originalSha256 !== hash) continue;
-          this.files.set(slot.client_file_id, await restorePublicationFile(bytes, proof, this.deps,
+          const prepared = await this.timing.measure("preparation", () => restorePublicationFile(bytes, proof,
+            {...this.deps, digest: this.effects.digest, preparePhoto: this.effects.preparePhoto},
             {signal: this.abort.signal, checkContext: this.check}, hash)); this.check();
+          this.timing.prepared(bytes.size, prepared.size); this.files.set(slot.client_file_id, prepared);
         }
       }
       await this.complete(j, result);
-    }, true);
+    }, true), () => finishTiming());
   };
   private async complete(j: HorsePublicationJournal, result: HorsePublicationResult) {
     for (const slot of result.slots) {
@@ -238,17 +282,17 @@ export class HorsePublicationSession {
         slot, uploadOrigin: this.uploadOrigin, signal: this.abort.signal}, {
         readJournal: () => this.journal(), writeJournal: value => {
           const latest = this.journal(); if (latest.requestKey !== value.requestKey) throw new Error("context_changed");
-          this.deps.writeJournal({...latest, dispatched: value.dispatched});
-        }, readBytes: () => this.files.get(slot.client_file_id), request: this.deps.request, putPart: this.deps.putPart,
+          this.effects.writeJournal({...latest, dispatched: value.dispatched});
+        }, readBytes: () => this.files.get(slot.client_file_id), request: this.effects.request, putPart: this.effects.putPart,
         checkContext: this.check, onUpload: () => this.change({message: "uploadingPhoto"}),
       }); this.check();
     }
     this.change({message: "confirming", currentImage: null});
-    await this.readResult(await this.deps.request("publish", this.scope(this.journal()), this.abort.signal), this.journal());
+    await this.readResult(await this.effects.request("publish", this.scope(this.journal()), this.abort.signal), this.journal());
   }
   cancel = (): Promise<void> => this.run(async () => {
     const j = this.journal();
-    const result = await this.readResult(await this.deps.request("cancel", this.scope(j), this.abort.signal), j);
+    const result = await this.readResult(await this.effects.request("cancel", this.scope(j), this.abort.signal), j);
     if (!["cancelled", "published"].includes(result.state)) throw new Error("outcome_unknown");
   });
   /** The owner editor acknowledges the verified snapshot only after its form
@@ -283,7 +327,7 @@ export class HorsePublicationSession {
     const expected = this.terminal;
     return this.run(async () => {
       const j = this.journal(); if (j.requestKey !== expected) throw new Error("context_changed");
-      this.deps.clearJournal(); this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
+      this.deps.clearJournal(); this.clearTiming(); this.files.clear(); this.terminal = null; onReset?.(expected); this.change(initial());
     });
   };
 }

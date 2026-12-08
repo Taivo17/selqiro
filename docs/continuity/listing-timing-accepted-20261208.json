@@ -1,0 +1,342 @@
+{
+  "commit": "b1194b8ff83aa495e7cc000721924a7aaf5b63f3",
+  "deployment": {
+    "branch": "main",
+    "commit_prefix": "b1194b8",
+    "deployment_seconds": 36,
+    "environment": "Production",
+    "live_provider_check": false,
+    "observed_by": "root in user-provided screenshot",
+    "source": "Screenshot 2026-12-08 at 18.42.24.webp",
+    "status": "Ready"
+  },
+  "evidence": {
+    "acceptance-b1194b8/accepted-b1194b8-inventory.json": "17190d75a16c2373a759ae605f0f7108442d186aa6879a65893b03fd9502b603",
+    "acceptance-b1194b8/accepted-dependencies.json": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "acceptance-b1194b8/github-git-commit.json": "46481c0aa51f526f4b3c2bde53a1c027e34da686ded8e221464b4c2be9e3ef2b",
+    "acceptance-b1194b8/github-main.json": "04b8890a42619a7e1da8d987bb5751f9aa88de74c3193afddd52dceb0c388b1e",
+    "acceptance-b1194b8/installation-review.json": "1fef65b6213b90c398e7463b3cd20f8c9c913f2e330af18474dc364196b4eedf",
+    "horse-publication-review/ordinary-phone-validation.json": "63a4cf521495a4a5bc82d61ba4bfaaa55fac93059dae47e9b0f7b37a0d33fbe5",
+    "upload/Screenshot 2026-12-08 at 18.42.24.webp": "bf15a27c1063105442b7d734086437161d98c688348a9a8b68d2019e3ebc14b3",
+    "upload/Screenshot 2026-12-08 at 18.54.40.webp": "521bad3c9ae1c93ea5a5d1abbe666b6134d2a4985fb8368adb4035e6354d039a",
+    "upload/Screenshot 2026-12-08 at 18.54.52.webp": "c38adbdc57b67065db9044c556f976931ab1b9f61b65342baf4e7773fc6aa90a",
+    "upload/Screenshot 2026-12-08 at 18.55.07.webp": "1f2ef937f65c40cea2fd1093d40c3e3b1944be37c54036674a1d1183bba463b6",
+    "upload/selqiro-kuulutuse-ajakulu.json": "306e42dd790b548ae406355b573897f5075890e89ee7fd3a0c7e263234403c62"
+  },
+  "format": "selqiro-listing-timing-accepted-20261208-v1",
+  "installation": {
+    "acceptance_mode": "read-only evidence review; no rerun",
+    "build": "passed",
+    "commit_push": "verified",
+    "database_apply_count": 0,
+    "handoff": "passed",
+    "independent_acceptance_checks": 28,
+    "successful_readonly_checks": 2,
+    "test_files": 16,
+    "tests": 216
+  },
+  "limits": [
+    "One run per device, not a controlled benchmark; no causal speed claim or lower bound.",
+    "Durations overlap; hash is inside preparation and server timings are inside client requests.",
+    "Photo preparation before the click is outside totalMs; all ten photos were ready on both devices.",
+    "Upload count records dispatch attempts, not independent evidence of storage success.",
+    "The new task is horse timing only, including required owner readback. Horse speed is unmeasured.",
+    "Deployment seconds describe a code deployment, not listing publication time."
+  ],
+  "source_files": 3206,
+  "status": "PASS",
+  "timing": {
+    "desktop": {
+      "clientTotalMs": {
+        "auth": 82.4,
+        "draft_store": 9.7,
+        "hash": 74.7,
+        "image_prepare": 7847.2,
+        "image_verify": 30885.7,
+        "policy": 456.1,
+        "preparation": 76.8,
+        "prepare": 2447,
+        "publish": 1112.1,
+        "upload": 7230.5
+      },
+      "outcome": "published",
+      "preparationAfterClickMs": 0,
+      "preparationBeforeClickMs": 2762.5,
+      "prepared": 10,
+      "readyAtClick": 10,
+      "serverTimedResponses": 22,
+      "serverTotalMs": {
+        "gate": 2354.3,
+        "image_auth": 974.6,
+        "location_prepare": 252.6,
+        "prepare_rpc": 1729.3,
+        "publish_rpc": 740.5,
+        "sanitize": 7785.5,
+        "source_finalize": 3002.6,
+        "source_read": 2594.5,
+        "source_session": 6425.8,
+        "total": 38712.7,
+        "web_finalize": 3818.7,
+        "web_read": 3526.6,
+        "web_session": 3759.8,
+        "web_write": 1694.6
+      },
+      "totalMs": 50083.9,
+      "totalResponses": 22,
+      "transcription": "Root visual reading of user-supplied desktop screenshots; not a desktop JSON.",
+      "uploadAttempts": 10
+    },
+    "device_labels": "User explicitly identifies JSON as phone and screenshots as desktop ordinary listing.",
+    "phone": {
+      "action": "start",
+      "client": [
+        {
+          "count": 1,
+          "maxMs": 26.6,
+          "stage": "draft_store",
+          "timedCount": 1,
+          "totalMs": 26.6
+        },
+        {
+          "count": 10,
+          "maxMs": 264.7,
+          "stage": "preparation",
+          "timedCount": 10,
+          "totalMs": 2165.6
+        },
+        {
+          "count": 20,
+          "maxMs": 247.3,
+          "stage": "hash",
+          "timedCount": 20,
+          "totalMs": 2144.1
+        },
+        {
+          "count": 22,
+          "maxMs": 43,
+          "stage": "auth",
+          "timedCount": 22,
+          "totalMs": 456.7
+        },
+        {
+          "count": 1,
+          "maxMs": 4310.4,
+          "stage": "prepare",
+          "timedCount": 1,
+          "totalMs": 4310.4
+        },
+        {
+          "count": 10,
+          "maxMs": 2128.1,
+          "stage": "image_prepare",
+          "timedCount": 10,
+          "totalMs": 7668
+        },
+        {
+          "count": 10,
+          "maxMs": 1183.3,
+          "stage": "upload",
+          "timedCount": 10,
+          "totalMs": 9192.1
+        },
+        {
+          "count": 10,
+          "maxMs": 3557.2,
+          "stage": "image_verify",
+          "timedCount": 10,
+          "totalMs": 30015.3
+        },
+        {
+          "count": 1,
+          "maxMs": 1192.1,
+          "stage": "publish",
+          "timedCount": 1,
+          "totalMs": 1192.1
+        },
+        {
+          "count": 1,
+          "maxMs": 500.3,
+          "stage": "policy",
+          "timedCount": 1,
+          "totalMs": 500.3
+        }
+      ],
+      "format": "selqiro-listing-publication-timing-v1",
+      "limited": false,
+      "outcome": "published",
+      "photoPreparation": {
+        "atStart": {
+          "failed": 0,
+          "queued": 0,
+          "ready": 10,
+          "selected": 10,
+          "untracked": 0,
+          "working": 0
+        },
+        "limited": false,
+        "phases": [
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 0,
+            "afterStartMs": 0,
+            "beforeStartCount": 10,
+            "beforeStartMs": 12086.2,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "prepare",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 0,
+            "afterStartMs": 0,
+            "beforeStartCount": 10,
+            "beforeStartMs": 1367.8,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "header",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 0,
+            "afterStartMs": 0,
+            "beforeStartCount": 10,
+            "beforeStartMs": 5187.9,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "decode_bitmap",
+            "timedCount": 10
+          },
+          {
+            "activeAtStartCount": 0,
+            "afterStartCount": 0,
+            "afterStartMs": 0,
+            "beforeStartCount": 10,
+            "beforeStartMs": 5498.2,
+            "completedCount": 10,
+            "count": 10,
+            "stage": "encode",
+            "timedCount": 10
+          }
+        ],
+        "scope": "selection"
+      },
+      "photos": {
+        "inputBytes": 31776311,
+        "prepared": 10,
+        "preparedBytes": 4850570,
+        "uploaded": 10,
+        "uploadedBytes": 4850570
+      },
+      "responses": {
+        "withServerTiming": 22,
+        "withoutServerTiming": 0
+      },
+      "server": [
+        {
+          "count": 22,
+          "maxMs": 415,
+          "stage": "gate",
+          "timedCount": 22,
+          "totalMs": 2230.7
+        },
+        {
+          "count": 20,
+          "maxMs": 123.7,
+          "stage": "image_auth",
+          "timedCount": 20,
+          "totalMs": 863.4
+        },
+        {
+          "count": 20,
+          "maxMs": 1507.2,
+          "stage": "source_session",
+          "timedCount": 20,
+          "totalMs": 5962.3
+        },
+        {
+          "count": 10,
+          "maxMs": 512.2,
+          "stage": "source_finalize",
+          "timedCount": 10,
+          "totalMs": 3557
+        },
+        {
+          "count": 10,
+          "maxMs": 525.7,
+          "stage": "source_read",
+          "timedCount": 10,
+          "totalMs": 2404.5
+        },
+        {
+          "count": 10,
+          "maxMs": 847.8,
+          "stage": "sanitize",
+          "timedCount": 10,
+          "totalMs": 7441.8
+        },
+        {
+          "count": 10,
+          "maxMs": 792.4,
+          "stage": "web_session",
+          "timedCount": 10,
+          "totalMs": 3963.3
+        },
+        {
+          "count": 10,
+          "maxMs": 166.5,
+          "stage": "web_write",
+          "timedCount": 10,
+          "totalMs": 1227.8
+        },
+        {
+          "count": 10,
+          "maxMs": 697,
+          "stage": "web_finalize",
+          "timedCount": 10,
+          "totalMs": 4157.7
+        },
+        {
+          "count": 10,
+          "maxMs": 573.6,
+          "stage": "web_read",
+          "timedCount": 10,
+          "totalMs": 2973
+        },
+        {
+          "count": 1,
+          "maxMs": 282.7,
+          "stage": "location_prepare",
+          "timedCount": 1,
+          "totalMs": 282.7
+        },
+        {
+          "count": 1,
+          "maxMs": 3463.8,
+          "stage": "prepare_rpc",
+          "timedCount": 1,
+          "totalMs": 3463.8
+        },
+        {
+          "count": 1,
+          "maxMs": 972.3,
+          "stage": "publish_rpc",
+          "timedCount": 1,
+          "totalMs": 972.3
+        },
+        {
+          "count": 22,
+          "maxMs": 3990.8,
+          "stage": "total",
+          "timedCount": 22,
+          "totalMs": 39553.8
+        }
+      ],
+      "totalMs": 55179.9
+    },
+    "phone_minus_desktop_ms": 5096,
+    "phone_relative_extra_percent": 10.1749
+  },
+  "tree": "7d2c7b5fd841de38631f3279e180cdb97ff23526"
+}
