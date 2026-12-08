@@ -1,26 +1,26 @@
-# Selqiro — praegune Maci jätkamine
+# Selqiro — töökuulutuse töökindluse jätkamine
 
 ## Kinnitatud alus
 
-`72cc75c6b4db34f30fe587eddd57878f07d48e13`, puu
-`1348c3ebd6971aa0cbd2b197257a7b9c7ca83ba9`, 3241 lähtefaili.
-08.12.2026 kell 21.16.55 Tallinn: puhas main, 293 testi, build, handoff,
-commit/push kinnitatud. Eelmise kiirenduse kaks DB-kontrolli olid ainult
-lugemiseks; rakendamisi 0. Uus vormiparandus ei korda neid kontrolle.
+`f1223b80bfd7475298cb430d871b817f863294fa`, puu
+`102dbf975b31176736f1ef017d4a0e65b94c45c4`, 3251 lähtefaili.
+08.12.2026 kell 22.38.44 Tallinn: puhas main, 174 testi, build, handoff,
+commit/push kinnitatud. Sama versiooni Ready / Production kuvatõmmis ja
+hobuse asukoha eeltäite kasutajakinnitus on vastu võetud.
 
 ## Üks uus käsk
 
-Paki `selqiro-hobuse-vormi-parandus-20261208.zip` Downloads-kausta. Veendu,
-et samanimelises kaustas on `uuenda.py`. Käivita projekti Terminalis:
+Paki `selqiro-too-tookindlus-20261208.zip` Downloads-kausta. Veendu,
+et samanimelises kaustas on `uuenda.py`. Käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-hobuse-vormi-parandus-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-too-tookindlus-20261208/uuenda.py" --publish
 ```
 
 Uuendaja kontrollib tegelikku lähtekoodi, main-haru, indexit, tööpuud,
-sõltuvusi ja kinnitatud remote'i, rakendab ainult täpse paketi, teeb
+sõltuvusi ja kinnitatud remote'i, rakendab täpse lähtekoodipaketi, teeb
 sihitud testid, handoff-kontrolli ja värske build'i ning commit/push'i.
-SQL-i, Storage'i ega sõltuvuste paigaldamist ei käivitata.
+Andmebaasi, Storage'i ega sõltuvuste paigaldamise toiminguid ei tehta.
 
 Saada lõpus `SAADA SEE FAIL` real nimetatud JSON ja sama uue commit'i
 Ready / Production kuvatõmmis. STOP korral saada sama raport ja Terminali
@@ -28,13 +28,11 @@ lõpp; säilita päevik ja olemasolev töö. Lõpetatud uuendajaid ei korrata.
 
 ## Kasutuskatse pärast uut versiooni
 
-- Ava lisamine pärast juba avaldatud hobusekuulutust: tulemus ja
-  Lisa järgmine kuulutus peavad olema kohe vormi alguses leitavad.
-- Järgmise kuulutuse nupu järel avaneb kasutatav vorm ja fookus liigub
-  algusse. Eelmise avaldamise tulemust ei näidata redigeeritava tühja vormina.
-- Eesti asulaga profiil annab muudetava asula/piirkonna eeltäite.
-  Puuduva/välismaise profiilikoha puhul saab asukoha käsitsi sisestada.
-- Käsitsi muudetud või tühjendatud asukoht säilib ka hilise vaikekoha
-  vastuse korral. Võrdle konkreetset hobust ja hobuse otsingukuulutust.
-- Mõlemat põhikäitumist kinnita telefonis ja arvutis. Uus ajaraport on
-  võrdluseks valikuline; kiirendus ise jäi samaks.
+- Lisa üks töökuulutus ning kontrolli kinnitatud tulemust ja avalikku vaadet.
+- Ava kohe järgmise töökuulutuse vorm; eelmine sisu ja nõustumine ei tohi
+  uude vormi üle kanduda.
+- Tavapärane kiire lisamine peab jääma samaks. Aega pole vaja mõõta.
+
+Kui päris kasutuses vastus kaob, kasuta tulemuse kontrolli. Tundmatu tulemus
+ei tähenda, et server ei salvestanud. Taastamine kontrollib sama tegevust;
+uut kuulutust ei tohi selle asemel automaatselt tekitada.

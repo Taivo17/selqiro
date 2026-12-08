@@ -3819,3 +3819,8 @@ Uus pakett: selqiro-hobuse-vormi-parandus-20261208. Uuendaja ei tee DB/Storage
 toiminguid. Praegune seis ja üks järgmine tegevus on CURRENT_STATE.json;
 käsk on HOSTED_PORTAL.md. Väljastamine nõuab täpse lõpliku lähtepuu teste,
 värsket build'i ja paketi kontrolli. Vana kiirenduse uuendajat ei korrata.
+
+
+## 2026-12-08 — Bound job publication waits and preserve recovery
+
+Accepted f1223b8 horse-form run, exact 3251-file source tree, 174 tests/build/handoff/push, matching Ready / Production and user location-default confirmation. User requested job reliability only, no timing instrumentation. Reproduced stalled RPC save/receipt and V2 location response readers despite signalled deadlines using actual SDK/API/JobSession with synthetic HTTP. Narrow client wait settlement preserves unknown outcome, exact pending key and explicit read/retry flow; no automatic mutation retries, SQL, dependencies or normal-flow requests added. Baseline 138 tests passed; two old jsdom-dependent files could not start because isolated jsdom is absent, logs retained. Final package requires focused regression/build/handoff proof; actual Mac/Production rollout remains separate. Current boundaries and one command live in docs/continuity/CURRENT_STATE.json and HOSTED_PORTAL.md.

@@ -1,0 +1,40 @@
+{
+  "build": "passed",
+  "command_receipts": 589,
+  "commit": "f1223b80bfd7475298cb430d871b817f863294fa",
+  "database_apply_count": 0,
+  "database_requests": 0,
+  "deployment": "Matching supplied screenshot shows f1223b8 Ready / Production / main.",
+  "format": "selqiro-horse-form-accepted-20261208-v1",
+  "github_read": "Current main and individual commit independently read; exact tree reconstructed in isolated candidate. No remote writes.",
+  "handoff": "passed",
+  "inventory_sha256": "df575e365bce4b06c1b0f0bbe44599441b3ae329fa3ee27b2359f15caa0e8971",
+  "last_mac_observation_utc": "2026-12-08T20:38:44.308+00:00",
+  "latest_desktop_screenshot": {
+    "photos": 10,
+    "ready_at_click": 10,
+    "result": "published",
+    "total_seconds": 58.2369
+  },
+  "limitations": [
+    "Evidence accepts the supplied run, not the current Mac working tree; the new updater rechecks it.",
+    "No fresh production database query or real browser automation in this review."
+  ],
+  "parent": "72cc75c6b4db34f30fe587eddd57878f07d48e13",
+  "payload_files": 28,
+  "push": "verified",
+  "report_sha256": "bcfc0e9edb6a473c5155ba7edf85a7a7c97fdc9900532ed9c683cf84d7d9d54f",
+  "review_sha256": "be9b0e932afdad320de083e8f024023bfed2e99e2dce83c5e3cd6720697f163c",
+  "source_files": 3251,
+  "status": "accepted_with_stated_evidence_limits",
+  "test_files": 13,
+  "tests_passed": 174,
+  "timing_attachment": {
+    "classification": "Old pre-optimization JSON, distinct from current mobile screenshots; not latest phone timing.",
+    "ready_at_click": 0,
+    "sha256": "e5d32dc2ba4fc836f860c541be0181e77b4dbb046448dfdb0d1564fa0c3d0846",
+    "total_ms": 67066.4
+  },
+  "tree": "102dbf975b31176736f1ef017d4a0e65b94c45c4",
+  "user_confirmation": "Location prefilled. Latest message does not independently confirm the next-listing button."
+}

@@ -28,38 +28,38 @@
     "V1 kasutajaliidese tugi lõpeb kasutaja otsusel. See ei anna sisu kustutamise luba ega luba lõhkuda V2 kasutuses olevaid jagatud funktsioone. Praegune muutus ei lisa uut mitme liikme ettevõttekonto süsteemi.",
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas."
   ],
-  "checkpoint": "Hobuse kiirenduse 72cc75c tegelik Maci paigaldus ja avaldamine on raporti põhjal vastu võetud. Telefonis avaldati 10 fotoga 55,2253 s ja arvuti kuvatõmmisel 55,9003 s. Kasutaja leidis avaldamise järel peidetud järgmise kuulutuse tegevuse ja puuduva asula eeltäite. Käesolev pakett parandab neid loomise vormi kasutuskohti.",
+  "checkpoint": "Hobusevormi f1223b8 tegelik Maci paigaldus, vastav Ready / Production ning kasutaja asukoha eeltäite kinnitus on vastu võetud. Kasutaja palus vaadata üle töökuulutuse töökindluse ja mitte lisada ajamõõtmist. Juhitud katses leiti, et katkestamist eirav päring või vastusevoog võib jätta töövormi ootama. Uus kitsas parandus piirab kohalikku ootamist ning säilitab ebaselge tulemuse taastamise.",
   "environment": [
-    "Viimane tegelik Maci seis raportist: 08.12.2026 kell 21.16.55 Europe/Tallinn, /Users/taivo/selqiro, puhas main, 72cc75c; origin https://github.com/Taivo17/selqiro.git. Järgnev GitHubi lugemine kinnitas sama main/commit/puu; Maci tööpuu uut seisu see ei tõenda. Uus uuendaja kontrollib tegelikku seisu enne kirjutust.",
-    "Olemasolev Supabase projekt ja instance säilivad. Vormi uuendaja ei tee andmebaasipäringuid. Rakenduse uus valikuline vaikekoha lugemine kasutab sama omaniku RPC-d ja kasutaja mandaati nagu olemasolev tavakuulutuse/teenuse eeltäide.",
-    "Sõltuvusi, SQL-lähtefaile, teenusepakkuja seadistust, teiste sisutüüpide serverirežiime ega kontoandmeid ei muudeta."
+    "Viimane tegelik Maci seis raportist: 08.12.2026 kell 22.38.44 Europe/Tallinn, /Users/taivo/selqiro, puhas main, f1223b8. Järgnev GitHubi lugemine kinnitas sama main/commit/puu; Maci tööpuu tänast seisu see ei tõenda.",
+    "Olemasolev Supabase projekt säilib. Uuendaja ei tee DB/Storage-päringuid ega paigalda sõltuvusi. Kasutaja tavapärased töökuulutuse toimingud kasutavad samu seniseid endpoint’e ja õigusi.",
+    "Rakenduse tavaline edukas avaldamine jääb sama päringute järjestusega; uut ajamõõtmist ei lisata."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "Lõpliku rakenduse ja testikoodi 174 sihitud testi 13 failis läbisid: fail/cancelled/skipped/todo kõik 0, enne/pärast lähtepuu sama. Paketi väljastamine nõuab lisaks handoff-kooskõla, värsket Next.js build’i ja uuendaja kontrollide läbimist. Täpsed käsud, loendurid ja lähtepuu räsid on paketi proof/validation all; koostaja keeldub muutunud rakenduse allikast.",
-    "Kliendi- ja komponendikatsed kasutavad juhitavaid transpordi/DOM-piire. Pärisbrauseri uut katset siin ei väideta: olemasolev Chromiumi käivitusümbris viitab puuduvale binaarile. Tegelik vormi kasutus telefonis ja arvutis kinnitatakse uue paigalduse järel.",
-    "SQL-i ei muudeta ega rakendata. Selle vormipaketi uuendaja ei tee andmebaasi-/Storage-päringuid ega paigalda sõltuvusi. Varasema kiirenduse kaks edukat lugemiskontrolli on ajalooline tõend, mitte uue jooksu toiming.",
-    "Täiendavas vanas offer-location-v1/listing-client testifailis kordusid samad seitse tavakuulutuse fixture-viga muutmata 72cc75c alusel ja kandidaadil. Seda faili ega tavakuulutuse avaldamissessiooni ei muudetud; üldise testikogu täielikku läbimist ei väideta. Mõlemad algsed logid ja täpne võrdlus on paketi location ülevaate tõendites."
+    "Muudatuse eel reprodutseeriti tegeliku TypeScripti sessiooni ja paigaldatud Supabase SDK-ga katkestamist eirav salvestus ja tulemuse kontroll ning asukohasalvestuse seiskunud vastusevoog. HTTP ja aeg olid juhitud; päris võrgu või tootmiskonto katset ei väideta.",
+    "Esimene olemasolevate töötestide käik: 138 kontrolli läbisid; kaks eraldi DOM-testifaili ei käivitunud, sest nende nõutud jsdom pole selles keskkonnas paigaldatud. Algne ebaõnnestunud käik säilib tõendites; neid faile ei märgita läbituks ega muudeta testi läbimiseks. Sõltuvusi ei installita.",
+    "Fikseeritud rakenduse ja testikoodi 162 sihitud testi 16 failis läbisid: fail/cancelled/skipped/todo kõik 0; testi alguse ja lõpu täielik lähtekaart oli sama. Väljastamine nõuab lisaks handoff-kooskõla ja värske build’i läbimist samal lõplikul rakenduse koodil. Täpsed käsud, loendurid, logid ja räsid on proof/validation all; kogu portaali testikogu täielikku läbimist ei väideta.",
+    "Seniseid serveri SQL-i kaitsereegleid ja ajaloolist aktsepteeritud PostgreSQL-i tõendit vaadati allikast. Uut SQL-i katset ega live-andmebaasipäringut ei tehtud. Kogu rakenduse sisselogimise aegpiire ega kogu portaali veatust ei väideta."
   ],
-  "next_action": "Käivitada uus hobuse vormiparanduse pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu JSON ja sama uue commit’i Ready / Production. Kontrollida telefonis/arvutis kohe leitavat Lisa järgmine kuulutus tegevust ning muudetavat Eesti asula eeltäidet.",
+  "next_action": "Käivitada uus töökuulutuse töökindluse pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu JSON ja sama uue commit’i Ready / Production. Kontrollida üht töökuulutuse lisamist ning kohe järgmise kuulutuse vormi avamist. Ajaraportit pole vaja.",
   "production": [
-    "72cc75c on tegeliku Maci raporti ja GitHubi main-lugemise järgi avaldatud lähtekood. Uued telefoni/arvuti kasutuskatsed lõppesid kinnitatud avaldamisega, kuid paljastasid vormi järgmise tegevuse leitavuse vea. Uut matching Verceli Ready / Production kuvatõmmist ei olnud selles lisade komplektis; seda ei esitata kontrollituna.",
-    "Uue vormiparanduse tegelik Maci jooks, uus commit/push, sama commit’i Ready / Production ja parandatud vormi kasutuskatse on järgmised eraldi tõendid."
+    "f1223b8 on tegeliku Maci raporti, GitHubi main/commit-lugemise ja vastava Ready / Production kuvatõmmisega vastu võetud. Kasutaja kinnitas hobuse asukoha eeltäidet.",
+    "Uus töökuulutuse töökindluse parandus on ette valmistatud kandidaat. Selle tegelik Maci käivitus, uus commit/push, matching Ready / Production ja kasutuskatse on eraldi järgmised tõendid."
   ],
   "read_next": [
     "docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.",
-    "docs/architecture/horse-create-usability-20261208.md — kasutusloogika, eeltäite allikas ja kaitsed.",
-    "docs/continuity/horse-performance-accepted-20261208.json — 72cc75c tegeliku paigalduse ja mõõtmiste vastuvõtt."
+    "docs/architecture/job-publication-reliability-20261208.md — leitud viga, ootamise piirid ja säilivad taastamiskaitsed.",
+    "docs/continuity/horse-form-accepted-20261208.json — f1223b8 tegeliku paigalduse vastuvõtt."
   ],
-  "recorded_on": "08.12.2026 Europe/Tallinn — 72cc75c vastu võetud; hobuse järgmine kuulutus ja asukoha eeltäide",
+  "recorded_on": "08.12.2026 Europe/Tallinn — f1223b8 vastu võetud; töökuulutuse töökindluse kontroll",
   "source": {
-    "Ajalugu": "docs/continuity/history/before-horse-form-20261208-72cc75c säilitab kolm eelmist seisufaili. Eelmist kiirenduse uuendajat ei korrata.",
-    "Asukoht": "Aktiivse profiili salvestatud Eesti asula/piirkond on värske hobusevormi muudetav ühekordne eeltäide. Välisriik ja puuduv asukoht ei anna vaikeväärtust. Konkreetse hobuse ja otsingu asukohad on eraldi; käsitsi tekst/tühjendus, taastatud käsk, omanikumuutmine ja uus konto/režiim/põlvkond on ülimuslikud. Täpset aadressi, koordinaate ega otsingukohta ei võeta vaikimisi üle.",
-    "Kinnitatud alus": "72cc75c6b4db34f30fe587eddd57878f07d48e13; puu 1348c3ebd6971aa0cbd2b197257a7b9c7ca83ba9; 3241 faili. Tegelik Maci raport: 293 testi, handoff, build, commit/push; puhas main. Täielik lähtepuu, 41 eelmist payload-faili ja GitHubi main/commit on eraldi lugemisega kokku viidud.",
-    "Lähtepakett": "selqiro-hobuse-vormi-parandus-20261208; horse_form_usability. Ainult rakenduse/testide/dokumentide muudatus. Read-only horse-default tegevus kasutab olemasolevat omaniku asukoha lugemise RPC-d; generic location proof ega hobuse salvestusleping ei muutu.",
-    "Mõõtmine": "Telefon 67,0664 → 55,2253 s (−11,8411 s); arvuti 70,2174 → 55,9003 s (−14,3171 s). Üksikkatsed. Mõlemal 10 pilti valmis Avalda hetkel; telefonis tegelik kohalik ettevalmistus 11,2047 s enne klõpsu ja 0 pärast. Räsimine 2,3023 s jääb kontrollitavaks tööks klõpsu järel. Telefoni kinnitamine on ligikaudu sama 31,6 s; eraldi serveri kiirusevõitu sellest katsest ei järeldata.",
-    "Töökindlus": "Avaldamise, pildi sisu/räsi, EE/poliitika, katkestusest taastamise, kontoõiguse ja salvestatud hobuse tagasilugemise kaitsed ning 72cc75c pildiettevalmistus säilivad. Ebaselge või pooleliolev toiming ei paku järgmise kuulutuse reset-tegevust.",
-    "Vorm": "Hobuse tulemuse, edenemise ja taastamise paneel on vormi ees. Lukustatud hobuseväljad peidetakse. Lisa järgmine kuulutus on kinnitatud tulemuse peamine tegevus; täpse eduka reset-järel viiakse fookus vormi pealkirjale. Päevikut ei kustutata lehe avamise ega suvalise navigeerimise tõttu."
+    "Ajalugu": "docs/continuity/history/before-job-reliability-20261208-f1223b8 säilitab eelmised kolm seisufaili. Lõpetatud hobusevormi uuendajat ei korrata.",
+    "Kasutajaliides": "Töökuulutusel on juba eraldi eduka avaldamise vaade koos järgmise kuulutuse nupuga. Uut ajaraportit, pilditöötlust ega normaalvoo lisapäringut ei lisata.",
+    "Kinnitatud alus": "f1223b80bfd7475298cb430d871b817f863294fa; puu 102dbf975b31176736f1ef017d4a0e65b94c45c4; 3251 faili. 174 testi, handoff, build, commit/push ning 589 käsutõendit kontrollitud. Värske GitHubi main ja commit vastavad, lähtepuu taastatud eraldi kandidaadis.",
+    "Lähtepakett": "selqiro-too-tookindlus-20261208; job_publication_reliability. Ainult rakenduse/testide/dokumentide muudatus. SQL-i, sõltuvuste ja teenusepakkuja seadistuse muutust pole.",
+    "Mõõtmise piir": "Uus hobuse arvutikuva näitab kinnitatud 10 pildi avaldamist 58,2369 s ning enne klõpsu valmis fotosid. Kaasatud nimega selqiro-hobuse-ajakulu(1).json on vana 67,0664 s raport valmis=0; seda ei ühendata praeguste telefonikuvatõmmistega. Töö lisamise aega kasutaja soovil ei mõõdeta.",
+    "Parandus": "Töö RPC kohaliku ootamise piir on tavalistel päringutel 20 s; omaniku parsitud lugemisel 40,35 s koos senise sisemise 20 s katkestamisega. Redaktori poliitika/rubriigi või omaniku detaili ühe lugemisahela olemasolev 40,35 s kogupiir säilib; kogu autentimise ja vormi alglaadimise kestust sellega ei piirata. Asukohaga töö salvestamise kogu fetch/vastusevoo lugemise piir on 30 s. Need on taimerid töötavas JavaScripti kontekstis, mitte taustale peatatud brauseri reaalaja garantii.",
+    "Taastamine": "Saatmise järel tekkinud timeout või katkestus jääb tundmatuks tulemuseks. Algne muutumatu käsk ja päringuvõti säilivad; hiline vastus ei kuuluta edu. Tulemuse kontroll on lugemine, automaatset kirjutamise kordust ei lisata. Andmebaasi idempotentsus, revisjon, konto/poliitika kontroll ja aatomiline tulemus säilivad."
   },
-  "stop_rule": "STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset 72cc75c HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust ja kinnitatud remote’i. Eelmist kiirenduse paketti ei korrata; ebaselget uut jooksu ei korrata pimesi."
+  "stop_rule": "STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset f1223b8 HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust ja kinnitatud remote’i. Lõpetatud uuendajaid ega teadmata tulemusega toiminguid ei korrata pimesi."
 }

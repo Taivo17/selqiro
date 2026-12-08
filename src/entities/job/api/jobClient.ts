@@ -39,7 +39,7 @@ function abortedRequest(error: unknown, status?: number): boolean {
   return detail?.name === "AbortError" || detail?.code === "ABORT_ERR"
     || status === 0 && !!detail?.message?.startsWith("AbortError:");
 }
-async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: (value: unknown) => unknown): Promise<unknown> {
+async function rpcAttempt(name: string, args: object, signal: AbortSignal, ownerRead?: (value: unknown) => unknown): Promise<unknown> {
   if (signal.aborted) throw new JobError("forbidden");
   let timedOut = false;
   const controller = new AbortController(), abort = () => controller.abort();
@@ -71,6 +71,16 @@ async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: 
     throw ownerRead ? new JobReadError(mapped.kind, jobReadCode(error), undefined) : mapped;
   }
   finally {clearTimeout(timer); signal.removeEventListener("abort", abort);}
+}
+/** Abort alone cannot settle a transport which ignores its signal. Bound the
+ * local wait without retrying a command or claiming that SQL was rolled back.
+ * Read parsers retain their existing grace for definitive late error replies;
+ * editorRead still bounds its entire two-attempt initialization separately. */
+async function rpc(name: string, args: object, signal: AbortSignal, ownerRead?: (value: unknown) => unknown): Promise<unknown> {
+  if (signal.aborted) throw ownerRead ? new JobReadError("forbidden", "cancelled") : new JobError("forbidden");
+  return awaitBoundedRead(boundedSignal => rpcAttempt(name, args, boundedSignal, ownerRead), signal, ownerRead ? 40350 : 20000,
+    {timeout: () => ownerRead ? new JobReadError("unknown", "timeout") : new JobError("unknown"),
+      aborted: () => ownerRead ? new JobReadError("forbidden", "cancelled") : new JobError("unknown")});
 }
 const actorArgs = (actor: JobActor) => {
   if (!jobUuid(actor.userId) || !jobUuid(actor.identityId)) throw new JobError("forbidden");

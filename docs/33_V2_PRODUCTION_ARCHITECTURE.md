@@ -10317,3 +10317,23 @@ Uus pakett: selqiro-hobuse-vormi-parandus-20261208. Uuendaja ei tee DB/Storage
 toiminguid. Praegune seis ja üks järgmine tegevus on CURRENT_STATE.json;
 käsk on HOSTED_PORTAL.md. Väljastamine nõuab täpse lõpliku lähtepuu teste,
 värsket build'i ja paketi kontrolli. Vana kiirenduse uuendajat ei korrata.
+
+
+## 08.12.2026 — töökuulutuse töökindlus
+
+f1223b8 hobusevormi Maci käivitus (174 testi, handoff/build, commit/push),
+matching Ready / Production ja asukoha eeltäite kasutajakinnitus on vastu
+võetud. Töökuulutuse lisamise aega kasutaja soovil ei mõõdeta.
+
+Töö tegeliku sessiooni/SDK juhitud katses reprodutseeriti katkestamist
+eirava RPC ja HTTP-vastusevoo tõttu lõputu writing/checking. Uus kitsas
+muudatus lõpetab kohaliku ootamise, jätab tulemuse tundmatuks ning säilitab
+sama käsu ja võtme tulemuse kontrolliks. Automaatset kirjutamise kordust,
+SQL-i muudatust ega normaalvoo lisapäringut ei lisata. Kahekordne vajutus,
+profiili vahetus, mustandi taastamine ja kohe leitav järgmise töökuulutuse
+tegevus säilitavad senised kaitsed.
+
+Täpsed piirid ja testitõendid: docs/architecture/job-publication-reliability-20261208.md.
+Praegune seis: docs/continuity/CURRENT_STATE.json. Üks uus Maci käsk:
+docs/continuity/HOSTED_PORTAL.md. Pakett selqiro-too-tookindlus-20261208;
+selle uus Maci/Productioni jooks on kohaliku ettevalmistuse järel ootel.
