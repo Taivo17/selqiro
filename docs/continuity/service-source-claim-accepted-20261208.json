@@ -1,0 +1,67 @@
+{
+  "base_commit": "1b51bb6b68e6ccab7e2306fae53e70a47cc32fdb",
+  "base_tree": "176e5b384985c989263cdc5c1252bc0da8b7fefd",
+  "current_reconstruction": "Exact Git commit object and all 3179 accepted files verified; fresh read-only main observation matches 1b51bb6. Separate new candidate, frozen preceding package unchanged.",
+  "deployment": {
+    "branch": "main",
+    "commit_prefix": "1b51bb6",
+    "displayed_deployment_duration_seconds": 58,
+    "duration_is_service_publication_time": false,
+    "environment": "Production",
+    "live_vercel_query_performed": false,
+    "source": "user-supplied Vercel screenshot 2026-12-08 15.36.34",
+    "status": "Ready"
+  },
+  "evidence": {
+    "accepted-1b51bb6-inventory.json": {
+      "bytes": 770413,
+      "sha256": "a3c4523ab3a2732cc8148fd97b7a0e39f7ef938f0001dd987306597dcd9a303f"
+    },
+    "accepted-dependencies.json": {
+      "bytes": 16020,
+      "sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e"
+    },
+    "installation-review.json": {
+      "bytes": 23528,
+      "sha256": "f5f30960fc3b4c6e3b975b62c39b791db408cb35ef27dc768df649bcb0f7ea82"
+    },
+    "selqiro-teenuse-ajakulu (3).json": {
+      "bytes": 4749,
+      "sha256": "39862d4a250ec12c186245d2613aed14c3c84ea3107ed3a08c7d549dd7c138f2"
+    },
+    "selqiro-teenuse-pildikinnitus-20261208-raport-20261208-133522Z-014c318650e2.json": {
+      "bytes": 1538909,
+      "sha256": "33b0fe03a72d6b20da98361311241c3dac6f7178c22e37d26336781469b98646"
+    },
+    "timing-review.json": {
+      "bytes": 45036,
+      "sha256": "a6bf35f2c9f02578df6faa21602ed151c445415fdc9dcf2daf7f58787a6232c8"
+    }
+  },
+  "format": "selqiro-service-source-claim-accepted-20261208-v1",
+  "functional_evidence": {
+    "desktop_confirmed_photos": 10,
+    "desktop_screenshot_total_ms": 50976,
+    "latest_json_device": "not_recorded",
+    "latest_json_outcome": "published",
+    "latest_json_total_ms": 55381.7,
+    "universal_failure_or_load_guarantee": false,
+    "user_report": "testisin telefonis ja arvutis, arvutis on natuke kiirem"
+  },
+  "installation": {
+    "build": "passed",
+    "commit_push": "verified",
+    "handoff": "passed",
+    "independent_review_checks_passed": 29,
+    "separate_sql_readback": "passed",
+    "sql_apply_count": 1,
+    "targeted_tests_passed": 27
+  },
+  "limitations": [
+    "Deployment 58 s is not publication time.",
+    "Latest JSON total 55.3817 s has no recorded device; desktop screenshot is 50.976 s.",
+    "No prior installer, SQL apply or production publication was replayed merely to accept this baseline."
+  ],
+  "source_files": 3179,
+  "status": "accepted_actual_mac_report_matching_deployment_and_user_publication"
+}

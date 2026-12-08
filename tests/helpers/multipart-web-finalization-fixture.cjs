@@ -44,7 +44,7 @@ function harness(options = {}) {
   const calls = [], payloads = [];
   function finish(kind) {
     sessions[kind] = {...sessions[kind], state: 'completed', complete_key: id(kind === 'source' ? 70 : 71),
-      part_etag: 'synthetic-etag', completed: true, storage_object_id: id(kind === 'source' ? 80 : 81)};
+      part_etag: sessions[kind].part_etag ?? 'synthetic-etag', completed: true, storage_object_id: id(kind === 'source' ? 80 : 81)};
   }
   function claimSource() {
     const process = state.webState === 'unclaimed'; if (process) state.webState = 'processing';
@@ -54,10 +54,23 @@ function harness(options = {}) {
   }
   const s3 = {
     create: async () => {throw Error('Unexpected new multipart session');},
-    listOnePart: async session => {calls.push('storage:list:' + session.kind); return options.partMissing ? null : 'synthetic-etag';},
-    complete: async session => {calls.push('storage:complete:' + session.kind); return 'synthetic-etag';},
-    putWebPart: async (session, bytes) => {
+    listOnePart: async (session, signal) => {
+      calls.push('storage:list:' + session.kind);
+      return options.listPart ? options.listPart(session, signal) : options.partMissing ? null : 'synthetic-etag';
+    },
+    complete: async (session, signal) => {
+      calls.push('storage:complete:' + session.kind);
+      return options.complete ? options.complete(session, signal) : 'synthetic-etag';
+    },
+    putWebPart: async (session, bytes, signal) => {
       calls.push('storage:write:web'); assert.equal(session.kind, 'web'); assert.deepEqual(bytes, webBytes);
+      const acknowledgement = Object.freeze({schema_version: 1, kind: 'web', session_id: session.session_id,
+        object_id: session.object_id, attempt_id: session.attempt_id, slot_id: session.slot_id, request_key: session.request_key,
+        bucket_id: session.bucket_id, object_path: session.object_path, upload_id: session.upload_id,
+        storage_version: session.storage_version, part_key: session.part_key, part_sign_epoch: session.part_sign_epoch,
+        part_number: 1, expected_bytes: session.expected_bytes, expected_sha256: session.expected_sha256,
+        etag: options.webPartEtag ?? 'synthetic-etag'});
+      return options.webPut ? options.webPut({session, bytes, signal, acknowledgement}) : acknowledgement;
     },
     presignSourcePart: async session => {
       calls.push('storage:sign:source'); return {url: ORIGIN + '/synthetic-signed-source',
@@ -98,14 +111,22 @@ function harness(options = {}) {
     if (body.p_request_key !== undefined) assert.equal(body.p_request_key, command.requestKey);
     if (name === 'get_listing_multipart_v2') return Response.json(sessions[kind]);
     if (name === 'reserve_listing_multipart_v2') return Response.json({session: sessions[kind], create_allowed: false, create_key: null});
-    if (name === 'claim_listing_multipart_part_v2') return Response.json({session: sessions[kind], part_allowed: true});
+    if (name === 'claim_listing_multipart_part_v2') return Response.json({session: sessions[kind],
+      part_allowed: kind === 'web' && options.webPartAllowed !== undefined ? options.webPartAllowed : true});
     if (name === 'claim_listing_multipart_complete_v2') {
-      sessions[kind] = {...sessions[kind], state: 'completing', complete_key: id(kind === 'source' ? 70 : 71), part_etag: body.p_part_etag};
-      return Response.json({session: sessions[kind], complete_allowed: true});
+      const commit = () => {
+        sessions[kind] = {...sessions[kind], state: 'completing', complete_key: id(kind === 'source' ? 70 : 71), part_etag: body.p_part_etag};
+        return {session: sessions[kind], complete_allowed: true};
+      };
+      if (options.completeClaim) return options.completeClaim({body, kind, sessions, commit, signal: init.signal});
+      return Response.json(commit());
     }
     if (name === 'record_listing_multipart_completed_v2') {
       const k = body.p_object_id === sessions.source.object_id ? 'source' : 'web';
-      assert.equal(body.p_complete_key, sessions[k].complete_key); finish(k); return Response.json(sessions[k]);
+      assert.equal(body.p_complete_key, sessions[k].complete_key);
+      const commit = () => {finish(k); return sessions[k];};
+      if (options.completedRecord) return options.completedRecord({body, kind: k, sessions, commit, signal: init.signal});
+      return Response.json(commit());
     }
     if (name === 'record_listing_multipart_verified_v2') {
       assert.equal(body.p_observed_sha256, sessions[kind].expected_sha256);

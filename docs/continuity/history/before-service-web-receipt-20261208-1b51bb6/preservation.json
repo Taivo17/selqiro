@@ -1,0 +1,41 @@
+{
+  "base_commit": "1b51bb6b68e6ccab7e2306fae53e70a47cc32fdb",
+  "files": {
+    "docs/02_AI_MEMORY.md": {
+      "bytes": 468455,
+      "preserved_as": "unchanged suffix after new dated section",
+      "sha256": "884bfd8d42c06093879b64dadf8c57dfa5dbd5416d8ddf5d3b1a6fc937a22c6c"
+    },
+    "docs/33_V2_PRODUCTION_ARCHITECTURE.md": {
+      "bytes": 495190,
+      "preserved_as": "unchanged suffix after new dated section",
+      "sha256": "027e8a13d32e10af6044647bc3833e6a0b6ab239060ca675e6c32f1df35a77a9"
+    },
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "archived_as": "docs/continuity/history/before-service-web-receipt-20261208-1b51bb6/99_V2_HANDOFF_NEXT_CHAT.md",
+      "bytes": 12003,
+      "sha256": "24499081441fd109ba85dfa683603e0d154009db337e7df93f0eb8edf93f3940"
+    },
+    "docs/ET_KOKKUVOTE.md": {
+      "bytes": 509181,
+      "preserved_as": "unchanged suffix after new dated section",
+      "sha256": "9ba825a6a1b5f9dcfbb23d5c56e3603a391e1d7d92cda5d10276ab48c241d1ec"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "archived_as": "docs/continuity/history/before-service-web-receipt-20261208-1b51bb6/CURRENT_STATE.json",
+      "bytes": 11955,
+      "sha256": "d09da3d3390b6285f9c1dae3887e60da6185335c7f57fc118fdb02998fbe5541"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "archived_as": "docs/continuity/history/before-service-web-receipt-20261208-1b51bb6/HOSTED_PORTAL.md",
+      "bytes": 1772,
+      "sha256": "b71d8db7f1381d063b9eab213d1d57b5296179fe8ab419d4bdbd63ce2acae31a"
+    },
+    "docs/selqiro-dev-log.md": {
+      "bytes": 311192,
+      "preserved_as": "unchanged suffix after new dated section",
+      "sha256": "5d6de4cd59d64724f3ce9166345c7be84330c543c002872622568074ea1697ed"
+    }
+  },
+  "format": "selqiro-history-preservation-v1"
+}

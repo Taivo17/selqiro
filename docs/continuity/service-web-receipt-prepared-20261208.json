@@ -1,0 +1,50 @@
+{
+  "accepted_source_files": 3179,
+  "base_commit": "1b51bb6b68e6ccab7e2306fae53e70a47cc32fdb",
+  "base_tree": "176e5b384985c989263cdc5c1252bc0da8b7fefd",
+  "behavior": {
+    "actual_completion_and_authority_retained": true,
+    "full_source_and_web_read_hash_length_retained": true,
+    "immutable_dispatch_binding": true,
+    "new_web_list_requests_removed_per_fresh_successful_photo": 1,
+    "ordinary_listing_default_unchanged": true,
+    "raw_etag_preserved": true,
+    "recovery_uses_existing_list": true,
+    "sequential_photo_processing_retained": true,
+    "service_only_opt_in": true,
+    "uncertain_reply_is_success": false
+  },
+  "database": {
+    "new_functions": 0,
+    "preflight": "exact existing completion RPC and provider parts metadata contract; read only before source mutation and before commit/push",
+    "writes": 0
+  },
+  "evidence_limit": "This prepared change has no measured production speedup. Read-only catalog checks do not prove a specific hosted provider version or overall availability.",
+  "format": "selqiro-service-web-receipt-prepared-20261208-v1",
+  "history": "docs/continuity/history/before-service-web-receipt-20261208-1b51bb6",
+  "input_timing": {
+    "desktop_screenshot_total_ms": 50976,
+    "isolated_before_after_benchmark": false,
+    "json_device": "not_recorded",
+    "json_image_verify_ms": 30603.6,
+    "json_total_ms": 55381.7,
+    "json_web_finalize_ms": 4726.9,
+    "photos": 10
+  },
+  "package_name": "selqiro-teenuse-pildikviitung-20261208",
+  "recorded_on": "2026-12-08 Europe/Tallinn",
+  "scope": "service_web_receipt",
+  "validation": {
+    "application_proof": "proof/validation/tests-result.json",
+    "build_proof": "proof/validation/build-result.json",
+    "handoff_proof": "proof/validation/handoff-result.json",
+    "production_status": "awaiting_actual_user_run_and_matching_deployment",
+    "release_requires": [
+      "targeted_application_and_real_sdk_transport_tests",
+      "unchanged_final_source_during_tests_and_build",
+      "generated_handoff_check",
+      "fresh_next_build",
+      "sealed_updater_framework_checks"
+    ]
+  }
+}

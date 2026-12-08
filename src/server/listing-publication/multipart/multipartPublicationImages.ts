@@ -7,8 +7,8 @@ import { WEB_IMAGE, WebImageError, webFail, webRecord, copyWebCommand, copyWebBi
 import { readWebObjectBytes } from "../web/webObjectHttp";
 import { createCleanupOne } from "../final/cleanupOne";
 import { cleanupFamilyTask } from "../final/cleanupFamilyTask";
-import { multipartConfig, copyMultipartSession, createMultipartS3Transport, createHostedMultipartS3Transport,
-  type MultipartPublicationConfig, type MultipartKind, type MultipartSession, type BrowserPartGrant } from "./s3Transport";
+import { multipartConfig, copyMultipartSession, copyWebPartReceipt, createMultipartS3Transport, createHostedMultipartS3Transport,
+  type MultipartPublicationConfig, type MultipartKind, type MultipartSession, type BrowserPartGrant, type WebPartReceipt } from "./s3Transport";
 import { isHostedPreviewConfig, type HostedPreviewConfig } from "../journey/hostedPreviewConfig";
 import { timePublicationStage, type PublicationTimingSink } from "../journey/publicationTiming";
 export type { MultipartPublicationConfig } from "./s3Transport";
@@ -20,7 +20,7 @@ export type MultipartImageResult = Readonly<{ kind: "ready"; receipt: WebReceipt
 export type MultipartSettlementCommand = Readonly<{ expectedUserId: string; expectedIdentityId: string; attemptId: string; requestKey: string }>;
 export type MultipartSettlementResult = Readonly<{ kind: "pending" | "needs_attention" | "settled"; attemptId: string; filesRemaining: number | null }>;
 export type MultipartImageOptions = Readonly<{ webFinalization: "separate-v1" | "atomic-v1";
-  sourceClaim?: "separate-v1" | "atomic-v1" }>;
+  sourceClaim?: "separate-v1" | "atomic-v1"; webPartReceipt?: "list-v1" | "acknowledged-v1" }>;
 const defaultOptions: MultipartImageOptions = Object.freeze({ webFinalization: "separate-v1" });
 type Sanitizer = (input: Buffer) => Promise<SanitizedListingImage>;
 type Rpc = (name: string, body: object, detached?: boolean) => Promise<unknown>;
@@ -55,6 +55,8 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
   if (webFinalization !== "separate-v1" && webFinalization !== "atomic-v1") return webFail("configuration");
   const sourceClaim = options.sourceClaim === undefined ? "separate-v1" : options.sourceClaim;
   if (sourceClaim !== "separate-v1" && sourceClaim !== "atomic-v1") return webFail("configuration");
+  const webPartReceipt = options.webPartReceipt === undefined ? "list-v1" : options.webPartReceipt;
+  if (webPartReceipt !== "list-v1" && webPartReceipt !== "acknowledged-v1") return webFail("configuration");
   const serviceHeaders = { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}`, "content-type": "application/json" };
 
   async function run(accessToken: string, input: WebCommand, allowSourcePart: boolean,
@@ -109,14 +111,21 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         return null;
       }
     }
-    async function completeSession(session: MultipartSession, listedEtag?: string | null): Promise<MultipartSession | null> {
+    async function completeSession(session: MultipartSession, listedEtag?: string | null,
+        freshPart?: WebPartReceipt): Promise<MultipartSession | null> {
       if (session.completed) return session;
       if (session.state !== "open" || session.problem !== null) return null;
-      const part = listedEtag === undefined ? await s3.listOnePart(session, signal) : listedEtag;
+      const part = freshPart === undefined
+        ? listedEtag === undefined ? await s3.listOnePart(session, signal) : listedEtag
+        : copyWebPartReceipt(freshPart, session).etag;
       if (part === null) return null;
       const claimed = webRecord(await rpc("claim_listing_multipart_complete_v2", {
         ...commandArgs, p_kind: session.kind, p_part_etag: part }), ["session", "complete_allowed"]);
       session = parse(claimed.session, session.kind);
+      if (freshPart !== undefined) {
+        copyWebPartReceipt(freshPart, session);
+        if (session.part_etag !== freshPart.etag) return webFail("invalid_response");
+      }
       if (typeof claimed.complete_allowed !== "boolean") return webFail("invalid_response");
       if (!claimed.complete_allowed) return session.completed ? session : null;
       if (session.state !== "completing" || !session.complete_key || session.part_etag !== part) return webFail("invalid_response");
@@ -124,8 +133,13 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
         const completedEtag = await s3.complete(session, signal);
         // This is the only callsite that can record Complete success. It has the
         // fully parsed genuine successful provider response for this one dispatch.
-        return parse(await rpc("record_listing_multipart_completed_v2", { p_object_id: session.object_id,
+        const completed = parse(await rpc("record_listing_multipart_completed_v2", { p_object_id: session.object_id,
           p_complete_key: session.complete_key, p_complete_etag: completedEtag }, true), session.kind);
+        if (freshPart !== undefined) {
+          copyWebPartReceipt(freshPart, completed);
+          if (completed.part_etag !== freshPart.etag) return webFail("invalid_response");
+        }
+        return completed;
       } catch {
         await problem(session, "complete_outcome_unknown");
         return null;
@@ -152,9 +166,10 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
       if (!session.completed || !session.verified) return webFail("invalid_response");
       return { session, bytes: observed.bytes };
     }
-    async function finishWeb(binding: WebBinding, intent: WebIntent, web: MultipartSession): Promise<MultipartImageResult> {
+    async function finishWeb(binding: WebBinding, intent: WebIntent, web: MultipartSession,
+        freshPart?: WebPartReceipt): Promise<MultipartImageResult> {
       if (web.problem !== null || web.state === "needs_attention") return attention(web.problem);
-      const done = await timePublicationStage(timing, "web_finalize", () => completeSession(web));
+      const done = await timePublicationStage(timing, "web_finalize", () => completeSession(web, undefined, freshPart));
       if (!done) return pending();
       if (done.expected_sha256 !== intent.web_sha256 || done.expected_bytes !== intent.web_bytes ||
           done.object_id !== binding.web_object_id) return webFail("invalid_response");
@@ -275,13 +290,19 @@ function createMultipartImageFlow(config: Readonly<{ publicKey: string; serviceK
       const partClaim = webRecord(await timePublicationStage(timing, "web_session", () => rpc("claim_listing_multipart_part_v2", { ...commandArgs, p_kind: "web" })), ["session", "part_allowed"]);
       web = parse(partClaim.session, "web");
       if (typeof partClaim.part_allowed !== "boolean") return webFail("invalid_response");
+      let freshPart: WebPartReceipt | undefined;
       if (partClaim.part_allowed) {
         const sent = Buffer.from(owned.bytes);
         if (sent.length !== web.expected_bytes || webHash(sent) !== web.expected_sha256) return webFail("invalid_response");
-        try { await timePublicationStage(timing, "web_write", () => s3.putWebPart(web!, sent, signal)); }
+        try {
+          const acknowledged = await timePublicationStage(timing, "web_write", () => s3.putWebPart(web!, sent, signal));
+          if (webPartReceipt === "acknowledged-v1") freshPart = copyWebPartReceipt(acknowledged, web);
+        }
         catch { await problem(web, "part_outcome_unknown"); return attention(); }
       }
-      return await finishWeb(binding, intent, web);
+      // A receipt exists only after this dispatch's acknowledged WEB write.
+      // Prepared/recovery paths and denied part claims still observe ListParts.
+      return await finishWeb(binding, intent, web, freshPart);
     } catch (error) {
       if (error instanceof PrivateUploadError) return pending();
       if (error instanceof WebImageError) {

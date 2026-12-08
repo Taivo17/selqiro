@@ -1,3 +1,34 @@
+<!-- SELQIRO_SERVICE_WEB_RECEIPT_PREPARED_20261208 -->
+## 08.12.2026 — teenuse järgmine kiirendus säilitab töökindluse
+
+Kasutaja kinnitas 1b51bb6 järel avaldamise telefonis ja arvutis ning lubas
+teha järgmise paranduse tingimusel, et töökindlus säilib. 1b51bb6 Maci
+paigaldus, eraldi SQL-järelkontroll, täielik lähtepuu, commit/push ja sama
+commit'i Ready / Production on vastu võetud. Töökaartide profiilipildid
+on kasutaja poolt heaks kiidetud.
+
+Uus teenuse serveritee kasutab just lõppenud WEB-pildi üleslaadimise
+kontrollitud vastust ühe korduva osade loendi päringu vältimiseks.
+Vastus on seotud täpse sessiooni, objekti, versiooni, osa ning baitide
+pikkuse ja räsiga. Andmebaasi lõpetamisõigus, päris salvestuse lõpetamine,
+täielik baitide järelkontroll ja katkestuste taastamine jäävad nõutuks.
+Taastatud katsel kasutatakse senist loendipäringut. Ebamäärane vastus
+ei ole õnnestumine ega luba uut automaatset saatmist.
+
+Praegune pakett on selqiro-teenuse-pildikviitung-20261208. See kontrollib
+enne paigaldamist ja avaldamist olemasolevat andmebaasilepingut ainult
+lugemisega. Väljastamine nõuab täpse lähtepuuga sihitud katseid, üleandmist,
+värsket build'i ja paketi kontrolli. Uue versiooni Maci jooks, Verceli
+tulemus ja tegelik ajavõit on järgmise kasutuskatse ülesanne.
+
+Üks praegune juhis: docs/continuity/HOSTED_PORTAL.md. Täpne leping:
+docs/architecture/service-web-upload-receipt-20261208.md. Teenuse järel
+vaadatakse tavakuulutuste lisamisaega; väike avaldajapilt teenuse ja
+tavakuulutuse kaardil jääb hilisemaks kaalumiseks. Kõik allolevad varasemad
+otsused säilivad ajaloona.
+
+---
+
 
 <!-- SELQIRO_JOB_SEARCH_PURPOSE_PREPARED_20261126 -->
 ## 26.11.2026 — töökuulutuse muutmine vastu võetud; otsingusuunad ette valmistatud

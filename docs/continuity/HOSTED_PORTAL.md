@@ -1,38 +1,52 @@
-# Teenuse piltide kinnitamise kiirendus
+# Teenuse piltide kinnitamise väike kiirendus
 
-Kinnitatud alus on cd5de70. Viimases katses õnnestus kümne pildiga teenuse
-avaldamine 56,1598 sekundiga; piltide kinnitamise osa oli 33,6519 sekundit.
-Uus pakett ühendab algpildi kinnituse ja töötlemisõiguse küsimise üheks
-andmebaasitehinguks. Kõik senised kontrollid jäävad alles.
+Pakett: **selqiro-teenuse-pildikviitung-20261208**  
+Alus: **1b51bb6**  
+Uue commit'i pealkiri: **Reuse acknowledged service WEB upload receipts**
+
+## Mida parandus teeb?
+
+Server kasutab äsja edukalt üles laaditud teenusepildi kontrollitud vastust,
+et jätta ära üks korduv salvestusteenuse päring. Kümne värske eduka pildi
+korral tähendab see kümmet päringut vähem. Tegelik ajavõit selgub pärast
+paigaldamist samade piltidega tehtud katsest.
+
+Pildi sisu, pikkus ja räsi kontrollitakse endiselt tervikuna. Ka omanik,
+avalduse ja pildi seos, tegelik salvestuse lõpetamine ning lõplik avaldamine
+peavad kinnituse saama. Pooleli jäänud katse taastamisel kasutatakse senist
+olekukontrolli. Piltide kvaliteet ja järjestikune saatmine säilivad.
+
+Uuendaja kontrollib olemasolevat andmebaasilepingut ainult lugemisega.
+Selle paketiga uusi andmebaasifunktsioone ei paigaldata. Kui tegelik
+lähteversioon või kontrollitav leping ei vasta paketi alusele, peatub
+uuendaja koos raportiga.
 
 ## Paigaldamine
 
-Laadi alla selqiro-teenuse-pildikinnitus-20261208.zip ja ava ZIP topeltklõpsuga.
-Downloads-kaustas peab tekkima kaust selqiro-teenuse-pildikinnitus-20261208,
-mille sees on uuenda.py. Seejärel käivita Terminalis:
+1. Laadi alla **selqiro-teenuse-pildikviitung-20261208.zip**.
+2. Ava ZIP topeltklõpsuga. Downloads-kaustas peab tekkima kaust
+   **selqiro-teenuse-pildikviitung-20261208**, mille sees on **uuenda.py**.
+3. Käivita Terminalis üks käsk:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildikinnitus-20261208/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teenuse-pildikviitung-20261208/uuenda.py" --publish
 ```
 
-Uuendaja kontrollib täpset lähteversiooni ja andmebaasi seisu, rakendab
-piiratud muudatuse ning käivitab sihitud testid ja värske build'i. Uus
-andmebaasifunktsioon paigaldatakse ühe tehinguga. Selle tulemus kinnitatakse
-eraldi lugemisega enne commit/push'i. Commit'i pealkiri on
-**Combine source verification and WEB processing claims**.
+Uuendaja kontrollib Git-seisu ja sõltuvusi, rakendab piiratud failimuudatuse,
+käivitab sihitud testid, üleandmise kontrolli ning värske build'i ja
+kontrollib andmebaasilepingut uuesti enne commit/push'i. Lõpus näitab
+Terminal **SAADA SEE FAIL** ning valib selle jooksu JSON-raporti Finderis.
 
-Lõpus avaneb Finderis selle jooksu JSON-raport ja Terminal näitab
-SAADA SEE FAIL. Saada raport ja uue commit'i Ready / Production vaade.
-Kui näed STOP teadet, saada sama jooksu raport; ära käivita vana parandust
-ega proovi SQL-i käsitsi korrata.
+Saada see raport ja sama uue commit'i **Ready / Production** vaade.
+Kui jooks peatub **STOP** teatega, saada sama jooksu raport. Alles see
+näitab, kuhu töö jõudis; varasemaid parandusi pole vaja uuesti käivitada.
 
-## Järgmine ajamõõtmine
+## Ajavõrdlus pärast paigaldamist
 
-Pärast uue versiooni valmimist lisa üks teenus võimaluse korral samade
-kümne fotoga. Laadi pärast õnnestumist alla teenuse JSON-ajaraport enne
-lehe taaslaadimist. Võrdleme kogukestust ja piltide kinnitamise aega koos
-failide mahu ning avaldamise alguseks valmis piltide arvuga.
+Lisa üks teenus võimaluse korral samade kümne fotoga. Oota kõigi piltide
+kinnitamist ning laadi alla **teenuse JSON-ajaraport** enne lehe sulgemist
+või uue teenuse lisamist. Märgi juurde, kas katse oli telefonis või arvutis.
 
-Kümne pildi puhul jääb ära kümme serveri ja andmebaasi vahelist päringut.
-Tegelik ajavõit selgub sellest uuest katsest. Tavakuulutuste lisamisaja
-vaatame üle pärast teenuse sammu.
+Võrdleme kogukestust, piltide kinnitamise aega, failide mahtu ja seda, mitu
+pilti olid Avalda vajutamisel valmis. Töökindluse tunnuseks on kinnitatud
+avaldamine kõigi kümne pildiga. Verceli ehitamise sekundid on eraldi näitaja.

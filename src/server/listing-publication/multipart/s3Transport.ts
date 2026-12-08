@@ -2,7 +2,7 @@ import { S3Client, CreateMultipartUploadCommand, UploadPartCommand, ListPartsCom
   CompleteMultipartUploadCommand, AbortMultipartUploadCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { isUploadUuid } from "../../../entities/listing/model/privatePublicationUpload";
-import { WEB_IMAGE, hashValid, webFail, webRecord, type WebCommand } from "../web/webImageContract";
+import { WEB_IMAGE, hashValid, sameRecord, webFail, webRecord, type WebCommand } from "../web/webImageContract";
 import { isHostedPreviewConfig, type HostedPreviewConfig } from "../journey/hostedPreviewConfig";
 import { hostedServerS3Credentials, hostedSourceS3Credentials, type HostedSourceS3Credentials } from "./hostedS3Credentials";
 
@@ -25,6 +25,15 @@ export type MultipartSession = Readonly<{
 }>;
 export type BrowserPartGrant = Readonly<{ url: string; headers: Record<string, string>;
   expiresAt: number; expectedBytes: number; sha256: string }>;
+/** Request-local evidence of this server's acknowledged WEB UploadPart dispatch.
+ * It is neither a browser capability nor proof of the completed object's bytes. */
+export type WebPartReceipt = Readonly<{
+  schema_version: 1; kind: "web"; session_id: string; object_id: string;
+  attempt_id: string; slot_id: string; request_key: string;
+  bucket_id: "listing-publication-private"; object_path: string;
+  upload_id: string; storage_version: string; part_key: string; part_sign_epoch: number;
+  part_number: 1; expected_bytes: number; expected_sha256: string; etag: string;
+}>;
 const sessionKeys = ["schema_version", "session_id", "object_id", "kind", "attempt_id", "slot_id", "request_key",
   "bucket_id", "object_path", "expected_bytes", "expected_sha256", "state", "upload_id", "storage_version",
   "part_key", "part_sign_epoch", "complete_key", "part_etag", "storage_object_id", "completed", "verified", "problem"];
@@ -73,6 +82,25 @@ function uploadId(session: MultipartSession): string {
 function etag(value: unknown): string {
   if (typeof value !== "string" || value.length < 1 || value.length > 256 || /[\x00-\x1f\x7f]/.test(value)) return webFail("invalid_response");
   return value;
+}
+function webPartBinding(session: MultipartSession): Omit<WebPartReceipt, "etag"> {
+  const s = { ...session };
+  if (s.kind !== "web" || !isUploadUuid(s.part_key) || !isUploadUuid(s.storage_version) ||
+      !Number.isSafeInteger(s.part_sign_epoch) || Number(s.part_sign_epoch) < 1) return webFail("invalid_response");
+  return Object.freeze({ schema_version: 1, kind: "web", session_id: s.session_id, object_id: s.object_id,
+    attempt_id: s.attempt_id, slot_id: s.slot_id, request_key: s.request_key,
+    bucket_id: s.bucket_id, object_path: s.object_path, upload_id: uploadId(s), storage_version: s.storage_version,
+    part_key: s.part_key, part_sign_epoch: s.part_sign_epoch as number, part_number: 1,
+    expected_bytes: s.expected_bytes, expected_sha256: s.expected_sha256 });
+}
+/** Only a fresh server dispatch supplies this value. Strict equality prevents a
+ * receipt from another upload, claim, object or byte intent replacing ListParts. */
+export function copyWebPartReceipt(value: unknown, session: MultipartSession): WebPartReceipt {
+  const expected = webPartBinding(session);
+  const r = webRecord(value, [...Object.keys(expected), "etag"]);
+  const receipt = Object.freeze({ ...expected, etag: etag(r.etag) });
+  if (!sameRecord(r, receipt)) return webFail("invalid_response");
+  return receipt;
 }
 
 /** AWS SDK supplies signing/XML parsing only. Semantics come from the pinned
@@ -163,12 +191,23 @@ function createBoundS3Transport(endpoint: string, region: string,
       return Object.freeze({ url, headers: { "content-type": "application/octet-stream" }, expiresAt,
         expectedBytes: session.expected_bytes, sha256: session.expected_sha256 });
     },
-    async putWebPart(session: MultipartSession, bytes: Buffer, signal?: AbortSignal): Promise<void> {
-      if (session.kind !== "web" || session.state !== "open" || !session.part_key || bytes.length !== session.expected_bytes) return webFail("invalid_response");
-      const r = await bounded(s => client.send(new UploadPartCommand({ Bucket: session.bucket_id, Key: session.object_path,
-        UploadId: uploadId(session), PartNumber: 1, ContentLength: bytes.length, Body: bytes }), { abortSignal: s }), signal);
+    async putWebPart(session: MultipartSession, bytes: Buffer, signal?: AbortSignal): Promise<WebPartReceipt> {
+      // Capture the exact request before the SDK first awaits credentials or I/O;
+      // callers cannot relabel its acknowledgement or change its queued body.
+      const snapshot = Object.freeze({ ...session });
+      if (snapshot.state !== "open" || snapshot.problem !== null || snapshot.completed || snapshot.verified) return webFail("invalid_response");
+      const binding = webPartBinding(snapshot), body = Buffer.from(bytes);
+      if (body.length !== binding.expected_bytes) return webFail("invalid_response");
+      const r = await bounded(async s => {
+        const response = await client.send(new UploadPartCommand({ Bucket: binding.bucket_id, Key: binding.object_path,
+          UploadId: binding.upload_id, PartNumber: 1, ContentLength: body.length, Body: body }), { abortSignal: s });
+        if (s.aborted) return webFail("aborted");
+        return response;
+      }, signal);
       if (r.$metadata.httpStatusCode !== 200) return webFail("invalid_response");
-      etag(r.ETag); // Not content verification and never the client's assertion.
+      // Preserve the provider's raw ETag exactly. Full GET/hash/length proof and
+      // the live primary-metadata completion claim still follow this receipt.
+      return Object.freeze({ ...binding, etag: etag(r.ETag) });
     },
     async listOnePart(session: MultipartSession, signal?: AbortSignal): Promise<string | null> {
       const r = await bounded(s => client.send(new ListPartsCommand({ Bucket: session.bucket_id,
