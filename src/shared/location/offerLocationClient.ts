@@ -1,3 +1,4 @@
+import { awaitBoundedRead } from "../async/awaitBoundedRead";
 import { supabaseBrowserClient } from "../supabase/browserClient";
 import { exactLocationKeys, type LocationSuggestion } from "../../entities/location/model/location";
 import { OfferLocationError, parseOfferLocationSuggestion, type OfferLocationActor,
@@ -9,7 +10,9 @@ const failures: readonly OfferLocationFailure[] = ["invalid", "selectionExpired"
   "forbidden", "conflict", "rateLimited", "unavailable", "unknown"];
 async function post(actor: OfferLocationActor, action: "initial" | "suggest" | "horse-default", input: object, signal: AbortSignal): Promise<unknown> {
   if (signal.aborted) throw new OfferLocationError("unknown");
-  const {data, error} = await supabaseBrowserClient.auth.getSession();
+  const {data, error} = await awaitBoundedRead(() => supabaseBrowserClient.auth.getSession(), signal, 12000,
+    {timeout: () => new OfferLocationError("unavailable"), aborted: () => new OfferLocationError("unknown")});
+  if (signal.aborted) throw new OfferLocationError("unknown");
   if (error || !data.session?.access_token || data.session.user.id !== actor.userId) throw new OfferLocationError("authChanged");
   const controller = new AbortController(), abort = () => controller.abort(), timer = setTimeout(abort, 30000);
   signal.addEventListener("abort", abort, {once: true});

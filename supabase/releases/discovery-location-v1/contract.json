@@ -1,0 +1,61 @@
+{
+  "format": "selqiro-discovery-location-v1",
+  "accepted_base_commit": "04bf9e0f686424bd7b20eeec42f9c969e831dc95",
+  "accepted_before_catalog": "1d7f986e84b2748fe7ddfb168643ddd720eb89a2820530c50f88dc52ebd8e5a5",
+  "bootstrap_limit": 10000,
+  "cube_version": "1.5",
+  "guard_sqlstate": {
+    "context_unrecognized": "P0001",
+    "before_catalog_changed": "P0001",
+    "partial_installation": "P0001",
+    "cube_unavailable": "P0001",
+    "bootstrap_capacity": "P0001",
+    "catalog_changed_before_apply": "P0001",
+    "authority_changed": "P0001",
+    "target_inventory_changed": "P0001",
+    "private_access_changed": "P0001",
+    "installation_receipt_changed": "P0001",
+    "after_catalog_changed": "P0001",
+    "cube_configuration_unrecognized": "P0001",
+    "cube_owner_changed": "P0001",
+    "cube_default_version_unrecognized": "P0001"
+  },
+  "guard_prefix": "discovery_location_release_",
+  "sources": [
+    {
+      "path": "00_core.sql",
+      "sha256": "1f5edf660e139ec1a67d01157a66ae5ddefb185eed4d5a10515ad6502f7e9eff"
+    },
+    {
+      "path": "01_centers.sql",
+      "sha256": "2d46808d3c7e502ebfbf0eb884c0ba127bb1fd789ff71b1fdbe641168c4fc187"
+    },
+    {
+      "path": "02_horse_location.sql",
+      "sha256": "2ff809789ce362953504fde52d5aa17d9dca2c2c95e4b447d9e933de6faec876"
+    },
+    {
+      "path": "03_projection.sql",
+      "sha256": "bce5e1911d3a4df605d9bc773b01e9f38b5f3bafc0f846e37d074eea827b223c"
+    },
+    {
+      "path": "04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "path": "05_search.sql",
+      "sha256": "6118f51dfcdc270a378f9800cad6c210083cb149f9ae85d8fc8ea37d90c744ee"
+    }
+  ],
+  "manifest_sha256": "a59c87ec5d67990b8feb61c424e302164ea4e5a8850ab932724e0916ecfde89d",
+  "cube_context_sha256": "a82fb6c7884aba470e411743403c37cdd9f6eee468e5c2513c2cfb6e36ee91d4",
+  "cube_owner_contract": "one owner predicted from registered configuration; native caller or delegated bootstrap OID 10",
+  "cube_version_contract": "explicit 1.5; off or warn only; warn requires observed control default exactly 1.5; default bound into configuration fingerprint",
+  "parser_template_sha256": "c65356ccd5df038a7e0a553ea9db09cef2ac645be732a0517ce6f664482edd8a",
+  "catalog_source": "supabase/releases/table-privilege-repair-v1/catalog-query.sql",
+  "catalog_sha256": "0d4bc922572820a51c075cd11511f01b5dcd78152fcd347c1bf81be82b039eef",
+  "preserved": "all prior catalog fields except three horse helper bodies, one kind constraint and the ten exact added triggers",
+  "provider_managed_defaults": "unchanged",
+  "builder_sha256": "e18f79f284b49ed20e2107dea2808701c1f7ce73316ffde85823de15ca6a1e9c",
+  "base_fingerprint": "e1612dade0a5bf7a99ce2f725faa9e2fb130beea1163b5999198db91445d5167"
+}

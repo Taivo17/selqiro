@@ -1,3 +1,77 @@
+## 09.12.2026 — parandatud käivitus pärast LOCAL_ERROR teadet
+
+Kell 21:26 saadetud kuvatõmmisel peatus WARN-jätk kohe `LOCAL_ERROR`
+teatega ega loonud raportit. Külmutatud käivituskoodi kordus tuvastas
+enne uue päeviku loomist vale lukufaili nime: diagnostika kasutab
+`diagnostic.lock`, kaks varasemat paigalduspäevikut `update.lock`.
+See kooditee peatub enne lähtekoodi muutmist ja andmebaasipäringuid.
+
+Kehtiv jätk on **selqiro-asukohaotsingu-kaivitus-20261209/jatka.py --publish**.
+Kasutusjuhis: `docs/continuity/HOSTED_PORTAL.md`. Rakenduse, SQL-i ja testide
+sisendid säilivad; muudetud on käivitus ning praeguse seisu juhised.
+Vana kohe peatunud paketi päeviku ootamatu olemasolu peatab uue jätku.
+Paketid ja varasemad päevikud jäävad muutmata. Edukas Supabase'i paigaldus,
+commit/push ja uus Verceli deployment vajavad endiselt käivitusraportit.
+
+Allpool olevad varasemad paketinimed ja käivitamisjuhised on ajalugu.
+
+---
+
+## 09.12.2026 — praegune asukohaotsingu jätk pärast kinnitatud diagnostikat
+
+21:05 lugemisraport kinnitab täpset algkataloogi ja uute otsinguobjektide
+puudumist. Keeldumise põhjus on registreeritud supautils WARN, mida vana
+eelkontroll ei toetanud. Uus piiratud parandus kontrollib WARN-režiimis
+cube kontrollfaili vaikimisi versiooni 1.5 ja säilitab omanike, õiguste,
+kataloogi ning lõppobjektide täpse kontrolli. Vana kolme jooksu päevikud
+jäävad muutmata; uuel paketil on eraldi ühekordne kavatsus.
+
+Kehtiv juhis: `docs/continuity/HOSTED_PORTAL.md`.
+Põhjendus ja tõendi piir: `docs/architecture/discovery-location-warn-recovery-20261209.md`.
+Uus SQL-paigaldus, commit/push ja deployment ei ole veel kinnitatud.
+
+---
+
+<!-- SELQIRO_DISCOVERY_RECOVERY_20261209 -->
+## 09.12.2026 — asukohaotsingu STOP vastu võetud; piiratud jätk
+
+Maci asukohaotsingu jooks paigaldas 111 faili ja läbis 155 kontrolli,
+üleandmise ning build’i. Ühe SQL-rakenduse lõppkontroll peatas; andmebaasi
+lõppseis jäi raportis teadmata ning commit/push jäi tegemata. Vana
+rakenduskavatsus on kasutatud ja seda ei korrata.
+
+Uus kitsas jätk kontrollib laiendi looja sõltuvust Supabase’i seadistusest.
+Enne ühte eraldi parandatud SQL-rakendust peab värske lugemine tõendama
+täpse algse kataloogi ja sihtobjektide puudumise. Vana päevik jääb muutmata.
+Muutumatu rakenduse testid ja build säilivad täpsete sisendi-/artefaktiräside
+alusel; muudetud SQL-lepingu kontrollid ning üleandmine on värsked.
+
+Praegune seis ja ainus käsk: `docs/continuity/CURRENT_STATE.json` ning
+`docs/continuity/HOSTED_PORTAL.md`. Tõendi piirid ja paranduse põhjendus:
+`docs/architecture/discovery-location-recovery-20261209.md`.
+Allpool olevad algse väljalaske juhised on säilitatud ajalugu.
+
+<!-- SELQIRO_DISCOVERY_LOCATION_20261209 -->
+## 09.12.2026 — õigusteparandus vastu võetud; riigisisene asukohaotsing ette valmistatud
+
+`04bf9e0f686424bd7b20eeec42f9c969e831dc95` on täieliku käitusraporti,
+ühe SQL-rakenduse sõltumatu järelkontrolli, commit/push’i ning sama commit’i
+Ready / Production kuvatõmmisega vastu võetud. Eelmise peatunud õigusteparanduse
+ja selle jätku juhised allpool on ajalugu, neid uuesti ei käivitata.
+
+Järgmine eraldi väljalase ühendab Kuulutused, Teenused ja Töö sama valitud
+riigi ja otsingukohaga. Riigipiir on range; kinnitatud asukohapunktidega
+pakkumised järjestatakse lähemalt kaugemale piiratud serverilehekülgedena.
+Riigivaade säilitab ka punktita pakkumised. Hobusekuulutuse uus asukohavalik
+salvestab avaliku asula/piirkonna kinnitatud punkti koos tavapärase avaldamisega.
+Vanade asukohatekstide automaatset geokodeerimist ei tehta.
+
+Praegune seis ja ainus järgmine käsk: `docs/continuity/CURRENT_STATE.json`
+ning `docs/continuity/HOSTED_PORTAL.md`. Täpne käitumine ja kontrollide piirid:
+`docs/architecture/discovery-location-20261209.md`.
+Uue muudatuse tegelik SQL, commit/push ja Vercel vajavad selle uut raportit;
+vana õigusteparanduse tõend neid ei kinnita.
+
 <!-- SELQIRO_TABLE_PRIVILEGE_RECOVERY_20261209 -->
 ## 09.12.2026 — peatunud õigusteparandus ja säilitav jätk
 

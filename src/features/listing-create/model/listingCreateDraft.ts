@@ -8,6 +8,7 @@ import { createHorseOfferPriceFieldState } from "./horseOfferPriceFields";
 import { createHorseOfferLocationFieldState } from "./horseOfferLocationFields";
 import { createHorseOfferPublicationConfirmationState } from "./horseOfferPublicationGate";
 import type { HorseOfferType } from "./horseOfferType";
+import { newHorseLocationDraft } from "../../../entities/horse-offer/model/verifiedLocation";
 import { newOfferLocationDraft } from "../../../entities/location/model/offerLocation";
 
 /** Ordinary fields and original photos have a separate same-browser editable
@@ -23,6 +24,7 @@ export function createListingCreateDraft() {
     horseOfferDisclosureFields: createHorseOfferDisclosureFieldState(),
     horseOfferPriceFields: createHorseOfferPriceFieldState(),
     horseOfferLocationFields: createHorseOfferLocationFieldState(),
+    horseLocations: {specific: newHorseLocationDraft(), wanted: newHorseLocationDraft()},
     horseOfferPublicationConfirmations: createHorseOfferPublicationConfirmationState(),
   };
 }

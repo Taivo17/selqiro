@@ -9,6 +9,7 @@ import { shellUiMessages } from "@/lib/i18n/catalogs/shellUi";
 import Link from "next/link";
 import V2AccountActions from "../../../src/features/v2-shell/components/V2AccountActions";
 import V2LanguageSelect from "@/src/shared/i18n/V2LanguageSelect";
+import DiscoveryNavigationLink from "@/src/shared/discovery/DiscoveryNavigationLink";
 
 const desktopNavigationItems = (uiLanguage: Language) => { const t = (key: keyof typeof shellUiMessages.en, params?: TranslationParams) => getCatalogTranslation(uiLanguage, shellUiMessages, key, params); return [
   { id: "home", label: t("home"), href: "/v2" },
@@ -34,13 +35,13 @@ export default function V2Header({ authReturnHref }: { authReturnHref?: string }
         <div className="col-span-2 row-start-2 flex min-w-0 items-center justify-end gap-3 md:justify-between xl:col-span-1 xl:col-start-2 xl:row-start-1">
         <nav className="hidden min-w-0 items-center gap-1 md:flex" aria-label={t("main_navigation")}>
           {desktopNavigationItems(uiLanguage).map((item) => (
-            <Link
+            <DiscoveryNavigationLink
               key={item.id}
               href={item.href}
               className="whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-black"
             >
               {item.label}
-            </Link>
+            </DiscoveryNavigationLink>
           ))}
         </nav>
         <V2LanguageSelect />

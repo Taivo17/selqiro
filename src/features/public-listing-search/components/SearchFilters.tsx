@@ -16,7 +16,7 @@ import { SEARCH_CATEGORIES, searchConditionOptions, searchCategoryChildren, sear
   from "../../../entities/listing/model/publicSearch";
 
 type Props = {input: PublicSearchInput; onChange: (fields: Partial<PublicSearchFields>) => void;
-  onClose: () => void; onClear: () => void};
+  onClose: () => void; onClear: () => void; hideLegacyLocation?: boolean};
 const control = "mt-2 min-h-12 w-full rounded-2xl border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-950 focus:outline-none focus:ring-2 focus:ring-amber-500";
 function CategorySelect({label, value, nodes, all, onChange}: {
   label: string; value: string; nodes: readonly SearchCategory[]; all: string; onChange: (value: string) => void;
@@ -29,7 +29,7 @@ function CategorySelect({label, value, nodes, all, onChange}: {
     </select>
   </label>;
 }
-export default function SearchFilters({input, onChange, onClose, onClear}: Props) {
+export default function SearchFilters({input, onChange, onClose, onClear, hideLegacyLocation = false}: Props) {
   const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
 
   const ref = useRef<HTMLDialogElement>(null);
@@ -84,11 +84,11 @@ export default function SearchFilters({input, onChange, onClose, onClear}: Props
               {conditions.map(value => <option key={value} value={value}>{searchConditionLabel(value, uiLanguage)}</option>)}
             </select>
           </label> : null}
-          <label className="block text-sm font-bold">{t("location")} <input className={control} value={input.location} maxLength={160} placeholder={t("for_example_paide_or_estonia")}
+          {!hideLegacyLocation ? <><label className="block text-sm font-bold">{t("location")} <input className={control} value={input.location} maxLength={160} placeholder={t("for_example_paide_or_estonia")}
               onChange={e => onChange({location: e.target.value})} autoComplete="off" />
           </label>
           <p className="text-sm leading-6 text-neutral-600">{t("this_searches_the_city_or_country_entered_in_a_listing_it_does_not_use_a_di")}</p>
-          <p className="text-sm text-neutral-600">{t("order_newest_first")}</p>
+          <p className="text-sm text-neutral-600">{t("order_newest_first")}</p></> : null}
         </div>
         <footer className="shrink-0 space-y-3 border-t border-neutral-200 bg-white p-5" style={{paddingBottom: "max(env(safe-area-inset-bottom), 20px)"}}>
           <button type="button" onClick={onClose} className="min-h-12 w-full rounded-full bg-neutral-950 px-5 py-3 font-bold text-white">{t("show_results")}</button>

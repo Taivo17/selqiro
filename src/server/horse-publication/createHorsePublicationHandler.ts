@@ -1,4 +1,8 @@
 import "server-only";
+import { prepareOfferLocationCommand } from "../offer-location/selection";
+import { OfferLocationError, parseOfferLocationCommand } from "../../entities/location/model/offerLocation";
+import { exactLocationKeys, parseSelectedLocation } from "../../entities/location/model/location";
+import { LocationError } from "../profile-location/errors";
 import { privateUploadHttp, type UploadFetch } from "../../entities/listing/api/privateUploadHttp";
 import { isUploadUuid, uploadRecord } from "../../entities/listing/model/privatePublicationUpload";
 import { isPublicationCapacityError } from "../../entities/listing/model/publicationCapacity";
@@ -13,7 +17,7 @@ import { horseActivityStatus, parseHorseActivitySnapshot } from "../../entities/
 import { listingDeadlineMicros } from "../../entities/listing/model/listingActivity";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "owner-read", "image-prepare", "image-verify",
-  "owner-activity", "owner-set-status", "owner-renew"]);
+  "owner-activity", "owner-set-status", "owner-renew", "owner-location"]);
 const receiptKeys = ["schema_version", "content_type", "state", "actor_user_id", "identity_id", "request_key",
   "attempt_id", "horse_offer_id", "edit_revision", "publication_event_id", "slots"];
 const uuid = (v: unknown): v is string => typeof v === "string" && v.length === 36 && isUploadUuid(v);
@@ -47,10 +51,11 @@ async function readBody(request: Request): Promise<Record<string, unknown>> {
 function bind(action: string, input: Record<string, unknown>): { name: string; args: Record<string, unknown> } {
   const actor = { p_expected_user_id: input.expectedUserId, p_expected_identity_id: input.expectedIdentityId };
   if (!uuid(input.expectedUserId) || !uuid(input.expectedIdentityId)) throw new Error("input");
-  if (action === "owner-read" || action === "owner-activity") {
+  if (action === "owner-read" || action === "owner-activity" || action === "owner-location") {
     uploadRecord(input, ["expectedUserId", "expectedIdentityId", "offerId"]);
     if (!uuid(input.offerId)) throw new Error("input");
-    return { name: action === "owner-read" ? "get_my_horse_offer_publication_snapshot_v1" : "get_my_horse_offer_lifecycle_v1",
+    return { name: action === "owner-location" ? "get_my_horse_offer_location_v1"
+      : action === "owner-read" ? "get_my_horse_offer_publication_snapshot_v1" : "get_my_horse_offer_lifecycle_v1",
       args: { ...actor, p_offer_id: input.offerId } };
   }
   if (action === "owner-set-status" || action === "owner-renew") {
@@ -69,7 +74,8 @@ function bind(action: string, input: Record<string, unknown>): { name: string; a
   if (!uuid(input.requestKey)) throw new Error("input");
   if (action === "prepare") {
     uploadRecord(input, ["expectedUserId", "expectedIdentityId", "requestKey", "offerId", "expectedRevision",
-      "content", "gallery", "confirmations", "policySnapshot"]);
+      "content", "gallery", "confirmations", "policySnapshot", ...(Object.hasOwn(input, "location") ? ["location"] : [])]);
+    if (Object.hasOwn(input, "location")) parseOfferLocationCommand(input.location);
     if (!(input.offerId === null && input.expectedRevision === null)
       && !(uuid(input.offerId) && revision(input.expectedRevision))) throw new Error("input");
     uploadRecord(input.content);
@@ -229,6 +235,14 @@ export function createHorsePublicationRequestHandler(config: PublicationRuntimeC
         return reply(await images[action === "image-prepare" ? "prepare" : "verify"](token, image, request.signal, timing.record));
       }
       if (!bound) throw new Error("input");
+      if (action === "prepare" && Object.hasOwn(input, "location")) {
+        const location = await prepareOfferLocationCommand(config, token,
+          {userId: String(input.expectedUserId), identityId: String(input.expectedIdentityId)},
+          "horse_offer", String(input.requestKey), parseOfferLocationCommand(input.location),
+          request.signal, {fetcher});
+        bound.name = "prepare_my_horse_publication_with_location_v1";
+        bound.args = {...bound.args, p_location_command: location};
+      }
       const stage = action === "prepare" ? "prepare_rpc" : action === "status" ? "status_rpc"
         : action === "publish" ? "publish_rpc" : "owner_rpc";
       const callBound = () => timePublicationStage(timing.record, stage, () => rpc(bound.name, bound.args));
@@ -244,6 +258,13 @@ export function createHorsePublicationRequestHandler(config: PublicationRuntimeC
       if (call.status !== 200) {
         const error = safeDatabaseError(call.json);
         return reply(error ?? { error: "outcome_unknown" }, error ? error.error === "context_changed" ? 403 : 409 : 503);
+      }
+      if (action === "owner-location") {
+        if (!exactLocationKeys(call.json, ["location"])) throw new Error("invalid_response");
+        const location = call.json.location === null ? null : parseSelectedLocation(call.json.location);
+        if ((call.json.location !== null && !location) || (location && location.country_code !== "EE"))
+          throw new Error("invalid_response");
+        return reply({location});
       }
       if (action === "owner-read") {
         const owner = uploadRecord(call.json);
@@ -269,6 +290,14 @@ export function createHorsePublicationRequestHandler(config: PublicationRuntimeC
       }
       return reply(saved);
     } catch (error) {
+      if (error instanceof OfferLocationError) return reply({error: "refused", code: "22023"}, 409);
+      if (error instanceof LocationError) {
+        if (["authChanged", "actorChanged", "forbidden"].includes(error.code))
+          return reply({error: "context_changed", code: "42501"}, 403);
+        if (["invalid", "selectionExpired", "conflict"].includes(error.code))
+          return reply({error: "refused", code: "22023", message: "horse_location_reselect"}, 409);
+        return reply({error: "outcome_unknown"}, 503);
+      }
       const code = error && typeof error === "object" && "code" in error ? String(error.code)
         : error instanceof Error ? error.message : "outcome_unknown";
       if (["integration_unverified", "unavailable"].includes(code)) return reply({ error: code }, 503);

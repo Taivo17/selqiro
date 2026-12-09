@@ -20,17 +20,20 @@ import { usePublicImage } from "../../../shared/media/usePublicImage";
 import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 
-export default function SearchResultCard({item, returnWindow}: {item: PublicSearchCard; returnWindow?: SearchReturnWindow}) {
+export default function SearchResultCard({item, returnWindow, distance, onRemember}: {item: PublicSearchCard; returnWindow?: SearchReturnWindow;
+  distance?: string | null; onRemember?: (item: PublicSearchCard, top: number) => void}) {
   const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
   const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(publicMediaVariant(item.imageUrl, "card"), true);
 
   const ref = useRef<HTMLElement>(null);
   function remember(event: MouseEvent<HTMLAnchorElement>) {
-    if (item.contentType === "horse_offer") return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-    const context = saveListingReturnContext({source: "products", listingId: item.id,
-      cardViewportTop: ref.current?.getBoundingClientRect().top || 0});
-    if (returnWindow) saveSearchReturnWindow(context, returnWindow);
+    const top = ref.current?.getBoundingClientRect().top || 0;
+    if (item.contentType !== "horse_offer") {
+      const context = saveListingReturnContext({source: "products", listingId: item.id, cardViewportTop: top});
+      if (returnWindow) saveSearchReturnWindow(context, returnWindow);
+    }
+    onRemember?.(item, top);
   }
   const category = publicCategoryPath({category: item.category || "", subcategory: item.subcategory || "",
     detailCategory: item.detailCategory || ""}, uiLanguage);
@@ -54,6 +57,7 @@ export default function SearchResultCard({item, returnWindow}: {item: PublicSear
         <h3 className="mt-4 line-clamp-2 break-words text-lg font-black leading-tight">{item.title || t("untitled_listing")}</h3>
         {item.description ? <p className="mt-2 line-clamp-2 break-words text-sm leading-6 text-neutral-600">{item.description}</p> : null}
         <p className="mt-2 line-clamp-2 text-xs text-neutral-500">{category ? category + " · " : ""}{item.sellerName || t("seller")}</p>
+        {distance ? <p className="mt-2 text-sm font-semibold text-amber-900">{distance}</p> : null}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-4">
           <ListingPrice terms={item.contentType === "horse_offer" ? null : item.terms} price={item.horsePrice ? horsePriceDisplay(item.horsePrice, uiLanguage) : item.displayPrice ?? getListingPriceDisplay({ price: item.price, priceAmount: item.priceAmount })} />
           <p className="text-right text-xs text-neutral-500">{place || t("location_unspecified")}</p>

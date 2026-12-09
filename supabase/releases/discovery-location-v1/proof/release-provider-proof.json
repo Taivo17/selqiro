@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "scope": "isolated_native_cube_configuration_and_owner_guards",
+  "hosted_writes": false,
+  "postgres": "17.5",
+  "cases": [
+    {
+      "name": "ordinary trusted creation by nonbootstrap postgres retains its extension and all 40 bootstrap members",
+      "passed": true
+    },
+    {
+      "name": "registered provider metadata predicts only bootstrap OID 10 before any DDL",
+      "passed": true
+    },
+    {
+      "name": "user-settable placeholders cannot impersonate registered provider configuration",
+      "passed": true
+    },
+    {
+      "name": "wildcards malformed lists conflicting aliases and nonbootstrap delegated owners are refused",
+      "passed": true
+    },
+    {
+      "name": "cube schema overrides and malformed override JSON are refused",
+      "passed": true
+    },
+    {
+      "name": "cube allowlist membership alone does not grant privileged-role membership",
+      "passed": true
+    },
+    {
+      "name": "changed provider configuration invalidates the previously observed authority before DDL",
+      "passed": true
+    },
+    {
+      "name": "the obsolete caller-owner expectation rejects delegated creation and its isolated transaction rolls back",
+      "passed": true
+    },
+    {
+      "name": "correctly predicted delegated creation retains exact native members and matches independent owner readback",
+      "passed": true
+    },
+    {
+      "name": "post-install provider configuration drift is rejected by an independently evaluated context guard",
+      "passed": true
+    },
+    {
+      "name": "off keeps explicit version 1.5 even when the observed control default differs",
+      "passed": true
+    },
+    {
+      "name": "warn is accepted only with the actual available default 1.5 and unchanged provider metadata",
+      "passed": true
+    },
+    {
+      "name": "warn refuses a mismatching control default before creating any target",
+      "passed": true
+    },
+    {
+      "name": "warn refuses a null or missing default row before any DDL",
+      "passed": true
+    },
+    {
+      "name": "error and unknown restriction modes remain refused without changing settings",
+      "passed": true
+    },
+    {
+      "name": "control default drift invalidates both a retained authority and an independent readback",
+      "passed": true
+    },
+    {
+      "name": "warn version removal before elevation installs the same exact native cube 1.5 and 40 members",
+      "passed": true
+    }
+  ],
+  "production_before_hash": "1d7f986e84b2748fe7ddfb168643ddd720eb89a2820530c50f88dc52ebd8e5a5",
+  "limits": [
+    "The 16 full atomic release cases remain a separate proof; these isolated cases do not assert full catalogue BEFORE/AFTER acceptance.",
+    "PGlite 0.3.14 cannot grant pg_database SELECT to a new non-superuser: a minimal GRANT returns XX000 tuple concurrently deleted. The isolated fixture does not query or change that catalog ACL.",
+    "There is no Supautils binary. Registered setting rows are synthetic. Pinned provider source semantics are modeled by removing VERSION before the fixture-only SET ROLE around real CREATE EXTENSION.",
+    "The control default fixture is initially read from the real pg_available_extensions view. Only negative or drift cases alter its local copy; the production view and provider settings are never modified.",
+    "The disposable bootstrap role is renamed and a distinct non-superuser postgres is created before observation. No production query changes roles or writes catalog tables.",
+    "Production caller/schema/owner guards and the configuration fragment execute unchanged, except the fixture database-name literal, registered-settings relation and control-default relation. Authority catalogue input is an explicit empty object only in this isolated test."
+  ],
+  "source_hashes": {
+    "preflight.sql": "422525b11bd34468fb10c570e2fbe6523917eacc46178bd91f86e581ee89617a",
+    "apply.sql": "cb594683aa61eea962c8b376124aac34a2876b6f0d21975722deee150deff525",
+    "verify.sql": "66228a5765a12260d973ae06bc102488fbf6d04839c29bf67b4e207aae718650",
+    "cube-installation-context.sql": "a82fb6c7884aba470e411743403c37cdd9f6eee468e5c2513c2cfb6e36ee91d4",
+    "catalog-query.sql": "0d4bc922572820a51c075cd11511f01b5dcd78152fcd347c1bf81be82b039eef",
+    "target-manifest.json": "a59c87ec5d67990b8feb61c424e302164ea4e5a8850ab932724e0916ecfde89d",
+    "contract.json": "ec004720f856d505fd57597ced9b7099411d58ff7467e6e87abafa0bc239d3ba",
+    "sql_contract.py": "65152021ce36840b4e9fb9d69f9b2b967083bd5bcd9aa86e8bd30aa182604856"
+  },
+  "test_sha256": "bb99b629c3faa0a9b3ade0346f4a366ff8848f64a90bdbc18437329a5cdce2a0",
+  "observations": {
+    "configuration_before": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "65dd70c976a309e1a873344a009287a63b8c97ccd84a8e92a6d06abeeaed7bad"
+      },
+      "authority_fingerprint": "dbfabb533153987b9dd5252ff274cbdf9c982d7d7e0b51953983e9b023b3c140"
+    },
+    "installed_owner_check": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "65dd70c976a309e1a873344a009287a63b8c97ccd84a8e92a6d06abeeaed7bad"
+      },
+      "authority_fingerprint": "dbfabb533153987b9dd5252ff274cbdf9c982d7d7e0b51953983e9b023b3c140"
+    },
+    "independent_owner_check": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "65dd70c976a309e1a873344a009287a63b8c97ccd84a8e92a6d06abeeaed7bad"
+      },
+      "authority_fingerprint": "dbfabb533153987b9dd5252ff274cbdf9c982d7d7e0b51953983e9b023b3c140"
+    },
+    "warn_before": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "649ef5b062a22a48990c980ead5f27d5956bb19a27805aae971f56604b64b690"
+      },
+      "authority_fingerprint": "f3ed3c4b180cfc4da2bdc1fa0403bd42d6d484c1a7925cc49eafbc829e45065f"
+    },
+    "warn_installed": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "649ef5b062a22a48990c980ead5f27d5956bb19a27805aae971f56604b64b690"
+      },
+      "authority_fingerprint": "f3ed3c4b180cfc4da2bdc1fa0403bd42d6d484c1a7925cc49eafbc829e45065f"
+    },
+    "warn_verified": {
+      "cube_installation": {
+        "mode": "supautils_bootstrap",
+        "extension_owner": "supabase_admin",
+        "member_owner_oid": 10,
+        "extension_owner_oid": 10,
+        "configuration_fingerprint": "649ef5b062a22a48990c980ead5f27d5956bb19a27805aae971f56604b64b690"
+      },
+      "authority_fingerprint": "f3ed3c4b180cfc4da2bdc1fa0403bd42d6d484c1a7925cc49eafbc829e45065f"
+    },
+    "warn_model": {
+      "original_caller_superuser": false,
+      "rewrite_before_elevation": true,
+      "explicit_version_removed": true,
+      "native_control_default": "1.5",
+      "actual_extension_version": "1.5",
+      "provider_setting_unchanged": true,
+      "source_commit": "f5f96758c728d88a61d8eb6f860f966745ee49b9"
+    }
+  }
+}

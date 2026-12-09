@@ -23,6 +23,9 @@ export function useListingCreateDraft(entry: ListingCreateDraftEntry, canEdit: (
       setHorseOfferFields: setter("horseOfferFields"), setHorseOfferUseFields: setter("horseOfferUseFields"),
       setHorseOfferDisclosureFields: setter("horseOfferDisclosureFields"), setHorseOfferPriceFields: setter("horseOfferPriceFields"),
       setHorseOfferLocationFields: setter("horseOfferLocationFields"),
+      setHorseLocation: (branch: "specific" | "wanted", value: ListingCreateDraft["horseLocations"]["specific"]) => {
+        if (live.current && allowed.current()) entry.changeHorseLocation(snapshot.generation, branch, value);
+      },
       setHorseOfferPublicationConfirmations: setter("horseOfferPublicationConfirmations"),
     };
   }, [entry, snapshot.generation]);

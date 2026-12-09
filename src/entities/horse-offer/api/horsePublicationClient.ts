@@ -7,7 +7,7 @@ import { observeHorsePublicationServerTiming, timeHorsePublicationTask,
   type HorsePublicationTimingObserver } from "../model/horsePublicationTiming";
 
 const actions = new Set(["prepare", "status", "publish", "cancel", "image-prepare", "image-verify", "owner-read",
-  "owner-activity", "owner-set-status", "owner-renew"]);
+  "owner-activity", "owner-set-status", "owner-renew", "owner-location"]);
 const stages: Record<string, PhotoPerformanceStage> = {prepare: "prepare", status: "status", publish: "publish",
   "image-prepare": "image_prepare", "image-verify": "image_verify", "owner-read": "gallery"};
 
@@ -38,6 +38,8 @@ export async function horsePublicationRequest(actor: PublicationActor, action: s
   const failure = result.json && typeof result.json === "object" ? result.json as Record<string, unknown> : null;
   if (failure?.error === "policy_changed") throw new Error("policies_changed");
   if (failure?.error === "capacity") throw new Error(failure.message === "publication_retained_bytes_limit" ? "storage_limited" : "temporarily_limited");
+  if (result.status === 409 && failure?.error === "refused" && failure.code === "22023"
+    && failure.message === "horse_location_reselect") throw new Error("location_reselect");
   if (failure && typeof failure.code === "string" && ["40001", "42501", "22023", "23514", "55000"].includes(failure.code)) {
     const e = new Error(failure.code === "40001" ? "revision_conflict" : failure.code === "42501" ? "context_changed" : "details_rejected");
     Object.assign(e, {code: failure.code}); throw e;

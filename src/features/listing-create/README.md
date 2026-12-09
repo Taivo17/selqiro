@@ -284,7 +284,7 @@ Horse location fields:
   - city or municipality;
   - region or county;
 - the city or municipality field reuses the existing `LocationAutocomplete`
-  and `/api/location/search` flow;
+  and the bounded `/api/discovery/locations` suggestion flow for the remaining legacy text editor;
 - horse location passes `searchScope="locality"`, so the dropdown keeps only
   matching city-, municipality- and other locality-level results instead of
   business, street, house-number or square matches;
@@ -534,3 +534,16 @@ user surfaces. They should appear with other listings in search, public profile
 and My Area management, use the common activity-period policy, and support the
 active identity's owner-defined store categories through a clear shared
 read/management contract without duplicating the `horse_offers` source of truth.
+
+
+## Country-bounded discovery location (09.12.2026)
+
+Horse create/edit now uses the shared verified `CountryPlaceSelector`, locked
+to EE. New untouched drafts receive at most one profile-location copy through
+the horse-specific offer-location proof, guarded by identity, draft generation
+and branch. A user selection or restored draft always wins. The publication
+snapshot carries the location command; the canonical prepare wrapper binds it
+to the same request and attaches its current public point only on confirmed
+publication. Legacy journals keep their old publication path without invented
+coordinates. The owner's separate location read has a visible retry outside
+the disabled edit fieldset. See `docs/architecture/discovery-location-20261209.md`.

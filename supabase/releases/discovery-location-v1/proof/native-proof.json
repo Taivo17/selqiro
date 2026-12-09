@@ -1,0 +1,161 @@
+{
+  "format": "selqiro-discovery-native-v1",
+  "status": "passed",
+  "passed_subtests": 15,
+  "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "pglite": "0.3.14",
+  "extension": "cube 1.5",
+  "source_test_sha256": "7bb1490f16c692305fcb81969535cef20e0b9dfa5ba19491293e75a48e622a33",
+  "provenance": [
+    {
+      "path": "supabase/releases/profile-location-v1/changes.sql",
+      "sha256": "efb63861ed24b046df17cfcf4d634e8fc292fac75514b920a99f4f1eb3b5369d"
+    },
+    {
+      "path": "supabase/repairs/20261111_service_activity/01_state.sql",
+      "sha256": "bd8ddfd7b9844bbb52abd2eac60f1017f826df7c31862b0eb1206c15b4b6c061"
+    },
+    {
+      "path": "supabase/releases/account-service-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "2dcc73d748dbdfe6bccfd55d02ce1038e2bd9b9d66cd5f3ecf364bd6f81b1527"
+    },
+    {
+      "path": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "sha256": "a41834df2927f690e193b546539390afb72100e292ab617ef8e47aa6a425e95d"
+    },
+    {
+      "path": "supabase/repairs/20261116_jobs_public/03_content.sql",
+      "sha256": "9d449056030e5af3def0c421c9596ab0a133f98c074ff1967e7623d60658f7ba"
+    },
+    {
+      "path": "supabase/repairs/20261116_jobs_public/03_content.sql",
+      "sha256": "9d449056030e5af3def0c421c9596ab0a133f98c074ff1967e7623d60658f7ba"
+    },
+    {
+      "path": "supabase/repairs/20261121_personal_jobs/03_visibility.sql",
+      "sha256": "b470831cdb5b526b4e1e913e29c4a53cbe3fa6fe25f542c125b4143012c1538a"
+    },
+    {
+      "path": "supabase/releases/account-job-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "cbf49ba81d4aeeea527c8e86b6c0111f3c33a668f7ec129d5f51d6021f7feb8a"
+    },
+    {
+      "path": "supabase/repairs/20261121_job_image_read/01_public_fields.sql",
+      "sha256": "f77979e3b0f44a8b20c7ad328b2c8f0a1fa2cb2e77f552bf13d2dacd88364c6e"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/00_core.sql",
+      "sha256": "1f5edf660e139ec1a67d01157a66ae5ddefb185eed4d5a10515ad6502f7e9eff"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/01_centers.sql",
+      "sha256": "2d46808d3c7e502ebfbf0eb884c0ba127bb1fd789ff71b1fdbe641168c4fc187"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/03_projection.sql",
+      "sha256": "bce5e1911d3a4df605d9bc773b01e9f38b5f3bafc0f846e37d074eea827b223c"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/05_search.sql",
+      "sha256": "6118f51dfcdc270a378f9800cad6c210083cb149f9ae85d8fc8ea37d90c744ee"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/05_search.sql",
+      "sha256": "6118f51dfcdc270a378f9800cad6c210083cb149f9ae85d8fc8ea37d90c744ee"
+    }
+  ],
+  "plans": [
+    {
+      "synthetic_rows": 5001,
+      "returned": 31,
+      "ordered_index_rows": 32,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 12.85,
+          "Total Cost": 25.62,
+          "Plan Rows": 2,
+          "Plan Width": 39,
+          "Actual Startup Time": 17.244,
+          "Actual Total Time": 17.265,
+          "Actual Rows": 31,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Incremental Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 12.85,
+              "Total Cost": 25.62,
+              "Plan Rows": 2,
+              "Plan Width": 39,
+              "Actual Startup Time": 17.241,
+              "Actual Total Time": 17.249,
+              "Actual Rows": 31,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "((point OPERATOR(discovery_geo_private.<->) '(432, 0.4679520802231765, 0.2221999843718963, 0.8553642601605066)'::discovery_geo_private.cube))",
+                "sort_at DESC",
+                "kind COLLATE \"C\"",
+                "offer_id COLLATE \"C\""
+              ],
+              "Presorted Key": [
+                "((point OPERATOR(discovery_geo_private.<->) '(432, 0.4679520802231765, 0.2221999843718963, 0.8553642601605066)'::discovery_geo_private.cube))"
+              ],
+              "Full-sort Groups": {
+                "Group Count": 1,
+                "Sort Methods Used": [
+                  "quicksort"
+                ],
+                "Sort Space Memory": {
+                  "Average Sort Space Used": 19,
+                  "Peak Sort Space Used": 19
+                }
+              },
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "discovery_offers_point_gist",
+                  "Relation Name": "offers",
+                  "Alias": "o",
+                  "Startup Cost": 0.15,
+                  "Total Cost": 25.53,
+                  "Plan Rows": 2,
+                  "Plan Width": 39,
+                  "Actual Startup Time": 1.061,
+                  "Actual Total Time": 16.785,
+                  "Actual Rows": 32,
+                  "Actual Loops": 1,
+                  "Index Cond": "(point OPERATOR(discovery_geo_private.<@) '(432, -1, -1, -1),(432, 1, 1, 1)'::discovery_geo_private.cube)",
+                  "Rows Removed by Index Recheck": 0,
+                  "Order By": "(point OPERATOR(discovery_geo_private.<->) '(432, 0.4679520802231765, 0.2221999843718963, 0.8553642601605066)'::discovery_geo_private.cube)",
+                  "Filter": "((country_code = 'EE'::text) AND (scope = 'marketplace'::text) AND discovery_private.eligible(kind, offer_id, '{\"query\": \"\", \"category\": null, \"condition\": null, \"subcategory\": null, \"detail_category\": null, \"transaction_kind\": null}'::jsonb, NULL::uuid))",
+                  "Rows Removed by Filter": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning Time": 0.731,
+        "Triggers": [],
+        "Execution Time": 17.36
+      }
+    }
+  ],
+  "limits": [
+    "Synthetic fixtures, not a production load test",
+    "Existing account/publication/media internals are retained boundary witnesses where stated in fixture",
+    "No hosted database calls or application-row migration"
+  ]
+}

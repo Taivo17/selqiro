@@ -1,0 +1,18 @@
+{
+  "existing_function_bodies": [
+    {
+      "name": "public.get_my_offer_location_binding_v1",
+      "body_md5": "5f5314b738b4cfafbf0e158036f5b618"
+    },
+    {
+      "name": "offer_location_private.resolve_location",
+      "body_md5": "1695c16c550ab4a3aa831069405639f6"
+    },
+    {
+      "name": "offer_location_private.bind_location",
+      "body_md5": "c679f9c0a95b1a3053e4f46f25c3ab95"
+    }
+  ],
+  "base_source": "supabase/releases/offer-location-v1/01_common.sql",
+  "base_sha256": "d755470df4b5e871fcc1793b9545965099713340e4e61908562c1f1a3ade5f19"
+}

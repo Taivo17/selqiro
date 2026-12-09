@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { marketplaceMessage } from "../../../shared/i18n/marketplaceMessages";
 import { useMarketplaceTranslation } from "../../../shared/i18n/useMarketplaceTranslation";
 import HorseOfferBasicFields from "../../listing-create/components/HorseOfferBasicFields";
@@ -15,9 +16,10 @@ type Props = {
   form: OwnerHorseDraftForm;
   disabled: boolean;
   locationLocked: boolean;
+  locationEditor?: ReactNode;
   onChange: (edit: (form: OwnerHorseDraftForm) => OwnerHorseDraftForm) => void;
 };
-export default function OwnerHorseOfferEditFields({ form, disabled, locationLocked, onChange }: Props) {
+export default function OwnerHorseOfferEditFields({ form, disabled, locationLocked, locationEditor, onChange }: Props) {
   const { language, r } = useMarketplaceTranslation();
   return (
     <fieldset disabled={disabled} aria-disabled={disabled} className="space-y-6 disabled:cursor-not-allowed [&_input]:disabled:opacity-100 [&_select]:disabled:opacity-100 [&_textarea]:disabled:opacity-100">
@@ -50,8 +52,8 @@ export default function OwnerHorseOfferEditFields({ form, disabled, locationLock
         {r(locationLocked ? <p role="note" className="mb-3 rounded-[20px] border border-amber-200 bg-amber-50 p-4 text-sm leading-6">
           {r(marketplaceMessage("horse.this_listing_has_a_private_exact_location_changing.12459e"))}</p> : null)}
         <fieldset disabled={locationLocked} aria-disabled={locationLocked}>
-          <HorseOfferLocationFields offerType={form.offerType} value={form.locationFields}
-            onChange={change => onChange(f => ({ ...f, locationFields: applyHorseOfferLocationFieldChange(f.locationFields, change) }))} />
+          {locationEditor ?? <HorseOfferLocationFields offerType={form.offerType} value={form.locationFields}
+            onChange={change => onChange(f => ({ ...f, locationFields: applyHorseOfferLocationFieldChange(f.locationFields, change) }))} />}
         </fieldset>
       </div>
     </fieldset>

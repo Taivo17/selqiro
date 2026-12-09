@@ -1,0 +1,49 @@
+{
+  "build_artifact_hashes_retained": 73,
+  "catalog_sha256": "1d7f986e84b2748fe7ddfb168643ddd720eb89a2820530c50f88dc52ebd8e5a5",
+  "commit": null,
+  "comprehensive_source_checks": [
+    "before",
+    "after"
+  ],
+  "cube_default_version": "not_observed_requires_fresh_preflight",
+  "cube_installed": false,
+  "cube_version_1_5_available": true,
+  "current_source_manifest_sha256": "4179111ea67b0a94e1e47e374f1a3555fe1442d61fc8aac22a69060779c941fe",
+  "database_writes": 0,
+  "diagnostic_manifest_sha256": "3258d3805ac825eac31816ccee26db20fc0a38b9019c5a809c5c658b63a1c184",
+  "discovery_geo_private_exists": false,
+  "discovery_private_exists": false,
+  "earlier_apply_journal_outcome": "unchanged_unknown",
+  "earlier_continuation_apply_count": 0,
+  "format": "selqiro-discovery-configuration-accepted-v1",
+  "http_status": 201,
+  "independent_comparisons": 162,
+  "independent_review_sha256": "357fff416245a520eb80226819e3a688bc38928220acb32e1187a819606aeead",
+  "index_sha256": "34f18b7e0dd775d38d96549b871da3ce7977f13deeadad36f8b876211bb5e680",
+  "input_report": "selqiro-asukoha-seadistus-20261209-raport-20261209-190536Z-80ff2a5f12c9.json",
+  "input_report_sha256": "bbfe27d6fdb9bf3e96c0771033f1ea958e5fb78dca9b19fa31210d23f415c458",
+  "new_deployment": "not_verified",
+  "observation_started_tallinn": "2026-12-09T21:05:29.679+02:00",
+  "observation_started_utc": "2026-12-09T19:05:29.679+00:00",
+  "old_guard": {
+    "first_refusal": "restricted_versions",
+    "recognized": false
+  },
+  "old_journal_writes": 0,
+  "original_app_tests_retained": 150,
+  "provider_binary_version": "not_observed",
+  "provider_setting": {
+    "context": "superuser",
+    "name": "supautils.restrict_extension_versions",
+    "registered": true,
+    "type": "enum",
+    "value": "warn"
+  },
+  "push": "not_run",
+  "readonly_requests": 1,
+  "source_aggregate": "e97bf74557375b929b997cca5e16e97776a7f44af2b0743f92b6b82013689d4a",
+  "source_count": 3425,
+  "source_writes": 0,
+  "state": "before"
+}

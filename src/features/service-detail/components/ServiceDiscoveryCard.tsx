@@ -8,8 +8,8 @@ import { usePublicImage } from "../../../shared/media/usePublicImage";
 import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 
-export default function ServiceDiscoveryCard({service, categoryLabel, onRemember}: {
-  service: PublicServiceOffer; categoryLabel: string;
+export default function ServiceDiscoveryCard({service, categoryLabel, onRemember, distance}: {
+  service: PublicServiceOffer; categoryLabel: string; distance?: string | null;
   onRemember: (event: MouseEvent<HTMLAnchorElement>, serviceId: string) => void;
 }) {
   const {language, t} = useV2Translation(serviceEditorMessages);
@@ -28,6 +28,7 @@ export default function ServiceDiscoveryCard({service, categoryLabel, onRemember
       <div className="space-y-2 px-1 pb-2 pt-4"><p className="text-xs font-bold text-teal-800">{categoryLabel}</p>
         <h3 className="break-words text-xl font-black group-hover:underline">{service.title}</h3><p className="line-clamp-2 break-words text-sm leading-6 text-neutral-600">{service.description}</p>
         <p className="text-sm text-neutral-500">{service.sellerName}</p><p className="text-sm text-neutral-500">{serviceLocationLabel(service) || t("locationMissing")}</p>
+        {distance ? <p className="text-sm font-semibold text-teal-900">{distance}</p> : null}
         <p className="pt-2 text-xl font-black">{servicePriceLabel(service, language)}</p></div>
     </Link>
     {imageFailed ? <div className="pointer-events-none absolute inset-x-3 top-3 flex aspect-[4/3] items-center justify-center pt-20">

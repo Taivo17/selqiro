@@ -1,7 +1,7 @@
 import { exactLocationKeys, parseSelectedLocation, sameSelectedLocation,
   type LocationSuggestion, type SelectedLocation } from "./location";
 
-export type OfferLocationKind = "listing" | "service" | "job";
+export type OfferLocationKind = "listing" | "service" | "job" | "horse_offer";
 export type OfferLocationActor = Readonly<{userId: string; identityId: string}>;
 export type OfferLocationCommand = Readonly<{action: "select"; selection: LocationSuggestion}>
   | Readonly<{action: "keep"}> | Readonly<{action: "clear"}>;
@@ -16,7 +16,7 @@ export function offerLocationContextFailure(error: unknown): boolean {
   return error instanceof OfferLocationError && ["authChanged", "actorChanged", "forbidden"].includes(error.kind);
 }
 export const isOfferLocationKind = (value: unknown): value is OfferLocationKind =>
-  value === "listing" || value === "service" || value === "job";
+  value === "listing" || value === "service" || value === "job" || value === "horse_offer";
 
 export function parseOfferLocationSuggestion(value: unknown): LocationSuggestion {
   if (!exactLocationKeys(value, ["location", "proof", "expires_at"])) throw new OfferLocationError("invalid");

@@ -1,4 +1,9 @@
 "use client";
+import { useOwnerHorseLocation } from "../model/useOwnerHorseLocation";
+import { offerLocationCommand, offerLocationDirty, validOfferLocationDraft } from "../../../entities/location/model/offerLocation";
+import { horseLocationFields } from "../../../entities/horse-offer/model/verifiedLocation";
+import HorseVerifiedLocationFields from "../../listing-create/components/HorseVerifiedLocationFields";
+import { locationMessages } from "../../../shared/location/messages";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -40,6 +45,8 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
   const submittedRequest = useRef<string | null>(null);
   const completion = useRef<{snapshot: OwnerHorseOfferEditSnapshot; preserveDraft: boolean} | null>(null);
   const detail = context.snapshot?.detail;
+  const horseLocation = useOwnerHorseLocation(context.actor, context.snapshot, context.active, context.canAct);
+  const {t: locationText} = useV2Translation(locationMessages);
   useEffect(() => {
     if (!context.snapshot) return;
     const next = prepareOwnerHorseDraftForm(context.snapshot.detail);
@@ -47,12 +54,13 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
     setConfirmations(createHorseOfferPublicationConfirmationState()); setLocalError("");
     setFormSnapshot(context.snapshot);
   }, [context.snapshot]);
-  const dirty = !!(baseline && form && detail && (ownerHorseDraftDirty(baseline, form) || horseEditorGalleryDirty(detail.images, photos)));
+  const dirty = !!(baseline && form && detail && (ownerHorseDraftDirty(baseline, form) || horseEditorGalleryDirty(detail.images, photos)
+    || !!horseLocation.draft && offerLocationDirty(horseLocation.draft)));
   const working = publication.view.phase === "busy";
   const locked = publication.view.phase !== "editing";
   const supportedStatus = !!detail && ["draft", "published", "paused", "closed"].includes(detail.status);
   const editable = !!(supportedStatus && form && context.active && context.ready && publication.session
-    && formSnapshot === context.snapshot && !locked);
+    && formSnapshot === context.snapshot && horseLocation.ready && !locked);
   const confirmed = publication.view.confirmed, requestKey = publication.view.result?.request_key;
   const {active, canAct, snapshot, adopt} = context;
   const {session} = publication;
@@ -87,11 +95,12 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
     context.reload();
   };
   const submit = () => {
-    if (!editable || !form || !detail || !context.snapshot || !policies || !publication.session) return;
+    if (!editable || !form || !detail || !context.snapshot || !policies || !publication.session || !horseLocation.draft) return;
     setLocalError("");
     try {
       const content = {...buildHorseOfferDraftSaveInput(form), locationText: detail.locationText, horseLat: detail.horseLat, horseLng: detail.horseLng};
       void publication.session.start({content, expectedRevision: context.snapshot.editRevision,
+        location: offerLocationCommand(horseLocation.draft),
         gallery: photos.map(photo => photo.image ? {imageId: photo.image.id, isPrimary: photo.isPrimary}
           : {file: photo.file, isPrimary: photo.isPrimary}),
         confirmations: savedConfirmation ? {reusePublicationEventId: savedConfirmation.publicationEventId} : confirmations,
@@ -112,8 +121,25 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
       <p className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6">
         {!form ? t("unsupported") : !supportedStatus ? t("readOnly") : t("editExplanation")}
       </p>
+      {form && !horseLocation.ready ? <section role={horseLocation.error ? "alert" : "status"}
+        className="rounded-3xl border border-amber-200 bg-amber-50 p-5">
+        <p>{locationText(horseLocation.error ? "unavailable" : "loading")}</p>
+        {horseLocation.error ? <button type="button" className={`${button} mt-3`} onClick={horseLocation.retry}>
+          {locationText("retry")}</button> : null}
+      </section> : null}
       <div hidden={!context.active} className="space-y-6">
         {form ? <OwnerHorseOfferEditFields form={form} disabled={!editable} locationLocked={hasPrivateHorseLocation(detail)}
+          locationEditor={context.actor && horseLocation.draft ? <HorseVerifiedLocationFields actor={context.actor}
+            wanted={form.offerType === "wanted"} draft={horseLocation.draft} canRestore
+            disabled={!editable || hasPrivateHorseLocation(detail)} onChange={draft => {
+              if (!editable || hasPrivateHorseLocation(detail)) return;
+              horseLocation.change(draft);
+              const branch = form.offerType === "wanted" ? "wanted" : "specific";
+              setForm(current => current ? {...current, locationFields: {...current.locationFields,
+                [branch]: draft.mode === "keep" && !draft.savedLocation && baseline ? baseline.locationFields[branch] : horseLocationFields(draft)}} : current);
+            }}/> : <div className="p-4">
+              <p>{locationText(horseLocation.error ? "unavailable" : "loading")}</p>
+            </div>}
           onChange={edit => { if (editable) setForm(current => current ? edit(current) : current); }} /> : null}
         <OwnerHorseGalleryEditor title={detail.title} photos={photos} actor={context.active ? context.actor : null}
           disabled={!editable} onChange={next => { if (editable) setPhotos(next); }} />
@@ -130,7 +156,7 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
             || !dirty && publication.view.message === "savedElsewhere")
           ? {...publication.view, message: ""} : publication.view}
         editing={detail.status !== "draft"} ownerEdit ready={context.ready}
-        canSubmit={editable && !!policies && (detail.status === "draft" || dirty)
+        canSubmit={editable && !!horseLocation.draft && validOfferLocationDraft(horseLocation.draft) && !!policies && (detail.status === "draft" || dirty)
           && (!!savedConfirmation || getHorseOfferPublicationConfirmationProgress(form.offerType, confirmations).complete)}
         onSubmit={submit} localError={localError} onReset={() => setLocalError("")} /> : null}
       {context.actor ? <HorseStoreCategoryCard key={categoryReloadVersion} actor={context.actor} offerId={offerId}

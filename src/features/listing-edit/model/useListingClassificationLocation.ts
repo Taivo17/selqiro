@@ -25,11 +25,6 @@ export type ListingLocationSelection = {
   lng: number;
 };
 
-type GeocodeResult = {
-  lat: number;
-  lng: number;
-};
-
 function getDetailCategory(
   listing: ProductListingDetail | null
 ): string {
@@ -77,58 +72,6 @@ function buildFormFromResult(
     listingLat: result.listingLat,
     listingLng: result.listingLng,
   };
-}
-
-async function geocodeCity(
-  country: string,
-  city: string
-): Promise<GeocodeResult | null> {
-  try {
-    const response = await fetch(
-      "/api/location/geocode",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          country,
-          city,
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      return null;
-    }
-
-    const data = (await response.json()) as {
-      success?: boolean;
-      lat?: string | number | null;
-      lng?: string | number | null;
-    };
-
-    if (!data.success) {
-      return null;
-    }
-
-    const lat = Number(data.lat);
-    const lng = Number(data.lng);
-
-    if (
-      !Number.isFinite(lat) ||
-      !Number.isFinite(lng)
-    ) {
-      return null;
-    }
-
-    return {
-      lat,
-      lng,
-    };
-  } catch {
-    return null;
-  }
 }
 
 export function useListingClassificationLocation(
@@ -290,35 +233,11 @@ export function useListingClassificationLocation(
       const country = form.country.trim();
       const city = form.city.trim();
 
-      let listingLat = form.listingLat;
-      let listingLng = form.listingLng;
-
-      /*
-       * Kui kasutaja kirjutas linna käsitsi,
-       * proovi enne salvestamist leida kaardipunkt.
-       *
-       * Kui geokodeerimine tulemust ei anna,
-       * salvestatakse linn ja riik ilma
-       * koordinaatideta.
-       */
-      if (
-        country &&
-        city &&
-        (
-          listingLat === null ||
-          listingLng === null
-        )
-      ) {
-        const geocoded = await geocodeCity(
-          country,
-          city
-        );
-
-        if (geocoded) {
-          listingLat = geocoded.lat;
-          listingLng = geocoded.lng;
-        }
-      }
+      // Keep an unchanged preview as-is. Manually entered text has no chosen
+      // point: saving must not silently adopt a geocoder's first result or
+      // disturb a verified binding during an unrelated category edit.
+      const listingLat = form.listingLat;
+      const listingLng = form.listingLng;
 
       const result =
         await updateListingClassificationLocation({

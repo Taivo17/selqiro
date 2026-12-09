@@ -6,9 +6,10 @@ import { getOfferTheme } from "../../../shared/marketplace/offerTheme";
 import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import { jobMessages } from "../model/jobMessages";
 import { jobDate,jobLocation,jobSalary } from "../model/jobForm";
-export default function JobCard({job}: {job: PublicJob}) {
+import type { MouseEvent } from "react";
+export default function JobCard({job, distance, onRemember}: {job: PublicJob; distance?: string | null; onRemember?: (event: MouseEvent<HTMLAnchorElement>) => void}) {
   const {language,t} = useV2Translation(jobMessages), theme = getOfferTheme("job"), location = jobLocation(job.content,language), salary = jobSalary(job.content,t);
-  return <Link href={`/v2/job/${job.content_id}`} aria-label={job.content.title}
+  return <Link href={`/v2/job/${job.content_id}`} aria-label={job.content.title} prefetch={false} onClick={onRemember}
     className={`group block h-full min-w-0 cursor-pointer rounded-[26px] border bg-white p-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 motion-reduce:transition-none ${theme.border}`}>
     <article>
     <div className="flex min-w-0 items-center gap-3">
@@ -24,6 +25,7 @@ export default function JobCard({job}: {job: PublicJob}) {
       <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.workplaceType)}</span>
       {job.content.workingTime ? <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.workingTime)}</span> : null}</div>
     {location ? <p className="mt-3 break-words text-sm text-neutral-600">{location}</p> : null}
+    {distance ? <p className="mt-2 text-sm font-semibold text-blue-900">{distance}</p> : null}
     {salary ? <p className="mt-3 break-words font-bold text-neutral-950">{salary}</p> : null}
     <p className="mt-4 text-xs text-neutral-500">{t("validUntil",{date: jobDate(job.active_until,language)})}</p>
     </article>

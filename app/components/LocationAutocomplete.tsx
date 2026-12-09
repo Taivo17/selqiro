@@ -1,289 +1,89 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type MouseEvent,
-} from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { getCatalogTranslation } from "../../lib/i18n/useTranslation";
 import type { Language } from "../../lib/i18n/translations";
+import { LocationLookupSession, locationLookupKey, locationQuery } from "../../src/shared/location/lookupSession";
+import { legacyLocationSelection, lookupLegacyLocations, resolveLegacyLocationCountry, type LegacyLocationSelection } from "./legacyLocationDiscovery";
 
 const messages = {
-  en: { searchLocation: "Search location…", searching: "Searching…" },
-  et: { searchLocation: "Otsi asukohta…", searching: "Otsin…" },
+  en: {searchLocation: "Search location…", searching: "Searching…", chooseCountry: "Choose a country before searching for a place.",
+    unavailable: "Locations could not be loaded. Your entered text is still here.", rateLimited: "Location search is busy. Please try again shortly.",
+    retry: "Try again", noPlaces: "No matching places found. You can keep your entered text.", attribution: "Location data:", and: "and"},
+  et: {searchLocation: "Otsi asukohta…", searching: "Otsin…", chooseCountry: "Vali enne asukoha otsimist riik.",
+    unavailable: "Asukohti ei saanud laadida. Sinu sisestatud tekst on alles.", rateLimited: "Asukohaotsing on hetkel hõivatud. Proovi mõne aja pärast uuesti.",
+    retry: "Proovi uuesti", noPlaces: "Sobivaid asukohti ei leitud. Võid jätta alles sisestatud teksti.", attribution: "Asukohaandmed:", and: "ja"},
 } as const;
 
 export type LocationSearchScope = "all" | "locality";
+export type SelectedLocation = LegacyLocationSelection;
+type Props = {country?: string; value: string; placeholder?: string; searchScope?: LocationSearchScope; language?: Language;
+  onTextChange: (value: string) => void; onSelect: (location: SelectedLocation) => void};
 
-export type SelectedLocation = {
-  display_name: string;
-  country: string;
-  country_code?: string;
-  city: string;
-  region?: string;
-  lat: number;
-  lng: number;
-  provider?: string;
-  provider_place_id?: string;
-  place_type?: string;
-};
-
-type Props = {
-  country?: string;
-  value: string;
-  placeholder?: string;
-  searchScope?: LocationSearchScope;
-  language?: Language;
-  onTextChange: (value: string) => void;
-  onSelect: (location: SelectedLocation) => void;
-};
-
-const LOCALITY_PLACE_TYPES = new Set([
-  "administrative",
-  "borough",
-  "city",
-  "city_district",
-  "hamlet",
-  "locality",
-  "municipality",
-  "suburb",
-  "town",
-  "village",
-]);
-
-function normalizeSearchText(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("et")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function getLocalityMatchRank(place: SelectedLocation, query: string) {
-  const normalizedQuery = normalizeSearchText(query);
-  const candidates = [place.city, place.display_name.split(",")[0] || ""];
-  let bestRank = Number.POSITIVE_INFINITY;
-
-  for (const candidate of candidates) {
-    const normalizedCandidate = normalizeSearchText(candidate);
-
-    if (normalizedCandidate === normalizedQuery) {
-      bestRank = Math.min(bestRank, 0);
-    } else if (normalizedCandidate.startsWith(normalizedQuery)) {
-      bestRank = Math.min(bestRank, 1);
-    } else if (normalizedCandidate.includes(normalizedQuery)) {
-      bestRank = Math.min(bestRank, 2);
-    }
-  }
-
-  return bestRank;
-}
-
-function filterLocalityPlaces(places: SelectedLocation[], query: string) {
-  const ranked = places
-    .filter((place) =>
-      LOCALITY_PLACE_TYPES.has(String(place.place_type || "").toLowerCase())
-    )
-    .map((place) => ({ place, rank: getLocalityMatchRank(place, query) }))
-    .filter(({ rank }) => Number.isFinite(rank))
-    .sort((left, right) => left.rank - right.rank);
-
-  const visible: SelectedLocation[] = [];
-  const seen = new Set<string>();
-
-  for (const { place } of ranked) {
-    const key = [
-      place.city,
-      place.region || "",
-      place.display_name.split(",")[0] || "",
-    ]
-      .map(normalizeSearchText)
-      .join("::");
-
-    if (seen.has(key)) continue;
-
-    seen.add(key);
-    visible.push(place);
-  }
-
-  return visible;
-}
-
-function isAbortError(error: unknown) {
-  return error instanceof Error && error.name === "AbortError";
-}
-
-export default function LocationAutocomplete({
-  country = "Estonia",
-  value,
-  placeholder,
-  searchScope = "all",
-  language = "et",
-  onTextChange,
-  onSelect,
-}: Props) {
-  // V2 passes its profile language. Existing V1 callers keep their prior default.
+/** Existing editors receive only a coarse legacy preview. Choosing here does
+ * not register a public center or grant a verified profile/offer location. */
+export default function LocationAutocomplete({country = "Estonia", value, placeholder, searchScope = "all", language = "et", onTextChange, onSelect}: Props) {
   const t = (key: keyof typeof messages.en) => getCatalogTranslation(language, messages, key);
-  const [loading, setLoading] = useState(false);
-  const [places, setPlaces] = useState<SelectedLocation[]>([]);
-  const [open, setOpen] = useState(false);
-  const [userTyped, setUserTyped] = useState(false);
-  const requestIdRef = useRef(0);
-  const controllerRef = useRef<AbortController | null>(null);
+  const id = useId().replace(/:/g, ""), root = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false), [userTyped, setUserTyped] = useState(false);
+  const [composing, setComposing] = useState(false), [selectedIndex, setSelectedIndex] = useState(-1);
+  const [session] = useState(() => new LocationLookupSession(lookupLegacyLocations, 350));
+  const state = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot);
+  const countryCode = useMemo(() => resolveLegacyLocationCountry(country), [country]);
+  const input = useMemo(() => ({countryCode, query: value, language, actorKey: `legacy-preview:${country}:${searchScope}`,
+    enabled: userTyped && open, composing}), [countryCode, value, language, country, searchScope, userTyped, open, composing]);
+  const key = locationLookupKey(input), current = state.key === key;
+  const suggestions = current && state.status === "ready" ? state.suggestions : [];
+  const places = suggestions.filter(suggestion => searchScope !== "locality" || suggestion.location.precision === "locality")
+    .map(suggestion => legacyLocationSelection(country, suggestion.location));
+  const loading = current && state.status === "loading", error = current && state.status === "error" ? state.error : null;
+  const expanded = open && places.length > 0;
+  useEffect(() => {session.update(input);}, [session, input]);
+  useEffect(() => () => {session.suspend();}, [session]);
+  useEffect(() => {setSelectedIndex(-1);}, [key, state]);
 
-  const cancelActiveSearch = () => {
-    requestIdRef.current += 1;
-    controllerRef.current?.abort();
-    controllerRef.current = null;
+  const choose = (index: number) => {
+    const place = places[index]; if (!place || !current || composing) return;
+    session.suspend(); setUserTyped(false); setOpen(false); setSelectedIndex(-1); onSelect(place);
   };
-
-  useEffect(() => {
-    const query = value.trim();
-    const normalizedCountry =
-      country.toLowerCase() === "eesti" ? "Estonia" : country;
-    const requestId = requestIdRef.current + 1;
-    const controller = new AbortController();
-
-    requestIdRef.current = requestId;
-    controllerRef.current?.abort();
-    controllerRef.current = controller;
-    setLoading(false);
-    setPlaces([]);
-    setOpen(false);
-
-    if (!userTyped || query.length < 2) {
-      controller.abort();
-      controllerRef.current = null;
-      return;
-    }
-
-    const timer = window.setTimeout(async () => {
-      if (controller.signal.aborted || requestIdRef.current !== requestId) return;
-
-      setLoading(true);
-
-      try {
-        const response = await fetch("/api/location/search", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            country: normalizedCountry,
-            query,
-          }),
-          signal: controller.signal,
-        });
-
-        if (!response.ok) throw new Error("Location search failed.");
-
-        const data: {
-          success?: boolean;
-          places?: SelectedLocation[];
-        } = await response.json();
-
-        if (controller.signal.aborted || requestIdRef.current !== requestId) {
-          return;
-        }
-
-        const nextPlaces =
-          data.success && Array.isArray(data.places)
-            ? searchScope === "locality"
-              ? filterLocalityPlaces(data.places, query)
-              : data.places
-            : [];
-
-        setPlaces(nextPlaces);
-        setOpen(nextPlaces.length > 0);
-      } catch (error) {
-        if (isAbortError(error) || requestIdRef.current !== requestId) return;
-
-        console.error("Location autocomplete error:", error);
-        setPlaces([]);
-        setOpen(false);
-      } finally {
-        if (requestIdRef.current === requestId) {
-          setLoading(false);
-          if (controllerRef.current === controller) controllerRef.current = null;
-        }
-      }
-    }, 350);
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-      if (controllerRef.current === controller) controllerRef.current = null;
-      if (requestIdRef.current === requestId) requestIdRef.current += 1;
-    };
-  }, [country, searchScope, userTyped, value]);
-
-  const handleTextChange = (event: ChangeEvent<HTMLInputElement>) => {
-    cancelActiveSearch();
-    setLoading(false);
-    setPlaces([]);
-    setOpen(false);
-    setUserTyped(true);
-    onTextChange(event.target.value);
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || composing) {if (event.key === "Enter") event.preventDefault(); return;}
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault(); setOpen(true);
+      setSelectedIndex(index => places.length ? (event.key === "ArrowDown" ? (index + 1) % places.length
+        : index <= 0 ? places.length - 1 : index - 1) : -1);
+    } else if (event.key === "Enter" && expanded && selectedIndex >= 0) {event.preventDefault(); choose(selectedIndex);}
+    else if (event.key === "Escape") {event.preventDefault(); session.suspend(); setOpen(false); setSelectedIndex(-1);}
   };
+  const status = open && userTyped && !countryCode ? t("chooseCountry")
+    : error ? t(error === "rateLimited" ? "rateLimited" : "unavailable")
+    : current && state.status === "ready" && !places.length && Array.from(locationQuery(value)).length >= 2 ? t("noPlaces") : "";
 
-  const handleSelectMouseDown = (event: MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-  };
-
-  const handleSelect = (place: SelectedLocation) => {
-    cancelActiveSearch();
-    setUserTyped(false);
-    setLoading(false);
-    setPlaces([]);
-    setOpen(false);
-    onSelect(place);
-  };
-
-  return (
-    <div className="relative">
-      <input
-        value={value}
-        onChange={handleTextChange}
-        onFocus={() => {
-          if (places.length > 0) setOpen(true);
-        }}
-        placeholder={placeholder ?? t("searchLocation")}
-        aria-label={placeholder ?? t("searchLocation")}
-        aria-autocomplete="list"
-        aria-expanded={open}
-        className="w-full rounded-2xl border border-black/10 px-4 py-4 outline-none"
-      />
-
-      {loading ? (
-        <div role="status" className="absolute right-4 top-4 text-sm text-black/40">
-          {t("searching")}
-        </div>
-      ) : null}
-
-      {open ? (
-        <div
-          role="listbox"
-          className="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-black/10 bg-white shadow-lg"
-        >
-          {places.map((place) => (
-            <button
-              key={`${place.provider_place_id}-${place.lat}-${place.lng}`}
-              type="button"
-              role="option"
-              aria-selected={false}
-              onMouseDown={handleSelectMouseDown}
-              onClick={() => handleSelect(place)}
-              className="block w-full border-b border-black/5 px-4 py-3 text-left hover:bg-black/5"
-            >
-              <div className="font-medium">{place.city || place.display_name}</div>
-              <div className="text-sm text-black/50">{place.display_name}</div>
-            </button>
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
+  return <div ref={root} className="relative" onBlur={event => {
+    if (!root.current?.contains(event.relatedTarget as Node | null)) {setOpen(false); setSelectedIndex(-1);}
+  }}>
+    <input id={`${id}-input`} role="combobox" value={value} onKeyDown={onKeyDown} autoComplete="off" maxLength={160}
+      onChange={event => {session.suspend(); setUserTyped(true); setOpen(true); setSelectedIndex(-1); onTextChange(event.target.value);}}
+      onFocus={() => {if (userTyped) setOpen(true);}}
+      onCompositionStart={() => {session.suspend(); setComposing(true);}}
+      onCompositionEnd={() => setComposing(false)}
+      placeholder={placeholder ?? t("searchLocation")} aria-label={placeholder ?? t("searchLocation")}
+      aria-autocomplete="list" aria-expanded={expanded} aria-controls={expanded ? `${id}-list` : undefined}
+      aria-activedescendant={expanded && selectedIndex >= 0 ? `${id}-option-${selectedIndex}` : undefined}
+      aria-describedby={`${id}-status`} className="w-full rounded-2xl border border-black/10 px-4 py-4 outline-none"/>
+    {loading ? <div role="status" className="absolute right-4 top-4 text-sm text-black/40">{t("searching")}</div> : null}
+    <p id={`${id}-status`} role="status" aria-live="polite" className="mt-2 text-sm text-neutral-600">{status}</p>
+    {error && open ? <button type="button" className="mt-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-bold"
+      onClick={() => session.retry(input)}>{t("retry")}</button> : null}
+    {expanded ? <div id={`${id}-list`} role="listbox" aria-label={placeholder ?? t("searchLocation")}
+      className="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-black/10 bg-white shadow-lg">
+      {places.map((place, index) => <button key={place.provider_place_id} id={`${id}-option-${index}`} type="button" role="option"
+        aria-selected={selectedIndex === index} onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}
+        className={`block w-full border-b border-black/5 px-4 py-3 text-left hover:bg-black/5 ${selectedIndex === index ? "bg-emerald-50" : ""}`}>
+        <span className="block font-medium">{place.city}</span><span className="block text-sm text-black/50">{place.display_name}</span>
+      </button>)}
+    </div> : null}
+    <p className="mt-2 text-xs text-neutral-500">{t("attribution")} <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer" className="underline">Geoapify</a>
+      {" "}{t("and")}{" "}<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">© OpenStreetMap contributors</a>.</p>
+  </div>;
 }

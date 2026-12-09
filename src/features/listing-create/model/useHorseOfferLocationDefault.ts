@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { offerLocationContextFailure } from "../../../entities/location/model/offerLocation";
-import { readHorseOfferLocationDefault } from "../../../shared/location/offerLocationClient";
+import { readOfferLocationDefault } from "../../../shared/location/offerLocationClient";
 import type { useHorsePublication } from "../../horse-publication/model/useHorsePublication";
 import { getHorseOfferLocationBranch } from "./horseOfferLocationFields";
 import type { ListingCreateDraftEntry } from "./listingCreateDrafts";
 import type { useOrdinaryPublication } from "./useOrdinaryPublication";
 
-/** An independent, editable EE hint from the active profile. It is not a horse
- * location assertion and has no subscription to subsequent profile changes. */
+/** Only an untouched draft adopts its active profile's vetted EE locality.
+ * The user can change or clear it; later profile changes do not replace it. */
 export function useHorseOfferLocationDefault(entry: ListingCreateDraftEntry,
   publication: ReturnType<typeof useOrdinaryPublication>, horsePublication: ReturnType<typeof useHorsePublication>, horseMode: boolean) {
   const draft = entry.getSnapshot(), generation = draft.generation;
@@ -28,13 +28,13 @@ export function useHorseOfferLocationDefault(entry: ListingCreateDraftEntry,
     const current = () => !controller.signal.aborted && previous.current.version === version
       && publication.epoch.current === epoch && publication.canAct(entry.actor)
       && session.canPrefillLocation() && entry.getSnapshot().generation === generation;
-    void readHorseOfferLocationDefault(entry.actor, controller.signal).then(location => {
-      if (current()) entry.prefillHorseLocation(generation, branch, location);
+    void readOfferLocationDefault(entry.actor, "horse_offer", controller.signal).then(location => {
+      if (current()) entry.prefillHorseSelection(generation, branch, location);
     }).catch(error => {
       if (!current()) return;
       if (offerLocationContextFailure(error)) {publication.rejectContext(entry.actor); return;}
       // An optional missing/unavailable hint never blocks manual location entry.
-      entry.prefillHorseLocation(generation, branch, null);
+      entry.prefillHorseSelection(generation, branch, null);
     });
     return () => controller.abort();
   }, [entry, generation, branch, session, horseMode, mayPrefill, epoch, version, publication.contextReady,

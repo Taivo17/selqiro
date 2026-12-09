@@ -40,7 +40,8 @@ export function createOfferLocationService(config: MessageMediaConfig & {appOrig
       if (!exactLocationKeys(value, ["user_id", "identity_id", "offer_kind"]) || !isOfferLocationKind(value.offer_kind)) return locationFail("invalid");
       const actor = parseActor(value), location = await current(token, actor, signal);
       if (signal.aborted) return locationFail("unknown");
-      return {selection: location ? proofs.issue(location, actor, value.offer_kind) : null};
+      return {selection: location && (value.offer_kind !== "horse_offer" || location.country_code === "EE")
+        ? proofs.issue(location, actor, value.offer_kind) : null};
     },
     async suggest(token: string, value: unknown, signal: AbortSignal) {
       if (!exactLocationKeys(value, ["user_id", "identity_id", "offer_kind", "country_code", "query", "language"])
@@ -48,6 +49,7 @@ export function createOfferLocationService(config: MessageMediaConfig & {appOrig
         || !locationText(value.query, 120) || Array.from(value.query).length < 2
         || (value.language !== "en" && value.language !== "et")) return locationFail("invalid");
       const actor = parseActor(value), kind = value.offer_kind;
+      if (kind === "horse_offer" && value.country_code !== "EE") return locationFail("invalid");
       await current(token, actor, signal);
       if (!provider.configured) return locationFail("unavailable");
       const budget = await transport.rpc("reserve_profile_location_lookup_v1", ownerArgs(actor), null, signal);

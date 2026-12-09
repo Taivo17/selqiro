@@ -9,35 +9,6 @@ export type SelectedLocation = {
   lng?: number;
 };
 
-type GeocodedCity = {
-  lat: number;
-  lng: number;
-};
-
-async function geocodeCity(
-  country: string,
-  city: string,
-): Promise<GeocodedCity | null> {
-  const response = await fetch("/api/location/geocode", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ country, city }),
-  });
-
-  const data = await response.json();
-
-  if (!data.success) {
-    return null;
-  }
-
-  return {
-    lat: data.lat,
-    lng: data.lng,
-  };
-}
-
 export function useLocation(userId: string | null) {
   const [homeCountry, setHomeCountry] = useState("Estonia");
   const [homeCity, setHomeCity] = useState("");
@@ -59,15 +30,15 @@ export function useLocation(userId: string | null) {
             lat: selectedHomeLocation.lat,
             lng: selectedHomeLocation.lng,
           }
-        : await geocodeCity(cleanCountry, cleanCity);
+        : null;
 
       const { error } = await supabase.rpc(
         "update_my_active_identity_location",
         {
           p_country: cleanCountry,
           p_city: cleanCity,
-          p_lat: coords?.lat || null,
-          p_lng: coords?.lng || null,
+          p_lat: coords?.lat ?? null,
+          p_lng: coords?.lng ?? null,
         },
       );
 

@@ -1,7 +1,8 @@
+import { checkedHorseLocationSelection, horseLocationFields, clearHorseLocation } from "../../../entities/horse-offer/model/verifiedLocation";
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
 import { HorseDraftSession, type HorseDraftSessionApi } from "./horseDraftSession";
 import { createListingCreateDraft, type ListingCreateDraft } from "./listingCreateDraft";
-import { prefillOfferLocation, restoredOfferLocationDraft, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
+import { prefillOfferLocation, restoredOfferLocationDraft, selectOfferLocation, type OfferLocationDraft } from "../../../entities/location/model/offerLocation";
 import type { LocationSuggestion } from "../../../entities/location/model/location";
 import { getListingCurrency } from "../../../shared/currency/listingCurrencies.generated";
 import { bindEditableDraftBinding, type EditableDraftBinding, type EditableDraftData, type EditableDraftStore,
@@ -150,6 +151,7 @@ export class ListingCreateDraftEntry {
     const current = this.snapshot.value;
     const next = typeof value === "function" ? value(current[key]) : value;
     let ordinaryLocation = current.ordinaryLocation;
+    let horseLocations = current.horseLocations;
     if (key === "ordinaryFields") {
       const fields = next as ListingCreateDraft["ordinaryFields"];
       if (fields.currencyInput !== current.ordinaryFields.currencyInput || fields.priceKind !== current.ordinaryFields.priceKind)
@@ -160,9 +162,13 @@ export class ListingCreateDraftEntry {
     if (key === "horseOfferLocationFields") {
       const location = next as ListingCreateDraft["horseOfferLocationFields"];
       for (const branch of ["specific", "wanted"] as const)
-        if (location[branch] !== current.horseOfferLocationFields[branch]) this.horseLocationInitialized[branch] = true;
+        if (location[branch] !== current.horseOfferLocationFields[branch]) {
+          this.horseLocationInitialized[branch] = true;
+          horseLocations = {...horseLocations, [branch]: restoredOfferLocationDraft(null,
+            {country: "Eesti", countryCode: "EE", city: location[branch].cityOrMunicipality})};
+        }
     }
-    this.set({ ...this.snapshot, value: { ...current, ordinaryLocation, [key]: next } });
+    this.set({ ...this.snapshot, value: { ...current, ordinaryLocation, horseLocations, [key]: next } });
     if (next !== current[key]) this.saveOrdinary(key === "files");
   }
   prefillOrdinaryCurrency(generation: number, currency: string) {
@@ -209,6 +215,21 @@ export class ListingCreateDraftEntry {
       || this.snapshot.value.ordinaryLocation.initialized) return;
     const fields = this.snapshot.value.ordinaryFields;
     this.changeOrdinaryLocation(generation, restoredOfferLocationDraft(null, {country: fields.country, city: fields.city}));
+  }
+  changeHorseLocation(generation: number, branch: HorseOfferLocationBranch, draft: OfferLocationDraft) {
+    if (this.closed || generation !== this.snapshot.generation || this.snapshot.submittedRequestKey !== null) return;
+    if (draft.countryCode !== "EE") throw new Error("horse_location_country");
+    const current = this.snapshot.value;
+    this.horseLocationInitialized[branch] = true;
+    this.set({...this.snapshot, value: {...current,
+      horseLocations: {...current.horseLocations, [branch]: draft},
+      horseOfferLocationFields: {...current.horseOfferLocationFields, [branch]: horseLocationFields(draft)}}});
+  }
+  prefillHorseSelection(generation: number, branch: HorseOfferLocationBranch, selection: LocationSuggestion | null) {
+    if (!this.canPrefillHorseLocation(generation, branch)) return;
+    const draft = this.snapshot.value.horseLocations[branch];
+    this.changeHorseLocation(generation, branch, selection
+      ? selectOfferLocation(draft, checkedHorseLocationSelection(selection)) : clearHorseLocation(draft));
   }
   canPrefillHorseLocation(generation: number, branch: HorseOfferLocationBranch): boolean {
     const current = this.snapshot.value, location = current.horseOfferLocationFields[branch];

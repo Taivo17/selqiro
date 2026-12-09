@@ -10,6 +10,7 @@ import Link from "next/link";
 import { getOfferTheme,type OfferKind } from "../../../shared/marketplace/offerTheme";
 import { jobMessages } from "../../jobs/model/jobMessages";
 import { serviceEditorMessages } from "../../service-editor/model/serviceEditorMessages";
+import DiscoveryNavigationLink from "../../../shared/discovery/DiscoveryNavigationLink";
 
 export type V2MobileNavigationItemId =
   | "home"
@@ -183,7 +184,7 @@ function StandardNavigationItem({
   active: boolean;
 }) {
   return (
-    <Link
+    <DiscoveryNavigationLink
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={[
@@ -214,7 +215,7 @@ function StandardNavigationItem({
           aria-hidden="true"
         />
       ) : null}
-    </Link>
+    </DiscoveryNavigationLink>
   );
 }
 

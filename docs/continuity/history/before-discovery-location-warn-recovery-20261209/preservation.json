@@ -1,0 +1,10 @@
+{
+  "current_manifest_sha256": "4179111ea67b0a94e1e47e374f1a3555fe1442d61fc8aac22a69060779c941fe",
+  "diagnostic_report_sha256": "bbfe27d6fdb9bf3e96c0771033f1ea958e5fb78dca9b19fa31210d23f415c458",
+  "files_sha256": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": "f0d3a8281b35360ea42aed3f7a953773895c194ecaa4a4969e5e0a215c39a166",
+    "docs/continuity/CURRENT_STATE.json": "ec392a5b875935dad3efa408fe74dbe7b31d4dba5766cc5854a5e27685d70e93",
+    "docs/continuity/HOSTED_PORTAL.md": "7d9717bda3ff2b91f817e0a42b9b7bfacf99f38cd6f749411612ec6f0bf4d9c5"
+  },
+  "format": "selqiro-discovery-warn-handoff-preservation-v1"
+}

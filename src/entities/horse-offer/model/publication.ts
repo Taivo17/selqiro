@@ -1,3 +1,4 @@
+import { parseOfferLocationCommand, type OfferLocationCommand } from "../../location/model/offerLocation";
 import type { PublicationActor, PublicationSlot } from "../../listing/model/publicationJourney";
 import { isUploadUuid, uploadRecord } from "../../listing/model/privatePublicationUpload";
 import { isHorseDraftRevision } from "./draftEdit";
@@ -18,6 +19,7 @@ export type HorsePrepareCommand = Readonly<{
   offerId: string | null; expectedRevision: string | null;
   content: SaveMyHorseOfferDraftInput; gallery: readonly HorseGalleryIntent[];
   confirmations: HorseConfirmationSelection; policySnapshot: readonly HorsePolicySnapshot[];
+  location?: OfferLocationCommand;
 }>;
 export type HorsePublicationResult = Readonly<{
   schema_version: 1; content_type: "horse_offer"; actor_user_id: string; identity_id: string; request_key: string;
@@ -34,6 +36,7 @@ export function bindHorsePrepare(value: unknown, actor: PublicationActor, scope:
   const r = uploadRecord(value);
   if (r.expectedUserId !== actor.userId || r.expectedIdentityId !== actor.identityId || !isUploadUuid(r.requestKey)
     || r.offerId !== scope || (scope === null ? r.expectedRevision !== null : !isHorseDraftRevision(r.expectedRevision))) return invalid();
+  if (Object.hasOwn(r, "location")) parseOfferLocationCommand(r.location);
   const c = uploadRecord(r.content) as unknown as SaveMyHorseOfferDraftInput;
   if (c.offerId !== scope || !["sale", "free_transfer", "lease", "co_rider", "wanted"].includes(c.offerType)
     || c.marketCountryCode !== "EE" || c.horseLocationCountryCode !== "EE" || c.currency !== "EUR"

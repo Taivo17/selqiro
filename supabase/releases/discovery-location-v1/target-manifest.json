@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "postgres": "17.5",
+  "functions": [
+    {
+      "signature": "discovery_geo_private.cube(discovery_geo_private.cube, double precision)",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "3a7d2512971aee01a9b72cba3e27a4949eeadf225117cf8ba65be992ed4adca7",
+      "body_sha256": "3acd0b36a7abdf233e24657ebe71461ff5fb73548b5f04da30bd2db53aac94ec"
+    },
+    {
+      "signature": "discovery_geo_private.cube(discovery_geo_private.cube, double precision, double precision)",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "6bd228ddc28a0a9444809f46aa91c04c9a0626044f1062ea7b488cc563df710a",
+      "body_sha256": "e0a64eebc7143df2c5cbfedaa512db3c748f63df9d1b06df899663e4dc3ba46c"
+    },
+    {
+      "signature": "discovery_geo_private.cube(double precision)",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "fb2e1d62ac90dc1e13ba4c3a7626e362e548c43b0310aaa897c7b2e66d14f681",
+      "body_sha256": "a41a468c22a3632f39358495b417fa4814845da712b7efdc7154a6a63539790e"
+    },
+    {
+      "signature": "discovery_geo_private.cube(double precision, double precision)",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "e77f922dfb58e0239df0e978cef4477fb61fc21ef842850eb130bf85fa9a3df1",
+      "body_sha256": "a9337d4c6caa754689da0dca89f58c0b368aacd6ad7f911b6ac836d29cbbd014"
+    },
+    {
+      "signature": "discovery_geo_private.cube(double precision[])",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "a989814ceb3207aa987368a524cdc4df638c7855d6ceb5ab9303944b8f885893",
+      "body_sha256": "050fb72aeba302fb7803dbd9f5b8365fc9ed36ae32f629a23f517c844c42201a"
+    },
+    {
+      "signature": "discovery_geo_private.cube(double precision[], double precision[])",
+      "name": "discovery_geo_private.cube",
+      "owner": "bootstrap",
+      "definition_sha256": "3480e6ad2c09e3cba5482b7b622e40cea2b85eec768f66f0d58d26d2d01916b3",
+      "body_sha256": "0bb739056eec8d8be257a07c0f84003415eda31e0a60c9ab3b8c31d854d5701c"
+    },
+    {
+      "signature": "discovery_geo_private.cube_cmp(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_cmp",
+      "owner": "bootstrap",
+      "definition_sha256": "fcf86ddd2a5ca7a37c1b6032c0c5a2e9ac7437351287733108d8d5436909016b",
+      "body_sha256": "515429ab728e7fd7d21b0498f09cc68d4b8eba14e378c067e3abf725fdd238fd"
+    },
+    {
+      "signature": "discovery_geo_private.cube_contained(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_contained",
+      "owner": "bootstrap",
+      "definition_sha256": "a5ebb9c0c6919ff9704dc2a2f73661fd8fd9ab943632fa6955f0b9893ac51d0b",
+      "body_sha256": "982a0a98b24acea8515677619f4621394b802bd88777b588cb325ed65d7a7092"
+    },
+    {
+      "signature": "discovery_geo_private.cube_contains(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_contains",
+      "owner": "bootstrap",
+      "definition_sha256": "75533bb0d4b6aed81d0edd855e27ac3ec2be5899059ee963e74c43e4ffe6a732",
+      "body_sha256": "dcf690152edcffc2a02c1072d97538fe60232277cb34554ebca753ea892b5c6c"
+    },
+    {
+      "signature": "discovery_geo_private.cube_coord(discovery_geo_private.cube, integer)",
+      "name": "discovery_geo_private.cube_coord",
+      "owner": "bootstrap",
+      "definition_sha256": "17645a66d7f78a334be02fd64530483b8e442b64cd812cc584ac1d3d98212ac5",
+      "body_sha256": "321247050f871ffc35d2b31da9523ae78323b28a2dc9f50df51595e0bc7b1788"
+    },
+    {
+      "signature": "discovery_geo_private.cube_coord_llur(discovery_geo_private.cube, integer)",
+      "name": "discovery_geo_private.cube_coord_llur",
+      "owner": "bootstrap",
+      "definition_sha256": "e136f0ae8776509d1d8012c42e4fdc59e4c710bd744d016bf053352e1cdd3de6",
+      "body_sha256": "a70ceec3abb8075d64411f3205b20a99935659a6f54a232827b70287d8944d5e"
+    },
+    {
+      "signature": "discovery_geo_private.cube_dim(discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_dim",
+      "owner": "bootstrap",
+      "definition_sha256": "2d272a6b5c4c8ab8ef50e5c42fd6e9fa91a6c254eb4816e75f7c547274df9962",
+      "body_sha256": "a33af9fb6eb192e95fb35588ed4c0b8bbeae5cad1203521b1eb701e3318aa075"
+    },
+    {
+      "signature": "discovery_geo_private.cube_distance(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_distance",
+      "owner": "bootstrap",
+      "definition_sha256": "8142fee397ac7a0767fb6af362c66fb7f72b06eebbd91ec44de68f5f54a1b365",
+      "body_sha256": "2ce78e88278f3497e0ad5a8b9ff3493c6f1600afd470f7fcb65ac6751b962950"
+    },
+    {
+      "signature": "discovery_geo_private.cube_enlarge(discovery_geo_private.cube, double precision, integer)",
+      "name": "discovery_geo_private.cube_enlarge",
+      "owner": "bootstrap",
+      "definition_sha256": "a5381616b00b352d724ec640d7a54807a4016d14f04bb35956297bcc3840494a",
+      "body_sha256": "84ce25ba06c28be97c1382da71d561f9bcab43eb6df1a9b5842a782f9f767e03"
+    },
+    {
+      "signature": "discovery_geo_private.cube_eq(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_eq",
+      "owner": "bootstrap",
+      "definition_sha256": "c1b2ca287a538ff11ddfd43a76d2254ac2ce1b2674424c70f080e1f4701c2961",
+      "body_sha256": "9f1dbdbd6dbf5a4f04c2aecde901435d43e0fea7046e30c1c2526c7497c9d1a2"
+    },
+    {
+      "signature": "discovery_geo_private.cube_ge(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_ge",
+      "owner": "bootstrap",
+      "definition_sha256": "6939d7487ce4487f8429aaa89e767c93ce00e0ac39045cb22c12fba4084773ee",
+      "body_sha256": "82deab6debaf05d3401f1bc8b9b7524e139e07557b4d765660cffbf466362764"
+    },
+    {
+      "signature": "discovery_geo_private.cube_gt(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_gt",
+      "owner": "bootstrap",
+      "definition_sha256": "e92ace8df4b6ddbddd0af686ac8b84a0258d4659988c121f8d26b4fae7c94ccb",
+      "body_sha256": "0bac46ca35158db950bcc0993c9b0079989e5b3f6ae7616642e733dab2e5a75a"
+    },
+    {
+      "signature": "discovery_geo_private.cube_in(cstring)",
+      "name": "discovery_geo_private.cube_in",
+      "owner": "bootstrap",
+      "definition_sha256": "8b05167012fd4ef9f441f9de6428fb0d4ff834f8424e7af40e8d03e434bdd05d",
+      "body_sha256": "84784190b0066cab03135eb79177423c19171750fbc6f7652a2a63702452852d"
+    },
+    {
+      "signature": "discovery_geo_private.cube_inter(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_inter",
+      "owner": "bootstrap",
+      "definition_sha256": "a34b8f3624da3faa15e1d1a0fae41982b131d36afd28064427833cb9506c19b4",
+      "body_sha256": "c4f4615a2074b5c5d3b88002353dad6d4c675fe9e090b3133299afbacc559a27"
+    },
+    {
+      "signature": "discovery_geo_private.cube_is_point(discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_is_point",
+      "owner": "bootstrap",
+      "definition_sha256": "5dfc70f9bcb447c9fb7c4e7f336244f66fc10f9034083e6dc15288c3d7cf4791",
+      "body_sha256": "f60d9f9861c2ebcdeb3f454d2503dc354329ccc746f08b6e0c417fd21e81b263"
+    },
+    {
+      "signature": "discovery_geo_private.cube_le(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_le",
+      "owner": "bootstrap",
+      "definition_sha256": "dae4adafe8f5bf5e625082f46e659670e481903f0946cc6103925925d574899e",
+      "body_sha256": "c1bdca2c2d3bc9a52540e698562a9c853b348f11d9e5688c09761e476abb6e0b"
+    },
+    {
+      "signature": "discovery_geo_private.cube_ll_coord(discovery_geo_private.cube, integer)",
+      "name": "discovery_geo_private.cube_ll_coord",
+      "owner": "bootstrap",
+      "definition_sha256": "af9d09e1fd575306523f4234ebaf012e623a966e4519ce9b8b2417121241c75f",
+      "body_sha256": "488d0142eddb63b7152d2d1de20a258df960db2f7df235da961ea851416d935e"
+    },
+    {
+      "signature": "discovery_geo_private.cube_lt(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_lt",
+      "owner": "bootstrap",
+      "definition_sha256": "25faacdd9cf9d28e57350f6d73e4344fa0bc2961c237bfa2ecf41790547907e4",
+      "body_sha256": "0e6c9988c688641c834eb349f575eb728761070ed3be3fcd1c99cd07fe1714aa"
+    },
+    {
+      "signature": "discovery_geo_private.cube_ne(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_ne",
+      "owner": "bootstrap",
+      "definition_sha256": "dfbbaa077d1605fbf0479b4382c9636295c29bcdfec259200a609c4e1ce93ca9",
+      "body_sha256": "2abf2fbc09ba9101617dff091019036c857f1f3631242c1cf4c2d9485a7b1a2d"
+    },
+    {
+      "signature": "discovery_geo_private.cube_out(discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_out",
+      "owner": "bootstrap",
+      "definition_sha256": "c6e4bfbddbfc71aaae52a7c695c9df3c3b665485b274da787da18642d10a770a",
+      "body_sha256": "c2d3b43579cbbc0bdaedb8b5dc0004024d8a0594f00291a47da666d5a01954ee"
+    },
+    {
+      "signature": "discovery_geo_private.cube_overlap(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_overlap",
+      "owner": "bootstrap",
+      "definition_sha256": "236280c9074f662d6f4f688b662a071dcd067a0f3be72a45f50dcea0f5a682d5",
+      "body_sha256": "14a2d404458d18251fdb40ef8cb07a093b705eca93be1424aa633007874b59a1"
+    },
+    {
+      "signature": "discovery_geo_private.cube_recv(internal)",
+      "name": "discovery_geo_private.cube_recv",
+      "owner": "bootstrap",
+      "definition_sha256": "0442551c2bb261f66210071c84ea7b4f9d49eb8c55d8b590a8a4ae2fb728c89f",
+      "body_sha256": "b2c3b0cf8302269d6ae34fc126ac4dcf9c5500fba593c2b50e3dfe2c2f78058b"
+    },
+    {
+      "signature": "discovery_geo_private.cube_send(discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_send",
+      "owner": "bootstrap",
+      "definition_sha256": "4f6c0ef9a916bae3c44e67f3e05e1c51216a2eb517ff9bd7e47dd8d9dce2ba8c",
+      "body_sha256": "3fba1f154a1f575f4ba0f594de0d2c853876599d38f73c49ec0330b10d61275a"
+    },
+    {
+      "signature": "discovery_geo_private.cube_size(discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_size",
+      "owner": "bootstrap",
+      "definition_sha256": "5c085d61206f67913801b4303641485ebab92853588d971f22324f7ee0fc57dd",
+      "body_sha256": "f8191faa195fbbd16fb1ae0babea83dfb95c48d4a9a59d332ffeff922ee5c284"
+    },
+    {
+      "signature": "discovery_geo_private.cube_subset(discovery_geo_private.cube, integer[])",
+      "name": "discovery_geo_private.cube_subset",
+      "owner": "bootstrap",
+      "definition_sha256": "9d975dd4d6f83025a4fcbd0a0a048b050a356a7547ea93887dbcd758e0cce792",
+      "body_sha256": "f608a707415be32f1d5daa8e0816d8c2a1680ff8bef3d20715431188a1f8f35b"
+    },
+    {
+      "signature": "discovery_geo_private.cube_union(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.cube_union",
+      "owner": "bootstrap",
+      "definition_sha256": "332dd2fbaa751c4d32b466a7f313f557bd7e68c9fe03cce53465f8ddcc6aecdc",
+      "body_sha256": "04769c6c6ec5d112c76f7ecb40c84b3985bd0a15e3c2f770a1b885ab228bf2c2"
+    },
+    {
+      "signature": "discovery_geo_private.cube_ur_coord(discovery_geo_private.cube, integer)",
+      "name": "discovery_geo_private.cube_ur_coord",
+      "owner": "bootstrap",
+      "definition_sha256": "b7e3195f6549ab7fb047e338148452e9788687402af893e4a3ee425738b734ad",
+      "body_sha256": "a4b6ebac5e31197fd5941a414646a8c9474d1d1fa61ad03e3e62ce054f8ed8c1"
+    },
+    {
+      "signature": "discovery_geo_private.distance_chebyshev(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.distance_chebyshev",
+      "owner": "bootstrap",
+      "definition_sha256": "d81f18b816646a866d1676204ad865355b4298461ad5af5c70cc0f23cf557042",
+      "body_sha256": "f7b549a589277df18b06743770d4cd103f1033ec5be3db80c2071c06cdfde43a"
+    },
+    {
+      "signature": "discovery_geo_private.distance_taxicab(discovery_geo_private.cube, discovery_geo_private.cube)",
+      "name": "discovery_geo_private.distance_taxicab",
+      "owner": "bootstrap",
+      "definition_sha256": "53163afa7fe12ddda797499b5e56d9c3e8ae14c20fa80a42524c6935a1d04279",
+      "body_sha256": "4a43fbaa20dbc2c18cbbdd29262acd3ca6dfbb3cada8ab75a9c96d1b04040b5d"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_consistent(internal, discovery_geo_private.cube, smallint, oid, internal)",
+      "name": "discovery_geo_private.g_cube_consistent",
+      "owner": "bootstrap",
+      "definition_sha256": "e965a4b88da5ee1af06b2db463b69e9492a9fbf11d2349d96378ee4121e1b117",
+      "body_sha256": "b81d98f96a372814d3ca6946151f68a526ec620625ade8cdbddd2c0b8bc4b71c"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_distance(internal, discovery_geo_private.cube, smallint, oid, internal)",
+      "name": "discovery_geo_private.g_cube_distance",
+      "owner": "bootstrap",
+      "definition_sha256": "abdf97f4e27d2bf0ecd6963f68ab9214882755195825bd94ddb607583126a33a",
+      "body_sha256": "d63dd537d7436ed1e835e718706441e700cc955abd04eb3381c78ede8fadf7d2"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_penalty(internal, internal, internal)",
+      "name": "discovery_geo_private.g_cube_penalty",
+      "owner": "bootstrap",
+      "definition_sha256": "eb044e27ca4063d817b5664f8e72d3f6035850f91a4dc02d34ae08df97675f88",
+      "body_sha256": "88014121ea08ae8ec2b2be7ca766c1b771e1ba9a01815a43f17c61ad62361a2d"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_picksplit(internal, internal)",
+      "name": "discovery_geo_private.g_cube_picksplit",
+      "owner": "bootstrap",
+      "definition_sha256": "674ad1ba2e40814d6d6aedc56edc36cd3a335464019482e0de75763db18735be",
+      "body_sha256": "2535e0e2c4229ab863d1246fa2f1aec2b2010600e853fb51c66495ce3548cc69"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_same(discovery_geo_private.cube, discovery_geo_private.cube, internal)",
+      "name": "discovery_geo_private.g_cube_same",
+      "owner": "bootstrap",
+      "definition_sha256": "e7aba7c0b576ea22da41af0fce72e112cf332075e028c5c3ca74692ad5db30c2",
+      "body_sha256": "b1247bb91f04ee2d7db21e6b4f499e6dd2a6cd524adb81cd685a57c424e06a80"
+    },
+    {
+      "signature": "discovery_geo_private.g_cube_union(internal, internal)",
+      "name": "discovery_geo_private.g_cube_union",
+      "owner": "bootstrap",
+      "definition_sha256": "d46009dd5de3b0bb249f2958d8c0a9faf5e44376494dea26fe9e9fd6b301bbc2",
+      "body_sha256": "9af6df570aa9e1d08fc5f0c59f07d5a883afb4a4fe01cf7d26375255f9c9d3df"
+    },
+    {
+      "signature": "discovery_private.admit()",
+      "name": "discovery_private.admit",
+      "owner": "postgres",
+      "definition_sha256": "1f6946592bb500f35031a6b20da7b6ffa900388def1c20b28d153affdccb592f",
+      "body_sha256": "61777f5494ea325c8afce29463d39678e14fc6228ff3df09749a52ee08f0a8f9"
+    },
+    {
+      "signature": "discovery_private.card(text, text)",
+      "name": "discovery_private.card",
+      "owner": "postgres",
+      "definition_sha256": "e80ff5cbb33153830a685b2fbee842d8b8ac37c1175ec173a68abd9e04f4ff7c",
+      "body_sha256": "67956aefdaf6af29613a01cb1e5139f8474bfe20c7947e54b33b735f8a0e419b"
+    },
+    {
+      "signature": "discovery_private.country_box(text, text)",
+      "name": "discovery_private.country_box",
+      "owner": "postgres",
+      "definition_sha256": "ffc39ce679769ff4a694fd5ffd897b6ca860041aeb7bb1baa4d24a7d85a9b837",
+      "body_sha256": "4296efc05e015ee16a951fe792f586feeb6cfbaa26b77d8348abbe602f3a68ef"
+    },
+    {
+      "signature": "discovery_private.country_code(text)",
+      "name": "discovery_private.country_code",
+      "owner": "postgres",
+      "definition_sha256": "f97b780b2e45f7de64b6c3b85730282f963c8ea4da809a3354ad00d12990ff3a",
+      "body_sha256": "02bd06ce0fe17e0ebfdd151ea459107c255e4d2afc131c7578ea338d47b5930d"
+    },
+    {
+      "signature": "discovery_private.eligible(text, text, jsonb, uuid)",
+      "name": "discovery_private.eligible",
+      "owner": "postgres",
+      "definition_sha256": "3a865a04f58aadd2f3e57216f01b0a7a533fab24215aa15d2f39d0ff99d617fb",
+      "body_sha256": "135ec9f9d11eb5f8d92226a6015148fbe4335a445e0e6525ad6dbebaa2c7e1d4"
+    },
+    {
+      "signature": "discovery_private.filters(text, jsonb)",
+      "name": "discovery_private.filters",
+      "owner": "postgres",
+      "definition_sha256": "ce5aa1c398928aa7705db840b20a5c3c5c8d14478589deeff5ee641b5549d9b8",
+      "body_sha256": "caf838a141f6d74b3db52d345d1fe69c607011a469ff707d4002a14bc7b6be7c"
+    },
+    {
+      "signature": "discovery_private.metres(double precision)",
+      "name": "discovery_private.metres",
+      "owner": "postgres",
+      "definition_sha256": "55f5e248f8f15f7dcce14f77d1c90639c8868ed6e66dcfc13dccfeea5c732d6b",
+      "body_sha256": "494daaa9b72991ad959e9919bb301b08cafc92c287981335801ffe81be43d0bc"
+    },
+    {
+      "signature": "discovery_private.refresh(text, text)",
+      "name": "discovery_private.refresh",
+      "owner": "postgres",
+      "definition_sha256": "6c1c2c1b867af530c25ce51f77b27a2191ad7c372c81043a91a90e39a0f64eb9",
+      "body_sha256": "4fef5507d3def2979d183118e52eec4b2b92c8b9dc676e6fddf71669a63fdeaf"
+    },
+    {
+      "signature": "discovery_private.refresh_binding()",
+      "name": "discovery_private.refresh_binding",
+      "owner": "postgres",
+      "definition_sha256": "c4a54360928c863cfa01d2191642ce60d9219131423fecc60f0bea43d119f7dd",
+      "body_sha256": "d71d94cfbaf5700962fd744ef6618e12fae45562bd0148a629e0a8f02f6640a3"
+    },
+    {
+      "signature": "discovery_private.refresh_source()",
+      "name": "discovery_private.refresh_source",
+      "owner": "postgres",
+      "definition_sha256": "baed3e6c4f28a56be5e86e889011083d63481a616e81b0f83bd112d3120e6613",
+      "body_sha256": "c9add859daf4fbf9364c5c889f3ef76d31303dd015e16fe7f4ca973965a78972"
+    },
+    {
+      "signature": "discovery_private.search(text, text, uuid, jsonb, integer, jsonb)",
+      "name": "discovery_private.search",
+      "owner": "postgres",
+      "definition_sha256": "c184ec53f1ac51103a23e143440313109f45dee051df5368d776c71c7804c55d",
+      "body_sha256": "8e614c25073d9c9cca88c3bf06bbb7bcedf0dc4422deb4027512070985b4a688"
+    },
+    {
+      "signature": "discovery_private.space_key(text, text)",
+      "name": "discovery_private.space_key",
+      "owner": "postgres",
+      "definition_sha256": "e56e305ed276c47ea3207defc5295b86e72ae26782f608ccc5a0fba45fc771b7",
+      "body_sha256": "2fbe2c632b73c965c3c8249c7a96f15eeedc4a88d3db349d4944eab36c42779f"
+    },
+    {
+      "signature": "discovery_private.sphere_point(text, text, double precision, double precision)",
+      "name": "discovery_private.sphere_point",
+      "owner": "postgres",
+      "definition_sha256": "e8c97fd9a3c2816558a99236f1188ae6e4582fb67475ec9db365322bd082e1a9",
+      "body_sha256": "a922acb402ece88c1288d4d58b4ce94330931508f0a4e7d4cfa03e9175403a84"
+    },
+    {
+      "signature": "offer_location_private.attach_horse_location()",
+      "name": "offer_location_private.attach_horse_location",
+      "owner": "postgres",
+      "definition_sha256": "fb080cc265c4421df88ebe818d0204481ee74e8538b4b1c377ec84e1594000be",
+      "body_sha256": "1f3f01de0209fdc076eccb1773c1bf53aafaf28b49afb6664274d2be090f146d"
+    },
+    {
+      "signature": "offer_location_private.bind_location(uuid, uuid, text, uuid, jsonb)",
+      "name": "offer_location_private.bind_location",
+      "owner": "postgres",
+      "definition_sha256": "96942ac8203f006a527e2b0ae45f4610dbad9b6caf2657035ff17a911d15b927",
+      "body_sha256": "0ca5b942bc22a6a57a5887a7030d9b5014469f1c248a3ba53eaa7cc36f41729f"
+    },
+    {
+      "signature": "offer_location_private.horse_location_matches(horse_offers, jsonb)",
+      "name": "offer_location_private.horse_location_matches",
+      "owner": "postgres",
+      "definition_sha256": "30da64dbc2507f8a4292aeeac1ed6e0bff6fb308a8d60eec84270ef427a86f32",
+      "body_sha256": "15386be31b7f6197e09db463d0410f218c400df0791a331604ef339fee81874b"
+    },
+    {
+      "signature": "offer_location_private.invalidate_horse_location()",
+      "name": "offer_location_private.invalidate_horse_location",
+      "owner": "postgres",
+      "definition_sha256": "a3337c5fe2236403fd63ef5192d2fdd204dde9dddc3a4b47db5eb4fa476c5346",
+      "body_sha256": "f3ec75ddca8c2c134fd5902b7f4a92865bbd63500dcfbe081946f29fc17bfc29"
+    },
+    {
+      "signature": "offer_location_private.resolve_location(uuid, uuid, text, uuid, jsonb, jsonb)",
+      "name": "offer_location_private.resolve_location",
+      "owner": "postgres",
+      "definition_sha256": "e04ad5f9a96f89fae38f497d10f80294037f6d25d1376634731edefd719bb9f4",
+      "body_sha256": "109d279541392abc3d162ca05b14ce3eb05f85ab136d379e8e69f90fce0c4bd1"
+    },
+    {
+      "signature": "public.complete_discovery_location_lookup_v1(uuid, jsonb)",
+      "name": "public.complete_discovery_location_lookup_v1",
+      "owner": "postgres",
+      "definition_sha256": "4f6f1f7437f43c51c2f74b534c282f7d891ebf9bafc865620674112fe26a3003",
+      "body_sha256": "6a7b83bcef43caa2edee42d703ca7cbcb244241d99f490c0b927369eba2abe54"
+    },
+    {
+      "signature": "public.get_my_horse_offer_location_v1(uuid, uuid, uuid)",
+      "name": "public.get_my_horse_offer_location_v1",
+      "owner": "postgres",
+      "definition_sha256": "307b88c7c3773901146da9578426375580fac0e39c87d708a39e553d8d0267a6",
+      "body_sha256": "f4a358a58f298db36adaec8caa0e553c7a9c69971aae3930d753a3bb166857f8"
+    },
+    {
+      "signature": "public.get_my_offer_location_binding_v1(uuid, uuid, text, uuid)",
+      "name": "public.get_my_offer_location_binding_v1",
+      "owner": "postgres",
+      "definition_sha256": "bb0ab140b38168fdf5e50603ca3cf53d7ac3c5bc4aa63d239205a9bb63aed84d",
+      "body_sha256": "113faf42384b62fa1b4c72b67dec4d007d1c33351b1a3b9e5317c9a1d5327cf7"
+    },
+    {
+      "signature": "public.get_public_discovery_center_v1(uuid, text)",
+      "name": "public.get_public_discovery_center_v1",
+      "owner": "postgres",
+      "definition_sha256": "8119b2f099b3d1f7b84394ff13f6a72fb255c0c4b3f291104c2230996ec4f715",
+      "body_sha256": "01d761cade801578dbb63961a8ad7eb0268590e2e4845931c6381afc6519c30c"
+    },
+    {
+      "signature": "public.prepare_my_horse_publication_with_location_v1(uuid, uuid, uuid, uuid, text, jsonb, jsonb, jsonb, jsonb, jsonb)",
+      "name": "public.prepare_my_horse_publication_with_location_v1",
+      "owner": "postgres",
+      "definition_sha256": "4710da383d7fd955da108e50fb4f3d28dd5b3f0043477b12c1b7f06778e44082",
+      "body_sha256": "d7952a9c1cf283191bab73498b0b4d3621f2e738bf8d52104c53ffe1483517a9"
+    },
+    {
+      "signature": "public.reserve_discovery_location_lookup_v1(text, text, text)",
+      "name": "public.reserve_discovery_location_lookup_v1",
+      "owner": "postgres",
+      "definition_sha256": "522e21a3c8962be44b912782ee1649deaf94159fd0645552eaf4055cf5cdecff",
+      "body_sha256": "be64968d5a15499864c19948b49ad5de7965efa2e6f32ea2d5d99eb962da1048"
+    },
+    {
+      "signature": "public.search_public_jobs_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "name": "public.search_public_jobs_location_v1",
+      "owner": "postgres",
+      "definition_sha256": "ad29d0b5d81b14ab15b3f2001a27cb368f51b74dfadc8a97a1dac268718a9ead",
+      "body_sha256": "db711460a1671afcf5be24814014943833c371122a64b130b52c2d963fd6f2b2"
+    },
+    {
+      "signature": "public.search_public_marketplace_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "name": "public.search_public_marketplace_location_v1",
+      "owner": "postgres",
+      "definition_sha256": "d53a966a861445ebd7d2f4cd782a519047345db56f9bb404f138f07cac632e82",
+      "body_sha256": "0ffa716f764730376b6d1eef6023ac6dee46c5217f3cfd2fa68ea96ce82dd524"
+    },
+    {
+      "signature": "public.search_public_services_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "name": "public.search_public_services_location_v1",
+      "owner": "postgres",
+      "definition_sha256": "c7b5529459b827cc70735932deaea61f78ec8617239a5955c40fe2f0a46b7ac0",
+      "body_sha256": "511917720b67f5408bdb31dbe498260bbf4be158aa777551e6e654dbf25eb7fa"
+    },
+    {
+      "signature": "public.select_discovery_location_center_v1(jsonb)",
+      "name": "public.select_discovery_location_center_v1",
+      "owner": "postgres",
+      "definition_sha256": "91ee7a2b32737bd2eff061f3779039b12e87e927ef9fc2228f89f09a08a5ffac",
+      "body_sha256": "752cf39e0cca2cda7d278e7104a94618a36d1c4655f0857e7b8eda26d7182fe8"
+    }
+  ],
+  "triggers": [
+    {
+      "relation": "horse_publication_private.commands",
+      "name": "attach_horse_offer_location",
+      "definition": "CREATE TRIGGER attach_horse_offer_location AFTER UPDATE OF state ON horse_publication_private.commands FOR EACH ROW WHEN (((new.state = 'published'::text) AND (old.state IS DISTINCT FROM new.state))) EXECUTE FUNCTION offer_location_private.attach_horse_location()",
+      "enabled": "O"
+    },
+    {
+      "relation": "offer_location_private.horse_locations",
+      "name": "discovery_horse_binding",
+      "definition": "CREATE TRIGGER discovery_horse_binding AFTER INSERT OR DELETE OR UPDATE ON offer_location_private.horse_locations FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_binding('horse_offer', 'horse_offer_id')",
+      "enabled": "O"
+    },
+    {
+      "relation": "offer_location_private.job_locations",
+      "name": "discovery_job_binding",
+      "definition": "CREATE TRIGGER discovery_job_binding AFTER INSERT OR DELETE OR UPDATE ON offer_location_private.job_locations FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_binding('job', 'job_id')",
+      "enabled": "O"
+    },
+    {
+      "relation": "offer_location_private.listing_locations",
+      "name": "discovery_listing_binding",
+      "definition": "CREATE TRIGGER discovery_listing_binding AFTER INSERT OR DELETE OR UPDATE ON offer_location_private.listing_locations FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_binding('listing', 'listing_id')",
+      "enabled": "O"
+    },
+    {
+      "relation": "offer_location_private.service_locations",
+      "name": "discovery_service_binding",
+      "definition": "CREATE TRIGGER discovery_service_binding AFTER INSERT OR DELETE OR UPDATE ON offer_location_private.service_locations FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_binding('service', 'service_id')",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.horse_offers",
+      "name": "invalidate_horse_offer_location",
+      "definition": "CREATE TRIGGER invalidate_horse_offer_location AFTER UPDATE OF market_country_code, horse_location_country_code, city, region, details, horse_lat, horse_lng, identity_id ON public.horse_offers FOR EACH ROW WHEN (((old.market_country_code IS DISTINCT FROM new.market_country_code) OR (old.horse_location_country_code IS DISTINCT FROM new.horse_location_country_code) OR (old.identity_id IS DISTINCT FROM new.identity_id) OR (old.city IS DISTINCT FROM new.city) OR (old.region IS DISTINCT FROM new.region) OR ((old.details #> '{wanted,search_area}'::text[]) IS DISTINCT FROM (new.details #> '{wanted,search_area}'::text[])) OR (old.horse_lat IS DISTINCT FROM new.horse_lat) OR (old.horse_lng IS DISTINCT FROM new.horse_lng))) EXECUTE FUNCTION offer_location_private.invalidate_horse_location()",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.horse_offers",
+      "name": "zz_discovery_horse_source",
+      "definition": "CREATE TRIGGER zz_discovery_horse_source AFTER INSERT OR DELETE OR UPDATE ON public.horse_offers FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_source('horse_offer')",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.jobs",
+      "name": "zz_discovery_job_source",
+      "definition": "CREATE TRIGGER zz_discovery_job_source AFTER INSERT OR DELETE OR UPDATE ON public.jobs FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_source('job')",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.listings",
+      "name": "zz_discovery_listing_source",
+      "definition": "CREATE TRIGGER zz_discovery_listing_source AFTER INSERT OR DELETE OR UPDATE ON public.listings FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_source('listing')",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.services",
+      "name": "zz_discovery_service_source",
+      "definition": "CREATE TRIGGER zz_discovery_service_source AFTER INSERT OR DELETE OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_source('service')",
+      "enabled": "O"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "command_locations_offer_kind_check",
+      "definition": "CHECK ((offer_kind = ANY (ARRAY['listing'::text, 'service'::text, 'job'::text, 'horse_offer'::text])))"
+    }
+  ],
+  "tables": [
+    {
+      "name": "discovery_private.centers"
+    },
+    {
+      "name": "discovery_private.countries"
+    },
+    {
+      "name": "discovery_private.country_aliases"
+    },
+    {
+      "name": "discovery_private.installation"
+    },
+    {
+      "name": "discovery_private.lookup_admission"
+    },
+    {
+      "name": "discovery_private.lookup_cache"
+    },
+    {
+      "name": "discovery_private.offers"
+    },
+    {
+      "name": "offer_location_private.horse_attempt_locations"
+    },
+    {
+      "name": "offer_location_private.horse_locations"
+    }
+  ],
+  "sources": [
+    {
+      "path": "00_core.sql",
+      "sha256": "1f5edf660e139ec1a67d01157a66ae5ddefb185eed4d5a10515ad6502f7e9eff"
+    },
+    {
+      "path": "01_centers.sql",
+      "sha256": "2d46808d3c7e502ebfbf0eb884c0ba127bb1fd789ff71b1fdbe641168c4fc187"
+    },
+    {
+      "path": "02_horse_location.sql",
+      "sha256": "2ff809789ce362953504fde52d5aa17d9dca2c2c95e4b447d9e933de6faec876"
+    },
+    {
+      "path": "03_projection.sql",
+      "sha256": "bce5e1911d3a4df605d9bc773b01e9f38b5f3bafc0f846e37d074eea827b223c"
+    },
+    {
+      "path": "04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "path": "05_search.sql",
+      "sha256": "6118f51dfcdc270a378f9800cad6c210083cb149f9ae85d8fc8ea37d90c744ee"
+    }
+  ]
+}

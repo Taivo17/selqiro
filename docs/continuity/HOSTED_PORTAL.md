@@ -1,57 +1,53 @@
-# Selqiro — peatunud õigusteparanduse jätk
+# Selqiro — asukohaotsingu paranduse jätk
 
-## Kinnitatud seis
+09.12.2026 kell 21:05 tehtud lugemiskontroll õnnestus. See kinnitas
+paigalduseelse kataloogi, uute otsinguobjektide puudumise ja Supabase’i
+WARN-seadistuse, mille varasem eelkontroll tagasi lükkas.
 
-09.12.2026 kell 18.41 Tallinn peatunud õigusteparandus paigaldas oma 31 faili
-ning läbis testid, üleandmiskontrolli ja build’i. Esimene andmebaasi eelkontroll
-andis HTTP 400 / P0001: `table_privilege_repair_context_unrecognized`.
-SQL-i rakendamisi oli **0**; uut commit’i ega push’i ei tehtud.
+21:26 kohe peatunud jätkupaketi käivitusviga on parandatud:
+varasem diagnostika kasutab `diagnostic.lock`, kaks paigalduspäevikut
+`update.lock`. Vale nimega faili otsimine peatas enne uue päeviku loomist.
+Uus pakett kontrollib õiget faili igas lukukontrollis. Kui eelmise kohe
+peatunud paketi juurde on siiski loodud päevik, peatub ka see jätk ning
+säilitab selle; uut kirjutamiskatset ei alustata selle teadmata seisu kõrval.
 
-Raport tõendab failide/indexi kontrolli enne päringut. Ebaõnnestunud vastuse
-järel uut kontrolli ei tehtud, seetõttu kontrollib jätk praeguse seisu uuesti.
-Varem vastu võetud tootmisversioon on `daca1d1`.
+## Üks käsk
 
-## Üks uus käsk
-
-Paki `selqiro-oiguste-jatk-20261209.zip` Downloads-kausta. Seal peab olema
-`selqiro-oiguste-jatk-20261209/jatka.py`. Käivita Terminalis:
+Paki `selqiro-asukohaotsingu-kaivitus-20261209.zip` Downloads-kausta.
+Käivita Selqiro projekti Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-oiguste-jatk-20261209/jatka.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-asukohaotsingu-kaivitus-20261209/jatka.py" --publish
 ```
 
-Kasuta seda uut jätkupaketti. Algset `uuenda.py` käsku ei korrata; vana
-pakett, päevik, raport, testilogid ja build peavad säilima.
+Pakett võtab üle täpselt praeguse kohaliku lähtepuu ning kontrollib kõigi
+kolme eelmise jooksu tõendeid ja muutumatuid päevikuid. Muutumatu rakenduse
+150 kontrolli ja 73 build-faili tõend säilivad. Parandatud SQL-kontrollid
+ja tööüleandmise kontroll tehakse värskelt.
 
-Jätk kontrollib algset peatunud päevikut, täpset main-alust, kogu lähtepuud,
-Git-indexit, remote’i, protsesside lõppu, sõltuvusi, testilogisid ja kõiki
-64 build’i artefakti. Õnnestunud testid/build võetakse arvesse alles pärast
-värsket vastavuskontrolli. Uuendatud tööüleandmist kontrollitakse eraldi.
+Uus lugemine peab kinnitama algse kataloogi, sihtobjektide puudumise,
+paigaldusrolli ja sobiva laiendiversiooni. WARN-režiimis peab kontrollfaili
+vaikimisi cube-versioon olema täpselt 1.5. Uus pakett ei lülita teenusepakkuja
+WARN-seadistust välja ega muuda selle rolle.
 
-Parandus taastab varasema eduka Management API päringu keha, mis sisaldab
-ainult `query`. SQL-i `BEGIN READ ONLY`, postgres/andmebaasi/versiooni ning
-kõik õiguste kaitsed jäävad muutmata. Raport ei näita, milline ühenduse
-konteksti üksik tingimus nurjus; uut konteksti ei eeldata õigeks.
+Sobiv lähteolukord lubab ühe uue eraldi SQL-rakenduse. Edukas sõltumatu
+järelkontroll on kohustuslik enne commit/push’i. Ebaselge uue rakenduse
+tulemuse korral ei tehta teist kirjutust; säilitatakse raport.
 
-Alles värske õige eelseis lubab sama algse piiratud õigustemuutuse:
-anon/authenticated neli haldusõigust kolmel tabelil ja postgres/public
-vaikeõigustes. Muutmiskavatsus salvestatakse enne ühte saatmist; sõltumatu
-SQL-järelkontroll on nõutav enne commit/push’i. Ebaselget kirjutust ei korrata.
-Rakenduse DML/veeru-/writer-õigused, andmed ja senised SQL-kaitsed säilivad.
+Commit’i pealkiri: `Add country-bounded location search`.
+Lõpus näitab `SAADA SEE FAIL` selle jooksu JSON-raporti täpset teed ja
+pakett proovib valida sama faili Finderis. Saada see JSON.
+Õnnestumisel lisa sama commit’i **Ready / Production** kuvatõmmis.
 
-Commit’i pealkiri: `Limit public table administration privileges`.
-Lõpus prindib skript `SAADA SEE FAIL` koos selle jooksu täpse JSON-raportiteega
-ja proovib valida sama faili Finderis. Kui Finder ei avane, kasuta prinditud
-teed. Saada uus JSON ja sama commit’i Ready / Production kuvatõmmis.
+Vanu `uuenda.py`, esimest `jatka.py` ja lõpetatud diagnostikat ei korrata.
+Nende päevikud ja ühekordsed markerid jäävad muutmata.
 
-STOP korral säilita mõlemad paketid, raportid ja päevikud ning saada uus
-raport. Käsitsi SQL-i, päeviku muutmist ega vana uuendaja kordamist ei vajata.
+## Pärast kinnitatud avaldamist
 
-## Pärast rakendumist
+Kontrolli Türi/Eesti otsingukoha säilimist Kuulutuste, Teenuste ja Töö
+vahel, Valga/Eesti riigipiiri, järgmiste tulemuste laadimist ning
+pakkumiselt tagasi tulekut. Kinnitatud punktita vanad pakkumised on
+riigivaates; kaugtöö vaade jääb füüsilise kauguseta. Värskelt ja selgelt
+valitud asukohaga testpakkumine võimaldab kontrollida lähedusjärjestust.
 
-Kontrolli oma testkontodega kuulutuse avaldamist, avaliku profiili kuulutusi
-ning blokeerimist ja blokeeringu eemaldamist. Need kasutusteed peavad säilima.
-Järgmine arendus on riigi piiresse jääv lähedusotsing; seda jätkupakett veel
-ei rakenda.
-
-Täpne jätkamise leping: `docs/architecture/table-privilege-recovery-20261209.md`.
+Täpsustus: `docs/architecture/discovery-location-warn-recovery-20261209.md`.

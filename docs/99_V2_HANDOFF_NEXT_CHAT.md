@@ -1,46 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 09.12.2026 Europe/Tallinn — kell 18.41 peatunud õigusteparanduse raport vastu võetud; säilitav jätk ette valmistatud
+Seisukirje: 09.12.2026 Europe/Tallinn — 21:26 käivitusvea põhjus tuvastatud; kitsas käivitusparandus ette valmistatud
 
 ## Praegune checkpoint
 
-Õigusteparanduse Maci jooks läbis 26 testi Node-ümbrises, handoff’i ja build’i, kuid peatus esimeses SQL-eelkontrollis: HTTP 400 / P0001, table_privilege_repair_context_unrecognized. Rakendamisi 0, uut commit/push’i pole. Jätk taastab varasema API-käivitamisviisi; SQL ja kõik õiguste kaitsed säilivad.
+21:26 kuvatõmmisel peatub WARN-jätk kohe LOCAL_ERROR teatega ilma raportita. Külmutatud koodi kordus tuvastab vale diagnostika lukufailinime enne uue päeviku loomist. Uus kitsas käivitusparandus kasutab diagnostic.lock; varasem diagnostika ja SQL-i WARN-parandus säilivad. Paigaldus ja avaldamine pole veel kinnitatud.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** Kolm eelmist seisufaili säilivad bait-baidilt history/before-table-privilege-recovery-20261209-164114Z/ all. Algne pakett, päevik, logid ja SQL säilivad. Vana uuenda.py käsku ei korrata.
-- **Alus:** daca1d1c7282481e0cb4ea0e508758500395f776; 3320 lähtefaili. Raportis paigaldatud 7 muudetud ja 24 uut faili olid kontrollitud enne päringut. Pärast ebaõnnestunud vastust allika/indexi kontrolli ei tehtud; jätk kontrollib need värskelt.
-- **Jätkupakett:** selqiro-oiguste-jatk-20261209/jatka.py --publish; eraldi päevik. Rakenduse/SQL-i/testide baidid säilivad, dokumendid uuenevad. Varasem test/build vajab uut sisendite ja artefaktide kontrolli; handoff kontrollitakse värskelt. Commit: Limit public table administration privileges.
-- **Paranduse põhjus:** Uus HTTP read_only=true erineb varasema eduka API-päringu kehast. Jätk saadab taas ainult query. SQL nõuab endiselt postgres-rolli, postgres-andmebaasi, PG17 ning eel- ja järelkontrollis BEGIN READ ONLY. Tegelik nurjunud päringu roll ei ole raportis.
-- **Säiliv ulatus:** Ainult anon/authenticated TRUNCATE/TRIGGER/REFERENCES/MAINTAIN eemaldamine listings, listing_images, user_blocks tabelitelt ja postgres/public vaikeõigustest. Säilivad DML, veeruõigused, writer/service_role, RLS, funktsioonid, read ja Storage; supabase_admin vaikeõigusi ei muudeta.
-- **Vastuvõtt:** Peatunud raporti SHA-256 93a473f2c1858df1480949a6068d7cfe19dcb679a46cafeae8fed606542b6ebe. Täpne piir: table-privilege-stopped-accepted-20261209.json. Varasem daca1d1 ja asukoha metaandmete vastuvõtt säilivad.
+- **Ajalugu:** Kolm eelmise lähtepuu seisufaili säilivad history/before-discovery-location-warn-recovery-20261209/. Kõik kolm varasemat jooksupäevikut jäävad muutmata.
+- **Jätk:** Ainult selqiro-asukohaotsingu-kaivitus-20261209/jatka.py --publish; õige diagnostika lukk, varasemate tõendite värske kontroll, üks uus kavatsus ja sõltumatu järelkontroll enne commit/push’i.
+- **Kinnitatud alus:** main 04bf9e0f686424bd7b20eeec42f9c969e831dc95; puu fa21d7b4c4f75187c73d9859b94cf81469d55b05; 3350 alusfaili.
+- **Käivitusparandus:** Muutub üks abimoodul ning 8 juhise/seisudokumenti. Rakenduse, SQL-i ja testide failid on eelmise väljastatud paketiga samad. Varasem pakett ja selle tõendid säilivad eraldi muutmata.
+- **Piiratud parandus:** Lubatud off või warn; warn nõuab cube kontrollfaili default_version=1.5. Väärtus seotakse paigalduskontekstiga. Omanike, kataloogi, õiguste ja lõppversiooni kontrollid säilivad.
+- **Praegune kohalik seis:** Täpselt esimese jätku 120 faili; kokku 3425 lähtefaili. Uus diagnostika kinnitas sama lähtepuu, indexi ja remote’i enne ning pärast päringut. Commit/push puudub.
+- **Uus tõend:** docs/continuity/discovery-configuration-accepted-20261209.json. 162 sõltumatut võrdlust läbisid. See on uus hetkevaatlus, mitte vana STOP-päeviku ümberkirjutus.
 
 ## Tegelik kohalik katse
 
-- Tegelik 09.12 kell 18.40–18.41 Maci jooks: üks Node-ümbris käivitas 26 Python-testi; testid, handoff ja build PASS, 59 marsruuti / 64 ehitusartefakti. Kõik 332 käsukirjet lõpetatud, koristus kinnitatud. See pole SQL-i rakendumise tõend.
-- Algse SQL-i ettevalmistuse 23 PostgreSQL-juhtu / 51 keeldumist ning 26 kviitungikatset säilivad muutmata lähtefailidega. Jätku sihitud katsed peavad kinnitama taastatud HTTP-keha, vana tõendi säilimise ja ühe rakendamise piiri.
-- Varem kasutaja kinnitatud sisselogimine, profiili-/taustapildi vahetus, sõnumifoto mõlemad suunad ja Garaaz avalikud kuulutused jäävad vastu võetuks. Need ei tõenda kõiki võrgu- ega koormusjuhtumeid.
+- Algse Maci jooksu 155 kontrolli ja build läbisid; neist 150 muutumatu rakenduse kontrolli ning 73 build-faili räsi kasutatakse uuesti pärast värsket sisendite kinnitust.
+- Esimese jätku kuus SQL-kontrolli tõendavad vana off-lepingut. Muudetud SQL-kontrollid ja üleandmine käivitatakse värskelt; rakenduse teste ega build’i ei korrata.
+- Kohalikud paigaldus- ja jätkamiskatsed ei ole tõend uue SQL-i edukast rakendamisest Supabase’is. Paketi lõplik JSON ja sama commit’i Verceli tõend on veel vajalikud.
+- Varasema fixture'i vale lukufailinimi varjas käivitusviga. Uus käivituskontroll kasutab kolme varasema paketi tegelikke Journal-loojaid ja kontrollib päris entry/main ahelat järgmise lähtekoodikontrollini. Kohalik fixture ei ole kasutaja Maci ega Supabase'i käivituse kinnitus.
 
 ## Production / kasutajaliides
 
-- Vastu võetud tootmisversioon on daca1d1. Sama main-alus kinnitati uue GitHubi lugemisega; eelmine matching Ready / Production ja Garaaz kasutuskatse säilivad.
-- Peatunud õigustejooks: ainult üks eelkontroll, null rakendust, commit puudub ja push not_run. Jätku SQL-tulemus, commit/push ning sama commit’i Ready / Production on eraldi kinnitatavad.
-- Asukoha algne ja täpsustav raport olid lugemised. PostGIS, kaugusotsing ja õiguste paranduse tegelik rakendumine pole nendega tõendatud.
+- Viimane vastu võetud deployment on 04bf9e0. Asukohaotsingu commit/push ja uus Ready / Production ei ole veel kinnitatud.
+- 21:05 diagnostika: üks HTTP201 lugemine; algne kataloog 1d7f986e…; cube ja mõlemad uued skeemid puuduvad. Diagnostika ei kirjutanud andmebaasi ega lähtekoodi.
+- Supautils WARN eemaldab mitte-superkasutaja käsust VERSION-valiku enne kõrgendatud rollile üleminekut. Paigaldatav default_version ei olnud diagnostika väljas; uus eelkontroll peab selle värskelt kinnitama.
 
 ## Üks järgmine töö
 
-Käivitada ainult selqiro-oiguste-jatk-20261209/jatka.py --publish HOSTED_PORTAL-i käsuga. Saata SAADA SEE FAIL real nimetatud uus JSON ning sama commit’i Ready / Production. Pärast õiguste paranduse vastuvõttu jätkata kokkulepitud riigisisese lähedusotsinguga.
+Käivita HOSTED_PORTAL.md üks selqiro-asukohaotsingu-kaivitus-20261209/jatka.py --publish käsk. Saada selle SAADA SEE FAIL real nimetatud JSON; õnnestumisel sama commit’i Ready / Production. Vanu pakette ei korrata.
 
-**Peatumisel:** Säilitada mõlemad paketid, raportid ja päevikud. Jätk peab tõendama täpse vana peatunud seisu ning praeguse lähtepuu, indexi, sõltuvused ja build’i. Tundmatu kontekst või kataloog peatab. Enne ühte apply-saatmist salvestatakse kavatsus; ebaselge tulemuse järel ainult järelkontroll. SQL-kaitseid ei leevendata, rolle ei vahetata ja käsitsi apply.sql-i ei käivitata.
+**Peatumisel:** Vanu uuendajaid ja diagnostikat ei korrata ning nende päevikuid ega markereid ei muudeta. Uuel paketil on eraldi ühekorraline kavatsus; tundmatu lähtepuu, seadistus, vaikimisi versioon, kataloog või tulemus peatab. Ebaselge uue rakenduse järel on lubatud vaid selle järelkontroll. Kohe peatunud a7bccb3c manifesti juures ei tohi olla päevikut; selle olemasolul peatub uus pakett seda muutmata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks jätkamiskäsk ja tagastatav tõend.
-- docs/architecture/table-privilege-recovery-20261209.md — peatunud jooks, taastatud transport ja säilitamise leping.
-- docs/continuity/table-privilege-stopped-accepted-20261209.json — peatunud jooksu vastuvõtt ja tõendi piir.
-- docs/architecture/table-privilege-hardening-20261209.md — SQL-i muutmata täpne ulatus.
-- docs/continuity/location-search-metadata-accepted-20261209.json — järgmise otsinguetapi lähteandmed.
+- docs/continuity/HOSTED_PORTAL.md — üks kehtiv käsk.
+- docs/architecture/discovery-location-warn-recovery-20261209.md — uus vaatlus, WARN-parandus ja tõendi piir.
+- docs/continuity/discovery-configuration-accepted-20261209.json — vastu võetud diagnostika.
+- supabase/releases/discovery-location-v1/ — kitsas SQL-parandus ja värsked kontrollid.
 
 ## Säilivad piirid
 
@@ -68,12 +69,15 @@ Käivitada ainult selqiro-oiguste-jatk-20261209/jatka.py --publish HOSTED_PORTAL
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
 - Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Tootenäidiste ümberkorraldus, Uudised, reklaamid, tasuline esiletõstmine, konto sulgemine ja maksed on edasine töö; enne lõpetatakse töökindlus ja asukohaotsing.
 - Kasutaja nõustus otsingukeskse avalehega ning valikutega Kuulutused/Teenused/Töö. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb ka üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi, ühe korra koos eristuva tausta/märgisega. Salvestatud otsing on hilisem töö.
+- Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
+- Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
+- Avalehe ümberkujundus, Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
 
 ## Keskkond
 
-- Maci siht /Users/taivo/selqiro. Jätk lukustab algse päeviku lugemiseks ja kasutab uut päevikut. Vana tõendi säilimist kontrollitakse ka pärast väliseid samme.
-- Supabase vyjletlmwoiwxsnsunlm; senine Maci ühendus ja muutmata native-credential moodul. Sõltuvusi ei paigaldata; Auth/SMTP, DNS-i ega Storage’it ei muudeta.
-- Varasem metaandmeraport: PostgreSQL 17.6; PostGIS puudub. Tegelik SQL-eelkontroll peab värskelt kinnitama täpse konteksti ja õigused.
+- Siht /Users/taivo/selqiro, main 04bf9e0 koos täpse 120-failise kohaliku seisuga. Võõraid muudatusi ei asendata.
+- Supabase vyjletlmwoiwxsnsunlm, PostgreSQL 17.6; registreeritud supautils WARN. Teenusepakkuja binaari versioon pole vaadeldud; värske paigalduskontekst ja lõppobjektid peavad siiski täpselt sobima.
+- Kolm varasemat päevikut lukustatakse ainult lugemiseks. Supabase’i GUC-seadistust, haldusrolle, Auth/SMTP-t, Storage’it ega varasemaid vaikimisi õigusi ei muudeta.
 
 ## Ajalugu (mitte praegused käsud)
 

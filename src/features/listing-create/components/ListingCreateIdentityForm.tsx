@@ -1,4 +1,7 @@
 "use client";
+import HorseVerifiedLocationFields from "./HorseVerifiedLocationFields";
+import { getHorseOfferLocationBranch } from "../model/horseOfferLocationFields";
+import { offerLocationCommand, validOfferLocationDraft } from "../../../entities/location/model/offerLocation";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { listingCreateMessages, translateListingCreateMessage } from "../model/listingCreateMessages";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -26,7 +29,6 @@ import HorseOfferBasicFields from "./HorseOfferBasicFields";
 import HorseOfferUseFields from "./HorseOfferUseFields";
 import HorseOfferDisclosureFields from "./HorseOfferDisclosureFields";
 import HorseOfferPriceFields from "./HorseOfferPriceFields";
-import HorseOfferLocationFields from "./HorseOfferLocationFields";
 import HorseOfferPublicationGate from "./HorseOfferPublicationGate";
 import ListingCreateTextFields from "./ListingCreateTextFields";
 import ListingCreateImageFields from "./ListingCreateImageFields";
@@ -42,7 +44,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const { ordinaryFields, setOrdinaryFields, ordinaryLocation, setOrdinaryLocation, contentType, setContentType, horseOfferType, setHorseOfferType,
     horseOfferFields, setHorseOfferFields, horseOfferUseFields, setHorseOfferUseFields,
     horseOfferDisclosureFields, setHorseOfferDisclosureFields, horseOfferPriceFields, setHorseOfferPriceFields,
-    horseOfferLocationFields, setHorseOfferLocationFields, horseOfferPublicationConfirmations, setHorseOfferPublicationConfirmations,
+    horseOfferLocationFields, horseLocations, setHorseLocation, horseOfferPublicationConfirmations, setHorseOfferPublicationConfirmations,
     files, setFiles, title, setTitle, description, setDescription } = useListingCreateDraft(entry, () => publication.ownsForm(entry.actor));
   const hasTextContext =
     Boolean(title.value.trim()) ||
@@ -116,6 +118,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         basicFields: horseOfferFields, useFields: horseOfferUseFields, disclosureFields: horseOfferDisclosureFields,
         priceFields: horseOfferPriceFields, locationFields: horseOfferLocationFields});
       const operation = session.start({content, expectedRevision: null,
+        location: offerLocationCommand(horseLocations[getHorseOfferLocationBranch(horseOfferType)]),
         gallery: files.map((file, index) => ({file, isPrimary: index === 0})),
         confirmations: horseOfferPublicationConfirmations, policySnapshot: policies}, entry.captureSubmission());
       void operation.then(() => finishTiming(), () => finishTiming()); return operation;
@@ -128,7 +131,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const horseAction = (horseMode && horseOfferType) || horseLocked ? <HorsePublicationAction
     session={horsePublication.session} view={horsePublication.view} ready={publication.contextReady}
     timing={horsePublication.timing} canDownloadTiming={horsePublication.canDownloadTiming}
-    canSubmit={horseMode && !!horseOfferType && !!policies && getHorseOfferPublicationConfirmationProgress(horseOfferType!, horseOfferPublicationConfirmations).complete}
+    canSubmit={horseMode && !!horseOfferType && validOfferLocationDraft(horseLocations[getHorseOfferLocationBranch(horseOfferType)]) && !!policies && getHorseOfferPublicationConfirmationProgress(horseOfferType!, horseOfferPublicationConfirmations).complete}
     onSubmit={submitHorse} localError={horseError}
     onReset={requestKey => {
       entry.finishHorse(requestKey, horsePublication.view.phase === "published");
@@ -323,20 +326,10 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       ) : null}
 
       {horseMode && horseOfferType ? (
-        <HorseOfferLocationFields
-          offerType={horseOfferType}
-          value={horseOfferLocationFields}
-          profileDefaultHint
-          onChange={(change) =>
-            setHorseOfferLocationFields(
-              (current) =>
-                applyHorseOfferLocationFieldChange(
-                  current,
-                  change
-                )
-            )
-          }
-        />
+        <HorseVerifiedLocationFields actor={entry.actor}
+          wanted={horseOfferType === "wanted"} draft={horseLocations[getHorseOfferLocationBranch(horseOfferType)]}
+          disabled={horseLocked || !publication.contextReady}
+          onChange={draft => setHorseLocation(getHorseOfferLocationBranch(horseOfferType), draft)} />
       ) : null}
 
       {horseMode && horseOfferType ? (

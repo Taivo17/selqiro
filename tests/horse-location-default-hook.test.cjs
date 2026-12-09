@@ -8,11 +8,13 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 const {clientHookHarness} = require('./helpers/horse-publication-timing-hook-harness.cjs');
 const {fixture, actor, id, deferred} = require('./helpers/horse-publication-timing-fixture.cjs');
 const {HorsePublicationSession} = require('../src/entities/horse-offer/model/horsePublicationSession.ts');
-const hint = name => ({countryCode: 'EE', cityOrMunicipality: name || 'Paide', region: 'Järvamaa'});
+const hint = name => ({location: {country_code: 'EE', country_name: 'Eesti', place_name: name || 'Paide',
+  region_name: 'Järvamaa', latitude: 58.886, longitude: 25.557, precision: 'locality', source: 'geoapify',
+  source_id: 'synthetic-place', source_kind: 'city'}, proof: 'synthetic.proof', expires_at: 4102444800});
 
 async function hookFixture(work, options = {}) {
   const f = fixture(0), reads = [], rejected = [], h = clientHookHarness({
-    'src/shared/location/offerLocationClient.ts': {readHorseOfferLocationDefault: (expected, signal) => {
+    'src/shared/location/offerLocationClient.ts': {readOfferLocationDefault: (expected, kind, signal) => {
       const gate = deferred(); reads.push({actor: expected, signal, ...gate}); return gate.promise;
     }},
   });

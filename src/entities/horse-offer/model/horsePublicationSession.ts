@@ -1,3 +1,4 @@
+import type { OfferLocationCommand } from "../../location/model/offerLocation";
 import { completePublicationImage, publicationImageUploadOrigin, type PublicationImageJournal } from "../../listing/api/completePublicationImage";
 import { bindFilePreparations, preparePublicationFile, preparationMatchesUpload, restorePublicationFile,
   type PublicationFilePreparation, type PrepareListingPhoto } from "../../listing/model/publicationFilePreparation";
@@ -19,7 +20,7 @@ export type HorseSelectedImage = Readonly<{imageId: string; isPrimary: boolean} 
 export type HorsePublicationStart = Readonly<{
   content: SaveMyHorseOfferDraftInput; expectedRevision: string | null;
   gallery: readonly HorseSelectedImage[]; confirmations: HorseConfirmationSelection;
-  policySnapshot: readonly HorsePolicySnapshot[];
+  policySnapshot: readonly HorsePolicySnapshot[]; location?: OfferLocationCommand;
 }>;
 export type HorsePublicationJournal = PublicationImageJournal & {
   command: HorsePrepareCommand; attemptId: string | null; preparation: readonly PublicationFilePreparation[];
@@ -205,11 +206,11 @@ export class HorsePublicationSession {
       const code = error instanceof Error ? error.message : "outcome_unknown";
       const messages: Record<string, string> = {files_required: "samePhotos", image_rejected: "imageRejected",
         image_processor_unavailable: "imageUnavailable", photo_preparation_changed: "samePhotos",
-        revision_conflict: "conflict", details_rejected: "rejected", context_changed: "contextChanged",
+        revision_conflict: "conflict", details_rejected: "rejected", location_reselect: "locationReselect", context_changed: "contextChanged",
         temporarily_limited: "limited", storage_limited: "storageLimited", policies_changed: "policiesChanged", busy_elsewhere: "busyElsewhere", confirmations_required: "confirmationsRequired",
         policies_required: "policiesRequired", details_invalid: "checkDetails", images_invalid: "checkImages"};
       const phase = !this.hasJournal() ? "editing" : code === "files_required" ? "needs_files"
-        : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "policies_changed"].includes(code)
+        : ["image_rejected", "image_processor_unavailable", "photo_preparation_changed", "revision_conflict", "details_rejected", "location_reselect", "policies_changed"].includes(code)
           ? "needs_attention" : "unknown";
       this.change({phase, message: messages[code] || (this.hasJournal() ? "unknown" : "checkDetails"), currentImage: null});
     });
@@ -280,7 +281,8 @@ export class HorsePublicationSession {
       }
       const command = bindHorsePrepare({expectedUserId: this.deps.actor.userId, expectedIdentityId: this.deps.actor.identityId,
         requestKey, offerId: this.deps.offerId, expectedRevision: captured.expectedRevision,
-        content: captured.content, gallery, confirmations: captured.confirmations, policySnapshot: captured.policySnapshot}, this.deps.actor, this.deps.offerId);
+        content: captured.content, gallery, confirmations: captured.confirmations, policySnapshot: captured.policySnapshot,
+        ...(captured.location ? {location: captured.location} : {})}, this.deps.actor, this.deps.offerId);
       const j: HorsePublicationJournal = {version: 1, requestKey, dispatched: [], command, attemptId: null, preparation};
       this.effects.writeJournal(j); this.timingRequestKey = j.requestKey; // Exact content/policies and byte proofs BEFORE any server mutation.
       this.change({intent: j.command});

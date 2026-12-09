@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "tests/discovery-location-v1/fixture.mjs",
+      "sha256": "0c17e966e9a7ead7390cbe6feb66f3a92a57dd7e45ce5a3ee43406189b73e756"
+    },
+    {
+      "path": "tests/discovery-location-v1/native.test.mjs",
+      "sha256": "7bb1490f16c692305fcb81969535cef20e0b9dfa5ba19491293e75a48e622a33"
+    },
+    {
+      "path": "tests/discovery-location-v1/release-fixture.mjs",
+      "sha256": "c9bd045d70f829c043a519058d3a4bf716a254a35ae0ecf5401943bc97516507"
+    },
+    {
+      "path": "tests/discovery-location-v1/release-native.test.mjs",
+      "sha256": "2122da931f5164df38d689387ff10d7bede6e1e00987fd968c24e0878a10d891"
+    },
+    {
+      "path": "tests/public-profile-marketplace-reliability-v1/fixture.mjs",
+      "sha256": "c526631ebf2c3d7d9eb8a82947bb61efb4fc40349529f5ccf00f15fb804a0724"
+    }
+  ]
+}

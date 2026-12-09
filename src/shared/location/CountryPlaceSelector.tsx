@@ -8,7 +8,7 @@ import { locationMessages } from "./messages";
 
 export type CountryPlaceValue = Readonly<{ countryCode: string | null; countryQuery: string; placeQuery: string;
   mode: "keep" | "editing" | "select" | "clear"; selection: LocationSuggestion | null }>;
-type Props = { value: CountryPlaceValue; savedLocation: SelectedLocation | null; disabled: boolean; actorKey: string; invalid?: boolean; context?: "profile" | "offer"; canRestore?: boolean;
+type Props = { value: CountryPlaceValue; savedLocation: SelectedLocation | null; disabled: boolean; actorKey: string; invalid?: boolean; countryLocked?: boolean; context?: "profile" | "offer"; canRestore?: boolean;
   addressReset?: boolean; lookup: LocationLookup; onCountryInput: (text: string) => void; onCountrySelect: (code: string, name: string) => void;
   onPlaceInput: (text: string) => void; onSelect: (value: LocationSuggestion) => void; onClear: () => void; onRestore: () => void };
 const inputClass = "mt-2 w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-950 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 disabled:bg-neutral-50 disabled:text-neutral-600 aria-invalid:border-red-600";
@@ -43,6 +43,7 @@ export default function CountryPlaceSelector(props: Props) {
   const selected = props.value.mode === "select" ? props.value.selection?.location ?? null
     : props.value.mode === "keep" ? props.savedLocation : null;
   const chooseCountry = (index: number) => {
+    if (props.countryLocked) return;
     const country = countries[index]; if (!country || props.disabled) return;
     props.onCountrySelect(country.code, country.name); setCountryOpen(false); setCountryIndex(-1);
     setPlaceOpen(true); setPlaceIndex(-1); setTimeout(() => { placeInput.current?.focus(); }, 0);
@@ -52,6 +53,7 @@ export default function CountryPlaceSelector(props: Props) {
     props.onSelect(suggestion); setPlaceOpen(false); setPlaceIndex(-1);
   };
   const countryKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (props.countryLocked) return;
     if (event.nativeEvent.isComposing || countryComposing) { if (event.key === "Enter") event.preventDefault(); return; }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {event.preventDefault(); setCountryOpen(true);
       setCountryIndex(current => countries.length ? (event.key === "ArrowDown" ? (current + 1) % countries.length : (current <= 0 ? countries.length - 1 : current - 1)) : -1);}
@@ -75,14 +77,14 @@ export default function CountryPlaceSelector(props: Props) {
     <div className="grid gap-5 sm:grid-cols-2">
       <div ref={countryRoot} className="relative" onBlur={event => {if (!countryRoot.current?.contains(event.relatedTarget as Node | null)) setCountryOpen(false);}}>
         <label htmlFor={countryId} className="text-sm font-bold">{t("country")}</label>
-        <input id={countryId} role="combobox" aria-autocomplete="list" aria-expanded={countryOpen && !props.disabled}
-          aria-controls={countryOpen && !props.disabled ? `${countryId}-list` : undefined} aria-activedescendant={countryOpen && countryIndex >= 0 && countryIndex < countries.length ? `${countryId}-option-${countryIndex}` : undefined}
-          aria-invalid={!!props.invalid && !props.value.countryCode} aria-describedby={`${countryId}-help`} disabled={props.disabled}
+        <input id={countryId} role="combobox" aria-autocomplete="list" aria-expanded={countryOpen && !props.disabled && !props.countryLocked}
+          aria-controls={countryOpen && !props.disabled && !props.countryLocked ? `${countryId}-list` : undefined} aria-activedescendant={countryOpen && countryIndex >= 0 && countryIndex < countries.length ? `${countryId}-option-${countryIndex}` : undefined}
+          aria-invalid={!!props.invalid && !props.value.countryCode} aria-describedby={props.countryLocked ? undefined : `${countryId}-help`} disabled={props.disabled || props.countryLocked}
           value={props.value.countryQuery} placeholder={t("countryPlaceholder")} maxLength={100} autoComplete="off" spellCheck={false} className={inputClass}
           onFocus={() => setCountryOpen(true)} onChange={event => {props.onCountryInput(event.target.value); setCountryOpen(true); setPlaceOpen(false);}}
           onKeyDown={countryKey} onCompositionStart={() => setCountryComposing(true)} onCompositionEnd={() => setCountryComposing(false)}/>
-        <p id={`${countryId}-help`} className="mt-2 text-sm text-neutral-600">{t("countryHelp")}</p>
-        {countryOpen && !props.disabled ? <div className={listClass}>
+        {!props.countryLocked ? <p id={`${countryId}-help`} className="mt-2 text-sm text-neutral-600">{t("countryHelp")}</p> : null}
+        {countryOpen && !props.disabled && !props.countryLocked ? <div className={listClass}>
           <ul id={`${countryId}-list`} role="listbox" aria-label={t("country")}>
             {countries.map((country, index) => <li id={`${countryId}-option-${index}`} key={country.code} role="option"
               aria-selected={index === countryIndex} onMouseDown={event => event.preventDefault()} onClick={() => chooseCountry(index)}

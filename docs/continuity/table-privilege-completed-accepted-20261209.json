@@ -1,0 +1,34 @@
+{
+  "database": {
+    "applies": 1,
+    "column_acl_slots_preserved": 76,
+    "independent_readback": true,
+    "postgres_public_default_grants_removed": 8,
+    "requests": 4,
+    "rls_policies_preserved": 20,
+    "state": "commit_verified",
+    "table_grants_removed": 20
+  },
+  "deployment": "User supplied matching 04bf9e0 Ready / Production screenshot separately.",
+  "format": "selqiro-table-privilege-completed-acceptance-v1",
+  "limitations": [
+    "Deployment screenshot is not an all-feature browser test.",
+    "No portal-wide load or security guarantee is inferred."
+  ],
+  "parent": "daca1d1c7282481e0cb4ea0e508758500395f776",
+  "proofs": {
+    "source_acceptance_sha256": "97ceb4adcf4faf3573b8c0b123eb71b99b3c45d36a02f06f89ebf19b46d50c5a",
+    "sql_acceptance_sha256": "95119a247fa1587e7c2721970caf8b60e35ac9c63f11b912ad651ecf01c0f5e4"
+  },
+  "report": {
+    "bytes": 1325570,
+    "filename": "selqiro-oiguste-jatk-20261209-raport-20261209-170513Z-26cab15ff5df.json",
+    "sha256": "c45ba04707866f291324d5072440e2ca39066f56303350c611b8de5da005c134"
+  },
+  "scope": "Legacy packages/journals and their earlier STOP reports stay unchanged. No fresh database operation was made here to accept this completed report.",
+  "source": "Exact parent/tree/37 paths and remote main checked in the report; main commit independently retrieved after upload.",
+  "source_commit": "04bf9e0f686424bd7b20eeec42f9c969e831dc95",
+  "source_count": 3350,
+  "tests_and_build": "Previously passed evidence reused with fresh input and artifact validation; no claim of a second test/build run. Fresh continuation handoff passed.",
+  "tree_oid": "fa21d7b4c4f75187c73d9859b94cf81469d55b05"
+}

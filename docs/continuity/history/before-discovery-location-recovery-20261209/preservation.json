@@ -1,0 +1,9 @@
+{
+  "files_sha256": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": "4abcd2cdc80c11b7d91b18f71466e24261985f3dacce72383896d4fbe3803abc",
+    "docs/continuity/CURRENT_STATE.json": "b8c4bfe8809e76461ba7f8591b93020b4816de174a0ac6b10a541efeb1363cc0",
+    "docs/continuity/HOSTED_PORTAL.md": "a628cb52d4788a70c999fe3546825cb2adf161182b83d4a7f018ca9c58323414"
+  },
+  "format": "selqiro-discovery-stopped-handoff-preservation-v1",
+  "original_manifest_sha256": "232f6796f3adae82ee123609e01984fa08ca3c24e4319287331d624bfe28de4a"
+}

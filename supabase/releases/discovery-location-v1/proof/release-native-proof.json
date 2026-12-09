@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "local_atomic_discovery_release",
+  "hosted_writes": false,
+  "postgres": "17.5",
+  "cases": [
+    {
+      "name": "production baseline refuses a different catalogue without mutation",
+      "passed": true
+    },
+    {
+      "name": "fixture-only database name and catalogue hash preserve every production permission predicate",
+      "passed": true
+    },
+    {
+      "name": "bounded bootstrap rejects 10001 sources and does not create partial index",
+      "passed": true
+    },
+    {
+      "name": "wrong caller fingerprint refuses atomic apply before DDL",
+      "passed": true
+    },
+    {
+      "name": "intervening DML grant refuses the stale before catalogue",
+      "passed": true
+    },
+    {
+      "name": "mid-transaction fault rolls back schemas extension ACLs and horse changes",
+      "passed": true
+    },
+    {
+      "name": "exact source applies atomically with independently bounded receipt",
+      "passed": true
+    },
+    {
+      "name": "independent read-only verify matches committed catalogue and authority",
+      "passed": true
+    },
+    {
+      "name": "already-applied state remains read-only recognizable, never a second apply",
+      "passed": true
+    },
+    {
+      "name": "private table grant drift is rejected including service bypass-RLS role",
+      "passed": true
+    },
+    {
+      "name": "new public function grant drift is rejected",
+      "passed": true
+    },
+    {
+      "name": "private cube schema is inaccessible even though extension functions retain bootstrap ACLs",
+      "passed": true
+    },
+    {
+      "name": "existing table DML grants and role attributes remain exact",
+      "passed": true
+    },
+    {
+      "name": "new function implementation/config drift is rejected",
+      "passed": true
+    },
+    {
+      "name": "installation receipt changes cannot assert authority or target success",
+      "passed": true
+    },
+    {
+      "name": "final readback still matches exact after catalogue and no old source rows changed",
+      "passed": true
+    }
+  ],
+  "fixture_before_hash": "7cfd80fb9472f1759dda5c0ecc1735b876fb24a1669fd044c03d05cff6f72ee9",
+  "production_before_hash": "1d7f986e84b2748fe7ddfb168643ddd720eb89a2820530c50f88dc52ebd8e5a5",
+  "fixture_substitution": "Only the accepted catalogue literal and exact database-name literal are substituted for PGlite template1 and its synthetic catalogue. All role, extension, ACL, inventory, preservation, timeout and atomicity predicates remain unchanged.",
+  "source_hashes": {
+    "preflight.sql": "422525b11bd34468fb10c570e2fbe6523917eacc46178bd91f86e581ee89617a",
+    "apply.sql": "cb594683aa61eea962c8b376124aac34a2876b6f0d21975722deee150deff525",
+    "verify.sql": "66228a5765a12260d973ae06bc102488fbf6d04839c29bf67b4e207aae718650",
+    "catalog-query.sql": "0d4bc922572820a51c075cd11511f01b5dcd78152fcd347c1bf81be82b039eef",
+    "target-manifest.json": "a59c87ec5d67990b8feb61c424e302164ea4e5a8850ab932724e0916ecfde89d",
+    "contract.json": "ec004720f856d505fd57597ced9b7099411d58ff7467e6e87abafa0bc239d3ba",
+    "sql_contract.py": "65152021ce36840b4e9fb9d69f9b2b967083bd5bcd9aa86e8bd30aa182604856"
+  },
+  "receipt_semantics": {
+    "before": "before",
+    "apply": "after",
+    "verify": "after",
+    "authority_equal": true,
+    "target_equal": true
+  }
+}
