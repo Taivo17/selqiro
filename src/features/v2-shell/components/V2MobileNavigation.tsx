@@ -7,7 +7,6 @@ import { shellUiMessages } from "@/lib/i18n/catalogs/shellUi";
 
 
 import Link from "next/link";
-import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 import { getOfferTheme,type OfferKind } from "../../../shared/marketplace/offerTheme";
 import { jobMessages } from "../../jobs/model/jobMessages";
 import { serviceEditorMessages } from "../../service-editor/model/serviceEditorMessages";
@@ -41,13 +40,13 @@ const navigationItems = (uiLanguage: Language): V2MobileNavigationItem[] => { co
   {
     id: "sell",
     label: t("add"),
-    href: "/sell",
+    href: "/v2/sell",
     emphasized: true,
   },
   {
     id: "messages",
     label: t("messages"),
-    href: "/messages",
+    href: "/v2/messages",
   },
   {
     id: "my-area",
@@ -100,17 +99,11 @@ function navigationItemIsActive(
   }
 
   if (itemId === "sell") {
-    return (
-      pathname.startsWith("/sell") ||
-      pathname.startsWith("/v2/sell")
-    );
+    return pathname.startsWith("/v2/sell");
   }
 
   if (itemId === "messages") {
-    return (
-      pathname.startsWith("/messages") ||
-      pathname.startsWith("/v2/messages")
-    );
+    return pathname.startsWith("/v2/messages");
   }
 
   return (
@@ -260,13 +253,7 @@ export default function V2MobileNavigation({
 
   const {t: jobText} = useV2Translation(jobMessages), {t: serviceText} = useV2Translation(serviceEditorMessages);
   const kind: OfferKind = pathname.startsWith("/v2/jobs") ? "job" : pathname.startsWith("/v2/services") ? "service" : "listing";
-  const baseItems = v2IntegrationEnabled()
-    ? navigationItems(uiLanguage).map((item) => item.id === "sell"
-      ? { ...item, href: "/v2/sell" }
-      : item.id === "messages"
-        ? { ...item, href: "/v2/messages" }
-        : item)
-    : navigationItems(uiLanguage);
+  const baseItems = navigationItems(uiLanguage);
   const items = baseItems.map(item => item.id !== "sell" || kind === "listing" ? item : {...item,
     href: kind === "job" ? "/v2/my-area/jobs/new" : "/v2/services/new",accessibleLabel: kind === "job" ? jobText("addJob") : serviceText("addService")});
 

@@ -1,0 +1,167 @@
+{
+  "format": "selqiro-legacy-v1-retirement-sql-tests-v1",
+  "production_executed": false,
+  "production_rows_read": false,
+  "status": "PASS",
+  "engine": "PGlite 0.3.14",
+  "scope": "Exact retirement SQL and policy/ACL semantics; synthetic managed RPC bodies, not end-to-end production RPC execution.",
+  "tests": [
+    {
+      "name": "fresh metadata preflight recognizes synthetic protected function pins",
+      "passed": true
+    },
+    {
+      "name": "retirement transaction applies without data erasure",
+      "passed": true
+    },
+    {
+      "name": "direct browser table access closed including column grants: messages",
+      "passed": true
+    },
+    {
+      "name": "direct browser table access closed including column grants: conversations",
+      "passed": true
+    },
+    {
+      "name": "direct browser table access closed including column grants: conversation_participants",
+      "passed": true
+    },
+    {
+      "name": "isolated managed writer still publishes through SECURITY DEFINER boundary",
+      "passed": true
+    },
+    {
+      "name": "final publication writer retains message snapshot column updates",
+      "passed": true
+    },
+    {
+      "name": "other protected public wrappers retain effective caller permissions",
+      "passed": true
+    },
+    {
+      "name": "legacy DEFINER helpers denied even when formerly granted to PUBLIC",
+      "passed": true
+    },
+    {
+      "name": "old message Storage insert/update/delete/read denied with permissive ALL policy",
+      "passed": true
+    },
+    {
+      "name": "legacy bucket flags, identity changes, deletion and recreation remain blocked",
+      "passed": true
+    },
+    {
+      "name": "service bucket configuration and unrelated browser bucket behavior retained",
+      "passed": true
+    },
+    {
+      "name": "cross-bucket rename cannot bypass old and new private message fences",
+      "passed": true
+    },
+    {
+      "name": "profile/listing media direct writes closed while reads retained",
+      "passed": true
+    },
+    {
+      "name": "service-role profile and message writes/reads retained",
+      "passed": true
+    },
+    {
+      "name": "shared service/showcase uploads and profile language writes retained",
+      "passed": true
+    },
+    {
+      "name": "complete installed state repeats read-only preflight and idempotent no-op",
+      "passed": true
+    },
+    {
+      "name": "rejects role membership atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects RLS disabled atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects bucket RLS disabled atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects writer bypass capability atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects final writer inherits browser atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects managed search path drift atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects V2 private media fence missing atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects inherited browser table grants atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects unexpected function body atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects partial install atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects policy collision atomically",
+      "passed": true
+    },
+    {
+      "name": "rejects old profile function exposure atomically",
+      "passed": true
+    },
+    {
+      "name": "full target fingerprint rejects preapply target ACL drift without partial writes",
+      "passed": true
+    },
+    {
+      "name": "full authority fingerprint detects transitive helper and non-target permission drift",
+      "passed": true
+    },
+    {
+      "name": "installed-state privilege drift rejects read-only preflight and cannot auto repair",
+      "passed": true
+    },
+    {
+      "name": "public legacy bucket rejects SQL until supported Storage API privacy phase is verified",
+      "passed": true
+    },
+    {
+      "name": "unregistered policy delegation cannot forge Storage execution authority",
+      "passed": true
+    }
+  ],
+  "postgres": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "passed": 34,
+  "failed": 0,
+  "input_hashes": {
+    "supabase/releases/legacy-v1-retirement-v1/apply.sql": "5f2dd788c31fe70dfa56e72ce68ef51745b371ca86646b3c3f89ca4ee127ddb7",
+    "supabase/releases/legacy-v1-retirement-v1/assert-installed.sql": "05d487496868fc409e780e48b24367e41072738de4adbf2b881409b95ac9c42f",
+    "supabase/releases/legacy-v1-retirement-v1/build_release.py": "c5c43bf975820712e9c7ce3eead82767bfe1c439d072d70a31cfefbfb13b3cf4",
+    "supabase/releases/legacy-v1-retirement-v1/changes.sql": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+    "supabase/releases/legacy-v1-retirement-v1/contract.json": "c20e030ba5d7292ebd2e33229d3613e363480acc5f3a938ae897182ad8f26d4f",
+    "supabase/releases/legacy-v1-retirement-v1/execution-prerequisite.sql": "d017db9b0625e6ecf9f7feea1f6bf5c9351b1b7f245449d739fdd5dd53aed8b5",
+    "supabase/releases/legacy-v1-retirement-v1/fingerprints-query.sql": "b3ac52fd387fd451d7c7ffdf5e0e3707e5299a7ec9be87f485c26695d676e77f",
+    "supabase/releases/legacy-v1-retirement-v1/guards.sql": "2818eee7480e2c4a97009c3ae0942b7343e0eae72c12774daffc6095474d382f",
+    "supabase/releases/legacy-v1-retirement-v1/inventory-query.sql": "d0e040abf21299b2849bcd3de5689a9a1abda1228f3abc291c35cd1f27802166",
+    "supabase/releases/legacy-v1-retirement-v1/inventory.sql": "4ddb7380b9e8705a6da24da11c31d88d6639e61948d7cb1f019aafd6a63c5344",
+    "supabase/releases/legacy-v1-retirement-v1/preflight.sql": "4801c528bd16f4e157195be9ad5e98b92e5a3099ac93a2cda6fae2cb060c8427",
+    "supabase/releases/legacy-v1-retirement-v1/sql_contract.py": "d3a32a85fe64fb63df5f4651ac8ed3ddc5c025f80e371315f6bb358f57e0773e",
+    "supabase/releases/legacy-v1-retirement-v1/sql_contract.py.in": "68de18e378272fe9fe0ae28423b4408ad4de7fd403d09f2bd08fab69aa7063df",
+    "supabase/releases/legacy-v1-retirement-v1/verify.sql": "a51a6e37b4dfe78947812ac03ae84e04cf92ef261f799e5121c672552d230520",
+    "tests/legacy-v1-retirement-contract.py": "0c4f3b9973c0bf2711ab476a9d301b712e5fe1ef08a47ba1d58ac942060e4a72",
+    "tests/legacy-v1-retirement-sql.mjs": "bd841eae66614c095f7f6e40d3f1c5b94ae9b7aebe2eb92eb3952064d0f64ce4"
+  }
+}

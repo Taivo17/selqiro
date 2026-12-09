@@ -3,27 +3,17 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import V2Header from "../../components/v2/layout/V2Header";
-import { v2NavigationContextEnabled } from "../../src/shared/config/v2Integration";
-import { isV2Pathname, v2ReturnHref } from "../../src/features/v2-shell/model/navigationContext";
-import SiteHeader from "./site-header";
+import V2LanguageProvider from "../../src/shared/i18n/V2LanguageProvider";
+import { v2PostLoginHref } from "../../src/features/v2-shell/model/navigationContext";
 
 function AuthHeader() {
   const searchParams = useSearchParams();
-  const returnHref = v2NavigationContextEnabled() ? v2ReturnHref(searchParams.get("next")) : null;
-
-  return returnHref ? <V2Header authReturnHref={returnHref} /> : <SiteHeader />;
+  return <V2LanguageProvider><V2Header authReturnHref={v2PostLoginHref(searchParams.get("next"))} /></V2LanguageProvider>;
 }
 
 export default function SiteHeaderGate() {
   const pathname = usePathname();
-
-  if (isV2Pathname(pathname)) {
-    return null;
-  }
-
-  if (pathname === "/auth") {
-    return <Suspense fallback={null}><AuthHeader /></Suspense>;
-  }
-
-  return <SiteHeader />;
+  // V2 pages own their shell. Retired routes redirect or return 404 on the
+  // server and must never mount the former header's data/write hooks.
+  return pathname === "/auth" ? <Suspense fallback={null}><AuthHeader /></Suspense> : null;
 }

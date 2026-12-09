@@ -8688,3 +8688,21 @@ Täpsed piirid ja testitõendid: docs/architecture/job-publication-reliability-2
 Praegune seis: docs/continuity/CURRENT_STATE.json. Üks uus Maci käsk:
 docs/continuity/HOSTED_PORTAL.md. Pakett selqiro-too-tookindlus-20261208;
 selle uus Maci/Productioni jooks on kohaliku ettevalmistuse järel ootel.
+
+
+## 09.12.2026 — V1 toe lõpetamine ja testisisu säilitamise otsus
+
+Kasutaja kinnitas, et esimese V1 Selqiro versiooni alleshoidmine ei ole vajalik.
+Kõik senised sõnumid, pildid ja kuulutused on tehtud testimiseks; nende säilitamine
+ei ole enam nõue. See kuupäevastatud otsus asendab varasemad vastupidised
+testisisu säilitamise ja täiendava kustutuskinnituse nõuded. Eesmärk on töökindel
+ja turvaline V2. See ei nõua toimiva V2 konto/Auth/identiteedi vundamendi kustutamist.
+
+Käesolev kandidaat sulgeb V1 lehed, navigeerimise ning valitud vanad
+sõnumi/pildi otseõigused. Jagatud V2 API-d ja andmebaasifunktsioonid säilivad.
+Funktsiooni nimes olev v1 ei tõenda kuulumist vanasse kasutajaliidesesse.
+Vana testsisu füüsiline koristamine ja avalike koopiate aegumine on eraldi
+tegevused, mitte selle sulgemise tõend. Lõpetatud d80f92e uuendajat ei korrata.
+
+Praegune seis: docs/continuity/CURRENT_STATE.json.
+Täpne ulatus: docs/architecture/legacy-v1-retirement-20261209.md.

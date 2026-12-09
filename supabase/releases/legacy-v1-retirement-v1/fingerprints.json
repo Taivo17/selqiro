@@ -1,0 +1,15 @@
+{
+  "format": "selqiro-legacy-v1-retirement-build-v1",
+  "base_fingerprint": "ca61a5e1d773f0a906a4f247546fdf4454d06e506a33131e490bc90e6973e219",
+  "source_hashes": {
+    "contract.json": "c20e030ba5d7292ebd2e33229d3613e363480acc5f3a938ae897182ad8f26d4f",
+    "guards.sql": "2818eee7480e2c4a97009c3ae0942b7343e0eae72c12774daffc6095474d382f",
+    "execution-prerequisite.sql": "d017db9b0625e6ecf9f7feea1f6bf5c9351b1b7f245449d739fdd5dd53aed8b5",
+    "changes.sql": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+    "assert-installed.sql": "05d487496868fc409e780e48b24367e41072738de4adbf2b881409b95ac9c42f",
+    "inventory-query.sql": "d0e040abf21299b2849bcd3de5689a9a1abda1228f3abc291c35cd1f27802166",
+    "fingerprints-query.sql": "b3ac52fd387fd451d7c7ffdf5e0e3707e5299a7ec9be87f485c26695d676e77f",
+    "sql_contract.py.in": "68de18e378272fe9fe0ae28423b4408ad4de7fd403d09f2bd08fab69aa7063df",
+    "build_release.py": "c5c43bf975820712e9c7ce3eead82767bfe1c439d072d70a31cfefbfb13b3cf4"
+  }
+}

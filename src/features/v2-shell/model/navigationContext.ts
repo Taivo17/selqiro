@@ -43,3 +43,8 @@ export function publicV2Href(value: string | null | undefined): string | null {
     ? href
     : null;
 }
+
+/** The shared sign-in route only returns to the supported V2 interface. */
+export function v2PostLoginHref(value: string | null | undefined): string {
+  return v2ReturnHref(value) || "/v2/my-area";
+}

@@ -11,7 +11,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, useSyncExternalStore } from "react";
 import { useAuth } from "../../../../lib/useAuth";
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
-import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 import { publicV2Href, v2ReturnHref } from "../model/navigationContext";
 import V2IdentityBadge from "./V2IdentityBadge";
 
@@ -60,9 +59,7 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
   const search = searchParams.toString();
   const returnPath = v2ReturnHref(authReturnHref) ||
     v2ReturnHref((pathname || "/v2") + (search ? "?" + search : "") + hash) || "/v2";
-  const authHref = v2IntegrationEnabled()
-    ? "/auth?next=" + encodeURIComponent(returnPath)
-    : "/auth";
+  const authHref = "/auth?next=" + encodeURIComponent(returnPath);
 
   const [loggingOut, setLoggingOut] =
     useState(false);
@@ -70,11 +67,8 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
   const handleLogout = async () => {
     if (loggingOut) return;
 
-    const integrated = v2IntegrationEnabled();
-    const destination = integrated
-      ? publicV2Href(window.location.pathname + window.location.search + window.location.hash) ||
-        publicV2Href(authReturnHref) || "/v2"
-      : authHref;
+    const destination = publicV2Href(window.location.pathname + window.location.search + window.location.hash) ||
+      publicV2Href(authReturnHref) || "/v2";
     setLoggingOut(true);
 
     const { error } =
@@ -89,8 +83,7 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
       return;
     }
 
-    if (integrated) router.replace(destination, { scroll: false });
-    else router.push(destination);
+    router.replace(destination, { scroll: false });
     router.refresh();
   };
 
@@ -125,7 +118,7 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
       <Link
-        href={v2IntegrationEnabled() ? "/v2/messages" : "/messages"}
+        href="/v2/messages"
         className="hidden rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-neutral-300 md:inline-flex"
       >
         {t("messages")} </Link>

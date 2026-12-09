@@ -21,7 +21,7 @@ pealkirjad on ajalugu. Neid ei käsitleta tänaste käivitamiskäskudena.
 - Anna üks parim soovitus ning vii töö väikeste nähtavate tulemusteni: vajalik kohalik kontroll → commit/push → Vercel → tegelik kasutustee.
 - Erista alati ettevalmistatud lähtekoodi, Macis rakendatud/staged tööd, commit/push'i, andmebaasi muudatust ja tegelikku deployment'i. Üks ei tõenda teist.
 - Enne Maci kirjutusi kontrolli tegelikku haru, HEAD-i, tööpuud/indexit, lähtefaile ja kinnitatud remote'i. Säilita kasutaja muudatused ning päevikud.
-- Ära korda lõpetatud paigaldajaid, teste või teenuste ühendamist ilma konkreetse uue põhjuseta. Kontode, kuulutuste, piltide, sõnumite või päevikute kustutamisluba puudub.
+- Ära korda lõpetatud paigaldajaid, teste või teenuste ühendamist ilma konkreetse uue põhjuseta. 09.12.2026 kasutaja otsusel ei pea vana V1 testsisu (sõnumid, pildid ja kuulutused) säilima. V2 tööks vajalikud kontod, Auth ja jagatud teenused säilivad; täpne käesolev eemaldamise ulatus on seisukirjes.
 - Uuenda pärast sisulist sammu seisukirjet, sellest genereeritud üleandmist ja `docs/selqiro-dev-log.md`-d. Väljastatud räsikaitsega pakki ei muudeta varjatult.
 
 ## Arhitektuuri alus

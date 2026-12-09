@@ -60,8 +60,8 @@ export default function V2MyAreaPage() {
 
   const { identity, actor, loading, anonymous, error, refresh } = useMyAreaIdentity();
   const integrated = v2IntegrationEnabled();
-  const messagesHref = integrated ? "/v2/messages" : "/messages";
-  const authHref = integrated ? "/auth?next=%2Fv2%2Fmy-area" : "/auth";
+  const messagesHref = "/v2/messages";
+  const authHref = "/auth?next=%2Fv2%2Fmy-area";
   const profileHref = identity?.slug ? `/v2/profile/${encodeURIComponent(identity.slug)}` : null;
 
   if (anonymous) {

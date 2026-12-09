@@ -1,0 +1,26 @@
+{
+  "boundary": "One ordinary job creation confirmed. No new fault-injection or next-form production proof. Completed updater is never replayed.",
+  "build": {
+    "compiled_successfully": true,
+    "framework": "Next.js",
+    "version": "16.4.6"
+  },
+  "command_receipts": 577,
+  "commit": "d80f92e7c698dc13eca9a5d7afe7e1577e2fbfa0",
+  "database_apply_count": 0,
+  "deployment": {
+    "commit_prefix": "d80f92e",
+    "environment": "Production",
+    "evidence": "user screenshot, not a new live provider API read",
+    "status": "Ready"
+  },
+  "format": "selqiro-accepted-checkpoint-v1",
+  "mac_last_observation_utc": "2026-12-08T21:48:58.091+00:00",
+  "mac_report_sha256": "47c95ae037a053672ae356362bcd08661efa896c3c862cda95295c9d37f29c25",
+  "recorded_on": "2026-12-09 Europe/Tallinn",
+  "source_count": 3258,
+  "test_files": 16,
+  "tests": 162,
+  "tree_oid": "d6d4b82db515e26e4ff999f05fc02ce06ee02823",
+  "user_confirmation_et": "tööpakkumise lisamine õnnestus"
+}

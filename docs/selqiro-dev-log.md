@@ -3824,3 +3824,19 @@ värsket build'i ja paketi kontrolli. Vana kiirenduse uuendajat ei korrata.
 ## 2026-12-08 — Bound job publication waits and preserve recovery
 
 Accepted f1223b8 horse-form run, exact 3251-file source tree, 174 tests/build/handoff/push, matching Ready / Production and user location-default confirmation. User requested job reliability only, no timing instrumentation. Reproduced stalled RPC save/receipt and V2 location response readers despite signalled deadlines using actual SDK/API/JobSession with synthetic HTTP. Narrow client wait settlement preserves unknown outcome, exact pending key and explicit read/retry flow; no automatic mutation retries, SQL, dependencies or normal-flow requests added. Baseline 138 tests passed; two old jsdom-dependent files could not start because isolated jsdom is absent, logs retained. Final package requires focused regression/build/handoff proof; actual Mac/Production rollout remains separate. Current boundaries and one command live in docs/continuity/CURRENT_STATE.json and HOSTED_PORTAL.md.
+
+
+## 2026-12-09 — Retire legacy V1 entry points and direct media access
+
+Accepted d80f92e Mac run, exact 3258-file source tree, 162 tests/build/handoff/push,
+matching Ready / Production and user confirmation of normal job creation.
+User now authorizes ending V1 and waives retention of old test messages/images/listings.
+Candidate physically replaces 13 legacy page implementations with validated V2
+redirects or 404, retains shared sign-in/location APIs, and makes navigation V2-only.
+A guarded database release removes direct browser access to messaging tables and
+legacy message storage, and browser writes to shared managed image buckets, while
+checking preservation of V2 server authority. No mass content/account deletion.
+The final package requires focused application/SQL/framework tests, a fresh build
+and loopback HTTP/browser proof. Live database execution and rollout are separate
+Mac report/deployment evidence. Known V2 media wait-settlement issues from the prior
+audit remain a separate following reliability fix, not claimed solved by retirement.

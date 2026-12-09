@@ -2,16 +2,15 @@
 const {test, before, after} = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const {runtime, inputs, root, sha, recordInput} = require('./managed-store-category-runtime.cjs');
-const {bindHandler} = require('./legacy-store-category-handler-source.cjs');
-let createStoreFixture, ids, legacyHandlerContext;
+const {loader} = require('./helpers/jobs-public-loader.cjs');
+let createStoreFixture, ids;
 const results = [], startedAt = new Date().toISOString();
 const apiPath = 'src/entities/listing/api/saveLegacyStoreCategorySelection.ts';
 const recoveryPath = 'src/features/listing-edit/model/legacyStoreCategoryRecovery.ts';
 before(async () => {
   ({createStoreFixture, ids} = await import('./managed-store-category-fixture.mjs'));
-  ({legacyHandlerContext} = await import('./legacy-store-category-handler-fixture.mjs'));
-  for (const file of ['tests/legacy-store-category-selection.test.cjs', 'tests/legacy-store-category-handler-source.cjs',
-    'tests/legacy-store-category-handler-fixture.mjs', 'tests/managed-store-category-runtime.cjs', 'tests/managed-store-category-fixture.mjs']) recordInput(path.join(root, file));
+  for (const file of ['tests/legacy-store-category-selection.test.cjs', 'tests/helpers/jobs-public-loader.cjs',
+    'tests/managed-store-category-runtime.cjs', 'tests/managed-store-category-fixture.mjs']) recordInput(path.join(root, file));
 });
 const run = (name, body) => test(name, async () => {
   try { await body(); results.push({name, status:'PASS'}); }
@@ -99,44 +98,25 @@ run('English fallback and Estonian notices distinguish rejection from an unconfi
   assert.match(ui.legacyStoreCategoryRecovery({status:'not_saved', reason:'identity'}, 'en', 1001).message, /without an identity/);
 }));
 
-async function handlerCase(kind, categoryOutcome, language = 'en', changeDuringPhotos = false) {
-  await scoped(async (h, api, ui) => {
-    if (categoryOutcome === 'rejected') h.fixture.intercept('set_my_listing_store_categories_v2', () => ({data:null,error:{code:'42501'}}));
-    if (categoryOutcome === 'unknown') h.fixture.intercept('set_my_listing_store_categories_v2', (_call, reply) => {reply();throw Error('Synthetic response loss');});
-    const ctx = legacyHandlerContext({ids, helpers:{...api,...ui}, language, onPhotoSave: async () => {
-      if (changeDuringPhotos) {ctx.profile.active_identity_id=ids.secondIdentity;h.fixture.state.activeIdentity=ids.secondIdentity;}
-    }});
-    const file = kind === 'create' ? 'app/sell/page.tsx' : 'app/my-page/page.tsx';
-    const name = kind === 'create' ? 'createListing' : 'saveEdit';
-    await bindHandler(recordInput(path.join(root, file)), file, name, ctx)();
-    const event = name => ctx.events.filter(x => x.name === name);
-    assert.equal(event('photos.saved').length, 1, 'Existing selected-photo work completes');
-    assert.equal(event('console.error').length, 0); assert.equal(event('saving').at(-1).value, false);
-    assert.equal(rpcCalls(h).length, changeDuringPhotos ? 0 : 1);
-    if (kind === 'create') {assert.equal(event('listings.insert').length, 1);assert.equal(event('draft.removed').length, 1);}
-    else assert.equal(event('listings.update').length, 1);
-    if (categoryOutcome === 'saved' && !changeDuringPhotos) {
-      assert.equal(event('notice').length, 0);
-      if (kind === 'create') assert.equal(event('navigate')[0].value, '/my-page');
-      else {assert.equal(event('editor.closed').length, 1);assert.equal(event('list.refreshed').length, 1);}
-    } else {
-      assert.equal(event('navigate')[0].value, '/v2/my-area/listings/1001/store-categories');
-      assert.equal(event('notice').length, 1);assert.match(event('notice')[0].value, language === 'et' ? /Kuulutus on salvestatud/ : /listing has been saved/);
-      assert.equal(event('editor.closed').length, 0);assert.equal(event('list.refreshed').length, 0);
-      assert.ok(ctx.events.findIndex(x => x.name === 'photos.saved') < ctx.events.findIndex(x => x.name === 'navigate'));
-    }
+// The seven former createListing/saveEdit handler cases were retired with the
+// V1 page bodies. Keeping executable writer fixtures would assert a removed UI
+// contract. Exercise their replacement server boundaries instead; the complete
+// redirect, malformed-ID, auth and rendering matrix is in legacy-retirement-routes.
+for (const [file, target] of [['app/sell/page.tsx', '/v2/sell'], ['app/my-page/page.tsx', '/v2/my-area']]) {
+  run(`retired category writer ${file} redirects without loading a legacy write handler`, () => {
+    const source = recordInput(path.join(root, file));
+    assert.doesNotMatch(source, /use client|createListing|saveEdit|supabase|\.insert\(|\.update\(/);
+    const load = loader();
+    assert.throws(() => load(file).default(), error => error.digest === `NEXT_REDIRECT;replace;${target};307;`);
+    assert.deepEqual([...load.inputs.keys()], [file]);
   });
 }
-for (const kind of ['create', 'edit']) for (const outcome of ['saved', 'rejected', 'unknown']) {
-  run(`actual legacy ${kind} handler preserves photo completion and truthful ${outcome} outcome`, () => handlerCase(kind, outcome, outcome === 'rejected' ? 'et' : 'en'));
-}
-run('actual legacy edit captures identity before image work and cannot silently switch actor', () => handlerCase('edit', 'saved', 'en', true));
 
 after(() => {
   const drift=[...inputs].filter(([name,digest])=>sha(fs.readFileSync(path.join(root,name)))!==digest).map(([name])=>name);
   const report={schemaVersion:1,status:results.every(x=>x.status==='PASS')&&!drift.length?'PASS':'FAIL',startedAt,finishedAt:new Date().toISOString(),node:process.version,
     testCount:results.length,passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,
-    boundary:'Real legacy page save-handler bodies extracted by TypeScript AST, new adapter/notices and retained managed API/parser. Synthetic Auth/PostgREST and surrounding form/basic/image/AI/navigation boundaries. No full legacy page render or live service writes.',
+    boundary:'Retained category adapter/notices and managed V2 API/parser with synthetic Auth/PostgREST; retired V1 writer pages execute only Next server redirects. Seven removed page-handler contracts are replaced by two route-boundary assertions. No live service writes.',
     results,inputs:[...inputs].map(([path,sha256])=>({path,sha256})),inputDrift:drift};
   if(process.env.SELQIRO_LEGACY_STORE_OUTPUT){fs.mkdirSync(process.env.SELQIRO_LEGACY_STORE_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.SELQIRO_LEGACY_STORE_OUTPUT,'client-result.json'),JSON.stringify(report,null,2)+'\n');}
   assert.deepEqual(drift,[]);

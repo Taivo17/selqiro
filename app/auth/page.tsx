@@ -4,19 +4,18 @@ import { Suspense, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { v2NavigationContextEnabled } from "../../src/shared/config/v2Integration";
-import { publicV2Href, safeInternalHref, v2ReturnHref } from "../../src/features/v2-shell/model/navigationContext";
+import { publicV2Href, v2PostLoginHref } from "../../src/features/v2-shell/model/navigationContext";
 
 function postLoginHref(): string {
   const next = new URLSearchParams(window.location.search).get("next");
-  return safeInternalHref(next) || "/my-page";
+  return v2PostLoginHref(next);
 }
 
 function AuthForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const v2Return = v2NavigationContextEnabled() ? v2ReturnHref(searchParams.get("next")) : null;
-  const browseHref = v2Return ? publicV2Href(v2Return) || "/v2" : "/";
+  const v2Return = v2PostLoginHref(searchParams.get("next"));
+  const browseHref = publicV2Href(v2Return) || "/v2";
 
   const [email, setEmail] = useState("");
   const [password, setParool] = useState("");
@@ -77,13 +76,8 @@ function AuthForm() {
       return;
     }
 
-    if (v2Return) {
-      router.replace(browseHref);
-      router.refresh();
-      return;
-    }
-
-    alert("Logisid välja.");
+    router.replace(browseHref);
+    router.refresh();
   };
 
   return (
@@ -94,7 +88,7 @@ function AuthForm() {
             href={browseHref}
             className="rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm font-medium transition hover:bg-black/[0.03]"
           >
-            {v2Return ? "Tagasi sirvima" : "Tagasi turule"}
+            Tagasi sirvima
           </Link>
         </div>
 

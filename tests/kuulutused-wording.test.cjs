@@ -119,15 +119,23 @@ for (const active of ['products','services']) test('type-switcher keeps internal
   assert.equal(a.find(e => e.props['aria-current'] === 'page').props.href, '/v2/' + active);
   assert.ok(v.elements.some(e => e.props['aria-disabled'] === 'true' && text(e.children).includes('Töö')));
 });
-test('mobile Lisa has accessible label and unchanged legacy /sell destination', () => {
-  const a = anchors(view(mobile, {pathname: '/v2/products'}));
-  const createLink = a.find(e => e.props.href === '/sell');
-  assert.equal(text(createLink.children), 'Lisa');
-  assert.equal(createLink.props['aria-label'], 'Lisa kuulutus');
-  assert.equal(a.length, 5);
-  assert.equal(a.find(e => e.props['aria-current'] === 'page').props.href, '/v2/products');
-  assert.equal(a.filter(e => e.props.href === '/v2/sell').length, 0);
+test('mobile Lisa has accessible label and the supported V2 create destination', () => {
+  // Use the current shared loader for this replacement navigation contract. The
+  // historical wording realm intentionally remains unchanged for baseline comparison.
+  const {loader, language} = require('./helpers/jobs-public-loader.cjs');
+  const {React, renderToStaticMarkup} = require('./publication-followup-v1/client-render-runtime.cjs');
+  const load = loader({'src/shared/i18n/V2LanguageProvider.tsx': language('et')});
+  const html = renderToStaticMarkup(React.createElement(load(mobile).default, {pathname: '/v2/products'}));
+  const links = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
+  const createLink = links.find(link => /href="\/v2\/sell"/.test(link));
+  assert.ok(createLink);
+  assert.match(createLink, /aria-label="Lisa kuulutus"/);
+  assert.match(createLink, />Lisa</);
+  assert.equal(links.length, 5);
+  assert.ok(links.some(link => /href="\/v2\/products"/.test(link) && /aria-current="page"/.test(link)));
+  assert.ok(!links.some(link => /href="\/sell"/.test(link)));
 });
+
 for (const [pathname, expected] of [
   ['/v2',true],['/v2/products',true],['/v2/services',true],['/v2/sell',true],
   ['/v2/my-area/horse-offers/id/edit',true],['/v2/listing/id',false],['/v2/showcase/id',false],

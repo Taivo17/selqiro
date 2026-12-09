@@ -1,5 +1,7 @@
 "use strict";
-// Actual TypeScript listing reader, My Area and header callbacks, with synthetic RPC replies.
+// Actual TypeScript listing reader and retained header callback, with synthetic RPC replies.
+// The six V1 My Area callback contracts were retired with that page body; the
+// replacement server boundary below and legacy-retirement-routes cover its closure.
 // No network, live database rows, account writes, image uploads or browser session.
 const {test,after}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),ts=require("typescript"),{createHash}=require("node:crypto");
@@ -31,15 +33,6 @@ function listingFixture({card={display_name:"Public seller",slug:"public-seller"
  }};
  return{calls,load:()=>loader(client)("src/entities/listing/api/getListingById.ts").getListingById("7")};
 }
-function myAreaFixture({active=I,plan="premium",planError=null,profileError=null,initialPlan="free"}={}){
- const file="app/my-page/page.tsx",text=source(file),ast=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),found=[];
- function visit(node){if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text==="fetchProfile")found.push(node);ts.forEachChild(node,visit);}visit(ast);assert.equal(found.length,1);assert.ok(found[0].initializer);
- const state={profile:null,language:null,plan:initialPlan,country:null,city:null},calls=[];
- const client={from(table){calls.push({name:"from",table});assert.equal(table,"profiles","My Area must not read private plan from public profile table");return{select(){return{eq(field,user){assert.equal(field,"id");assert.equal(user,U);return{async maybeSingle(){return{data:profileError?null:{id:U,active_identity_id:active,language:"et",is_premium:false,premium_until:null},error:profileError};}};}};}};},rpc(name,args){calls.push({name,args});if(name==="get_my_identity_profile_plan_v1")return{async maybeSingle(){return{data:plan===null?null:{plan},error:planError};}};if(name==="get_my_active_identity_profile_details")return Promise.resolve({data:[{identity_id:active,country:"Estonia",city:"Paide"}],error:null});assert.fail("Unexpected RPC "+name);}};
- const context={supabase:client,setProfile:value=>{state.profile=value;},setLanguage:value=>{state.language=value;},setIdentityPlan:value=>{state.plan=value;},setHomeCountry:value=>{state.country=value;},setHomeCity:value=>{state.city=value;},console:{error(){}}};
- const code=compile("const fetchProfile = "+found[0].initializer.getText(ast)+"; globalThis.callback = fetchProfile;",file);
- vm.runInNewContext(code,context,{filename:file});return{calls,state,load:()=>context.callback(U)};
-}
 function headerFixture({active=I,identities=[{id:I,type:"business",display_name:"Public business",slug:"business-slug",avatar_url:null}]}={}){
  const file="app/components/site-header.tsx",text=source(file),ast=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),found=[];
  function visit(node){if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text==="loadProfileSlug")found.push(node);ts.forEachChild(node,visit);}visit(ast);assert.equal(found.length,1);assert.ok(found[0].initializer);
@@ -49,7 +42,7 @@ function headerFixture({active=I,identities=[{id:I,type:"business",display_name:
  const code=compile("const loadProfileSlug = "+found[0].initializer.getText(ast)+"; globalThis.callback = loadProfileSlug;",file);vm.runInNewContext(code,context,{filename:file});
  return{calls,state,load:()=>context.callback()};
 }
-const proof={format:"selqiro-profile-read-privacy-client-tests-v1",started_at:new Date().toISOString(),cases:[],boundary:"Actual TypeScript functions and mapper; synthetic read-only Supabase. My Area and header callbacks are extracted using TypeScript AST from the actual components. No live database or browser/React rendering."};
+const proof={format:"selqiro-profile-read-privacy-client-tests-v1",started_at:new Date().toISOString(),cases:[],boundary:"Actual TypeScript functions and mapper; synthetic read-only Supabase. The retained header callback is extracted using TypeScript AST. The removed V1 My Area callback cases are replaced by its inert server-redirect boundary. No live database or browser/React rendering."};
 function scenario(name,body){test(name,async()=>{try{await body();proof.cases.push({name,status:"PASS"});}catch(error){proof.cases.push({name,status:"FAIL",error:error.message});throw error;}});}
 scenario("anonymous legacy listing keeps public seller name, slug and avatar using bounded RPC",async()=>{
  const f=listingFixture(),result=await f.load();assert.equal(result.sellerName,"Public seller");assert.equal(result.sellerSlug,"public-seller");assert.equal(result.sellerAvatarUrl,"https://example.invalid/public.webp");assert.equal(result.priceAmount,"25.50");
@@ -92,24 +85,14 @@ scenario("header keeps canonical slugs from its accessible identity RPC",async()
 scenario("header preserves all accessible identity slugs when active identity is not the first row",async()=>{
  const f=headerFixture({identities:[{id:"33333333-3333-4333-8333-333333333333",type:"private",display_name:"Own private",slug:"private-slug"},{id:I,type:"business",display_name:"Own business",slug:"business-slug"}]});await f.load();assert.equal(f.state.identity.id,I);assert.equal(f.state.slug,"business-slug");assert.deepEqual(JSON.parse(JSON.stringify(f.state.identities.map(row=>row.slug))),["private-slug","business-slug"]);
 });
-scenario("My Area keeps restricted plan and own preferences without the retired location reader",async()=>{
- const f=myAreaFixture();await f.load();assert.equal(f.state.plan,"premium");assert.equal(f.state.language,"et");assert.equal(f.state.city,null);assert.equal(f.calls.some(c=>c.name==="get_my_active_identity_profile_details"),false);assert.deepEqual(JSON.parse(JSON.stringify(f.calls.filter(c=>c.name==="get_my_identity_profile_plan_v1"))),[{name:"get_my_identity_profile_plan_v1",args:{p_identity_id:I}}]);assert.deepEqual(f.calls.filter(c=>c.name==="from").map(c=>c.table),["profiles"]);
+scenario("retired My Area does not load a private-profile callback or a legacy writer",()=>{
+ const file="app/my-page/page.tsx",text=source(file);
+ assert.doesNotMatch(text,/use client|fetchProfile|supabase|identity_profiles|saveEdit/);
+ const calls=[],load=loader({from(){calls.push("table");assert.fail("Retired page accessed a table");},rpc(){calls.push("rpc");assert.fail("Retired page called an RPC");}});
+ assert.throws(()=>load(file).default(),error=>error.digest==="NEXT_REDIRECT;replace;/v2/my-area;307;");
+ assert.deepEqual(calls,[]);
 });
-scenario("business and free plans keep their existing presentation semantics",async()=>{
- for(const plan of ["business","free"]){const f=myAreaFixture({plan});await f.load();assert.equal(f.state.plan,plan);}
-});
-scenario("no active identity clears the previous premium display and makes no plan or location request",async()=>{
- const f=myAreaFixture({active:null,initialPlan:"premium"});await f.load();assert.equal(f.state.plan,"free");assert.equal(f.calls.some(c=>c.name==="get_my_identity_profile_plan_v1"),false);assert.equal(f.calls.some(c=>c.name==="get_my_active_identity_profile_details"),false);
-});
-scenario("inaccessible plan response clears the previous premium display without a private table fallback",async()=>{
- const f=myAreaFixture({plan:null,planError:{code:"42501",message:"synthetic inaccessible"},initialPlan:"premium"});await f.load();assert.equal(f.state.plan,"free");assert.deepEqual(f.calls.filter(c=>c.name==="from").map(c=>c.table),["profiles"]);
-});
-scenario("missing or unsupported plan response maps to free",async()=>{
- for(const plan of [null,"unexpected",42]){const f=myAreaFixture({plan,initialPlan:"premium"});await f.load();assert.equal(f.state.plan,"free");}
-});
-scenario("failed own-account read clears the previous premium display and does not try another identity plan",async()=>{
- const f=myAreaFixture({profileError:{code:"42501"},initialPlan:"premium"});await f.load();assert.equal(f.state.profile,null);assert.equal(f.state.plan,"free");assert.equal(f.calls.some(c=>c.name==="get_my_identity_profile_plan_v1"),false);
-});
+
 after(()=>{
  const drift=[...sources].filter(([relative,hash])=>sha(fs.readFileSync(path.join(root,relative)))!==hash).map(([relative])=>relative);assert.deepEqual(drift,[]);
  proof.finished_at=new Date().toISOString();proof.status=proof.cases.some(c=>c.status!=="PASS")||drift.length?"FAIL":"PASS";proof.source_drift=drift;proof.sources=Object.fromEntries([...sources].sort());proof.runtime={node:process.version,typescript:ts.version};proof.test_source={path:"tests/profile-read-privacy-callers.test.cjs",sha256:sha(fs.readFileSync(__filename))};
