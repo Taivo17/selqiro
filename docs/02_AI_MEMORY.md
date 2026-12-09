@@ -8706,3 +8706,47 @@ tegevused, mitte selle sulgemise tõend. Lõpetatud d80f92e uuendajat ei korrata
 
 Praegune seis: docs/continuity/CURRENT_STATE.json.
 Täpne ulatus: docs/architecture/legacy-v1-retirement-20261209.md.
+
+
+## 09.12.2026 — V1 vastuvõtt, meedia taastamine ja profiili järgmise etapi piir
+
+V1 sulgemise 88f5518 on raporti ja matching Ready / Production alusel vastu
+võetud; kasutaja kinnitas login/avatar/cover ja sõnumifoto mõlemad suunad.
+Kasutaja palus enne uue profiilisisu arendust lõpetada poolelioleva
+töökindluse töö. Meedia tähtaeg on kohaliku ootamise piir, mitte tõend
+kaugkirjutuse tühistamisest. Varasem ebaselge sama võtmega katse säilib
+ka hilisema kindla keeldumise järel; automaatset kirjutuse kordust ei lisata.
+
+Kasutaja pakkus aruteluks valikulist tutvustust või piltidega kiirinfot ja
+varasemate teadete vaatamist. Need ei ole veel rakendatud ega lõplik
+Tootenäidiste ümberkorralduse otsus. Tootenäidised on päris kirjed; avaliku
+profiili kiirteate ja viimaste teadete näidistekstid on neist eraldi.
+Tulevane Uudised koondab ainult jälgitavate profiilide sisu serveris
+piiratud lehekülgedena. Esmalt kinnitada uus meedia/profiili töökindluse
+pakett; hilisem tutvustuse või teadete lisamine ei tohi varjatult tõsta
+privaatseid andmeid avalikuks ega käsitleda iga muutmist uue uudisena.
+
+Praegune seis: docs/continuity/CURRENT_STATE.json.
+Ulatus: docs/architecture/media-profile-reliability-20261209.md.
+
+
+## 09.12.2026 — peatunud meedia/profiili töö säilitamine ja täpne jätk
+
+Kell 14.17 Tallinn peatunud tegelik jooks paigaldas 46 faili ning läbis
+161 testi, handoff’i ja build’i, kuid SQL-i eelkontroll andis HTTP 400.
+SQL-i rakendamisi oli 0; index jäi muutmata, stage/commit/push puuduvad.
+58 kontrolliga vastu võetud raport ei sisalda SQLSTATE’i ega algset
+veateksti. Lokaalselt korratud aegunud abifunktsiooni räsi ei esitata
+seetõttu konkreetse live-vea kindla diagnoosina.
+
+V1 88f5518 vastuvõtt ja kasutaja viis õnnestunud meediaga kasutusteed
+säilivad. Jätkupakett ei korda lõpetatud V1 sulgemist ega kirjuta vana
+meediaparanduse päevikut ümber. Õnnestunud rakenduse/build’i tõendi
+kasutamine nõuab selle sisendite ja artefaktide uut vastavuskontrolli;
+parandatud SQL saab eraldi värske tõendi. Ainult täpne vastu võetud
+hilisem slot_asset-määratlus on lubatud, tundmatu olek peatab jätkamise.
+
+Üks järgmine käsk on HOSTED_PORTAL.md-s: uue
+selqiro-v2-piltide-ja-profiili-jatk-20261209 paketi jatka.py --publish.
+Esmalt kinnitada selle tulemus ja Garaaz avalikud kuulutused. Tutvustus,
+piltidega teated ja Uudised jäävad järgmise etapi aruteluks.

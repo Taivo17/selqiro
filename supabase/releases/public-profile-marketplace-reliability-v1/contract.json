@@ -1,0 +1,30 @@
+{
+  "format": "selqiro-public-profile-marketplace-reliability-contract-v1",
+  "signature": "public.get_public_profile_marketplace_v2(text,uuid,integer,integer)",
+  "before_definition_sha256": "b9e924557ecc177805238677e2780dff7378e19a52d5338a6010ac42fe436a1b",
+  "after_definition_sha256": "51e5d020a7d9bec703884f10c29934eeb360f0e86f0051b5b76c6ca7f656a49f",
+  "before_body_sha256": "7d1966261139a11a95e9a08817d720f42614834e7e8d20a35adaea3bb9d51754",
+  "after_body_sha256": "c56e13a94e4bb7d03c6b9a2c674feb84e813ae16fe046be07abcde8a50f1fd4a",
+  "unchanged_media_helpers": [
+    {
+      "signature": "profile_media_private.public_url(text)",
+      "definition_sha256": "3684d4186c316a1a357ed0da0260d80413e04cd698898f66782c6a9e5f8256a7"
+    },
+    {
+      "signature": "profile_media_private.slot_asset(uuid,text)",
+      "definition_sha256": "1854ad13b647f7ee040bff34bbdcda5f8ed5d7780a570c12229a541d1a17b29a"
+    },
+    {
+      "signature": "profile_media_private.slot_url(uuid,text)",
+      "definition_sha256": "23e6949c3bc210117f921eedff34bb59f445e9ebe5d0e11b69734cb20acebfc3"
+    }
+  ],
+  "scope": {
+    "function_replacements": 1,
+    "new_grants": 0,
+    "account_rows_read": false,
+    "account_rows_written": false,
+    "storage_api_operations": 0,
+    "storage_objects_deleted": 0
+  }
+}

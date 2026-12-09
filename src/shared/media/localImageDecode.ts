@@ -13,6 +13,26 @@ function checkAbort(signal?: AbortSignal) {
   if (signal?.aborted) abortFailure();
 }
 
+/** Native bitmap decoding cannot be cancelled. Bound our wait and close a
+ * bitmap that arrives after its caller has already left or timed out. */
+function waitForBitmap(decode: () => Promise<ImageBitmap>, signal?: AbortSignal): Promise<ImageBitmap> {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const detach = () => {clearTimeout(timer); signal?.removeEventListener("abort", abort);};
+    const fail = (error: unknown) => {if (!settled) {settled = true; detach(); reject(error);}};
+    const abort = () => fail(new Error("local_image_aborted"));
+    const timer = setTimeout(() => fail(new Error("local_image_decode_timeout")), 20000);
+    signal?.addEventListener("abort", abort, {once: true});
+    if (signal?.aborted) {abort(); return;}
+    try {
+      void decode().then(bitmap => {
+        if (settled) {try {bitmap.close();} catch { /* The abandoned bitmap cannot be used. */ } return;}
+        settled = true; detach(); resolve(bitmap);
+      }, fail);
+    } catch (error) {fail(error);}
+  });
+}
+
 /** The caller has checked byte, dimension, and pixel budgets and removed EXIF.
  * A local <img> is a compatibility fallback, not an unbounded second upload.
  * Either browser decoder may allocate source buffers internally. The caller
@@ -25,9 +45,9 @@ export async function decodeLocalImage(info: SelectedImageInfo, targetWidth: num
     try {
       // EXIF has already been removed. Default orientation is portable; the
       // obsolete "none" option can itself reject a perfectly readable photo.
-      bitmap = await timePhotoPreparationTask(observer, "decode_bitmap", () => createImageBitmap(info.source, {
+      bitmap = await waitForBitmap(() => timePhotoPreparationTask(observer, "decode_bitmap", () => createImageBitmap(info.source, {
         resizeWidth: targetWidth, resizeHeight: targetHeight, resizeQuality: "high",
-      }));
+      })), signal);
       checkAbort(signal);
       if (bitmap.width === targetWidth && bitmap.height === targetHeight) {
         const decoded = bitmap;
@@ -36,8 +56,11 @@ export async function decodeLocalImage(info: SelectedImageInfo, targetWidth: num
         return { source: decoded, width: decoded.width, height: decoded.height,
           dispose: () => { if (!disposed) { disposed = true; decoded.close(); } } };
       }
-    } catch {
+    } catch (error) {
       checkAbort(signal);
+      // Do not start a second decoder while the timed-out native decoder may
+      // still own its source buffers. A fresh selection remains possible.
+      if (error instanceof Error && error.message === "local_image_decode_timeout") throw error;
       // A rejected option/decoder, or an implementation that ignores resize,
       // gets one independent browser image-element decode of the local Blob.
     } finally { bitmap?.close(); }

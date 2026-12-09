@@ -1,0 +1,13 @@
+{
+  "format": "selqiro-public-profile-marketplace-reliability-build-v1",
+  "base_fingerprint": "a3e81e779719d5f9a21e3fe115468c980a6cdc27d30a44f490d4278780fb42a0",
+  "source_hashes": {
+    "contract.json": "59822aa1fe7d67b6c487fc017e40f77507986b9a2dd8ed805304fc0ec0ef6c8f",
+    "guards.sql": "03252f5f3bfa1a74629889aceb6c8e30c1895fcb92035cdea1ec8ad0351b408f",
+    "profile-marketplace-v2.sql": "a42d9eb19b34c90f185171f46f46ea077c5585896f03ce8b43c9aca0b4b428cf",
+    "catalog-query.sql": "0feac99a8990d5cbb04b903d7800157996b025def1bd972bfde3a3bcdcaeb1e0",
+    "fingerprints-query.sql": "008d751db6bc447897e6b7707c9cd882bf610c2ead2c196ea9beadf5f3d8c269",
+    "sql_contract.py.in": "c362e061e54a20f890de0b5ce005fc818dba0188df202635cc4967f240893e68",
+    "build_release.py": "b66d4f81822be7c00a49f3fb99453f2de41c086e6d2f23cbf5d8fdff84569e00"
+  }
+}

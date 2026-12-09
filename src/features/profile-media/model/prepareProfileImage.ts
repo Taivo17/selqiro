@@ -2,6 +2,7 @@ import {readSelectedImageInfo, SelectedImageHeaderError} from "../../../shared/m
 import {decodeLocalImage} from "../../../shared/media/localImageDecode";
 import type {ProfileMediaSlot} from "../../../entities/profile/model/profileMedia";
 import {avatarCropRect, clampAvatarFit, type AvatarFit} from "../../../shared/profile-media/avatarFit";
+import {awaitBoundedRead} from "../../../shared/async/awaitBoundedRead";
 
 export type PreparedProfileImage = Readonly<{imageBase64: string; sourceSha256: string; sourceBytes: number;
   sourceMime: "image/webp"; preview: Blob; width: number; height: number}>;
@@ -42,6 +43,11 @@ async function finish(blob: Blob | null, width: number, height: number, signal?:
 
 /** Only a local decoded, oriented and bounded WebP is uploaded. Server processing is independent. */
 export async function prepareProfileImage(file: File, slot: ProfileMediaSlot, signal?: AbortSignal): Promise<PreparedProfileImage> {
+  return await awaitBoundedRead(boundedSignal => prepare(file, slot, boundedSignal), signal ?? new AbortController().signal, 60000, {
+    timeout: () => new ProfileImagePreparationError("decodeError"), aborted: () => new ProfileImagePreparationError("aborted"),
+  });
+}
+async function prepare(file: File, slot: ProfileMediaSlot, signal: AbortSignal): Promise<PreparedProfileImage> {
   check(signal);
   if (!file || !Number.isSafeInteger(file.size) || file.size < 1) throw new ProfileImagePreparationError("decodeError");
   if (file.size > budgets.bytes) throw new ProfileImagePreparationError("tooLarge");
@@ -51,6 +57,7 @@ export async function prepareProfileImage(file: File, slot: ProfileMediaSlot, si
     check(signal);
     throw new ProfileImagePreparationError(error instanceof SelectedImageHeaderError && error.reason === "unsupported" ? "unsupported" : "decodeError");
   }
+  check(signal);
   if (info.animated) throw new ProfileImagePreparationError("unsupported");
   if (info.width < 1 || info.height < 1 || info.width > budgets.sourceEdge || info.height > budgets.sourceEdge
     || info.width * info.height > budgets.pixels) throw new ProfileImagePreparationError("tooLarge");
@@ -61,6 +68,9 @@ export async function prepareProfileImage(file: File, slot: ProfileMediaSlot, si
   try {decoded = await decodeLocalImage(info, targetWidth, targetHeight, signal);}
   catch {check(signal); throw new ProfileImagePreparationError("decodeError");}
   const canvas = document.createElement("canvas");
+  let released = false;
+  const release = () => {if (released) return; released = true; decoded.dispose(); canvas.width = 0; canvas.height = 0;};
+  signal.addEventListener("abort", release, {once: true});
   try {
     check(signal);
     const outputScale = Math.min(1, targetWidth / decoded.width, targetHeight / decoded.height);
@@ -87,12 +97,17 @@ export async function prepareProfileImage(file: File, slot: ProfileMediaSlot, si
       if (!blob || blob.type !== "image/webp" || blob.size < 1 || blob.size <= budgets.outputBytes) break;
     }
     return await finish(blob, canvas.width, canvas.height, signal);
-  } finally {decoded.dispose(); canvas.width = 0; canvas.height = 0;}
+  } finally {signal.removeEventListener("abort", release); release();}
 }
 
 /** Frame only the bounded, already oriented local image. The draft keeps this
  * source separately so another fit never crops or recompresses the last crop. */
 export async function prepareAvatarImage(source: PreparedProfileImage, value: AvatarFit, signal?: AbortSignal): Promise<PreparedProfileImage> {
+  return await awaitBoundedRead(boundedSignal => prepareAvatar(source, value, boundedSignal), signal ?? new AbortController().signal, 60000, {
+    timeout: () => new ProfileImagePreparationError("decodeError"), aborted: () => new ProfileImagePreparationError("aborted"),
+  });
+}
+async function prepareAvatar(source: PreparedProfileImage, value: AvatarFit, signal: AbortSignal): Promise<PreparedProfileImage> {
   check(signal);
   if (!(source?.preview instanceof Blob) || source.sourceMime !== "image/webp" || source.preview.type !== "image/webp"
     || source.sourceBytes !== source.preview.size || source.preview.size < 1
@@ -105,12 +120,16 @@ export async function prepareAvatarImage(source: PreparedProfileImage, value: Av
   let info;
   try {info = await readSelectedImageInfo(source.preview, () => check(signal));}
   catch {check(signal); throw new ProfileImagePreparationError("decodeError");}
+  check(signal);
   if (info.mime !== "image/webp" || info.animated || info.orientation !== 1
     || info.width !== source.width || info.height !== source.height) throw new ProfileImagePreparationError("decodeError");
   let decoded;
   try {decoded = await decodeLocalImage(info, source.width, source.height, signal);}
   catch {check(signal); throw new ProfileImagePreparationError("decodeError");}
   const canvas = document.createElement("canvas");
+  let released = false;
+  const release = () => {if (released) return; released = true; decoded.dispose(); canvas.width = 0; canvas.height = 0;};
+  signal.addEventListener("abort", release, {once: true});
   try {
     check(signal);
     const crop = avatarCropRect(decoded.width, decoded.height, fit);
@@ -126,5 +145,5 @@ export async function prepareAvatarImage(source: PreparedProfileImage, value: Av
       if (!blob || blob.type !== "image/webp" || blob.size < 1 || blob.size <= budgets.outputBytes) break;
     }
     return await finish(blob, canvas.width, canvas.height, signal);
-  } finally {decoded.dispose(); canvas.width = 0; canvas.height = 0;}
+  } finally {signal.removeEventListener("abort", release); release();}
 }

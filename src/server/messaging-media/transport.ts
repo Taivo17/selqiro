@@ -1,5 +1,6 @@
 import "server-only";
 import { contactFail, ListingContactError } from "../../entities/conversation/model/listingContact";
+import { awaitBoundedRead } from "../../shared/async/awaitBoundedRead";
 
 export type MessageMediaConfig = Readonly<{ projectOrigin: string; publicKey: string; serviceKey: string }>;
 export type MessageMediaFetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -11,31 +12,47 @@ export function checkedMediaOrigin(value: string) {
 }
 export async function boundedMediaFetch(fetcher: MessageMediaFetch, url: string, init: RequestInit,
   maximum: number, signal?: AbortSignal, timeout = 10000): Promise<{ status: number; bytes: Uint8Array }> {
-  if (signal?.aborted) return contactFail("aborted");
-  const controller = new AbortController(); const abort = () => controller.abort();
-  signal?.addEventListener("abort", abort, { once: true }); const timer = setTimeout(abort, timeout);
+  if (!Number.isSafeInteger(maximum) || maximum < 1 || !Number.isSafeInteger(timeout) || timeout < 1) return contactFail("configuration");
   try {
-    const response = await fetcher(url, { ...init, signal: controller.signal, redirect: "error", cache: "no-store",
-      credentials: "omit", referrerPolicy: "no-referrer" });
-    if (response.redirected) return contactFail("response");
-    const declared = response.headers.get("content-length");
-    if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > maximum)) return contactFail("response");
-    const chunks: Uint8Array[] = []; let count = 0;
-    if (response.body) {
-      const reader = response.body.getReader();
-      try { while (true) { const result = await reader.read(); if (result.done) break;
-        count += result.value.byteLength; if (count > maximum) return contactFail("response"); chunks.push(result.value.slice()); } }
-      finally { void reader.cancel().catch(() => {}); }
-    }
-    if (controller.signal.aborted) return contactFail(signal?.aborted ? "aborted" : "outcome_unknown");
-    if (declared !== null && !response.headers.has("content-encoding") && count !== Number(declared)) return contactFail("response");
-    const bytes = new Uint8Array(count); let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
-    return { status: response.status, bytes };
+    // One deadline covers both the request and its streamed response. Abort is
+    // best effort: a provider that ignores it must not keep this caller waiting.
+    return await awaitBoundedRead(async (operationSignal) => {
+      const response = await fetcher(url, { ...init, signal: operationSignal, redirect: "error", cache: "no-store",
+        credentials: "omit", referrerPolicy: "no-referrer" });
+      if (operationSignal.aborted) {
+        void response.body?.cancel().catch(() => {});
+        return contactFail("aborted");
+      }
+      const reader = response.body?.getReader();
+      const cancel = () => { if (reader) void reader.cancel().catch(() => {}); };
+      operationSignal.addEventListener("abort", cancel, { once: true });
+      try {
+        if (response.redirected) return contactFail("response");
+        const declared = response.headers.get("content-length");
+        if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > maximum)) return contactFail("response");
+        const chunks: Uint8Array[] = []; let count = 0;
+        if (reader) {
+          while (true) {
+            const result = await reader.read();
+            if (operationSignal.aborted) return contactFail("aborted");
+            if (result.done) break;
+            count += result.value.byteLength;
+            if (count > maximum) return contactFail("response");
+            chunks.push(result.value.slice());
+          }
+        }
+        if (declared !== null && !response.headers.has("content-encoding") && count !== Number(declared)) return contactFail("response");
+        const bytes = new Uint8Array(count); let offset = 0;
+        for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+        return { status: response.status, bytes };
+      } finally { operationSignal.removeEventListener("abort", cancel); cancel(); }
+    }, signal ?? new AbortController().signal, timeout, {
+      timeout: () => new ListingContactError("outcome_unknown"), aborted: () => new ListingContactError("aborted"),
+    });
   } catch (error) {
     if (error instanceof ListingContactError) throw error;
     return contactFail(signal?.aborted ? "aborted" : "outcome_unknown");
-  } finally { clearTimeout(timer); signal?.removeEventListener("abort", abort); controller.abort(); }
+  }
 }
 export function createMediaTransport(config: MessageMediaConfig, fetcher: MessageMediaFetch = fetch) {
   const origin = checkedMediaOrigin(config.projectOrigin);

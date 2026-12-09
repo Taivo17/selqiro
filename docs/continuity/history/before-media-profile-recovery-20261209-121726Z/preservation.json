@@ -1,0 +1,18 @@
+{
+  "base": "88f551859c8fc9d10247c48c0d520478202e2ec5",
+  "files": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 13873,
+      "sha256": "497bec1d819afddd9352ab6962b04a690e032bf5e130a999912c57f0c76fab17"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 13837,
+      "sha256": "3a11bf766b846b9268bd1ee19009d04777a9f1923dd9e2a79e39a7dc6dcd1d13"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 3588,
+      "sha256": "a52137a4b9360e8b32a22fb666ac830421a0c90c62ef1bd755bcd84626bbdbc1"
+    }
+  },
+  "stopped_report_sha256": "ada5d43ae4677b1fd4563feb502ee8de6b9a261f1644294ad054f0b6c38e1b48"
+}

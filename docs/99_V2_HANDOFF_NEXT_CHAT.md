@@ -1,50 +1,53 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 09.12.2026 Europe/Tallinn — d80f92e vastu võetud; V1 sulgemise kandidaat
+Seisukirje: 09.12.2026 Europe/Tallinn — kell 14.17 peatunud V2 meedia/profiili jooks vastu võetud; parandatud jätku kohalikud kontrollid läbitud, lõplik pitseerimine ootel
 
 ## Praegune checkpoint
 
-Töökuulutuse d80f92e tegelik Maci paigaldus, vastav Ready / Production ning kasutaja eduka lisamise kinnitus on vastu võetud. Kasutaja otsustas lõpetada esimese V1 versiooni toe ja loobus testisisu säilitamise nõudest. Uus kandidaat eemaldab vanad lehekehad, hoiab navigeerimise V2-s ning sulgeb valitud vanad brauseri sõnumi- ja pildisalvestuse otseteed. V2 jagatud õiguskontrollid jäävad alles.
+V1 sulgemise 88f5518 ja kasutaja viis tavakasutuse kinnitust jäävad vastu võetuks. Uus meedia/profiili pakett paigaldas Macis 46 faili ning läbis 161 testi, handoff’i ja build’i, kuid peatus andmebaasi eelkontrollis: täielik HTTP 400, SQLSTATE ei talletunud. SQL-i rakendamisi 0, index muutmata, stage/commit/push puuduvad. Parandatud jätk säilitab selle töö ja tõendi; uut tootmisversiooni pole veel kinnitatud.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** docs/continuity/history/before-v1-retirement-20261209-d80f92e säilitab eelmised kolm seisufaili. Eelmist töökuulutuse uuendajat ei korrata.
-- **Andmebaas:** Kaitstud tehing piirab kolme sõnumitabeli otsest brauserikasutust, vana messages-pildikausta ning listing-images/identity-media otsekirjutusi. Kaks ainult vanale sõnumiliidesele kuulunud abifunktsiooni kaotavad brauseri käivitusõiguse. Kataloogileping kontrollib V2 serverifunktsioonide, rollide ja jagatud salvestuse säilimist. SQL-i rakendamine nõuab värsket tuvastatud eelseisu ja sama muutumatut õiguste sõrmejälge.
-- **Kinnitatud alus:** d80f92e7c698dc13eca9a5d7afe7e1577e2fbfa0; puu d6d4b82db515e26e4ff999f05fc02ce06ee02823; 3258 faili. Eelmise jooksu 162 testi, handoff, build, commit/push ning 577 käsutõendit kontrollitud. Värske GitHubi main vastas lähtealusele.
-- **Lehed:** 13 varasemat V1 lehekeha on asendatud serveri ümbersuunamise või notFound-ga. Jagatud /auth jääb V2 sisselogimiseks; /profile senine V2 suunamine säilib. Vana päise andme- ja kirjutushaake ei laadita.
-- **Lähtepakett:** selqiro-v1-sulgemine-20261209; legacy_v1_retirement. Täpne uus rakenduse/testide/dokumentide/SQL-i kandidaat. Rakenduse sõltuvused, Auth-seadistus, DNS ja kontoolek ei muutu.
-- **Salvestus:** Vana messages-kausta privaatsus kinnitatakse toetatud Storage API kaudu pärast kohalikke kontrolle ning enne esimest SQL-eelseisu. Üks PUT saab kestva päevikumärke ja sõltumatu GET-järelkontrolli. Olemasolev sama projekti teenusevõti elab ainult piiratud tööprotsessi mälus. Kaheksa SQL-poliitikat kaitsevad ka messages/message-attachments-v2 kaustaseadeid brauseri muutmise eest; SQL ei muuda storage.buckets andmekirjeid.
-- **Tõendi piir:** Kohalikud testid ja build kontrollivad kandidaati. Tegelik andmebaasi eelseis, üks tehing, sõltumatu järelkontroll ning Maci commit/push tõendatakse uuendaja jooksus. Kõigi vanade andmebaasifunktsioonide eemaldamist, vanade allalaaditud koopiate tühistamist ega kogu portaali veatust ei väideta.
+- **Ajalugu:** Kolm eelmist seisufaili säilivad bait-baidilt docs/continuity/history/before-media-profile-recovery-20261209-121726Z/ all. Vana väljastatud pakett ja selle päevik säilivad; V1 uuendajat ega vana nurjunud eelkontrolli ei korrata.
+- **Jätkupakett:** selqiro-v2-piltide-ja-profiili-jatk-20261209 kasutab eraldi jätkamispäevikut. Varasema rakenduse/build’i tõendi kasutamine nõuab selle sisendite ja artefaktide värsket vastavuskontrolli; uus SQL-i ja jätkamise tõend on eraldi. Kavandatud commit: Bound media operations and repair public profile listings.
+- **Kinnitatud alus:** 88f551859c8fc9d10247c48c0d520478202e2ec5; puu 3f95317dd8874e8eba2686fb3f54efe7eeae1d28; 3286 faili. V1 vastuvõtt on docs/continuity/v1-retirement-accepted-20261209.json.
+- **Muudatuse ulatus:** Rakenduse meedia tähtaegade, hiliste tulemuste ning kindla keeldumise/ebaselge kirjutuse eristus jääb algse kandidaadiga samaks. SQL muudab ainult get_public_profile_marketplace_v2(text,uuid,integer,integer) keha: praegune avatar ja lehekülg enne kaartide koostamist. Andmeridu, õigusi ega Storage’it ei muudeta.
+- **Parandatud kaitse:** Vana pakett ootas slot_asset(uuid,text) algset määratlust. Hilisem vastu võetud 68c3996 media-load parandus määrab praeguse abifunktsiooni SHA-256 1854ad13b647f7ee040bff34bbdcda5f8ed5d7780a570c12229a541d1a17b29a. Jätk lubab ainult seda täpset üle vaadatud määratlust ja seniseid atribuute/õigusi; abifunktsiooni ennast ei muudeta.
+- **Peatunud jooks:** Raporti SHA-256 ada5d43ae4677b1fd4563feb502ee8de6b9a261f1644294ad054f0b6c38e1b48; 58 kontrolli PASS. Täpne vastuvõtt on docs/continuity/media-profile-stopped-accepted-20261209.json. Paigaldatud 18 muudetud ja 28 uut faili jäid 88f5518 tööpuusse, mitte uude commit’i.
+- **Tõendi piir:** Vana kaitse viga on täpse hilisema lähtefunktsiooniga lokaalselt korratud. Maci HTTP 400 raport ei sisalda vea teksti ega SQLSTATE’i; konkreetset live-kaitse viga ei ole nähtud. Tundmatu muu kataloogiseis peatab ka jätkupaketi. Uut tutvustust, piltidega teateid ega Uudiseid ei rakendata.
 
 ## Tegelik kohalik katse
 
-- Uued testid käivitavad tegelikke Nexti lehemooduleid ja Reacti renderdust sünteetilise kontoseisuga: kõik vanad sissepääsud, vigased identifikaatorid, ohtlikud tagasitee-URL-id ning V2 navigeerimine ka enne readiness-kinnitust.
-- SQL-i õigusekatse toimub eraldi kohaliku PostgreSQL-mootoriga ja sünteetiliste andmetega. Kontrollitakse browser-keelde ka laia lubava poliitika kõrval ning V2 serverirollide säilimist. Päris Supabase kataloogile vastavus kontrollitakse alles Macis; kohalikku fixture’i ei esitata tootmisandmebaasina.
-- Väljastamine nõuab lõpliku kandidaadi sihitud teste, värsket Next.js build’i, handoff-kooskõla, loopback-brauserikatset ning uuendaja tõendikontrolli. Täpsed arvud, lähtekaart ja logid on paketi proof-kaustas. Kogu ajaloolise portaali testikogu täielikku läbimist ei väideta.
-- Varasem pildiaudit leidis eraldi kohaliku ootamise, vigase sõnumipildi tulemuse liigitamise ning seiskunud pilditöötluse/vestluse alglaadimise paranduskohad. Need ei kao V1 sulgemisega ja on dokumenteeritud järgmise V2 töökindluse tööna.
+- V1 vastuvõtt: 99 kontrollpunkti, 90 raportis nõutud testi, build/handoff ning üks SQL-i rakendamine ja kontrollitud commit/push. Lõpetatud uuendajat vastuvõtus ei korratud.
+- Tegelik 09.12 kell 14.17 Maci jooks: 161/161 nõutud testi PASS, handoff PASS, build PASS, 59 marsruuti ja 64 räsitud ehitusartefakti; 332 käsu lõpp ning protsesside koristus kinnitatud. 58-kontrolliline vastuvõtt seob tulemused algse pitseeritud pakiga; see ei loo uut build’i ega SQL-i edu tõendit.
+- Algse rakenduse lokaalsed veasüstimise katsed: uue kliendi 30 PASS, sama kogu 88f5518 alusel 5 PASS / 25 FAIL; korrastatud ajalooline DOM-kogu 33 PASS nii kandidaadil kui muutmata alusel. Need tulemused säilivad algse lähtepuu tõendina.
+- SQL-kaitse diagnoosi 6 kontrolli PASS. Parandatud päring 22/22, ümbris 19/19 koos 67 keeldumiskontrolliga ja kviitung 10/10 PASS. Lõplik veaklassifikaator 16/16 ning sõltumatu ülevaatus 8 rühma / 677 juhtu PASS; jätkamise raamistik 43/43 (35 sihitud + 8 säilitatud tehingujuhtu) PASS. Paigaldajat ega tootmispäringuid ei käivitatud. Lõplik baitide pitseerimine ja tegelik Maci/SQL-i rakendumine jäävad eraldi kinnitada.
 
 ## Production / kasutajaliides
 
-- d80f92e on Maci raporti, GitHubi lugemise ja vastava Ready / Production kuvatõmmisega vastu võetud. Kasutaja kinnitas ühe tööpakkumise eduka lisamise.
-- Uus V1 sulgemine on ettevalmistatud kandidaat. Selle SQL-i tegelik järelkontroll, uus commit/push, matching Ready / Production ning V2 piltide ja vestluse kasutuskatsed on eraldi vajalikud järgmised tõendid.
+- 88f5518 Ready / Production ning kasutaja kinnitatud sisselogimine, profiili-/taustapildi vahetus ja sõnumifoto saatmine/vastuvõtmine on vastu võetud. Need ei tõenda kõiki katkestusjuhtumeid ega uut jätkupaketti.
+- Garaaz avaliku kuulutuste RPC varasem ainult lugemise katse andis HTTP 500 / SQLSTATE 57014; Milline Vedu 15 ja Taivo Garaaz 8 kuulutusega vastus õnnestus. Vana inline-avatari kordamine paisutas vastuseid. Selle paranduse tootmises rakendumine on endiselt ootel.
+- 14.17 peatunud jooksus oli ainult üks read-only eelkontroll: HTTP 400, täielik 210-baidine keha, klassifikaator unsupported_sqlstate. SQL-i rakendamisi ja Storage’i toiminguid 0; uut commit/push’i, matching Ready / Production ega Garaaz parandatud vaadet pole kinnitatud.
 
 ## Üks järgmine töö
 
-Käivitada uus V1 sulgemise pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu JSON ja sama uue commit’i Ready / Production. Seejärel kontrollida V2 sisselogimist, profiili-/taustapildi vahetust, pildiga sõnumit ning vana /sell ja /messages aadressi V2-sse suunamist.
+Käivitada ainult selqiro-v2-piltide-ja-profiili-jatk-20261209/jatka.py --publish HOSTED_PORTAL-i täpse käsuga. Jätk kontrollib vana jooksu ja parandatud SQL-i värskelt, rakendab ühe lubatud muudatuse ning kontrollib selle sõltumatult enne commit/push’i. Saata uus JSON ja sama commit’i Ready / Production; seejärel kontrollida Garaaz kuulutusi. Uued profiiliteated jäävad järgmisse etappi.
 
-**Peatumisel:** STOP korral säilitada sama jooksu raport ja päevik. Kirjutus nõuab main-haru, täpset d80f92e HEAD-i, kogu tööpuu/indexi/sõltuvuste vastavust ning kinnitatud remote’i. Storage PUT ja SQL apply saavad enne saatmist eraldi kestva päevikumärke; ebaselge tulemuse järel tehakse ainult järelkontroll, mitte teine pime kirjutus. Storage privaatsuse õnnestumine ja hilisem SQL-i keeld raporteeritakse osalise tulemusena, ilma commit/push-ita. Varasemaid lõpetatud uuendajaid ei korrata.
+**Peatumisel:** STOP korral säilitada nii algne kui jätkamise pakett, raportid ja päevikud; mitte nullida vana käiguseisu. Jätk nõuab täpset 88f5518 main-alust, raporteeritud poolelioleva tööpuu/indexi/sõltuvuste ja vana tõendi vastavust ning kinnitatud remote’i. Tundmatu SQL-määratlus peatab. Enne ühte apply-saatmist salvestatakse kavatsus; ebaselge tulemuse järel ainult järelkontroll, mitte pime kordus. Käsitsi apply.sql-i ei käivitata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva paketi ainus Maci käsk.
-- docs/architecture/legacy-v1-retirement-20261209.md — täpne sulgemisulatus, jagatud V2 sõltuvused ja kontrollide piir.
-- docs/continuity/job-reliability-accepted-20261209.json — d80f92e tegeliku paigalduse vastuvõtt.
+- docs/continuity/HOSTED_PORTAL.md — ainult uue jätkupaketi Maci käsk ja tagastatav tõend.
+- docs/architecture/media-profile-reliability-recovery-20261209.md — tegelik STOP, parandatud kaitse, jätkamise ja tõendi piirid.
+- docs/continuity/media-profile-stopped-accepted-20261209.json — algse peatunud jooksu 58-kontrolliline vastuvõtt.
+- docs/architecture/media-profile-reliability-20261209.md — muutmata rakenduse paranduste algne ulatus.
+- supabase/releases/public-profile-marketplace-reliability-v1/contract.json — ühe RPC ja täpsete muutmata abifunktsioonide parandatud leping.
 
 ## Säilivad piirid
 
 - Kolm kontot kuuluvad kasutajale; ainult ühel on kaks identiteeti: Taivo Garaaz on eraisik ja Milline Vedu ettevõte. Uus tavakonto valib eraisiku VÕI ettevõtte. Ettevõte otsustab ise konto haldamise; töötajate/liikmete/rollide ning omandi üleandmise iseteenindust avamisse ei lisata. Serveri autentitud omanikukontroll ja senise testierandi õigused säilivad.
-- 09.12.2026 kasutaja otsus: V1 esimese versiooni säilitamine pole vajalik. Kõik senised sõnumid, pildid ja kuulutused on testimiseks ning nende säilitamine pole enam nõue. See asendab varasema testisisu säilitamise ja kustutusele lisakinnituse nõude. V2 tööks vajalikud kontod, Auth, identiteedid ning jagatud teenused säilivad; see pakett sulgeb vana ligipääsu, mitte ei tühjenda andmebaasi. Konto sulgemise/taastamise iseteenindus jääb eraldi tööks.
+- 09.12.2026 kasutaja otsus: V1 esimese versiooni säilitamine pole vajalik. Kõik senised sõnumid, pildid ja kuulutused on testimiseks ning nende säilitamine pole enam nõue. See asendab varasema testisisu säilitamise ja kustutusele lisakinnituse nõude. V2 tööks vajalikud kontod, Auth, identiteedid ning jagatud teenused säilivad; vastu võetud V1 sulgemine ei tühjendanud andmebaasi. Konto sulgemise/taastamise iseteenindus jääb eraldi tööks.
 - E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.
 - Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.
 - AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.
@@ -63,14 +66,15 @@ Käivitada uus V1 sulgemise pakett HOSTED_PORTAL-i käsuga. Saata selle jooksu J
 - 300 s avalike piltide CDN-poliitika säilib. e8235d6 konto kontroll on origin’i kolmes hallatud pildiseoses rakendatud ja SQL readback’iga kinnitatud. Varem lubatud CDN-vastus võib püsida oma järelejäänud värskusaja; sama kirje aegumine, tegelik piiratud konto HTTP-katse, vana V1 otse-URL ja allalaaditud koopiad jäävad eraldi piirideks. 60 s otsingupoliitika peab arvestama vaataja blokeeringutega.
 - Tehinguliigi puudumine vanal V1/V2 kirjel jääb teadmata liigiks kuni omaniku selge valikuni. Olemasolevat avaldamise sisendit, päevikuid ega sõnumi ajaloolisi kaarte ei kirjutata ümber.
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
-- V1 kasutajaliidese teed suletakse 09.12.2026 kasutaja otsusel. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
+- V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
+- 09.12.2026 profiili tooteettepanek on arutelu, mitte rakendatud funktsioon: valikuline tutvustus ja piltidega teated, uusim ees ning vanemad piiratud lehekülgedena. Olemasolevad tootenäidised on päris kirjed; kiirteate ja viimaste teadete näidistekst on eraldi. Uudised jääb jälgitavate profiilide serveris piiratud vooks. Esmalt lõpetatakse käesolev töökindluse parandus.
 
 ## Keskkond
 
-- Viimane tegelik Maci seis raportist: 08.12.2026 kell 23.48.58 Europe/Tallinn, /Users/taivo/selqiro, puhas main, d80f92e. 09.12.2026 värske GitHubi main-lugemine kinnitas sama aluse; kasutaja Maci praegust tööpuud see ei tõenda.
-- Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja olemasolevad Maci teenuseühendused säilivad. Uuendaja ei paigalda sõltuvusi ega loo uut projekti. SQL-i päringud on täpselt seotud paketi, projekti ja muutumatu lähtekoodiga.
-- V2 jagatud /auth, /api/location/search, /api/location/geocode ning vajalikud hallatud pildi- ja avaldamisfunktsioonid jäävad tööle. V1 vana halduse asenduseks ei esitata V2 näidishaldust.
+- Viimane tegelik Maci seis raportist: 09.12.2026 kell 14.17 Europe/Tallinn, /Users/taivo/selqiro, main, HEAD 88f5518; 46 faili paigaldatud, index alusega sama, stage/commit/push puuduvad. See kirjeldab raporteeritud peatust, mitte Maci hilisema tööpuu uut vaatlust.
+- Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja Maci teenuseühendused säilivad. Jätk ei paigalda sõltuvusi ega loo uut projekti; kasutab eraldi päevikut ja värsket parandatud SQL-i eel-/järelkontrolli.
+- V1 sulgemise käigus oli vana messages-kaust juba privaatne: kaks kinnitavat lugemist, null Storage’i muutmispäringut. Konto/Auth, identiteedid, V2 jagatud asukoha-API-d ja vajalikud hallatud pildifunktsioonid säilivad.
 
 ## Ajalugu (mitte praegused käsud)
 

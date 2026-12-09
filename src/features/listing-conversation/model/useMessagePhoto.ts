@@ -2,6 +2,7 @@
 import { uiMessage } from "../../../../lib/i18n/interfaceMessage";
 
 import { useEffect, useRef, useState } from "react";
+import { ListingContactError } from "../../../entities/conversation/model/listingContact";
 import { createMessageImageClient } from "../../../entities/conversation/api/messageImages";
 import { MessageImagePreparationError, prepareMessageImage } from "../../../entities/conversation/model/messageImagePreparation";
 import type { PreparedMessageImage } from "../../../entities/conversation/model/messageImage";
@@ -80,9 +81,14 @@ export function useMessagePhoto(conversationId: string, actor: ConversationActor
         update({ state: "checking", error: null });
         return;
       }
-      update({ state: submitted || value.state === "uncertain" ? "uncertain" : "error",
-        error: submitted || value.state === "uncertain"
+      // A refused first attempt can be discarded. A later refusal cannot
+      // prove that an earlier unknown attempt with this same key did not finish.
+      const refused = error instanceof ListingContactError && ["input", "refused"].includes(error.code);
+      const uncertain = value.state === "uncertain" || (submitted && !refused);
+      update({ state: uncertain ? "uncertain" : "error",
+        error: uncertain
           ? uiMessage("the_photo_upload_result_could_not_be_confirmed_retry_the_same_photo_upload")
+          : submitted && refused ? uiMessage("photo_upload_failed_remove_it_and_select_the_photo_again")
           : error instanceof MessageImagePreparationError ? error.message
             : uiMessage("could_not_prepare_the_photo_try_selecting_it_again") });
     } finally { context.signal.removeEventListener("abort", abort); working.current = false; }

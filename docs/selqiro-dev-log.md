@@ -3840,3 +3840,117 @@ The final package requires focused application/SQL/framework tests, a fresh buil
 and loopback HTTP/browser proof. Live database execution and rollout are separate
 Mac report/deployment evidence. Known V2 media wait-settlement issues from the prior
 audit remain a separate following reliability fix, not claimed solved by retirement.
+
+
+## 09.12.2026 — V1 vastuvõtt ning V2 meedia ja avaliku profiili töökindluse kandidaat
+
+V1 sulgemise 88f5518 raport (SHA-256
+78526f18a25d0b0b4a1b7807d37027ad8824f3da0e117dab8879e49df4da70af)
+on vastu võetud: 99 kontrollpunkti, 3286-failine täpne puu, 90 raportis
+nõutud testi, build/handoff, üks SQL-i rakendamine koos sõltumatu readback’iga
+ja üks commit/push. messages-kaust oli juba privaatne; kaks lugemist ja
+null Storage’i muutmist. Sama commit’i Ready / Production ning kasutaja
+kinnitatud sisselogimine, avatari/taustapildi vahetus ja sõnumifoto saatmine
+ning vastuvõtmine on eraldi vastu võetud. Vana uuendajat ei korratud.
+
+Garaaz avalik kuulutuste RPC andis lugemisel HTTP 500 / SQLSTATE 57014.
+Piiratud ühe kaardi vastuses oli ligi 3 MB vana inline-avatari välja;
+Taivo Garaaz kaheksal kaardil kordus sama 117423-märgine vana avatar.
+Uus üksiku RPC kandidaat võtab praeguse hallatud avatari ühe korra ja
+valib lubatud kirjete lehekülje enne kaartide/piltide koostamist. Signatuur,
+õigused, nähtavuse filtrid, koguarv ja järjekord säilivad. Tootmiskataloogi
+täpsus jääb kaitstud eelkontrolli, rakendumine uue jooksu readback’i tõendada.
+
+Meedia HTTP-fetch ja keha lugemine, pildi kohalik ettevalmistus ning vestluse
+konto alglaadimine saavad lõppeva koguooteaja. Hiline pilt või vastus ei
+kirjuta uut identiteeti üle; ressursid vabastatakse. Esimene kindel 400/409
+lubab sõnumifoto eemaldamist; varasem ebaselgus ning 503 säilitavad sama
+fotot ja võtit. Ebakindlat kirjutust ei korrata automaatselt. Uue kliendi
+30 katset läbisid; sama kogu vanal alusel andis 5 PASS / 25 FAIL. Profiili
+21 sünteetilist SQL-katset läbisid; need ei ole tootmise koormuskatse.
+
+Uus pakett selqiro-v2-piltide-ja-profiili-tookindlus-20261209 on kandidaat.
+Lõplik koondkontroll/build/pakend ning tegelik Maci/SQL-i rakendumine ja
+matching deployment on eraldi tõendid. Uued tutvustused, piltidega teated
+ja Uudised on edasine tooteettepanek, mitte selle paketi funktsioon.
+Kolm eelmist seisufaili säilivad bait-baidilt
+`docs/continuity/history/before-media-profile-reliability-20261209-88f5518/` all.
+Täpne piir: `docs/architecture/media-profile-reliability-20261209.md`;
+käsk: `docs/continuity/HOSTED_PORTAL.md`.
+
+
+### 09.12.2026 — V2 piltide/profiili kandidaadi kontrollid
+
+Sihitud rakenduse kogu 161/161 PASS ja täpne enne/pärast lähtekaart sama. Eraldi DOM 33/33 PASS, SQL 21+17+10 PASS ning uuendaja 76/76 PASS. Kaks aegunud DOM-rakist korrastati kehtivale V2/schema 3 lepingule; algsed vead ja korrastatud kogu kontrolliti ka muutmata 88f5518 rakendusel. Lõpliku värske build’i ja pakendi tegelik tõend säilitatakse üleantava paketi proof/ all. Uue tootmisversiooni kinnitust veel ei ole.
+
+
+## 09.12.2026 — meedia/profiili tegeliku STOP-i vastuvõtt ja parandatud jätk
+
+Kasutaja Maci 14.17 Tallinn lõpetatud raport SHA-256
+ada5d43ae4677b1fd4563feb502ee8de6b9a261f1644294ad054f0b6c38e1b48
+on 58 sõltumatu kontrolliga vastu võetud. Algse paketi 46 faili (18 olemasolevat
+muudetud, 28 uut) olid paigaldatud; 161 nõutud testi, handoff ja build
+läbisid, build tõendas 59 marsruuti ning 64 räsitud artefakti. 332 käsku
+lõpetasid ja protsesside koristus oli kinnitatud. HEAD jäi 88f5518,
+index alusega samaks, stage/commit/push’i ei tehtud.
+
+Üks read-only andmebaasi eelkontroll tagastas HTTP 400 täieliku 210-baidise
+kehaga. Sanitiseeritud klassifikaator andis unsupported_sqlstate;
+SQLSTATE ja vea algtekst ei ole raportis. SQL-i rakendamisi ja Storage’i
+toiminguid 0. Ei kinnitata uut SQL-i seisundit ega deployment’i.
+
+Lähteülevaatus tuvastas, et algse profiilipäringu release’i kaitse ootas
+slot_asset(uuid,text) esialgset määratlust, kuigi 68c3996 media-load parandus
+oli hiljem vastu võetud. Täpne uus määratluse SHA-256 on
+1854ad13b647f7ee040bff34bbdcda5f8ed5d7780a570c12229a541d1a17b29a.
+Algne katserakis laadis vanema abifunktsiooni. Native-katses annab algne
+pitseeritud eelkontroll hilisema funktsiooniga P0001/media_helper_drift;
+ainult selle räsi parandamine lubab määratluse ning tundmatu muutus
+jääb keelatuks. See tõendab paketi viga, mitte raportis puuduvat live-veateksti.
+
+Parandatud kandidaat tehti eraldi lähtepuus; algne väljastatud puu ja pakett
+säilivad. Muutub ainult üle vaadatud hilisema abifunktsiooni oodatud räsi,
+sellest genereeritud kontrollid ja nende rakis/tõendid. RPC paranduse keha,
+rakenduse meedia käitumine, õigused, kontod ja andmeread jäävad algse
+kandidaadiga samaks. Kohalik parandatud SQL: 22/22 päring, 19/19 ümbris
+koos 67 keeldumiskontrolliga, 10/10 kviitung; lähtega seotud koondtõendi
+SHA-256 43d75aecf2945caf7ecf657a302e2969163a5c8cc6909317af0ab515cfc2b5cd.
+Tootmispäringuid selles ettevalmistuses ei tehtud. Uue ainult 38 fikseeritud
+kaitseteatega veaklassifikaatori 14/14 testi läbisid; algset raportit ei
+klassifitseeritud tagantjärele ümber.
+
+Uus selqiro-v2-piltide-ja-profiili-jatk-20261209 jätkab eraldi päevikuga.
+Varasema rakenduse/build’i tõend jääb algsete sisenditega seotuks ning
+vajab nende ja artefaktide värsket kontrolli; uus SQL-i ja jätkamise tõend
+on eraldi. Üks kaitstud apply ja sõltumatu verify eelnevad commit/push’ile;
+ebaselget kirjutust ei korrata pimesi. Jätkupaketi lõplik raamistiku- ja
+pitseerimistõend ning kasutaja uus Maci/Productioni jooks on eraldi väravad.
+
+Eelmised kolm seisufaili säilivad bait-baidilt
+`docs/continuity/history/before-media-profile-recovery-20261209-121726Z/` all.
+Vastuvõtt: `docs/continuity/media-profile-stopped-accepted-20261209.json`.
+Praegune seis ja üks käsk: CURRENT_STATE.json ning HOSTED_PORTAL.md.
+Ulatus: `docs/architecture/media-profile-reliability-recovery-20261209.md`.
+Kasutaja palutud pooleliolev töö lõpetatakse enne uusi profiili funktsioone.
+
+
+### 09.12.2026 — parandatud jätku lõplik kohaliku kontrolli checkpoint
+
+Parandatud SQL-i 22+19+10 testi ja 67 keeldumiskontrolli tõend säilib.
+Lõplik veaklassifikaator läbis 16/16 testi; selle sõltumatu ülevaatus
+8 kontrollrühma / 677 juhtu. Varasema 14-testilise ettevalmistuse järel
+parandati esimese vearea SQLSTATE-järelliite ebaselgus ja kõrvalväljast
+vale kaitsetunnuse omistamine. Lõpliku mooduli SHA-256 on
+9e2521fbdd0be88f17709531b4f0935bb586567862216f046afebd329bf75505.
+Algset peatunud live-raportit ei täiendatud puuduva veatekstiga.
+
+Jätkamise raamistik läbis 43/43 testi: 35 sihitud jätkamise ja 8 säilitatud
+tehingujuhtu. Sidumata jätkamis-worker'i käsu regressioon kinnitab
+keeldumist enne välispäringut; üks rakendamise kavatsus ja sõltumatu
+järelkontroll säilivad. Tõend on preparation/framework-tests-result.json.
+Algseid 161 rakenduse testi ja build'i ei esitata uue käivitusena:
+jätk nõuab nende sisendite, logide ja artefaktide uut vastavuskontrolli.
+
+Lõplik paketi baitide pitseerimine ning kasutaja uus Maci jooks, SQL-i
+rakendumine, commit/push, matching Ready / Production ja Garaaz vaate
+kontroll jäävad eraldi tõendada. Uusi profiilifunktsioone ei rakendatud.

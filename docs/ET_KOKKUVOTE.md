@@ -12132,3 +12132,80 @@ Täpsed piirid ja testitõendid: docs/architecture/job-publication-reliability-2
 Praegune seis: docs/continuity/CURRENT_STATE.json. Üks uus Maci käsk:
 docs/continuity/HOSTED_PORTAL.md. Pakett selqiro-too-tookindlus-20261208;
 selle uus Maci/Productioni jooks on kohaliku ettevalmistuse järel ootel.
+
+
+## 09.12.2026 — V1 sulgemine vastu võetud; piltide ja profiili töökindluse parandus
+
+88f5518 V1 sulgemise tegelik raport ja sama commit’i Ready / Production on
+vastu võetud. Kasutaja kinnitas sisselogimise, profiilipildi, taustapildi
+ning sõnumifoto saatmise/vastuvõtmise. Vana uuendajat ei korrata.
+
+Uus kandidaat lahendab kinni jäävad meediapäringud, pildi ettevalmistuse ja
+vestluse konto alglaadimise. Kindla sõnumifoto keeldumise järel saab pilti
+uuesti valida; ebaselge kirjutuse taastamise võti säilib. Garaaz avaliku
+profiili kuulutuste päring kasutab praegust avatari ja koostab kaardid alles
+pärast lehekülje valikut. Vana päring kordas mahukaid inline-avatari baite.
+
+See on ettevalmistatud parandus, mille Maci/SQL-i rakendumine ja uus
+deployment vajavad uue jooksu raportit. Pakett:
+selqiro-v2-piltide-ja-profiili-tookindlus-20261209. Üks käsk on
+docs/continuity/HOSTED_PORTAL.md; jooksev tõeallikas CURRENT_STATE.json.
+
+Tutvustus, piltidega teated ja Uudised on järgmise etapi ettepanek. Olemasolevad
+tootenäidised on päris kirjed, näidisteated eraldi. Uudiste suund jääb
+jälgitavate profiilide serveris piiratud lehekülgedega voog.
+
+
+### 09.12.2026 — V2 piltide/profiili kandidaadi kontrollid
+
+Sihitud rakenduse kogu 161/161 PASS ja täpne enne/pärast lähtekaart sama. Eraldi DOM 33/33 PASS, SQL 21+17+10 PASS ning uuendaja 76/76 PASS. Kaks aegunud DOM-rakist korrastati kehtivale V2/schema 3 lepingule; algsed vead ja korrastatud kogu kontrolliti ka muutmata 88f5518 rakendusel. Lõpliku värske build’i ja pakendi tegelik tõend säilitatakse üleantava paketi proof/ all. Uue tootmisversiooni kinnitust veel ei ole.
+
+
+## 09.12.2026 — kell 14.17 peatunud paranduse kaitstud jätk
+
+Meedia ja profiili paranduse Maci jooksu 161 testi, handoff ja build
+õnnestusid; 46 faili paigaldati. Andmebaasi eelkontroll peatas jätkamise
+HTTP 400 vastusega. SQL-i rakendamisi, stage/commit/push’i ja Storage’i
+toiminguid oli 0. HEAD jäi 88f5518 ja index jäi muutmata. Raporti 58
+sõltumatut kontrolli on vastu võetud; uut tootmisversiooni veel ei ole.
+
+Paketi lähtelepingus leiti aegunud meedia abifunktsiooni räsi. Hilisem
+juba vastu võetud media-load parandus oli funktsiooni täiendatud
+määratluse kehtestanud. Viga korrati eraldatud PostgreSQL-is; tegeliku
+HTTP 400 täpset põhjust raport ei avalda. Uus jätk kontrollib päris
+kataloogi uuesti ning lubab ainult täpset üle vaadatud hilisemat määratlust.
+
+Parandatud SQL-i kohalikes katsetes läbisid päring 22/22, ümbris 19/19
+koos 67 keeldumiskontrolliga ning kviitung 10/10. Uue piiratud
+veaklassifikaatori 14/14 testi läbisid samuti. Need ei ole live-rakenduse
+kinnitus. Uus selqiro-v2-piltide-ja-profiili-jatk-20261209 pakett säilitab
+vana päeviku ja õnnestunud rakenduse/build’i tõendi, kontrollib nende
+vastavust värskelt ning teeb oma kaitstud SQL-i eel-/järelkontrolli.
+
+Üks järgmine käsk on docs/continuity/HOSTED_PORTAL.md-s. Pärast jätkamist
+on vaja uut JSON-i, sama commit’i Ready / Production ning Garaaz avaliku
+profiili kuulutuste katset. Praegune tõeallikas on CURRENT_STATE.json;
+täpsed piirid on docs/architecture/media-profile-reliability-recovery-20261209.md.
+Uusi profiiliteateid, tutvustust ega Uudiseid selles jätkus ei arendata.
+
+
+### 09.12.2026 — parandatud jätku lõplik kohaliku kontrolli checkpoint
+
+Parandatud SQL-i 22+19+10 testi ja 67 keeldumiskontrolli tõend säilib.
+Lõplik veaklassifikaator läbis 16/16 testi; selle sõltumatu ülevaatus
+8 kontrollrühma / 677 juhtu. Varasema 14-testilise ettevalmistuse järel
+parandati esimese vearea SQLSTATE-järelliite ebaselgus ja kõrvalväljast
+vale kaitsetunnuse omistamine. Lõpliku mooduli SHA-256 on
+9e2521fbdd0be88f17709531b4f0935bb586567862216f046afebd329bf75505.
+Algset peatunud live-raportit ei täiendatud puuduva veatekstiga.
+
+Jätkamise raamistik läbis 43/43 testi: 35 sihitud jätkamise ja 8 säilitatud
+tehingujuhtu. Sidumata jätkamis-worker'i käsu regressioon kinnitab
+keeldumist enne välispäringut; üks rakendamise kavatsus ja sõltumatu
+järelkontroll säilivad. Tõend on preparation/framework-tests-result.json.
+Algseid 161 rakenduse testi ja build'i ei esitata uue käivitusena:
+jätk nõuab nende sisendite, logide ja artefaktide uut vastavuskontrolli.
+
+Lõplik paketi baitide pitseerimine ning kasutaja uus Maci jooks, SQL-i
+rakendumine, commit/push, matching Ready / Production ja Garaaz vaate
+kontroll jäävad eraldi tõendada. Uusi profiilifunktsioone ei rakendatud.

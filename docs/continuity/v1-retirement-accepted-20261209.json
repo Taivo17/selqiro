@@ -1,0 +1,457 @@
+{
+  "format": "selqiro-v1-retirement-execution-acceptance-20261209-v1",
+  "status": "PASS",
+  "verified_at_utc": "2026-12-09T11:37:35+00:00",
+  "commit": "88f551859c8fc9d10247c48c0d520478202e2ec5",
+  "tree": "3f95317dd8874e8eba2686fb3f54efe7eeae1d28",
+  "parent": "d80f92e7c698dc13eca9a5d7afe7e1577e2fbfa0",
+  "report_sha256": "78526f18a25d0b0b4a1b7807d37027ad8824f3da0e117dab8879e49df4da70af",
+  "report_bytes": 1826352,
+  "manifest_sha256": "ea874370780cd7a6154f5f2c5863930dd092777d9d7e5d8f47f4edef1fd32063",
+  "checks_passed": 99,
+  "checks": [
+    {
+      "name": "sealed_zip_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "sealed_manifest_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "sealed_entry_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "sealed_fixed_sha256",
+      "status": "PASS",
+      "detail": {
+        "files": 5
+      }
+    },
+    {
+      "name": "sealed_runtime_sha256",
+      "status": "PASS",
+      "detail": {
+        "files": 27
+      }
+    },
+    {
+      "name": "sealed_artifacts_sha256",
+      "status": "PASS",
+      "detail": {
+        "files": 63
+      }
+    },
+    {
+      "name": "payload_files_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "report_format_scope_and_target",
+      "status": "PASS"
+    },
+    {
+      "name": "report_manifest_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "report_completed_without_errors",
+      "status": "PASS"
+    },
+    {
+      "name": "previous_checkpoint_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "initial_payload_paths_and_bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_56_installed_paths",
+      "status": "PASS"
+    },
+    {
+      "name": "accepted_base_complete_tree",
+      "status": "PASS"
+    },
+    {
+      "name": "initial_index_entries_digest",
+      "status": "PASS"
+    },
+    {
+      "name": "initial_index_canonical_inventory_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "complete_committed_tree_equals_baseline_plus_payload",
+      "status": "PASS"
+    },
+    {
+      "name": "commit_tree_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "single_parent_and_exact_subject",
+      "status": "PASS"
+    },
+    {
+      "name": "commit_changes_exact_payload_scope",
+      "status": "PASS"
+    },
+    {
+      "name": "every_committed_payload_blob_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "raw_commit_object_hash",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_github_commit_metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "commands_complete_and_cleanup_confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "nonzero_exit_is_only_missing_optional_git_config",
+      "status": "PASS"
+    },
+    {
+      "name": "exactly_one_stage_commit_push",
+      "status": "PASS"
+    },
+    {
+      "name": "write_intents_present",
+      "status": "PASS"
+    },
+    {
+      "name": "final_command_digest_complete_index",
+      "status": "PASS"
+    },
+    {
+      "name": "final_command_digest_visible_index_flags",
+      "status": "PASS"
+    },
+    {
+      "name": "final_command_digest_complete_commit_tree",
+      "status": "PASS"
+    },
+    {
+      "name": "final_command_digest_exact_changed_paths",
+      "status": "PASS"
+    },
+    {
+      "name": "final_command_digest_remote_main_after_push",
+      "status": "PASS"
+    },
+    {
+      "name": "last_remote_main_matches_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "installed_dependencies_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_observations_clean",
+      "status": "PASS"
+    },
+    {
+      "name": "sealed_test_and_build_contract",
+      "status": "PASS"
+    },
+    {
+      "name": "local_legacy_v1_retirement_command_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "local_handoff_command_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "local_build_command_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_90_required_tests_passed",
+      "status": "PASS"
+    },
+    {
+      "name": "handoff_exact_output",
+      "status": "PASS"
+    },
+    {
+      "name": "build_framework_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "59_routes_64_hashed_build_artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_1_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_1_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_1_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_1_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_1_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_2_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_2_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_2_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_2_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_requests_2_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_1_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_1_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_1_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_1_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_1_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_2_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_2_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_2_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_2_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_2_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_3_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_3_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_3_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_3_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_3_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_4_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_4_fresh_nonce",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_4_source_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_4_worker_bytes_match_command",
+      "status": "PASS"
+    },
+    {
+      "name": "database_requests_4_credential_source_sanitized",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_contract",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_two_reads_no_write",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_descriptor_1",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_private_1",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_descriptor_2",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_private_2",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_metadata_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "storage_independent_confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "database_contract",
+      "status": "PASS"
+    },
+    {
+      "name": "database_order_one_apply",
+      "status": "PASS"
+    },
+    {
+      "name": "database_query_binding_1",
+      "status": "PASS"
+    },
+    {
+      "name": "database_receipt_1",
+      "status": "PASS"
+    },
+    {
+      "name": "database_query_binding_2",
+      "status": "PASS"
+    },
+    {
+      "name": "database_receipt_2",
+      "status": "PASS"
+    },
+    {
+      "name": "database_query_binding_3",
+      "status": "PASS"
+    },
+    {
+      "name": "database_receipt_3",
+      "status": "PASS"
+    },
+    {
+      "name": "database_query_binding_4",
+      "status": "PASS"
+    },
+    {
+      "name": "database_receipt_4",
+      "status": "PASS"
+    },
+    {
+      "name": "database_before_preapply_match",
+      "status": "PASS"
+    },
+    {
+      "name": "database_after_independently_matches",
+      "status": "PASS"
+    },
+    {
+      "name": "database_base_and_authority_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "only_apply_claims_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "database_permanent_intent_no_replay",
+      "status": "PASS"
+    },
+    {
+      "name": "database_independent_confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "no_unrequested_deletion_or_configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "evidence_boundaries_preserved",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "commands": 971,
+    "installed_paths": 56,
+    "committed_source_files": 3286,
+    "app_tests": 90,
+    "build_routes": 59,
+    "build_artifacts": 64,
+    "storage_reads": 2,
+    "storage_updates": 0,
+    "database_requests": 4,
+    "database_apply": 1
+  },
+  "external_confirmation": {
+    "source": "user_supplied_screenshot_and_user_test_confirmation",
+    "deployment": {
+      "status": "Ready",
+      "environment": "Production",
+      "branch": "main",
+      "short_commit": "88f5518",
+      "screenshot": "Screenshot 2026-12-09 at 12.49.00.webp",
+      "screenshot_sha256": "26e5532c0ac2b1184f6955e3c26ee93d08cb6919df2db79add10c2ee085f4a30"
+    },
+    "user_reports": [
+      "message_photo_send_succeeded",
+      "message_photo_receive_succeeded",
+      "login_succeeded",
+      "profile_picture_change_succeeded",
+      "cover_picture_change_succeeded"
+    ]
+  },
+  "limits": [
+    "This is independent offline verification of a user-supplied execution report, sealed package and committed Git objects.",
+    "No updater or SQL was re-executed and no production credentials were read.",
+    "Raw Mac TAP/build logs and compiled artifacts are not attached; their recorded digests and parsed proofs were cross-checked.",
+    "Live database and Storage were not queried here; separate request receipts and fingerprints in the execution report were verified.",
+    "Manual browser confirmations cover the reported happy paths, not all failure modes or a general security certification.",
+    "Garaaz public-profile listing load error and pending V2 media hardening remain separate open work."
+  ]
+}

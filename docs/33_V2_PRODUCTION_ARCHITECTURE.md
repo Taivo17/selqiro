@@ -10337,3 +10337,36 @@ Täpsed piirid ja testitõendid: docs/architecture/job-publication-reliability-2
 Praegune seis: docs/continuity/CURRENT_STATE.json. Üks uus Maci käsk:
 docs/continuity/HOSTED_PORTAL.md. Pakett selqiro-too-tookindlus-20261208;
 selle uus Maci/Productioni jooks on kohaliku ettevalmistuse järel ootel.
+
+
+## 09.12.2026 — meedia/profiili töökindlus ja peatunud SQL-i jätk
+
+V1 88f5518 sulgemine ja kasutaja login/avatar/cover/sõnumifoto tavakasutus
+on vastu võetud. Järgmine meedia ja avaliku profiili kandidaat paigaldati
+Macis 46 failina, 161 testi/handoff/build läbisid, kuid 14.17 Tallinn
+read-only SQL-eelkontroll peatus HTTP 400 vastusega. Rakendamisi 0,
+HEAD/index jäid aluseks ja uut commit/push’i ei tehtud.
+
+Jätkupakett säilitab rakenduse piiritletud ootamise, hiliste tulemuste
+kõrvalejätmise ja ebaselge meediakirjutuse taastamise. Profiilipäringu
+parandus lahendab Garaaz laadimise tõrget praeguse avatari ühekordse
+lahendamise ning lubatud lehekülje valimisega enne kaartide koostamist.
+Avaliku schema 3 lepingu, nähtavuse, õiguste ja kategooriaseoste piirid
+säilivad. Uut profiili- või uudisefunktsiooni ei lisata.
+
+Algne SQL-kaitse kasutas meedia abifunktsiooni aegunud räsi. Hilisema
+vastu võetud 68c3996 määratlusega korrati tõrget lokaalselt; Maci raportis
+puuduvat veateksti ei esitata kinnitatud live-diagnoosina. Parandatud
+kaitse lubab ainult täpse hilisema slot_asset-määratluse, säilitades
+atribuudid ja õigused. Abifunktsiooni ennast ega andmeridu ei muudeta.
+
+Algse päeviku ning rakenduse/build’i tõendi säilitamine on jätkamise
+leping, mitte luba kasutada kontrollimata praegust tööpuud. Jätk kontrollib
+sisendeid ja artefakte uuesti, hoiab uue SQL/raamistiku tõendi eraldi ning
+lubab commit/push’i alles ühe kaitstud rakendamise sõltumatu järelkontrolli
+järel. Tundmatu seis peatab. Tegelik uus deployment ja Garaaz kasutuskatse
+jäävad uue raporti ja matching Ready / Production tõendada.
+
+Praegune seis/käsk: docs/continuity/CURRENT_STATE.json ja HOSTED_PORTAL.md.
+Täpne jätkamise arhitektuur:
+docs/architecture/media-profile-reliability-recovery-20261209.md.

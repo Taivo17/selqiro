@@ -1,66 +1,82 @@
-# Selqiro — V1 sulgemine ja V2 säilitamine
+# Selqiro — peatunud meedia ja profiili paranduse jätkamine
 
-## Kinnitatud alus
+## Tegelik seis
 
-`d80f92e7c698dc13eca9a5d7afe7e1577e2fbfa0`, puu
-`d6d4b82db515e26e4ff999f05fc02ce06ee02823`, 3258 lähtefaili.
-08.12.2026 kell 23.48.58 Tallinn: puhas main, 162 testi, build, handoff,
-commit/push kinnitatud. Sama versiooni Ready / Production kuvatõmmis ja
-kasutaja eduka tööpakkumise lisamise kinnitus on vastu võetud.
+V1 sulgemise `88f551859c8fc9d10247c48c0d520478202e2ec5` ja sama commit’i
+Ready / Production on vastu võetud. Kasutaja kinnitas sisselogimise,
+profiili-/taustapildi vahetuse ning sõnumifoto saatmise ja vastuvõtmise.
 
-09.12.2026 kasutaja otsus lõpetab V1 toe ning vana testisisu säilitamise
-nõude. Uus pakett sulgeb vana ligipääsu. V2 jaoks vajalik konto-, Auth-,
-identiteedi- ja salvestusvundament jääb kasutusse.
+Järgmine meedia ja avaliku profiili paranduse jooks peatus 09.12.2026
+kell 14.17 Tallinn andmebaasi eelkontrollis. Macis paigaldati 46 faili,
+161 testi, handoff ja build läbisid. HEAD jäi `88f5518`, index jäi muutmata
+ning stage/commit/push’i ei toimunud. SQL-i rakendamisi oli 0. Täielik HTTP
+400 vastus ei andnud usaldatud andmebaasikviitungit; vea teksti ega SQLSTATE’i
+raportis ei ole. Täpne vastuvõtt:
+`docs/continuity/media-profile-stopped-accepted-20261209.json`.
+
+Vana paketi kaitse ootas ühe muutmata meedia abifunktsiooni aegunud
+määratlust. Hilisem vastu võetud parandus oli seda funktsiooni juba
+täiendanud. See lepinguviga on lähtekoodi ja eraldatud PostgreSQL-i
+katsega kinnitatud; just selle vea esinemist live-eelkontrollis ei saa
+raportist kinnitada. Jätkupakett kontrollib tegelikku kataloogi uuesti
+ning aktsepteerib ainult täpset üle vaadatud hilisemat määratlust.
 
 ## Üks uus käsk
 
-Paki `selqiro-v1-sulgemine-20261209.zip` Downloads-kausta. Veendu,
-et samanimelises kaustas on `uuenda.py`. Käivita Terminalis:
+Säilita eelmine pakett, tema raport ja päevik. Paki uus
+`selqiro-v2-piltide-ja-profiili-jatk-20261209.zip` Downloads-kausta.
+Samanimelises uues kaustas peab olema `jatka.py`. Käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-v1-sulgemine-20261209/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-v2-piltide-ja-profiili-jatk-20261209/jatka.py" --publish
 ```
 
-Uuendaja kontrollib paketi räsi, tegelikku main-haru, HEAD-i, kogu tööpuud,
-indexit, sõltuvusi ning kinnitatud remote'i. Olemasoleva Supabase projekti
-värske kataloogikontroll peab tõendama sobiva eelseisu ja V2 õiguste
-säilimise. Seejärel rakendatakse täpsed lähtefailid ning tehakse sihitud
-testid, handoff-kontroll ja värske build.
+Jätk kontrollib algse paketi, peatunud jooksu, main-haru, täpse `88f5518`
+HEAD-i, poolelioleva tööpuu ja indexi, olemasolevate sõltuvuste ning
+kinnitatud remote’i vastavust. Varasem rakenduse/build’i tõend jääb
+seotuks oma algsete sisenditega; selle kasutamine vajab samade sisendite
+ja ehitusartefaktide värsket kontrolli. Vana päevikut ei kirjutata ümber.
+Jätkupakett lisab oma päeviku ning parandatud SQL-i kontrolli tõendi.
 
-Andmebaasi sulgemine on üks kaitstud tehing: vanad brauseri otseõigused
-piiratakse, vana sõnumipiltide kausta avalikkus lõpetatakse ning senised
-V2 serverirollid ja funktsioonid kontrollitakse üle. Kontode, kuulutuste,
-sõnumite või pildifailide masskustutamist ei tehta. Pärast tehingut nõuab
-uuendaja sõltumatut järelkontrolli; alles seejärel teeb ta commit/push'i.
+SQL-parandus asendab endiselt ainult
+`get_public_profile_marketplace_v2(text,uuid,integer,integer)` keha.
+Praegune hallatud avatar leitakse ühe korra ning lubatud kirjete lehekülg
+valitakse enne kaartide koostamist. Meedia abifunktsiooni ennast, õigusi,
+andmeridu ega Storage’it ei muudeta. Iga ootamatu määratlus või õigus peatab
+jätkamise; vana või tundmatut abifunktsiooni ei lisata lubatud erandiks.
 
-SQL-i saatmise kavatsus salvestatakse enne saatmist kestvasse päevikusse.
-Kadunud vastus ei anna luba SQL-i uuesti pimesi käivitada. STOP korral
-säilita sama jooksu raport ja päevik ning saada raport. Uuendaja võimaldab
-kontrollitud jätkamist sama päeviku alusel; ära käivita käsitsi apply.sql-i.
+Enne ühte SQL-i saatmist salvestatakse kavatsus kestvasse jätkamispäevikusse.
+Rakendamise järel nõutakse sõltumatut kontrollpäringut. Kadunud või
+ebaselge vastus lubab tulemuse kontrolli, mitte sama kirjutuse pimedat
+kordamist. Alles kontrollitud tulemuse järel tehakse commit/push
+pealkirjaga `Bound media operations and repair public profile listings`.
 
-Uusi sõltuvusi, teenuseprojekte, konto sulgemist, e-posti seadistust ega
-DNS-i muudatusi see pakett ei tee. Olemasolevaid teenusetokeneid ei lisata
-raportisse.
+STOP korral säilita mõlema jooksu failid ja saada uue jooksu raport.
+Ära muuda päevikuid ega käivita käsitsi `apply.sql`-i või vana uuendajat.
+Sõltuvusi, Auth/SMTP seadistust ja DNS-i selles jätkus ei muudeta.
 
-Saada lõpus `SAADA SEE FAIL` real nimetatud JSON ja sama uue commit'i
-Ready / Production kuvatõmmis. Vana töökuulutuse uuendaja on lõpetatud;
-seda ei korrata.
+Saada lõpus `SAADA SEE FAIL` real nimetatud täpne uus JSON ja sama uue
+commit’i Ready / Production kuvatõmmis. Lokaalne ettevalmistus, vana
+edukas build ja uus SQL-i eelkontroll ei ole eraldi võttes uue deployment’i
+tõend.
 
 ## Kasutuskatse pärast uut versiooni
 
-1. Ava vana `/sell` ja `/messages` aadress. Mõlemad peavad viima V2-sse.
-   Vana `/admin` peab andma 404, mitte vana haldusvaate.
-2. Logi sisse ning kontrolli, et tagasitee avaneb V2-s.
-3. Vaheta ühe oma profiili pilti ja taustapilti. Kontrolli tulemust ka
-   profiilile uuesti sisenedes.
-4. Saada kahe oma testkonto vahel uus pildiga sõnum. Kontrolli pilti ka
-   saaja poolel. Kasuta selleks uut pilti, mitte vana V1 avalikku URL-i.
-5. Ava uue kuulutuse vorm ja kontrolli asukohavalikut. Jagatud asukoha-API
-   jääb V2 kasutusse.
+1. Ava Garaaz avalik profiil. Kuulutuste osa peab laadima päris kuulutused;
+   veateadet ei tohi asendada eksliku nulltulemusega. Ava üks kaart.
+2. Kontrolli sama osa ka Milline Vedu ja Taivo Garaaz profiilis ning
+   „Vaata kõiki” vaadet. Profiili praegune avatar peab olema kaartidel sama.
+3. Vaheta ühe oma profiili pilti ja taustapilti ning ava profiil uuesti.
+4. Saada kahe oma testkonto vahel foto ning ava see saaja poolel.
+5. Vaheta aktiivset profiili. Hiline eelmise profiili vastus ei tohi ilmuda
+   uue profiili meediaks ega lubada selle nimel saatmist.
 
-Vana avaliku pildi varem vahemällu salvestatud või allalaaditud koopia
-kohest kadumist see tehing ei tõenda. Uute V2 sõnumipiltide salvestus on
-jätkuvalt privaatne ning lugemine toimub senise kontrollitud tee kaudu.
+Kohalikud veasüstimise katsed kontrollivad eraldi tähtaja lõppemist,
+kindlat keeldumist ja ebaselge kirjutuse taastamist. Tavakasutuse katse ei
+tõenda kõigi seadmete, võrguolukordade ega kogu portaali veatust.
 
-Täpne ulatus ja tõendipiir:
-`docs/architecture/legacy-v1-retirement-20261209.md`.
+Valikuline tutvustus, piltidega teated ja Uudised jäävad järgmise etapi
+ettepanekuks. Esmalt lõpetatakse käesoleva töökindluse paranduse vastuvõtt.
+
+Täpne jätkamise ulatus:
+`docs/architecture/media-profile-reliability-recovery-20261209.md`.

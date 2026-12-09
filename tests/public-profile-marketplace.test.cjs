@@ -14,13 +14,14 @@ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve
 function card(index=0,kind=index%3===0?'horse_offer':'listing',slug='garage'){
  const horse=kind==='horse_offer';return{content_type:kind,content_id:horse?`a1000000-0000-4000-8000-${String(index+1).padStart(12,'0')}`:String(100+index),offer_type:horse?'wanted':null,
   title:(horse?'Horse wanted ':'Ordinary ')+index,description_preview:'Seller text '+index,price:horse?{kind:'budget',amount:'7500.00',currency:'EUR',period:null}:{version:1,kind:'fixed',amount:'25.5',currency:'USD',legacy_text:null,legacy_amount:null},
+  terms:horse?null:{version:1,transaction_kind:'sale',rental_period:null},
   category:horse?'horses':'vehicles',subcategory:horse?'wanted':null,detail_category:null,condition:horse?null:'used',country:horse?'EE':'Estonia',city:'Paide',
   image_url:horse?`/api/v2/horse-media/${A}/0`:null,seller_name:'Garage',seller_slug:slug,seller_avatar_url:null,seller_type:'private',created_at:new Date(Date.UTC(2026,10,9,12,0,0)-index*1000).toISOString()};
 }
 const records=n=>Array.from({length:n},(_,i)=>card(i));
 function page(rows,req=request,{available=true,total=rows.length}={}){
  const items=rows.slice(req.offset,req.offset+req.limit),more=total>req.offset+req.limit,capped=more&&req.offset+req.limit>100000;
- return{schema_version:1,content_scope:'public_profile_marketplace',seller_slug:req.sellerSlug,profile_available:available,store_category_id:req.storeCategoryId,sort:'newest',items,
+ return{schema_version:3,content_scope:'public_profile_marketplace',seller_slug:req.sellerSlug,profile_available:available,store_category_id:req.storeCategoryId,sort:'newest',items,
   total_count:String(total),result_limit:req.limit,result_offset:req.offset,has_more:more,next_offset:more&&!capped?req.offset+req.limit:null,window_limit_reached:capped};
 }
 function runtime({language='et',rows=records(60),rpc,categoryRows=[{id:C,name:'Cars',parent_id:null,sort_order:0}],overrides={}}={}){
@@ -31,13 +32,15 @@ function runtime({language='et',rows=records(60),rpc,categoryRows=[{id:C,name:'C
  dom.window.scrollTo=()=>{};
  dom.window.document.addEventListener('click',event=>event.preventDefault());
  const calls=[],routes=[],restores=[],cache=new Map(),router={push:url=>routes.push(['push',url]),back:()=>routes.push(['back'])};
- // Direct V1 parser cases above still use page(). Only the current API's transport serves V2.
- const transportReply=reply=>({...reply,data:reply.data?{...reply.data,schema_version:2}:reply.data});
- const client={rpc(name,args){assert.equal(name,'get_public_profile_marketplace_v2');return{abortSignal(signal){
+ // Direct parser cases and API replies share the current schema-3 public wire contract.
+ const client={auth:{
+  async getSession(){return{data:{session:null},error:null}},
+  onAuthStateChange(){return{data:{subscription:{unsubscribe(){}}}}},
+ },rpc(name,args){assert.equal(name,'get_public_profile_marketplace_v2');return{abortSignal(signal){
   const req={sellerSlug:args.p_seller_slug,storeCategoryId:args.p_store_category_id,offset:args.p_result_offset,limit:args.p_result_limit};calls.push({name,args,signal});
-  if(rpc)return Promise.resolve(rpc(req,signal,calls.length)).then(transportReply);
+  if(rpc)return Promise.resolve(rpc(req,signal,calls.length));
   const scoped=(req.storeCategoryId===null?rows:rows.filter(row=>row.content_type==='listing')).map(row=>({...row,seller_slug:req.sellerSlug}));
-  return Promise.resolve(transportReply({data:page(scoped,req),error:null}));
+  return Promise.resolve({data:page(scoped,req),error:null});
  }}}};
  const translate=(catalog,key,params={})=>Object.entries(params).reduce((result,[name,value])=>result.replaceAll(`{${name}}`,String(value)),catalog[language]?.[key]??catalog.en?.[key]??key);
  const Link=React.forwardRef(function MockLink({prefetch:unused,...props},ref){return React.createElement('a',{...props,ref})});
@@ -49,6 +52,7 @@ function runtime({language='et',rows=records(60),rpc,categoryRows=[{id:C,name:'C
   if(rel==='src/features/public-profile/model/usePublicProfileStoreCategories.ts')return{usePublicProfileStoreCategories:()=>({categories:categoryRows,loading:false,error:null})};
   if(rel==='src/features/listing-navigation/model/useListingReturnRestoration.ts')return{useListingReturnRestoration:input=>restores.push(input)};
   if(cache.has(file))return cache.get(file).exports;
+  if(rel.endsWith('.json')){const module={exports:JSON.parse(fs.readFileSync(file,'utf8'))};cache.set(file,module);return module.exports;}
   const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}});
   const module={exports:{}};cache.set(file,module);
   const requireLocal=spec=>{
@@ -71,25 +75,27 @@ function runtime({language='et',rows=records(60),rpc,categoryRows=[{id:C,name:'C
   async close(){await act(()=>reactRoot.unmount());dom.window.close();for(const[name,descriptor]of previous){if(descriptor)Object.defineProperty(global,name,descriptor);else delete global[name]}}
  };
 }
-const parserPath='src/entities/listing/model/publicRead/publicProfileMarketplaceV1.ts';
+const parserPath='src/entities/listing/model/publicRead/publicProfileMarketplaceV2.ts';
 const sectionPath='src/features/public-profile/components/PublicProfileListingsSection.tsx';
 const navPath='src/features/listing-navigation/model/listingReturnContext.ts';
 function wrapper(h){const Section=h.load(sectionPath).default;return function App(){const[expanded,setExpanded]=React.useState(false);return React.createElement(Section,{profile,showAll:expanded,onShowAllChange:setExpanded})}}
 
 test('profile wire retains the server mixed order, canonical IDs and exact price semantics',async()=>{
- const h=runtime();try{const parse=h.load(parserPath).parsePublicProfileMarketplaceV1;const rows=[card(0),{...card(1),content_id:'9007199254740993'},card(2)];
+ const h=runtime();try{const parse=h.load(parserPath).parsePublicProfileMarketplaceV2;const rows=[card(0),{...card(1),content_id:'9007199254740993'},card(2)];
   const parsed=parse(page(rows),request);assert.deepEqual(parsed.items.map(item=>item.id),rows.map(row=>row.content_id));
   assert.deepEqual(parsed.items.map(item=>item.contentType),['horse_offer','listing','listing']);assert.equal(parsed.items[0].horsePrice.kind,'budget');
   assert.equal(parsed.items[1].displayPrice.priceLabel,'25.5 USD');assert.equal(parsed.totalCount,'3');assert.equal(parsed.profileAvailable,true);
  }finally{await h.close()}
 });
 test('profile parser rejects another slug, category, type, pagination, duplicate or private-shaped envelope',async()=>{
- const h=runtime();try{const parse=h.load(parserPath).parsePublicProfileMarketplaceV1,wire=page([card(0),card(1)]);
+ const h=runtime();try{const parse=h.load(parserPath).parsePublicProfileMarketplaceV2,wire=page([card(0),card(1)]);
   for(const change of [v=>{v.seller_slug='other'},v=>{v.items[0].seller_slug='other'},v=>{v.store_category_id=C},v=>{v.content_scope='marketplace'},
-   v=>{v.items[0].content_type='service'},v=>{v.result_offset=24},v=>{v.total_count='9'},v=>{v.items[1]=clone(v.items[0])},v=>{v.owner_token='private'},v=>{v.profile_available=false}]){
+   v=>{v.items[0].content_type='service'},v=>{v.result_offset=24},v=>{v.total_count='9'},v=>{v.items[1]=clone(v.items[0])},v=>{v.owner_token='private'},v=>{v.profile_available=false},
+   v=>{v.schema_version=2},v=>{delete v.items[1].terms},v=>{v.items[0].terms=clone(v.items[1].terms)}]){
    const changed=clone(wire);change(changed);assert.throws(()=>parse(changed,request));
   }
-  assert.throws(()=>parse({...wire,store_category_id:C},{...request,storeCategoryId:C}));
+  assert.throws(()=>parse({...wire,store_category_id:H},{...request,storeCategoryId:C}));
+  assert.deepEqual(parse({...wire,store_category_id:C},{...request,storeCategoryId:C}).items.map(item=>item.contentType),['horse_offer','listing']);
   assert.equal(parse(page([],{...request,storeCategoryId:C}),{...request,storeCategoryId:C}).items.length,0);
   assert.equal(parse(page([],request,{available:false}),request).profileAvailable,false);
  }finally{await h.close()}

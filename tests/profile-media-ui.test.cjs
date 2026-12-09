@@ -307,16 +307,19 @@ test('DOM broken avatar becomes initials and partner profile links ignore stale 
 
 test('DOM text draft and native file inputs survive media edits and temporary text-context loading', {skip: !JSDOM}, async () => {
   const h = domRuntime(), media = sessionFixture(); let textWrites = 0, textLoading = false;
-  const {ProfileEditorSession} = load('src/features/profile-editor/model/profileEditorSession.ts');
+  const {ProfileLocationSession} = load('src/features/profile-editor-v2/model/profileLocationSession.ts');
   const textActor = {userId: U, identityId: I}, textContext = {...textActor, accessToken: 'synthetic.profile.token', signal: new AbortController().signal};
-  const textSnapshot = {...textActor, user_id: U, identity_id: I, identity_type: 'private', revision: R, slug: 'minu-profiil',
+  const textProfile = {user_id: U, identity_id: I, identity_type: 'private', revision: R, slug: 'minu-profiil',
     display_name: 'Minu profiil', bio: '', website_url: '', country: 'Eesti', city: 'Tallinn', address_text: '', location_visibility: 'city'};
-  const text = new ProfileEditorSession({actor: textActor, initial: textSnapshot, context: () => textContext,
+  const textSnapshot = {profile: textProfile, location: null, address_point: null};
+  const text = new ProfileLocationSession({actor: textActor, initial: textSnapshot, context: () => textContext,
     confirmed() {}, client: {async read() {return textSnapshot;}, async save() {textWrites++; return textSnapshot;}}});
   const pageLoad = loader({'src/shared/i18n/V2LanguageProvider.tsx': language('et'),
-    'src/features/profile-editor/model/useProfileEditor.ts': {useProfileEditor() {
+    'src/shared/supabase/browserClient.ts': {supabaseBrowserClient: {rpc() {throw new Error('unexpected live client');}}},
+    'src/features/profile-editor-v2/model/useProfileEditorV2.ts': {useProfileEditorV2() {
       const view = React.useSyncExternalStore(text.subscribe, text.getSnapshot, text.getSnapshot);
-      return {context: {anonymous: false}, view: textLoading ? null : view, session: text, ready: !textLoading, error: null, refresh() {}};
+      return {context: {anonymous: false}, view: textLoading ? null : view, session: text, ready: !textLoading, error: null, refresh() {},
+        actorKey: `${U}:${I}`, suggest() {throw new Error('unexpected location lookup');}};
     }},
     'src/features/profile-media/model/useProfileMediaEditor.ts': {useProfileMediaEditor() {
       const view = React.useSyncExternalStore(media.session.subscribe, media.session.getSnapshot, media.session.getSnapshot);
