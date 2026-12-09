@@ -1,3 +1,39 @@
+## 09.12.2026 — asukohaotsingu paigaldus ja avalik kasutustee vastu võetud
+
+Maci lõpuraport kinnitab commit'i `46a5e53a4d56ce2026c765319263c3a54200f593`,
+ühe SQL-rakenduse, sõltumatu kataloogi järelkontrolli ning commit/push'i.
+150 muutumatu rakenduse testi ja 73 build-faili tõend kontrolliti uuesti
+sisendite vastu; kuus SQL-jätkukontrolli ning handoff läbisid värskelt.
+Sama commit on kasutaja 21:46:28 Ready / Production kuvatõmmisel ja
+selle vestluse GitHubi main-lugemises.
+
+Avalikus välja logitud brauseris kontrolliti Türi kohavalikut, kuulutuste
+kaugusjärjestust, keskpunkti säilimist Kuulutused/Teenused/Töö vahel,
+kuulutuse 221 detaililt tagasitulekut, Soome valimisel keskpunkti eemaldamist,
+Valga/Eesti konteksti ning riigivaate lisalehte. 30 tulemusele lisandus kolm:
+33 unikaalset pakkumislinki; esimese 30 järjekord säilis. Kaugtöö tühi vaade
+selgitas kauguse puudumist ja kasutas uudsuse järjestust.
+
+Tõend ja täpsed piirid on
+`docs/continuity/discovery-location-accepted-20261209.json`.
+Varasema raporti READY_NOT_CHECKED / NOT_CHECKED väärtusi ei kirjutata ümber;
+uus vastuvõtt lisab eraldi hilisemad tõendid. Valga katse ei sisaldanud sobivat
+Läti võrdluspakkumist. Telefoni uus hobuse avaldamine, profiili/mustandi mõju,
+autenditud blokeeringud ja koormustaluvus ei ole selle brauserikatsega tõendatud.
+
+Järgmine kasutustest: telefonis uus selgelt valitud Paide asukohaga
+testhobusekuulutus → leidmine Türi lähedusotsingus → profiili asukoha säilimine
+pärast otsinguriigi vahetust. Vana paigalduskäsku ei korrata. Arenduse
+dokumentatsiooni vastuvõtt on eraldi work/asukohaotsing-vastuvott-20261209
+harus; main-haru ja kasutaja Maci ei uuendata selle dokumentatsioonisammuga.
+
+Eelnev CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad
+history/before-discovery-location-acceptance-20261209/ all. Allpool olevad
+kehtivaks nimetatud vanad käsud on ajaloolised; praegune juhis on
+CURRENT_STATE.json ja HOSTED_PORTAL.md.
+
+---
+
 ## 09.12.2026 — parandatud käivitus pärast LOCAL_ERROR teadet
 
 Kell 21:26 saadetud kuvatõmmisel peatus WARN-jätk kohe `LOCAL_ERROR`
