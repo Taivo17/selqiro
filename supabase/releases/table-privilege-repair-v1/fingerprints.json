@@ -1,0 +1,46 @@
+{
+  "format": "selqiro-table-privilege-repair-build-v1",
+  "base_fingerprint": "d0925221282770cb8f8452d9f7adf1aae1789afbc30986b8ca89072a14af4340",
+  "source_hashes": {
+    "contract.json": "67d3ffc3ade1ac53d478369b17a5115d40a32250a08f2c5bfafa58eb2fa00c26",
+    "guards.sql": "9fd277e381ff02f3c7f78e6af23a28a04fd492b5a3321d3a5a535e20ce8e78e1",
+    "repair.sql": "0b4469820861d3660dacc8709da5624f0ddd6772d30c5e29e4eaa69ca66907c2",
+    "catalog-query.sql": "0d4bc922572820a51c075cd11511f01b5dcd78152fcd347c1bf81be82b039eef",
+    "fingerprints-query.sql": "16d6e7da86b29f6d6c8008e8217af7f1783dc4eb8fa9e6be449b9cd6a44dc746",
+    "sql_contract.py.in": "e84bd48ab477dc6f6ec914253609749adbc3ac37f663aad4110be8f86e752393",
+    "build_release.py": "251b9750c9a25344e20da56860bf2301fd2d5bc26fbfd02d7dc9066e8826ad82"
+  },
+  "removed_acl_tuples": {
+    "tables": 20,
+    "postgres_defaults": 8
+  },
+  "guard_sqlstate": {
+    "table_privilege_repair_after_missing": "P0001",
+    "table_privilege_repair_apply_busy": "55P03",
+    "table_privilege_repair_apply_requires_before": "P0001",
+    "table_privilege_repair_browser_authority_unrecognized": "P0001",
+    "table_privilege_repair_browser_membership_unrecognized": "P0001",
+    "table_privilege_repair_catalog_changed_before_apply": "P0001",
+    "table_privilege_repair_column_acl_changed": "P0001",
+    "table_privilege_repair_context_unrecognized": "P0001",
+    "table_privilege_repair_default_record_missing": "P0001",
+    "table_privilege_repair_effective_column_privilege_changed": "P0001",
+    "table_privilege_repair_effective_table_privilege_changed": "P0001",
+    "table_privilege_repair_expected_metadata_change_missing": "P0001",
+    "table_privilege_repair_global_table_defaults_changed": "P0001",
+    "table_privilege_repair_grantee_missing": "P0001",
+    "table_privilege_repair_mixed_state": "P0001",
+    "table_privilege_repair_policy_changed": "P0001",
+    "table_privilege_repair_postgres_defaults_unrecognized": "P0001",
+    "table_privilege_repair_provider_defaults_changed": "P0001",
+    "table_privilege_repair_required_role_missing": "P0001",
+    "table_privilege_repair_schema_acl_changed": "P0001",
+    "table_privilege_repair_schema_authority_changed": "P0001",
+    "table_privilege_repair_schema_effective_authority_changed": "P0001",
+    "table_privilege_repair_state_missing": "P0001",
+    "table_privilege_repair_table_acl_unrecognized": "P0001",
+    "table_privilege_repair_table_authority_changed": "P0001",
+    "table_privilege_repair_unbound_nonce": "P0001",
+    "table_privilege_repair_unrelated_metadata_changed": "P0001"
+  }
+}

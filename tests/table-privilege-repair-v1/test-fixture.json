@@ -1,0 +1,603 @@
+[
+  {
+    "name": "listing_images",
+    "columns": [
+      {
+        "position": 1,
+        "name": "id",
+        "type": "uuid"
+      },
+      {
+        "position": 2,
+        "name": "listing_id",
+        "type": "bigint"
+      },
+      {
+        "position": 3,
+        "name": "user_id",
+        "type": "uuid"
+      },
+      {
+        "position": 4,
+        "name": "original_url",
+        "type": "text"
+      },
+      {
+        "position": 5,
+        "name": "medium_url",
+        "type": "text"
+      },
+      {
+        "position": 6,
+        "name": "thumb_url",
+        "type": "text"
+      },
+      {
+        "position": 7,
+        "name": "sort_order",
+        "type": "integer"
+      },
+      {
+        "position": 8,
+        "name": "is_primary",
+        "type": "boolean"
+      },
+      {
+        "position": 9,
+        "name": "created_at",
+        "type": "timestamp with time zone"
+      }
+    ],
+    "policies": [
+      {
+        "name": "Users can delete their own images",
+        "using": "(auth.uid() = user_id)",
+        "check": null,
+        "roles": [
+          "PUBLIC"
+        ],
+        "command": "d",
+        "permissive": true
+      },
+      {
+        "name": "Users can insert their own images",
+        "using": null,
+        "check": "(auth.uid() = user_id)",
+        "roles": [
+          "PUBLIC"
+        ],
+        "command": "a",
+        "permissive": true
+      },
+      {
+        "name": "Users can view all images",
+        "using": "true",
+        "check": null,
+        "roles": [
+          "PUBLIC"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "final_writer_images",
+        "using": "(EXISTS ( SELECT 1\n   FROM listings l\n  WHERE ((l.id = listing_images.listing_id) AND current_user_has_identity_access(l.identity_id))))",
+        "check": "(EXISTS ( SELECT 1\n   FROM listings l\n  WHERE ((l.id = listing_images.listing_id) AND current_user_has_identity_access(l.identity_id))))",
+        "roles": [
+          "selqiro_listing_final_writer_v1"
+        ],
+        "command": "*",
+        "permissive": true
+      }
+    ]
+  },
+  {
+    "name": "listings",
+    "columns": [
+      {
+        "position": 1,
+        "name": "id",
+        "type": "bigint"
+      },
+      {
+        "position": 2,
+        "name": "created_at",
+        "type": "timestamp with time zone"
+      },
+      {
+        "position": 3,
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "position": 4,
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "position": 5,
+        "name": "price",
+        "type": "text"
+      },
+      {
+        "position": 6,
+        "name": "image",
+        "type": "text"
+      },
+      {
+        "position": 7,
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "position": 8,
+        "name": "category",
+        "type": "text"
+      },
+      {
+        "position": 9,
+        "name": "condition",
+        "type": "text"
+      },
+      {
+        "position": 10,
+        "name": "country",
+        "type": "text"
+      },
+      {
+        "position": 11,
+        "name": "city",
+        "type": "text"
+      },
+      {
+        "position": 12,
+        "name": "location",
+        "type": "text"
+      },
+      {
+        "position": 13,
+        "name": "user_id",
+        "type": "uuid"
+      },
+      {
+        "position": 14,
+        "name": "ai_title",
+        "type": "text"
+      },
+      {
+        "position": 15,
+        "name": "ai_description",
+        "type": "text"
+      },
+      {
+        "position": 16,
+        "name": "ai_category",
+        "type": "text"
+      },
+      {
+        "position": 17,
+        "name": "ai_detected_brand",
+        "type": "text"
+      },
+      {
+        "position": 18,
+        "name": "ai_detected_type",
+        "type": "text"
+      },
+      {
+        "position": 19,
+        "name": "ai_confidence",
+        "type": "double precision"
+      },
+      {
+        "position": 20,
+        "name": "ai_raw",
+        "type": "jsonb"
+      },
+      {
+        "position": 21,
+        "name": "manufacturer",
+        "type": "text"
+      },
+      {
+        "position": 22,
+        "name": "part_number",
+        "type": "text"
+      },
+      {
+        "position": 23,
+        "name": "oem_number",
+        "type": "text"
+      },
+      {
+        "position": 24,
+        "name": "vehicle_brand",
+        "type": "text"
+      },
+      {
+        "position": 25,
+        "name": "vehicle_model",
+        "type": "text"
+      },
+      {
+        "position": 26,
+        "name": "vehicle_year",
+        "type": "text"
+      },
+      {
+        "position": 27,
+        "name": "engine",
+        "type": "text"
+      },
+      {
+        "position": 28,
+        "name": "compatibility",
+        "type": "jsonb"
+      },
+      {
+        "position": 29,
+        "name": "is_featured",
+        "type": "boolean"
+      },
+      {
+        "position": 30,
+        "name": "featured_until",
+        "type": "timestamp with time zone"
+      },
+      {
+        "position": 31,
+        "name": "ai_enriched",
+        "type": "boolean"
+      },
+      {
+        "position": 32,
+        "name": "ai_level",
+        "type": "text"
+      },
+      {
+        "position": 33,
+        "name": "item_type",
+        "type": "text"
+      },
+      {
+        "position": 34,
+        "name": "subcategory",
+        "type": "text"
+      },
+      {
+        "position": 35,
+        "name": "details",
+        "type": "jsonb"
+      },
+      {
+        "position": 36,
+        "name": "ai_status",
+        "type": "text"
+      },
+      {
+        "position": 37,
+        "name": "ai_review_required",
+        "type": "boolean"
+      },
+      {
+        "position": 38,
+        "name": "ai_reviewed_by_user",
+        "type": "boolean"
+      },
+      {
+        "position": 39,
+        "name": "search_text",
+        "type": "text"
+      },
+      {
+        "position": 40,
+        "name": "active_until",
+        "type": "timestamp with time zone"
+      },
+      {
+        "position": 41,
+        "name": "is_boosted",
+        "type": "boolean"
+      },
+      {
+        "position": 42,
+        "name": "boost_until",
+        "type": "timestamp without time zone"
+      },
+      {
+        "position": 43,
+        "name": "seo_title",
+        "type": "text"
+      },
+      {
+        "position": 44,
+        "name": "seo_description",
+        "type": "text"
+      },
+      {
+        "position": 45,
+        "name": "description_en",
+        "type": "text"
+      },
+      {
+        "position": 46,
+        "name": "ai_detected_object",
+        "type": "text"
+      },
+      {
+        "position": 47,
+        "name": "ai_suggested_category",
+        "type": "text"
+      },
+      {
+        "position": 48,
+        "name": "ai_suggested_subcategory",
+        "type": "text"
+      },
+      {
+        "position": 49,
+        "name": "ai_suggested_title",
+        "type": "text"
+      },
+      {
+        "position": 50,
+        "name": "ai_suggested_brand",
+        "type": "text"
+      },
+      {
+        "position": 51,
+        "name": "ai_suggested_model",
+        "type": "text"
+      },
+      {
+        "position": 52,
+        "name": "ai_suggestion_json",
+        "type": "jsonb"
+      },
+      {
+        "position": 53,
+        "name": "price_amount",
+        "type": "numeric"
+      },
+      {
+        "position": 54,
+        "name": "search_vector",
+        "type": "tsvector"
+      },
+      {
+        "position": 55,
+        "name": "listing_lat",
+        "type": "double precision"
+      },
+      {
+        "position": 56,
+        "name": "listing_lng",
+        "type": "double precision"
+      },
+      {
+        "position": 57,
+        "name": "listing_language",
+        "type": "text"
+      },
+      {
+        "position": 58,
+        "name": "identity_id",
+        "type": "uuid"
+      },
+      {
+        "position": 59,
+        "name": "created_by_user_id",
+        "type": "uuid"
+      },
+      {
+        "position": 60,
+        "name": "updated_by_user_id",
+        "type": "uuid"
+      },
+      {
+        "position": 61,
+        "name": "price_kind",
+        "type": "text"
+      },
+      {
+        "position": 62,
+        "name": "currency",
+        "type": "text"
+      },
+      {
+        "position": 63,
+        "name": "price_revision",
+        "type": "bigint"
+      }
+    ],
+    "policies": [
+      {
+        "name": "Public can view listings",
+        "using": "true",
+        "check": null,
+        "roles": [
+          "PUBLIC"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "Users can delete own listings",
+        "using": "(auth.uid() = user_id)",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "command": "d",
+        "permissive": true
+      },
+      {
+        "name": "Users can insert own listings",
+        "using": null,
+        "check": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "command": "a",
+        "permissive": true
+      },
+      {
+        "name": "Users can update own listings",
+        "using": "(auth.uid() = user_id)",
+        "check": "(auth.uid() = user_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "command": "w",
+        "permissive": true
+      },
+      {
+        "name": "contact_writer_lock",
+        "using": "true",
+        "check": "false",
+        "roles": [
+          "selqiro_listing_contact_writer_v1"
+        ],
+        "command": "w",
+        "permissive": true
+      },
+      {
+        "name": "contact_writer_read",
+        "using": "true",
+        "check": null,
+        "roles": [
+          "selqiro_listing_contact_writer_v1"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "final_writer_listings",
+        "using": "current_user_has_identity_access(identity_id)",
+        "check": "current_user_has_identity_access(identity_id)",
+        "roles": [
+          "selqiro_listing_final_writer_v1"
+        ],
+        "command": "*",
+        "permissive": true
+      },
+      {
+        "name": "hosted_price_writer_select",
+        "using": "((identity_id IS NOT NULL) AND current_user_has_identity_access(identity_id))",
+        "check": null,
+        "roles": [
+          "selqiro_listing_price_writer_v1"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "listing_price_writer_v1_update",
+        "using": "((identity_id IS NOT NULL) AND current_user_has_identity_access(identity_id))",
+        "check": "((identity_id IS NOT NULL) AND current_user_has_identity_access(identity_id))",
+        "roles": [
+          "selqiro_listing_price_writer_v1"
+        ],
+        "command": "w",
+        "permissive": true
+      }
+    ]
+  },
+  {
+    "name": "user_blocks",
+    "columns": [
+      {
+        "position": 1,
+        "name": "id",
+        "type": "bigint"
+      },
+      {
+        "position": 2,
+        "name": "blocker_id",
+        "type": "uuid"
+      },
+      {
+        "position": 3,
+        "name": "blocked_id",
+        "type": "uuid"
+      },
+      {
+        "position": 4,
+        "name": "created_at",
+        "type": "timestamp with time zone"
+      }
+    ],
+    "policies": [
+      {
+        "name": "Users can create own blocks",
+        "using": null,
+        "check": "(blocker_id = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "command": "a",
+        "permissive": true
+      },
+      {
+        "name": "Users can delete own blocks",
+        "using": "(blocker_id = auth.uid())",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "command": "d",
+        "permissive": true
+      },
+      {
+        "name": "Users can view own blocks",
+        "using": "((blocker_id = auth.uid()) OR (blocked_id = auth.uid()))",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "block_removal_own_delete_v1",
+        "using": "(blocker_id = provider_controls_private.current_block_actor_v1())",
+        "check": null,
+        "roles": [
+          "selqiro_block_removal_writer_v1"
+        ],
+        "command": "d",
+        "permissive": true
+      },
+      {
+        "name": "block_removal_own_read_v1",
+        "using": "(blocker_id = provider_controls_private.current_block_actor_v1())",
+        "check": null,
+        "roles": [
+          "selqiro_block_removal_writer_v1"
+        ],
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "name": "contact_writer_lock",
+        "using": "true",
+        "check": "false",
+        "roles": [
+          "selqiro_listing_contact_writer_v1"
+        ],
+        "command": "w",
+        "permissive": true
+      },
+      {
+        "name": "contact_writer_read",
+        "using": "true",
+        "check": null,
+        "roles": [
+          "selqiro_listing_contact_writer_v1"
+        ],
+        "command": "r",
+        "permissive": true
+      }
+    ]
+  }
+]

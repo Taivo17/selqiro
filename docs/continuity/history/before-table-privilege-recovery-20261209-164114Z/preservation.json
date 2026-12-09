@@ -1,0 +1,23 @@
+{
+  "format": "selqiro-table-privilege-recovery-history-v1",
+  "note": "Exact prior installed continuity files, retained before this docs-only recovery delta.",
+  "preserved": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 12488,
+      "copy": "docs/continuity/history/before-table-privilege-recovery-20261209-164114Z/99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "ed69b841cb3987b287a2d6b3946c3187937c75253522d6bceef991e085cbeb53"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 12457,
+      "copy": "docs/continuity/history/before-table-privilege-recovery-20261209-164114Z/CURRENT_STATE.json",
+      "sha256": "30009af7c6f884b9d78b05c602bfa55fe0d2c9bce6870cc07df0a14df3569537"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 3002,
+      "copy": "docs/continuity/history/before-table-privilege-recovery-20261209-164114Z/HOSTED_PORTAL.md",
+      "sha256": "f66dfe5f219bc2af1aa14a1a2bcb0a85049ff6e70044891b89f21c98274fb77c"
+    }
+  },
+  "previous_manifest_sha256": "a072f7338c1ca71bf428ad3415cf221247e732bf81c9391b88196ed017d7db3e",
+  "previous_stop_report_sha256": "93a473f2c1858df1480949a6068d7cfe19dcb679a46cafeae8fed606542b6ebe"
+}

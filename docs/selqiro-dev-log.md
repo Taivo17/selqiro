@@ -1,3 +1,52 @@
+<!-- SELQIRO_TABLE_PRIVILEGE_RECOVERY_20261209 -->
+## 09.12.2026 — peatunud õigusteparandus ja säilitav jätk
+
+Kell 18.41 Tallinn tagastatud raport kinnitab 31 paigaldatud faili ning
+26 testi Node-ümbrises, handoff’i ja build’i õnnestumist. Esimene SQL-i
+eelkontroll peatus HTTP 400 / P0001 veaga
+`table_privilege_repair_context_unrecognized`. Rakendamisi 0, commit/push
+puuduvad. Allikas ja index olid kontrollitud enne päringut; pärast selle
+ebaõnnestumist värsket kontrolli ei tehtud.
+
+Uus `selqiro-oiguste-jatk-20261209/jatka.py --publish` taastab varasema
+eduka API päringu keha `{query}`. SQL-i `BEGIN READ ONLY` ning täpne
+postgres/andmebaasi/PG17 kontroll jäävad alles. Nurjunud päringu konkreetne
+roll ei ole raportis; kaitset ei asendata oletusega ega leevendata.
+
+Algne pakett, päevik, testid ja build säilivad. Jätk kasutab eraldi päevikut
+ning nõuab enne tõendi taaskasutamist kõigi sisendite/artefaktide värsket
+vastavuskontrolli. Rakendus, SQL ja testifailid jäävad bait-baidilt samaks;
+uuendatud handoff saab eraldi kontrolli. Kui rakendamine on vajalik,
+salvestatakse kavatsus enne ühte saatmist; sõltumatu järelkontroll on enne
+commit/push’i kohustuslik.
+
+Praegune seis ja ainus käsk: `docs/continuity/CURRENT_STATE.json` ning
+`docs/continuity/HOSTED_PORTAL.md`. Täpne tõend ja piirid:
+`docs/architecture/table-privilege-recovery-20261209.md`.
+Vana `uuenda.py` juhis allpool on ajalugu. Riigisisene lähedusotsing on
+järgmine töö pärast õigusteparanduse tegelikku vastuvõttu.
+
+<!-- SELQIRO_TABLE_PRIVILEGE_PREPARED_20261209 -->
+## 09.12.2026 — daca1d1 vastu võetud; piiratud tabeliõiguste parandus valmis kontrollimiseks
+
+Meedia/profiili jätku `daca1d1c7282481e0cb4ea0e508758500395f776` raport,
+eraldi SQL-järelkontroll, commit/push, sama versiooni Ready / Production ja
+kasutaja kinnitatud Garaaz avalikud kuulutused on vastu võetud. Varasema
+peatunud jooksu kirjeldused allpool on ajalugu, mitte järgmine käivituskäsk.
+Täielik 3320 failiga lähtepuu on seotud selle commit’i GitHubi puuga.
+
+Asukoha algne mahupiiri raport säilib muutmata. Täpsustav raport kinnitas
+puudunud 33. ACL-kirje ja sama alusoleku; uus kaugusotsing pole veel rakendatud.
+Enne selle arendust piirab uus pakett ainult anon/authenticated nelja liigset
+tabeli haldusõigust kolmel tabelil ja postgres-loodud public-tabelite
+vaikeõigustes. Supabase’i sisemise administraatori vaikeõigused säilivad.
+Avaldamise, sõnumite ja blokeerimise DML/veeru-/writer-õigused säilivad.
+
+Uue paranduse tegelik Maci/SQL-i rakendumine ja deployment vajavad uut raportit.
+Praegune seis ja ainus järgmine käsk: `docs/continuity/CURRENT_STATE.json`
+ning `docs/continuity/HOSTED_PORTAL.md`. Täpne ulatus ja kontrolli piirid:
+`docs/architecture/table-privilege-hardening-20261209.md`.
+
 <!-- SELQIRO_HORSE_TIMING_PREPARED_20261208 -->
 ## 08.12.2026 — tavakuulutuse tulemus vastu võetud; hobusekuulutuse ajad
 

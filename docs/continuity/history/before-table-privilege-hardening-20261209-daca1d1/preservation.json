@@ -1,0 +1,21 @@
+{
+  "files": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": {
+      "bytes": 14232,
+      "preserved_as": "docs/continuity/history/before-table-privilege-hardening-20261209-daca1d1/99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "738239935cc337f7206ac5a1c51b6078a337c81a2a53ee27d0e116b7d2a84daf"
+    },
+    "docs/continuity/CURRENT_STATE.json": {
+      "bytes": 14204,
+      "preserved_as": "docs/continuity/history/before-table-privilege-hardening-20261209-daca1d1/CURRENT_STATE.json",
+      "sha256": "03af715187fdc09bcbdb7310d68dc9206f5c7d54567ea3051e3a071ba3195193"
+    },
+    "docs/continuity/HOSTED_PORTAL.md": {
+      "bytes": 4298,
+      "preserved_as": "docs/continuity/history/before-table-privilege-hardening-20261209-daca1d1/HOSTED_PORTAL.md",
+      "sha256": "332c022d6a2eeaf982e83bcd6deda3497b3ac4628ef6d21a54fe05075a3e4ef6"
+    }
+  },
+  "format": "selqiro-history-preservation-v1",
+  "source_commit": "daca1d1c7282481e0cb4ea0e508758500395f776"
+}

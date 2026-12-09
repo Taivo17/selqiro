@@ -27,43 +27,42 @@
     "Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.",
     "V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.",
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.",
-    "09.12.2026 profiili tooteettepanek on arutelu, mitte rakendatud funktsioon: valikuline tutvustus ja piltidega teated, uusim ees ning vanemad piiratud lehekülgedena. Olemasolevad tootenäidised on päris kirjed; kiirteate ja viimaste teadete näidistekst on eraldi. Uudised jääb jälgitavate profiilide serveris piiratud vooks. Esmalt lõpetatakse käesolev töökindluse parandus."
+    "Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Tootenäidiste ümberkorraldus, Uudised, reklaamid, tasuline esiletõstmine, konto sulgemine ja maksed on edasine töö; enne lõpetatakse töökindlus ja asukohaotsing.",
+    "Kasutaja nõustus otsingukeskse avalehega ning valikutega Kuulutused/Teenused/Töö. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb ka üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi, ühe korra koos eristuva tausta/märgisega. Salvestatud otsing on hilisem töö."
   ],
-  "checkpoint": "V1 sulgemise 88f5518 ja kasutaja viis tavakasutuse kinnitust jäävad vastu võetuks. Uus meedia/profiili pakett paigaldas Macis 46 faili ning läbis 161 testi, handoff’i ja build’i, kuid peatus andmebaasi eelkontrollis: täielik HTTP 400, SQLSTATE ei talletunud. SQL-i rakendamisi 0, index muutmata, stage/commit/push puuduvad. Parandatud jätk säilitab selle töö ja tõendi; uut tootmisversiooni pole veel kinnitatud.",
+  "checkpoint": "Õigusteparanduse Maci jooks läbis 26 testi Node-ümbrises, handoff’i ja build’i, kuid peatus esimeses SQL-eelkontrollis: HTTP 400 / P0001, table_privilege_repair_context_unrecognized. Rakendamisi 0, uut commit/push’i pole. Jätk taastab varasema API-käivitamisviisi; SQL ja kõik õiguste kaitsed säilivad.",
   "environment": [
-    "Viimane tegelik Maci seis raportist: 09.12.2026 kell 14.17 Europe/Tallinn, /Users/taivo/selqiro, main, HEAD 88f5518; 46 faili paigaldatud, index alusega sama, stage/commit/push puuduvad. See kirjeldab raporteeritud peatust, mitte Maci hilisema tööpuu uut vaatlust.",
-    "Olemasolev Supabase projekt vyjletlmwoiwxsnsunlm ja Maci teenuseühendused säilivad. Jätk ei paigalda sõltuvusi ega loo uut projekti; kasutab eraldi päevikut ja värsket parandatud SQL-i eel-/järelkontrolli.",
-    "V1 sulgemise käigus oli vana messages-kaust juba privaatne: kaks kinnitavat lugemist, null Storage’i muutmispäringut. Konto/Auth, identiteedid, V2 jagatud asukoha-API-d ja vajalikud hallatud pildifunktsioonid säilivad."
+    "Maci siht /Users/taivo/selqiro. Jätk lukustab algse päeviku lugemiseks ja kasutab uut päevikut. Vana tõendi säilimist kontrollitakse ka pärast väliseid samme.",
+    "Supabase vyjletlmwoiwxsnsunlm; senine Maci ühendus ja muutmata native-credential moodul. Sõltuvusi ei paigaldata; Auth/SMTP, DNS-i ega Storage’it ei muudeta.",
+    "Varasem metaandmeraport: PostgreSQL 17.6; PostGIS puudub. Tegelik SQL-eelkontroll peab värskelt kinnitama täpse konteksti ja õigused."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "V1 vastuvõtt: 99 kontrollpunkti, 90 raportis nõutud testi, build/handoff ning üks SQL-i rakendamine ja kontrollitud commit/push. Lõpetatud uuendajat vastuvõtus ei korratud.",
-    "Tegelik 09.12 kell 14.17 Maci jooks: 161/161 nõutud testi PASS, handoff PASS, build PASS, 59 marsruuti ja 64 räsitud ehitusartefakti; 332 käsu lõpp ning protsesside koristus kinnitatud. 58-kontrolliline vastuvõtt seob tulemused algse pitseeritud pakiga; see ei loo uut build’i ega SQL-i edu tõendit.",
-    "Algse rakenduse lokaalsed veasüstimise katsed: uue kliendi 30 PASS, sama kogu 88f5518 alusel 5 PASS / 25 FAIL; korrastatud ajalooline DOM-kogu 33 PASS nii kandidaadil kui muutmata alusel. Need tulemused säilivad algse lähtepuu tõendina.",
-    "SQL-kaitse diagnoosi 6 kontrolli PASS. Parandatud päring 22/22, ümbris 19/19 koos 67 keeldumiskontrolliga ja kviitung 10/10 PASS. Lõplik veaklassifikaator 16/16 ning sõltumatu ülevaatus 8 rühma / 677 juhtu PASS; jätkamise raamistik 43/43 (35 sihitud + 8 säilitatud tehingujuhtu) PASS. Paigaldajat ega tootmispäringuid ei käivitatud. Lõplik baitide pitseerimine ja tegelik Maci/SQL-i rakendumine jäävad eraldi kinnitada."
+    "Tegelik 09.12 kell 18.40–18.41 Maci jooks: üks Node-ümbris käivitas 26 Python-testi; testid, handoff ja build PASS, 59 marsruuti / 64 ehitusartefakti. Kõik 332 käsukirjet lõpetatud, koristus kinnitatud. See pole SQL-i rakendumise tõend.",
+    "Algse SQL-i ettevalmistuse 23 PostgreSQL-juhtu / 51 keeldumist ning 26 kviitungikatset säilivad muutmata lähtefailidega. Jätku sihitud katsed peavad kinnitama taastatud HTTP-keha, vana tõendi säilimise ja ühe rakendamise piiri.",
+    "Varem kasutaja kinnitatud sisselogimine, profiili-/taustapildi vahetus, sõnumifoto mõlemad suunad ja Garaaz avalikud kuulutused jäävad vastu võetuks. Need ei tõenda kõiki võrgu- ega koormusjuhtumeid."
   ],
-  "next_action": "Käivitada ainult selqiro-v2-piltide-ja-profiili-jatk-20261209/jatka.py --publish HOSTED_PORTAL-i täpse käsuga. Jätk kontrollib vana jooksu ja parandatud SQL-i värskelt, rakendab ühe lubatud muudatuse ning kontrollib selle sõltumatult enne commit/push’i. Saata uus JSON ja sama commit’i Ready / Production; seejärel kontrollida Garaaz kuulutusi. Uued profiiliteated jäävad järgmisse etappi.",
+  "next_action": "Käivitada ainult selqiro-oiguste-jatk-20261209/jatka.py --publish HOSTED_PORTAL-i käsuga. Saata SAADA SEE FAIL real nimetatud uus JSON ning sama commit’i Ready / Production. Pärast õiguste paranduse vastuvõttu jätkata kokkulepitud riigisisese lähedusotsinguga.",
   "production": [
-    "88f5518 Ready / Production ning kasutaja kinnitatud sisselogimine, profiili-/taustapildi vahetus ja sõnumifoto saatmine/vastuvõtmine on vastu võetud. Need ei tõenda kõiki katkestusjuhtumeid ega uut jätkupaketti.",
-    "Garaaz avaliku kuulutuste RPC varasem ainult lugemise katse andis HTTP 500 / SQLSTATE 57014; Milline Vedu 15 ja Taivo Garaaz 8 kuulutusega vastus õnnestus. Vana inline-avatari kordamine paisutas vastuseid. Selle paranduse tootmises rakendumine on endiselt ootel.",
-    "14.17 peatunud jooksus oli ainult üks read-only eelkontroll: HTTP 400, täielik 210-baidine keha, klassifikaator unsupported_sqlstate. SQL-i rakendamisi ja Storage’i toiminguid 0; uut commit/push’i, matching Ready / Production ega Garaaz parandatud vaadet pole kinnitatud."
+    "Vastu võetud tootmisversioon on daca1d1. Sama main-alus kinnitati uue GitHubi lugemisega; eelmine matching Ready / Production ja Garaaz kasutuskatse säilivad.",
+    "Peatunud õigustejooks: ainult üks eelkontroll, null rakendust, commit puudub ja push not_run. Jätku SQL-tulemus, commit/push ning sama commit’i Ready / Production on eraldi kinnitatavad.",
+    "Asukoha algne ja täpsustav raport olid lugemised. PostGIS, kaugusotsing ja õiguste paranduse tegelik rakendumine pole nendega tõendatud."
   ],
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — ainult uue jätkupaketi Maci käsk ja tagastatav tõend.",
-    "docs/architecture/media-profile-reliability-recovery-20261209.md — tegelik STOP, parandatud kaitse, jätkamise ja tõendi piirid.",
-    "docs/continuity/media-profile-stopped-accepted-20261209.json — algse peatunud jooksu 58-kontrolliline vastuvõtt.",
-    "docs/architecture/media-profile-reliability-20261209.md — muutmata rakenduse paranduste algne ulatus.",
-    "supabase/releases/public-profile-marketplace-reliability-v1/contract.json — ühe RPC ja täpsete muutmata abifunktsioonide parandatud leping."
+    "docs/continuity/HOSTED_PORTAL.md — üks jätkamiskäsk ja tagastatav tõend.",
+    "docs/architecture/table-privilege-recovery-20261209.md — peatunud jooks, taastatud transport ja säilitamise leping.",
+    "docs/continuity/table-privilege-stopped-accepted-20261209.json — peatunud jooksu vastuvõtt ja tõendi piir.",
+    "docs/architecture/table-privilege-hardening-20261209.md — SQL-i muutmata täpne ulatus.",
+    "docs/continuity/location-search-metadata-accepted-20261209.json — järgmise otsinguetapi lähteandmed."
   ],
-  "recorded_on": "09.12.2026 Europe/Tallinn — kell 14.17 peatunud V2 meedia/profiili jooks vastu võetud; parandatud jätku kohalikud kontrollid läbitud, lõplik pitseerimine ootel",
+  "recorded_on": "09.12.2026 Europe/Tallinn — kell 18.41 peatunud õigusteparanduse raport vastu võetud; säilitav jätk ette valmistatud",
   "source": {
-    "Ajalugu": "Kolm eelmist seisufaili säilivad bait-baidilt docs/continuity/history/before-media-profile-recovery-20261209-121726Z/ all. Vana väljastatud pakett ja selle päevik säilivad; V1 uuendajat ega vana nurjunud eelkontrolli ei korrata.",
-    "Jätkupakett": "selqiro-v2-piltide-ja-profiili-jatk-20261209 kasutab eraldi jätkamispäevikut. Varasema rakenduse/build’i tõendi kasutamine nõuab selle sisendite ja artefaktide värsket vastavuskontrolli; uus SQL-i ja jätkamise tõend on eraldi. Kavandatud commit: Bound media operations and repair public profile listings.",
-    "Kinnitatud alus": "88f551859c8fc9d10247c48c0d520478202e2ec5; puu 3f95317dd8874e8eba2686fb3f54efe7eeae1d28; 3286 faili. V1 vastuvõtt on docs/continuity/v1-retirement-accepted-20261209.json.",
-    "Muudatuse ulatus": "Rakenduse meedia tähtaegade, hiliste tulemuste ning kindla keeldumise/ebaselge kirjutuse eristus jääb algse kandidaadiga samaks. SQL muudab ainult get_public_profile_marketplace_v2(text,uuid,integer,integer) keha: praegune avatar ja lehekülg enne kaartide koostamist. Andmeridu, õigusi ega Storage’it ei muudeta.",
-    "Parandatud kaitse": "Vana pakett ootas slot_asset(uuid,text) algset määratlust. Hilisem vastu võetud 68c3996 media-load parandus määrab praeguse abifunktsiooni SHA-256 1854ad13b647f7ee040bff34bbdcda5f8ed5d7780a570c12229a541d1a17b29a. Jätk lubab ainult seda täpset üle vaadatud määratlust ja seniseid atribuute/õigusi; abifunktsiooni ennast ei muudeta.",
-    "Peatunud jooks": "Raporti SHA-256 ada5d43ae4677b1fd4563feb502ee8de6b9a261f1644294ad054f0b6c38e1b48; 58 kontrolli PASS. Täpne vastuvõtt on docs/continuity/media-profile-stopped-accepted-20261209.json. Paigaldatud 18 muudetud ja 28 uut faili jäid 88f5518 tööpuusse, mitte uude commit’i.",
-    "Tõendi piir": "Vana kaitse viga on täpse hilisema lähtefunktsiooniga lokaalselt korratud. Maci HTTP 400 raport ei sisalda vea teksti ega SQLSTATE’i; konkreetset live-kaitse viga ei ole nähtud. Tundmatu muu kataloogiseis peatab ka jätkupaketi. Uut tutvustust, piltidega teateid ega Uudiseid ei rakendata."
+    "Ajalugu": "Kolm eelmist seisufaili säilivad bait-baidilt history/before-table-privilege-recovery-20261209-164114Z/ all. Algne pakett, päevik, logid ja SQL säilivad. Vana uuenda.py käsku ei korrata.",
+    "Alus": "daca1d1c7282481e0cb4ea0e508758500395f776; 3320 lähtefaili. Raportis paigaldatud 7 muudetud ja 24 uut faili olid kontrollitud enne päringut. Pärast ebaõnnestunud vastust allika/indexi kontrolli ei tehtud; jätk kontrollib need värskelt.",
+    "Jätkupakett": "selqiro-oiguste-jatk-20261209/jatka.py --publish; eraldi päevik. Rakenduse/SQL-i/testide baidid säilivad, dokumendid uuenevad. Varasem test/build vajab uut sisendite ja artefaktide kontrolli; handoff kontrollitakse värskelt. Commit: Limit public table administration privileges.",
+    "Paranduse põhjus": "Uus HTTP read_only=true erineb varasema eduka API-päringu kehast. Jätk saadab taas ainult query. SQL nõuab endiselt postgres-rolli, postgres-andmebaasi, PG17 ning eel- ja järelkontrollis BEGIN READ ONLY. Tegelik nurjunud päringu roll ei ole raportis.",
+    "Säiliv ulatus": "Ainult anon/authenticated TRUNCATE/TRIGGER/REFERENCES/MAINTAIN eemaldamine listings, listing_images, user_blocks tabelitelt ja postgres/public vaikeõigustest. Säilivad DML, veeruõigused, writer/service_role, RLS, funktsioonid, read ja Storage; supabase_admin vaikeõigusi ei muudeta.",
+    "Vastuvõtt": "Peatunud raporti SHA-256 93a473f2c1858df1480949a6068d7cfe19dcb679a46cafeae8fed606542b6ebe. Täpne piir: table-privilege-stopped-accepted-20261209.json. Varasem daca1d1 ja asukoha metaandmete vastuvõtt säilivad."
   },
-  "stop_rule": "STOP korral säilitada nii algne kui jätkamise pakett, raportid ja päevikud; mitte nullida vana käiguseisu. Jätk nõuab täpset 88f5518 main-alust, raporteeritud poolelioleva tööpuu/indexi/sõltuvuste ja vana tõendi vastavust ning kinnitatud remote’i. Tundmatu SQL-määratlus peatab. Enne ühte apply-saatmist salvestatakse kavatsus; ebaselge tulemuse järel ainult järelkontroll, mitte pime kordus. Käsitsi apply.sql-i ei käivitata."
+  "stop_rule": "Säilitada mõlemad paketid, raportid ja päevikud. Jätk peab tõendama täpse vana peatunud seisu ning praeguse lähtepuu, indexi, sõltuvused ja build’i. Tundmatu kontekst või kataloog peatab. Enne ühte apply-saatmist salvestatakse kavatsus; ebaselge tulemuse järel ainult järelkontroll. SQL-kaitseid ei leevendata, rolle ei vahetata ja käsitsi apply.sql-i ei käivitata."
 }

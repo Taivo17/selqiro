@@ -1,0 +1,66 @@
+{
+  "baseline_limitation": "Original catalog report stopped at 32 of 33 listings ACL entries. It remains unchanged with CATALOG_LIMIT_EXCEEDED; it is not represented as a complete report.",
+  "baseline_scope": {
+    "functions": 31,
+    "relations": 26,
+    "roles": 3,
+    "schemas": 10
+  },
+  "comparison": {
+    "differences": [],
+    "status": "matched"
+  },
+  "format": "selqiro-location-search-metadata-acceptance-v1",
+  "formerly_missing_entry": {
+    "grantable": false,
+    "grantee": "selqiro_listing_contact_writer_v1",
+    "grantor": "postgres",
+    "privilege": "UPDATE",
+    "relation": "public.listings"
+  },
+  "full_table_acl": {
+    "public.listing_images": {
+      "count": 30,
+      "raw_md5": "087e62cdc9143496c955cfed6d01bd9a"
+    },
+    "public.listings": {
+      "count": 33,
+      "raw_md5": "91ff1cf2c3f3893fdf4cb2dc5ab7b800"
+    },
+    "public.user_blocks": {
+      "count": 26,
+      "raw_md5": "6e2fad45825f98c2ffe2ec9775bf770f"
+    }
+  },
+  "next_step": "Narrow table/default privilege hardening, with independent commit readback, precedes the distance-search implementation.",
+  "observed_at_tallinn": "2026-12-09 18:08:11 Europe/Tallinn",
+  "observed_at_utc": "2026-12-09T16:08:11.407531+00:00",
+  "postgis": {
+    "activation_performed": false,
+    "available_default_version": "3.3.7",
+    "installed": false
+  },
+  "reports": {
+    "baseline": {
+      "bytes": 364022,
+      "filename": "selqiro-asukohaotsingu-seis-20261209-153824Z-796bed5df842.json",
+      "sha256": "4f3e252ef0f37797d1ce0e8d9a597b3f1ac5b627c0deb9ee3d82808c4d72c322",
+      "status": "CATALOG_LIMIT_EXCEEDED"
+    },
+    "supplement": {
+      "bytes": 27961,
+      "filename": "selqiro-asukohaotsingu-tapsustus-20261209-160812Z-6e81bdc3e207.json",
+      "sha256": "f1ad420a5b55c5548fdc0e4c019335e8d1fc00947a10cff05fd8827fee62392b",
+      "status": "SUPPLEMENT_CONFIRMED"
+    }
+  },
+  "scope": {
+    "application_rows_exported": false,
+    "country_distance_search_implemented": false,
+    "database_written": false,
+    "geocoder_contacted": false,
+    "source_changed": false
+  },
+  "source_commit": "daca1d1c7282481e0cb4ea0e508758500395f776",
+  "supplement_status": "SUPPLEMENT_CONFIRMED"
+}

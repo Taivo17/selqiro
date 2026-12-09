@@ -1,0 +1,71 @@
+{
+  "accepted_as": "stopped_run_evidence_only_not_database_or_deployment_success",
+  "base_commit": "daca1d1c7282481e0cb4ea0e508758500395f776",
+  "base_tree": "32d5d9fe9d57567b680accb300ea700e0f82dc28",
+  "commands": {
+    "all_cleanup_confirmed": true,
+    "count": 332
+  },
+  "database": {
+    "apply_count": 0,
+    "body_bytes": 163,
+    "body_complete": true,
+    "guard": "table_privilege_repair_context_unrecognized",
+    "http": 400,
+    "preflight_template_sha256": "216a1deb4e9c73deec6c5c3b6a96e86fd74029b0d4dc3e38e1f7f70604598712",
+    "rendered_query_sha256": "9169ee3859705ddfa0e6fc3b0dfa0584bd70d2851719a0c14d928bf2516e790d",
+    "requests": 1,
+    "source_verified_after": false,
+    "source_verified_before": true,
+    "sqlstate": "P0001"
+  },
+  "error_code": "DATABASE_RESPONSE_NOT_CONFIRMED",
+  "format": "selqiro-table-privilege-stopped-accepted-v1",
+  "git": {
+    "commit": null,
+    "initial_index_sha256": "e67428d745ce930521c2d4163cc3bc0300e7c94879981a9524c5a085abe9808a",
+    "post_response_source_and_index_verified": false,
+    "push": "not_run"
+  },
+  "installed_paths": {
+    "modified": 7,
+    "new": 24,
+    "total": 31
+  },
+  "limitations": [
+    "The combined context guard does not identify which predicate failed; the actual failed-request role was not exported.",
+    "No post-response source or raw index check ran. Continuation requires fresh complete source/index/runtime/dependency/log/artifact checks.",
+    "No database apply, commit or push occurred in this run. Production remains the previously accepted daca1d1.",
+    "Successful local tests/build can be reused only after exact original proof and present inputs are revalidated."
+  ],
+  "local_checks": {
+    "build": "passed",
+    "build_artifacts": 64,
+    "handoff": "passed",
+    "node_wrappers": 1,
+    "python_tests_in_wrapper": 26,
+    "routes": 59,
+    "tests": "passed"
+  },
+  "previous_manifest_sha256": "a072f7338c1ca71bf428ad3415cf221247e732bf81c9391b88196ed017d7db3e",
+  "recovery": {
+    "context_guard_weakened": false,
+    "correction": "Restore the previously successful Management API body containing only query.",
+    "new_journal": true,
+    "package": "selqiro-oiguste-jatk-20261209",
+    "previous_journal_modified": false,
+    "sql_change": false,
+    "transaction_read_only_for_preflight_and_verify": true
+  },
+  "report_bytes": 632492,
+  "report_sha256": "93a473f2c1858df1480949a6068d7cfe19dcb679a46cafeae8fed606542b6ebe",
+  "review": {
+    "checks_passed": 39,
+    "failed": 0,
+    "full_acceptance_in_package": "proof/stop/independent-stop-report-acceptance.json",
+    "full_acceptance_sha256": "92d3728aa0492f247d8df3b22e3f72ef388cb74b9c2f48832c1f07b8d2f78967"
+  },
+  "stage": "stopped_preserved",
+  "started_at_utc": "2026-12-09T16:40:41.449+00:00",
+  "stopped_at": "database_preflight"
+}
