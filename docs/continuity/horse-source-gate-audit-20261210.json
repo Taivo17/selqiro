@@ -1,0 +1,206 @@
+{
+  "format": "source-gate-main-vs-mac-audit-v1",
+  "main": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "pglite": "0.3.14",
+  "production_contacted": false,
+  "functions": [
+    {
+      "signature": "horse_publication_private.current_policies()",
+      "source": "supabase/repairs/20261108_horse_publication/01_policy_schema.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "horse_publication_private.require_policies()",
+      "source": "supabase/repairs/20261108_horse_publication/01_policy_schema.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.assert_hosted_preview_actor(uuid)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.assert_non_horse_attempt_v1(uuid)",
+      "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.hosted_s3_query_value_v1(text)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.hosted_storage_contract_ready()",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.lock_multipart_context(uuid,uuid,uuid,boolean)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.lock_web_context(uuid,uuid,uuid,boolean)",
+      "source": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.require_actor(uuid,uuid)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "listing_publication_private.require_attempt_policies_v1(uuid)",
+      "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "source": "supabase/releases/account-job-write-fence-v1/tests/fixture.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "public.listing_source_part_allowed_hosted_v1(text,text)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    },
+    {
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql",
+      "prosrc_match": true,
+      "definition_match": true,
+      "configuration_match": true,
+      "owner_match": true,
+      "definer_match": true,
+      "acl_match": true
+    }
+  ],
+  "policies": [
+    {
+      "name": "listing_hosted_multipart_operation_fence",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "matches": true
+    },
+    {
+      "name": "listing_hosted_multipart_source_part",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "matches": true
+    },
+    {
+      "name": "legacy_messages_retired_v1",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "legacy_messages_bucket_retired_v1",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "legacy_media_insert_retired_v1",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "legacy_media_update_retired_v1",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "legacy_media_delete_retired_v1",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "message_attachments_v2_server_only",
+      "source": "supabase/repairs/20261030_messaging_restore/changes.sql",
+      "matches": true
+    },
+    {
+      "name": "message_legacy_account_insert_v1",
+      "source": "supabase/releases/account-message-media-fence-v1/write-helpers.sql",
+      "matches": true
+    },
+    {
+      "name": "message_legacy_account_update_v1",
+      "source": "supabase/releases/account-message-media-fence-v1/write-helpers.sql",
+      "matches": true
+    }
+  ],
+  "synthetic_admission": {
+    "writer_may_call_actor_helper": false,
+    "source_gate_allowed": true,
+    "storage_policy_insert_allowed": true
+  },
+  "fixture_limits": "Auth uid and Storage operation transport are synthetic shims. No live request context or provider S3 operation was exercised. Application function declarations are copied unchanged from pinned main."
+}

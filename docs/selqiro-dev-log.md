@@ -1,3 +1,45 @@
+## 10.12.2026 — DB-diagnostika vastu võetud; logide jätk ja taastamisvaate kandidaat
+
+Kasutaja 12:22 Tallinn diagnostikaraport (83101 baiti; SHA-256
+6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284)
+kinnitab Maci main 46a5e53 ja muutumatu lähte/Git-seisu. DB HTTP201 täielik
+28133-baidine READ ONLY vastus sobib lepinguga. Leiti kaks hommikust
+hobusetoimingut, konto/identiteedi/käsu seosed sobivad; esimestel fotodel on
+avatud provider'i seansid, kuid osi ja objekte vaatlushetkel 0. Teisel fotol
+seanssi pole. Algsest PUT-i vastusest põhjust veel ei teata.
+
+OSALINE tuli logide HTTP200/74-baidisest query_error vastusest. Vaba veateksti
+vana validaator ei säilitanud. Vana scalar-WITH päring ebaõnnestub Logflare'i
+avaliku lähtekoodi sqlparser 0.64.0 parseriga; uus SELECT/alamSELECT läbib parseri
+ja roundtrip'i. 12 ClickHouse/lepingu testi läbisid. Hosted parseri versioon
+ja algne veatekst jäävad teadmata. Edukat andmebaasipäringut ei korrata.
+
+Uus eraldi selqiro-pildilogide-jatk-20261210.zip seob täpse vana privaatse
+raporti ja selle kaks katset ühe logs-GET-iga. 0 DB-päringut, 0 üleslaadimist,
+0 SQL/Git-kirjutust. Tegeliku entry/eraldi worker'i/raporti ahel läbis 8 testi
+ja 10 stsenaariumi sünteetilise Mac/Git/Keychain/võrgu piiriga. Uus täpne
+Downloads-koopia ning Finderi valimine säilivad. Lahtipakitud entry ja ZIP CRC
+on kontrollitud; vana väljastatud ZIP jääb muutmata. Täpne paketi räsi ja
+teostus: docs/continuity/horse-source-log-continuation-20261210.json.
+
+Õiguste kitsas audit võrdles 14 funktsiooni ja 10 Storage-policy'd. Kohalik
+PGlite gate/RLS-katse lubab SOURCE-i ka writer-helper EXEC=false korral:
+postgres SECURITY DEFINER wrapper toimib. Sellest ei järeldu live-PUT-i
+õnnestumine. GRANT-i ega RLS-i ei muudeta oletuse põhjal.
+
+Taastamisvaate UI-parandus valmis ühe komponendi muudatusena. Värske ordinary
+mustandi ja taastatud horse-journal'i vana brauserikatse leidis teise
+avaldamisnupu; uus kood hoiab kogu tööala sama toimingu all ja säilitab eraldi
+ordinary mustandi. 6 brauserijuhtu production-build'i CSS-iga, 104 varasemat
+asjakohast testi ning build läbisid. Sõltumatu kitsas ülevaatus leidis 0 blokeerivat
+viga. Kood on commit 2ceaede10230ca5cf192f6c7d33708566d07b9d9, draft PR #2;
+Macis/main'is rakendamata ja Productionis kinnitamata. See ei paranda iseenesest
+SOURCE-saatmise põhjust. Aktiivne järgmine samm on uue logiraporti lugemine.
+
+Eelnev CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad
+history/before-source-log-continuation-20261210/ all; aktiivne dokumendiharu
+ja draft PR #1 jäävad tootmiskoodist eraldi.
+
 ## 10.12.2026 — hobuse avaldamine peatus; pildi saatmise kontrollpakett valmis
 
 Kasutaja telefonis (Jaani pood) ja arvutis (Taivo Garaaz) nurjus hobuse
