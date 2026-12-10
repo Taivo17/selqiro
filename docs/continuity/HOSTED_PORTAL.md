@@ -1,53 +1,51 @@
-# Selqiro — asukohaotsingu paranduse jätk
+# Selqiro — pildi saatmise logide jätk
 
-09.12.2026 kell 21:05 tehtud lugemiskontroll õnnestus. See kinnitas
-paigalduseelse kataloogi, uute otsinguobjektide puudumise ja Supabase’i
-WARN-seadistuse, mille varasem eelkontroll tagasi lükkas.
+10.12.2026: kasutaja esimese diagnostika andmebaasiosa on vastu võetud.
+Kaks hommikust hobusekatset ja esimese foto avatud seansid on leitud, kuid
+provider'i osi polnud kontrollimisel salvestunud. OSALINE tuli logipäringu veast.
+Pildi saatmise algne HTTP põhjus on veel teadmata.
 
-21:26 kohe peatunud jätkupaketi käivitusviga on parandatud:
-varasem diagnostika kasutab `diagnostic.lock`, kaks paigalduspäevikut
-`update.lock`. Vale nimega faili otsimine peatas enne uue päeviku loomist.
-Uus pakett kontrollib õiget faili igas lukukontrollis. Kui eelmise kohe
-peatunud paketi juurde on siiski loodud päevik, peatub ka see jätk ning
-säilitab selle; uut kirjutamiskatset ei alustata selle teadmata seisu kõrval.
+## Üks järgmine tegevus
 
-## Üks käsk
-
-Paki `selqiro-asukohaotsingu-kaivitus-20261209.zip` Downloads-kausta.
-Käivita Selqiro projekti Terminalis:
+Laadi vestlusest **selqiro-pildilogide-jatk-20261210.zip**, paki see
+Downloads-kaustas lahti ja käivita Terminalis üks kord:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-asukohaotsingu-kaivitus-20261209/jatka.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-pildilogide-jatk-20261210/loe_logi.py"
 ```
 
-Pakett võtab üle täpselt praeguse kohaliku lähtepuu ning kontrollib kõigi
-kolme eelmise jooksu tõendeid ja muutumatuid päevikuid. Muutumatu rakenduse
-150 kontrolli ja 73 build-faili tõend säilivad. Parandatud SQL-kontrollid
-ja tööüleandmise kontroll tehakse värskelt.
+Uus pakett kontrollib olemasolevat Maci lähte- ja Git-seisu, kasutab täpselt
+12:22 Eesti aja kontrolli säilinud privaatset raportit ning küsib ühe GET-iga
+ainult nende kahe katse Storage-logisid. Edukat andmebaasipäringut ei korrata.
+Uut fotot, kuulutust, SQL-i ega Git-muudatust ei saadeta/rakendata.
 
-Uus lugemine peab kinnitama algse kataloogi, sihtobjektide puudumise,
-paigaldusrolli ja sobiva laiendiversiooni. WARN-režiimis peab kontrollfaili
-vaikimisi cube-versioon olema täpselt 1.5. Uus pakett ei lülita teenusepakkuja
-WARN-seadistust välja ega muuda selle rolle.
+Lõpus kuvatakse **SAADA SEE FAIL: <täpne absoluutne tee>** ja Finder proovib
+valida selle jooksu JSON-raporti. Saada see fail ka OSALISE tulemuse korral.
+Kui raportit ei loodud, saada STOP-rida. Varasemad päevikud ja koopiad säilivad;
+raportit ei otsita vanade Downloads-failide uuemuse järgi.
 
-Sobiv lähteolukord lubab ühe uue eraldi SQL-rakenduse. Edukas sõltumatu
-järelkontroll on kohustuslik enne commit/push’i. Ebaselge uue rakenduse
-tulemuse korral ei tehta teist kirjutust; säilitatakse raport.
+## Taastamisvaade
 
-Commit’i pealkiri: `Add country-bounded location search`.
-Lõpus näitab `SAADA SEE FAIL` selle jooksu JSON-raporti täpset teed ja
-pakett proovib valida sama faili Finderis. Saada see JSON.
-Õnnestumisel lisa sama commit’i **Ready / Production** kuvatõmmis.
+Taastatud hobusekuulutuse kõrval avanenud tühi tavakuulutuse vorm on eraldi UI-viga.
+Parandus on commit'is `2ceaede`, harus `work/hobuse-taastamisvaade-20261210`,
+draft PR-is #2. Kohalik build, 6 brauserijuhtu ja 104 varasemat asjakohast testi
+läbisid. See pole veel Macis/main'is rakendatud ega Productionis kinnitatud.
+Pooleli hobusetoiming ning eraldi tavakuulutuse mustand säilivad.
 
-Vanu `uuenda.py`, esimest `jatka.py` ja lõpetatud diagnostikat ei korrata.
-Nende päevikud ja ühekordsed markerid jäävad muutmata.
+Praegu pole vaja alumist tühja vormi täita ega „Vaata toimingu andmeid” paneelist
+rohkem pilte saata. See paneel kuvab sisestatud sisu, mitte veakoodi.
 
-## Pärast kinnitatud avaldamist
+## Tõendi piir
 
-Kontrolli Türi/Eesti otsingukoha säilimist Kuulutuste, Teenuste ja Töö
-vahel, Valga/Eesti riigipiiri, järgmiste tulemuste laadimist ning
-pakkumiselt tagasi tulekut. Kinnitatud punktita vanad pakkumised on
-riigivaates; kaugtöö vaade jääb füüsilise kauguseta. Värskelt ja selgelt
-valitud asukohaga testpakkumine võimaldab kontrollida lähedusjärjestust.
+See on uus logide lugemise pakett, mitte avaldamisparandus. Vana diagnostikapaketti
+pole muudetud. Täpne uus SELECT läbib kohaliku sqlparser 0.64.0 parseri, mille
+juures eelmine scalar-WITH päring ebaõnnestub. Päris teenuse vana veateksti
+raportis ei säilitatud. Hosted logivastus vajab kasutaja käivitust.
 
-Täpsustus: `docs/architecture/discovery-location-warn-recovery-20261209.md`.
+Raportis kinnitatud DB-seis jääb oma 12:22 vaatlusajaga tõendiks. Tühi logitulemus,
+hiljem aegunud allkirjaaken ega HTTP 403 üksi ei määra saatmise veapõhjust.
+Õigusi ei laiendata oletuse alusel. Vanu paigaldajaid ega õnnestunud DB-kontrolli
+uuesti ei käivitata.
+
+Aktiivne tööjärg salvestub draft PR-is #1 ja UI kandidaat eraldi draft PR-is #2.
+Täpsed räsid ning kontrollipiirid: `horse-source-log-continuation-20261210.json`.

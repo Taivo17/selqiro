@@ -1,47 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 09.12.2026 Europe/Tallinn — 21:26 käivitusvea põhjus tuvastatud; kitsas käivitusparandus ette valmistatud
+Seisukirje: 10.12.2026 Europe/Tallinn — andmebaasiraport vastu võetud; ainult logide jätk ja UI kandidaat valmis
 
 ## Praegune checkpoint
 
-21:26 kuvatõmmisel peatub WARN-jätk kohe LOCAL_ERROR teatega ilma raportita. Külmutatud koodi kordus tuvastab vale diagnostika lukufailinime enne uue päeviku loomist. Uus kitsas käivitusparandus kasutab diagnostic.lock; varasem diagnostika ja SQL-i WARN-parandus säilivad. Paigaldus ja avaldamine pole veel kinnitatud.
+Kasutaja diagnostika andmebaasiosa õnnestus: kaks pooleli hobusekatset, esimese foto seanss olemas, provider’i osi kontrollimisel 0. OSALINE tuli diagnostika logipäringust. Uus ainult logide jätkupakett kasutab sama kinnitatud raportit. Kahe samaaegse vormi UI-viga on parandatud ja lokaalselt kontrollitud draft PR-is #2; SOURCE saatmise põhjus ja edukas avaldamine on veel kinnitamata.
 
 ## Lähtekood ja tõendi piir
 
-- **Ajalugu:** Kolm eelmise lähtepuu seisufaili säilivad history/before-discovery-location-warn-recovery-20261209/. Kõik kolm varasemat jooksupäevikut jäävad muutmata.
-- **Jätk:** Ainult selqiro-asukohaotsingu-kaivitus-20261209/jatka.py --publish; õige diagnostika lukk, varasemate tõendite värske kontroll, üks uus kavatsus ja sõltumatu järelkontroll enne commit/push’i.
-- **Kinnitatud alus:** main 04bf9e0f686424bd7b20eeec42f9c969e831dc95; puu fa21d7b4c4f75187c73d9859b94cf81469d55b05; 3350 alusfaili.
-- **Käivitusparandus:** Muutub üks abimoodul ning 8 juhise/seisudokumenti. Rakenduse, SQL-i ja testide failid on eelmise väljastatud paketiga samad. Varasem pakett ja selle tõendid säilivad eraldi muutmata.
-- **Piiratud parandus:** Lubatud off või warn; warn nõuab cube kontrollfaili default_version=1.5. Väärtus seotakse paigalduskontekstiga. Omanike, kataloogi, õiguste ja lõppversiooni kontrollid säilivad.
-- **Praegune kohalik seis:** Täpselt esimese jätku 120 faili; kokku 3425 lähtefaili. Uus diagnostika kinnitas sama lähtepuu, indexi ja remote’i enne ning pärast päringut. Commit/push puudub.
-- **Uus tõend:** docs/continuity/discovery-configuration-accepted-20261209.json. 162 sõltumatut võrdlust läbisid. See on uus hetkevaatlus, mitte vana STOP-päeviku ümberkirjutus.
+- **Maci ja main’i alus:** 10.12 kell 12:22 Tallinn raport kinnitab /Users/taivo/selqiro, main 46a5e53a4d56ce2026c765319263c3a54200f593, puu 49da3a5803a1bf5ed10477be743a90926369fdd8, puhta tööpuu/indexi ja 9 lähtefaili enne/pärast lugemist.
+- **Vastu võetud raport:** 83101 baiti; SHA-256 6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284. Täpne andmebaasitõend ja piirid: horse-source-diagnostic-accepted-20261210.json. Originaal jääb muutmata.
+- **Uus logide pakett:** selqiro-pildilogide-jatk-20261210.zip; SHA-256 e4973244624d53155784bde22b620e1cacdf922876d156f631c50a576cbcb06c. Üks GET, 0 DB-päringut; vana paketti ei muudeta. Manifest ja kontrollid: horse-source-log-continuation-20261210.json.
+- **UI ettevalmistus:** work/hobuse-taastamisvaade-20261210, commit 2ceaede10230ca5cf192f6c7d33708566d07b9d9, draft PR #2. Üks rakenduse komponent muutus; Macis/main’is rakendamata, Production kinnitamata. Seansi ja SQL-i kood säilivad.
+- **Dokumentatsioon:** Aktiivne seis, sellest genereeritud üleandmine ja dev-log salvestuvad work/asukohaotsing-vastuvott-20261209 harus, draft PR #1. Eelmine seis säilib history/before-source-log-continuation-20261210/ all.
 
 ## Tegelik kohalik katse
 
-- Algse Maci jooksu 155 kontrolli ja build läbisid; neist 150 muutumatu rakenduse kontrolli ning 73 build-faili räsi kasutatakse uuesti pärast värsket sisendite kinnitust.
-- Esimese jätku kuus SQL-kontrolli tõendavad vana off-lepingut. Muudetud SQL-kontrollid ja üleandmine käivitatakse värskelt; rakenduse teste ega build’i ei korrata.
-- Kohalikud paigaldus- ja jätkamiskatsed ei ole tõend uue SQL-i edukast rakendamisest Supabase’is. Paketi lõplik JSON ja sama commit’i Verceli tõend on veel vajalikud.
-- Varasema fixture'i vale lukufailinimi varjas käivitusviga. Uus käivituskontroll kasutab kolme varasema paketi tegelikke Journal-loojaid ja kontrollib päris entry/main ahelat järgmise lähtekoodikontrollini. Kohalik fixture ei ole kasutaja Maci ega Supabase'i käivituse kinnitus.
+- Logide jätku tegelik entry → eraldi worker → vastusevalidaator → raport läbis 8 sihitud testi / 10 stsenaariumi: üks GET, 0 DB, muutmata originaal, eraõigused, täpne uus koopia ning kordamise keeld. Mac/Git/Keychain/HTTPS piirid olid sünteetilised.
+- Täpne vana päring ebaõnnestub sqlparser 0.64.0 ClickHouseDialect parseris; uus SELECT ja AST/SQL ring läbivad. 12 ClickHouse 25.8.2.1 / chdb 3.7.2 lepingu- ja andmetesti läbisid. Hosted parseri versiooni ega vana veateksti ei tuvastatud.
+- UI fresh-mount regressioon ebaõnnestus vana allikaga teise avaldamisnupu tõttu. Parandus läbis 6 Chromiumi juhtu production-build’i CSS-iga ja 104 asjakohast varasemat testi; npm run build exit 0. Auth/API/lukuvõtmine olid sünteetilised; päris üleslaadimist ei tehtud.
+- 14 uuritud Selqiro funktsiooni ja 10 Storage-policy määratlused kattuvad raportiga. Kohalik sünteetiline RLS-katse lubab SOURCE-i; writer-helper EXEC=false ei vaja selles definer-ahelas uut GRANT-i. Päris PUT-i kontekst on teadmata.
 
 ## Production / kasutajaliides
 
-- Viimane vastu võetud deployment on 04bf9e0. Asukohaotsingu commit/push ja uus Ready / Production ei ole veel kinnitatud.
-- 21:05 diagnostika: üks HTTP201 lugemine; algne kataloog 1d7f986e…; cube ja mõlemad uued skeemid puuduvad. Diagnostika ei kirjutanud andmebaasi ega lähtekoodi.
-- Supautils WARN eemaldab mitte-superkasutaja käsust VERSION-valiku enne kõrgendatud rollile üleminekut. Paigaldatav default_version ei olnud diagnostika väljas; uus eelkontroll peab selle värskelt kinnitama.
+- Asukoha 46a5e53 Ready / Production ja varasema avaliku brauserikatse ulatus säilivad discovery-location-accepted-20261209.json-s. Selle sammu main’i/Productioni uuendust ei ole kinnitatud; kõrvalharu automaatse Preview olekut ei jälgitud.
+- Kasutaja kaks hommikust hobusekatset on reportis leitud. Mõlema konto/identiteedi/käsu seosed sobivad; esimesel fotol avatud seanss, kuid provider’i osi ja objekte 0. Teisel fotol seanssi pole. See on 12:22 vaatlusseis, mitte algse PUT-i veavastus.
+- DB HTTP 201 ja täielik 28133-baidine vastus on vastu võetud. Logide HTTP 200 / 74 baiti sisaldas query_error; selle vaba teksti vana validaator ei säilitanud. Andmebaasipäringut ei korrata.
+- Taastatud hobutest/Tarbja ja uus ordinary/Türi vorm olid korraga nähtavad. UI paranduse tulemus on arendusharus; selle rakendumist kasutaja portaalis pole kinnitatud. Kaks foto kirjeldust ei tõenda üleslaadimist.
+- Vaata toimingu andmeid kuvab sisestatud sisu, mitte veakoodi. Paneelist uusi pilte pole vaja. SOURCE HTTP põhjus ja tegelik avaldamine vajavad logitõendit ning sellele järgnevat sihitud parandust.
 
 ## Üks järgmine töö
 
-Käivita HOSTED_PORTAL.md üks selqiro-asukohaotsingu-kaivitus-20261209/jatka.py --publish käsk. Saada selle SAADA SEE FAIL real nimetatud JSON; õnnestumisel sama commit’i Ready / Production. Vanu pakette ei korrata.
+Paki selqiro-pildilogide-jatk-20261210.zip Downloads-kaustas lahti ja käivita üks kord: python3 -I -B "$HOME/Downloads/selqiro-pildilogide-jatk-20261210/loe_logi.py". Saada selle jooksu SAADA SEE FAIL real näidatud JSON. Pakett loeb täpselt kinnitatud vana raportit ja teeb ühe logide GET-i; DB-d ei küsita uuesti ning pilti ega kuulutust ei korrata.
 
-**Peatumisel:** Vanu uuendajaid ja diagnostikat ei korrata ning nende päevikuid ega markereid ei muudeta. Uuel paketil on eraldi ühekorraline kavatsus; tundmatu lähtepuu, seadistus, vaikimisi versioon, kataloog või tulemus peatab. Ebaselge uue rakenduse järel on lubatud vaid selle järelkontroll. Kohe peatunud a7bccb3c manifesti juures ei tohi olla päevikut; selle olemasolul peatub uus pakett seda muutmata.
+**Peatumisel:** Säilita pooleli mustand, brauseri taastamisandmed ja varasemad päevikud. Alumist tühja vormi ei kasutata hobusekuulutuse jätkamiseks. Vanu paigaldajaid ega edukat DB-päringut ei korrata. OSALISE korral saada sama jooksu uus raport; kui seda ei loodud, saada STOP-rida. Ilma päris HTTP tõendita ei nimetata RLS-i/CORS-i/allkirja põhjuseks ega laiendata õigusi.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks kehtiv käsk.
-- docs/architecture/discovery-location-warn-recovery-20261209.md — uus vaatlus, WARN-parandus ja tõendi piir.
-- docs/continuity/discovery-configuration-accepted-20261209.json — vastu võetud diagnostika.
-- supabase/releases/discovery-location-v1/ — kitsas SQL-parandus ja värsked kontrollid.
+- docs/continuity/HOSTED_PORTAL.md — üks ainult logide jätkamise käsk.
+- docs/continuity/horse-source-log-continuation-20261210.json — paketi räsid, vastuvõtt, UI haru ja kontrollide piir.
+- docs/continuity/horse-source-diagnostic-accepted-20261210.json — kasutaja õnnestunud DB-osa ja osalise logilugemise tõend.
+- docs/architecture/horse-source-log-continuation-20261210.md — parseri parandus, õiguste audit ja lahendamata SOURCE-põhjus.
 
 ## Säilivad piirid
 
@@ -75,9 +75,9 @@ Käivita HOSTED_PORTAL.md üks selqiro-asukohaotsingu-kaivitus-20261209/jatka.py
 
 ## Keskkond
 
-- Siht /Users/taivo/selqiro, main 04bf9e0 koos täpse 120-failise kohaliku seisuga. Võõraid muudatusi ei asendata.
-- Supabase vyjletlmwoiwxsnsunlm, PostgreSQL 17.6; registreeritud supautils WARN. Teenusepakkuja binaari versioon pole vaadeldud; värske paigalduskontekst ja lõppobjektid peavad siiski täpselt sobima.
-- Kolm varasemat päevikut lukustatakse ainult lugemiseks. Supabase’i GUC-seadistust, haldusrolle, Auth/SMTP-t, Storage’it ega varasemaid vaikimisi õigusi ei muudeta.
+- Maci kinnitatud siht /Users/taivo/selqiro, main 46a5e53. Uus pakett kontrollib sama sihi värskelt ja kasutab muutmata olemasolevat Keychain-moodulit. Kirjutatakse ainult uus privaatne diagnostikapäevik ja raport.
+- Production https://selqiro.vercel.app. Supabase vyjletlmwoiwxsnsunlm. Uus üks GET on seotud raporti kahe katsetunnusega ning 10.12 kell 09–11 Eesti aja SOURCE PUT/OPTIONS sündmustega; kõige rohkem 100 rida ja kärpimise tunnus.
+- Eelmine privaatne run-ba72775320365845abe4ad970fef8155/report.json peab säilima. Uus käivitus ei vali uusimat vana faili, ei loe DB-d, ei saada pilti ega loo uut katset. Tühjast logivastusest ei järeldu saatmise puudumist.
 
 ## Ajalugu (mitte praegused käsud)
 

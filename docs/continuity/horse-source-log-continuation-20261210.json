@@ -1,0 +1,72 @@
+{
+  "format": "selqiro-source-log-continuation-handoff-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "accepted_result": "horse-source-diagnostic-accepted-20261210.json",
+  "runtime": {
+    "filename": "selqiro-pildilogide-jatk-20261210.zip",
+    "path": "/workspace/scratch/a15324899dfa/logs-continuation/selqiro-pildilogide-jatk-20261210.zip",
+    "sha256": "e4973244624d53155784bde22b620e1cacdf922876d156f631c50a576cbcb06c",
+    "bytes": 76465,
+    "members": 39,
+    "manifest_sha256": "7c608a65020b043c172dfdf258f6359d375b2405125f08f1dc2376a2f56eb80a",
+    "entry_sha256": "64b5d9fb56a7545257748dd68361c7909f2acd30e9f5d61df4784a41f651aee0",
+    "query_sha256": "068cd50dd63886b0c20241b2f83387d870e6ddeb628e74daabe6381d0bb1aad6",
+    "verification_sha256": "a8b1ac73c2a14c91193ae22fc109617ee9327ae78b858ab126e59ea6f3ce12a3",
+    "crc_and_extracted_entry_verified": true,
+    "old_released_zip_unchanged": true,
+    "library_file_id": "libfile_fde3_f-071c0cf5aa788191835c4e3bdd594245_47723c41e94c8191aa89f8c107f6c132",
+    "library_version": 0
+  },
+  "command": "python3 -I -B \"$HOME/Downloads/selqiro-pildilogide-jatk-20261210/loe_logi.py\"",
+  "database_read_count": 0,
+  "logs_read_limit": 1,
+  "reuses_exact_accepted_report": true,
+  "accepted_original_relative_path": "Library/Application Support/Selqiro/source-upload-diagnostic-20261210/run-ba72775320365845abe4ad970fef8155/report.json",
+  "local_checks": {
+    "runner_tests": 8,
+    "runner_scenarios": 10,
+    "query_and_contract_tests": 12,
+    "old_parser": "FAIL",
+    "new_parser": "PASS",
+    "new_roundtrip": "PASS",
+    "independent_review": "no blocking findings",
+    "crc_and_extracted_entry": "PASS"
+  },
+  "ui_candidate": {
+    "branch": "work/hobuse-taastamisvaade-20261210",
+    "commit": "2ceaede10230ca5cf192f6c7d33708566d07b9d9",
+    "tree": "3c7476ea178371693fff388f3697c195d7b08c42",
+    "pr": "https://github.com/Taivo17/selqiro/pull/2",
+    "draft": true,
+    "base": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "application_file_sha256": "e2ee3877279b3395aa5fdecd69283780f81f903e025b2d89176dafb97f9de576",
+    "validation_sha256": "1128d765b79193e813699427133c68ca2c8d0bace25a9b717b570f36feeb72f3",
+    "browser_cases_passed": 6,
+    "existing_tests_passed": 104,
+    "build_exit_code": 0,
+    "mac_applied": false,
+    "main_merged": false,
+    "production_verified": false,
+    "automatic_preview_status": "not observed",
+    "source_upload_fixed": false
+  },
+  "history": {
+    "path": "docs/continuity/history/before-source-log-continuation-20261210",
+    "files": {
+      "CURRENT_STATE.json": "963b441f50329e4c2f3a208421b8a7e77611307df677aa3edb58e93b2bfb3f06",
+      "99_V2_HANDOFF_NEXT_CHAT.md": "0d8784902e1b9d6be017d5b6f4548b0c47eafa1c2c5b914893059a9778ac0544",
+      "HOSTED_PORTAL.md": "63731ac366cbb8f72053ca690d80ba581782b7d4089ab0d24da7bfdeae2b69e1"
+    }
+  },
+  "boundaries": {
+    "new_mac_run": "awaiting user report",
+    "hosted_log_result": "not observed",
+    "source_put_error": "not observed",
+    "database_writes": false,
+    "storage_writes": false,
+    "publication_retry": false,
+    "main_updated": false,
+    "production_verified": false
+  },
+  "next": "Run only the new logs continuation once and send its exact report. Keep original journals and drafts."
+}

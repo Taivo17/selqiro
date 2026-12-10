@@ -1,0 +1,129 @@
+{
+  "format": "selqiro_discovery_location_acceptance_v1",
+  "recorded_on": "2026-12-09",
+  "timezone": "Europe/Tallinn",
+  "accepted_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "accepted_tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+  "repository": "Taivo17/selqiro",
+  "report": {
+    "supplied_filename": "selqiro-asukohaotsingu-kaivitus-20261209-raport-20261209-194502Z-64055ae641fc(1).json",
+    "original_filename": "selqiro-asukohaotsingu-kaivitus-20261209-raport-20261209-194502Z-64055ae641fc.json",
+    "sha256": "c53937f22107c17aa7a93d051ea72cbd622884175bc87de40ea23ccbde03c780",
+    "finished_at_utc": "2026-12-09T19:45:02.706+00:00",
+    "stage": "complete",
+    "database": "commit_verified",
+    "database_apply_count": 1,
+    "database_request_sequence": [
+      "read_only_preflight_before",
+      "read_only_preflight_before",
+      "apply_committed_after",
+      "independent_read_only_verify_after"
+    ],
+    "application_tests_reused": 150,
+    "build_artifacts_reverified": 73,
+    "sql_continuation_tests": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "handoff": "passed",
+    "build": "reused_verified",
+    "push": "verified",
+    "local_end_state": "tracked diffs, staged diffs and untracked checks had empty output",
+    "report_original_vercel": "READY_NOT_CHECKED",
+    "report_original_browser": "NOT_CHECKED",
+    "unchanged_original": true
+  },
+  "production_screenshot": {
+    "filename": "Screenshot 2026-12-09 at 21.46.28(1).webp",
+    "sha256": "47f540ac34fac78c0cee831f78a9d0f07ecb0b58bdf5b76ecb98feaa1e060507",
+    "commit_short": "46a5e53",
+    "branch": "main",
+    "title": "Add country-bounded location search",
+    "status": "Ready",
+    "environment": "Production",
+    "observed_limit": "User screenshot, not a Vercel API or deployment-ID read"
+  },
+  "terminal_screenshot": {
+    "filename": "Screenshot 2026-12-09 at 21.59.32.webp",
+    "sha256": "cc9375d2ca854f690072f417626d51c294bb2424c35c743ad80f3f45845d1735",
+    "result": "VALMIS and full accepted commit, plus exact report path"
+  },
+  "github": {
+    "read_method": "GitHub connector GET branches/main",
+    "observed_head": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "observed_tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+    "observed_date": "2026-12-09",
+    "commits_or_writes_to_main_in_acceptance": false
+  },
+  "browser": {
+    "origin": "https://selqiro.vercel.app",
+    "observed_date": "2026-12-09",
+    "session": "signed-out desktop cloud Chrome; English UI",
+    "observed_center_turi": "61ff6da1-9d32-4296-8ef3-f5ae2616f92c",
+    "observed_center_valga": "69328393-0057-4231-a4ad-50a0992bd6e4",
+    "checks": [
+      {
+        "id": "turi_selection_and_distance",
+        "status": "passed",
+        "observed": "Türi suggestion confirmed; 18 listing results. Displayed distances 0, 0, 2, 12...21, 23, 29, 51, 90 km, ascending."
+      },
+      {
+        "id": "shared_place_navigation",
+        "status": "passed",
+        "observed": "EE and same Türi center persisted from listings to services (21 offers), jobs (10 offers) and back to listings."
+      },
+      {
+        "id": "listing_detail_and_return",
+        "status": "passed",
+        "observed": "Listing 221 detail loaded; its Back to listings button returned to same Türi URL, center and 18 results."
+      },
+      {
+        "id": "country_change",
+        "status": "passed",
+        "observed": "Selecting Finland changed URL to /v2/products?country=FI, removed the center, emptied the place input and showed whole-country newest-first. Empty Finland results did not show Estonian offers."
+      },
+      {
+        "id": "valga_context_and_order",
+        "status": "passed_with_limit",
+        "observed": "Estonian Valga city suggestion confirmed. EE remained selected; results began Tartu 78 km, Tori 106 km, Türi 120 km.",
+        "limit": "No matching Latvian comparison offer; not a new cross-border data-pair test."
+      },
+      {
+        "id": "whole_country_legacy_and_pagination",
+        "status": "passed",
+        "observed": "Switch to whole-country EE showed 30 offers including older offers absent from nearby mode. Show more produced 33 article links, 33 unique hrefs, first 30 hrefs unchanged in order."
+      },
+      {
+        "id": "remote_jobs_mode",
+        "status": "passed_with_limit",
+        "observed": "Remote mode selected with EE and retained center; UI states distance is not used and sorts newest first. Empty result remained within selected country.",
+        "limit": "No matching remote job, so no remote result card inspected."
+      }
+    ],
+    "known_tool_recovery": "A getByLabel Country locator found no match; the visible Country combobox was then selected with getByRole. This was an automation locator issue, not a portal error.",
+    "source_binding_limit": "Dashboard screenshot and GitHub head identify the release. Browser did not independently read a deployed commit fingerprint.",
+    "not_checked": [
+      "phone layout and input",
+      "new horse publication with confirmed place",
+      "search does not mutate logged-in profile or restored draft",
+      "signed-in block visibility",
+      "shared keyword transfer",
+      "browser back from later-page detail",
+      "automatic scroll trigger",
+      "load capacity and concurrent users"
+    ]
+  },
+  "next_action": {
+    "actor": "user on existing phone account",
+    "task": "Publish one new test horse offer with explicitly selected Paide location, find it from Türi/EE nearby search, and confirm search-country change does not change profile location.",
+    "old_installer_replay": false
+  },
+  "documentation": {
+    "branch": "work/asukohaotsing-vastuvott-20261209",
+    "scope": "docs only; main and Mac not updated by this acceptance branch",
+    "preserved_previous_state_directory": "docs/continuity/history/before-discovery-location-acceptance-20261209"
+  }
+}
