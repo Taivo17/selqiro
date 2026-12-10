@@ -1,0 +1,98 @@
+{
+  "format": "selqiro-publication-order-prepared-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "status": "PREPARED_NOT_APPLIED",
+  "accepted_base": {
+    "commit": "87615f785f1766c541ef74e641913456343acf48",
+    "tree": "8e74bd70b7dd504efea54f747ad2136f21665054",
+    "source_entries": 3511,
+    "report_sha256": "3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461"
+  },
+  "branch": "work/avaldamisaja-jarjestus-20261210",
+  "package": "selqiro-avaldamisaja-jarjestus-20261210.zip",
+  "behavior": {
+    "horse_sort": "coalesce(first published_at, created_at)",
+    "ordinary_listing": "final public-row creation already equals immutable first publication receipt time",
+    "service_job": "unchanged",
+    "public_schema_version": 1,
+    "internal_marketplace_cursor_epoch": 2,
+    "canonical_timestamps_mutated": false,
+    "historical_installation_mutated": false,
+    "ui_restart_after_paginated_error": true
+  },
+  "checks": {
+    "sql_functional": {
+      "cases": 11,
+      "node_tests": 12,
+      "passed": true
+    },
+    "sql_complete_templates": {
+      "cases": 19,
+      "node_tests": 20,
+      "expected_refusals": 31,
+      "passed": true
+    },
+    "python_contract": {
+      "tests": 9,
+      "passed": true
+    },
+    "frontend_recovery": {
+      "tests": 3,
+      "passed": true,
+      "real_browser": false
+    },
+    "build": {
+      "exit_code": 0,
+      "next": "16.4.6",
+      "build_id": "LgMmiKZ16hgp48g0zwDKF",
+      "routes": 68,
+      "synthetic_config": true
+    }
+  },
+  "proofs": {
+    "tests/discovery-publication-order/proofs/build.json": {
+      "bytes": 120836,
+      "sha256": "ecfe975a6d3d37cee20793ccece10ad473447483e7d092c619c92df91fabfcf0"
+    },
+    "tests/discovery-publication-order/proofs/build.log": {
+      "bytes": 2831,
+      "sha256": "7ab6a5e57532e3ab2a55c30dc77bb828b2c2e3b9d779706f83fa9b25471aad26"
+    },
+    "tests/discovery-publication-order/proofs/contract.json": {
+      "bytes": 3075,
+      "sha256": "f863d8dfc5c864d6f528666fbd88b10298dd06c51e42259b962809ab75f5d172"
+    },
+    "tests/discovery-publication-order/proofs/frontend.json": {
+      "bytes": 1564,
+      "sha256": "18c0a0c5f7a7558efe630e2cbec16d20827e7e6831a7a3f4f59aa281264484f0"
+    },
+    "tests/discovery-publication-order/proofs/frontend.tap": {
+      "bytes": 800,
+      "sha256": "be1ecdbe90c57718c62906d475c71b5ee96e6650c5a357f2437da00a1522a955"
+    },
+    "tests/discovery-publication-order/proofs/functional.json": {
+      "bytes": 7696,
+      "sha256": "c3750c45820a6d130536a56483b52608ee88fe6e7d53947c9a1944942ecb3cc1"
+    },
+    "tests/discovery-publication-order/proofs/guarded.json": {
+      "bytes": 14745,
+      "sha256": "969ca6929da77aa949914b2dc9213cbd9a01c0f373cdb39a9667a266d57981f2"
+    }
+  },
+  "local_database_boundary": [
+    "Local separately pinned PGlite 0.3.14 / PostgreSQL 17 engine only; no hosted database, network or production changes.",
+    "Complete generated preflight/apply/verify templates execute unchanged except documented nonce and observed preflight fingerprints.",
+    "Hosted settings and historical release stamp match the retained contract inside an explicitly synthetic local fixture. No production authority fingerprint is substituted.",
+    "Retained discovery and lifecycle predicates execute; full content/media-finality remains the documented synthetic fixture witness.",
+    "The one explicit mid-transaction fault case adds a local exception after backfill to prove rollback; it is not counted as an unchanged-template success.",
+    "Single-session PostgreSQL atomicity is exercised. This fixture does not simulate concurrent hosted sessions or prove production lock-wait timing."
+  ],
+  "live_acceptance": {
+    "mac_report": "NOT_YET_RUN",
+    "database_readback": "NOT_YET_RUN",
+    "git_commit_push": "NOT_YET_RUN",
+    "vercel_ready_production": "NOT_YET_CHECKED",
+    "existing_draft_order_browser": "NOT_YET_CHECKED"
+  },
+  "next_action": "Run the sealed new Mac installer once, receive its exact JSON report and matching deployment evidence, then inspect existing published-draft ordering."
+}

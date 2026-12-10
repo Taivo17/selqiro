@@ -1,0 +1,286 @@
+{
+  "format": "selqiro-discovery-publication-order-20261210-v1",
+  "schema_version": 1,
+  "postgres_major": 17,
+  "capacity": 10000,
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "release_id": "listing-publication-hosted-preview-v1",
+  "storage_authority_version": "source-part-rfc3986-v1",
+  "before_functions": [
+    {
+      "signature": "discovery_private.refresh(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "6c1c2c1b867af530c25ce51f77b27a2191ad7c372c81043a91a90e39a0f64eb9"
+    },
+    {
+      "signature": "discovery_private.search(text, text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "c184ec53f1ac51103a23e143440313109f45dee051df5368d776c71c7804c55d"
+    }
+  ],
+  "after_functions": [
+    {
+      "signature": "discovery_private.refresh(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "d9064cdcb26b19a1c11aa6d1e65d0a86f9ae32851a6e6772b98194e4aadb9d31"
+    },
+    {
+      "signature": "discovery_private.search(text, text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "5245fe03b3105bc229bc10f7d2c1310a12960379d300e7332d3d637faafa3fa1"
+    }
+  ],
+  "protected_functions": [
+    {
+      "signature": "discovery_private.admit()",
+      "owner": "postgres",
+      "definition_sha256": "1f6946592bb500f35031a6b20da7b6ffa900388def1c20b28d153affdccb592f"
+    },
+    {
+      "signature": "discovery_private.card(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "e80ff5cbb33153830a685b2fbee842d8b8ac37c1175ec173a68abd9e04f4ff7c"
+    },
+    {
+      "signature": "discovery_private.country_box(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "ffc39ce679769ff4a694fd5ffd897b6ca860041aeb7bb1baa4d24a7d85a9b837"
+    },
+    {
+      "signature": "discovery_private.country_code(text)",
+      "owner": "postgres",
+      "definition_sha256": "f97b780b2e45f7de64b6c3b85730282f963c8ea4da809a3354ad00d12990ff3a"
+    },
+    {
+      "signature": "discovery_private.eligible(text, text, jsonb, uuid)",
+      "owner": "postgres",
+      "definition_sha256": "3a865a04f58aadd2f3e57216f01b0a7a533fab24215aa15d2f39d0ff99d617fb"
+    },
+    {
+      "signature": "discovery_private.filters(text, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "ce5aa1c398928aa7705db840b20a5c3c5c8d14478589deeff5ee641b5549d9b8"
+    },
+    {
+      "signature": "discovery_private.metres(double precision)",
+      "owner": "postgres",
+      "definition_sha256": "55f5e248f8f15f7dcce14f77d1c90639c8868ed6e66dcfc13dccfeea5c732d6b"
+    },
+    {
+      "signature": "discovery_private.refresh_binding()",
+      "owner": "postgres",
+      "definition_sha256": "c4a54360928c863cfa01d2191642ce60d9219131423fecc60f0bea43d119f7dd"
+    },
+    {
+      "signature": "discovery_private.refresh_source()",
+      "owner": "postgres",
+      "definition_sha256": "baed3e6c4f28a56be5e86e889011083d63481a616e81b0f83bd112d3120e6613"
+    },
+    {
+      "signature": "discovery_private.space_key(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "e56e305ed276c47ea3207defc5295b86e72ae26782f608ccc5a0fba45fc771b7"
+    },
+    {
+      "signature": "discovery_private.sphere_point(text, text, double precision, double precision)",
+      "owner": "postgres",
+      "definition_sha256": "e8c97fd9a3c2816558a99236f1188ae6e4582fb67475ec9db365322bd082e1a9"
+    },
+    {
+      "signature": "public.search_public_jobs_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "ad29d0b5d81b14ab15b3f2001a27cb368f51b74dfadc8a97a1dac268718a9ead"
+    },
+    {
+      "signature": "public.search_public_marketplace_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "d53a966a861445ebd7d2f4cd782a519047345db56f9bb404f138f07cac632e82"
+    },
+    {
+      "signature": "public.search_public_services_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "c7b5529459b827cc70735932deaea61f78ec8617239a5955c40fe2f0a46b7ac0"
+    }
+  ],
+  "projection": {
+    "columns": [
+      {
+        "name": "kind",
+        "type": "text",
+        "not_null": true,
+        "collation": "\"C\""
+      },
+      {
+        "name": "offer_id",
+        "type": "text",
+        "not_null": true,
+        "collation": "\"C\""
+      },
+      {
+        "name": "scope",
+        "type": "text",
+        "not_null": true,
+        "collation": "\"default\""
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "not_null": true,
+        "collation": null
+      },
+      {
+        "name": "country_code",
+        "type": "text",
+        "not_null": false,
+        "collation": "\"default\""
+      },
+      {
+        "name": "sort_at",
+        "type": "timestamp with time zone",
+        "not_null": true,
+        "collation": null
+      },
+      {
+        "name": "binding_id",
+        "type": "uuid",
+        "not_null": false,
+        "collation": null
+      },
+      {
+        "name": "precision",
+        "type": "text",
+        "not_null": false,
+        "collation": "\"default\""
+      },
+      {
+        "name": "point",
+        "type": "discovery_geo_private.cube",
+        "not_null": false,
+        "collation": null
+      }
+    ],
+    "indexes": [
+      {
+        "live": true,
+        "name": "discovery_offers_country_newest",
+        "ready": true,
+        "valid": true,
+        "definition": "CREATE INDEX discovery_offers_country_newest ON discovery_private.offers USING btree (country_code, scope, sort_at DESC, kind, offer_id)"
+      },
+      {
+        "live": true,
+        "name": "discovery_offers_point_gist",
+        "ready": true,
+        "valid": true,
+        "definition": "CREATE INDEX discovery_offers_point_gist ON discovery_private.offers USING gist (point) WHERE (point IS NOT NULL)"
+      },
+      {
+        "live": true,
+        "name": "offers_pkey",
+        "ready": true,
+        "valid": true,
+        "definition": "CREATE UNIQUE INDEX offers_pkey ON discovery_private.offers USING btree (kind, offer_id)"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "offers_binding_id_fkey",
+        "validated": true,
+        "deferrable": false,
+        "definition": "FOREIGN KEY (binding_id) REFERENCES offer_location_private.command_locations(binding_id) ON DELETE RESTRICT",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK (((point IS NULL) = (\"precision\" IS NULL)))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_check1",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK (((point IS NULL) OR ((binding_id IS NOT NULL) AND (country_code IS NOT NULL) AND (discovery_geo_private.cube_dim(point) = 4) AND discovery_geo_private.cube_is_point(point))))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_check2",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK ((scope =\nCASE kind\n    WHEN 'listing'::text THEN 'marketplace'::text\n    WHEN 'horse_offer'::text THEN 'marketplace'::text\n    WHEN 'service'::text THEN 'services'::text\n    ELSE 'jobs'::text\nEND))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_country_code_fkey",
+        "validated": true,
+        "deferrable": false,
+        "definition": "FOREIGN KEY (country_code) REFERENCES discovery_private.countries(code)",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_kind_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK ((kind = ANY (ARRAY['listing'::text, 'horse_offer'::text, 'service'::text, 'job'::text])))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_offer_id_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK (((length(offer_id) >= 1) AND (length(offer_id) <= 64)))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_pkey",
+        "validated": true,
+        "deferrable": false,
+        "definition": "PRIMARY KEY (kind, offer_id)",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_precision_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK ((\"precision\" = ANY (ARRAY['locality'::text, 'region'::text])))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_scope_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK ((scope = ANY (ARRAY['marketplace'::text, 'services'::text, 'jobs'::text])))",
+        "initially_deferred": false
+      },
+      {
+        "name": "offers_sort_at_check",
+        "validated": true,
+        "deferrable": false,
+        "definition": "CHECK (isfinite(sort_at))",
+        "initially_deferred": false
+      }
+    ]
+  },
+  "triggers": [
+    {
+      "relation": "offer_location_private.horse_locations",
+      "name": "discovery_horse_binding",
+      "definition": "CREATE TRIGGER discovery_horse_binding AFTER INSERT OR DELETE OR UPDATE ON offer_location_private.horse_locations FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_binding('horse_offer', 'horse_offer_id')",
+      "enabled": "O"
+    },
+    {
+      "relation": "public.horse_offers",
+      "name": "zz_discovery_horse_source",
+      "definition": "CREATE TRIGGER zz_discovery_horse_source AFTER INSERT OR DELETE OR UPDATE ON public.horse_offers FOR EACH ROW EXECUTE FUNCTION discovery_private.refresh_source('horse_offer')",
+      "enabled": "O"
+    }
+  ],
+  "source_hashes": {
+    "supabase/repairs/20261210_discovery_publication_order/changes.sql": "a1c569d62b226eea8cc693d96c5179bc19ac47f70a6143b46fcaaa292fe35fb3",
+    "supabase/repairs/20261210_discovery_publication_order/backfill.sql": "9a733fd70c3b00e2264c9b8ec750dc504f842f146cb566bcf973979da7df2ff4",
+    "supabase/releases/discovery-location-v1/target-manifest.json": "a59c87ec5d67990b8feb61c424e302164ea4e5a8850ab932724e0916ecfde89d"
+  },
+  "historical_release_fingerprint": "e1612dade0a5bf7a99ce2f725faa9e2fb130beea1163b5999198db91445d5167"
+}

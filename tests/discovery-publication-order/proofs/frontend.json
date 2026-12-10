@@ -1,0 +1,20 @@
+{
+  "format": "selqiro-publication-order-frontend-recovery-v1",
+  "tests": 3,
+  "passed": true,
+  "baseline_tests_failed": 3,
+  "evidence_type": "Actual component, hook and pager executed with deterministic hook and element harness. No real browser/DOM or network.",
+  "command": "node --test --test-reporter=tap tests/discovery-publication-order/frontend-recovery.test.cjs",
+  "tap_sha256": "be1ecdbe90c57718c62906d475c71b5ee96e6650c5a357f2437da00a1522a955",
+  "input_sha256": {
+    "tests/discovery-publication-order/frontend-recovery.test.cjs": "8c497e7760b94c27f950a16de7708cbf691bf7f62dc744f583e61f50055a8c95",
+    "tests/discovery-location-v1/frontend-hook-harness.cjs": "4e0b274a5c2c44199d255aaa16ab13c1550b2a934bfca7702faf29d2279aed40",
+    "src/shared/discovery/LocationResults.tsx": "395a38131fe0327c93149b98bff777cf4aa72d18ef2246be12b62257d18b4bcc",
+    "src/shared/discovery/useLocationResults.ts": "78aede07976f42531359ec4cea019f9a23d60650321def99887fb215dff8a465",
+    "src/shared/discovery/scrollPages.ts": "8300fcdd4891008fa8767fa035abe4e2d5cef774493d5a1d0254718bad290003",
+    "src/shared/discovery/useScrollPages.ts": "77ded78560ec18340363a78fa6a95e3bdbdc2651414a313c5deb6968e59606f0",
+    "src/shared/discovery/readDiscoveryPage.ts": "9617bebecc56a8c783e5df9d59d09c4e9a9c4aaaec157e3aa13b94b181b0d9f5",
+    "src/shared/discovery/useScrollBatchTrigger.ts": "277f78b40d6b90b64e5c6bfb8ec6470a44e5dec2c912fb5f83e8fd1f3c01fd28",
+    "src/shared/discovery/discoveryMessages.ts": "2c6ebcdbc95cd4af006ab3b2843818af029582135885a6f826cc51aae283f2a7"
+  }
+}

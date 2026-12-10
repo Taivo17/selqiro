@@ -4295,3 +4295,36 @@ jätk nõuab nende sisendite, logide ja artefaktide uut vastavuskontrolli.
 Lõplik paketi baitide pitseerimine ning kasutaja uus Maci jooks, SQL-i
 rakendumine, commit/push, matching Ready / Production ja Garaaz vaate
 kontroll jäävad eraldi tõendada. Uusi profiilifunktsioone ei rakendatud.
+
+<!-- SELQIRO_PUBLICATION_ORDER_PREPARED_20261210 -->
+## 10.12.2026 — esimese avaldamisaja järjestus ette valmistatud
+
+Kasutaja võttis 87615f7 fotovaliku paranduse vastu: olemasoleva hobusemustandi
+kahe fotoga avaldamine õnnestus arvutis ja telefonis. Järgmise tööna kinnitas
+kasutaja avaliku „Uuemad enne” järjestuse parandamise. Auditi alusel oli
+esimene `published_at` ja kehtivus õige, kuid hobuse otsinguprojektsioon kasutas
+mustandi `created_at` aega.
+
+Eraldi `20261210_discovery_publication_order` parandus muudab hobuse
+projektsiooni ajaallika `coalesce(published_at, created_at)` väärtuseks ning
+uuendab ainult olemasolevate hobuseridade erinevad `sort_at` väärtused.
+Algallika ajatemplid, avaldamisajalugu, asukohad, teised pakkumised ja
+ajalooline paigalduskviitung säilivad. Tavakuulutuse lõplik kirjutaja loob
+avaliku rea ja muutumatu kviitungi sama serveriajaga; selle haru säilib.
+
+Turuotsingu vana lehekülje kontekst aegub teadlikult. Teenuste/töö kontekst ja
+avalik skeem jäävad samaks. `LocationResults` näitab kuvatud tulemuste juures
+tekkinud lugemisvea korral olemasolevat „Näita algusest” tegevust.
+
+Kontrollid: 11 sisulist SQL-katset, 19 täieliku SQL-malli juhtumit koos 31
+oodatud keeldumisega, 9 Python-lepingukontrolli, 3 tegeliku komponendi/hook'i
+jätkamistesti ning värske Next.js 16.4.6 build koos TypeScriptiga ja 68 teega
+läbisid. SQL-katsed on PGlite 0.3.14 / PostgreSQL 17.5 sünteetilises keskkonnas;
+need ei ole elava andmebaasi ega päris kontoga brauseri katsed. Täpsed sisendid
+ja tõendid: `tests/discovery-publication-order/proofs/`.
+
+Maci pakett kontrollib täpset main 87615f7 alust, uusi sihitud kontrolle ja
+värsket build'i, teeb ühe kaitstud SQL-toimingu ning eraldi järelkontrolli.
+Commit/push nõuavad kinnitatud tulemust. Uue paketi tegelik Maci raport,
+SQL-i kinnitatud seis ja Ready / Production on väljastamisel veel ootel.
+Üks kehtiv käsk on `docs/continuity/HOSTED_PORTAL.md` failis.

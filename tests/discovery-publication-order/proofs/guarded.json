@@ -1,0 +1,423 @@
+{
+  "format": "selqiro-discovery-publication-order-guarded-v1",
+  "passed": true,
+  "cases": [
+    {
+      "name": "read-only preflight recognizes before state and independent verify rejects it",
+      "passed": true
+    },
+    {
+      "name": "exact apply commits one corrected sort value and independent verify confirms preservation",
+      "passed": true
+    },
+    {
+      "name": "fresh after preflight and reapply are physical no-ops; old before binding is rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid nonce and wrong preflight fingerprints cannot authorize writes",
+      "passed": true
+    },
+    {
+      "name": "intervening authority change rejects a stale preflight without mutation",
+      "passed": true
+    },
+    {
+      "name": "only one replaced target function is rejected as a partial installation",
+      "passed": true
+    },
+    {
+      "name": "both new functions without the backfill are rejected as inconsistent projection state",
+      "passed": true
+    },
+    {
+      "name": "unknown target definition is rejected without replacing it",
+      "passed": true
+    },
+    {
+      "name": "changed protected definition is rejected rather than overwritten",
+      "passed": true
+    },
+    {
+      "name": "wrong project and historical release settings cannot be adopted",
+      "passed": true
+    },
+    {
+      "name": "nonfinite source publication time is rejected before changing the projection",
+      "passed": true
+    },
+    {
+      "name": "missing horse projection is rejected without inserting or deleting source data",
+      "passed": true
+    },
+    {
+      "name": "orphan horse projection is rejected without silently removing it",
+      "passed": true
+    },
+    {
+      "name": "migration capacity rejects more than 10000 horse sources before hashing or updating them",
+      "passed": true
+    },
+    {
+      "name": "unexpected derived-table trigger blocks the repair before any writes",
+      "passed": true
+    },
+    {
+      "name": "unexpected derived-table rewrite rule blocks the repair",
+      "passed": true
+    },
+    {
+      "name": "private projection grants to browser and service roles are rejected",
+      "passed": true
+    },
+    {
+      "name": "fault after both replacements and backfill rolls back functions rows and receipt",
+      "passed": true
+    },
+    {
+      "name": "independent verification rejects drift introduced after a successful apply",
+      "passed": true
+    }
+  ],
+  "rejections": [
+    {
+      "stage": "verify",
+      "message": "discovery_publication_order_not_installed",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_original_fingerprint_changed",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "verify",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "verify",
+      "message": "discovery_publication_order_nonce",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_original_fingerprint_changed",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_original_fingerprint_changed",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_original_fingerprint_changed",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_target_drift_or_partial",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "discovery_publication_order_target_drift_or_partial",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_projection_sort",
+      "code": "P0001"
+    },
+    {
+      "stage": "verify",
+      "message": "discovery_publication_order_projection_sort",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_target_drift_or_partial",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_retained_contract_drift",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_project_binding",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_historical_installation",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_source_time",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_projection_membership",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_projection_membership",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_capacity",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_projection_write_authority",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_projection_write_authority",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_private_exposure",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_private_exposure",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_private_exposure",
+      "code": "P0001"
+    },
+    {
+      "stage": "preflight",
+      "message": "discovery_publication_order_private_exposure",
+      "code": "P0001"
+    },
+    {
+      "stage": "apply",
+      "message": "fixture_failure_after_publication_sort_backfill",
+      "code": "P0001"
+    },
+    {
+      "stage": "verify",
+      "message": "discovery_publication_order_projection_sort",
+      "code": "P0001"
+    }
+  ],
+  "receipts": [
+    {
+      "stage": "preflight",
+      "state": "before",
+      "format": "selqiro-discovery-publication-order-20261210-v1",
+      "read_only": true,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "offer_rows_read": true,
+      "base_fingerprint": "34afcde8198eaa4de4e6bd61b1416ef9830a003b8d4bf3f32f3f64b0c3945248",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "changed_sort_count": 0,
+      "target_fingerprint": "2dd8491ddbb0a8c12e291aaa5a7a3d758a313856070913d61f3cf451f9d17e46",
+      "offer_rows_exported": false,
+      "account_rows_exported": false,
+      "authority_fingerprint": "4072792f70d64cfbc44803e8cf4da1ab1055628c841ae0dde5e9083e375937ce"
+    },
+    {
+      "stage": "apply",
+      "state": "after",
+      "format": "selqiro-discovery-publication-order-20261210-v1",
+      "read_only": false,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "offer_rows_read": true,
+      "base_fingerprint": "34afcde8198eaa4de4e6bd61b1416ef9830a003b8d4bf3f32f3f64b0c3945248",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "changed_sort_count": 1,
+      "target_fingerprint": "cdd0ff262fe6a65e45285a9f5bebc2d24b92f1a4f855ea026115f310ee3d2eba",
+      "offer_rows_exported": false,
+      "account_rows_exported": false,
+      "authority_fingerprint": "4072792f70d64cfbc44803e8cf4da1ab1055628c841ae0dde5e9083e375937ce"
+    },
+    {
+      "stage": "verify",
+      "state": "after",
+      "format": "selqiro-discovery-publication-order-20261210-v1",
+      "read_only": true,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "offer_rows_read": true,
+      "base_fingerprint": "34afcde8198eaa4de4e6bd61b1416ef9830a003b8d4bf3f32f3f64b0c3945248",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "changed_sort_count": 0,
+      "target_fingerprint": "cdd0ff262fe6a65e45285a9f5bebc2d24b92f1a4f855ea026115f310ee3d2eba",
+      "offer_rows_exported": false,
+      "account_rows_exported": false,
+      "authority_fingerprint": "4072792f70d64cfbc44803e8cf4da1ab1055628c841ae0dde5e9083e375937ce"
+    }
+  ],
+  "boundaries": [
+    "Local separately pinned PGlite 0.3.14 / PostgreSQL 17 engine only; no hosted database, network or production changes.",
+    "Complete generated preflight/apply/verify templates execute unchanged except documented nonce and observed preflight fingerprints.",
+    "Hosted settings and historical release stamp match the retained contract inside an explicitly synthetic local fixture. No production authority fingerprint is substituted.",
+    "Retained discovery and lifecycle predicates execute; full content/media-finality remains the documented synthetic fixture witness.",
+    "The one explicit mid-transaction fault case adds a local exception after backfill to prove rollback; it is not counted as an unchanged-template success.",
+    "Single-session PostgreSQL atomicity is exercised. This fixture does not simulate concurrent hosted sessions or prove production lock-wait timing."
+  ],
+  "postgres": "17.5",
+  "exact_apply": {
+    "changed_sort_count": 1,
+    "source_and_location_rows_unchanged": true,
+    "historical_installation_row_unchanged": true,
+    "authority_preserved": true,
+    "independent_readback": true
+  },
+  "fault_injection": {
+    "stage": "after backfill and both function replacements",
+    "rolled_back": true,
+    "template_modified_only_for_this_fault": true
+  },
+  "inputs": [
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/expected-contract.json",
+      "sha256": "1e5f088e5cf1dfda87f4d22d901d8f7cde8e32510614d1ffe276cfed8053c5b5"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/receipt-pins.json",
+      "sha256": "1272096d3a4383cbb5188a4eb9650e9f9b64e3b7bc3d08cc7a0973bc6e21afd7"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/preflight.sql",
+      "sha256": "f2e77562ebda02aa5fb6f1c93e4dd2a5be1134e9931cee83018366fa1b50afb6"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/apply.sql",
+      "sha256": "ee701cd7e8de4882241ca95d9fc753392fac633ca9c8be704d71ebce73bb0766"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/verify.sql",
+      "sha256": "f656eeab5d87d610205495454d0b4b646c5ea5f2858936d4c3a5ee923ae693cd"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/catalog.sql",
+      "sha256": "39af36628e22bf8569edd6e4b83ebffa1cb1f0062dd97db2c375b89a7c9b6d64"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/guards.sql",
+      "sha256": "db5e448d98b6f93c94c817f3d0765c91420846ffdbc9323176b90cdb6f9b0c85"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/row_checks.sql",
+      "sha256": "3b59835a5a935bf994cc8b025fac164860be7c6ebf091b22bfd127c470da72df"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/changes.sql",
+      "sha256": "a1c569d62b226eea8cc693d96c5179bc19ac47f70a6143b46fcaaa292fe35fb3"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/backfill.sql",
+      "sha256": "9a733fd70c3b00e2264c9b8ec750dc504f842f146cb566bcf973979da7df2ff4"
+    },
+    {
+      "path": "supabase/repairs/20261210_discovery_publication_order/build_release.py",
+      "sha256": "8c7c7e69a9b87d2df10e3734b54e41943abdf79dc01e0defa758aaa7addf69bd"
+    },
+    {
+      "path": "supabase/releases/profile-location-v1/changes.sql",
+      "sha256": "efb63861ed24b046df17cfcf4d634e8fc292fac75514b920a99f4f1eb3b5369d"
+    },
+    {
+      "path": "supabase/repairs/20261111_service_activity/01_state.sql",
+      "sha256": "bd8ddfd7b9844bbb52abd2eac60f1017f826df7c31862b0eb1206c15b4b6c061"
+    },
+    {
+      "path": "supabase/releases/account-service-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "2dcc73d748dbdfe6bccfd55d02ce1038e2bd9b9d66cd5f3ecf364bd6f81b1527"
+    },
+    {
+      "path": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "sha256": "a41834df2927f690e193b546539390afb72100e292ab617ef8e47aa6a425e95d"
+    },
+    {
+      "path": "supabase/repairs/20261116_jobs_public/03_content.sql",
+      "sha256": "9d449056030e5af3def0c421c9596ab0a133f98c074ff1967e7623d60658f7ba"
+    },
+    {
+      "path": "supabase/repairs/20261121_personal_jobs/03_visibility.sql",
+      "sha256": "b470831cdb5b526b4e1e913e29c4a53cbe3fa6fe25f542c125b4143012c1538a"
+    },
+    {
+      "path": "supabase/releases/account-job-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "cbf49ba81d4aeeea527c8e86b6c0111f3c33a668f7ec129d5f51d6021f7feb8a"
+    },
+    {
+      "path": "supabase/repairs/20261121_job_image_read/01_public_fields.sql",
+      "sha256": "f77979e3b0f44a8b20c7ad328b2c8f0a1fa2cb2e77f552bf13d2dacd88364c6e"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/00_core.sql",
+      "sha256": "1f5edf660e139ec1a67d01157a66ae5ddefb185eed4d5a10515ad6502f7e9eff"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/01_centers.sql",
+      "sha256": "2d46808d3c7e502ebfbf0eb884c0ba127bb1fd789ff71b1fdbe641168c4fc187"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/03_projection.sql",
+      "sha256": "bce5e1911d3a4df605d9bc773b01e9f38b5f3bafc0f846e37d074eea827b223c"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "path": "supabase/releases/discovery-location-v1/05_search.sql",
+      "sha256": "6118f51dfcdc270a378f9800cad6c210083cb149f9ae85d8fc8ea37d90c744ee"
+    },
+    {
+      "path": "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql",
+      "sha256": "1fb33e3d2d5403ce599f43e96550c523d160e21b2fa2261f52979d971fc3d58b"
+    }
+  ],
+  "test_sha256": "f896f222d8a07fac03a1fef68ad53539ec76b33b53cfc0adcfb0a84e275e404c",
+  "fixture_sha256": "e68af75a4f3c339b3f3170a9d1fcb9dcb7ae4e1fd9ee5d387e36b6bfdba9bf8c"
+}
