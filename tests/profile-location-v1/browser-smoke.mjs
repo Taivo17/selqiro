@@ -97,11 +97,11 @@ try {
   assert.equal(first.save.patch.country, "Estonia");assert.equal(first.save.patch.city, "Paide");assert.equal(first.saved.location.country_code, "EE");
   proof.cases.push({name: "private legacy -> keyboard EE/Paide -> one atomic Save", requests: 1, location_fields: Object.keys(first.save.location)});
 
-  await page.getByLabel("Kirjeldus", {exact: true}).fill("See kirjeldus jääb alles.");
+  await page.getByLabel("Tutvustus (Valikuline)", {exact: true}).fill("See kirjeldus jääb alles.");
   await page.getByRole("button", {name: "Eemalda asukoht", exact: true}).click();
   assert.equal(await country(page).inputValue(), "");assert.equal(await city(page).inputValue(), "");
   await page.getByRole("button", {name: "Taasta salvestatud asukoht", exact: true}).click();
-  assert.equal(await city(page).inputValue(), "Paide");assert.equal(await page.getByLabel("Kirjeldus", {exact: true}).inputValue(), "See kirjeldus jääb alles.");
+  assert.equal(await city(page).inputValue(), "Paide");assert.equal(await page.getByLabel("Tutvustus (Valikuline)", {exact: true}).inputValue(), "See kirjeldus jääb alles.");
   await page.getByRole("button", {name: "Eemalda asukoht", exact: true}).click();await save(page).click();await saveCount(page, 2);
   const cleared = await page.evaluate(() => window.__profileLocation.saves[1]);
   assert.deepEqual(cleared.location, {action: "clear"});assert.equal(cleared.patch.country, "");assert.equal(cleared.patch.city, "");

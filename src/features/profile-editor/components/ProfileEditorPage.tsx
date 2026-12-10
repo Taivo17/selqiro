@@ -98,7 +98,7 @@ export default function ProfileEditorPage() {
         <h2 className="text-xl font-black">{t("details")}</h2>
         {textField("display_name", "name", "nameHelp", true)}
         <div>
-          <label htmlFor="profile-bio" className="text-sm font-bold">{t("bio")}</label>
+          <label htmlFor="profile-bio" className="text-sm font-bold">{t("bio")} <span className="font-normal text-neutral-600">({t("optional")})</span></label>
           <textarea id="profile-bio" name="bio" rows={5} value={view.draft.bio} disabled={disabled}
             aria-invalid={!!view.errors.bio} aria-describedby={`profile-bio-help profile-bio-count${view.errors.bio ? " profile-bio-error" : ""}`}
             onChange={event => session.edit("bio", event.target.value)} className={`${input} resize-y`}/>

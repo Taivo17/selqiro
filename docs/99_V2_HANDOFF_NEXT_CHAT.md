@@ -1,47 +1,45 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — otsene kuulutuste algvaade vastu võetud; asukohavälja tühjendamise parandus valmis
+Seisukirje: 10.12.2026 Europe/Tallinn — profiili püsiv tutvustus kohalikult kontrollitud
 
 ## Praegune checkpoint
 
-main 00bdfb9 raport, Git-puu ja Ready / Production kuvatõmmis kattuvad; kasutaja kinnitas kohe kuulutustesse avanemist. Uus tähelepanek: kohanime tühjendamine jättis tulemused peitu. Ühise välja parandus taastab valitud riigi tulemused, säilitades märksõna ja filtrid. 54 sihitud kontrolli, lint, värske ehitus ja 8 brauserikatset läbisid; uue paranduse Maci väljalase on ootel.
+Profiili valikuline püsiv tutvustus on esimese sidusa rakendussammuna valmis ja kohalikult kontrollitud. Senine bio kuvatakse ühe jaotisena; tühja teksti korral jaotist ei ole. Näidisteated ja toiminguta päisenupud on eemaldatud. Paigaldatud Production on endiselt vastu võetud main 972c021; uue paketi Maci jooks ja kasutajakinnitus on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud lähtekoht:** main 00bdfb91054b5dc0931053281c34b14fe433ebed, tree b89255044e82616eeffe900bf1deae491f10d69a. Raport, täielik 3584 faili inventar ja origin/main lugemine kinnitatud.
-- **Muudatus:** Ainult DiscoveryLocationPicker: kasutaja lõplik tühi sisend kutsub olemasolevat riigivaadet. Ootel valikud katkestatakse; riik, märksõna ja rubriigi filtrid säilivad, sort/lehekülg lähtestuvad.
-- **Piir:** Osaline kohanimi jääb kinnitamist ootama; vigast või lahendamata URL-i ei laiendata tühja renderdatud välja tõttu. SQL-i, Storage’i, profiili, teenuseseadete ega sõltuvuste muudatusi ei lisata.
-- **Tööharu:** work/asukoha-tuhjendamine-20261210, algus paigaldatud main 00bdfb9 pealt.
-- **Varasem avaldamisluba:** Eelmise paranduse GitHubi avaldamise peatus on kasutaja jah luban vastuse ja tehtud Maci paigaldusega lõpetatud. Ajaloolised loa oote tekstid ei ole praegune juhis.
+- **Jätkamisluba:** Kasutaja teeme järgmise ja varasem avaldamisluba kehtivad. Jälgimine, piltidega teated ja päris Uudised ei ole selle paketi osa; nende audit ja järgmine leping on kirjas.
+- **Muudatus:** Kolm profiili kuvafaili; olemasoleva bio salvestus, 2000 märgi piir, tühjendamine, identiteedi/revisjoni ning asukoha leping säilivad. Kahe olemasoleva testi fixture/label viidi praeguse kujuga kooskõlla; sõltuvusi ega skeemi ei muudeta.
+- **Paigaldatud alus:** main 972c021c26c332b3d08ba605c35f44ec1d139197, tree a599ea20f4de39227800d5f6bac081947e5e3cc3, 3599 faili; riigivaate taastumine on kasutaja kinnitatud.
+- **Tõendi piir:** 92 olemasolevat Node-testi, 11 tegelike komponentide piiratud sünteetilist UI-juhtumit ja värske ehitus; päris konto ega Productioni tutvustuse salvestamist pole selles keskkonnas tehtud.
+- **Tööharu:** work/profiili-tutvustus-20261210; sisaldab ka eelmise asukohaparanduse vastuvõtudokumente. Paigalduspaki alus on tegelik main 972c021, mitte hilisem dokumentatsiooniharu.
 
 ## Tegelik kohalik katse
 
-- 54/54 Node-kontrolli: 10 uut tühjendamise regressiooni ja 44 senist sisenemise/asukoha kontrolli. Samad uued testid annavad eelmise koodiga 7 tõrget ja parandatud koodiga null.
-- Muudetud ühise komponendi lint ja värske Next.js 16.4.6 ehitus koos TypeScriptiga ja 68 teega läbisid; build ID 7bLLaA5ZUvoRC3OSpHf57.
-- 8/8 tegelike komponentide brauserikatset läbisid: kolm rubriiki, riigi/filtrite säilimine, hilinenud vastus, vana lehekülje eemaldamine, vigane URL ning 390/320 px vaated. Vigu ega lähtefailide muutumist jooksu ajal polnud.
-- Tõend: tests/clear-location/proof/verification.json. Transport ja Next-navigeerimine on selles brauserifiksatuuris kontrollitud; Productioni andmeid, päris Safarit/telefoni või uut paigaldust ei kinnitata.
+- 92/92 testi läbisid viies olemasolevas profiili, asukoha, ettevõtte aadressipunkti ja avaliku lugemise/map komplektis. Vana render-fixture puudus kordus ka alusel 972c021 ning parandati ainult fixture andmetes.
+- 11/11 piiratud UI-juhtumit: üks tutvustus, tühi/null/whitespace, EN/ET, tekstina HTML, reavahed, 2000 märki ja 320/390/1280 px. Olemasoleva sünteetilise salvestuse järel säilisid tutvustus ja asukoht.
+- Next.js 16.4.6 värske build läbis, 68 teed, build BsfvPOS_jScWbSi_OvNK0; kasutati sünteetilisi build-sätteid. Tõend: proofs/profile-introduction-20261210/verification.json.
+- Lint ei lisanud leide: redaktori muutmata ridadel 22–23 on samad üheksa react-hooks/refs teadet nagu paigaldatud alusel. Täielikku puhast lint-tulemust ei väideta.
 
 ## Production / kasutajaliides
 
-- 00bdfb9 paigaldus ja otsene kuulutuste algvaade on oma ulatuses vastu võetud; eraldi fail direct-discovery-accepted-20261210.json seob raporti, kuvatõmmised ja kasutaja kinnituse.
-- Kahe fotoga mustandist avaldamine arvutis ja telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on varasemalt kasutaja kinnitatud. Neid ei korrata.
-- Uue asukohavälja tühjendamise paranduse Maci paigaldus, Ready / Production ja päris kasutaja vastuvõtt on veel ootel.
+- Paigaldatud ja vastu võetud: 972c021 asukohavälja tühjendamine ning 00bdfb9 kohe kuulutustesse avanemine; varasemad fotode, mustandite, järjestuse ja telefoni asukoha vastuvõtud säilivad.
+- Uue tutvustuse Maci --publish jooks, sellele vastav Ready / Production ning kasutaja päris profiilikatse on ootel. Kohalikku või Preview kontrolli ei nimetata Productioni kinnituseks.
 
 ## Üks järgmine töö
 
-Paigalda selqiro-asukoha-tuhjendamine-20261210.zip täpselt main 00bdfb9 pealt. 54 testi, üleandmise kontroll ja värske ehitus peavad läbima enne commit/push’i. Seejärel kontrolli raportit ja sama commit’i Ready / Production; kasutaja tühjendab valitud linna ning näeb valitud riigi tulemusi koos säilinud märksõna/filtritega. Järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja Uudised.
+Paigalda selqiro-profiili-tutvustus-20261210.zip olemasoleva Maci --publish töövooga; võta vastu sama jooksu raport, täpse commit’i Ready / Production ja üks tutvustuse muutmise/avaliku kuva katse. Seejärel jätka jälgimise serverilepinguga: enne uusi kirjutusi loe auditidokumendi piiratud värske kataloog. Tööjärjekord: tutvustus → jälgimine → piltidega teated ja päris Uudised.
 
-**Peatumisel:** Säilita main 00bdfb9 paigalduse ja varasemate vastuvõttude tõendid. Uus paigaldaja muudab ainult seotud lähtefaile. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ja peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata.
+**Peatumisel:** Säilita eelmine paigaldus, väljastatud paketid ja päevikud. Uue paketi ootamatu alus, osaline jooks või ebakindel tulemus peatab selle sama raportiga; ära lähtesta päevikuid ega korda oletuslikku kirjutust. Jälgimist ei ehitata vana pimedalt ümberlülitava RPC ega kogu jälgimisnimekirja brauserisse laadimise peale.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/PRODUCT_WORK_QUEUE.md — järjekord; otsene kuulutuste algvaade on vastu võetud.
-- docs/architecture/discovery-clear-location-20261210.md — tühjendamise käitumine ja säilivad piirid.
-- docs/continuity/clear-location-prepared-20261210.json ja tests/clear-location/proof/verification.json — uus kohalik tõend; Maci/Productioni vastuvõtt ootel.
-- docs/continuity/direct-discovery-accepted-20261210.json — eelmise paigalduse täpne vastuvõtt.
-- docs/continuity/HOSTED_PORTAL.md — käesoleva paranduse üks paigalduskäsk.
-- docs/continuity/discovery-phone-accepted-20261210.json ja publication-order-accepted-20261210.json — varasemad vastuvõtud säilivad.
+- docs/continuity/profile-introduction-prepared-20261210.json ja proofs/profile-introduction-20261210/verification.json — uus piiratud väljalase ja tõendid.
+- docs/continuity/HOSTED_PORTAL.md — pakett, käsk ja päris kasutajakatse.
+- docs/architecture/profile-introduction-following-audit-20261210.md — olemasolev tutvustuse leping, jälgimise kitsas kataloog ja järgmine teostus.
+- docs/continuity/PRODUCT_WORK_QUEUE.md — kokkulepitud tootejärjekord.
+- docs/continuity/clear-location-accepted-20261210.json ning proofs/clear-location-installation-audit-20261210.json — paigaldatud alus ja varasem vastuvõtt.
 
 ## Säilivad piirid
 
@@ -67,17 +65,17 @@ Paigalda selqiro-asukoha-tuhjendamine-20261210.zip täpselt main 00bdfb9 pealt. 
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
-- Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Tootenäidiste ümberkorraldus, Uudised, reklaamid, tasuline esiletõstmine, konto sulgemine ja maksed on edasine töö; enne lõpetatakse töökindlus ja asukohaotsing.
+- Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Töökindluse/asukoha vastuvõtu järel algas tutvustuse etapp. Jälgimine, piltidega teated, päris Uudised, esiletõstmine, reklaamid, konto sulgemine ja maksed on edasine töö.
 - Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Kohe kuulutustesse avanemine on 00bdfb9 alusel vastu võetud. Praegune jätkuparandus taastab linna/piirkonna tühjendamisel valitud riigi tulemused. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
+- Kohe kuulutustesse avanemine on 00bdfb9 ning asukohavälja tühjendamisel riigivaate taastumine on 972c021 alusel oma tõendiulatuses vastu võetud. Järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja päris Uudised; järgnevad esiletõstmine, reklaamid ning avamiseelne lõpetamine. Salvestatud otsing jääb hilisemaks tööks.
 
 ## Keskkond
 
-- Kasutaja Mac /Users/taivo/selqiro; kinnitatud main 00bdfb91054b5dc0931053281c34b14fe433ebed. Teenuse autentimine ja sätted jäävad olemasolevaks.
-- Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post on hilisem avamiseelne töö.
-- Parandus on isoleeritud tööharus work/asukoha-tuhjendamine-20261210. Kohalik ehitus kasutab sünteetilisi teenuseseadeid.
+- Kasutaja Mac /Users/taivo/selqiro, kinnitatud main 972c021c26c332b3d08ba605c35f44ec1d139197. Uus pakett kontrollib täielikku allikapuud ja olemasolevaid sõltuvusi.
+- Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.
+- Uus samm muudab ainult kuvakoodi, olemasolevate testide sobivust ja tööjärge; andmebaasi, Storage’i, autentimist ega sõltuvusi ei paigalda.
 
 ## Ajalugu (mitte praegused käsud)
 

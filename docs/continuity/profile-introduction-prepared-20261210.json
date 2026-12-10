@@ -1,0 +1,37 @@
+{
+  "format": "selqiro-profile-introduction-prepared-20261210-v1",
+  "status": "LOCAL_CHANGE_VERIFIED_AWAITING_MAC_RELEASE",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "base_commit": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "base_tree": "a599ea20f4de39227800d5f6bac081947e5e3cc3",
+  "work_branch": "work/profiili-tutvustus-20261210",
+  "application_changes": [
+    "src/features/profile-editor/components/ProfileEditorPage.tsx",
+    "src/features/profile-editor/i18n/messages.ts",
+    "src/features/public-profile/components/PublicProfilePage.tsx"
+  ],
+  "existing_test_changes": [
+    "tests/profile-editor.test.cjs",
+    "tests/profile-location-v1/browser-smoke.mjs"
+  ],
+  "proof": "docs/continuity/proofs/profile-introduction-20261210/verification.json",
+  "proof_sha256": "fd4801c99c0b6b05e5280d1421bcf4ab7fc044ada2415cf3b53f8b9f2f980851",
+  "checks": {
+    "node_passed": 92,
+    "bounded_ui_cases_passed": 11,
+    "lint": "NO_NEW_FINDINGS; nine existing refs diagnostics preserved",
+    "fresh_build": "PASS",
+    "routes": 68,
+    "build_id": "BsfvPOS_jScWbSi_OvNK0"
+  },
+  "updater": {
+    "name": "selqiro-profiili-tutvustus-20261210",
+    "expected_source_count": 3599,
+    "code_only": true,
+    "mac_run": "PENDING",
+    "ready_production": "PENDING",
+    "user_acceptance": "PENDING"
+  },
+  "authorization": "Continuation of the user-authorized Selqiro development and reviewed source-publication workflow. No new approval is needed for this reversible local preparation or reviewed work-branch publication; main publication remains the existing Mac --publish workflow.",
+  "next_stage": "Bounded fresh following catalog read and an authenticated desired-state follow contract; image announcements and real News follow separately. Do not revive the old blind-toggle or client-wide-follow-list feed."
+}

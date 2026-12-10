@@ -1,0 +1,42 @@
+{
+  "format": "selqiro-profile-introduction-independent-source-review-v1",
+  "baseline_commit": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "status": "PASS",
+  "reviewer": "separate read-only agent; not the implementation author",
+  "reviewed_files": [
+    {
+      "path": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "sha256": "98456571d8db6f75c59a7d1b19b00181e1ce054023ec64fb8cbb97a6335cea95"
+    },
+    {
+      "path": "src/features/profile-editor/i18n/messages.ts",
+      "sha256": "8748c53aaf7060fa70e8c2833e50fe81c2da09807cc59264b686b33e62df5ced"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfilePage.tsx",
+      "sha256": "21b04d10e91f85c1322baa4ecbebc0e8755b302e9bc9f844d8cfe33605670223"
+    },
+    {
+      "path": "tests/profile-editor.test.cjs",
+      "sha256": "cf11bbb1c65ca1d9fd377e131b84a0a11207d805fbf659bbc21455681535ec1b"
+    },
+    {
+      "path": "tests/profile-location-v1/browser-smoke.mjs",
+      "sha256": "429d85cbaf366c803db57292a87508983782652edef4e7c303f62cf157788068"
+    },
+    {
+      "path": "docs/architecture/profile-introduction-following-audit-20261210.md",
+      "sha256": "b26a08f6ee027425148aa9d0c21402b66fb823b4a802b9a52feb06648fa98c64"
+    }
+  ],
+  "blocking_findings": [],
+  "confirmed": [
+    "Introduction is one React text section; null, empty and whitespace-only content omit it without trimming nonempty content.",
+    "Existing visibility/loading/error, account/identity/revision and optional 2000-codepoint bio save contracts are unchanged.",
+    "Removed header/Quick Update/All buttons had no handler, link or form action. Two removed updates were hardcoded examples.",
+    "Actual offering sections, expansion state, ProviderMenu, website and location map remain.",
+    "Existing fixture adds only current address state; label selectors match new accessible name; no assertions weakened.",
+    "Following audit separates historical SQL from unverified live catalog and future implementation."
+  ],
+  "boundary": "Read-only source review of the named files and diff against installed baseline. No new build, broad tests, production account, continuity-document or installer review claimed."
+}

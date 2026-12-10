@@ -1,0 +1,618 @@
+{
+  "format": "selqiro-profile-introduction-ui-check-v1",
+  "started_at": "2026-12-10T18:33:27.112Z",
+  "source_root": "/workspace/scratch/a15324899dfa/selqiro-profile-introduction",
+  "boundary": "PublicProfilePage and its actual child section components are rendered with React SSR and shown in Chromium with the candidate production CSS. Profile data is synthetic; child read hooks supply controlled loading states. Provider controls are anonymous, map coordinates absent. Editor uses the existing profile-location-v1 synthetic actor/RPC/HTTP fixture with actual editor, hook, session and client. No Next server, live backend, account, DB, storage or production write is exercised.",
+  "cases": [
+    {
+      "name": "Public render: multiline",
+      "present": true,
+      "textOccurrences": 1,
+      "childHeadings": [
+        "Tutvustus",
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: english",
+      "present": true,
+      "textOccurrences": 1,
+      "childHeadings": [
+        "Introduction",
+        "What this profile offers",
+        "Services offered",
+        "Listings from this profile",
+        "Jobs",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: empty",
+      "present": false,
+      "textOccurrences": 0,
+      "childHeadings": [
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: null",
+      "present": false,
+      "textOccurrences": 0,
+      "childHeadings": [
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: whitespace",
+      "present": false,
+      "textOccurrences": 0,
+      "childHeadings": [
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: html",
+      "present": true,
+      "textOccurrences": 1,
+      "childHeadings": [
+        "Tutvustus",
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "Public render: long",
+      "present": true,
+      "textOccurrences": 1,
+      "childHeadings": [
+        "Tutvustus",
+        "Mida see profiil pakub",
+        "Pakutavad teenused",
+        "Selle profiili kuulutused",
+        "Töö",
+        "Paide"
+      ]
+    },
+    {
+      "name": "2000 unbroken characters at 320px",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320,
+        "intro": {
+          "left": 41,
+          "right": 279,
+          "height": 2548,
+          "clientWidth": 238,
+          "scrollWidth": 238,
+          "whiteSpace": "pre-line",
+          "overflowWrap": "anywhere",
+          "lineHeight": "28px"
+        }
+      }
+    },
+    {
+      "name": "2000 unbroken characters at 390px",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "intro": {
+          "left": 41,
+          "right": 349,
+          "height": 2016,
+          "clientWidth": 308,
+          "scrollWidth": 308,
+          "whiteSpace": "pre-line",
+          "overflowWrap": "anywhere",
+          "lineHeight": "28px"
+        }
+      }
+    },
+    {
+      "name": "2000 unbroken characters at 1280px",
+      "geometry": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "intro": {
+          "left": 49,
+          "right": 839,
+          "height": 784,
+          "clientWidth": 790,
+          "scrollWidth": 790,
+          "whiteSpace": "pre-line",
+          "overflowWrap": "anywhere",
+          "lineHeight": "28px"
+        }
+      }
+    },
+    {
+      "name": "Actual owner editor: optional ET/EN intro, one synthetic existing save preserves legacy locality, reread retains intro",
+      "request": {
+        "user_id": "11111111-1111-4111-8111-111111111111",
+        "identity_id": "22222222-2222-4222-8222-222222222222",
+        "expected_revision": "44444444-4444-4444-8444-444444444444",
+        "patch": {
+          "display_name": "Näidisprofiil",
+          "bio": "Tutvustan siin enda tegemisi.\nTeine rida jääb eraldi.\n\nKolmas lõik on samuti alles.",
+          "website_url": "",
+          "country": "Eesti",
+          "city": "Paide",
+          "address_text": "",
+          "location_visibility": "city"
+        },
+        "location": {
+          "action": "keep"
+        },
+        "address_point": {
+          "action": "keep"
+        }
+      },
+      "saved": {
+        "profile": {
+          "user_id": "11111111-1111-4111-8111-111111111111",
+          "identity_id": "22222222-2222-4222-8222-222222222222",
+          "identity_type": "private",
+          "revision": "55555555-5555-4555-8555-000000000006",
+          "slug": "test-profile",
+          "display_name": "Näidisprofiil",
+          "bio": "Tutvustan siin enda tegemisi.\nTeine rida jääb eraldi.\n\nKolmas lõik on samuti alles.",
+          "website_url": "",
+          "country": "Eesti",
+          "city": "Paide",
+          "address_text": "",
+          "location_visibility": "city"
+        },
+        "location": null,
+        "address_point": null
+      },
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "intro": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "public-desktop-multiline.png",
+      "sha256": "2206218f2433d973dd22dd5a35b0f093e8860dffab1eb368c5fe22d19604e0e9"
+    },
+    {
+      "file": "public-mobile-320-long-text.png",
+      "sha256": "13501cfd08445417a1504d28fa362ddb5465733cdcd03133712b2680b2390402"
+    },
+    {
+      "file": "public-mobile-390-multiline.png",
+      "sha256": "de292f3915d454d7c71f63577f6e2dc8f3743681d2ef42bd0d6b0cc1e071473b"
+    },
+    {
+      "file": "editor-mobile-390-saved-introduction.png",
+      "sha256": "70dec85a56f071b77bce4f067edca34152c743dbc1873ab31517c20213511034"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "lib/categories.ts",
+      "sha256": "2b3bb98a9cbc2a718a42018a69553c0e202d26105ab71d80b5846b5f500f3ebf"
+    },
+    {
+      "path": "lib/i18n/catalogs/horsePublic.ts",
+      "sha256": "66c7597ab07fee3002bec0a2c4cc9f4f175b6e0088162320693a29c153f84455"
+    },
+    {
+      "path": "lib/i18n/catalogs/interfaceFeedback.ts",
+      "sha256": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302"
+    },
+    {
+      "path": "lib/i18n/catalogs/listingPresentation.ts",
+      "sha256": "0cd62ea15512190d6e392df3e0e82f4280166b01c9d4464372b65196ca1ec0d0"
+    },
+    {
+      "path": "lib/i18n/catalogs/marketplaceUi.ts",
+      "sha256": "7a83d71e82370027f9b6237bdd174a92294c65f05063fbfdcfe9a4703f4b0355"
+    },
+    {
+      "path": "lib/i18n/catalogs/publicUi.ts",
+      "sha256": "d844fb2a88cf8a5171381be637774cb9996bc9317d25bad45140c6ad1a19273c"
+    },
+    {
+      "path": "lib/i18n/interfaceMessage.ts",
+      "sha256": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    },
+    {
+      "path": "src/entities/conversation/model/contactDiagnostic.ts",
+      "sha256": "42c309d5a0e896bed0d8782871b3b551cf5da680ba0c70961c864a5298cffb0b"
+    },
+    {
+      "path": "src/entities/conversation/model/listingContact.ts",
+      "sha256": "f012b599c79e218bf7d685764c98a7276f0f7c459fcf12b578e916a1be12e80c"
+    },
+    {
+      "path": "src/entities/conversation/model/messagingValidation.ts",
+      "sha256": "0086229b1787ef583876f3d1ab938e3356d830b1ac424ccdb6eabaa5b0d2d7ee"
+    },
+    {
+      "path": "src/entities/horse-offer/model/publicHorse.ts",
+      "sha256": "4bb9a5abfd0fae5b74f70dbb25e44bc29e5933f72c85327da21f56b5e5a25814"
+    },
+    {
+      "path": "src/entities/job/model/jobContent.ts",
+      "sha256": "0c7d8a829b2945c04a9bbd9c12a5a63eb8b61bad83fa5699529caf6415ecd256"
+    },
+    {
+      "path": "src/entities/job/model/types.ts",
+      "sha256": "4f602d1f4e9b567754fe0dcf237033b3e894d40adcdcecfca6cbf3d0f057bbc1"
+    },
+    {
+      "path": "src/entities/listing/model/listingCondition.ts",
+      "sha256": "c4ec9d364ec152e87b8fefe37aadddc6b151498b8ca3543c505bbd03e2188037"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferPresentation.ts",
+      "sha256": "b06491dead495644be5c27fd16c76b8658c988abe5de0d2174df429c133f84d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTerms.ts",
+      "sha256": "2d4d5af38898495713929ca415e2e1da92ee61a3599eb3c2b036922ef3720865"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTermsMessages.ts",
+      "sha256": "6139028862764a0f6fbbe5c17ddd3f06041ec64cee711103bab4d197343decf3"
+    },
+    {
+      "path": "src/entities/listing/model/listingPriceInput.ts",
+      "sha256": "6554b08dbcb07d731cf5bc4802ac91a9f5db6f611c4514f35e2b41051d1cb2d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingRentalPolicy.json",
+      "sha256": "fbb224e4c14b55263bca7518582b72c7019524f8403a83f6cdd68905d5b58e79"
+    },
+    {
+      "path": "src/entities/listing/model/priceDisplay.ts",
+      "sha256": "fa5771d8cf8e364c35257cf0f03241f17449d50374c4cb7861d5d0bb100eb728"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/priceRead.ts",
+      "sha256": "0d30d3619224f07911ee8e7e2573a8d0f6647a4db1be151d763875d96a66ec42"
+    },
+    {
+      "path": "src/entities/listing/model/publicSearch.ts",
+      "sha256": "782aa9ea3d3715539ae9340b261cd53430e720c5a594957f4dcc3ad3dfb5c599"
+    },
+    {
+      "path": "src/entities/listing/ui/ListingPrice.tsx",
+      "sha256": "63348a25fdf6e706ff71f5ee394cf8f350973ec225ecae74c1f560c4ca5035a1"
+    },
+    {
+      "path": "src/entities/location/model/businessAddress.ts",
+      "sha256": "a1aed030e0be869265827b4063e9f37090bac6b17f3825b9ea5786988251caa8"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/entities/location/model/mapUrls.ts",
+      "sha256": "adf0c6b256b0b2075c6150d4148c39a6732764ad206fba8b4a7c396b9376ea2a"
+    },
+    {
+      "path": "src/entities/profile/model/profileMedia.ts",
+      "sha256": "60583be23688fa0906e2b2cb33837c29045f8bd70b5ffcf6e1a2b66be6204fae"
+    },
+    {
+      "path": "src/entities/profile/model/publicProfileFields.ts",
+      "sha256": "e1d6e832f40b9f64fb860a6b20526b3dff5b9244eb766ea0ebb0703589213646"
+    },
+    {
+      "path": "src/entities/profile/model/publicProfileLocation.ts",
+      "sha256": "2467f21b6c6d129bde27afd8596eb77f6a318ef1b3a1aa58d63080b954760257"
+    },
+    {
+      "path": "src/entities/profile/model/publicProfileMap.ts",
+      "sha256": "8b146f502eb9c40d8db6e1bfd621106237635b8135bd62122f68d21060ad07bd"
+    },
+    {
+      "path": "src/entities/service/model/public.ts",
+      "sha256": "3011d9278b713619b01bf16beb81c8ec4a60c25e884cb6c0ec09c7f4c9092500"
+    },
+    {
+      "path": "src/entities/service/model/publicService.ts",
+      "sha256": "cfb931c863a0a94e8099e89c210cae029711410daf1cfae8333b599d020d70f6"
+    },
+    {
+      "path": "src/features/jobs/components/JobCard.tsx",
+      "sha256": "07067b90086fa25224f3de1130945f9058d2ca132b7d98925a1057793d324c61"
+    },
+    {
+      "path": "src/features/jobs/components/JobPagination.tsx",
+      "sha256": "d479b0bbe872f182a78c63b84897a6516af141ef8232db65532516f779ff7c7b"
+    },
+    {
+      "path": "src/features/jobs/components/jobStyles.ts",
+      "sha256": "718a87f3079b1c3b709cff2be5aebec5ba098b35c4c2a770cd16e1ff2f356aba"
+    },
+    {
+      "path": "src/features/jobs/components/PublicProfileJobsSection.tsx",
+      "sha256": "f17a6644e66e0eda9947768c44b637667e7d872b4fa38ba55f1e5d0e8ef1ba91"
+    },
+    {
+      "path": "src/features/jobs/model/jobForm.ts",
+      "sha256": "e53f413710f2ceed208e25a9e2ccd8cfd2c004c1b7f602b70686742d5f240fd4"
+    },
+    {
+      "path": "src/features/jobs/model/jobMessages.ts",
+      "sha256": "070cca79257191a555caa4091ecf9afea29b4811b8d9136c16963dcc186cb89c"
+    },
+    {
+      "path": "src/features/listing-navigation/model/listingReturnContext.ts",
+      "sha256": "ee97ea6564b40b2f3354d0fff2d2df5b075bba7addf43543bbc0c24363994344"
+    },
+    {
+      "path": "src/features/profile-editor-v2/api/profileLocationClient.ts",
+      "sha256": "cd3d1a3edd4684a8736d079842a2a90c0cfb92c5ecf985e9ae35e9b8c4d03ee5"
+    },
+    {
+      "path": "src/features/profile-editor-v2/components/BusinessAddressPicker.tsx",
+      "sha256": "8aeb0b4e6396672f0809e8eccf1823118f3db596ea6d48366fcc78db53705a69"
+    },
+    {
+      "path": "src/features/profile-editor-v2/i18n/messages.ts",
+      "sha256": "ddc73d893fe71f9722f47478bb0de79f8ed1bb56133fd42f529614201f1a2a27"
+    },
+    {
+      "path": "src/features/profile-editor-v2/model/businessAddressLookup.ts",
+      "sha256": "f46032c2074cad7e264019e5d339a5dc148c5d9477f483dd34d9cc4aecb202f5"
+    },
+    {
+      "path": "src/features/profile-editor-v2/model/profileLocation.ts",
+      "sha256": "5cbd8e533e64764c976ea1b800f93e71dd9d0d3d1dbc5e1e443557249d18c88c"
+    },
+    {
+      "path": "src/features/profile-editor-v2/model/profileLocationSession.ts",
+      "sha256": "a43a48482cdc4b32ebb10f7e20a484a6d978acaa0a65dcde1a9f2f5749ec1522"
+    },
+    {
+      "path": "src/features/profile-editor-v2/model/useProfileEditorV2.ts",
+      "sha256": "c1be768db2f706503b66f9830479de6c77753d0a3ed8eab172eb048c864c9d0a"
+    },
+    {
+      "path": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "sha256": "98456571d8db6f75c59a7d1b19b00181e1ce054023ec64fb8cbb97a6335cea95"
+    },
+    {
+      "path": "src/features/profile-editor/i18n/messages.ts",
+      "sha256": "8748c53aaf7060fa70e8c2833e50fe81c2da09807cc59264b686b33e62df5ced"
+    },
+    {
+      "path": "src/features/profile-editor/model/profileEditor.ts",
+      "sha256": "de310402ee6fc55bc78c06f4f77168032af3740b0bc71b7bc8f416f3b161baf3"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileListingCard.tsx",
+      "sha256": "26cf9f49c2ae382e00ffc1f9faf366e6f07567b5f81ab55038e3a93c29697fe4"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileListingsSection.tsx",
+      "sha256": "83abc8d6b45fdc659fffb361da3818236a6852ec1520e4222cf8ee8d6bf07b69"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileLocationCard.tsx",
+      "sha256": "e6300504de089277ecb380dfd62628b18a8ccfaf03867fb1ce02161264003436"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfilePage.tsx",
+      "sha256": "21b04d10e91f85c1322baa4ecbebc0e8755b302e9bc9f844d8cfe33605670223"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileProductShowcaseDescription.tsx",
+      "sha256": "972b25ca60b41c111de95b64e7e1cf18d21aa5f072f8491771d744eab4a48ae6"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileProductShowcaseGallery.tsx",
+      "sha256": "dec8dd595abfe6a4dd47ac235011d639016d1d22ea20654cf969a80a4851d45a"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileProductShowcasesSection.tsx",
+      "sha256": "d2eef9a1607e1e7d98d972ac17dc66ca81f8b1cfd10f7898957e21e5a179b412"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileProviderMenu.tsx",
+      "sha256": "cdbea744e2d7efaa4c66a97748b64997bb09450900b981f944766c3241daa8fa"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileServiceCard.tsx",
+      "sha256": "263d22f21233c7435a84bde00840978dcb6ee24352fda31986e0e47eb2bfc28a"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileServicesSection.tsx",
+      "sha256": "aab55aeda8448f1e9fc9858a6fddc7a84e1bf1eadcdd2e114976dfb298590151"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfileStoreCategoryFilter.tsx",
+      "sha256": "5bf42d9aff14cd20435275c67f7b950d9251bb0d999f0e9d3209bb3e95aa8e29"
+    },
+    {
+      "path": "src/features/public-profile/i18n/profileMapMessages.ts",
+      "sha256": "99de2272c39c43bfd3a7a6dbbc575b0c54c6cd32810610143dcd09f276d68415"
+    },
+    {
+      "path": "src/features/public-profile/model/publicProfileCategoryMessages.ts",
+      "sha256": "898b2b14a6d17f56a67336dcb2d724d40130df3cc52bdd50121b2accddd571d9"
+    },
+    {
+      "path": "src/features/public-profile/model/publicProfileMap.ts",
+      "sha256": "7498aca098c355f4f5ae1d0fe00da3e93fb233d3e29cc06a0f8b82dd155aa6d5"
+    },
+    {
+      "path": "src/features/public-profile/model/publicStoreCategoryView.ts",
+      "sha256": "88fe8596aaf4c0983817bfa80b5465ba978aaed53107cd2f832b128fc3806cf3"
+    },
+    {
+      "path": "src/features/service-editor/model/serviceEditorMessages.ts",
+      "sha256": "ea745b9e1ed24adf30f2341876c96a71d0bae0b15bf68275836e063d651faf61"
+    },
+    {
+      "path": "src/features/service-navigation/model/serviceReturnContext.ts",
+      "sha256": "a52837e1512162471719313f68b0aef4a6bf992c56998b81c6fa8df7bf50604b"
+    },
+    {
+      "path": "src/features/viewer-provider-controls/components/ProviderMenu.tsx",
+      "sha256": "f0a8e106a96e7ffa941a6bac5056f96eaa22826d7d70353c7adf2a2b6b99f1ae"
+    },
+    {
+      "path": "src/features/viewer-provider-controls/model/providerControlMessages.ts",
+      "sha256": "5ac187f963d3e2917112f7ff97c2c59854f01efaf6d897546d5d84861b1ee2e3"
+    },
+    {
+      "path": "src/shared/currency/listingCurrencies.generated.ts",
+      "sha256": "bbcaf613ee86d4041bce74b829abc45d992fec8ec75000c42ad6da45ff05b581"
+    },
+    {
+      "path": "src/shared/discovery/discoveryConstants.ts",
+      "sha256": "c64edd569cb681f1cae89d515b5b07a58867cf68d52f74fcfeff1b0b40a5e905"
+    },
+    {
+      "path": "src/shared/i18n/marketplaceMessages.ts",
+      "sha256": "dc84659e8681a62237c54bb596fa86aecde59ed6feb1f1d7d57111e268b0ce9b"
+    },
+    {
+      "path": "src/shared/location/CountryPlaceSelector.tsx",
+      "sha256": "93dd0e9257d8003bb291081fcd325a433846015a6d8414e3b2655ba15ba88fa9"
+    },
+    {
+      "path": "src/shared/location/lookupSession.ts",
+      "sha256": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7"
+    },
+    {
+      "path": "src/shared/location/messages.ts",
+      "sha256": "9fb1ce01058995f13deca9646267529f8adba6d52fe092bdc765c91f97402729"
+    },
+    {
+      "path": "src/shared/marketplace/offerTheme.ts",
+      "sha256": "57a108266b01963dd7c471a56562d651219c3d369d9ca4138dee2d8525c686a6"
+    },
+    {
+      "path": "src/shared/media/publicImageDemand.ts",
+      "sha256": "12da7b5b980f63b00473ca8fd905b1f7bdb2b169b048881316944ea1074f0f09"
+    },
+    {
+      "path": "src/shared/media/PublicImageStatus.tsx",
+      "sha256": "29f1b94749b9fbd428de2c7f47d1bffb9dea40546b2acbd70d88efc6f1cf0089"
+    },
+    {
+      "path": "src/shared/media/publicMediaVariant.ts",
+      "sha256": "ad970da60279c9e1af3caab80a051808dc5ba99ff102c3efd82c1f7926ff69e1"
+    },
+    {
+      "path": "src/shared/media/usePublicImage.ts",
+      "sha256": "51060335a98e513b25db465fd66ce62b2a1854c393104e826c8eeb66f63ae7be"
+    },
+    {
+      "path": "src/shared/profile-media/coverFit.ts",
+      "sha256": "f40f1402e6d15001aa9b13c5f7154c0b950e1cee8b03c3a39d3bb74ac71dcb3b"
+    },
+    {
+      "path": "src/shared/profile-media/ProfileAvatar.tsx",
+      "sha256": "31fd862265db58e1a3abf2b287311a6f0d2c5294cb5e40ba79e0b1aaca6c523d"
+    },
+    {
+      "path": "src/shared/profile-media/ProfileCover.tsx",
+      "sha256": "cb898e55581a92cfc4dec9d31e4d9f2b2ebf3fe10bb3fbec1a7cc64a475a20ab"
+    },
+    {
+      "path": "src/shared/profile-media/profileImageUrl.ts",
+      "sha256": "64f4478cdaf8b45c1fe545cdadaed1d439311cef107840f8515525f5431764c0"
+    },
+    {
+      "path": "tests/helpers/jobs-public-loader.cjs",
+      "sha256": "be012c52f873933d5655bf3e6283cdb03ec39e7c290ac22e78cb31206e2978e2"
+    },
+    {
+      "path": "tests/profile-location-v1/browser-fixture.jsx",
+      "sha256": "f9924cf94d02919262cdc300233944faebbadadf8c2a73251684e65235f697f0"
+    },
+    {
+      "path": "tests/publication-followup-v1/client-render-runtime.cjs",
+      "sha256": "b57d5970602a404545f37056217567850020562806f20df534a11a8b392c1ce5"
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "failures": [],
+  "public_read_boundaries": [
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/features/public-profile/model/usePublicProfile.ts",
+    "src/features/viewer-provider-controls/components/ProviderControlsBoundary.tsx",
+    "src/features/public-profile/model/usePublicProfileListingView.ts",
+    "src/features/public-profile/model/usePublicProfileServiceView.ts",
+    "src/features/service-category-selection/model/useServiceCategories.ts",
+    "src/features/public-profile/model/usePublicProfileProductShowcases.ts",
+    "src/features/jobs/model/usePublicJobs.ts",
+    "src/shared/supabase/browserClient.ts",
+    "lib/supabase.ts"
+  ],
+  "editor_boundaries": [
+    "next/link",
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/features/listing-conversation/model/useConversationActor.ts",
+    "src/shared/supabase/browserClient.ts",
+    "src/features/v2-shell/model/identityEvents.ts",
+    "src/features/profile-media/model/useProfileMediaEditor.ts",
+    "src/features/profile-media/components/ProfileMediaEditor.tsx"
+  ],
+  "css": [
+    {
+      "path": ".next/static/chunks/2ysq9q-u7r28p.css",
+      "sha256": "981947edc2697af232d2c8f1681bbb3508657c123e2d86d40f4f098bb93e2eb8"
+    },
+    {
+      "path": ".next/static/chunks/3v-nguli78e09.css",
+      "sha256": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+    }
+  ],
+  "build_id": "BsfvPOS_jScWbSi_OvNK0",
+  "harness_sha256": "14a9544d83eb1582e925c75612c5daea1fa9a1b1257093eecec356acf5d651b5",
+  "editor_bundle_sha256": "566ba5360b6b824ed44d8e90b240297d91b97fa45892889fc38592b7ab5f4bfe",
+  "browser": "158.0.8127.0",
+  "status": "PASS",
+  "input_drift": [],
+  "finished_at": "2026-12-10T18:33:33.211Z"
+}

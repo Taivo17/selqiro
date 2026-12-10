@@ -254,7 +254,9 @@ test('rendered text form keeps one Save and read-only identity fields, with imag
       'src/shared/i18n/V2LanguageProvider.tsx': {useV2Translation: catalog => ({language: 'et', t: (key, values = {}) =>
         Object.entries(values).reduce((text, [name, value]) => text.replaceAll('{'+name+'}', String(value)), catalog.et[key])})},
       'src/features/profile-editor-v2/model/useProfileEditorV2.ts': {useProfileEditorV2: () => ({context: {anonymous: false},
-        session: f.session, view: {...view, savedLocation: null, addressReset: false,
+        session: f.session, view: {...view, savedLocation: null, addressReset: false, savedAddress: null,
+          addressDraft: {mode: 'keep', selection: null},
+          addressLookup: {status: 'idle', suggestions: [], candidate: null, error: null},
           locationDraft: {mode: 'keep', countryCode: null, countryQuery: view.draft.country, placeQuery: view.draft.city, selection: null}},
         ready: true, error: null, refresh() {}, actorKey: 'render-fixture', suggest: async () => []})},
     });

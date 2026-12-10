@@ -1,0 +1,84 @@
+{
+  "format": "selqiro-profile-introduction-lint-comparison-v1",
+  "baseline_commit": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "status": "NO_NEW_FINDINGS",
+  "findings_total": 9,
+  "baseline_and_candidate_identical": true,
+  "public_profile_page_findings": 0,
+  "catalog_findings": 0,
+  "remaining": [
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 22,
+      "column": 13,
+      "severity": 2,
+      "message_sha256": "4fdd2420a0402abc2560125ec2854c3d3260b547022970614e7239e5802bec06"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 27,
+      "severity": 2,
+      "message_sha256": "d23212e81c58d152669889a4b13cb6998404024eed9fff0644f039c6c6e6dd35"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 27,
+      "severity": 2,
+      "message_sha256": "d2bca5f5755a2690888cc6755621c067c6ba3c43189755aaebef712f1175a9d7"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    },
+    {
+      "file": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "rule": "react-hooks/refs",
+      "line": 23,
+      "column": 94,
+      "severity": 2,
+      "message_sha256": "7cba29caacae830ec5462b0de6e0d2e3c04d1c7d54b03aa7335bc6ba9791ac2d"
+    }
+  ],
+  "boundary": "Nine existing react-hooks/refs diagnostics in unchanged profile editor lines22-23; not suppressed or refactored in the introduction-label change. Lint is not claimed globally passing."
+}
