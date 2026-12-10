@@ -1,18 +1,18 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — avaldamisaja järjestuse parandus ette valmistatud; Maci/SQL/Production kinnitus ootel
+Seisukirje: 10.12.2026 Europe/Tallinn — main 5bfe267 avaldamisaja parandus ning kasutaja nähtud järjestus vastu võetud
 
 ## Praegune checkpoint
 
-87615f7 fotoparandus on Ready / Production ning olemasolevate hobusemustandite kahe fotoga avaldamine arvutis ja telefonis on vastu võetud. Uus avaliku järjestuse parandus on ette valmistatud: hobusekuulutuse sort_at kasutab esimest published_at aega; olemasolevad tuletatud otsinguread uuendatakse samadest salvestatud aegadest. Algne created_at ja kehtivus säilivad. Uue paketi tegelik Maci paigaldus ja SQL-i järelkontroll on ootel.
+Avaldamisaja järjestuse parandus on vastu võetud: Maci main 5bfe267 raport, üks SQL-parandus koos eraldi järelkontrolliga, sama versiooni Ready / Production ja kasutaja nähtud õige järjestus on kinnitatud. Mustandist avaldatud kuulutused paiknevad esimese tegeliku avaldamisaja järgi. Fotode lisamine ja kahe fotoga avaldamine arvutis ning telefonis olid juba vastu võetud. Paigaldust ei korrata.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud alus:** Maci main 87615f7, tree 8e74bd70b7dd504efea54f747ad2136f21665054; 3511 lähtefaili. Fotoparanduse raporti SHA-256 3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461. Vana pakett, raportid ja sündmused säilivad.
-- **Uus järjestus:** Eraldi supabase/repairs/20261210_discovery_publication_order muudab kaks funktsiooni ja ainult olemasolevate hobuseprojektsiooni ridade sort_at väärtuse. Ajaloolist discovery-location-v1 väljastust ega paigalduskviitungit ei kirjutata ümber. Algne created_at, esimene published_at ja active_until jäävad samaks.
-- **Tavakuulutus ja jätkamine:** Tavakuulutuse lõplik kirjutaja loob avaliku rea alles avaldamisel ning created_at võrdub muutumatu kviitungi published_at ajaga; haru jääb samaks. Teenused/töö jäävad samaks. Vana turuotsingu kursor aegub; kuvatud tulemuste lugemisvea juures saab valida Näita algusest.
-- **Tõendi piir:** SQL-katsed kasutavad täpseid deklaratsioone ning sünteetilist lõplikkuse/teenuseseadete tunnistajat. Uut elavat andmebaasi, Storage’i ega kasutajakontot ettevalmistuses ei kasutatud. Arhitektuur, lähteviited ja kontrollid: docs/architecture/horse-publication-order-audit-20261210.md.
+- **Vastu võetud rakendus:** main 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3, tree 652c3142b2c0d9205f11ec48d8b94c654245f522. Raporti SHA-256 89db3f0ca3aaadbabdb8bc7534c43c129ce38d75400c68964dcdb27fb2aaf2c0. Täielik Git-puu vastab suletud paigaldaja allikatele; algne raport ja pakett säilivad muutmata.
+- **Rakendatud järjestus:** Kaks funktsiooni parandati ja 12 olemasoleva hobuse otsingurea erinevat sort_at väärtust uuendati. Aluseks on coalesce(published_at, created_at). Algne created_at, esimene published_at, kehtivus ja ajalooline discovery-location-v1 paigalduskviitung säilivad.
+- **Tavakuulutus ja jätkamine:** Tavakuulutuse lõplik kirjutaja loob avaliku rea alles avaldamisel ning created_at võrdub muutumatu kviitungi published_at ajaga; haru säilib. Teenused/töö säilivad. Vana turuotsingu kursor aegub; kuvatud tulemuste lugemisvea juures saab valida Näita algusest.
+- **Tõendi piir:** Maci raporti kolm päringut on seotud suletud SQL-i ja eraldi järelkontrolliga; see vastuvõtt ei teinud uusi andmebaasipäringuid. Git loeti eraldi. Ready / Production ja avalik järjestus põhinevad kasutaja kuvatõmmistel ning kinnitusel; neid ei esitata assistendi uue live-brauseri või Verceli API kontrollina.
 
 ## Tegelik kohalik katse
 
@@ -20,25 +20,26 @@ Seisukirje: 10.12.2026 Europe/Tallinn — avaldamisaja järjestuse parandus ette
 - Täielikud genereeritud SQL-mallid läbisid 19 juhtumit (20 Node-testi, 31 oodatud keeldumist). Eraldi sünteetiline poole tehingu viga tõestas tagasipööramist. Kohalik PGlite 0.3.14 / PostgreSQL 17.5, ilma päris teenuseta.
 - Kolm tegeliku komponendi/hook’i/lehekülgede juhtimise testi kinnitasid vana kursori vea järel teadliku algusest alustamise. See pole päris brauseri katse. Üheksa Python-kontrolli kinnitasid SQL-vastuse ja lähtefailide lepingut.
 - Värske Next.js 16.4.6 build koos TypeScriptiga läbis, 68 teed, build ID LgMmiKZ16hgp48g0zwDKF; sünteetiline .invalid Supabase seadistus. Tõendid ja allikaräsid: tests/discovery-publication-order/proofs/. Vana fotoparanduse edukaid kasutajakatseid ei korratud.
+- Tegelik Maci jooks 10.12.2026 16:53–16:54 Europe/Tallinn: 9 SQL-lepingukontrolli, 3 otsingu jätkamise testi, genereeritud üleandmise kontroll ja värske Next.js 16.4.6 build läbisid. Raport sisaldab 73 build’i artefakti, sealhulgas 68 marsruuti. Need on eraldi tõendid varasematest sünteetilistest ettevalmistuskatsetest.
 
 ## Production / kasutajaliides
 
-- Kasutaja 10.12.2026 15:25:14 Tallinn kuvatõmmis kinnitas main 87615f7 Ready / Production. Raport, Git ja kasutajakatse on eraldi tõendid: docs/continuity/draft-photos-accepted-20261210.json.
-- Olemasoleva „hobutest mustandi lisamine 2 pildiga” avaldamine arvutis ja „Hobutest telefonis mustandist 2 pildiga” avaldamine telefonis on kasutaja poolt kinnitatud. Fotovaliku töö on selles kasutusulatuses lõpetatud.
-- Uue avaldamisaja järjestuse Maci raport, elava SQL-i järelkontroll ja uus Production kinnitus puuduvad. Kohalikud ettevalmistuskatsed ei asenda neid. Praegune Production jääb viimase kinnitatud 87615f7 juurde kuni uue tõendini.
+- 87615f7 fotoparanduse ja kahe fotoga olemasolevate hobusemustandite avaldamise arvutis ning telefonis varasem vastuvõtt säilib: docs/continuity/draft-photos-accepted-20261210.json.
+- Maci uus raport lõppes 10.12.2026 16:54:48 Europe/Tallinn: complete, database commit_verified, üks apply, eraldi readback ja main 5bfe267 commit/push verified. Raporti kontrollitud kokkuvõte: docs/continuity/publication-order-accepted-20261210.json.
+- Kasutaja Verceli kuvatõmmis kinnitab 5bfe267 Ready / Production. Avaliku tulemuse kuvatõmmisel on telefonis mustandist avaldatud kuulutus esimene ning arvutis mustandist avaldatud kuulutus teine. Kasutaja kinnitas: nüüd on mustandist tehtud kuulutused kõige ees. See on kasutaja tegeliku brauserikatse vastuvõtt, mitte uus automatiseeritud brauserikatse.
 
 ## Üks järgmine töö
 
-Käivita Downloadsis lahti pakitud uus selqiro-avaldamisaja-jarjestus-20261210/uuenda.py käsuga --publish vastavalt HOSTED_PORTAL.md juhisele. Pakett kontrollib lähtepuud, teeb sihitud kontrollid ja värske build’i, rakendab ühe kaitstud SQL-paranduse, kinnitab tulemuse eraldi lugemisega ning alles siis teeb commit’i/push’i. Saada SAADA SEE FAIL real nimetatud selle jooksu JSON-raport ja uue commit’i Ready / Production kinnitus; seejärel kontrollitakse olemasolevate mustandist avaldatud kuulutuste järjestust.
+Avaldamisaja paranduse töö on lõpetatud. Jätka kasutaja järgmise valitud arendusülesandega vastu võetud 5bfe267 rakenduse alusel. Uut paigalduskäsku ega fotode/avaldamise korduskatset selle töö lõpetamiseks vaja ei ole. Järgmise muudatuse eel kontrolli värsket kohalikku ja origin/main seisu ning kaasa need vastuvõtudokumendid.
 
-**Peatumisel:** Ootamatu kohaliku/remote lähtepuu, andmebaasi lepingu või ebaselge SQL-vastuse korral commit’i/push’i ei tehta. Saada sama jooksu JSON-raport. Ühe paigalduse püsivat märget ei lähtestata; ebakindla apply järel saab jätkamine ainult seisu lugeda. Vanu asukoha-, Storage- ega fotovaliku pakette ei korrata.
+**Peatumisel:** Lõpetatud avaldamisaja, asukoha, Storage’i ja fotovaliku paigaldajaid ei käivitata uuesti. Ajalooliste failide ootel/NEXT tekst ei ole praegune tegevus. Järgmise töö ootamatu lähtepuu või teenuseseisu korral säilita sama jooksu tõend; ebaselget kirjutustoimingut ei korrata pimesi ega lähtestata selle päevikut.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks uus Maci käsk ja oodatud raport.
-- docs/continuity/publication-order-prepared-20261210.json — ettevalmistuse tõendid ning täpsed sisendräsid.
-- supabase/repairs/20261210_discovery_publication_order/README.md — muutuse, tehingu ja kontrollide piir.
-- docs/architecture/horse-publication-order-audit-20261210.md — ajaväljade tähendus ja tavakuulutuse audit.
+- docs/continuity/publication-order-accepted-20261210.json — praeguse Maci, SQL-i, Git-puu, Productioni ja kasutajakatse vastuvõtt.
+- docs/continuity/HOSTED_PORTAL.md — lõpetatud paigaldus ja praegune lähtekoht; uut käsku ei ole.
+- docs/architecture/horse-publication-order-audit-20261210.md — ajaväljade tähendus, rakendatud järjestus ja vastuvõtu piir.
+- supabase/repairs/20261210_discovery_publication_order/README.md — muutuse ja kaitsetehingu leping. publication-order-prepared-20261210.json jääb ajalooliseks ettevalmistuse tõendiks.
 
 ## Säilivad piirid
 
@@ -72,9 +73,9 @@ Käivita Downloadsis lahti pakitud uus selqiro-avaldamisaja-jarjestus-20261210/u
 
 ## Keskkond
 
-- Viimane kinnitatud Maci /Users/taivo/selqiro seis: puhas main 87615f785f1766c541ef74e641913456343acf48; tree 8e74bd70b7dd504efea54f747ad2136f21665054. Uus paigaldaja nõuab seda täpset kohalikku ja origin/main alust.
-- Production https://selqiro.vercel.app. Kasutatakse olemasolevat projekti, ühendust ja sõltuvusi. Uus pakett teeb ühe piiratud SQL-paranduse ning eraldi lugemise; Storage-objekte ja teenusepakkuja seadeid ei muudeta.
-- Ettevalmistus on harus work/avaldamisaja-jarjestus-20261210. Aluseks on 87615f7 rakendus ning docs-only vastuvõtt 7863f06. Haru või Preview olemasolu ei kinnita Maci/SQL/Production paigaldust.
+- Kinnitatud Maci /Users/taivo/selqiro main: 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3; tree 652c3142b2c0d9205f11ec48d8b94c654245f522. Sama origin/main commit ja täielik Git-puu loeti sõltumatult pärast raporti saabumist.
+- Production https://selqiro.vercel.app. Kasutaja kuvatõmmis näitab 5bfe267 Ready / Production; kasutaja kinnitab parandatud järjestuse. Selles vastuvõtus teenuseühendust, võtmeid ega Storage’i ei muudeta.
+- Vastuvõtudokumendid: work/avaldamisaja-vastuvott-20261210, alus 5bfe267. See haru ei ole uus rakenduse väljalase. Ettevalmistusharu ja suletud paigaldaja säilivad ajalooliste tõenditena.
 
 ## Ajalugu (mitte praegused käsud)
 

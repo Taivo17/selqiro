@@ -4328,3 +4328,33 @@ värsket build'i, teeb ühe kaitstud SQL-toimingu ning eraldi järelkontrolli.
 Commit/push nõuavad kinnitatud tulemust. Uue paketi tegelik Maci raport,
 SQL-i kinnitatud seis ja Ready / Production on väljastamisel veel ootel.
 Üks kehtiv käsk on `docs/continuity/HOSTED_PORTAL.md` failis.
+
+
+<!-- SELQIRO_PUBLICATION_ORDER_ACCEPTED_20261210 -->
+## 10.12.2026 — avaldamisaja järjestus tootmises vastu võetud
+
+Maci 16:54:48 Europe/Tallinn lõpetatud raport SHA-256
+`89db3f0ca3aaadbabdb8bc7534c43c129ce38d75400c68964dcdb27fb2aaf2c0`
+on kontrollitud suletud avaldamisaja paigaldaja vastu. Üheksa SQL-lepingu
+kontrolli, kolm kasutajaliidese jätkamise testi, üleandmise kontroll ja
+värske Next.js 16.4.6 build läbisid. Raport sisaldab 73 build'i artefakti,
+sealhulgas 68 marsruuti.
+
+Kolm järjestikust SQL-päringut on eelkontroll, üks parandustehing ning eraldi
+järellugemine. Muudeti 12 hobuse tuletatud otsingurea `sort_at` väärtust;
+kuulutuste algallika ajatemplid säilivad. Järellugemine kinnitas parandatud
+seisu enne commit'i/push'i. Raport ja eraldi remote Git-lugemine kinnitavad
+main `5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3`, tree
+`652c3142b2c0d9205f11ec48d8b94c654245f522`; see vastab suletud paketile.
+
+Kasutaja kuvatõmmisel on sama 5bfe267 Ready / Production. Kasutaja kinnitas:
+„nüüd on mustandist tehtud kuulutused kõige ees”. Avaliku vaate kuvatõmmisel
+on telefonis ja arvutis mustandist avaldatud kuulutused vastavalt esimene ning
+teine. See kinnitab nende asukohta tegelikus kasutusvoos; uus järjestus ei anna
+mustanditele eraldi eelist, vaid kasutab esimest tegelikku avaldamisaega.
+
+Praegune seis ja genereeritud üleandmine on uuendatud lõpetatud tööks.
+Uut paigalduskäsku pole. Ettevalmistuse tõendid, suletud pakett ja algne raport
+säilivad muutmata. Vastuvõtt ei teinud uusi andmebaasi-, Storage'i ega
+brauseritoiminguid; toorraportit ja kuvatõmmiseid avalikku hoidlat ei lisata.
+Täpne kokkuvõte: `docs/continuity/publication-order-accepted-20261210.json`.

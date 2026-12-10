@@ -3,10 +3,20 @@
 Kuupäev: 10.12.2026. Auditi lähtekoht on kontrollitud `main` commit
 `87615f785f1766c541ef74e641913456343acf48`.
 
-## Kinnitatud leid
+## Praegune seis
 
-Avaliku otsingu **„Uuemad enne” järjestus kasutab hobusekuulutuse mustandi
-loomisaega**. Varem loodud mustandi hilisem avaldamine ei tõsta seda tegeliku
+Parandus on 10.12.2026 vastu võetud `main 5bfe267` alusel. Maci raport kinnitab
+ühe parandustehingu, 12 muudetud otsingurea `sort_at` väärtust ja eraldi
+järellugemise enne commit'i/push'i. Sõltumatult loetud remote Git-puu vastab
+suletud paketi puule `652c3142b2c0d9205f11ec48d8b94c654245f522`.
+Kasutaja kinnitas sama versiooni Ready / Production ning kahe mustandist
+avaldatud kuulutuse õige asukoha tulemuste alguses. Tõendite kokkuvõte:
+[`publication-order-accepted-20261210.json`](../continuity/publication-order-accepted-20261210.json).
+
+## Alusversioonis kinnitatud leid
+
+Avaliku otsingu **„Uuemad enne” järjestus kasutas alusversioonis hobusekuulutuse mustandi
+loomisaega**. Varem loodud mustandi hilisem avaldamine ei tõstnud seda tegeliku
 avaldamisaja kohale. See selgitab kasutaja tähelepanekut, et äsja avaldatud
 mustand jäi teiste kuulutuste taha.
 
@@ -65,13 +75,13 @@ ajaloo „Loodud” kasutab `createdAt` ja „Viimati muudetud” `updatedAt` v�
 tagastab hobuse puhul samuti `created_at`; selle välja tähendust ei tohi
 vaikselt avaldamisajaks ümber nimetada.
 
-## Ette valmistatud sihitud parandus
+## Rakendatud sihitud parandus
 
-Avaliku „Uuemad enne” hobusejärjestuse aluseks peab saama esimene õnnestunud
+Avaliku „Uuemad enne” hobusejärjestuse aluseks on paranduse järel esimene õnnestunud
 `published_at`. Ka mustandeid sisaldava, kohustusliku ajaväljaga projektsiooni
 puhul sobib `coalesce(published_at, created_at)`; avaliku sobivuse kontroll jätab
 avaldamata mustandid endiselt välja. Olemasolevad tuletatud hobuseprojektsiooni
-read tuleb värskendada nende salvestatud avaldamisaegadest. Algset `created_at`,
+read värskendati nende salvestatud avaldamisaegadest. Algset `created_at`,
 esimest `published_at` ega kehtivust selleks ei muudeta. Foto- või tekstimuudatus
 ei tee varem avaldatud kuulutust uueks.
 
@@ -143,9 +153,15 @@ paranduse README-s.
 
 ## Tõendi piir
 
-Audit põhineb lähtekoodil ja selgitab kuvatõmmistel nähtud järjestust. Nende kahe
-konkreetse kuulutuse elava andmebaasi ajavälju selles auditis uuesti ei loetud.
-Siin kirjeldatud järjestusparandus on **lähtekoodis ette valmistatud ja
-kohalikult kontrollitud**, kuid selle uus Maci paigaldus, elava andmebaasi
-järelkontroll ja uus Ready / Production kinnitus on veel ootel. Kasutaja
-87615f7 fotoparanduse vastuvõtt jääb eraldi lõpetatud tööks.
+Algne põhjuse audit põhines lähtekoodil ja kasutaja kuvatõmmistel. Järgnenud
+Maci raport seob kolm tegelikku SQL-päringut suletud lähtefailide ja range
+vastuselepinguga. Sõltumatu järelpäring kinnitab parandatud kataloogi ja ridade
+lepingut; paranduse käigus ei eksporditud kuulutuste ega kontode ridu.
+Vastuvõtuaudit ise uusi andmebaasipäringuid ei teinud ega lugenud kahe konkreetse
+kuulutuse ajavälju eraldi välja. Ready / Production ja lõplik avalik järjestus
+on kasutaja kuvatõmmise ning tegeliku kasutuskatse tõendid. Need ei ole
+assistendi uue live-brauserikatse ega Verceli API tulemused.
+
+Rakendus, SQL ja kasutaja nähtud järjestus on selles ulatuses **vastu võetud**.
+87615f7 fotoparanduse varasem vastuvõtt säilib. Selle paranduse paigaldust ega
+edukaid foto- ja avaldamiskatseid ei ole vaja korrata.
