@@ -1,49 +1,38 @@
-# Selqiro — tühja asukohaväljaga riigi tulemused
+# Selqiro — asukohavälja tühjendamine vastu võetud
 
-10.12.2026. Portaal avaneb kohe kuulutustes. Kasutaja raport, sama commit'i
-Ready / Production kuvatõmmis ja teade kinnitavad `main 00bdfb9` paigaldust
-ning otsest kuulutuste algvaadet. Varasem selle paranduse avaldamise loa
-küsimine on kasutaja kinnitusega lõpetatud.
+10.12.2026. Paigaldatud `main 972c021c26c332b3d08ba605c35f44ec1d139197`.
+Kasutaja paigaldusraport seob selle väljastatud asukohaparanduse paketiga.
+Kuvatõmmisel on sama commit olekus **Ready / Production** ning kasutaja
+kinnitas: „jah, asukoha kustutamisel tulevad viimati lisatud”.
 
-Praegune jätkuparandus: linna/piirkonna välja täielik tühjendamine taastab
-automaatselt valitud riigi tulemused. Märksõna ja rubriigi filtrid säilivad,
-vana keskpunkt eemaldatakse ning järjestus on „Uuemad enne”. See kehtib
-kuulutuste, teenuste ja töö ühises asukohaväljas.
+## Kinnitatud tulemus
 
-## Paigaldamine
+Portaal avaneb kohe kuulutustes. Kuulutuste otsingus taastab linna või
+piirkonna nime kustutamine riigi tulemused, uuemad enne. Varasem eraldi
+otsinguavaleht on eemaldatud ja tühja asukohavälja jätkuparandus on vastu
+võetud. Täpsed tõendid on `clear-location-accepted-20261210.json` failis.
 
-Paki **selqiro-asukoha-tuhjendamine-20261210.zip** Downloads-kaustas lahti.
-Käivita olemasolevas terminalis:
+Ühine komponent säilitab riigi, märksõna ja sobivad rubriigi filtrid ning
+eemaldab vana keskpunkti ja leheküljeviite. Kohalikud kontrollid katavad ka
+teenuste/töö otsingu, teise riigi ja kitsad vaated. Kasutaja viimane kinnitus
+ei täpsusta seadet ega eraldi teenuste/töö katseid; neid ei märgita uuteks
+Productioni vastuvõttudeks.
 
-```sh
-python3 -I -B "$HOME/Downloads/selqiro-asukoha-tuhjendamine-20261210/uuenda.py" --publish
-```
+## Paigaldamine on lõpetatud
 
-Uus paigaldaja nõuab hoidlat `/Users/taivo/selqiro`, täpset
-`main 00bdfb91054b5dc0931053281c34b14fe433ebed` lähtekohta, muutmata indexit ja
-kinnitatud remote'i. Ta säilitab varukoopia, kontrollib olemasolevaid
-sõltuvusi ning paigaldab seotud lähtefailid. Sihitud testid, genereeritud
-üleandmise kontroll ja värske ehitus peavad läbima enne commit'i/push'i.
-Uut SQL-i ega teenuse seadistust ei rakendata.
+Pakett **selqiro-asukoha-tuhjendamine-20261210.zip** käivitati edukalt.
+Sama jooksu raportis läbivad 54/54 testi, genereeritud üleandmise kontroll ja
+värske Next.js 16.4.6 ehitus enne commit'i/push'i. Raport ise jätab Verceli ja
+brauseri kontrolli eraldi; need seob vastuvõtuga kuvatõmmis ja kasutaja teade.
 
-Lõpus prinditakse `SAADA SEE FAIL:` koos sama jooksu unikaalse Downloads
-JSON-raporti teega ning fail valitakse võimalusel Finderis. Saada see raport.
-Kui raportit ei loodud, saada STOP-rida. Varasemaid päevikuid ega pakette ei
-lähtestata; ootamatu kohaliku või origin/main seisu korral säilib peatumise
-raport.
+Uut paigalduskäsku selle paranduse jaoks ei ole. Väljastatud pakett ja
+päevikud jäävad ajalooks; neid ei lähtestata ega korrata. Käesolev vastuvõtt
+muudab ainult dokumentatsiooni, paigaldatud rakendus jääb commit'ile `972c021`.
 
-## Lühike päris kasutuse kontroll
+## Järgmine töö
 
-Pärast uue commit'i Ready / Production staatust vali kuulutuste otsingus
-Eesti ja üks linn või piirkond. Kustuta kohanimi täielikult. Riigiks peab
-jääma Eesti ning tulemused peavad laadima automaatselt, „Uuemad enne”
-järjestuses. Sisestatud märksõna ja muud filtrid peavad säilima.
-
-Kui sama koht on teenuste või töö vaates valitud, toimib tühjendamine seal
-samamoodi. Varasemaid fotode, mustandite ja avaldamise katseid pole selle
-muudatuse tõttu vaja korrata. Kohalike kontrollide täpne ulatus on
-`tests/clear-location/proof/verification.json`; uue paranduse Maci paigaldus
-ja päris kasutaja vastuvõtt jäävad selle hetktõmmise ajal ootele.
-
-Järgmine tooteetapp on profiili tutvustus, jälgimine, piltidega teated ja
-päris Uudised. Täielik järjekord on `PRODUCT_WORK_QUEUE.md` failis.
+Kokkulepitud järgmine tooteetapp on profiili tutvustus, jälgimine,
+piltidega teated ja päris Uudised. Täielik järjekord ning säilivad piirid
+on `PRODUCT_WORK_QUEUE.md` ja `CURRENT_STATE.json` failides. Alustada tuleb
+olemasolevate profiili- ja jälgimisteede kaardistamisest; eraldi vana
+avalehte ega näidis-uudistevoogu tagasi ei tooda.
