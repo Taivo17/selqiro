@@ -1,0 +1,15 @@
+{
+  "format": "selqiro-clear-location-baseline-regression-v1",
+  "baseline_commit": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+  "baseline_tree": "b89255044e82616eeffe900bf1deae491f10d69a",
+  "test_file": "tests/clear-location/frontend.test.cjs",
+  "test_file_sha256": "b5198f89da5eb3a09ee19e33fd96342798dde90d106c4ce5b9c379ddb72017a5",
+  "new_tests": 10,
+  "baseline_passed": 3,
+  "baseline_failed": 7,
+  "candidate_passed": 10,
+  "candidate_failed": 0,
+  "raw_baseline_log_sha256": "04935d362e52433aba16261789ecea82dfb56401f125c64cf8d060547c879d2b",
+  "method": "Same test source compiled with Module against the unchanged prior worktree hook harness and application runtime, without writing the prior repository. Reported run reviewed from its output.",
+  "scope": "Picker and URL hooks; controlled React/browser surfaces and place transports, not a real browser or service."
+}

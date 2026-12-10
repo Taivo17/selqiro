@@ -1,0 +1,103 @@
+{
+  "format": "selqiro-clear-location-verification-20261210-v1",
+  "status": "PASS_LOCAL_VERIFICATION",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "base_commit": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+  "base_tree": "b89255044e82616eeffe900bf1deae491f10d69a",
+  "contract": "A deliberate committed empty town/region input restores matching offers in the currently selected country, preserving keyword/domain filters, dropping center/sort/pagination and using newest-first. Nonempty unconfirmed input and invalid initial URL remain gated.",
+  "application_source_sha256": {
+    "src/shared/discovery/DiscoveryLocationPicker.tsx": "00d3388f45c40a7d91f1cdf1cc414c12dc258e143fc24dbae3383eb861384fa5"
+  },
+  "test_source_sha256": {
+    "tests/direct-discovery/entry.test.cjs": "728625f74841c42f6c2c42a130b29792700ece01c9f604f562924996b1a4fbd9",
+    "tests/home-search/navigation.test.cjs": "101193eded6cd51f7a4080ccd217c72a6fb64d5b56ec35014b86dbe3261478c3",
+    "tests/discovery-location-v1/frontend.test.cjs": "b8ab7fb5cde0092953f95ac8ebeaa4a9ff48801bd30a0b5f9bcb47cde10b6104",
+    "tests/discovery-location-v1/frontend-hooks.test.cjs": "4d98219bc637013ca530362c4f40e2449158a542ddb90ded217cd4376e96ceeb",
+    "tests/clear-location/frontend.test.cjs": "b5198f89da5eb3a09ee19e33fd96342798dde90d106c4ce5b9c379ddb72017a5",
+    "tests/clear-location/browser.mjs": "f3e5d9aa74baf356a66b4d8615c5246bde7d9972bf32aecad3cca1f082ebb841",
+    "tests/direct-discovery/fixture.jsx": "3e44956fdba4019ed54dd9317da5be1b0c772bf49329fb4f3c5343b2d904390e"
+  },
+  "node": {
+    "command": "node --test --test-reporter=tap tests/direct-discovery/entry.test.cjs tests/home-search/navigation.test.cjs tests/discovery-location-v1/frontend.test.cjs tests/discovery-location-v1/frontend-hooks.test.cjs tests/clear-location/frontend.test.cjs",
+    "tests": 54,
+    "passed": 54,
+    "new_regressions": 10,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "evidence": "all-tests.tap"
+  },
+  "lint": {
+    "exit_code": 0,
+    "command": "node node_modules/eslint/bin/eslint.js src/shared/discovery/DiscoveryLocationPicker.tsx",
+    "scope": "Changed application file, captured exit0 without diagnostics."
+  },
+  "build": {
+    "exit_code": 0,
+    "next_version": "16.4.6",
+    "typescript": "PASS",
+    "routes": 68,
+    "build_id": "7bLLaA5ZUvoRC3OSpHf57",
+    "configuration": "Synthetic https://selqiro-build.invalid and local integration v1; no production credentials.",
+    "evidence": "build.log",
+    "original_log_sha256": "eda2f4493495ef1b43e3167bf336cfc336af1f5b9effc7a2d32611733a89469c",
+    "normalization": "Trailing whitespace and blank EOF lines removed from archived build log only.",
+    "built_files_sha256": {
+      ".next/BUILD_ID": "fdc32564ee237b9a6e0246400ec71ed5a883e4eae4ea193ea1d61883de3c6a3e",
+      ".next/server/app-paths-manifest.json": "fc2e84ec9d53a3595615eed6c26f1da1a5fc7faae0179de14092db0a15382eaa",
+      ".next/server/app/v2/products/page.js": "24de336d52708bc773c31ec42ed5ca1ca5e0cc09deca1b2a9f321e103b785d7b",
+      ".next/server/app/v2/services/page.js": "3e19ce96fed869276c400b8ca3360e4a7137f6e72e640590d6db6275d53278d0",
+      ".next/server/app/v2/jobs/page.js": "59d2979ac2d31a540875457ea1dd3d14999978b7455089d084b4223a618c7a79",
+      ".next/static/chunks/1ogpo_m34xgpt.css": "92d68c356e8ab84231a351edd3f392e052a92db11f0bf01ff41cfa81a120b67f",
+      ".next/static/chunks/3v-nguli78e09.css": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+    }
+  },
+  "component_browser": {
+    "passed": 8,
+    "failed": 0,
+    "source_count": 107,
+    "evidence": "browser.json",
+    "boundary": "Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Shared input is real. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here. This change does not rerun or claim new native Next redirect acceptance."
+  },
+  "visual_review": {
+    "root_reviewed": "clear-location-country-results.png",
+    "agent_reviewed": [
+      "clear-location-country-results.png",
+      "clear-location-mobile-320.png"
+    ],
+    "widths_tested": [
+      390,
+      320
+    ],
+    "horizontal_overflow": false,
+    "mobile_boundary": "Real shared input and result cards in controlled Chromium. Cards may be below the location controls; no real phone or Safari acceptance."
+  },
+  "regression_sensitivity": {
+    "evidence": "baseline-regression.json",
+    "same_tests_fail_on_prior_runtime": true
+  },
+  "previous_installation": {
+    "evidence": "previous-installation-audit.json",
+    "accepted_commit": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+    "acceptance_record": "docs/continuity/direct-discovery-accepted-20261210.json"
+  },
+  "new_release": {
+    "mac_installation": "PENDING",
+    "ready_production": "PENDING",
+    "real_user_clear_location_acceptance": "PENDING"
+  },
+  "boundaries": [
+    "Only one shared input component is changed in application runtime.",
+    "No new database, Storage, profile, auth, service setting or dependency operations.",
+    "Local synthetic transport verifies state and request contracts, not server geography/ranking or hosted data.",
+    "The already accepted draft photos, publication ordering and phone location/profile tests are preserved."
+  ],
+  "evidence_sha256": {
+    "all-tests.tap": "e5de3d337fa55035ed9976e9ccb5922161ba20841db6b842c3e07c7e1f72b4ff",
+    "baseline-regression.json": "44072eddd95284fbeab6b348ee813b86df20e0f5b5b68a67d9b87b049aaba08d",
+    "browser.json": "95c7290dc17659dc1764cfb169d247cbb35e531ae271ba6d80eb3c47b8256f1d",
+    "build.log": "b16182d0511c9e910cd1906160283f8f5d9401e64e23a616592e8afa979859ad",
+    "previous-installation-audit.json": "d3516a97114c4c94f17fcb54e15a870c271faec889269b87154fcc923cbce382"
+  }
+}
