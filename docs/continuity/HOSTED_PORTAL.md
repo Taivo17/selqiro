@@ -1,50 +1,40 @@
-# Selqiro — olemasoleva mustandi fotovaliku parandus
+# Selqiro — mustandi fotoparandus on vastu võetud
 
-10.12.2026: `main c3185be` on **Ready / Production** ja kasutaja on kinnitanud
-uue hobusekuulutuse avaldamist arvutis ning telefonis. Algpildi Storage-parandus
-on vastu võetud. Praegune parandus puudutab olemasoleva mustandi fotovalikut.
+10.12.2026: `main 87615f7` on kasutaja kuvatõmmise järgi **Ready / Production**.
+Maci raporti ja Gitist eraldi loetud commit’i ning puu vastavus on kinnitatud.
+Kasutaja avaldas olemasoleva hobusemustandi kahe fotoga nii arvutis kui ka
+telefonis. Fotovaliku töö on selles kasutusulatuses lõpetatud.
 
-## Üks käsk
+## Praegu pole uut käivituskäsku
 
-Laadi `selqiro-mustandi-fotovalik-20261210.zip` alla ja paki Downloads-kaustas
-lahti. Käivita Terminalis:
+`selqiro-mustandi-fotovalik-20261210.zip` on edukalt käivitatud. Selle juhist,
+vanemat SOURCE/Storage parandajat, diagnostikat ega õnnestunud mustandikatseid
+pole vaja korrata. Väljastatud pakett, raportid ja senised tõendid säilivad.
 
-```sh
-python3 -I -B "$HOME/Downloads/selqiro-mustandi-fotovalik-20261210/uuenda.py" --publish
-```
+Paigaldus lõppes 10.12 kell 15:20:55 Europe/Tallinn:
 
-Pakett kontrollib `/Users/taivo/selqiro` täpset `main c3185be` lähtepuud,
-indeksit ja kinnitatud remote’i. See teeb privaatse varukoopia, rakendab
-fotovaliku lähtekoodi, käivitab üheksa sihitud testi, kontrollib üleandmist,
-teeb värske build’i ning seejärel commit’i ja kontrollitud push’i.
-Sõltuvusi uuesti ei paigaldata. Kasutaja muudatuse või ootamatu seisu korral
-peatus säilitab olemasolevad failid.
+- commit `87615f785f1766c541ef74e641913456343acf48`;
+- tree `8e74bd70b7dd504efea54f747ad2136f21665054`;
+- üheksa sihitud Node-testi, üleandmise kontroll ja värske build läbisid;
+- 26 paigaldatud faili, puhas lõplik lähtepuu/index ja push on kontrollitud;
+- teenuse/API/SQL/Storage/Keychaini päringuid selles paigalduses ei tehtud.
 
-Lõpus näitab `SAADA SEE FAIL:` just selle käivituse privaatset unikaalset
-Downloads JSON-i ning valib võimalusel sama faili Finderis. Saada see raport.
-Kui raportit ei loodud, saada täpne STOP-rida. Varasemad päevikud ja raportid
-jäävad alles; väljastatud paketti ei muudeta tagantjärele.
+Täpne vastuvõtuakt: `draft-photos-accepted-20261210.json`.
+Raport ise ei kinnitanud Vercelit ega kasutajaliidest. Kasutaja 15:25:14
+kuvatõmmis ja tema arvuti/telefoni kahe foto katsed lisavad need tõendid eraldi.
 
-## Pärast uue commit’i Ready / Productionit
+## Kasutaja küsimus lisamise aja kohta
 
-1. Värskenda portaalilehte ja ava sama identiteediga **Minu ala**.
-2. Ava olemasoleva hobusemustandi **Muuda → Lisa fotosid** ja vali üks foto.
-3. Foto eelvaade ja loendur peavad ilmuma. Lõpeta sama mustandi avaldamine
-   ning kontrolli, et avalikus kuulutuses on pilt olemas.
-4. Saada uue commit’i Ready / Production kuvatõmmis ja selle mustandi tulemus.
+Aktiivne avalik „Uuemad enne” järjestus kasutab hobusekuulutuse mustandi
+loomise aega. Server salvestab esimese tegeliku avaldamisaja eraldi ning
+90-päevane kehtivus algab avaldamisest. Avalikul otsingukaardil kellaaega
+praegu ei näidata. Omaniku vaate „Loodud” tähendab mustandi loomist.
 
-Telefoni olemasoleva mustandi teed kasutaja veel proovinud ei ole. Uute
-kuulutuste lisamine arvutis ja telefonis on juba kinnitatud.
+Järgmine töö on järjestuse sihitud parandus esimese avaldamisaja järgi,
+koos olemasolevate tuletatud otsinguridade uuendamisega. Algset loomisaega,
+avaldamissündmusi ega kehtivust selleks ümber ei kirjutata. Sama töö käigus
+tuleb kontrollida tavakuulutuse avaldamisaja allikat.
 
-## Tõendiulatus ja säilitamine
-
-Lähtekood läbis üheksa Node-kontrolli, üheksa tegelike komponentide
-Chromiumi juhtu ja värske build’i. Brauseris on Auth/DB lugemisvastused
-sünteetilised; kohaliku faili valik ja eelvaade kasutavad päris DOM-i.
-Need ei kinnita veel uue paketi Maci paigaldust ega päris mustandi avaldamist.
-Tõendid asuvad `tests/horse-draft-photos/proof/` all.
-
-See on ainult lähtekoodi pakett. Varasemaid SQL/Storage-parandajaid ja
-diagnostikaid selle sammu jaoks ei korrata. Mustandite kustutamine,
-brauseri andmete puhastamine ja vormi uuesti täitmine ei kuulu parandusse.
-Olemasolevad mustandid, edukad kuulutused, fotod ja päevikud säilivad.
+See parandus ei ole veel ette valmistatud ega paigaldatud. Koodiauditi
+leiud ja piirid: `../architecture/horse-publication-order-audit-20261210.md`.
+Üks kehtiv järgmine tegevus on `CURRENT_STATE.json` väljal `next_action`.

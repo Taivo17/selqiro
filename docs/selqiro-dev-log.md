@@ -1,3 +1,32 @@
+## 10.12.2026 — mustandi fotovalik arvutis ja telefonis vastu võetud; avaliku järjestuse ajaaudit
+
+Maci 15:20:55 Tallinn lõpetatud raport SHA-256
+3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461
+kinnitab väljastatud fotovalikupaketi 26 faili, üheksat sihitud Node-testi,
+üleandmise kontrolli, build’i ning puhast lõplikku puud/indexit ja push’i.
+Main `87615f785f1766c541ef74e641913456343acf48`, tree
+`8e74bd70b7dd504efea54f747ad2136f21665054` loeti Gitist eraldi üle.
+Selle paigaldaja teenusepäringute loendurid on nullis.
+
+Kasutaja 15:25:14 kuvatõmmisel on sama commit Ready 23s / Production.
+Kasutaja kinnitas olemasoleva hobusemustandi fotode lisamist ja avaldamist
+kahe fotoga arvutis ning telefonis. Avalikud põhipildid on kuvatõmmistel
+nähtavad; kahe foto arv põhineb kasutaja kinnitusel. Selle kasutusulatuse
+fotovaliku viga on lõpetatud. Vana käivituskäsk eemaldati praegusest juhisest.
+
+Kasutaja küsis, kas lisamise kellaaeg jääb mustandi salvestamise ajaks.
+Aktiivse asukohaotsingu koodiaudit kinnitas, et hobuste projection.sort_at
+kasutab created_at aega. Tegelik published_at ja 90-päevane aktiivsus algavad
+esimesest avaldamisest. Avalik kaart kellaaega ei kuva; omaniku Loodud näitab
+mustandi loomist. Järgmine vajalik parandus puudutab avalikku järjestust ning
+tuletatud otsinguridu. Aegade algandmeid ega kehtivust ei kirjutata ümber.
+Järjestuse parandust selles vastuvõtus ei teostatud ega paigaldatud.
+
+Tõendid: `continuity/draft-photos-accepted-20261210.json` ja
+`architecture/horse-publication-order-audit-20261210.md`.
+Rakendus- ja SQL-failid jäid samaks. Kontrolliti dokumentatsiooni kooskõla;
+lõpetatud rakendusteste, build’i, diagnostikat ega teenusepäringuid ei korratud.
+
 ## 10.12.2026 — olemasoleva hobusemustandi fotovaliku parandus ette valmistatud
 
 Kasutaja kinnitas pärast c3185be Productionit uute pildiga hobusekuulutuste
