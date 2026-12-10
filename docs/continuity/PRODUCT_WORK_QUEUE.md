@@ -1,0 +1,39 @@
+# Selqiro — kokkulepitud tööjärjekord
+
+Taastatud 09.12.2026 kasutaja otsustest ja täpsustatud 10.12.2026 kontrollidega.
+See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
+asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
+
+| Järjekord | Töö | Seis ja tulemus |
+| --- | --- | --- |
+| 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
+| 2 | Otsingukeskne avaleht | **Praegune lubatud töö.** Kuulutused/Teenused/Töö, märksõna, riik ja kinnitatud koht, päris otsing ning selge lisamise ja oma ala tee. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | Valikuline püsiv tutvustus; eraldi piltidega teated; valitud jälgitavate profiilide sisu serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
+| 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
+| 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
+
+Maksete tehniline teostus seotakse esiletõstmise ja reklaami ostuteega: tasulist
+funktsiooni ei avata enne toimivat makse kinnitust ja vastavat kasutajaõigust.
+Tavaline osalemine ei sõltu Energy ostust. Tasuline AI ei kuulu avamisse.
+
+## Hilisemad eraldi tööd
+
+Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne otsingurežiim jäävad
+eraldi arendusteks. Ajutine teenusekoht oli varasemas asukoha nelja etapi
+plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
+
+## Viimased kasutajakinnitused
+
+- Fotodega uus kuulutus ning kahe fotoga olemasolevast mustandist avaldamine
+  õnnestusid nii arvutis kui ka telefonis.
+- „Nüüd on mustandist tehtud kuulutused kõige ees” kinnitas avaldamisaja
+  järjestuse tulemuse; see ei anna mustanditele eraldi eelist.
+- „Telefonis asukoha järgi otsing toimib, otsingukoha vahetamine ei vahetanud
+  profiilis asukohta” sulgeb nende kahe telefoni kasutustee kontrolli.
+- „Teeme järgmise töö sinu soovitatud järjekorras” lubab käesoleva avalehe töö.
+
+Vastuvõtud: `draft-photos-accepted-20261210.json`,
+`publication-order-accepted-20261210.json`,
+`discovery-location-accepted-20261209.json` ja
+`discovery-phone-accepted-20261210.json` samas kaustas.

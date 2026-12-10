@@ -10,7 +10,7 @@ import { DiscoveryLocationError, selectDiscoveryCenter, suggestDiscoveryLocation
 
 type Props = {read: DiscoveryLocationRead; center: DiscoveryCenter | null; pending: boolean;
   error: string | null; onChange: (value: DiscoveryLocation) => void; onEditing: (value: boolean) => void; onRetry: () => void;
-  remote?: boolean; services?: boolean};
+  remote?: boolean; services?: boolean; submitOnConfirmedEnter?: boolean};
 const control = "mt-2 min-h-12 w-full min-w-0 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20";
 const button = "min-h-11 rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 
@@ -27,7 +27,7 @@ export default function DiscoveryLocationPicker(props: Props) {
   const open = menu.key === contextKey && menu.open;
   const setOpen = (value: boolean) => setMenu({key: contextKey, open: value});
   const [selection, setSelection] = useState<{key: string; pending: boolean; error: "invalid" | "unavailable" | "rateLimited" | null}>({key: "", pending: false, error: null});
-  const root = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), selectRequest = useRef<AbortController | null>(null);
+  const root = useRef<HTMLElement>(null), input = useRef<HTMLInputElement>(null), selectRequest = useRef<AbortController | null>(null);
   const current = useRef({contextKey, query});
   useLayoutEffect(() => {current.current = {contextKey, query};}, [contextKey, query]);
   const [lookup] = useState(() => new LocationLookupSession(suggestDiscoveryLocations));
@@ -79,7 +79,11 @@ export default function DiscoveryLocationPicker(props: Props) {
     if (event.nativeEvent.isComposing || composing) {if (event.key === "Enter") event.preventDefault(); return;}
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {event.preventDefault(); setOpen(true);
       setIndex(value => suggestions.length ? (event.key === "ArrowDown" ? (value + 1) % suggestions.length : value <= 0 ? suggestions.length - 1 : value - 1) : -1);}
-    else if (event.key === "Enter") {event.preventDefault(); if (open && index >= 0 && suggestions[index]) void choose(suggestions[index]); else setOpen(true);}
+    else if (event.key === "Enter") {
+      // Only a composing form opts in; typing or confirming a new place still consumes Enter.
+      if (props.submitOnConfirmedEnter && !editing && !pending && !props.pending && !props.error) return;
+      event.preventDefault(); if (open && index >= 0 && suggestions[index]) void choose(suggestions[index]); else setOpen(true);
+    }
     else if (event.key === "Escape") {event.preventDefault(); setOpen(false); setIndex(-1);}
   }
   const status = pending ? t("selecting") : selectionError ? t(selectionError === "rateLimited" ? "rateLimited" : selectionError === "invalid" ? "chooseError" : "lookupError")
@@ -87,14 +91,18 @@ export default function DiscoveryLocationPicker(props: Props) {
       : editing && open && state.key === lookupKey && state.status === "loading" ? t("loadingPlace")
         : editing && open && state.key === lookupKey && state.status === "ready" && !suggestions.length ? t("noPlaces")
           : editing && Array.from(locationQuery(query)).length < 2 ? t("minimum") : editing ? t("selectPlace") : "";
-  return <section aria-label={t("place")} className="space-y-4 rounded-[26px] border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+  return <section ref={root} aria-label={t("place")} className="space-y-4 rounded-[26px] border border-neutral-200 bg-white p-4 shadow-sm sm:p-5"
+    onBlur={event => {
+      // Keep the lookup and its retry action alive while focus moves between picker controls.
+      if (!root.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+    }}>
     <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <label className="block min-w-0 text-sm font-bold">{t("country")}
         <select value={countryCode} className={control} onChange={event => countryView(event.target.value)}>
           {countries.map(country => <option key={country.code} value={country.code}>{country.name}</option>)}
         </select>
       </label>
-      <div ref={root} className="relative min-w-0" onBlur={event => {if (!root.current?.contains(event.relatedTarget as Node | null)) setOpen(false);}}>
+      <div className="relative min-w-0">
         <label htmlFor={`${id}-input`} className="text-sm font-bold">{t("place")}</label>
         <input ref={input} id={`${id}-input`} role="combobox" aria-autocomplete="list" aria-expanded={open && suggestions.length > 0}
           aria-controls={open && suggestions.length ? listId : undefined} aria-activedescendant={open && index >= 0 && index < suggestions.length ? `${listId}-${index}` : undefined}

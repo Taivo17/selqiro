@@ -3,6 +3,7 @@ import { exactLocationKeys, parseSelectedLocation, type SelectedLocation } from 
 
 export type DiscoveryLocation = Readonly<{countryCode: string; centerId: string | null}>;
 export type DiscoveryCenter = Readonly<{id: string; location: SelectedLocation}>;
+export type DiscoveryTab = "products" | "services" | "jobs";
 export const DEFAULT_DISCOVERY_LOCATION: DiscoveryLocation = Object.freeze({countryCode: "EE", centerId: null});
 export const discoveryUuid = (value: unknown): value is string => typeof value === "string"
   && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value)
@@ -33,19 +34,36 @@ export function writeDiscoveryLocation(params: URLSearchParams, value: Discovery
   return next;
 }
 
-export function discoveryTabUrl(tab: "products" | "services" | "jobs", params: URLSearchParams): string {
+function commonDiscoveryParams(params: URLSearchParams): URLSearchParams {
   const next = new URLSearchParams();
-  // Preserve even a malformed common context so changing tabs cannot silently widen it.
+  // Preserve even a malformed common context so navigation cannot silently widen it.
   for (const key of ["country", "center", "q", "city", "location", "lat", "lon", "lng", "latitude", "longitude", "center_lat", "center_lng", "radius"]) for (const value of params.getAll(key)) next.append(key, value);
   if (!next.has("country") && !next.has("center")) next.set("country", "EE");
+  return next;
+}
+
+export function readHomeDiscoveryTab(params: URLSearchParams): DiscoveryTab {
+  const tab = params.get("tab");
+  return params.getAll("tab").length === 1 && (tab === "products" || tab === "services" || tab === "jobs") ? tab : "products";
+}
+
+export function discoveryTabUrl(tab: DiscoveryTab, params: URLSearchParams): string {
+  const next = commonDiscoveryParams(params);
   return `/v2/${tab}?${next.toString()}`;
 }
 
-/** Global navigation carries common search context only between the three discovery pages. */
+export function discoveryHomeUrl(tab: DiscoveryTab, params: URLSearchParams): string {
+  const next = commonDiscoveryParams(params);
+  next.set("tab", tab);
+  return `/v2?${next.toString()}`;
+}
+
+/** Global navigation carries common search context between home and the three discovery pages. */
 export function discoveryNavigationUrl(pathname: string | null, href: string, params: URLSearchParams): string {
-  const pages = ["/v2/products", "/v2/services", "/v2/jobs"];
+  const pages = ["/v2", "/v2/products", "/v2/services", "/v2/jobs"];
   if (!pathname || !pages.includes(pathname) || !pages.includes(href)) return href;
-  return discoveryTabUrl(href.slice(4) as "products" | "services" | "jobs", params);
+  if (href === "/v2") return discoveryHomeUrl(pathname === "/v2" ? readHomeDiscoveryTab(params) : pathname.slice(4) as DiscoveryTab, params);
+  return discoveryTabUrl(href.slice(4) as DiscoveryTab, params);
 }
 
 export function parseDiscoveryCenter(value: unknown, countryCode: string, expectedId?: string): DiscoveryCenter {

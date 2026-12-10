@@ -1,0 +1,34 @@
+{
+  "candidate_branch": "work/otsingukeskne-avaleht-20261210",
+  "changes": [
+    "Search-centered V2 home with Listings, Services and Jobs; optional keyword, country and confirmed public place.",
+    "Uses existing result routes and shared discovery URL, center resolution and picker.",
+    "Header, logo, mobile navigation and browser Back preserve common search context.",
+    "Removes fictitious demo offers and nonfunctional homepage actions.",
+    "Picker focus boundary retains Retry for keyboard and pointer; confirmed-place Enter is an opt-in homepage submission path."
+  ],
+  "checks": {
+    "browser_fixture_cases": 13,
+    "existing_discovery_frontend_and_hooks": 27,
+    "home_navigation": 7,
+    "home_submit_gates": 6,
+    "installer_test_total": 13,
+    "native_next_cases": 6,
+    "passed": 40,
+    "total": 40
+  },
+  "deployment": "Mac updater, commit/push, matching Ready / Production and user homepage acceptance are pending.",
+  "format": "selqiro-home-search-prepared-20261210-v1",
+  "next_product_stage": "After homepage acceptance: profile introduction, following, image posts and News, as PRODUCT_WORK_QUEUE.md.",
+  "production_base": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+  "proof": {
+    "path": "tests/home-search/proof/verification.json",
+    "sha256": "93fcbef427135ecffeaa9c9faf21b5ba0b194ee0a0d4d3f21a9480df2217ae8d"
+  },
+  "state": "locally_verified_awaiting_mac_release",
+  "unchanged_boundaries": [
+    "No SQL, database migration, Storage policy, profile-location write, new result reader or dependency change.",
+    "Earlier photos, draft publication, publication ordering and phone location acceptance remain accepted; do not rerun their installers."
+  ],
+  "user_authorization": "Telefonis asukoha järgi otsing toimib, otsingukoha vahetamine ei vahetanud profiilis asukohta. Teeme järgmise töö sinu soovitatud järjekorras"
+}

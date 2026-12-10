@@ -1,0 +1,883 @@
+{
+  "format": "selqiro-home-search-browser-v1",
+  "started_at": "2026-12-10T15:46:14.440Z",
+  "boundary": "Actual V2Page, V2HomePage, V2Shell/header/mobile navigation, language select, HomeSearch/useHomeSearch, discovery URL/center hooks, location client and picker in React StrictMode/Chromium. Only Next router/link integration, signed-out account UI, locale preference and location HTTP responses are synthetic. Result routes are placeholders. Real production CSS is required; this is not live Next navigation, account, provider, database or production verification.",
+  "mocks": [
+    "next/navigation",
+    "next/link",
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/features/v2-shell/components/V2AccountActions.tsx"
+  ],
+  "inputs": [
+    {
+      "path": "app/globals.css",
+      "sha256": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651"
+    },
+    {
+      "path": "app/v2/page.tsx",
+      "sha256": "8094b4b4d543da1c580c9bf5ef1c66ce31862a56d9b6ff07d358feb77b3a1647"
+    },
+    {
+      "path": "components/v2/home/V2HomePage.tsx",
+      "sha256": "80f5d8bed94ac56aa6528675a1d0f31a1881bc2c8a446b0fd34997f95ed36302"
+    },
+    {
+      "path": "components/v2/layout/V2Header.tsx",
+      "sha256": "805923bef7c3fba1d154c6cf3c7d6a759601744240c18e65df77a00a289a83e7"
+    },
+    {
+      "path": "components/v2/layout/V2Shell.tsx",
+      "sha256": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c"
+    },
+    {
+      "path": "lib/i18n/catalogs/shellUi.ts",
+      "sha256": "2b1bb5441207842bbacba1a656d33418c38b35ebdf0c1c226f45e940c4ea92e4"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/features/home-search/components/HomeSearch.tsx",
+      "sha256": "5ba629cfd7d10fb3d1a2be01ad57328b2f4bbd9aba161e83e6ac8b1cf9c2b8dc"
+    },
+    {
+      "path": "src/features/home-search/model/homeSearchMessages.ts",
+      "sha256": "ae0dfda9fd43c19c9c0dfb9a9f5274d0ecb6d67713219bfca5d29989f7f1786e"
+    },
+    {
+      "path": "src/features/home-search/model/useHomeSearch.ts",
+      "sha256": "49d9af01ddf4f1b1f23549e2135e00d8e734f9b9e254b30d6b15dbb72d4befa6"
+    },
+    {
+      "path": "src/features/jobs/model/jobMessages.ts",
+      "sha256": "070cca79257191a555caa4091ecf9afea29b4811b8d9136c16963dcc186cb89c"
+    },
+    {
+      "path": "src/features/service-editor/model/serviceEditorMessages.ts",
+      "sha256": "ea745b9e1ed24adf30f2341876c96a71d0bae0b15bf68275836e063d651faf61"
+    },
+    {
+      "path": "src/features/v2-shell/components/V2MobileNavigation.tsx",
+      "sha256": "5e7cd137d3bb1d7b0dd8fb1c351a3e7f7e5aa30919a5d20f5b8bcf0a87fb1b84"
+    },
+    {
+      "path": "src/shared/async/awaitBoundedRead.ts",
+      "sha256": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849"
+    },
+    {
+      "path": "src/shared/discovery/DiscoveryLocationPicker.tsx",
+      "sha256": "44fa175929e56ddf14c47fe531127df38dc1f6c352eb7b4b0a8866e313f4f7ee"
+    },
+    {
+      "path": "src/shared/discovery/DiscoveryNavigationLink.tsx",
+      "sha256": "5849f041d853084b2339183a223fc2011357abf95850fb83d392e46748db3e44"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocation.ts",
+      "sha256": "3f116c6051ee830385a27407551b21bfe2c15fc03222e48bb76ac63a78439a7d"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocationClient.ts",
+      "sha256": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9"
+    },
+    {
+      "path": "src/shared/discovery/discoveryMessages.ts",
+      "sha256": "2c6ebcdbc95cd4af006ab3b2843818af029582135885a6f826cc51aae283f2a7"
+    },
+    {
+      "path": "src/shared/discovery/useDiscoveryCenter.ts",
+      "sha256": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599"
+    },
+    {
+      "path": "src/shared/discovery/useDiscoveryUrl.ts",
+      "sha256": "7ee3049279f27f102b1a817a80cdce90e9e9365fc1d9d394680c491c69fd3cf0"
+    },
+    {
+      "path": "src/shared/i18n/V2LanguageSelect.tsx",
+      "sha256": "b6bbd90338e34a00ab67a1b5a39f014ab81d6beab5a5f2a4f97d4c2c01a59b70"
+    },
+    {
+      "path": "src/shared/location/lookupSession.ts",
+      "sha256": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7"
+    },
+    {
+      "path": "src/shared/marketplace/offerTheme.ts",
+      "sha256": "57a108266b01963dd7c471a56562d651219c3d369d9ca4138dee2d8525c686a6"
+    },
+    {
+      "path": "tests/home-search/browser.mjs",
+      "sha256": "64d683f0ffe745b865144cb9aca63e39cc77122e38665d60eccc3186714403f6"
+    },
+    {
+      "path": "tests/home-search/fixture.jsx",
+      "sha256": "2479b2a5a463eb4a2c5197533019d26aeefa6e9afd2fafb06575b8d4051108c4"
+    }
+  ],
+  "css": [
+    {
+      "path": ".next/static/chunks/0anvfwfaod2wp.css",
+      "sha256": "ceda4254cee2b7f5b8a5ebd3e7462e4c71b8de1759e292e9116f40acc4f00ef4"
+    },
+    {
+      "path": ".next/static/chunks/3v-nguli78e09.css",
+      "sha256": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+    }
+  ],
+  "cases": [
+    {
+      "name": "The initial homepage is a usable anonymous search; switching all domains preserves keyword/country without fetching offers.",
+      "requests": [],
+      "navigations": []
+    },
+    {
+      "name": "Typed place/selection/center resolution each block submit; explicit selection unlocks keyword or confirmed-place Enter, and browser Back restores the confirmed search.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "Services and jobs retain the confirmed country/center/keyword, submit to the correct discovery route, and restore their domain on Back.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/services?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/jobs?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "Changing country drops the old center but retains the keyword; selecting a Finnish place works, and an explicit whole-country choice clears unfinished text.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "FI",
+            "query": "Helsinki",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "FI",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000003"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=FI&center=99000000-0000-4000-8000-000000000003",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/services?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        },
+        {
+          "href": "/v2/jobs?country=EE&center=99000000-0000-4000-8000-000000000001&q=niiduk",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "A deliberately late selection response cannot restore an Estonian center after the user changes to Finland.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "Malformed center, raw coordinate and unconfirmed legacy-place URLs stay blocked until an explicit whole-country choice; the keyword survives recovery.",
+      "requests": [],
+      "navigations": []
+    },
+    {
+      "name": "Duplicate keyword parameters block submit until editing repairs them; a composing Enter is consumed, and the next completed keyword Enter submits once.",
+      "requests": [],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&q=parandatud",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "A failed center request is visible and blocks navigation without widening the search; explicit retry restores the same location.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "A failed suggest request remains visible and blocked; retry plus explicit place selection recovers without profile writes.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "A failed select request remains visible and blocked; retry plus explicit place selection recovers without profile writes.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "suggest",
+          "method": "POST",
+          "body": {
+            "action": "suggest",
+            "country_code": "EE",
+            "query": "Paide",
+            "language": "et"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations",
+          "action": "select",
+          "method": "POST",
+          "body": {
+            "action": "select",
+            "country_code": "EE",
+            "proof": "synthetic-99000000-0000-4000-8000-000000000001"
+          },
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "The real desktop header carries search context to jobs and the logo returns it to home; changing interface language preserves search state.",
+      "requests": [
+        {
+          "path": "/api/discovery/locations?country=FI&center=99000000-0000-4000-8000-000000000003",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=FI&center=99000000-0000-4000-8000-000000000003",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/jobs?country=FI&center=99000000-0000-4000-8000-000000000003&q=lapio",
+          "replace": false
+        },
+        {
+          "href": "/v2?country=FI&center=99000000-0000-4000-8000-000000000003&q=lapio&tab=jobs",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "390px: real header/mobile navigation and form fit, controls remain reachable, and mobile navigation/submit preserve context.",
+      "geometry": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "tag": "INPUT",
+            "left": 33,
+            "right": 357,
+            "height": 56
+          },
+          {
+            "tag": "SELECT",
+            "left": 50,
+            "right": 340,
+            "height": 48
+          },
+          {
+            "tag": "INPUT",
+            "left": 50,
+            "right": 340,
+            "height": 50
+          },
+          {
+            "tag": "BUTTON",
+            "left": 33,
+            "right": 357,
+            "height": 56
+          }
+        ]
+      },
+      "requests": [
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6",
+          "replace": false
+        },
+        {
+          "href": "/v2?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6&tab=products",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6",
+          "replace": false
+        }
+      ]
+    },
+    {
+      "name": "320px: real header/mobile navigation and form fit, controls remain reachable, and mobile navigation/submit preserve context.",
+      "geometry": {
+        "innerWidth": 320,
+        "scrollWidth": 320,
+        "controls": [
+          {
+            "tag": "INPUT",
+            "left": 33,
+            "right": 287,
+            "height": 56
+          },
+          {
+            "tag": "SELECT",
+            "left": 50,
+            "right": 270,
+            "height": 48
+          },
+          {
+            "tag": "INPUT",
+            "left": 50,
+            "right": 270,
+            "height": 50
+          },
+          {
+            "tag": "BUTTON",
+            "left": 33,
+            "right": 287,
+            "height": 56
+          }
+        ]
+      },
+      "requests": [
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "path": "/api/discovery/locations?country=EE&center=99000000-0000-4000-8000-000000000001",
+          "action": "resolve",
+          "method": "GET",
+          "body": null,
+          "credentials": "same-origin",
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": [
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6",
+          "replace": false
+        },
+        {
+          "href": "/v2?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6&tab=products",
+          "replace": false
+        },
+        {
+          "href": "/v2/products?country=EE&center=99000000-0000-4000-8000-000000000001&q=aiat%C3%B6%C3%B6",
+          "replace": false
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "file": "home-desktop-default.png",
+      "sha256": "6af4c5bc5a3e36ef4b6d3616ea92e33e62c0a70a1b8c4926793e02d6663e2f9a"
+    },
+    {
+      "file": "home-desktop-confirmed.png",
+      "sha256": "972b9d4898dc3d002d787bd35577f560e79db8592f4f9585b7b08d5ced88ce97"
+    },
+    {
+      "file": "home-center-error-retry.png",
+      "sha256": "a043942ecc1461a170f41755ba81004fa03ae5a349bc23b1b3099c81ef261489"
+    },
+    {
+      "file": "home-mobile-390.png",
+      "sha256": "e37f94317a93fece33bbb176e946a28f49158562e0df6df7d5138b60ab12ed94"
+    },
+    {
+      "file": "home-mobile-320.png",
+      "sha256": "428ce2e608a79231c8019ac5f741c804434d35033f0b21066a222034ca5192a6"
+    }
+  ],
+  "page_errors": [],
+  "blocked_requests": [],
+  "build_id": "ZBJyUuhtpnBlyEqQ9QX-U",
+  "bundle_sha256": "4ead06f7e926b0b9cc95366f131faea83ee3c454999680fd96a5c383f2e8c145",
+  "browser": "158.0.8127.0",
+  "input_drift": [],
+  "finished_at": "2026-12-10T15:46:31.067Z",
+  "passed": true
+}

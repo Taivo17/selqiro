@@ -1,0 +1,18 @@
+{
+  "format": "selqiro_discovery_phone_acceptance_v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "source": "Kasutaja sõnum selles vestluses; mitte assistendi uus live-brauserikatse.",
+  "user_report": "telefonis asukoha järgi otsing toimib, otsingukoha vahetamine ei vahetanud profiilis asukohta. Teeme järgmise töö sinu soovitatud järjekorras",
+  "accepted": [
+    "Asukoha järgi otsimine kasutaja telefonis toimib.",
+    "Otsingukoha vahetamine ei muutnud profiili asukohta."
+  ],
+  "known_production_base": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+  "previous_acceptance": "docs/continuity/discovery-location-accepted-20261209.json",
+  "next_authorized_task": "Otsingukeskne avaleht valikutega Kuulutused, Teenused ja Töö.",
+  "evidence_limits": [
+    "Kasutaja ei määranud selle sõnumi juures uut brauseriversiooni, täpset otsingukohta ega kauguste loendit.",
+    "Kinnitus ei ole uus koormuskatse ega kõigi riigipiiri, isikutüüpide või filtrite juhtumite kontroll."
+  ],
+  "repeat_required": false
+}
