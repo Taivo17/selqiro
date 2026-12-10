@@ -1,62 +1,46 @@
-# Selqiro — avaliku järjestuse paranduse paigaldus
+# Selqiro — avaldamisaja parandus vastu võetud
 
-10.12.2026. Viimane kinnitatud Maci ja Productioni rakendus on **main 87615f7**.
-Fotovaliku parandus ning olemasoleva hobusemustandi kahe fotoga avaldamine
-arvutis ja telefonis on vastu võetud. Uus töö parandab avaliku „Uuemad enne”
-järjestuse esimese tegeliku avaldamisaja järgi.
+10.12.2026. Kinnitatud rakendus on **main 5bfe267**
+(`5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3`). Maci paigaldus, eraldi SQL-i
+järellugemine ning kasutaja Ready / Production ja avaliku järjestuse kontroll
+on vastu võetud. **Uut paigalduskäsku selle töö jaoks ei ole.**
 
-## Üks uus käsk
+## Kinnitatud tulemus
 
-Paki `selqiro-avaldamisaja-jarjestus-20261210.zip` Downloads kaustas lahti.
-Käivita Terminalis:
+Maci raport lõppes 16:54:48 Europe/Tallinn olekuga `complete`. Üheksa
+SQL-lepingu kontrolli, kolm otsingu jätkamise testi, genereeritud üleandmine
+ning värske Next.js 16.4.6 build läbisid. Üks parandustehing uuendas 12
+olemasoleva hobuse otsingurea järjestusaega. Tulemus kinnitati eraldi lugemisega
+enne commit'i ja push'i. Sõltumatult loetud `origin/main` vastab raporti
+commit'ile ja suletud paketi täielikule Git-puule.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-avaldamisaja-jarjestus-20261210/uuenda.py" --publish
-```
+Kasutaja Verceli kuvatõmmisel on sama `5bfe267` **Ready / Production**.
+Avalikus tulemuses on hiljem mustanditest avaldatud kaks kuulutust nüüd
+esimesed. Kasutaja kinnitas nähtava lõpptulemuse. Kuva ja tegeliku brauserikatse
+kinnitus on kasutajalt; assistent ei teinud uut Verceli API ega brauserikatset.
 
-Pakett kontrollib täpset kinnitatud `main 87615f7` lähtepuud, paigaldab
-ettevalmistatud failid, teeb 9 SQL-vastuse ja lähtefailide lepingu ning 3 otsingu
-jätkamise testi, kontrollib genereeritud üleandmist ning teeb värske build'i.
-Seejärel loeb olemasoleva andmebaasi täpse seisu, teeb ühe piiratud
-parandustehingu ja kontrollib tulemust eraldi lugemisega. Commit ja push
-järgnevad ainult kinnitatud tulemusele.
+Täpne sanitiseeritud vastuvõtt ja tõendite räsid:
+[`publication-order-accepted-20261210.json`](publication-order-accepted-20261210.json).
+Toorraportit ega kuvatõmmiseid avalikku lähtekoodi ei kopeerita.
 
-Lõpus näitab **`SAADA SEE FAIL:`** selle jooksu unikaalse JSON-raporti täpset
-asukohta Downloadsis ning pakett proovib faili Finderis valida. Saada see
-raport. Õnnestumise korral saada ka sama uue commit'i **Ready / Production**
-kuvatõmmis. Vana raportit või eelmise commit'i kuvatõmmist ei loeta uue
-paigalduse kinnituseks.
+## Ajareegel
 
-## Oodatud käitumine
+„Uuemad enne” lähtub hobusekuulutuse **esimesest tegelikust avaldamisajast**.
+Mustandist loodud kuulutus ei saa eraldi eelist: selle koht sõltub avaldamisajast
+nagu teistelgi. Omaniku „Loodud” säilitab mustandi loomise aja. Hilisem teksti
+või fotode muutmine ning pikendamine ei muuda esimest avaldamisaega.
+Kehtivuse lõpp ja avaldamisajalugu säilivad.
 
-Varem loodud, kuid hiljem avaldatud hobusemustand paikneb „Uuemad enne” vaates
-oma esimese avaldamisaja järgi. Juba avaldatud mustandite otsinguread
-uuendatakse salvestatud avaldamisaegade põhjal. Uut kuulutust pole selle
-kontrollimiseks vaja lisada.
+Kaugusotsingus on esmane järjestus kaugus ja avaldamisaeg eristab võrdse
+kaugusega tulemusi. Tavakuulutuste, teenuste ja töö olemasolev ajaallikas säilib.
+Vana turuotsingu leheküljeviite vea korral saab valida „Näita algusest”.
 
-Omaniku „Loodud” säilitab mustandi loomise aja. Esimene avaldamisaeg,
-kehtivuse lõpp ja avaldamisajalugu jäävad alles. Hilisem teksti või fotode
-muutmine ning pikendamine ei tee kuulutust uuesti esmakordselt avaldatuks.
-Kaugusotsingus jääb põhireegliks kaugus; avaldamisaeg eristab võrdse kaugusega
-tulemusi. Tavakuulutuste, teenuste ja töö olemasolev ajaallikas säilib.
+## Edasine töö
 
-Kui enne parandust avatud tulemuste järgmise lehekülje lugemine annab vea,
-vali **„Näita algusest”**. Vana turuotsingu jätkamisviide aegub teadlikult,
-et uue järjestuse puhul ei tekiks vahelejäänud või korduvaid lehekülgi.
-
-## Peatumine ja tõendi piir
-
-Ootamatu kohaliku või remote seisu, tundmatu SQL-lepingu või ebaselge vastuse
-korral pakett peatub ja annab raporti. Ära kustuta päevikuid ega lähtesta
-paigalduse märget. Ebakindla SQL-toimingu jätkamine saab ainult kinnitatud
-seisu lugeda; sama toimingut ei saadeta automaatselt uuesti.
-
-Vana asukohaotsingu paigaldajat, SOURCE/Storage parandust ega fotovaliku
-paketti pole vaja uuesti käivitada. Teenuseühendust ja võtmeid selles sammus
-uuesti ei seadistata. `SERVICE_ACCESS.json` ajalooline seadistus on sihi
-taustinfo; praegune käsk on siin ja üks järgmine tegevus `CURRENT_STATE.json`-is.
-
-Ettevalmistuse SQL-, kliendi- ja build'i tõendid on
-`publication-order-prepared-20261210.json` ning
-`../../tests/discovery-publication-order/proofs/` all. Need ei kinnita veel
-uut Maci paigaldust, elavat andmebaasi ega uut Productioni versiooni.
+Alusta järgmisel arendusülesandel `CURRENT_STATE.json` failist ja kontrolli
+värsket lähtepuud. See vastuvõtt on harus
+`work/avaldamisaja-vastuvott-20261210`; rakenduse kinnitatud alus on `5bfe267`.
+Paigalduspakett ja ettevalmistuse tõendid säilivad ajaloolisena; nende varasem
+„ootel” sõnastus ei tähenda praegust käivitamisvajadust. `SERVICE_ACCESS.json`
+on ajalooline teenusesihi taustinfo. Teenuseühendust ega võtmeid ei seadistata
+selle vastuvõtu tõttu uuesti. Vana paigaldaja päevikut ei lähtestata.

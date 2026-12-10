@@ -1,0 +1,296 @@
+{
+  "format": "selqiro-publication-order-acceptance-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "status": "accepted_mac_sql_source_production_and_user_visible_order",
+  "accepted_application_commit": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+  "accepted_application_tree": "652c3142b2c0d9205f11ec48d8b94c654245f522",
+  "mac_report_audit": {
+    "format": "selqiro-publication-order-mac-report-audit-20261210-v1",
+    "decision": "PASS_REPORT_MATCHES_SEALED_RELEASE",
+    "method": "Offline read-only verification of the supplied report, immutable package/ZIP and already available local Git commit object. No installer, tests, network or database operations executed.",
+    "report": {
+      "file": "selqiro-avaldamisaja-jarjestus-20261210-raport-20261210-145448Z-ebbca3f02360.json",
+      "sha256": "89db3f0ca3aaadbabdb8bc7534c43c129ce38d75400c68964dcdb27fb2aaf2c0",
+      "bytes": 1524785,
+      "stage": "complete",
+      "started_at_utc": "2026-12-10T14:53:04.192+00:00",
+      "finished_at_utc": "2026-12-10T14:54:48.888+00:00"
+    },
+    "sealed_release": {
+      "manifest_sha256": "bf53ed193ea8e3549fe42f0cda8ac15104b8464026ddbd5f365e7d5141509285",
+      "entry_sha256": "3e79dbe3d8bbcade2b43030a543ea38b1965ade7965ff679a88ca2eb3433e1e7",
+      "zip_sha256": "ef4ff78105563069295859a5c7735a4c692ff25c10498e6fa50f7b39854740e6",
+      "zip_bytes": 623318,
+      "zip_files": 67,
+      "all_zip_members_match_package_bytes": true,
+      "verified_manifest_pins": 65,
+      "runtime_files": 24,
+      "fixed_files": 4,
+      "artifact_files": 1,
+      "payload_files": 36,
+      "accepted_input_report_sha256": "3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461"
+    },
+    "sql": {
+      "status": "commit_verified",
+      "request_count": 3,
+      "apply_count": 1,
+      "retries_permitted": false,
+      "changed_sort_count": 12,
+      "readback_sequence": 3,
+      "readback_is_separate_request": true,
+      "commit_confirmation_source": "independent_read_only_catalog_query",
+      "base_fingerprint": "34afcde8198eaa4de4e6bd61b1416ef9830a003b8d4bf3f32f3f64b0c3945248",
+      "before_target_fingerprint": "2dd8491ddbb0a8c12e291aaa5a7a3d758a313856070913d61f3cf451f9d17e46",
+      "after_target_fingerprint": "cdd0ff262fe6a65e45285a9f5bebc2d24b92f1a4f855ea026115f310ee3d2eba",
+      "authority_fingerprint_unchanged": true,
+      "receipt_exact_keys_types_and_nonces_verified": true,
+      "worker_output_bytes_reconstructed_and_hash_matched": true,
+      "source_snapshots_payload_and_index_bound": true,
+      "receipts": [
+        {
+          "sequence": 1,
+          "operation": "preflight",
+          "state": "before",
+          "template_sha256": "f2e77562ebda02aa5fb6f1c93e4dd2a5be1134e9931cee83018366fa1b50afb6",
+          "bound_query_sha256": "8f3b2f9094664ad6520f32c7f236b4f149c11cf3931690c8207d515341b24f82",
+          "receipt_sha256": "3d6cc6afa0e25f1e90a8c8409ec393814b8ac5e5aaad184de664a82bd5fb4a08",
+          "worker_stdout_sha256": "d2fa457da1e2981707739efc6a64a3521dbf05773427a26cbbedb4a0f2a0dc20",
+          "http_status": 201,
+          "http_body_complete": true,
+          "source_and_nonce_bound": true,
+          "changed_sort_count": 0,
+          "command_sequence": 387
+        },
+        {
+          "sequence": 2,
+          "operation": "apply",
+          "state": "after",
+          "template_sha256": "ee701cd7e8de4882241ca95d9fc753392fac633ca9c8be704d71ebce73bb0766",
+          "bound_query_sha256": "5dfaaddc8537f9aad19605cc496543ccecefbe9a01154dbc40cdff71b5fee8df",
+          "receipt_sha256": "4196ba7efea4ad1dfc65e6c5184f21e1488d5c6f33fa5ebb90000dce16f0d376",
+          "worker_stdout_sha256": "9dcb3a26b5a86098a317164bc6ee66a9a2d8c688b168d6ac97ea755651994de3",
+          "http_status": 201,
+          "http_body_complete": true,
+          "source_and_nonce_bound": true,
+          "changed_sort_count": 12,
+          "command_sequence": 446
+        },
+        {
+          "sequence": 3,
+          "operation": "verify",
+          "state": "after",
+          "template_sha256": "f656eeab5d87d610205495454d0b4b646c5ea5f2858936d4c3a5ee923ae693cd",
+          "bound_query_sha256": "ff708efc48fb48e6f4f4f5b20dff231664a6365ceaf0ee57b15ed9a9bcb36afa",
+          "receipt_sha256": "9fcf0b79e11d08224050e9371146aabc29928a0c45e55e5cf14b910e10871c3a",
+          "worker_stdout_sha256": "02e5eb6750e5cfdf7973e869f46f195a998509bf7698f245f53eaa5e589de20e",
+          "http_status": 201,
+          "http_body_complete": true,
+          "source_and_nonce_bound": true,
+          "changed_sort_count": 0,
+          "command_sequence": 505
+        }
+      ]
+    },
+    "verification": {
+      "fresh_test_commands": 2,
+      "contract_tests": 9,
+      "ui_tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "contract_input_hashes": 17,
+      "handoff": "passed",
+      "fresh_build_commands": 1,
+      "build_routes": 68,
+      "build_artifacts": 73,
+      "build_id_sha256": "a81049d76e877237f54f8975a144e961c8b65d1e4d22a5511d85b90682209c2e",
+      "build_artifact_map_sha256": "d4167bab6fcc63a39c3c880eeea4a0b0432c09b057a80e32a0112b76820b62e8",
+      "dependencies_exact_match_to_accepted_pins": true,
+      "local_checks": {
+        "v2_publication_order": {
+          "status": "passed",
+          "command_sequence": 136,
+          "stdout_sha256": "f863d8dfc5c864d6f528666fbd88b10298dd06c51e42259b962809ab75f5d172",
+          "stdout_bytes": 3075,
+          "proof": {
+            "errors": 0,
+            "failures": 0,
+            "passed": true,
+            "skipped": 0,
+            "tests": 9
+          }
+        },
+        "v2_publication_order_ui": {
+          "status": "passed",
+          "command_sequence": 191,
+          "stdout_sha256": "60e959e1f0c2e9cdeb6b79a4b86c962605a851a4327ba479bddfd1d35180e2b1",
+          "stdout_bytes": 798,
+          "proof": {
+            "reporter": "tap",
+            "unselected_pattern_skips": 0,
+            "tests": 3,
+            "suites": 0,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "handoff": {
+          "status": "passed",
+          "command_sequence": 246,
+          "stdout_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+          "stdout_bytes": 19,
+          "proof": {
+            "generated_handoff": "matches_current_state"
+          }
+        },
+        "build": {
+          "status": "passed",
+          "command_sequence": 301,
+          "stdout_sha256": "e244b020a3c08707822080e506ef30ee56b08d4e562bacacf4e7b2f7c8c19fea",
+          "stdout_bytes": 2716,
+          "proof": {
+            "framework": "Next.js",
+            "version": "16.4.6",
+            "compiled_successfully": true
+          }
+        }
+      }
+    },
+    "source_and_git": {
+      "accepted_base": "87615f785f1766c541ef74e641913456343acf48",
+      "accepted_base_tree": "8e74bd70b7dd504efea54f747ad2136f21665054",
+      "base_files": 3511,
+      "final_commit": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+      "final_tree": "652c3142b2c0d9205f11ec48d8b94c654245f522",
+      "final_files": 3541,
+      "modified_files": 6,
+      "added_files": 30,
+      "staged_payload_blob_hashes_verified": 36,
+      "complete_tree_index_readbacks": {
+        "base": {
+          "tree": 23,
+          "index": 45,
+          "flags": 45
+        },
+        "final": {
+          "tree": 5,
+          "index": 9,
+          "flags": 9
+        }
+      },
+      "initial_index_raw_sha256": "b55cd5a1d6f3acb9f55f54d664d32c8d9c8d39ea78100b814ae4289cbb2dd18d",
+      "staged_index_raw_sha256": "5ab3a6ca8b39615435b34902e4984231b1a192763d4a2cc0b92e7ead8bc41b8a",
+      "committed_index_raw_sha256": "63fa10d9984de657f27bf1dcf47dad2618c1cbfcbcc6528abf5db40c31580324",
+      "final_full_index_entries_sha256": "9bd6e5be6581e2d8de9d2ea0ddc6c78730547570c876679ff8d017cf224ae51d",
+      "actual_commit_object_hash_tree_parent_subject_verified_offline": true,
+      "actual_commit_object_source": "Existing local object fetched by parent; no audit network request",
+      "commit_commands": 1,
+      "push_commands": 1,
+      "post_push_exact_main_readbacks": 3,
+      "all_database_checks_before_commit_and_push": true
+    },
+    "process_completion": {
+      "commands": 829,
+      "all_children_reaped": true,
+      "all_groups_observed_without_live_members": true,
+      "all_streams_complete_and_closed": true,
+      "all_cleanup_confirmed": true,
+      "cleanup_probe_count": 829,
+      "runtime_observation_phases": 3,
+      "runtime_probe_count": 12,
+      "related_runtime_observed": 0,
+      "unconfirmed_or_running_records": 0,
+      "allowed_missing_git_mirror_setting_exit_1_count": 32
+    },
+    "scope": {
+      "reported_storage_writes": 0,
+      "reported_account_rows_read": false,
+      "reported_account_rows_exported": false,
+      "reported_offer_rows_read": true,
+      "reported_offer_rows_exported": false,
+      "reported_unrelated_operations": {
+        "storage_operations": "not_performed",
+        "storage_state": "not_performed",
+        "storage_object_operations": "not_performed",
+        "application_row_deletion": "not_performed",
+        "account_closure_deletion": "not_performed",
+        "smtp_auth_configuration": "not_performed",
+        "dependency_install": "not_performed",
+        "provider_configuration": "not_performed",
+        "legacy_ad_backfill": "not_performed"
+      },
+      "audit_network_calls": 0,
+      "audit_database_calls": 0,
+      "audit_installer_runs": 0,
+      "audit_test_runs": 0,
+      "repository_and_archives_modified": false,
+      "raw_report_or_account_data_copied_to_public_git": false
+    },
+    "limits": [
+      "The supplied report is checked for exact package bindings and internal evidence consistency; it is not a cryptographically signed independent execution attestation.",
+      "Raw Mac SQL HTTP response bodies, UI TAP/build logs, Git index bytes and built artifact files were not attached. Structured receipts and output hashes are mutually bound; reconstructed worker stdout, SQL-contract stdout, handoff stdout, staged blobs, complete tree/index entries and ref outputs were independently hash matched.",
+      "The Mac commit object was verified offline from the already fetched acceptance worktree. This audit made no fresh remote Git or hosted database request; the parent records its live Git readback separately.",
+      "The report explicitly leaves Vercel Ready/Production and browser acceptance unchecked. Parent-owned acceptance records must separately attribute the user screenshots and confirmation that draft publications now appear first.",
+      "The UI test is a deterministic component/hook/pager harness, not a real browser. Process completion claims describe the recorded run and its observation scopes, not a new inspection of the user Mac."
+    ]
+  },
+  "independent_report_audit_sha256": "343b87fd7534d42b25103478661359e456204e659fa4675f405cc2465b70ac45",
+  "independent_repository_read": {
+    "method": "Read-only git fetch of approved Taivo17/selqiro origin/main followed by local commit, parent and complete tree read",
+    "commit": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+    "tree": "652c3142b2c0d9205f11ec48d8b94c654245f522",
+    "parent": "87615f785f1766c541ef74e641913456343acf48",
+    "matches_report_and_sealed_package_tree": true,
+    "same_tree_as_prepared_pr_4_head": "174ac83dc76b23ef6c503b0065254b48b76f3402",
+    "user_mac_reinspected": false
+  },
+  "deployment_evidence": {
+    "filename": "Screenshot 2026-12-10 at 16.56.08.webp",
+    "sha256": "df1fd2906cca73cf5e6115513c4f7c62813137cfba7353eab3c4b71c1417a956",
+    "bytes": 125276,
+    "source": "user_supplied_screenshot",
+    "image_committed_to_repository": false,
+    "observed_commit_prefix": "5bfe267",
+    "observed_branch": "main",
+    "observed_status": "Ready",
+    "observed_environment": "Production",
+    "observed_title": "Order listings by publication time and recover stale search cursors",
+    "direct_vercel_api_check_performed": false
+  },
+  "public_order_acceptance": {
+    "filename": "Screenshot 2026-12-10 at 16.57.26.webp",
+    "sha256": "bd2b3dbd5dccadb0a43de7a304d411953d3caa3729a4f1eba5d27ad7782221cc",
+    "bytes": 116206,
+    "source": "user_supplied_screenshot",
+    "image_committed_to_repository": false,
+    "user_confirmation": "nüüd on mustandist tehtud kuulutused kõige ees",
+    "first_result": "Hobutest telefonis mustandist 2 pildiga",
+    "second_result": "hobutest mustandi lisamine 2 pildiga",
+    "third_result": "Test telefonis",
+    "accepted_scope": "Existing phone and desktop draft-origin horse publications occupy their expected newest-first positions after the ordering repair.",
+    "assistant_live_browser_check_performed": false,
+    "specific_live_listing_timestamps_exported": false
+  },
+  "accepted_semantics": {
+    "horse_newest_order": "First successful published_at, with created_at as the projection fallback; unpublished drafts remain excluded by visibility checks.",
+    "draft_priority": "No special priority for draft-origin publications.",
+    "source_timestamps": "Original created_at, first published_at, updated_at and active_until are not rewritten by this repair.",
+    "later_edits": "Later text or photo editing, renewal and reactivation do not reset first publication time.",
+    "distance_search": "Distance remains the primary order; publication time is a later tie-breaker.",
+    "other_sources": "Managed ordinary listings already create the public row at final publication. Existing ordinary listing, service and job time sources are preserved.",
+    "old_marketplace_cursor": "Context version change invalidates old marketplace continuation; Näita algusest restarts without merging retained old pages."
+  },
+  "continuity": {
+    "installation_complete": true,
+    "rerun_installer_required": false,
+    "repeat_photo_or_publication_tests_required": false,
+    "accepted_application_unchanged_by_documentation": true,
+    "acceptance_branch": "work/avaldamisaja-vastuvott-20261210",
+    "previous_photo_acceptance": "docs/continuity/draft-photos-accepted-20261210.json",
+    "preparation_evidence_retained_unchanged": "docs/continuity/publication-order-prepared-20261210.json",
+    "next_action": "Continue the next user-selected development task from this accepted baseline after inspecting fresh local and remote state."
+  }
+}
