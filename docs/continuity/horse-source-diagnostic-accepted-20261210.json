@@ -1,0 +1,76 @@
+{
+  "format": "selqiro-source-upload-diagnostic-accepted-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "report": {
+    "filename": "selqiro-pildisaatmise-kontroll-20261210-raport-20261210-102239Z-287da7b5ac0b.json",
+    "sha256": "6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284",
+    "bytes": 83101,
+    "run_nonce": "ba72775320365845abe4ad970fef8155",
+    "started_at": "2026-12-10T10:22:36.901+00:00",
+    "finished_at": "2026-12-10T10:22:39.022+00:00",
+    "manifest_sha256": "b846d83db0cd5a3d0cd39b7567ef594e9265c26b1802ac8e9b5dcd0d8a93d2bc",
+    "status": "partial",
+    "error": "logs_unavailable"
+  },
+  "mac": {
+    "target": "/Users/taivo/selqiro",
+    "commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+    "branch": "main",
+    "tracked_changes": 0,
+    "untracked_count": 0,
+    "source_after_matches": true,
+    "pinned_files": 9
+  },
+  "database": {
+    "status": "complete",
+    "http_status": 201,
+    "body_bytes": 28133,
+    "body_complete": true,
+    "context": {
+      "user": "postgres",
+      "database": "postgres",
+      "isolation": "read committed",
+      "read_only": true,
+      "server_version_num": 170006
+    },
+    "window": {
+      "from": "2026-12-10T07:00:00Z",
+      "scope": "horse_unpublished_attempts",
+      "state_basis": "current_not_historical",
+      "max_attempts": 20,
+      "to_exclusive": "2026-12-10T09:00:00Z",
+      "temporal_coverage": "attempt_creation_time_only",
+      "attempts_truncated": false,
+      "matched_attempts_capped": 2
+    },
+    "source_contract_supported": true,
+    "queries_skipped": false,
+    "matched_attempts": 2,
+    "first_source_sessions_present": 2,
+    "first_source_provider_parts": 0,
+    "first_source_provider_objects": 0,
+    "second_source_sessions_present": 0,
+    "actor_allowed_and_command_and_identity_match": true,
+    "observation_time_only": true
+  },
+  "logs": {
+    "status": "query_error",
+    "http_status": 200,
+    "body_bytes": 74,
+    "body_complete": true,
+    "original_error_text_available": false
+  },
+  "database_query_repeat_required": false,
+  "publication_fixed": false,
+  "main_pushed": false,
+  "database_writes": false,
+  "storage_writes": false,
+  "deployment_created": false,
+  "limits": [
+    "Zero provider parts were observed at diagnostic time; this does not reconstruct the original HTTP response.",
+    "Expired part-sign window at observation does not prove expiry at failed PUT.",
+    "No RLS/signature/CORS root cause is established.",
+    "Original accepted report remains unchanged; a new log-only package will bind its hash and exact two attempt identifiers."
+  ]
+}

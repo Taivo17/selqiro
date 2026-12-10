@@ -1,0 +1,1148 @@
+{
+  "format": "selqiro-legacy-storage-policy-regression-v1",
+  "main": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "pglite": "0.3.14",
+  "production_contacted": false,
+  "production_modified": false,
+  "provider_statement_shape": "INSERT INTO storage.objects (...) VALUES (...) ON CONFLICT(name,bucket_id) DO UPDATE SET ... RETURNING *; synthetic row/columns, actual PostgreSQL INSERT+UPDATE+SELECT permissions",
+  "evidence": {
+    "database_report": {
+      "path": "upload/selqiro-pildisaatmise-kontroll-20261210-raport-20261210-102239Z-287da7b5ac0b.json",
+      "sha256": "6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284",
+      "bytes": 83101,
+      "observed_at": "2026-12-10T10:22:38.457963Z"
+    },
+    "logs_report": {
+      "path": "upload/selqiro-pildilogide-jatk-20261210-raport-20261210-105632Z-422593f99487.json",
+      "sha256": "f8ca915566c9ac984255b666a2d6c10243fe25e33741f831df73c331214492d8",
+      "bytes": 38573,
+      "rows": [
+        {
+          "timestamp": "2026-12-10T07:56:23.387000Z",
+          "attempt_id": "6a8d32bc-1ec7-461b-9dcd-5143249f4cb4",
+          "slot_id": "62a730fc-fd00-435a-8f8a-c7a27cc7f71f",
+          "method": "PUT",
+          "status": 403,
+          "content_length": 37042,
+          "error_code": "AccessDenied",
+          "classification": "other"
+        },
+        {
+          "timestamp": "2026-12-10T08:08:34.289000Z",
+          "attempt_id": "295eedac-bcf8-4525-be35-03ad913022d4",
+          "slot_id": "578fe2f8-b8d9-4ad3-99c2-11e49fb08d35",
+          "method": "PUT",
+          "status": 403,
+          "content_length": 603102,
+          "error_code": "AccessDenied",
+          "classification": "other"
+        }
+      ]
+    },
+    "earlier_gate_audit": {
+      "path": "source-gate-audit/audit-result.json",
+      "sha256": "d4fae6aaf0c583bb15105c49b74cf6b4293e791045aad71b5aa16b470afd2bbd"
+    },
+    "source_gate_metadata": {
+      "owner": "selqiro_listing_final_writer_v1",
+      "present": true,
+      "language": "plpgsql",
+      "signature": "public.listing_source_part_allowed_hosted_v1(text,text)",
+      "acl_sha256": "f2b6ea51b3464381865a4edc1215b6ed316b0401a9937fa896fbd4af3a6874a8",
+      "volatility": "v",
+      "execute_anon": true,
+      "prosrc_sha256": "2a77470dbc1548f0e41c4b876efc87620791213599a79942211e96a66e58948a",
+      "execute_writer": true,
+      "security_definer": true,
+      "definition_sha256": "e60fe8000c4455e350471ec28e64838238aa4c575855b665f1b9cd52bc1d335b",
+      "configuration_sha256": "d6baf9d45cfe7bf1da24439499bba0d30763639b975b089044f6fb8b70c6b16f",
+      "execute_authenticated": true
+    }
+  },
+  "cases": [
+    {
+      "stage": "before_retirement",
+      "label": "SOURCE insert returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/before-new/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": true,
+      "rows": [
+        {
+          "id": 3,
+          "bucket_id": "listing-publication-private",
+          "name": "v1/before-new/source.upload",
+          "owner": "00000000-0000-4000-8000-000000000001",
+          "metadata": {
+            "fixture": true
+          },
+          "version": "updated"
+        }
+      ]
+    },
+    {
+      "stage": "before_retirement",
+      "label": "SOURCE conflict update returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/existing/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": true,
+      "rows": [
+        {
+          "id": 1,
+          "bucket_id": "listing-publication-private",
+          "name": "v1/existing/source.upload",
+          "owner": "00000000-0000-4000-8000-000000000001",
+          "metadata": {
+            "fixture": true
+          },
+          "version": "updated"
+        }
+      ]
+    },
+    {
+      "stage": "before_retirement",
+      "label": "SOURCE SELECT",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='listing-publication-private' ORDER BY name",
+      "ok": true,
+      "rows": [
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/before-new/source.upload"
+        },
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/existing/source.upload"
+        }
+      ]
+    },
+    {
+      "stage": "before_retirement",
+      "label": "Legacy message read was allowed",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='messages' ORDER BY name",
+      "ok": true,
+      "rows": [
+        {
+          "bucket_id": "messages",
+          "name": "42/existing.jpg"
+        }
+      ]
+    },
+    {
+      "stage": "after_retirement",
+      "label": "SOURCE insert returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/after-new/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "permission denied for table conversation_participants"
+    },
+    {
+      "stage": "after_retirement",
+      "label": "SOURCE upsert new returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/after-upsert/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "permission denied for table conversation_participants"
+    },
+    {
+      "stage": "after_retirement",
+      "label": "SOURCE conflict update returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/existing/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "permission denied for table conversation_participants"
+    },
+    {
+      "stage": "after_retirement",
+      "label": "SOURCE SELECT",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='listing-publication-private' ORDER BY name",
+      "ok": false,
+      "code": "42501",
+      "message": "permission denied for table conversation_participants"
+    },
+    {
+      "stage": "only_insert_policy_removed",
+      "label": "SELECT dependency still breaks provider upsert returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/existing/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "permission denied for table conversation_participants"
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "SOURCE insert returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/fixed-new/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": true,
+      "rows": [
+        {
+          "id": 5,
+          "bucket_id": "listing-publication-private",
+          "name": "v1/fixed-new/source.upload",
+          "owner": "00000000-0000-4000-8000-000000000001",
+          "metadata": {
+            "fixture": true
+          },
+          "version": "updated"
+        }
+      ]
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "SOURCE upsert new returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/fixed-upsert/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": true,
+      "rows": [
+        {
+          "id": 6,
+          "bucket_id": "listing-publication-private",
+          "name": "v1/fixed-upsert/source.upload",
+          "owner": "00000000-0000-4000-8000-000000000001",
+          "metadata": {
+            "fixture": true
+          },
+          "version": "updated"
+        }
+      ]
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "SOURCE conflict update returning",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/existing/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": true,
+      "rows": [
+        {
+          "id": 1,
+          "bucket_id": "listing-publication-private",
+          "name": "v1/existing/source.upload",
+          "owner": "00000000-0000-4000-8000-000000000001",
+          "metadata": {
+            "fixture": true
+          },
+          "version": "updated"
+        }
+      ]
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "SOURCE SELECT",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='listing-publication-private' ORDER BY name",
+      "ok": true,
+      "rows": [
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/before-new/source.upload"
+        },
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/existing/source.upload"
+        },
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/fixed-new/source.upload"
+        },
+        {
+          "bucket_id": "listing-publication-private",
+          "name": "v1/fixed-upsert/source.upload"
+        }
+      ]
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message SELECT remains closed",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='messages' ORDER BY name",
+      "ok": true,
+      "rows": []
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message INSERT remains closed",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('messages','42/new.jpg','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "new row violates row-level security policy for table \"objects\""
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message conflict upsert remains closed",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('messages','42/existing.jpg','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "new row violates row-level security policy for table \"objects\""
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message SELECT remains closed",
+      "actor": "anon",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='messages' ORDER BY name",
+      "ok": true,
+      "rows": []
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message INSERT remains closed",
+      "actor": "anon",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('messages','42/new.jpg','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "new row violates row-level security policy for table \"objects\""
+    },
+    {
+      "stage": "both_obsolete_policies_removed",
+      "label": "Legacy message conflict upsert remains closed",
+      "actor": "anon",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('messages','42/existing.jpg','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') ON CONFLICT(name,bucket_id) DO UPDATE SET owner=EXCLUDED.owner,metadata=EXCLUDED.metadata,version=EXCLUDED.version RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "new row violates row-level security policy for table \"objects\""
+    },
+    {
+      "stage": "gate_refuses",
+      "label": "SOURCE INSERT stays closed when its own gate refuses",
+      "actor": "authenticated",
+      "sql": "INSERT INTO storage.objects(bucket_id,name,owner,metadata,version)\n VALUES('listing-publication-private','v1/denied/source.upload','00000000-0000-4000-8000-000000000001','{\"fixture\":true}','updated') RETURNING *",
+      "ok": false,
+      "code": "42501",
+      "message": "new row violates row-level security policy for table \"objects\""
+    },
+    {
+      "stage": "gate_refuses",
+      "label": "SOURCE SELECT stays closed when its own gate refuses",
+      "actor": "authenticated",
+      "sql": "SELECT bucket_id,name FROM storage.objects WHERE bucket_id='listing-publication-private' ORDER BY name",
+      "ok": true,
+      "rows": []
+    }
+  ],
+  "policy_inventory": [
+    {
+      "name": "Anyone can view listing images",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "578ca6473f3520ea5b63c201ff322e0c02c47afeef378761afb08839efbd8c0d",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Anyone can view listing images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for select\n  to public\nusing ((bucket_id = 'listing-images'::text));",
+      "using_expression": "(bucket_id = 'listing-images'::text)",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Identity media public read",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "1d0e4fbd3d3b4d075eb7dadb667663ab7ed9391360fc59e6e61e6a5232d4b51d",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Identity media public read\"\n  on \"storage\".\"objects\"\n  as permissive\n  for select\n  to public\nusing ((bucket_id = 'identity-media'::text));",
+      "using_expression": "(bucket_id = 'identity-media'::text)",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Participants can upload message images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "266a26e16f00fadd7d0bb8bd2014f47a43da0de4cbe7fac69a8de454b086b089",
+      "using_sha256": null,
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Participants can upload message images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for insert\n  to authenticated\nwith check (((bucket_id = 'messages'::text) AND (EXISTS ( SELECT 1\n   FROM public.conversation_participants cp\n  WHERE ((cp.conversation_id = (split_part(objects.name, '/'::text, 1))::bigint) AND (cp.user_id = auth.uid()))))));",
+      "using_expression": null,
+      "check_expression": "((bucket_id = 'messages'::text) AND (EXISTS ( SELECT 1\n   FROM public.conversation_participants cp\n  WHERE ((cp.conversation_id = (split_part(objects.name, '/'::text, 1))::bigint) AND (cp.user_id = auth.uid())))))",
+      "matches_observed": true
+    },
+    {
+      "name": "Participants can view message images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "266a26e16f00fadd7d0bb8bd2014f47a43da0de4cbe7fac69a8de454b086b089",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Participants can view message images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for select\n  to authenticated\nusing (((bucket_id = 'messages'::text) AND (EXISTS ( SELECT 1\n   FROM public.conversation_participants cp\n  WHERE ((cp.conversation_id = (split_part(objects.name, '/'::text, 1))::bigint) AND (cp.user_id = auth.uid()))))));",
+      "using_expression": "((bucket_id = 'messages'::text) AND (EXISTS ( SELECT 1\n   FROM public.conversation_participants cp\n  WHERE ((cp.conversation_id = (split_part(objects.name, '/'::text, 1))::bigint) AND (cp.user_id = auth.uid())))))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can delete active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "df8d6a27c1e2d63fd8d1a980b7f0081f157b72e48bd816c6696573ca88dc0aca",
+      "source": "supabase/migrations/20260723173859_add_product_showcase_image_foundation.sql",
+      "source_sha256": "1cf772d0f63c130a144f1feec1075b88a2512d307f1e45ea36d7b153d956df38",
+      "statement": "create policy\n  \"Users can delete active product showcase images\"\non storage.objects\nfor delete\nto authenticated\nusing (\n  bucket_id = 'product-showcase-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_manage_product_showcase_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": "((bucket_id = 'product-showcase-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_manage_product_showcase_storage_v2((storage.foldername(name))[2]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can delete draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071",
+      "source": "supabase/migrations/20260805123000_add_service_image_foundation.sql",
+      "source_sha256": "f50d58d913c9f4dd9ed8038bb051c15489099a39840236c7e5f2ed2e5cf52fa9",
+      "statement": "create policy\n  \"Users can delete draft service images\"\non storage.objects\nfor delete\nto authenticated\nusing (\n  bucket_id =\n    'service-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_manage_service_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": "((bucket_id = 'service-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_manage_service_storage_v2((storage.foldername(name))[2]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can delete their own listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "0aa151b761cbc17a4e3f30010f93a4580e9cd6063441bf584ee247abca7489b0",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users can delete their own listing images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for delete\n  to authenticated\nusing (((bucket_id = 'listing-images'::text) AND (owner = auth.uid())));",
+      "using_expression": "((bucket_id = 'listing-images'::text) AND (owner = auth.uid()))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can list active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "df8d6a27c1e2d63fd8d1a980b7f0081f157b72e48bd816c6696573ca88dc0aca",
+      "source": "supabase/migrations/20260723173859_add_product_showcase_image_foundation.sql",
+      "source_sha256": "1cf772d0f63c130a144f1feec1075b88a2512d307f1e45ea36d7b153d956df38",
+      "statement": "create policy\n  \"Users can list active product showcase images\"\non storage.objects\nfor select\nto authenticated\nusing (\n  bucket_id = 'product-showcase-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_manage_product_showcase_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": "((bucket_id = 'product-showcase-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_manage_product_showcase_storage_v2((storage.foldername(name))[2]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can list draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071",
+      "source": "supabase/migrations/20260805123000_add_service_image_foundation.sql",
+      "source_sha256": "f50d58d913c9f4dd9ed8038bb051c15489099a39840236c7e5f2ed2e5cf52fa9",
+      "statement": "create policy\n  \"Users can list draft service images\"\non storage.objects\nfor select\nto authenticated\nusing (\n  bucket_id =\n    'service-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_manage_service_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": "((bucket_id = 'service-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_manage_service_storage_v2((storage.foldername(name))[2]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can update their own listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "0aa151b761cbc17a4e3f30010f93a4580e9cd6063441bf584ee247abca7489b0",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users can update their own listing images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for update\n  to authenticated\nusing (((bucket_id = 'listing-images'::text) AND (owner = auth.uid())));",
+      "using_expression": "((bucket_id = 'listing-images'::text) AND (owner = auth.uid()))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users can upload active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "ba6dd0750cf793da4abfdc3e105b4e66177c568b27203535528b32bca0796a04",
+      "using_sha256": null,
+      "source": "supabase/migrations/20260729183000_add_product_showcase_delete_rpcs.sql",
+      "source_sha256": "152deda92da032f8a3fa05ea869dc72e57d34fe4b2120069d42656daaa102f13",
+      "statement": "create policy\n  \"Users can upload active product showcase images\"\non storage.objects\nfor insert\nto authenticated\nwith check (\n  bucket_id =\n    'product-showcase-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_upload_product_showcase_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": null,
+      "check_expression": "((bucket_id = 'product-showcase-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_upload_product_showcase_storage_v2((storage.foldername(name))[2]))",
+      "matches_observed": true
+    },
+    {
+      "name": "Users can upload draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071",
+      "using_sha256": null,
+      "source": "supabase/migrations/20260805123000_add_service_image_foundation.sql",
+      "source_sha256": "f50d58d913c9f4dd9ed8038bb051c15489099a39840236c7e5f2ed2e5cf52fa9",
+      "statement": "create policy\n  \"Users can upload draft service images\"\non storage.objects\nfor insert\nto authenticated\nwith check (\n  bucket_id =\n    'service-images'\n  and (\n    storage.foldername(name)\n  )[1] = (\n    select auth.uid()::text\n  )\n  and public.can_manage_service_storage_v2(\n    (\n      storage.foldername(name)\n    )[2]\n  )\n);",
+      "using_expression": null,
+      "check_expression": "((bucket_id = 'service-images'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND public.can_manage_service_storage_v2((storage.foldername(name))[2]))",
+      "matches_observed": true
+    },
+    {
+      "name": "Users can upload listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "578ca6473f3520ea5b63c201ff322e0c02c47afeef378761afb08839efbd8c0d",
+      "using_sha256": null,
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users can upload listing images\"\n  on \"storage\".\"objects\"\n  as permissive\n  for insert\n  to authenticated\nwith check ((bucket_id = 'listing-images'::text));",
+      "using_expression": null,
+      "check_expression": "(bucket_id = 'listing-images'::text)",
+      "matches_observed": true
+    },
+    {
+      "name": "Users delete own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users delete own identity media\"\n  on \"storage\".\"objects\"\n  as permissive\n  for delete\n  to public\nusing (((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1])));",
+      "using_expression": "((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users update own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users update own identity media\"\n  on \"storage\".\"objects\"\n  as permissive\n  for update\n  to public\nusing (((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1])));",
+      "using_expression": "((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "Users upload own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111",
+      "using_sha256": null,
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "source_sha256": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+      "statement": "create policy \"Users upload own identity media\"\n  on \"storage\".\"objects\"\n  as permissive\n  for insert\n  to public\nwith check (((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1])));",
+      "using_expression": null,
+      "check_expression": "((bucket_id = 'identity-media'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))",
+      "matches_observed": true
+    },
+    {
+      "name": "legacy_media_delete_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": null,
+      "using_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "source_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+      "statement": "CREATE POLICY legacy_media_delete_retired_v1 ON storage.objects AS RESTRICTIVE FOR DELETE TO anon,authenticated\n  USING(bucket_id <> ALL(ARRAY['listing-images','identity-media']));",
+      "using_expression": "(bucket_id <> ALL (ARRAY['listing-images'::text, 'identity-media'::text]))",
+      "check_expression": null,
+      "matches_observed": true
+    },
+    {
+      "name": "legacy_media_insert_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "using_sha256": null,
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "source_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+      "statement": "CREATE POLICY legacy_media_insert_retired_v1 ON storage.objects AS RESTRICTIVE FOR INSERT TO anon,authenticated\n  WITH CHECK(bucket_id <> ALL(ARRAY['listing-images','identity-media']));",
+      "using_expression": null,
+      "check_expression": "(bucket_id <> ALL (ARRAY['listing-images'::text, 'identity-media'::text]))",
+      "matches_observed": true
+    },
+    {
+      "name": "legacy_media_update_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "using_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "source_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+      "statement": "CREATE POLICY legacy_media_update_retired_v1 ON storage.objects AS RESTRICTIVE FOR UPDATE TO anon,authenticated\n  USING(bucket_id <> ALL(ARRAY['listing-images','identity-media'])) WITH CHECK(bucket_id <> ALL(ARRAY['listing-images','identity-media']));",
+      "using_expression": "(bucket_id <> ALL (ARRAY['listing-images'::text, 'identity-media'::text]))",
+      "check_expression": "(bucket_id <> ALL (ARRAY['listing-images'::text, 'identity-media'::text]))",
+      "matches_observed": true
+    },
+    {
+      "name": "legacy_messages_bucket_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.buckets",
+      "permissive": false,
+      "check_sha256": "19f0ecd34632f4ae8a2b84a92313635d829f4ba288d9e2d461fa81b819d53c96",
+      "using_sha256": "19f0ecd34632f4ae8a2b84a92313635d829f4ba288d9e2d461fa81b819d53c96",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "source_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+      "statement": "CREATE POLICY legacy_messages_bucket_retired_v1 ON storage.buckets AS RESTRICTIVE FOR ALL TO anon,authenticated\n  USING(id <> ALL(ARRAY['messages','message-attachments-v2'])) WITH CHECK(id <> ALL(ARRAY['messages','message-attachments-v2']));",
+      "using_expression": "(id <> ALL (ARRAY['messages'::text, 'message-attachments-v2'::text]))",
+      "check_expression": "(id <> ALL (ARRAY['messages'::text, 'message-attachments-v2'::text]))",
+      "matches_observed": true
+    },
+    {
+      "name": "legacy_messages_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0411a31c923b99e6cf6e0cfa0b91bbe54e6fa327eab41a3361789302a4dfdc7b",
+      "using_sha256": "0411a31c923b99e6cf6e0cfa0b91bbe54e6fa327eab41a3361789302a4dfdc7b",
+      "source": "supabase/releases/legacy-v1-retirement-v1/changes.sql",
+      "source_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+      "statement": "CREATE POLICY legacy_messages_retired_v1 ON storage.objects AS RESTRICTIVE FOR ALL TO anon,authenticated\n  USING(bucket_id <> 'messages') WITH CHECK(bucket_id <> 'messages');",
+      "using_expression": "(bucket_id <> 'messages'::text)",
+      "check_expression": "(bucket_id <> 'messages'::text)",
+      "matches_observed": true
+    },
+    {
+      "name": "listing_hosted_multipart_operation_fence",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2",
+      "using_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "source_sha256": "7e92d34dc4979ce38c9328168ab527add01e4a23299f6cb0f1225eefb703b510",
+      "statement": "CREATE POLICY listing_hosted_multipart_operation_fence ON storage.objects AS RESTRICTIVE\n FOR ALL TO authenticated,anon\n USING(bucket_id<>'listing-publication-private' OR public.listing_source_part_allowed_hosted_v1(bucket_id,name))\n WITH CHECK(bucket_id<>'listing-publication-private' OR public.listing_source_part_allowed_hosted_v1(bucket_id,name));",
+      "using_expression": "((bucket_id <> 'listing-publication-private'::text) OR public.listing_source_part_allowed_hosted_v1(bucket_id, name))",
+      "check_expression": "((bucket_id <> 'listing-publication-private'::text) OR public.listing_source_part_allowed_hosted_v1(bucket_id, name))",
+      "matches_observed": true
+    },
+    {
+      "name": "listing_hosted_multipart_source_part",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0",
+      "using_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql",
+      "source_sha256": "7e92d34dc4979ce38c9328168ab527add01e4a23299f6cb0f1225eefb703b510",
+      "statement": "CREATE POLICY listing_hosted_multipart_source_part ON storage.objects FOR ALL TO authenticated\n USING(bucket_id='listing-publication-private' AND public.listing_source_part_allowed_hosted_v1(bucket_id,name))\n WITH CHECK(bucket_id='listing-publication-private' AND public.listing_source_part_allowed_hosted_v1(bucket_id,name));",
+      "using_expression": "((bucket_id = 'listing-publication-private'::text) AND public.listing_source_part_allowed_hosted_v1(bucket_id, name))",
+      "check_expression": "((bucket_id = 'listing-publication-private'::text) AND public.listing_source_part_allowed_hosted_v1(bucket_id, name))",
+      "matches_observed": true
+    },
+    {
+      "name": "message_attachments_v2_server_only",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "2c0061a79ed418e8d1169d87e2797b2c7170ba158f17a5f5c7b8e69d4e6326d5",
+      "using_sha256": "2c0061a79ed418e8d1169d87e2797b2c7170ba158f17a5f5c7b8e69d4e6326d5",
+      "source": "supabase/repairs/20261030_messaging_restore/changes.sql",
+      "source_sha256": "eaa813d5cee8ad9514f3e1de9bafb6a4c5f9cacebb1a96ef957fc08951dac883",
+      "statement": "CREATE POLICY message_attachments_v2_server_only ON storage.objects AS RESTRICTIVE FOR ALL TO anon,authenticated\n USING(bucket_id<>'message-attachments-v2') WITH CHECK(bucket_id<>'message-attachments-v2');",
+      "using_expression": "(bucket_id <> 'message-attachments-v2'::text)",
+      "check_expression": "(bucket_id <> 'message-attachments-v2'::text)",
+      "matches_observed": true
+    },
+    {
+      "name": "message_legacy_account_insert_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817",
+      "using_sha256": null,
+      "source": "supabase/releases/account-message-media-fence-v1/write-helpers.sql",
+      "source_sha256": "b29e96901f7c92e775f742778a080f6a2c77d1c6bc356a537f4aa231fe8594cc",
+      "statement": "CREATE POLICY message_legacy_account_insert_v1 ON storage.objects AS RESTRICTIVE FOR INSERT TO anon,authenticated\n WITH CHECK(CASE WHEN bucket_id='messages' THEN CASE WHEN auth.uid() IS NULL THEN false ELSE public.message_photo_write_available_v1(name) END ELSE true END);",
+      "using_expression": null,
+      "check_expression": "\nCASE\n    WHEN (bucket_id = 'messages'::text) THEN\n    CASE\n        WHEN (auth.uid() IS NULL) THEN false\n        ELSE public.message_photo_write_available_v1(name)\n    END\n    ELSE true\nEND",
+      "matches_observed": true
+    },
+    {
+      "name": "message_legacy_account_update_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817",
+      "using_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817",
+      "source": "supabase/releases/account-message-media-fence-v1/write-helpers.sql",
+      "source_sha256": "b29e96901f7c92e775f742778a080f6a2c77d1c6bc356a537f4aa231fe8594cc",
+      "statement": "CREATE POLICY message_legacy_account_update_v1 ON storage.objects AS RESTRICTIVE FOR UPDATE TO anon,authenticated\n USING(CASE WHEN bucket_id='messages' THEN CASE WHEN auth.uid() IS NULL THEN false ELSE public.message_photo_write_available_v1(name) END ELSE true END)\n WITH CHECK(CASE WHEN bucket_id='messages' THEN CASE WHEN auth.uid() IS NULL THEN false ELSE public.message_photo_write_available_v1(name) END ELSE true END);",
+      "using_expression": "\nCASE\n    WHEN (bucket_id = 'messages'::text) THEN\n    CASE\n        WHEN (auth.uid() IS NULL) THEN false\n        ELSE public.message_photo_write_available_v1(name)\n    END\n    ELSE true\nEND",
+      "check_expression": "\nCASE\n    WHEN (bucket_id = 'messages'::text) THEN\n    CASE\n        WHEN (auth.uid() IS NULL) THEN false\n        ELSE public.message_photo_write_available_v1(name)\n    END\n    ELSE true\nEND",
+      "matches_observed": true
+    }
+  ],
+  "dependency_inventory": [
+    {
+      "policy": "Anyone can view listing images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Identity media public read",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Participants can upload message images",
+      "class": "pg_class",
+      "dependency": "public.conversation_participants"
+    },
+    {
+      "policy": "Participants can upload message images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Participants can upload message images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Participants can view message images",
+      "class": "pg_class",
+      "dependency": "public.conversation_participants"
+    },
+    {
+      "policy": "Participants can view message images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Participants can view message images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can delete active product showcase images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can delete active product showcase images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can delete active product showcase images",
+      "class": "pg_proc",
+      "dependency": "public.can_manage_product_showcase_storage_v2(text)"
+    },
+    {
+      "policy": "Users can delete active product showcase images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can delete draft service images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can delete draft service images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can delete draft service images",
+      "class": "pg_proc",
+      "dependency": "public.can_manage_service_storage_v2(text)"
+    },
+    {
+      "policy": "Users can delete draft service images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can delete their own listing images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can delete their own listing images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can list active product showcase images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can list active product showcase images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can list active product showcase images",
+      "class": "pg_proc",
+      "dependency": "public.can_manage_product_showcase_storage_v2(text)"
+    },
+    {
+      "policy": "Users can list active product showcase images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can list draft service images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can list draft service images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can list draft service images",
+      "class": "pg_proc",
+      "dependency": "public.can_manage_service_storage_v2(text)"
+    },
+    {
+      "policy": "Users can list draft service images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can update their own listing images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can update their own listing images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can upload active product showcase images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can upload active product showcase images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can upload active product showcase images",
+      "class": "pg_proc",
+      "dependency": "public.can_upload_product_showcase_storage_v2(text)"
+    },
+    {
+      "policy": "Users can upload active product showcase images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can upload draft service images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users can upload draft service images",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users can upload draft service images",
+      "class": "pg_proc",
+      "dependency": "public.can_manage_service_storage_v2(text)"
+    },
+    {
+      "policy": "Users can upload draft service images",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users can upload listing images",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users delete own identity media",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users delete own identity media",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users delete own identity media",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users update own identity media",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users update own identity media",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users update own identity media",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "Users upload own identity media",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "Users upload own identity media",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "Users upload own identity media",
+      "class": "pg_proc",
+      "dependency": "storage.foldername(text)"
+    },
+    {
+      "policy": "legacy_media_delete_retired_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "legacy_media_insert_retired_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "legacy_media_update_retired_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "legacy_messages_bucket_retired_v1",
+      "class": "pg_class",
+      "dependency": "storage.buckets"
+    },
+    {
+      "policy": "legacy_messages_retired_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "listing_hosted_multipart_operation_fence",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "listing_hosted_multipart_operation_fence",
+      "class": "pg_proc",
+      "dependency": "public.listing_source_part_allowed_hosted_v1(text,text)"
+    },
+    {
+      "policy": "listing_hosted_multipart_source_part",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "listing_hosted_multipart_source_part",
+      "class": "pg_proc",
+      "dependency": "public.listing_source_part_allowed_hosted_v1(text,text)"
+    },
+    {
+      "policy": "message_attachments_v2_server_only",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "message_legacy_account_insert_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "message_legacy_account_insert_v1",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "message_legacy_account_insert_v1",
+      "class": "pg_proc",
+      "dependency": "public.message_photo_write_available_v1(text)"
+    },
+    {
+      "policy": "message_legacy_account_update_v1",
+      "class": "pg_class",
+      "dependency": "storage.objects"
+    },
+    {
+      "policy": "message_legacy_account_update_v1",
+      "class": "pg_proc",
+      "dependency": "auth.uid()"
+    },
+    {
+      "policy": "message_legacy_account_update_v1",
+      "class": "pg_proc",
+      "dependency": "public.message_photo_write_available_v1(text)"
+    }
+  ],
+  "dropped_policies": [
+    "Participants can upload message images",
+    "Participants can view message images"
+  ],
+  "boundaries": [
+    "All 26 current Storage policy expressions, roles, commands and permissiveness must match recorded production hashes.",
+    "PostgreSQL table-privilege and RLS behavior is real inside PGlite; Auth, SOURCE gate and other helper implementations are synthetic shims.",
+    "No real HTTP upload, JWT/signature, provider operation or current production ACL query is performed.",
+    "The recent source-ledger snapshot is not the historical database state of the two failed PUT requests.",
+    "The fixture proves an independently sufficient catalog regression, not completion of a production repair or upload."
+  ],
+  "postgres": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "direct_revoked_relation_dependencies": [
+    {
+      "policy": "Participants can upload message images",
+      "class": "pg_class",
+      "dependency": "public.conversation_participants"
+    },
+    {
+      "policy": "Participants can view message images",
+      "class": "pg_class",
+      "dependency": "public.conversation_participants"
+    }
+  ],
+  "surviving_policy_catalog_unchanged": true,
+  "revoked_privileges_preserved": [
+    {
+      "name": "public.messages",
+      "authenticated_select": false,
+      "authenticated_dml": false,
+      "authenticated_any_column": false,
+      "anon_access": false
+    },
+    {
+      "name": "public.conversations",
+      "authenticated_select": false,
+      "authenticated_dml": false,
+      "authenticated_any_column": false,
+      "anon_access": false
+    },
+    {
+      "name": "public.conversation_participants",
+      "authenticated_select": false,
+      "authenticated_dml": false,
+      "authenticated_any_column": false,
+      "anon_access": false
+    }
+  ],
+  "passed": true,
+  "inputs": {
+    "script_sha256": "a67f02dfb3cfc05d7f7935a4f335d05e677fd9369599831b365b8b213c251c2d",
+    "fixture_sha256": "21a81d66c75cfc8e9e3db694d762258643b277cc43c4b01d73a6b638fefe17fa",
+    "retirement_sha256": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+    "package_lock_sha256": "3628c19466c40730205de5609658ee26c7f62f21d776b386f7476bf0f70cb893"
+  }
+}

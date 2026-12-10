@@ -1,0 +1,621 @@
+{
+  "format": "selqiro-horse-create-recovery-browser-v1",
+  "started_at": "2026-12-10T10:35:33.511Z",
+  "boundary": "Actual React StrictMode form, draft entry, horse hook, session, action and child fields in Chromium. Synthetic actor, lock acquisition, policies, publication replies and defaults; no production, real lock contention, Storage upload or authentication is verified.",
+  "cases": [],
+  "failures": [
+    {
+      "message": "An unfinished horse operation cannot render a second ordinary Publish action.\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: An unfinished horse operation cannot render a second ordinary Publish action.\n\n1 !== 0\n\n    at recoveryHasNoEditor (file:///workspace/scratch/a15324899dfa/selqiro-ui-recovery/tests/horse-create-recovery/browser.mjs:84:10)\n    at async file:///workspace/scratch/a15324899dfa/selqiro-ui-recovery/tests/horse-create-recovery/browser.mjs:105:93"
+    }
+  ],
+  "page_errors": [],
+  "blocked_requests": [],
+  "inputs": [
+    {
+      "path": "tests/horse-create-recovery/fixture.jsx",
+      "sha256": "f68a176af7bda52a20ea1c56c69acec7f0787b7b2462119f0ff15430a2c59a2c"
+    },
+    {
+      "path": "src/features/listing-create/components/ListingCreateIdentityForm.tsx",
+      "sha256": "66627f383e7c6a9c6434ea51bf6cc6315be7a2df6dfff1ba50bd7e4974313245"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCreateDrafts.ts",
+      "sha256": "eeb0d352665664ef1793da902d93d611e1ad42d7640c12c5a4ce607d82ee7e5b"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCreateDraft.ts",
+      "sha256": "39794c8ccb0116adfbe5861b46b9acbb7814b22c9196a7dbb0544d87b644b19b"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferDraftSave.ts",
+      "sha256": "900d7991760bfae94be0a66e42a259c6bd5e9e010117b36228d78cd8d0fa4fe0"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferPublicationGate.ts",
+      "sha256": "da1dab6076775ef1e51213d6eb9a5608bc73400436e2e9ef3930eadfc29e6d84"
+    },
+    {
+      "path": "src/features/horse-publication/model/useHorsePublication.ts",
+      "sha256": "31b3b115f7b9521e8067ba115f67f40115a0bd34166a3d4e0772cff2e812793d"
+    },
+    {
+      "path": "src/entities/horse-offer/model/publication.ts",
+      "sha256": "53008bf34dc8ff872c56de50bb86170852f6a7087147beea4c5aeff8e4aaba27"
+    },
+    {
+      "path": "src/entities/listing/model/publicationFilePreparation.ts",
+      "sha256": "e97047dd61a1cda3f8dbbaa0c414aed089003d8fcb2b0fbee524292bdadd5223"
+    },
+    {
+      "path": "src/entities/location/model/offerLocation.ts",
+      "sha256": "cc0bf15a49f03115f2bad2f9d36301d23d82cd4ac21b6d6e381c5ff610074c95"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseVerifiedLocationFields.tsx",
+      "sha256": "0881f858b8055340b71f76de2ab9c9ef4b3c92e4dbd3a2118bdea0c2d2314225"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryPublicationAction.tsx",
+      "sha256": "c182fcacd1de9ab677df98cb1385a9c775786746f865f6d8a22d923602aefaad"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingFields.tsx",
+      "sha256": "74b98b795cdbee1f2783f5d30e5e28d5fbc035c36c0faddecdf9f6b9d1836765"
+    },
+    {
+      "path": "src/features/listing-create/components/ListingCreateContentTypeSelector.tsx",
+      "sha256": "12f76b624e4bd7ed150e4047e4cc372622550d3e79e0b0b96bc73b0d7fcb40a0"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferTypeSelector.tsx",
+      "sha256": "163c05a8874c45e8cb72dfed7f1c2282444ebab457f8b684d5e65b6e771ab9aa"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferBasicFields.tsx",
+      "sha256": "363bdd20664616347028bffb2f52f881f2bc915af7fcb7bc2a8ea869134137b0"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferUseFields.tsx",
+      "sha256": "ad72b8b964d52dc701f95198075c6926d37f3ae7d83f55dbe1afee1581271faf"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferDisclosureFields.tsx",
+      "sha256": "282671820a971253543cd91b2a5286e8daed0a8dd3861ee5bc1d84f599fe0494"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferPriceFields.tsx",
+      "sha256": "caf85c272550d382d9b85c51b8c44759bca3bd99a977c0cc392826e1dfc1539a"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferPublicationGate.tsx",
+      "sha256": "8a8fffb92ff95dded2f2f96f9dc2bb0a30a35e9c9fe99412d696926f8ef26786"
+    },
+    {
+      "path": "src/features/listing-create/components/ListingCreateTextFields.tsx",
+      "sha256": "65b1d0807d969218ba7c7dd3c19a921f4f295d6c3f009e2e820ff63d8e81a639"
+    },
+    {
+      "path": "src/features/listing-create/components/ListingCreateImageFields.tsx",
+      "sha256": "0d2efd5e545f183aed6444a30591a1eeb741803c83cb32df7103b15932b68918"
+    },
+    {
+      "path": "src/features/listing-create/components/LocalListingDraftStatus.tsx",
+      "sha256": "c3a5702006ef1b4e0c8afeeeb49550eaa88d199f396883189872fc78d2786929"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferLocationFields.ts",
+      "sha256": "2ed47c4c9637ff0151d905044990606dceb912be45a1c8cbfebc99b126808120"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCreateMessages.ts",
+      "sha256": "05c017f09a53c8132fc431e20357e76f55c9e3780ad4767c64be205eb4e99b1b"
+    },
+    {
+      "path": "src/features/listing-create/model/useListingCreateDraft.ts",
+      "sha256": "234542c8e077873ee18992e0f13ca147715bdc923d8eb076114f9a8bb6f9aaf7"
+    },
+    {
+      "path": "src/features/listing-create/model/useOrdinaryListingLocation.ts",
+      "sha256": "93bc106fc3a0e835f111b23f34afce87d2a689a7f1de2579bf1311fa9168bd90"
+    },
+    {
+      "path": "src/features/listing-create/model/useHorseOfferLocationDefault.ts",
+      "sha256": "52975b78f39cc442416c9c1edbd418a3d49fbd4b931fa462ea68a10d5dd09f82"
+    },
+    {
+      "path": "src/features/listing-create/model/useOrdinaryListingCurrency.ts",
+      "sha256": "d02a1ae0b5050bf40affc3873a35f9cbe92d3215115cb5e45d9e6820b7b0cddf"
+    },
+    {
+      "path": "src/features/horse-publication/model/horsePublicationMessages.ts",
+      "sha256": "7ef824a47ac3c20ba4059be8617d6fc7f98f5d9915b31877a06275fea7564a04"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCreateTextGuidance.ts",
+      "sha256": "246b4b5ddb2b8c4ccb891f574006f0e99cbf71dccd82e2635c65a3d3dfcd0e11"
+    },
+    {
+      "path": "src/features/listing-create/model/liveAnimalOfferCapabilities.ts",
+      "sha256": "55679c6b876d8a1ec5deffd0ee30cc04883c2f6ebf97908deed1d0f95a42f6a1"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferPriceFields.ts",
+      "sha256": "6785620d42ce274f229bfd2bf4135f01d79c35e5af1a48cd89b99b8e998bf451"
+    },
+    {
+      "path": "src/entities/horse-offer/model/verifiedLocation.ts",
+      "sha256": "afd65be4c3257b52c4148a1dc78adc70eb19781499ac08be492883541c3f892e"
+    },
+    {
+      "path": "src/features/listing-create/model/horseDraftSession.ts",
+      "sha256": "7a0fefd0b8179b093f53d10148c70b9b698cf131f31cf0fef9fdbd15c647e80b"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryEditableDraft.ts",
+      "sha256": "a1486fccd7db07a41a6145e6649173c99354074f08e8bf60cff281c23cc28219"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horseOfferLocationDefault.ts",
+      "sha256": "d9cbd12e4ef306ca2164d5faf15d3bf626acb174308ed859bc8244aba2512b80"
+    },
+    {
+      "path": "src/features/listing-create/model/contentType.ts",
+      "sha256": "83bd3a5a7f99836cecbe9ce33a4235cafe9d8457311c4670cec5720fb9d097f8"
+    },
+    {
+      "path": "src/features/listing-create/model/fieldProvenance.ts",
+      "sha256": "279cb8065714d521ce8e523987fe8539a3f53839041d778a3da62be187775de2"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryListingFields.ts",
+      "sha256": "93d494fa983f980e5c59280f81678db413f7271bf507b0d8e0042660be20fa74"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferFields.ts",
+      "sha256": "c7463081b08fca68dabc90f0690c6ed6700288560b2df6cda113e4389b297884"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferUseFields.ts",
+      "sha256": "dac64dbefb522b2a34ffd0c37a1a8ab51fb9439252ef1b87fbc3461417d96b2e"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferDisclosureFields.ts",
+      "sha256": "0e79e43f3585ff9401a9d75ceae69999def23fc508eac2e24aa684cb7509d9c3"
+    },
+    {
+      "path": "src/entities/horse-offer/model/types.ts",
+      "sha256": "c0593c452df1ce0e902c768b98e80cf76145eb08f30a8dfe60796e7b884abc52"
+    },
+    {
+      "path": "src/entities/listing/model/privatePublicationUpload.ts",
+      "sha256": "60cc96c1cb30083c2a21299f7471c1702487d276e512d45e3434dbb135ebc893"
+    },
+    {
+      "path": "src/entities/listing/model/photoPerformance.ts",
+      "sha256": "0699baf88e3c2fbdfefaf993255dcecc4d91913e3f6321773bef39796113c64f"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationSession.ts",
+      "sha256": "424ba50f2efaeca76654adc557cfa407d3d8adf1a093157e4b27e2a157f2a22a"
+    },
+    {
+      "path": "src/entities/horse-offer/model/draftEdit.ts",
+      "sha256": "60ccdee77b570806f15e4b71e003e277995dbd44dc8178b174598a7aa5343c03"
+    },
+    {
+      "path": "src/entities/horse-offer/model/savedConfirmation.ts",
+      "sha256": "2dd16619cae6f2408dfcb6bcfe6fa2f70815a252ed5596b4acb3c07abb66645f"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/features/horse-publication/components/HorsePublicationAction.tsx",
+      "sha256": "51991f9f404dbeba39612156d632b558c0b2a5d4e2273e6617754b8c9d83f709"
+    },
+    {
+      "path": "src/shared/currency/listingCurrencies.generated.ts",
+      "sha256": "bbcaf613ee86d4041bce74b829abc45d992fec8ec75000c42ad6da45ff05b581"
+    },
+    {
+      "path": "src/shared/drafts/editableDraftStore.ts",
+      "sha256": "aec56f0e6a7b4cc86d414420ff26250fbed996e85242188ed932f8eb5080af4c"
+    },
+    {
+      "path": "src/shared/i18n/marketplaceMessages.ts",
+      "sha256": "dc84659e8681a62237c54bb596fa86aecde59ed6feb1f1d7d57111e268b0ce9b"
+    },
+    {
+      "path": "src/entities/horse-offer/api/mappers.ts",
+      "sha256": "f2c1c6510d04f0858f6e637b1a65668383313668cd115e6f7736b785cf969c0e"
+    },
+    {
+      "path": "src/features/listing-create/components/PublicationRecoveryDetails.tsx",
+      "sha256": "f565fa2b09a52df2d39d50a2a83871c0c54977981cca9b09d9ccc9278b326b90"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryPublicationTimingDetails.tsx",
+      "sha256": "ef7b39eefc920a529182c89d3591f1d350f97c15b9a783f0031e68ce8143ede8"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingCategoryFields.tsx",
+      "sha256": "35dc793fea4421fdc16435216dd1be256b2fd02c20710dc7d2e0d7078f3e3683"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingPriceFields.tsx",
+      "sha256": "1fe4895be8f46af18babfab85d4ee6117be891db8356116ffdae16ad418f96bc"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingDetailFields.tsx",
+      "sha256": "477326102b5c6cab1a79517439668ec67c45bbf25b4b6af2dfbd5d66582f9810"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingLocationFields.tsx",
+      "sha256": "a6aac3d5718edaf4e890a7335d4f023521ba535ff62f890a248bd9f2784bfc5f"
+    },
+    {
+      "path": "src/features/listing-create/components/OrdinaryListingPreview.tsx",
+      "sha256": "069ca7b8f8f243e392d63c7ca6fc68deb5bc76a945cf8ea338b319d49f192785"
+    },
+    {
+      "path": "src/shared/i18n/useMarketplaceTranslation.ts",
+      "sha256": "ad74ccd23c51c8dae7771b7f0e36104c52fa0f748ca63310e71b18e4c26f4d0b"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryListingInput.ts",
+      "sha256": "f5207e10c0c962ae10bc1c4bc30eb73d607645e6e22e430924bb58f8310b4acd"
+    },
+    {
+      "path": "src/features/listing-create/model/useOrdinaryPublication.ts",
+      "sha256": "55c0eaa7d1fd0e5dd61c3c0f7f1186533db44a0bdb5ffc13651d0591d7bc8c9e"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferLocationCommand.ts",
+      "sha256": "2461bf3a0e070cfcedecec5438ea24ec41bd7927959ed650c0eba92aeee6643f"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTermsMessages.ts",
+      "sha256": "6139028862764a0f6fbbe5c17ddd3f06041ec64cee711103bab4d197343decf3"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryListingPriceSummary.ts",
+      "sha256": "e39c9ce53888343772f2f6111927275d195deaf102b8da7371d99ce878c20aee"
+    },
+    {
+      "path": "src/entities/listing/model/listingCondition.ts",
+      "sha256": "c4ec9d364ec152e87b8fefe37aadddc6b151498b8ca3543c505bbd03e2188037"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferType.ts",
+      "sha256": "34a04adf6f4d07cd1c445091967af06dc78c7b30685caecbb5df3c2af9327193"
+    },
+    {
+      "path": "src/features/listing-create/model/useHorseOfferPublicationPolicyStatus.ts",
+      "sha256": "70dd2792f0a0e6d92e3ecd8dc516bef4cc4e5a1d85c3ba2cd55170cd8e5c7d52"
+    },
+    {
+      "path": "src/features/listing-create/model/imageSelection.ts",
+      "sha256": "998d6fe61d3e42ae49f4c24940ef12fcd6946ac9836995dda4c9cc013a58649b"
+    },
+    {
+      "path": "src/shared/location/CountryPlaceSelector.tsx",
+      "sha256": "93dd0e9257d8003bb291081fcd325a433846015a6d8414e3b2655ba15ba88fa9"
+    },
+    {
+      "path": "src/entities/listing/model/listingInputMessages.ts",
+      "sha256": "01a9b70bd3dff1757868e6e850222bd16e7d80fa463d6cd74c5f40968a2a58d8"
+    },
+    {
+      "path": "src/entities/horse-offer/model/draftWriteError.ts",
+      "sha256": "8db32a35d9ae656cae6c943245c26f94834d4becda94af20834c62ef5bd312cb"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTerms.ts",
+      "sha256": "2d4d5af38898495713929ca415e2e1da92ee61a3599eb3c2b036922ef3720865"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCurrencyPreference.ts",
+      "sha256": "b61e634a4e0ba2fd7adb1076bf035339211331a7905ce2f7dfa498177c146878"
+    },
+    {
+      "path": "src/features/listing-create/model/horseDraftChanges.ts",
+      "sha256": "aec5ee639aea1f6a91aa6d393b5794044e6e44c89d2618542a645a5d7b8b9abc"
+    },
+    {
+      "path": "src/entities/listing/model/listingDetailFields.ts",
+      "sha256": "2484cc18bd14b291e5a4fff3dea945e7fff928e4c73368efe59bc28094172a8a"
+    },
+    {
+      "path": "src/entities/listing/ui/ListingOfferTermsFields.tsx",
+      "sha256": "b236ac4b0119508d397c8d5bf8de64464bf2c21cbb393c37ae76280d91880d66"
+    },
+    {
+      "path": "src/shared/marketplace/offerTheme.ts",
+      "sha256": "57a108266b01963dd7c471a56562d651219c3d369d9ca4138dee2d8525c686a6"
+    },
+    {
+      "path": "lib/categories.ts",
+      "sha256": "2b3bb98a9cbc2a718a42018a69553c0e202d26105ab71d80b5846b5f500f3ebf"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTimingEffects.ts",
+      "sha256": "af6e33e9620ac83e9f0768994b2937f5338de0492b6b27087831f434b7952142"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTiming.ts",
+      "sha256": "7b8f045fa185bc391616ccc5b82dda639dc755341f67646e3a5863e5479ade99"
+    },
+    {
+      "path": "src/entities/listing/model/publicationPhotoPreparationQueue.ts",
+      "sha256": "32a0ee04fbb637eb36f1fec56c7fd35067747741fe893c9fcbe83deb1ef6aa90"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/features/horse-publication/components/HorsePublicationTimingDetails.tsx",
+      "sha256": "e644af89334e7bfa53b774d27ee638eb22f6b7645dbd33e037d19c9a281b4bec"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "src/features/horse-publication/model/horsePublicationReviewForm.ts",
+      "sha256": "db616c0aaaf199e50595924ebc9d0cd26626203b0dc2a1c14097e8654311c63b"
+    },
+    {
+      "path": "src/entities/listing/api/completePublicationImage.ts",
+      "sha256": "aac02ab2ff63c519c937b0f9ef7b863f6e47ff280f756cf22b209edaf19461d8"
+    },
+    {
+      "path": "lib/i18n/interfaceMessage.ts",
+      "sha256": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a"
+    },
+    {
+      "path": "src/shared/location/OfferLocationFields.tsx",
+      "sha256": "87b71e3bca48f3397020ef8e7c7688490688ffa64bba09a2fe167e0d738659f2"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/ownerHorseDraftForm.ts",
+      "sha256": "15bdee8acc3832b203b9d188cd9e8cae43958c57645e152756c60d4e12148fde"
+    },
+    {
+      "path": "src/features/horse-offer-edit/components/OwnerHorseOfferEditFields.tsx",
+      "sha256": "dd8b11e5da46f2ff4ea0b375628ce81e1b4c89b1efc55df8452df3a08bd251a6"
+    },
+    {
+      "path": "lib/categoryFields.ts",
+      "sha256": "8314ac208cf19ea352236ba96fb02de7ddc77e314bb4666cb1d43160f49cb5ed"
+    },
+    {
+      "path": "src/entities/listing/model/ordinaryPublicationTimingReport.ts",
+      "sha256": "505bef7def9ea0fe6960e29d132487e13532e2af667b02126a1973863a57d37d"
+    },
+    {
+      "path": "src/entities/listing/model/listingPriceInput.ts",
+      "sha256": "6554b08dbcb07d731cf5bc4802ac91a9f5db6f611c4514f35e2b41051d1cb2d2"
+    },
+    {
+      "path": "src/entities/listing/model/publicationStatusFailure.ts",
+      "sha256": "295df6236c8ed072b3c78324bb87c776432b65850b9d30b8c5f26a1e78511a46"
+    },
+    {
+      "path": "src/entities/listing/model/uploadCleanupReport.ts",
+      "sha256": "bf049503e7610813bdce6ff0ac1feb1894c7930917d6151300a5ae90a3671ca2"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryTimingMessages.ts",
+      "sha256": "8f80b2f216019bd0b30ead2de9b53a9d45a44b7583bfd9a22600b58ea8de4985"
+    },
+    {
+      "path": "lib/i18n/catalogs/marketplaceUi.ts",
+      "sha256": "7a83d71e82370027f9b6237bdd174a92294c65f05063fbfdcfe9a4703f4b0355"
+    },
+    {
+      "path": "src/entities/listing/model/priceDisplay.ts",
+      "sha256": "fa5771d8cf8e364c35257cf0f03241f17449d50374c4cb7861d5d0bb100eb728"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferPresentation.ts",
+      "sha256": "b06491dead495644be5c27fd16c76b8658c988abe5de0d2174df429c133f84d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingEditCommand.ts",
+      "sha256": "c7639badb892ac13691913f871fcfd85c588e1842fa8d0d7c80d7793795fcd61"
+    },
+    {
+      "path": "src/entities/listing/api/getListingActivityActor.ts",
+      "sha256": "9a1a67bfe6afc995fa4b7292fc01ef6f8f2edc1839b588103fbe639dd119a32f"
+    },
+    {
+      "path": "src/entities/listing/model/publicationPhotoPreparationLane.ts",
+      "sha256": "5c9bc10c22ff710cb4e549d3908fa29dbe26dddbc1af98b09062d91e2addde4d"
+    },
+    {
+      "path": "src/entities/listing/model/publicationRecovery.ts",
+      "sha256": "0029cbf603241653b8c36d90eaf1577d84cb4d4739caf2c446344fd29876d86b"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryPublicationSession.ts",
+      "sha256": "714bd1b4c1713e669d7a60b03b7a1dd6e9a86510a801ca323368508f883c445a"
+    },
+    {
+      "path": "src/entities/listing/model/listingRentalPolicy.json",
+      "sha256": "fbb224e4c14b55263bca7518582b72c7019524f8403a83f6cdd68905d5b58e79"
+    },
+    {
+      "path": "src/shared/location/messages.ts",
+      "sha256": "9fb1ce01058995f13deca9646267529f8adba6d52fe092bdc765c91f97402729"
+    },
+    {
+      "path": "src/shared/location/lookupSession.ts",
+      "sha256": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7"
+    },
+    {
+      "path": "lib/geography/countries.ts",
+      "sha256": "072f95986ba33d9d1c520e8da31fee93ea128c874262aff7d17e7b9f661697e2"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTimingReport.ts",
+      "sha256": "e6b8a5191f12a078b747f2148aeefe8b9ad5a6d55fde06b6f22226db3f06314f"
+    },
+    {
+      "path": "src/features/horse-publication/model/horseTimingMessages.ts",
+      "sha256": "00d77c31169166f0923487387e3d506a0cf5341c33348311362b6e16e9939d98"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/features/v2-shell/model/identityEvents.ts",
+      "sha256": "a75aab4d8fc8a6d63be7fd0f39c08d47875b09783b504e1bdca2e6e41f3029f6"
+    },
+    {
+      "path": "lib/i18n/catalogs/interfaceFeedback.ts",
+      "sha256": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302"
+    },
+    {
+      "path": "src/features/listing-create/components/HorseOfferLocationFields.tsx",
+      "sha256": "455f8a3dd3b64cf61997f4f11f86d87ed31de57f4a608dc216a9ef0baac1932a"
+    },
+    {
+      "path": "src/server/listing-publication/attempts/prepareInput.ts",
+      "sha256": "98e22187d51ebddbef07347a18e0e7c6fe5f2723daee9ada69dbe6fad13ccfb6"
+    },
+    {
+      "path": "src/shared/media/photoPreparationTiming.ts",
+      "sha256": "ccdbfe137af84072adfb20e8f20053143f1fa240d6c42a86bb8f4875208b3272"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/horseOfferEditHydration.ts",
+      "sha256": "007a488fb4ee42e0ac59f05e98ba2c1b650d5edc9d823854da5c40206372f351"
+    },
+    {
+      "path": "src/entities/service/model/servicePublicationTiming.ts",
+      "sha256": "0ace9f44efa00842670b596afd7c86238744724c362790fea890f1551c11bfdc"
+    },
+    {
+      "path": "src/entities/service/model/servicePublicationTimingReport.ts",
+      "sha256": "3212203f5d6bbfab6d7f15b3488c8558171f188a4840c12c33b3fc3164d2f049"
+    },
+    {
+      "path": "lib/i18n/catalogs/listingPresentation.ts",
+      "sha256": "0cd62ea15512190d6e392df3e0e82f4280166b01c9d4464372b65196ca1ec0d0"
+    },
+    {
+      "path": "src/entities/listing/model/listingRenewal.ts",
+      "sha256": "f9ae8206e5d9fb47e42213b51b295608245fe62ba00ebc1807b28ce20395cb8f"
+    },
+    {
+      "path": "src/entities/listing/model/listingEditSnapshot.ts",
+      "sha256": "7b9b2fefe02d9a9518a289709b408827c69aaf3cbaed0d58e2d47d143cf7b79e"
+    },
+    {
+      "path": "src/entities/listing/model/publicationJourney.ts",
+      "sha256": "10ded2249557d9f32d68296bdefed32fc0b45d7899fddb40b58698bbc89906b1"
+    },
+    {
+      "path": "src/entities/listing/model/publicationCapacity.ts",
+      "sha256": "8bf0750bf102c08bc8e199859d649f05d2ff22eae9cef5aff9c6abfe4e956434"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryPublicationJournal.ts",
+      "sha256": "8aa0d80708aa445537b42076321d7ab9e3b49fd31fc7cd68aa7a09502207ed9b"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryPublicationResult.ts",
+      "sha256": "7b42c8c71fbde08acc5c21e00b911064a5d8a54af2f6e3b0e03f3c830656053b"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryPublicationRestore.ts",
+      "sha256": "5dbefbcf6bda95e0c67dfe4dce940a5b388ceb15b2156644e03bbaef27e7a4e3"
+    },
+    {
+      "path": "src/entities/listing/model/ordinaryPublicationTiming.ts",
+      "sha256": "79d560665ea1c780313b7a441fc67926420b7f8decb9904b4719dc61456dd62d"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryPublicationTimingEffects.ts",
+      "sha256": "84a5666a7cace964f9ec2aea45568768c777915c1c1b692d1c5a06502133b552"
+    },
+    {
+      "path": "src/features/listing-create/model/publicationPhotoPreparationQueue.ts",
+      "sha256": "928dffff67a1b82e1262f40926fbbbe3c62de4c53a5867276357f8d7fb3d195d"
+    },
+    {
+      "path": "src/server/listing-publication/final/finalContract.ts",
+      "sha256": "c8b63a939ccb7c1e135a38df59b452ff99b97bda89951f3130d91fbfdd71b3da"
+    },
+    {
+      "path": "src/shared/config/publicationStatusReadBudget.ts",
+      "sha256": "913435b0f224a93fb469e2959085c915730258d5e91e7fe7a39d2673d2843be1"
+    },
+    {
+      "path": "src/features/service-editor/model/serviceTimingMessages.ts",
+      "sha256": "38f0dd0854eeb8540a14cf50fd38d83fb7ceb8cbe84b50e20906369ca382d380"
+    },
+    {
+      "path": "src/entities/listing/model/publicationTimingContract.ts",
+      "sha256": "f1588c26697758f28b59bb2f3addb3210855822fbf3bc4fdd3eda26cc580c0ff"
+    },
+    {
+      "path": "src/entities/service/model/servicePhotoPreparationObservation.ts",
+      "sha256": "66c625f8029a5c697e30648f39f998f567aee6b4e198d7561fa7f74b1aa4bd81"
+    },
+    {
+      "path": "src/entities/listing/model/listingActivity.ts",
+      "sha256": "618dad9a261aaab06e7ef205615c87ce205696c8caaf17dcc05d34dbf3cb16ec"
+    },
+    {
+      "path": "app/components/LocationAutocomplete.tsx",
+      "sha256": "cfff57c273ff857944f2b3e432e236ed54f24c0885f28ed596f69067752b5875"
+    },
+    {
+      "path": "app/components/legacyLocationDiscovery.ts",
+      "sha256": "103081bc30b1b0f32d87d457ae5505ba9ad34d11369043c26059915d45ba0978"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocationClient.ts",
+      "sha256": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocation.ts",
+      "sha256": "4843b608c6ac45704bc1e32dd6b42e9141a33919f68589fee8e080646db51d72"
+    },
+    {
+      "path": "src/shared/async/awaitBoundedRead.ts",
+      "sha256": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    }
+  ],
+  "mocks": [
+    "next/link",
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/entities/horse-offer/api/horsePublicationClient.ts",
+    "src/entities/listing/api/publicationJourneyClient.ts",
+    "src/entities/listing/model/listingPhotoPreparation.ts",
+    "src/shared/config/v2Integration.ts",
+    "src/shared/location/offerLocationClient.ts",
+    "src/entities/publication-policy/api/getMyRequiredPublicationPolicyStatus.ts",
+    "src/entities/publication-policy/api/acceptPublicationPolicy.ts",
+    "src/shared/supabase/browserClient.ts"
+  ],
+  "bundle_sha256": "deaa8935cd444a881589c18050ecbbddc08ecb4d1be11fabf381094aa414eef5",
+  "browser": "158.0.8127.0",
+  "failure_text": "Uus kuulutus\n\nLisa kuulutus\n\nLisa pakkumise pealkiri, kirjeldus ja pildid ning vali kategooria, seisukord ja hind.\n\nTäida kuulutuse andmed, vali pildid ja kinnita avaldamine. Pildid kontrollitakse enne kuulutuse avalikku nähtavust.\n\nLeidsin pooleli jäänud toimingu. Kontrolli selle tulemust või jätka sama toimingut.\n\nVaata toimingu andmeid\nVali algfotod\nKontrolli salvestatud tulemustJätkaKatkesta toiming\nKuulutuse liik\nMida soovid lisada?\n\nKõik valikud kasutavad sama rahulikku kuulutuse lisamise vormi. Valik määrab ainult vajalikud väljad ja turvalise avaldamislepingu.\n\nTavaline kuulutusSiia sobivad kõik tavapärased müügi- ja pakkumiskuulutused.\nHobusepakkumineHobuse müük, tasuta üleandmine, rent, kaasratsaniku otsing või hobuse otsing.\n\nSamm 1\n\nKirjuta pealkiri ja kirjeldus\n\nKirjuta lühike ja selge pealkiri ning kirjelda pakkumist oma sõnadega. Lisa seisukord, omadused ja muu huvilisele oluline info.\n\nPealkiriTühi\n0/140\nKirjeldusTühi\n0/5000\n\nSamm 2\n\nLisa pildid\n\nVali kuni 10 pilti. Esimene pilt on põhipilt. Vali esimeseks võimalikult informatiivne foto.\n\n0/10 valitud\nTee pilt\nVali galeriist\n\nLubatud on JPG, PNG ja WEBP. Ühe algfaili maksimaalne suurus on 25 MiB.\n\nPilte ei ole veel valitud\n\nVali fotod galeriist või tee uus pilt. Siin näed valitud piltide eelvaateid.\n\nKategooria\n\nVali pakkumisele sobiv Selqiro kategooria. AI abi ei ole vajalik. Poe rubriigid on sellest valikust eraldi.\n\nÜldkategooria\nVali kategooria\nSõidukid\nElektroonika\nKinnisvara\nRiided ja mood\nTööriistad ja tööstus\nKodu ja aed\nSport ja vaba aeg\nAntiik ja kollektsioneerimine\nEhitusmaterjalid\nLapsed ja beebitarbed\nLemmikloomatarbed\nRaamatud, muusika ja meedia\nHobid, mänguasjad ja käsitöö\nKontor ja äritehnika\nÜldine\nTehingu liik\nTehingu liik\nVali tehingu liik\nMüük\nOst\nTasuta üleandmine\nRent\n\nRent on saadaval valitud kategooriates. Vali eseme rentimiseks sobiv kategooria.\n\nHind ja valuuta\nHinna liik\nKindel hind\nHind kokkuleppel\nHinda ei lisa\nSumma\nValuuta\nVali valuuta\nAED — Araabia Ühendemiraatide dirhem\nAFN — Afganistani afgaani\nALL — Albaania lekk\nAMD — Armeenia dramm\nAOA — Angola kvanza\nARS — Argentina peeso\nAUD — Austraalia dollar\nAWG — Aruba kulden\nAZN — Aserbaidžaani manat\nBAM — Bosnia ja Hertsegoviina konverteeritav mark\nBBD — Barbadose dollar\nBDT — Bangladeshi taka\nBHD — Bahreini dinaar\nBIF — Burundi frank\nBMD — Bermuda dollar\nBND — Brunei dollar\nBOB — Boliivia boliviaano\nBRL — Brasiilia reaal\nBSD — Bahama dollar\nBTN — Bhutani ngultrum\nBWP — Botswana pula\nBYN — Valgevene rubla\nBZD — Belize’i dollar\nCAD — Kanada dollar\nCDF — Kongo frank\nCHF — Šveitsi frank\nCLP — Tšiili peeso\nCNY — Hiina jüaan\nCOP — Colombia peeso\nCRC — Costa Rica koloon\nCUP — Kuuba peeso\nCVE — Cabo Verde eskuudo\nCZK — Tšehhi kroon\nDJF — Djibouti frank\nDKK — Taani kroon\nDOP — Dominikaani peeso\nDZD — Alžeeria dinaar\nEGP — Egiptuse nael\nERN — Eritrea nakfa\nETB — Etioopia birr\nEUR — euro\nFJD — Fidži dollar\nFKP — Falklandi saarte nael\nGBP — Suurbritannia naelsterling\nGEL — Gruusia lari\nGHS — Ghana sedi\nGIP — Gibraltari nael\nGMD — Gambia dalasi\nGNF — Guinea frank\nGTQ — Guatemala ketsaal\nGYD — Guyana dollar\nHKD — Hongkongi dollar\nHNL — Hondurase lempiira\nHTG — Haiti gurd\nHUF — Ungari forint\nIDR — Indoneesia ruupia\nILS — Iisraeli uus seekel\nINR — India ruupia\nIQD — Iraagi dinaar\nIRR — Iraani riaal\nISK — Islandi kroon\nJMD — Jamaica dollar\nJOD — Jordaania dinaar\nJPY — Jaapani jeen\nKES — Keenia šilling\nKGS — Kõrgõzstani somm\nKHR — Kambodža riaal\nKMF — Komoori frank\nKPW — Põhja-Korea vonn\nKRW — Lõuna-Korea vonn\nKWD — Kuveidi dinaar\nKYD — Kaimanisaarte dollar\nKZT — Kasahstani tenge\nLAK — Laose kiip\nLBP — Liibanoni nael\nLKR — Sri Lanka ruupia\nLRD — Libeeria dollar\nLSL — Lesotho loti\nLYD — Liibüa dinaar\nMAD — Maroko dirhem\nMDL — Moldova leu\nMGA — Madagaskari ariari\nMKD — Makedoonia dinaar\nMMK — Myanmari kjatt\nMNT — Mongoolia tugrik\nMOP — Macau pataaka\nMRU — Mauritaania ugia\nMUR — Mauritiuse ruupia\nMVR — Maldiivi ruupia\nMWK — Malawi kvatša\nMXN — Mehhiko peeso\nMYR — Malaisia ringgit\nMZN — Mosambiigi metikal\nNAD — Namiibia dollar\nNGN — Nigeeria naira\nNIO — Nicaragua kordoba\nNOK — Norra kroon\nNPR — Nepali ruupia\nNZD — Uus-Meremaa dollar\nOMR — Omaani riaal\nPAB — Panama balboa\nPEN — Peruu soll\nPGK — Paapua Uus-Guinea kina\nPHP — Filipiini peeso\nPKR — Pakistani ruupia\nPLN — Poola zlott\nPYG — Paraguay guaranii\nQAR — Katari riaal\nRON — Rumeenia leu\nRSD — Serbia dinaar\nRUB — Venemaa rubla\nRWF — Rwanda frank\nSAR — Saudi Araabia riaal\nSBD — Saalomoni Saarte dollar\nSCR — Seišelli ruupia\nSDG — Sudaani nael\nSEK — Rootsi kroon\nSGD — Singapuri dollar\nSHP — Saint Helena nael\nSLE — SLE\nSOS — Somaalia šilling\nSRD — Suriname dollar\nSSP — Lõuna-Sudaani nael\nSTN — São Tomé ja Príncipe dobra\nSVC — El Salvadori koloon\nSYP — Süüria nael\nSZL — Svaasimaa lilangeni\nTHB — Tai baat\nTJS — Tadžikistani somoni\nTMT — Türkmenistani manat\nTND — Tuneesia dinaar\nTOP — Tonga pa’anga\nTRY — Türgi liir\nTTD — Trinidadi ja Tobago dollar\nTWD — uus Taiwani dollar\nTZS — Tansaania šilling\nUAH — Ukraina grivna\nUGX — Uganda šilling\nUSD — USA dollar\nUYU — Uruguay peeso\nUZS — Usbekistani somm\nVES — Venezuela boliivar\nVND — Vietnami dong\nVUV — Vanuatu vatu\nWST — Samoa taala\nXAF — Kesk-Aafrika CFA frank\nXCD — Ida-Kariibi dollar\nXCG — XCG\nXOF — Lääne-Aafrika CFA frank\nXPF — CFP frank\nYER — Jeemeni riaal\nZAR — Lõuna-Aafrika rand\nZMW — Sambia kvatša\nZWG — ZWG\n\nKoma või punkt tähistab kümnendkohta. Ära kasuta tuhandete eraldajaid. Valuuta vahetamine summat ei teisenda.\n\nSisesta summa ja vali selle valuuta.\n\nAsukoht\n\nUue kuulutuse alguses kasutatakse sinu profiili linna või piirkonda. Kui ese asub mujal, vali teine koht. Kuulutus säilitab oma asukoha.\n\nSee on selle pakkumise asukoht. Võid profiilist võetud kohta muuta; profiili põhiasukoht jääb samaks.\n\nRiik\n\nVali riik pakutud loetelust.\n\nLinn või piirkond\n\nVali pakutud loetelust linn või piirkond. Tänava aadressi pole vaja.\n\nSellel pakkumisel pole veel kinnitatud asukohta.\n\nEemalda asukoht\n\nAsukohasoovitused: Geoapify ja © OpenStreetMap contributors.\n\nKuulutuse avaldamine\nSünteetilised reeglid · 1 · kinnitatud\n\nAvalda kuulutus",
+  "finished_at": "2026-12-10T10:35:35.181Z",
+  "passed": false
+}

@@ -1,0 +1,435 @@
+{
+  "format": "selqiro-source-403-recovery-tests-v1",
+  "source_base": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "started_at": "2026-12-10T11:10:22.337Z",
+  "boundary": "Actual horse session, SOURCE PUT client, HTTP decoder and multipart flow. Synthetic Auth, HTTP/RPC, persistence, photo codec and S3. No hosted upload, real browser or database operation.",
+  "cases": [
+    {
+      "name": "horse SOURCE 403: two resumes with original photos keep the same attempt and perform zero new PUTs",
+      "initialHttpStatus": 403,
+      "putsBeforeRepair": 1,
+      "putsAfterRepair": 0,
+      "resumes": [
+        {
+          "calls": [
+            "status",
+            "image-verify"
+          ],
+          "phase": "unknown",
+          "sameJournal": true
+        },
+        {
+          "calls": [
+            "status",
+            "image-verify"
+          ],
+          "phase": "unknown",
+          "sameJournal": true
+        }
+      ]
+    },
+    {
+      "name": "horse SOURCE cancellation: unknown acknowledgement cannot reset or reopen editing",
+      "phase": "unknown",
+      "sameJournal": true,
+      "extraPuts": 0,
+      "editingReopened": false
+    },
+    {
+      "name": "horse SOURCE cancellation: confirmed cancellation retains the journal without requiring reset",
+      "phase": "closed",
+      "state": "cancelled",
+      "sameJournal": true,
+      "extraPuts": 0
+    },
+    {
+      "name": "horse SOURCE cancellation: only explicit reset after confirmed cancellation clears the journal",
+      "phase": "editing",
+      "journalClearedOnlyAfterConfirmedCancel": true
+    },
+    {
+      "name": "horse SOURCE verification: open zero-part session remains pending before signing expiry",
+      "signEpochAgeSeconds": 0,
+      "resultKind": "pending",
+      "calls": [
+        "auth",
+        "rpc:get_listing_multipart_v2:source",
+        "storage:list:source"
+      ],
+      "sourceSessionUnchanged": true
+    },
+    {
+      "name": "horse SOURCE verification: open zero-part session remains pending after signing expiry",
+      "signEpochAgeSeconds": 3600,
+      "resultKind": "pending",
+      "calls": [
+        "auth",
+        "rpc:get_listing_multipart_v2:source",
+        "storage:list:source"
+      ],
+      "sourceSessionUnchanged": true
+    }
+  ],
+  "failures": [],
+  "finished_at": "2026-12-10T11:10:23.538Z",
+  "passed": true,
+  "source_hashes": [
+    {
+      "path": "lib/categories.ts",
+      "sha256": "2b3bb98a9cbc2a718a42018a69553c0e202d26105ab71d80b5846b5f500f3ebf"
+    },
+    {
+      "path": "lib/categoryFields.ts",
+      "sha256": "8314ac208cf19ea352236ba96fb02de7ddc77e314bb4666cb1d43160f49cb5ed"
+    },
+    {
+      "path": "lib/i18n/catalogs/interfaceFeedback.ts",
+      "sha256": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302"
+    },
+    {
+      "path": "lib/i18n/catalogs/marketplaceUi.ts",
+      "sha256": "7a83d71e82370027f9b6237bdd174a92294c65f05063fbfdcfe9a4703f4b0355"
+    },
+    {
+      "path": "lib/i18n/interfaceMessage.ts",
+      "sha256": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "lib/supabase.ts",
+      "sha256": "88b2aacb51d2931820c8529465474678eba8e00fc194724c4903fc681a0a990f"
+    },
+    {
+      "path": "src/entities/horse-offer/api/horsePublicationClient.ts",
+      "sha256": "ca5818312ca45cc1c6def67d30de5e60ba7e64ccb3cd7f88723edada5ce37856"
+    },
+    {
+      "path": "src/entities/horse-offer/api/mappers.ts",
+      "sha256": "f2c1c6510d04f0858f6e637b1a65668383313668cd115e6f7736b785cf969c0e"
+    },
+    {
+      "path": "src/entities/horse-offer/model/draftEdit.ts",
+      "sha256": "60ccdee77b570806f15e4b71e003e277995dbd44dc8178b174598a7aa5343c03"
+    },
+    {
+      "path": "src/entities/horse-offer/model/editSnapshot.ts",
+      "sha256": "6942de0fd362b93ba2f4a2e640fd4ee6511d94124a08e98d8354a536350ef737"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationSession.ts",
+      "sha256": "424ba50f2efaeca76654adc557cfa407d3d8adf1a093157e4b27e2a157f2a22a"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTiming.ts",
+      "sha256": "7b8f045fa185bc391616ccc5b82dda639dc755341f67646e3a5863e5479ade99"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTimingEffects.ts",
+      "sha256": "af6e33e9620ac83e9f0768994b2937f5338de0492b6b27087831f434b7952142"
+    },
+    {
+      "path": "src/entities/horse-offer/model/horsePublicationTimingReport.ts",
+      "sha256": "e6b8a5191f12a078b747f2148aeefe8b9ad5a6d55fde06b6f22226db3f06314f"
+    },
+    {
+      "path": "src/entities/horse-offer/model/publication.ts",
+      "sha256": "53008bf34dc8ff872c56de50bb86170852f6a7087147beea4c5aeff8e4aaba27"
+    },
+    {
+      "path": "src/entities/horse-offer/model/savedConfirmation.ts",
+      "sha256": "2dd16619cae6f2408dfcb6bcfe6fa2f70815a252ed5596b4acb3c07abb66645f"
+    },
+    {
+      "path": "src/entities/horse-offer/model/types.ts",
+      "sha256": "c0593c452df1ce0e902c768b98e80cf76145eb08f30a8dfe60796e7b884abc52"
+    },
+    {
+      "path": "src/entities/horse-offer/model/verifiedLocation.ts",
+      "sha256": "afd65be4c3257b52c4148a1dc78adc70eb19781499ac08be492883541c3f892e"
+    },
+    {
+      "path": "src/entities/listing/api/completePublicationImage.ts",
+      "sha256": "aac02ab2ff63c519c937b0f9ef7b863f6e47ff280f756cf22b209edaf19461d8"
+    },
+    {
+      "path": "src/entities/listing/api/privateUploadHttp.ts",
+      "sha256": "08ff4a946dec6d71cc81d4b4340eefe3e3d1758ce2a4adec74871807f48e86b2"
+    },
+    {
+      "path": "src/entities/listing/api/publicationJourneyClient.ts",
+      "sha256": "e7752f57df8c3dd0864848b10174564737ee5cd2d82e37821e29f72295eac647"
+    },
+    {
+      "path": "src/entities/listing/model/listingCondition.ts",
+      "sha256": "c4ec9d364ec152e87b8fefe37aadddc6b151498b8ca3543c505bbd03e2188037"
+    },
+    {
+      "path": "src/entities/listing/model/listingCreationInput.ts",
+      "sha256": "278cbd02b9d3889d9df6f0a380973b7c180eb010cb7ab50eb85a4383569da23b"
+    },
+    {
+      "path": "src/entities/listing/model/listingDetailFields.ts",
+      "sha256": "2484cc18bd14b291e5a4fff3dea945e7fff928e4c73368efe59bc28094172a8a"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferLocationCommand.ts",
+      "sha256": "2461bf3a0e070cfcedecec5438ea24ec41bd7927959ed650c0eba92aeee6643f"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTerms.ts",
+      "sha256": "2d4d5af38898495713929ca415e2e1da92ee61a3599eb3c2b036922ef3720865"
+    },
+    {
+      "path": "src/entities/listing/model/listingPriceInput.ts",
+      "sha256": "6554b08dbcb07d731cf5bc4802ac91a9f5db6f611c4514f35e2b41051d1cb2d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingRentalPolicy.json",
+      "sha256": "fbb224e4c14b55263bca7518582b72c7019524f8403a83f6cdd68905d5b58e79"
+    },
+    {
+      "path": "src/entities/listing/model/ordinaryPublicationTiming.ts",
+      "sha256": "79d560665ea1c780313b7a441fc67926420b7f8decb9904b4719dc61456dd62d"
+    },
+    {
+      "path": "src/entities/listing/model/ordinaryPublicationTimingReport.ts",
+      "sha256": "505bef7def9ea0fe6960e29d132487e13532e2af667b02126a1973863a57d37d"
+    },
+    {
+      "path": "src/entities/listing/model/photoPerformance.ts",
+      "sha256": "0699baf88e3c2fbdfefaf993255dcecc4d91913e3f6321773bef39796113c64f"
+    },
+    {
+      "path": "src/entities/listing/model/privatePublicationUpload.ts",
+      "sha256": "60cc96c1cb30083c2a21299f7471c1702487d276e512d45e3434dbb135ebc893"
+    },
+    {
+      "path": "src/entities/listing/model/publicationCapacity.ts",
+      "sha256": "8bf0750bf102c08bc8e199859d649f05d2ff22eae9cef5aff9c6abfe4e956434"
+    },
+    {
+      "path": "src/entities/listing/model/publicationFilePreparation.ts",
+      "sha256": "e97047dd61a1cda3f8dbbaa0c414aed089003d8fcb2b0fbee524292bdadd5223"
+    },
+    {
+      "path": "src/entities/listing/model/publicationJourney.ts",
+      "sha256": "10ded2249557d9f32d68296bdefed32fc0b45d7899fddb40b58698bbc89906b1"
+    },
+    {
+      "path": "src/entities/listing/model/publicationPhotoPreparationQueue.ts",
+      "sha256": "32a0ee04fbb637eb36f1fec56c7fd35067747741fe893c9fcbe83deb1ef6aa90"
+    },
+    {
+      "path": "src/entities/listing/model/publicationRecovery.ts",
+      "sha256": "0029cbf603241653b8c36d90eaf1577d84cb4d4739caf2c446344fd29876d86b"
+    },
+    {
+      "path": "src/entities/listing/model/publicationStatusFailure.ts",
+      "sha256": "295df6236c8ed072b3c78324bb87c776432b65850b9d30b8c5f26a1e78511a46"
+    },
+    {
+      "path": "src/entities/listing/model/publicationTimingContract.ts",
+      "sha256": "f1588c26697758f28b59bb2f3addb3210855822fbf3bc4fdd3eda26cc580c0ff"
+    },
+    {
+      "path": "src/entities/listing/model/uploadCleanupReport.ts",
+      "sha256": "bf049503e7610813bdce6ff0ac1feb1894c7930917d6151300a5ae90a3671ca2"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/entities/location/model/offerLocation.ts",
+      "sha256": "cc0bf15a49f03115f2bad2f9d36301d23d82cd4ac21b6d6e381c5ff610074c95"
+    },
+    {
+      "path": "src/entities/service/model/servicePhotoPreparationObservation.ts",
+      "sha256": "66c625f8029a5c697e30648f39f998f567aee6b4e198d7561fa7f74b1aa4bd81"
+    },
+    {
+      "path": "src/entities/service/model/servicePublicationTiming.ts",
+      "sha256": "0ace9f44efa00842670b596afd7c86238744724c362790fea890f1551c11bfdc"
+    },
+    {
+      "path": "src/entities/service/model/servicePublicationTimingReport.ts",
+      "sha256": "3212203f5d6bbfab6d7f15b3488c8558171f188a4840c12c33b3fc3164d2f049"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/horseOfferEditHydration.ts",
+      "sha256": "007a488fb4ee42e0ac59f05e98ba2c1b650d5edc9d823854da5c40206372f351"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/ownerHorseDraftForm.ts",
+      "sha256": "15bdee8acc3832b203b9d188cd9e8cae43958c57645e152756c60d4e12148fde"
+    },
+    {
+      "path": "src/features/listing-create/model/contentType.ts",
+      "sha256": "83bd3a5a7f99836cecbe9ce33a4235cafe9d8457311c4670cec5720fb9d097f8"
+    },
+    {
+      "path": "src/features/listing-create/model/fieldProvenance.ts",
+      "sha256": "279cb8065714d521ce8e523987fe8539a3f53839041d778a3da62be187775de2"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferDisclosureFields.ts",
+      "sha256": "0e79e43f3585ff9401a9d75ceae69999def23fc508eac2e24aa684cb7509d9c3"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferDraftSave.ts",
+      "sha256": "900d7991760bfae94be0a66e42a259c6bd5e9e010117b36228d78cd8d0fa4fe0"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferFields.ts",
+      "sha256": "c7463081b08fca68dabc90f0690c6ed6700288560b2df6cda113e4389b297884"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferLocationFields.ts",
+      "sha256": "2ed47c4c9637ff0151d905044990606dceb912be45a1c8cbfebc99b126808120"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferPriceFields.ts",
+      "sha256": "6785620d42ce274f229bfd2bf4135f01d79c35e5af1a48cd89b99b8e998bf451"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferPublicationGate.ts",
+      "sha256": "da1dab6076775ef1e51213d6eb9a5608bc73400436e2e9ef3930eadfc29e6d84"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferType.ts",
+      "sha256": "34a04adf6f4d07cd1c445091967af06dc78c7b30685caecbb5df3c2af9327193"
+    },
+    {
+      "path": "src/features/listing-create/model/horseOfferUseFields.ts",
+      "sha256": "dac64dbefb522b2a34ffd0c37a1a8ab51fb9439252ef1b87fbc3461417d96b2e"
+    },
+    {
+      "path": "src/features/listing-create/model/imageSelection.ts",
+      "sha256": "998d6fe61d3e42ae49f4c24940ef12fcd6946ac9836995dda4c9cc013a58649b"
+    },
+    {
+      "path": "src/features/listing-create/model/listingCreateDraft.ts",
+      "sha256": "39794c8ccb0116adfbe5861b46b9acbb7814b22c9196a7dbb0544d87b644b19b"
+    },
+    {
+      "path": "src/features/listing-create/model/liveAnimalOfferCapabilities.ts",
+      "sha256": "55679c6b876d8a1ec5deffd0ee30cc04883c2f6ebf97908deed1d0f95a42f6a1"
+    },
+    {
+      "path": "src/features/listing-create/model/ordinaryListingFields.ts",
+      "sha256": "93d494fa983f980e5c59280f81678db413f7271bf507b0d8e0042660be20fa74"
+    },
+    {
+      "path": "src/server/listing-publication/attempts/prepareInput.ts",
+      "sha256": "98e22187d51ebddbef07347a18e0e7c6fe5f2723daee9ada69dbe6fad13ccfb6"
+    },
+    {
+      "path": "src/server/listing-publication/final/cleanupFamilyTask.ts",
+      "sha256": "551f282ea22e9ddb4777ac50c12754e87acb49f02301de0113d142147e7d76f4"
+    },
+    {
+      "path": "src/server/listing-publication/final/cleanupOne.ts",
+      "sha256": "14be8479b242a670badef44ebbb014678f21848d2a000433021d2ff461f24fcb"
+    },
+    {
+      "path": "src/server/listing-publication/final/finalContract.ts",
+      "sha256": "c8b63a939ccb7c1e135a38df59b452ff99b97bda89951f3130d91fbfdd71b3da"
+    },
+    {
+      "path": "src/server/listing-publication/images/image-contract.cjs",
+      "sha256": "bccf7d0c5b4f998b85400fbf1efcfc3aee786aa46775e10e46926b1a0510bfcb"
+    },
+    {
+      "path": "src/server/listing-publication/images/sanitize.cjs",
+      "sha256": "b4a848b4ff0476acc97f1ad392ddf3c9429e1f67ed8e167ef896a93057376ff0"
+    },
+    {
+      "path": "src/server/listing-publication/journey/hostedPreviewConfig.ts",
+      "sha256": "c8d08097c9154032e553dfcf4c514fab547230f0783eb58bb99eeaf1ee973d9b"
+    },
+    {
+      "path": "src/server/listing-publication/journey/publicationTiming.ts",
+      "sha256": "fe5c013405d5b4e88e4fee38ea56747eb0a40923aa83c75e2b462d29ba828479"
+    },
+    {
+      "path": "src/server/listing-publication/multipart/hostedS3Credentials.ts",
+      "sha256": "eb15e4c2f960a5b68d8d6739ffef93e9aae5ffb113d6511ae9338f42df146fde"
+    },
+    {
+      "path": "src/server/listing-publication/multipart/multipartPublicationImages.ts",
+      "sha256": "98d0ee484495e39564b4fc47c142bfdf8de86aa4ec2a2ce442a58199edac04d0"
+    },
+    {
+      "path": "src/server/listing-publication/multipart/s3Transport.ts",
+      "sha256": "560b0aa1a882ab507ef933d8245a6613c174c2e334d83413b8e5a68f914b9e52"
+    },
+    {
+      "path": "src/server/listing-publication/web/webImageContract.ts",
+      "sha256": "98f164f59fc3d249527a47756f65ecc7382577aef8b17ccc07a59f5072606253"
+    },
+    {
+      "path": "src/server/listing-publication/web/webObjectHttp.ts",
+      "sha256": "5005081fdc24491dcfffb06a67ba86b99a924afd7af758989ba0495e8838c50f"
+    },
+    {
+      "path": "src/shared/config/hostedPreviewProtocol.ts",
+      "sha256": "1157911d9c0e130d0874823e56dfb0bb33655890600d7dbf847014040d93d665"
+    },
+    {
+      "path": "src/shared/config/publicationStatusReadBudget.ts",
+      "sha256": "913435b0f224a93fb469e2959085c915730258d5e91e7fe7a39d2673d2843be1"
+    },
+    {
+      "path": "src/shared/config/v2Integration.ts",
+      "sha256": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8"
+    },
+    {
+      "path": "src/shared/currency/listingCurrencies.generated.ts",
+      "sha256": "bbcaf613ee86d4041bce74b829abc45d992fec8ec75000c42ad6da45ff05b581"
+    },
+    {
+      "path": "src/shared/i18n/marketplaceMessages.ts",
+      "sha256": "dc84659e8681a62237c54bb596fa86aecde59ed6feb1f1d7d57111e268b0ce9b"
+    },
+    {
+      "path": "src/shared/media/photoPreparationTiming.ts",
+      "sha256": "ccdbfe137af84072adfb20e8f20053143f1fa240d6c42a86bb8f4875208b3272"
+    },
+    {
+      "path": "src/shared/supabase/browserClient.ts",
+      "sha256": "5454068aae8f2eae75403a456a6f6be40f8c9e95e6fe1cc734b952298cb5b78e"
+    },
+    {
+      "path": "tests/helpers/horse-publication-timing-fixture.cjs",
+      "sha256": "90094674275e901518d93646fb9667bc087ffdea27fce098701e11fdfaa0193e"
+    },
+    {
+      "path": "tests/helpers/multipart-web-finalization-fixture.cjs",
+      "sha256": "0444d0bc398a1ca6c7b65292efbf09439ab5db53a3557812a3d68ce18eab0ace"
+    },
+    {
+      "path": "tests/horse-source-recovery/proof-helper.cjs",
+      "sha256": "fe221172a4e6a73a5bd2e23fd300cf329134d0df45c7ad2f2533c1d5b626fbef"
+    },
+    {
+      "path": "tests/horse-source-recovery/verify-only.test.cjs",
+      "sha256": "87aac795bf9a04a165702bc4b699f08b530b60f40f824000ee8a37dc685fc91f"
+    }
+  ],
+  "source_hash_scope": "Relative source dependency closure, including source at mocked import boundaries; not a claim that every hashed module executed."
+}

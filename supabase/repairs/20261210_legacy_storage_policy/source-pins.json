@@ -1,0 +1,31 @@
+{
+  "format": "selqiro-legacy-storage-policy-source-pins-v1",
+  "source_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "sql_cases_passed": 18,
+  "contract_tests_passed": 3,
+  "regression_cases_passed": 21,
+  "review": "independent report_audit review found no blocking SQL/adapter issue; no cloud operation performed",
+  "files": {
+    "README.md": "814a2e6edc699e55417b3dbd5c951591c60925279a51fae11c18c1871cffbc1f",
+    "apply.sql": "ccbbdd1eec910d5d975434bdc2a46fc7293416852a55d7420c87dd669bb98c79",
+    "build_release.py": "6168d2b1026c2e0bdad7b68f30cfc4856386c7dba5d348b5af2cd92c7ec9f4bf",
+    "catalog.sql": "d5ec9a5809e8bd665b5b220c134129c02f45a7a5da8fe4935ac4b89d0b90ca64",
+    "expected-contract.json": "a1eee6e43b756c0866f51a7220764b8b4803ecb92daf56a83c535866ba9f3d6c",
+    "guards.sql": "0d14304fff4b6b016aa47c0d2d3d20ed26407f485350a4f033d758b6dedae552",
+    "preflight.sql": "4d1920c2ee9a11e2491cbd1c56aea28f0e61fe2f5006c9f55703fb2b0da793de",
+    "receipt-pins.json": "38b2d16f553e432b7bd9462244beadcb40cb4a87ba0c82702e9a3d8d8eb7de7d",
+    "sql_contract.py": "afaf7e860b6e8fc0f4e1fda996291aac4871f92ef59882bbd3fabd98b4b96092",
+    "sql_contract.py.in": "4b33e23e7c608284890a37f44e0d2227763c35c9d7a3459ff2084f6f84d79b36",
+    "tests/contract-proof.json": "bf86cf21c1edc8f744c6b854839e3451627816eaab1d46153533ec9cf0734079",
+    "tests/regression/README.md": "d3fceecd8c5331eb2bee5c93a77e04401934931853cacc8b9d99950072e8d908",
+    "tests/regression/fixture.sql": "21a81d66c75cfc8e9e3db694d762258643b277cc43c4b01d73a6b638fefe17fa",
+    "tests/regression/obsolete-policies-exact.sql": "804ee8e26bd1d5e8433faea27538163468456e9977777638663397400fa80023",
+    "tests/regression/proof.json": "f8758a7cf07be60fb2a5e0c8f27d1706517bf9d7300abbf2d1d9a30fbadc2810",
+    "tests/regression/reproduce.mjs": "a67f02dfb3cfc05d7f7935a4f335d05e677fd9369599831b365b8b213c251c2d",
+    "tests/regression/retirement-exact.sql": "53e5842cfbfe07d02c3a5963117fe308bbe688c8f4ae6907bb50b80fcd3cb867",
+    "tests/sql-proof.json": "b639bc37408f43abc07729cf8f710434074735f448da0f4d69588a5f01025423",
+    "tests/sql-tests.mjs": "7576a23bb23f4b5de2fc0670f9a7380ae638a4fe5a0cc17432876f56da6600d2",
+    "tests/test_contract.py": "e3b1cf3ec76da7ef82acebb1e2d33417a19c79a64b8f13dc8028ded528982322",
+    "verify.sql": "3a0beb3fc9201da2e729bfaac1bc0797c1257d73e4e2129437d3ed70a8622e66"
+  }
+}

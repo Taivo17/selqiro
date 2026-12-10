@@ -1,0 +1,91 @@
+{
+  "format": "selqiro-horse-source-recovery-validation-v1",
+  "recorded_at": "2026-12-10T11:13:38.698942+00:00",
+  "source_base": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "test_result": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "argv": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-reporter=tap",
+      "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+      "tests/horse-source-recovery/verify-only.test.cjs"
+    ],
+    "tap": "tests/horse-source-recovery/proof/test.tap"
+  },
+  "reports": [
+    "tests/horse-source-recovery/proof/existing-draft-edit-report.json",
+    "tests/horse-source-recovery/proof/verify-only-report.json"
+  ],
+  "sql_source_review": "tests/horse-source-recovery/proof/sql-preservation-review.json",
+  "source_hashes_match_at_packaging": true,
+  "no_application_source_changes": true,
+  "no_dependency_changes": true,
+  "real_hosted_uploads": 0,
+  "real_database_operations": 0,
+  "boundary": "Synthetic Auth/API/Storage/persistence and UI-edge fixtures; no browser, hosted upload or database execution. SQL preservation is a source review. Exact boundaries are recorded in each suite report and README.",
+  "artifacts": [
+    {
+      "path": "tests/horse-source-recovery/README.md",
+      "sha256": "52979a96de2ea430272888fcb9a9926fa5982c39c31fb55dd1be37eaeccdafb2",
+      "bytes": 4697
+    },
+    {
+      "path": "tests/horse-source-recovery/all_tests.json",
+      "sha256": "8a754b95fd18177935cdf148149847192c6f74daf184eaa15e0839f6dec2985f",
+      "bytes": 4531
+    },
+    {
+      "path": "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+      "sha256": "579a303790d76e4b1f9697c9e592c43bcadd8b4c7200ac70e241734ff40d368a",
+      "bytes": 9055
+    },
+    {
+      "path": "tests/horse-source-recovery/proof/existing-draft-edit-report.json",
+      "sha256": "bc6b501b725c6655744c0530bb9381e2bcfad72099d505659059355d839467da",
+      "bytes": 25911
+    },
+    {
+      "path": "tests/horse-source-recovery/proof/sql-preservation-review.json",
+      "sha256": "5fb102b298ff5754a7c2811f7aba9e9caf3c6856c51985a6d27825b373a4fcda",
+      "bytes": 5507
+    },
+    {
+      "path": "tests/horse-source-recovery/proof/test.tap",
+      "sha256": "4e7c1c3851987b2c3f1bf2f026232142bd9b05d33fd8d3083be65007e060add9",
+      "bytes": 1917
+    },
+    {
+      "path": "tests/horse-source-recovery/proof/verify-only-report.json",
+      "sha256": "f325668438bfa394e106e3948865fd12e7b0d56c421650978f4f2575ae22cc38",
+      "bytes": 17102
+    },
+    {
+      "path": "tests/horse-source-recovery/proof-helper.cjs",
+      "sha256": "fe221172a4e6a73a5bd2e23fd300cf329134d0df45c7ad2f2533c1d5b626fbef",
+      "bytes": 2837
+    },
+    {
+      "path": "tests/horse-source-recovery/verify-only.test.cjs",
+      "sha256": "87aac795bf9a04a165702bc4b699f08b530b60f40f824000ee8a37dc685fc91f",
+      "bytes": 5675
+    }
+  ],
+  "whitelist": [
+    "tests/horse-source-recovery/README.md",
+    "tests/horse-source-recovery/all_tests.json",
+    "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+    "tests/horse-source-recovery/proof/existing-draft-edit-report.json",
+    "tests/horse-source-recovery/proof/sql-preservation-review.json",
+    "tests/horse-source-recovery/proof/test.tap",
+    "tests/horse-source-recovery/proof/verify-only-report.json",
+    "tests/horse-source-recovery/proof-helper.cjs",
+    "tests/horse-source-recovery/verify-only.test.cjs",
+    "tests/horse-source-recovery/proof/validation.json"
+  ]
+}

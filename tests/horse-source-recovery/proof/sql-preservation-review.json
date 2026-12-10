@@ -1,0 +1,107 @@
+{
+  "format": "selqiro-horse-recovery-sql-source-review-v1",
+  "reviewed_at": "2026-12-10T11:12:54.331703+00:00",
+  "source_base": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "scope": "Static review of current cancellation/close bodies and the latest horse prepare/publish overrides in this source tree; no SQL execution or hosted database read/write.",
+  "functions": [
+    {
+      "function": "public.cancel_my_horse_publication_v1",
+      "source": {
+        "path": "supabase/repairs/20261108_horse_publication/02_commands_prepare.sql",
+        "sha256": "0210ee7479acde04772c2b1639bd78a59393c97d0793f0b13264511222369cd6"
+      },
+      "function_sha256": "e8b193415d182aafa2add77d82d6b1b11870e9341598905b6ff1f2690f5cb84c",
+      "byte_identical_in": [
+        {
+          "path": "supabase/repairs/20261108_horse_publication/changes.sql",
+          "sha256": "513ce38a0133243e300a1fd13cddcb8caf2aa942b223acc3af5d1d2a40388e0e"
+        },
+        {
+          "path": "supabase/repairs/20261108_horse_publication/apply.sql",
+          "sha256": "472962892212ba374da1469c6945a98003113825ed910e0b21694ba5e430314e"
+        }
+      ]
+    },
+    {
+      "function": "listing_publication_private.close_locked_attempt",
+      "source": {
+        "path": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+        "sha256": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062"
+      },
+      "function_sha256": "520ab5e6bb4b45d61e5a2a02a3eabd34cb2057007f045326094c534069655e76",
+      "byte_identical_in": [
+        {
+          "path": "supabase/releases/listing-publication-hosted-preview-v1/release.sql",
+          "sha256": "974dd6acb246b275acb593688aa14449cd42e80939101086d742ee5c4c5a4c3e"
+        }
+      ]
+    },
+    {
+      "function": "public.prepare_my_horse_publication_v1",
+      "source": {
+        "path": "supabase/repairs/20261108_horse_confirmation_reuse/02_commands.sql",
+        "sha256": "340879a79b79ca246ec1b8392a5e0f44f930c8874a013d08b1fa9d08b479c989"
+      },
+      "function_sha256": "a57bca67a6d6f1c589cd1c4a0139c76c8696818e659ef7e0f2ba2317df1dc4d8",
+      "byte_identical_in": [
+        {
+          "path": "supabase/repairs/20261108_horse_confirmation_reuse/changes.sql",
+          "sha256": "d5e3a38f670e15a2e1488411087c82db664f1fdbd8349e911afdbeb9f67ebc3c"
+        },
+        {
+          "path": "supabase/repairs/20261108_horse_confirmation_reuse/apply.sql",
+          "sha256": "a07cb01d8816fc6a4134c0a440575eb469b8530bbb18f50435bf47f9845a95ee"
+        }
+      ]
+    },
+    {
+      "function": "public.publish_my_horse_offer_v1",
+      "source": {
+        "path": "supabase/repairs/20261108_horse_confirmation_reuse/02_commands.sql",
+        "sha256": "340879a79b79ca246ec1b8392a5e0f44f930c8874a013d08b1fa9d08b479c989"
+      },
+      "function_sha256": "a180974a9e7dd30afd63562d8a5a59e55a1f6728f298461fd01663638d7531c6",
+      "byte_identical_in": [
+        {
+          "path": "supabase/repairs/20261108_horse_confirmation_reuse/changes.sql",
+          "sha256": "d5e3a38f670e15a2e1488411087c82db664f1fdbd8349e911afdbeb9f67ebc3c"
+        },
+        {
+          "path": "supabase/repairs/20261108_horse_confirmation_reuse/apply.sql",
+          "sha256": "a07cb01d8816fc6a4134c0a440575eb469b8530bbb18f50435bf47f9845a95ee"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cancel_preserves_horse_row",
+      "status": "confirmed_by_source",
+      "detail": "Cancellation checks actor, identity and attempt/request binding, closes an open private attempt, marks the private horse command cancelled and records a durable closed-request tombstone. The reviewed cancellation and close bodies contain no INSERT, UPDATE or DELETE on public.horse_offers."
+    },
+    {
+      "id": "close_schedules_cleanup",
+      "status": "confirmed_by_source",
+      "detail": "close_locked_attempt enqueues the attempt objects for private cleanup and updates the private attempt state/payload/closed_at in the same transaction. Its body makes no Storage call."
+    },
+    {
+      "id": "prepare_uses_existing_draft",
+      "status": "confirmed_by_source",
+      "detail": "A non-null existing p_offer_id locks the actor identity-owned horse row, permits draft status and checks edit_revision. A public horse row is inserted only when p_offer_id is null. The new private command records current.id."
+    },
+    {
+      "id": "publish_activates_same_id",
+      "status": "confirmed_by_source",
+      "detail": "Publication checks all images before changing canonical content, updates the horse by h.id, and turns draft status into published. It does not insert or delete public.horse_offers rows."
+    },
+    {
+      "id": "image_membership_limit",
+      "status": "explicit_limit",
+      "detail": "The publish body can delete old public.horse_offer_images rows explicitly omitted from gallery intent. This recovery case starts with an empty server gallery and adds two images; the review does not claim that all SQL paths are deletion-free."
+    }
+  ],
+  "real_database_operations_during_this_review": 0,
+  "real_database_rows_deleted_during_tests": 0,
+  "test_boundary": "No database was connected. The zero actual deletions statement describes this synthetic/source-only investigation, not a hosted cancellation already performed.",
+  "hosted_confirmation_required": "After the policy repair, wait for the UI to confirm the old operation cancelled before using the existing server draft editor. Unknown cancellation is not confirmation."
+}

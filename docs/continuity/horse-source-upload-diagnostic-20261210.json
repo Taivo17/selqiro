@@ -1,0 +1,154 @@
+{
+  "format": "selqiro-source-upload-diagnostic-handoff-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "application_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "application_tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+  "application_changed": false,
+  "main_pushed": false,
+  "database_changed": false,
+  "deployment_created": false,
+  "mac_diagnostic_executed": false,
+  "publication_fixed": false,
+  "source_failure_point": "first SOURCE PUT or immediate context check; no image verify/WEB/publish in initial desktop timing",
+  "source_http_cause": "not observed",
+  "restore_ui_defect": "horse resume panel plus new ordinary editing form rendered concurrently",
+  "diagnostic": {
+    "filename": "selqiro-pildisaatmise-kontroll-20261210.zip",
+    "sha256": "f8419de9dc811541c62a22a288ac341148bbcccdf964912d64e5a72649060b4e",
+    "bytes": 91809,
+    "members": 41,
+    "manifest_sha256": "b846d83db0cd5a3d0cd39b7567ef594e9265c26b1802ac8e9b5dcd0d8a93d2bc",
+    "entry_sha256": "fa894948f0f5a60339432aec1839ee763998194ee13e0f8e05a9680c661e51ba",
+    "total_local_checks": 77,
+    "archive_crc_and_extracted_entry_verified": true,
+    "library_file_id": "libfile_fde3_f-978650641e1c819187578f11b6036155_47723c41e94c8191aa89f8c107f6c132",
+    "library_version": 0
+  },
+  "window": {
+    "start_utc": "2026-12-10T07:00:00Z",
+    "end_exclusive_utc": "2026-12-10T09:00:00Z",
+    "max_attempts": 20,
+    "max_logs": 100,
+    "temporal_scope": "attempt creation time; current unpublished state"
+  },
+  "command": "python3 -I -B \"$HOME/Downloads/selqiro-pildisaatmise-kontroll-20261210/loe_seis.py\"",
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-12-10 at 10.09.00.webp",
+      "sha256": "7b4c7246e689451987e759b730cb4c66659fdceea3718263198ef5370dc0feb4"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.09.13.webp",
+      "sha256": "954c0730ce62b374539834e7366a3cec8a54299b5a20d81b81038a9daf102ac6"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.09.23.webp",
+      "sha256": "988053e7bf66d798c19c642e32009de2f64145b13d552b3f3c9697c40f84f86f"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.12.39.webp",
+      "sha256": "f1ba94d8d93b57061a232f0bc5d59da8aa71edacd47d2b6354190a9539d2e9b6"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.25.13.webp",
+      "sha256": "f85ef38f4440c8067ae7c59e2ddccaa3686de4fbdfe2cb64eb51fc6993a5b54c"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.26.01.webp",
+      "sha256": "34249200598c9bf5240cb5a67bbe2bf282640baa622f87f0d2b84a9a059bb38c"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.26.13.webp",
+      "sha256": "9f2775c3c0e1c46d52aeebc9a1c310afbd99a4a61b1be85e10aa479cfbb3bcae"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.26.57.webp",
+      "sha256": "bb11c680a064299abc5597742df93534cdd89f7b562511c48cfa7ef00aca55df"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.41.06.webp",
+      "sha256": "b914ee90b1c080e1e2885d01009605b7623a34515a8af6413bab4d55fd3a8415"
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 10.41.17.webp",
+      "sha256": "726a8a1396e2e923c8768347fc92eab89f3b040eb5afca82bbc1b1083ebff079"
+    }
+  ],
+  "proof": {
+    "format": "selqiro-source-upload-diagnostic-local-proof-v1",
+    "recorded_on": "2026-12-10 Europe/Tallinn",
+    "base_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "manifest_sha256": "b846d83db0cd5a3d0cd39b7567ef594e9265c26b1802ac8e9b5dcd0d8a93d2bc",
+    "entry_sha256": "fa894948f0f5a60339432aec1839ee763998194ee13e0f8e05a9680c661e51ba",
+    "checks": [
+      {
+        "scope": "runner workflow and response transport",
+        "passed": 21,
+        "evidence": "runner-tests.log"
+      },
+      {
+        "scope": "database response contract",
+        "passed": 22,
+        "evidence": "db-contract-tests.log"
+      },
+      {
+        "scope": "log response contract",
+        "passed": 15,
+        "evidence": "logs-contract-tests.log"
+      },
+      {
+        "scope": "SQL synthetic engine checks",
+        "passed": 11,
+        "evidence": "../db-fixture-verification.json"
+      },
+      {
+        "scope": "ClickHouse exact log query",
+        "passed": 8,
+        "evidence": "logs-clickhouse-proof.json"
+      }
+    ],
+    "total_checks": 77,
+    "cloud_contacted": false,
+    "user_credentials_read": false,
+    "application_changed": false,
+    "application_build_rerun": false,
+    "worker_review": {
+      "finding": "Skipped core selection must not be reported as a successful empty match.",
+      "resolution": "Core drift returns partial/attempt_selection_unavailable; other source metadata drift returns partial/source_metadata_unavailable and still queries logs when core IDs are available.",
+      "regression_cases": [
+        "skipped core selection",
+        "executed empty selection",
+        "source metadata drift with log evidence"
+      ],
+      "passed": true
+    },
+    "limitations": [
+      "Mac platform/home, real Keychain access and network responses await the user run.",
+      "Runtime worker workflow used mocked credentials/network and source guard with real journal/lock/nonce/report and response validators.",
+      "SQL fixture used PGlite 0.3.14 / PostgreSQL 17.5; only current_database() was adapted in the local execution copy after unmodified SQL rejection was separately checked. Production SQL unchanged.",
+      "Management API multi-statement HTTP envelope is inherited from the earlier successful diagnostic contract, not newly proved by a hosted request.",
+      "ClickHouse query ran on chdb 3.7.2 / engine 25.8.2.1 using synthetic events. Hosted log retention and field population remain unknown.",
+      "No SOURCE PUT, browser publication or user draft was replayed. The diagnostic is not an application fix."
+    ],
+    "files": {
+      "db-contract-tests.log": "1e256e58ae62c7c9e6510893c33ebd46691ed57da77a66470d2217a08d7c0326",
+      "logs-clickhouse-proof.json": "3eb9ae0e92073408b66224bf7e76c1b72f1db48a4e6520fa933da9489d4f9205",
+      "logs-clickhouse-tests.log": "64b275933bda71253eb9a5cb2bae9f38ef7532b77cd2533b3ee2cccad3adcbcb",
+      "logs-contract-tests.log": "2b2bbfa49cb1a21592f76b4bb2b58c6bc80d3d6724bf5c4800a014e36a0a4a3a",
+      "runner-tests.log": "b296cb9c0a0921e43029f57b921732c06b24e4d785b972809ced8a8c59b3325a",
+      "sources/check-diagnostic.mjs": "5d06652e6bde46836652410695412425612fcce737e44b4653517ab95cd4d724",
+      "sources/logs_clickhouse_fixture_test.py": "36e40525015402e1f4e38c07cbcde333b45910cc6be936e0c8e82f5d2d3972a7",
+      "sources/pglite-package-lock.json": "64e2e81d4294175931c595a4a022eb9fd29a12463e2d943cc4cb83cfb12e09a6",
+      "sources/runner_tests.py": "d0be1ed1b56cf6de5ec1bdafd5522327033f338c610a18aff37ab410cdf7382e"
+    }
+  },
+  "history": {
+    "path": "docs/continuity/history/before-source-upload-diagnostic-20261210",
+    "files": {
+      "99_V2_HANDOFF_NEXT_CHAT.md": "3ac9f88b207f835004cb66caa65241e3c8f6395b8c161203b22c8488b6b2f32d",
+      "CURRENT_STATE.json": "ac9635d1c2dc6b67dca3920669285b2e1a6d74fff1de6d3fec03db1b688b9b9c",
+      "HOSTED_PORTAL.md": "be5041f98af4adb51cce559898d9b3ae384040557db6b1046aa10215ca778362"
+    }
+  },
+  "next": "Read exact Mac diagnostic JSON; then make minimal evidence-backed publication and restored-workspace changes. Do not replay old location installers."
+}
