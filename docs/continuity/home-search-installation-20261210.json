@@ -1,0 +1,115 @@
+{
+  "continuity": {
+    "historical_preparation_record_preserved": "docs/continuity/home-search-prepared-20261210.json",
+    "new_correction_base": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+    "next_contract": "docs/architecture/direct-discovery-entry-20261210.md",
+    "old_installer_rerun_required": false,
+    "prior_photo_draft_order_phone_location_acceptances_retained": true
+  },
+  "deployment_evidence": {
+    "bytes": 119282,
+    "direct_vercel_api_check_performed": false,
+    "file": "Screenshot 2026-12-10 at 18.11.32.webp",
+    "observed_branch": "main",
+    "observed_commit_prefix": "8d4e143",
+    "observed_environment": "Production",
+    "observed_status": "Ready",
+    "observed_title": "Add search to the Selqiro homepage",
+    "raw_file_committed_to_git": false,
+    "sha256": "a44cf720ef864a2aa533ca3ea07f20e471145690d2d0694db8e7454689089fc5",
+    "source": "user_supplied_screenshot"
+  },
+  "format": "selqiro-home-search-installation-and-correction-20261210-v1",
+  "independent_audit": {
+    "accepted_dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "actual_commit_object_parent_tree_subject_verified": true,
+    "added_files": 23,
+    "all_payload_and_final_blob_hashes_match": true,
+    "audit_database_calls": 0,
+    "audit_installer_runs": 0,
+    "audit_network_calls": 0,
+    "dependency_snapshot_matches": true,
+    "entry_sha256": "572f37ffe1cb62a2240e981856f987b1331d0ab221bf7efc080bd354134d4005",
+    "exact_post_push_main_readbacks": 3,
+    "final_source_files": 3564,
+    "manifest_sha256": "345a5ea3ba10f61bcae8abe94fd5492ba0f4880757f0ea6758fc2f1bec31bc3e",
+    "method": "Read-only comparison of supplied Mac execution record against the immutable package, complete Git tree, payload blobs and independently reconstructable tree/index/ref outputs.",
+    "modified_files": 13,
+    "payload_files": 36,
+    "recorded_commands_completed": 597,
+    "recorded_commit_commands": 1,
+    "recorded_push_commands": 1,
+    "recorded_request_lists_empty": true,
+    "reported_database_api_storage_keychain_counts": {
+      "api": 0,
+      "database": 0,
+      "keychain": 0,
+      "storage": 0
+    },
+    "result": "PASS_REPORT_MATCHES_SEALED_RELEASE",
+    "test_handoff_build_precede_commit_push": true,
+    "zip_sha256": "3027610798e30bc7d86c71d37d1430825a16fc25d72f7a77ea7677f02789fa19"
+  },
+  "independent_source_read": {
+    "commit_parent": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+    "method": "Root performed read-only fetch of approved origin/main and read the complete commit/tree.",
+    "remote_main_matches_installed_commit": true,
+    "user_mac_reinspected": false
+  },
+  "installed_commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "installed_tree": "0970d583589ec125607333dcd574045b63f2c58a",
+  "installed_ui_screenshots": [
+    {
+      "bytes": 45738,
+      "file": "Screenshot 2026-12-10 at 18.23.22.webp",
+      "raw_file_committed_to_git": false,
+      "sha256": "4982e7fbed5ed5fe701ea9d6eb1c4df5cb6fdc9bf52d2d34bdae2504f7e1ee06"
+    },
+    {
+      "bytes": 49806,
+      "file": "Screenshot 2026-12-10 at 18.23.34.webp",
+      "raw_file_committed_to_git": false,
+      "sha256": "ac4b182ced2755926269ff57f4ada3f6aa795f902f0322927ec4dc01d30cc34e"
+    }
+  ],
+  "limits": [
+    "The supplied report is not an independently signed execution attestation. Raw Mac TAP/build logs, index bytes and built artifacts were not attached; reconstructable source/tree/index/ref/handoff outputs were independently matched.",
+    "Vercel status is attributed to the user screenshot, separate from the report. No new hosted API/browser checks were performed in this acceptance record.",
+    "This confirms the installed baseline and correction requirement, not completion or production acceptance of the upcoming direct-entry patch."
+  ],
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "report": {
+    "base_commit": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+    "browser_check": "NOT_CHECKED",
+    "build_artifacts": 73,
+    "build_routes": 68,
+    "bytes": 1092710,
+    "file": "selqiro-avalehe-otsing-20261210-raport-20261210-160912Z-901c39d7c6c9.json",
+    "finished_at_utc": "2026-12-10T16:09:12.169+00:00",
+    "fresh_next_build": "passed",
+    "handoff": "passed",
+    "next_version": "16.4.6",
+    "push_verified": true,
+    "raw_file_committed_to_git": false,
+    "sha256": "67112c6baba9f58055c76ebcbf48af871c4d9e2cb1f7f75541070043c4c3da4e",
+    "stage": "complete",
+    "started_at_utc": "2026-12-10T16:08:05.676+00:00",
+    "tests_failed": 0,
+    "tests_passed": 13,
+    "vercel_check": "READY_NOT_CHECKED"
+  },
+  "status": "technical_installation_confirmed_product_direction_requires_correction",
+  "user_correction": {
+    "message": "Eelmises vestluses arutasime, et hetkel oleva avalehe jätaks üldse ära, alustaks kohe kuulutuste juurest, saadan elmisest vestlusest väljavõtte",
+    "misinterpretation": "The assistant implemented a separate search form landing page; technical deployment success does not make that product interpretation accepted.",
+    "prior_excerpt": {
+      "bytes": 12148,
+      "file": "Pasted text(8).txt",
+      "raw_file_committed_to_git": false,
+      "sha256": "467abb53fcce7eb4379596052d7b00e603680e5f542b67c5c64e9046bec3f139"
+    },
+    "required_entry": "General portal address and logo open actual listings immediately, including results before a keyword is entered. Services and jobs remain one choice away.",
+    "required_navigation": "One desktop domain navigation row. Mobile Home and Find combine into Find; real News follows with the next stage.",
+    "separate_landing_page_accepted": false
+  }
+}

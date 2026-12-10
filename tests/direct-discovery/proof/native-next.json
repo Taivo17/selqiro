@@ -1,0 +1,213 @@
+{
+  "format": "selqiro-direct-discovery-native-next-v1",
+  "started_at": "2026-12-10T16:35:27.423Z",
+  "boundary": "Actual Next 16 production server, root and /v2 redirects, built discovery routes, React hydration, Next Link, browser Back, header/mobile navigation and production CSS. Fresh anonymous browser context uses English by default. Every nonlocal browser HTTP request receives a local synthetic failure; same-origin API requests are blocked too. No result rows, Supabase database, place/provider service, hosted deployment or real account behavior is verified.",
+  "cases": [
+    {
+      "name": "Real HTTP root and /v2 entry redirects open canonical discovery; a single legacy tab is honored and every other query value/duplicate is preserved.",
+      "redirects": [
+        {
+          "source": "/",
+          "status": 307,
+          "destination": "/v2/products"
+        },
+        {
+          "source": "/v2",
+          "status": 307,
+          "destination": "/v2/products"
+        },
+        {
+          "source": "/?country=FI&q=%C3%95mblus+remont&category=tools",
+          "status": 307,
+          "destination": "/v2/products?country=FI&q=%C3%95mblus+remont&category=tools"
+        },
+        {
+          "source": "/v2?tab=services&country=FI&q=repair&category=tools",
+          "status": 307,
+          "destination": "/v2/services?country=FI&q=repair&category=tools"
+        },
+        {
+          "source": "/?tab=jobs&country=EE&q=driver",
+          "status": 307,
+          "destination": "/v2/jobs?country=EE&q=driver"
+        },
+        {
+          "source": "/v2?tab=products",
+          "status": 307,
+          "destination": "/v2/products"
+        },
+        {
+          "source": "/v2?tab=jobs&tab=services&q=one&q=two&center=98000000-0000-4000-8000-000000000001",
+          "status": 307,
+          "destination": "/v2/products?q=one&q=two&center=98000000-0000-4000-8000-000000000001"
+        },
+        {
+          "source": "/?country=EE&country=FI&center=98000000-0000-4000-8000-000000000001",
+          "status": 307,
+          "destination": "/v2/products?country=EE&country=FI&center=98000000-0000-4000-8000-000000000001"
+        },
+        {
+          "source": "/v2?center=98000000-0000-4000-8000-000000000001&q=kept",
+          "status": 307,
+          "destination": "/v2/products?center=98000000-0000-4000-8000-000000000001&q=kept"
+        }
+      ]
+    },
+    {
+      "name": "A fresh real Next root visit hydrates listings directly, starts its empty-keyword public read and has no separate home form; the controlled offline read is visible."
+    },
+    {
+      "name": "Actual Next domain links and the Selqiro logo retain country/query; the logo opens products and browser Back returns to jobs in the same document."
+    },
+    {
+      "name": "Hydrated canonical routes retain duplicate-country and missing-country center errors through real links and never issue a broader search read."
+    },
+    {
+      "name": "390px: real Next entry, three visible domain choices and four bottom actions work without overflow or a home route.",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "320px: real Next entry, three visible domain choices and four bottom actions work without overflow or a home route.",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "Source/build hashes are stable; all service requests were intercepted locally and no browser JavaScript error occurred."
+    }
+  ],
+  "failures": [],
+  "page_errors": [],
+  "blocked_external_http": [
+    {
+      "method": "POST",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/rpc/search_public_marketplace_location_v1",
+      "resource_type": "fetch",
+      "query": "",
+      "country": "EE",
+      "center": null
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "POST",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/rpc/get_job_categories_v1",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "POST",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/rpc/get_job_categories_v1",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    }
+  ],
+  "blocked_local_api": [],
+  "screenshots": [
+    {
+      "file": "native-direct-desktop.png",
+      "sha256": "7aa27ed919a7cd7f001c2deb1de25ed45d3b8df046ae3c08bb05f93e55ca24db"
+    },
+    {
+      "file": "native-direct-mobile-390.png",
+      "sha256": "822e5d77640e97193355e7dcece768ac892a9e4ce9717e29b737f7a762c0b266"
+    },
+    {
+      "file": "native-direct-mobile-320.png",
+      "sha256": "a5be3e7ad3beed59b41fd1e6556e1f9a23170ca51d7feee922e0b82b443197d2"
+    }
+  ],
+  "source_sha256": {
+    "tests/direct-discovery/native-next-smoke.mjs": "acc58341a56a646311163b1432e4383f32b06c3276d57c43e3d294c411454799",
+    "app/page.tsx": "55bbe4abcaa013915461ebe106ec7407c04b95f6c2d2abbc772aab6a2ec858b8",
+    "app/v2/page.tsx": "b036a3a7798c82c87709453704e092567e78f1f81d76fc061697dd1abcbf51fa",
+    "app/v2/layout.tsx": "4901667e6d7d137ba0774796bc34f10fae2504eb08c557396a4613f3c7926a9d",
+    "app/v2/services/page.tsx": "3b0ea3781c5c42b9d1459f93591b8b91d51385ef50c0cdd8da3a5ea372b2b8f2",
+    "app/v2/jobs/page.tsx": "6899e6cc8ecaafb5a766e30d1569ea699e3191abbc5924afffceaffd92c84a77",
+    "app/v2/products/page.tsx": "019a0d78ab5208dfa600298651a5426881849fe581671492f8501c05e22b9710",
+    "src/shared/discovery/discoveryEntry.ts": "45178e55656b8c6a5182322aa15fc8e290c837872229233585cb27fb5a8cdc24",
+    "components/v2/layout/V2Shell.tsx": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c",
+    "components/v2/layout/V2Header.tsx": "8cd6683b0896d501587d1ce221e2c8fe25f4f38a7e9f8eb78434db818ffebd76",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "c3a11b7378d11c2240db9d26257a4e4c5183742abfc851fd55ec75b45161f247",
+    "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx": "763b0cd5887c8b46d9a20aeeb3c9e3cc0facb4c2f5517030694c690677a827e3",
+    "src/features/public-listing-search/components/ListingSearchPage.tsx": "c86658042d9c82105d5aa7bb668e255518c6b7c6e7ec811e43b39e38260343f5",
+    "src/shared/discovery/LocationResults.tsx": "395a38131fe0327c93149b98bff777cf4aa72d18ef2246be12b62257d18b4bcc",
+    "src/shared/discovery/locationSearchClient.ts": "b6d9fbe1268c7ffc239cd1506aa021bdd41842aeb13824d0c163be97edbc9417",
+    "src/shared/discovery/useLocationResults.ts": "78aede07976f42531359ec4cea019f9a23d60650321def99887fb215dff8a465",
+    "src/shared/discovery/DiscoveryNavigationLink.tsx": "5849f041d853084b2339183a223fc2011357abf95850fb83d392e46748db3e44",
+    "src/shared/discovery/discoveryLocation.ts": "8763237400a57ec8d8cf7d317fafe08d87e80fe8477c2734b20136eb54bd17a7",
+    "src/shared/discovery/useDiscoveryUrl.ts": "7ee3049279f27f102b1a817a80cdce90e9e9365fc1d9d394680c491c69fd3cf0",
+    "src/shared/discovery/useDiscoveryCenter.ts": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599",
+    "src/shared/discovery/DiscoveryLocationPicker.tsx": "44fa175929e56ddf14c47fe531127df38dc1f6c352eb7b4b0a8866e313f4f7ee",
+    "src/shared/i18n/V2LanguageProvider.tsx": "8cacb09a8afcc3df96741c1d682d682056b3ebee9e09d43f63eecacb50d572fd",
+    "src/shared/config/v2Integration.ts": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8",
+    "app/globals.css": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651",
+    "package.json": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+    "package-lock.json": "881953199f41d902987b85866c1d12a67e856f582a7e826dbcbc305f99e6696d",
+    "next.config.ts": "849accee6b2040f79761d9cd280e39f04682e631550330698eb863cd28988972"
+  },
+  "build_sha256": {
+    ".next/BUILD_ID": "2bdf7c39eac7c788c9d37627060528f83aad49749fb6d1d3676721f77bb830b6",
+    ".next/server/app-paths-manifest.json": "fc2e84ec9d53a3595615eed6c26f1da1a5fc7faae0179de14092db0a15382eaa",
+    ".next/server/app/page.js": "01f18ee0a3bb1404d05a1445d61d05de32405968f657cf883a39a1d5318c3f3b",
+    ".next/server/app/v2/page.js": "ff3064dddab0ddba70bb6e743820e9ee49086f3b289fc8bccc3f6df69755f1f1",
+    ".next/server/app/v2/services/page.js": "3e19ce96fed869276c400b8ca3360e4a7137f6e72e640590d6db6275d53278d0",
+    ".next/server/app/v2/jobs/page.js": "59d2979ac2d31a540875457ea1dd3d14999978b7455089d084b4223a618c7a79",
+    ".next/server/app/v2/products/page.js": "24de336d52708bc773c31ec42ed5ca1ca5e0cc09deca1b2a9f321e103b785d7b",
+    ".next/static/chunks/1ogpo_m34xgpt.css": "92d68c356e8ab84231a351edd3f392e052a92db11f0bf01ff41cfa81a120b67f",
+    ".next/static/chunks/3v-nguli78e09.css": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+  },
+  "cleanup": {
+    "browser_closed": true,
+    "server_group_stopped": true,
+    "server_exit": {
+      "code": 143,
+      "signal": null
+    }
+  },
+  "source_hash_scope": "The named entry, discovery, shell, navigation, location and route inputs plus build configuration; not a claim to hash every dependency.",
+  "build_id": "mxlvyybQ91sv9WXSRsS8l",
+  "next_version": "16.4.6",
+  "origin": "http://127.0.0.1:37695",
+  "browser": "158.0.8127.0",
+  "source_and_build_unchanged": true,
+  "server_log_sha256": {
+    "stdout": "bed3fcc466b0a12e08e7c79bc6087b810e8fc474e62c6c48aa4ede52c45404e1",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "PASS",
+  "finished_at": "2026-12-10T16:35:34.186Z"
+}

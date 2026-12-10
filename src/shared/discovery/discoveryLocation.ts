@@ -52,17 +52,11 @@ export function discoveryTabUrl(tab: DiscoveryTab, params: URLSearchParams): str
   return `/v2/${tab}?${next.toString()}`;
 }
 
-export function discoveryHomeUrl(tab: DiscoveryTab, params: URLSearchParams): string {
-  const next = commonDiscoveryParams(params);
-  next.set("tab", tab);
-  return `/v2?${next.toString()}`;
-}
-
-/** Global navigation carries common search context between home and the three discovery pages. */
+/** Global navigation carries common search context to the three canonical discovery pages. */
 export function discoveryNavigationUrl(pathname: string | null, href: string, params: URLSearchParams): string {
   const pages = ["/v2", "/v2/products", "/v2/services", "/v2/jobs"];
   if (!pathname || !pages.includes(pathname) || !pages.includes(href)) return href;
-  if (href === "/v2") return discoveryHomeUrl(pathname === "/v2" ? readHomeDiscoveryTab(params) : pathname.slice(4) as DiscoveryTab, params);
+  if (href === "/v2") return discoveryTabUrl("products", params);
   return discoveryTabUrl(href.slice(4) as DiscoveryTab, params);
 }
 

@@ -9,9 +9,9 @@ import { shellUiMessages } from "@/lib/i18n/catalogs/shellUi";
 import V2AccountActions from "../../../src/features/v2-shell/components/V2AccountActions";
 import V2LanguageSelect from "@/src/shared/i18n/V2LanguageSelect";
 import DiscoveryNavigationLink from "@/src/shared/discovery/DiscoveryNavigationLink";
+import { usePathname } from "next/navigation";
 
 const desktopNavigationItems = (uiLanguage: Language) => { const t = (key: keyof typeof shellUiMessages.en, params?: TranslationParams) => getCatalogTranslation(uiLanguage, shellUiMessages, key, params); return [
-  { id: "home", label: t("home"), href: "/v2" },
   { id: "listings", label: t("listings"), href: "/v2/products" },
   { id: "services", label: t("services"), href: "/v2/services" },
   { id: "jobs", label: t("jobs"), href: "/v2/jobs" },
@@ -19,12 +19,13 @@ const desktopNavigationItems = (uiLanguage: Language) => { const t = (key: keyof
 
 export default function V2Header({ authReturnHref }: { authReturnHref?: string }) {
   const { language: uiLanguage, t } = useV2Translation(shellUiMessages);
+  const pathname = usePathname();
 
   return (
     <header data-v2-header className="sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur-xl">
       <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 py-3 sm:px-5 sm:py-4 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
         <DiscoveryNavigationLink
-          href="/v2"
+          href="/v2/products"
           className="shrink-0 text-2xl font-black tracking-tight"
         >
           Selqiro
@@ -36,7 +37,8 @@ export default function V2Header({ authReturnHref }: { authReturnHref?: string }
             <DiscoveryNavigationLink
               key={item.id}
               href={item.href}
-              className="whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100 hover:text-black"
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={`whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium transition hover:bg-neutral-100 hover:text-black ${pathname === item.href ? "bg-neutral-100 text-black" : "text-neutral-700"}`}
             >
               {item.label}
             </DiscoveryNavigationLink>

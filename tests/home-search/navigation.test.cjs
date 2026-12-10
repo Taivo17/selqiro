@@ -30,18 +30,19 @@ test('homepage handoff keeps the exact common search and omits domain filters an
   }
 });
 
-test('returning home remembers the source domain while repeated home navigation keeps its choice', () => {
+test('new home navigation opens listings with the common search instead of another landing page', () => {
   const params = new URLSearchParams({country: 'EE', center: CENTER, q: 'Parandus', tab: 'products', category: 'tools'});
   for (const tab of domains) {
     const home = new URL(locations.discoveryNavigationUrl('/v2/' + tab, '/v2', params), origin);
-    assert.equal(home.pathname, '/v2');
-    assert.deepEqual([...home.searchParams], [['country', 'EE'], ['center', CENTER], ['q', 'Parandus'], ['tab', tab]]);
+    assert.equal(home.pathname, '/v2/products');
+    assert.deepEqual([...home.searchParams], [['country', 'EE'], ['center', CENTER], ['q', 'Parandus']]);
     const homeAgain = new URL(locations.discoveryNavigationUrl('/v2', '/v2', home.searchParams), origin);
-    assert.equal(locations.readHomeDiscoveryTab(homeAgain.searchParams), tab);
+    assert.equal(homeAgain.pathname, '/v2/products');
     assert.equal(homeAgain.search, home.search);
   }
   const empty = new URL(locations.discoveryNavigationUrl('/v2', '/v2', new URLSearchParams()), origin);
-  assert.deepEqual([...empty.searchParams], [['country', 'EE'], ['tab', 'products']]);
+  assert.equal(empty.pathname, '/v2/products');
+  assert.deepEqual([...empty.searchParams], [['country', 'EE']]);
 });
 
 test('malformed common locations and duplicate keywords remain malformed across home and domain links', () => {
@@ -117,7 +118,7 @@ test('homepage URL edits and country clearing stay on home, and browser Back res
   assert.ok(written.every(href => new URL(href, origin).pathname === '/v2'));
 });
 
-test('home navigation stays a native link with common context and preserved accessible props', t => {
+test('legacy home navigation stays a native listings link with common context and accessible props', t => {
   let pathname = '/v2/services';
   const search = new URLSearchParams({country: 'FI', center: CENTER, q: 'korjaus', category: 'repair'});
   const Link = () => null;
@@ -132,7 +133,8 @@ test('home navigation stays a native link with common context and preserved acce
   h.mount(() => boundary.props.children.type(boundary.props.children.props));
   const home = new URL(h.current.props.href, origin);
   assert.equal(h.current.type, Link);
-  assert.equal(home.searchParams.get('tab'), 'services');
+  assert.equal(home.pathname, '/v2/products');
+  assert.equal(home.searchParams.has('tab'), false);
   assert.equal(home.searchParams.get('center'), CENTER);
   assert.equal(home.searchParams.has('category'), false);
   for (const key of ['children', 'aria-label', 'target', 'className']) assert.equal(h.current.props[key], props[key]);

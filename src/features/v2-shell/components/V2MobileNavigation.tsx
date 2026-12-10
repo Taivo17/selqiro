@@ -13,7 +13,6 @@ import { serviceEditorMessages } from "../../service-editor/model/serviceEditorM
 import DiscoveryNavigationLink from "../../../shared/discovery/DiscoveryNavigationLink";
 
 export type V2MobileNavigationItemId =
-  | "home"
   | "find"
   | "sell"
   | "messages"
@@ -28,11 +27,6 @@ type V2MobileNavigationItem = {
 };
 
 const navigationItems = (uiLanguage: Language): V2MobileNavigationItem[] => { const t = (key: keyof typeof shellUiMessages.en, params?: TranslationParams) => getCatalogTranslation(uiLanguage, shellUiMessages, key, params); return [
-  {
-    id: "home",
-    label: t("home"),
-    href: "/v2",
-  },
   {
     id: "find",
     label: t("find"),
@@ -87,10 +81,6 @@ function navigationItemIsActive(
   itemId: V2MobileNavigationItemId,
   pathname: string
 ): boolean {
-  if (itemId === "home") {
-    return pathname === "/v2";
-  }
-
   if (itemId === "find") {
     return (
       pathname.startsWith("/v2/products") ||
@@ -129,16 +119,6 @@ function NavigationIcon({
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
-
-  if (itemId === "home") {
-    return (
-      <svg {...commonProps}>
-        <path d="M3.5 10.8 12 3.8l8.5 7" />
-        <path d="M5.5 9.8v10h13v-10" />
-        <path d="M9.5 19.8v-6h5v6" />
-      </svg>
-    );
-  }
 
   if (itemId === "find") {
     return (
@@ -267,7 +247,7 @@ export default function V2MobileNavigation({
           "max(env(safe-area-inset-bottom), 8px)",
       }}
     >
-      <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-0.5 px-2 pt-2">
+      <div className="mx-auto grid max-w-lg grid-cols-4 items-end gap-0.5 px-2 pt-2">
         {items.map((item) => {
           if (item.emphasized) {
             return (

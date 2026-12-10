@@ -1,45 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — telefoni asukohaotsing vastu võetud; otsingukeskne avaleht kontrollitud ja paigaldamiseks valmis
+Seisukirje: 10.12.2026 Europe/Tallinn — eraldi avalehe tõlgendus parandatakse: portaal avaneb kohe kuulutustes
 
 ## Praegune checkpoint
 
-Telefonis asukohaotsing ja profiili asukoha säilimine on kasutaja poolt vastu võetud. Järgmine lubatud töö — otsingukeskne avaleht — on valmis ja kohalikult kontrollitud. Kuulutused/Teenused/Töö, märksõna, riik ja kinnitatud koht avavad olemasolevad tulemuste vaated. Uue avalehe Maci paigaldus ja Ready / Production vastuvõtt on veel ootel.
+8d4e143 paigaldus ja Ready / Production on tehniliselt kinnitatud. Kasutaja varasem väljavõte kinnitab kohe kuulutustesse avanemist; eraldi otsinguavalehe tõlgendus on parandatud. 44 sihitud kontrolli, lint, värske ehitus ning 9 komponendi- ja 7 päris Nexti brauserikatset läbisid. Uue paranduse Maci väljalase ja kasutaja vastuvõtt on ootel. Automaatne kinnituskontroll peatas GitHubi üleslaadimise; selle konkreetse paranduse välisesse hoidlasse avaldamise luba on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Avalehe leping:** Avaleht kasutab olemasolevaid useDiscoveryUrl, useDiscoveryCenter ja DiscoveryLocationPicker mooduleid. Otsing viib samadesse piiratud lehekülgedega tulemusevaadetesse. URL säilitab märksõna, riigi, kinnitatud keskpunkti ja avalehel otsinguliigi.
-- **Kinnitatud rakendus:** main 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3, tree 652c3142b2c0d9205f11ec48d8b94c654245f522. Värske origin/main kontroll 10.12.2026 on sama. Avaldamisaja ja fotode vastuvõtt säilib.
-- **Piir:** Uut andmebaasi, SQL-i, salvestusõigust, profiilikirjutust, tulemuste lugejat ega makse-/AI-/uudiste funktsiooni ei lisata. Näidiskuulutused eemaldatakse avalehelt ning seni avalehele viinud Uudiste näidislink peidetakse päris uudiste etapini.
-- **Tööharu:** work/otsingukeskne-avaleht-20261210, algus cb31e6c9981606dbae2f5e4f14010a8db79b80b8 dokumentide vastuvõtust. Maci paigalduse alus jääb main 5bfe267; kuue vastuvõtudokumendi muudatused tulevad kaasa.
+- **Paigaldatud lähtekoht:** main 8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1, tree 0970d583589ec125607333dcd574045b63f2c58a. Täpne uus alus on raporti ja origin/main lugemisega kinnitatud.
+- **Piir:** Sama tulemuste lugeja ja asukohaotsing; uusi SQL-i, Storage’i, profiilikirjutuse, sõltuvuste, maksete, AI või uudiste muudatusi ei lisata. Vana avalehe moodulid jäävad kasutamata ja nende tõendid ajalooks.
+- **Sissepääsu leping:** Üldaadress ja /v2 suunavad /v2/products lehele. Üks varasem tab=services/jobs säilitab otselingi sihi. Kõik muud päringu väärtused ja kordused säilivad sihtlehe kontrollideni; logo/Leia viivad kuulutustesse.
+- **Tööharu:** work/otse-kuulutustesse-20261210, algus paigaldatud main 8d4e143 pealt. Varasem home-search ettevalmistuse tõend säilib oma algses ulatuses.
+- **Väljalaske luba:** Selle paranduse GitHubi create_tree lükkas automaatne kinnituskontroll tagasi välise lähtekoodi/metaandmete avaldamise loa puudumise tõttu. Ebaõnnestunud toimingut ei korratud; uut GitHubi puud, haru ega PR-i pole loodud. Kohalik ülevaadatav paranduspakk valmib enne loa küsimist.
 
 ## Tegelik kohalik katse
 
-- 40/40 Node-kontrolli: avalehe navigeerimine 7, saatmise/IME/asukoha tõkked 6 ja senised otsingu frontend/hook kontrollid 27. Muudetud rakenduse lint läbis.
-- Värske Next.js 16.4.6 build koos TypeScriptiga ja 68 teega läbis. Build ID ZBJyUuhtpnBlyEqQ9QX-U. Sünteetiline ehituse seade ei kasuta Productioni võtmeid.
-- Tegelike komponentide ja ehitatud CSS-iga brauserikatse 13/13, sh 320/390 px, klaviatuur, uuesti proovimine ja hilise vastuse tühistamine. Eraldi päris Nexti tootmisserveri navigeerimiskatse 6/6. Need on kohalikud kontrollid, mitte kasutaja telefoni või päris tulemuste uus vastuvõtt.
-- Täpne sisendite/räsitud tõendite koond on tests/home-search/proof/verification.json. Üleandmise kontroll on nõutud enne väljastamist ja Maci commit/push’i.
+- 44/44 Node-kontrolli: otsene sissepääs 10, ühine navigeerimine 7 ja senise asukohaotsingu frontend/hook kontrollid 27; null ebaõnnestumist või vahelejätmist. Seitsme muudetud rakenduse faili lint läbis.
+- Värske Next.js 16.4.6 build koos TypeScriptiga ja 68 teega läbis. Build ID mxlvyybQ91sv9WXSRsS8l; Productioni võtmeid ei kasutatud.
+- 9/9 tegelike komponentide brauserikatset ja 7/7 päris Nexti brauserikatset läbisid; viimane sisaldab 9 HTTP-ümbersuunamist. 390/320 px vaated mahuvad laiusesse, koodi/ehituse räsid ei muutunud ning brauserivigu polnud.
+- Tõend: tests/direct-discovery/proof/verification.json. Vastused on kohalikud sünteetilised andmed või tõrked; Productioni andmeid, kontosid ega päris telefoni ei kinnitata. Mobiili tulemused laaditakse automaatselt, kuid asukohaväljad võivad need esimesest ekraanist allapoole viia.
 
 ## Production / kasutajaliides
 
-- Kinnitatud Productioni lähtekoht on 5bfe267. Kahe fotoga mustandist avaldamine arvutis ja telefonis ning esimese tegeliku avaldamisaja järjestus on kasutaja poolt vastu võetud; neid katseid ei korrata.
-- Kasutaja 10.12.2026: telefonis asukoha järgi otsing toimib; otsingukoha vahetamine ei vahetanud profiilis asukohta. See sulgeb nende kahe kasutustee senise lahtise kontrolli, mitte kõik koormuse, riigipiiri või kontode juhtumid.
-- Uue avalehe Maci paigaldus, Verceli Ready / Production ning kasutaja päris avalehe katse ei ole veel kinnitatud.
+- 8d4e143 tehniline paigaldus: kasutaja raporti täpne paketi-, puu- ja push-seos on kontrollitud; Verceli kuvatõmmis näitab sama commit’i Ready / Production. See ei ole eraldi avalehe tootetõlgenduse vastuvõtt.
+- Kahe fotoga mustandist avaldamine arvutis ja telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on varasemalt kasutaja kinnitatud. Neid katseid ei korrata.
+- Praeguse otsese sissepääsu paranduse Maci paigaldus, Ready / Production ja kasutaja päris kasutustee on veel ootel.
 
 ## Üks järgmine töö
 
-Väljasta kontrollitud ainult koodi pakett selqiro-avalehe-otsing-20261210.zip. Kasutaja käivitab HOSTED_PORTAL.md ühe käsu main 5bfe267 pealt; paigaldaja nõuab täpset alust, 13 sihitud testi, üleandmist ja värsket build’i enne commit/push’i. Seejärel kontrolli sama jooksu raportit, uue commit’i Ready / Production ja avalehe päris otsingut. Pärast vastuvõttu jätka PRODUCT_WORK_QUEUE.md järgmist etappi. Vanade asukoha või fotode paigaldajaid ei käivitata.
+Valmis paranduspakett selqiro-otse-kuulutustesse-20261210.zip esitatakse kasutajale ülevaatamiseks. Automaatne kinnituskontroll keeldus GitHubi create_tree toimingust: lähtekoodi, testide ja tehniliste tõendite saatmiseks Taivo17/selqiro hoidlasse on nõutud selle paranduse selge luba. Kuni luba on ootel, ära avalda teise kanali kaudu ega käivita --publish. Pärast luba jätka sama valmis paketiga main 8d4e143 pealt; 44 testi, üleandmine ja värske ehitus peavad läbima enne commit/push’i. Seejärel kontrolli raportit, Ready / Production ja otsest algvaadet; järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja Uudised.
 
-**Peatumisel:** Säilita vastu võetud main 5bfe267 ja ajaloolised tõendid. Uus avalehe paigaldaja muudab ainult täpselt seotud lähtefaile; SQL-i, võtmeid, Storage’i ega profiile ei kirjuta. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ning peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata.
+**Peatumisel:** Säilita main 8d4e143 tehnilise paigalduse ja varasemate vastuvõttude tõendid. Uus paigaldaja muudab ainult seotud lähtefaile; SQL-i, võtmeid, Storage’i ega profiile ei kirjuta. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ja peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/PRODUCT_WORK_QUEUE.md — taastatud ja kasutaja kinnitatud tööjärjekord; aktiivne avalehe etapp.
-- docs/architecture/home-search-20261210.md — avalehe ulatus, ühine otsing, tagasiliikumine ja kontrollide piir.
-- docs/continuity/home-search-prepared-20261210.json ja tests/home-search/proof/verification.json — uue avalehe kontrollitud ulatus ja tõendite piir.
-- docs/continuity/HOSTED_PORTAL.md — käesoleva avalehe väljalaske seis ja paigaldus.
-- docs/continuity/discovery-phone-accepted-20261210.json ja publication-order-accepted-20261210.json — kasutaja vastuvõtud, mida ei korrata.
+- docs/continuity/PRODUCT_WORK_QUEUE.md — taastatud järjekord; etapp 2 tähendab kohe kuulutusi.
+- docs/architecture/direct-discovery-entry-20261210.md — sisenemine, menüüd, otselinkide ja vigaste päringute säilimine.
+- docs/continuity/direct-discovery-prepared-20261210.json ja tests/direct-discovery/proof/verification.json — uus kohalik tõend; Maci/Productioni vastuvõtt on ootel.
+- docs/continuity/home-search-installation-20261210.json — eelmise paigalduse tehniline tõend ning kasutaja parandatud tootetõlgendus.
+- docs/continuity/HOSTED_PORTAL.md — käesoleva paranduse üks paigalduskäsk ja väljalaske piir.
+- docs/continuity/discovery-phone-accepted-20261210.json ja publication-order-accepted-20261210.json — varasemad vastuvõtud säilivad.
 
 ## Säilivad piirid
 
@@ -66,16 +68,16 @@ Väljasta kontrollitud ainult koodi pakett selqiro-avalehe-otsing-20261210.zip. 
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
 - Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Tootenäidiste ümberkorraldus, Uudised, reklaamid, tasuline esiletõstmine, konto sulgemine ja maksed on edasine töö; enne lõpetatakse töökindlus ja asukohaotsing.
-- Kasutaja nõustus otsingukeskse avalehega ning valikutega Kuulutused/Teenused/Töö. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb ka üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi, ühe korra koos eristuva tausta/märgisega. Salvestatud otsing on hilisem töö.
+- Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Praegu tehakse kasutaja lubatud otsingukeskset avalehte. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
+- Praegu parandatakse sisenemine vastavalt kasutaja saadetud varasemale kokkuleppele: kohe kuulutused, arvutis üks rubriikide menüü ja telefonis ühendatud Leia. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
 
 ## Keskkond
 
-- Kasutaja Mac /Users/taivo/selqiro; kinnitatud main 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3. Teenuse autentimine ja sätted jäävad olemasolevaks.
-- Olemasolev Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post on hilisem avamiseelne töö.
-- Avalehe kandidaat on isoleeritud tööharus. Sünteetiline ehituse ja brauseri seadistus ei kasuta tegelikke kontosid ega muuda teenust.
+- Kasutaja Mac /Users/taivo/selqiro; tehniliselt kinnitatud main 8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1. Teenuse autentimine ja sätted jäävad olemasolevaks.
+- Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post on hilisem avamiseelne töö.
+- Parandus on isoleeritud tööharus work/otse-kuulutustesse-20261210. Kohalik ehitus kasutab sünteetilisi teenuseseadeid.
 
 ## Ajalugu (mitte praegused käsud)
 

@@ -1,0 +1,44 @@
+{
+  "format": "selqiro-direct-discovery-entry-review-v1",
+  "result": "no_release_blockers",
+  "reviewed_head": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "source_root": "/workspace/scratch/a15324899dfa/selqiro-direct-discovery",
+  "source_sha256": {
+    "app/page.tsx": "55bbe4abcaa013915461ebe106ec7407c04b95f6c2d2abbc772aab6a2ec858b8",
+    "app/v2/page.tsx": "b036a3a7798c82c87709453704e092567e78f1f81d76fc061697dd1abcbf51fa",
+    "components/v2/layout/V2Header.tsx": "8cd6683b0896d501587d1ce221e2c8fe25f4f38a7e9f8eb78434db818ffebd76",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "c3a11b7378d11c2240db9d26257a4e4c5183742abfc851fd55ec75b45161f247",
+    "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx": "763b0cd5887c8b46d9a20aeeb3c9e3cc0facb4c2f5517030694c690677a827e3",
+    "src/shared/discovery/discoveryLocation.ts": "8763237400a57ec8d8cf7d317fafe08d87e80fe8477c2734b20136eb54bd17a7",
+    "src/shared/discovery/discoveryEntry.ts": "45178e55656b8c6a5182322aa15fc8e290c837872229233585cb27fb5a8cdc24",
+    "tests/direct-discovery/entry.test.cjs": "728625f74841c42f6c2c42a130b29792700ece01c9f604f562924996b1a4fbd9"
+  },
+  "owned_change": "tests/direct-discovery/entry.test.cjs only; 10 new tests; no application edits or commits",
+  "test_command": "node --test tests/direct-discovery/entry.test.cjs tests/home-search/navigation.test.cjs tests/discovery-location-v1/frontend.test.cjs tests/discovery-location-v1/frontend-hooks.test.cjs",
+  "tests": {
+    "entry": 10,
+    "existing_home_navigation": 7,
+    "existing_discovery_frontend": 17,
+    "existing_discovery_hooks": 10,
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "checks": [
+    "Both server entry pages await promised searchParams and emit actual Next temporary replace redirects, without rendering the removed landing page.",
+    "Bare aliases default to products; single valid legacy tab selects its canonical domain; invalid/duplicate tab defaults to products.",
+    "Entry aliases remove only tab. All other supplied values, duplicates, explicit filters and unsupported paging survive for existing validators.",
+    "Malformed center/country and legacy/raw-coordinate context stays invalid. Missing country is not filled when a center is supplied.",
+    "Destination paths are restricted to the three fixed canonical discovery routes; external-looking query values remain encoded query data.",
+    "Header logo opens products; desktop domain navigation has an active indication; mobile switcher and desktop header use matching md breakpoints.",
+    "Mobile Home is removed while Find, domain-specific Add, Messages and My area remain. Unrelated paths are not rewritten by the discovery helper.",
+    "Account/auth/logout implementations are unchanged. Existing /v2 fallback now resolves to canonical listings; no new account/profile mutation is introduced.",
+    "Result routes/readers, location selection and resolution, paginated results and detail-return restoration remain unchanged."
+  ],
+  "boundaries": [
+    "No build or lint was run here; root owns those gates.",
+    "Pure/controlled-hook tests do not establish browser history, visible layout, live offer data or hosted deployment acceptance.",
+    "The old homepage browser fixture is historical after the route correction; the new direct-discovery browser checks must supply current runtime evidence.",
+    "Existing jobs logout fallback behavior was not broadened: publicV2Href still excludes jobs and therefore uses the established /v2 fallback."
+  ]
+}

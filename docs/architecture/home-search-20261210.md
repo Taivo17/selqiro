@@ -1,5 +1,11 @@
 # Otsingukeskne avaleht
 
+> Ajalooline `8d4e143` teostus. Kasutaja täpsustas 10.12.2026 varasema
+> kokkuleppe: eraldi avaleht jääb ära ning üldaadress avab kohe kuulutused.
+> Praegune leping on `direct-discovery-entry-20261210.md`. Allolev kirjeldus
+> ja varasemad tõendid säilivad selle paigaldatud, kuid tootetõlgenduselt
+> parandatava vaheversiooni ajaloona.
+
 ## Eesmärk ja alus
 
 10.12.2026 kinnitas kasutaja telefonis asukohaotsingu ja profiili asukoha
