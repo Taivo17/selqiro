@@ -1,0 +1,141 @@
+{
+  "format": "selqiro-home-search-native-next-v1",
+  "started_at": "2026-12-10T15:46:14.992Z",
+  "boundary": "Actual Next 16 production server, built routes, React hydration, router.push, Next Link, browser Back, shared header/mobile navigation and production CSS. Fresh anonymous browser context uses English by default. Every nonlocal browser HTTP request receives a local synthetic failure; same-origin API requests are blocked too. No result rows, Supabase database, place/provider service, hosted deployment or real account behavior is verified.",
+  "cases": [
+    {
+      "name": "Fresh signed-out native homepage hydrates in English with services, repair and Finland selected",
+      "url": "/v2?country=FI&q=repair&tab=services"
+    },
+    {
+      "name": "Real router.push opens services with the common search; browser Back restores homepage radio and keyword",
+      "destination": "/v2/services?country=FI&q=repair",
+      "returned": "/v2?country=FI&q=repair&tab=services"
+    },
+    {
+      "name": "Actual header Jobs then Home links restore the jobs choice with the same query and country",
+      "url": "/v2?country=FI&q=repair&tab=jobs"
+    },
+    {
+      "name": "Actual header logo returns from services to the service choice and preserves common search",
+      "url": "/v2?country=FI&q=repair&tab=services"
+    },
+    {
+      "name": "Mobile Find uses the live edited Unicode query and country; Back restores homepage controls without overflow",
+      "destination": "/v2/products?country=LV&q=T%C3%BCri+remont+%2B+transport",
+      "returned": "/v2?q=T%C3%BCri+remont+%2B+transport&tab=services&country=LV",
+      "home_geometry": {
+        "viewport": 390,
+        "document": 390
+      },
+      "result_geometry": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    {
+      "name": "No JavaScript page errors, no place/API requests, and every external read was blocked locally"
+    }
+  ],
+  "failures": [],
+  "page_errors": [],
+  "blocked_external_http": [
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "POST",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/rpc/get_job_categories_v1",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    },
+    {
+      "method": "GET",
+      "origin": "https://selqiro-build.invalid",
+      "path": "/rest/v1/service_categories",
+      "resource_type": "fetch"
+    }
+  ],
+  "blocked_local_api": [],
+  "screenshots": [
+    {
+      "file": "native-home-desktop.png",
+      "sha256": "d0d54359a3bfd1e4230eda911580476c876b22d9f8b2c010e9f5d7fa134e3add"
+    },
+    {
+      "file": "native-home-mobile.png",
+      "sha256": "5f26d6aa4cb7492e2b427361160c49f67b8ef9d574201bb6e28381997c132abf"
+    }
+  ],
+  "source_sha256": {
+    "tests/home-search/native-next-smoke.mjs": "68eedda2a1c646c30ce580753d4000eede02787ded2789da2e1e9feb9974d437",
+    "app/v2/page.tsx": "8094b4b4d543da1c580c9bf5ef1c66ce31862a56d9b6ff07d358feb77b3a1647",
+    "app/v2/layout.tsx": "4901667e6d7d137ba0774796bc34f10fae2504eb08c557396a4613f3c7926a9d",
+    "app/v2/services/page.tsx": "3b0ea3781c5c42b9d1459f93591b8b91d51385ef50c0cdd8da3a5ea372b2b8f2",
+    "app/v2/jobs/page.tsx": "6899e6cc8ecaafb5a766e30d1569ea699e3191abbc5924afffceaffd92c84a77",
+    "app/v2/products/page.tsx": "019a0d78ab5208dfa600298651a5426881849fe581671492f8501c05e22b9710",
+    "components/v2/home/V2HomePage.tsx": "80f5d8bed94ac56aa6528675a1d0f31a1881bc2c8a446b0fd34997f95ed36302",
+    "components/v2/layout/V2Shell.tsx": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c",
+    "components/v2/layout/V2Header.tsx": "805923bef7c3fba1d154c6cf3c7d6a759601744240c18e65df77a00a289a83e7",
+    "src/features/home-search/components/HomeSearch.tsx": "5ba629cfd7d10fb3d1a2be01ad57328b2f4bbd9aba161e83e6ac8b1cf9c2b8dc",
+    "src/features/home-search/model/useHomeSearch.ts": "49d9af01ddf4f1b1f23549e2135e00d8e734f9b9e254b30d6b15dbb72d4befa6",
+    "src/features/home-search/model/homeSearchMessages.ts": "ae0dfda9fd43c19c9c0dfb9a9f5274d0ecb6d67713219bfca5d29989f7f1786e",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "5e7cd137d3bb1d7b0dd8fb1c351a3e7f7e5aa30919a5d20f5b8bcf0a87fb1b84",
+    "src/shared/discovery/DiscoveryNavigationLink.tsx": "5849f041d853084b2339183a223fc2011357abf95850fb83d392e46748db3e44",
+    "src/shared/discovery/discoveryLocation.ts": "3f116c6051ee830385a27407551b21bfe2c15fc03222e48bb76ac63a78439a7d",
+    "src/shared/discovery/useDiscoveryUrl.ts": "7ee3049279f27f102b1a817a80cdce90e9e9365fc1d9d394680c491c69fd3cf0",
+    "src/shared/discovery/useDiscoveryCenter.ts": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599",
+    "src/shared/discovery/DiscoveryLocationPicker.tsx": "44fa175929e56ddf14c47fe531127df38dc1f6c352eb7b4b0a8866e313f4f7ee",
+    "src/shared/i18n/V2LanguageProvider.tsx": "8cacb09a8afcc3df96741c1d682d682056b3ebee9e09d43f63eecacb50d572fd",
+    "src/shared/config/v2Integration.ts": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8",
+    "app/globals.css": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651",
+    "package.json": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+    "package-lock.json": "881953199f41d902987b85866c1d12a67e856f582a7e826dbcbc305f99e6696d",
+    "next.config.ts": "849accee6b2040f79761d9cd280e39f04682e631550330698eb863cd28988972"
+  },
+  "build_sha256": {
+    ".next/BUILD_ID": "166c3e3cda8237a77e70be86ea355a9eeb125a9874f08f0ee509caa9a3f1f311",
+    ".next/server/app-paths-manifest.json": "fc2e84ec9d53a3595615eed6c26f1da1a5fc7faae0179de14092db0a15382eaa",
+    ".next/server/app/v2/page.js": "7d621d38bcee9a016574f09b5d3e06b006e4159abd7928c542416ea21d9ad2e7",
+    ".next/server/app/v2/services/page.js": "3e19ce96fed869276c400b8ca3360e4a7137f6e72e640590d6db6275d53278d0",
+    ".next/server/app/v2/jobs/page.js": "59d2979ac2d31a540875457ea1dd3d14999978b7455089d084b4223a618c7a79",
+    ".next/server/app/v2/products/page.js": "24de336d52708bc773c31ec42ed5ca1ca5e0cc09deca1b2a9f321e103b785d7b",
+    ".next/static/chunks/0anvfwfaod2wp.css": "ceda4254cee2b7f5b8a5ebd3e7462e4c71b8de1759e292e9116f40acc4f00ef4",
+    ".next/static/chunks/3v-nguli78e09.css": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+  },
+  "cleanup": {
+    "browser_closed": true,
+    "server_group_stopped": true,
+    "server_exit": {
+      "code": 143,
+      "signal": null
+    }
+  },
+  "source_hash_scope": "The named homepage, shell, navigation, URL, location and route inputs plus build configuration; not a claim to hash every dependency.",
+  "build_id": "ZBJyUuhtpnBlyEqQ9QX-U",
+  "next_version": "16.4.6",
+  "origin": "http://127.0.0.1:44555",
+  "browser": "158.0.8127.0",
+  "source_and_build_unchanged": true,
+  "server_log_sha256": {
+    "stdout": "c349788846fe1e119b3dbb2ba7dde3de6b5edfc30a365c3a1eacb3f28babe0c9",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "PASS",
+  "finished_at": "2026-12-10T15:46:20.268Z"
+}

@@ -1,11 +1,11 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { readDiscoveryLocation, writeDiscoveryLocation, type DiscoveryLocation } from "./discoveryLocation";
+import { readDiscoveryLocation, writeDiscoveryLocation, type DiscoveryLocation, type DiscoveryTab } from "./discoveryLocation";
 
 /** URL changes retire the old search synchronously, including browser Back. */
-export function useDiscoveryUrl(tab: "products" | "services" | "jobs") {
-  const routerSearch = useSearchParams().toString(), path = `/v2/${tab}`;
+export function useDiscoveryUrl(tab: DiscoveryTab | "home") {
+  const routerSearch = useSearchParams().toString(), path = tab === "home" ? "/v2" : `/v2/${tab}`;
   const [serialized, setSerialized] = useState(routerSearch), current = useRef(routerSearch);
   const commit = useCallback((value: string) => {current.current = value; setSerialized(value);}, []);
   useEffect(() => {

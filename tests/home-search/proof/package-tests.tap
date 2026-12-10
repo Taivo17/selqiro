@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: homepage choice accepts one supported tab and defaults other values to listings
+ok 1 - homepage choice accepts one supported tab and defaults other values to listings
+  ---
+  duration_ms: 1.506972
+  type: 'test'
+  ...
+# Subtest: homepage handoff keeps the exact common search and omits domain filters and paging
+ok 2 - homepage handoff keeps the exact common search and omits domain filters and paging
+  ---
+  duration_ms: 1.661725
+  type: 'test'
+  ...
+# Subtest: returning home remembers the source domain while repeated home navigation keeps its choice
+ok 3 - returning home remembers the source domain while repeated home navigation keeps its choice
+  ---
+  duration_ms: 0.613221
+  type: 'test'
+  ...
+# Subtest: malformed common locations and duplicate keywords remain malformed across home and domain links
+ok 4 - malformed common locations and duplicate keywords remain malformed across home and domain links
+  ---
+  duration_ms: 1.795366
+  type: 'test'
+  ...
+# Subtest: only exact home and discovery routes transfer search context
+ok 5 - only exact home and discovery routes transfer search context
+  ---
+  duration_ms: 0.179079
+  type: 'test'
+  ...
+# Subtest: homepage URL edits and country clearing stay on home, and browser Back restores the actual context
+ok 6 - homepage URL edits and country clearing stay on home, and browser Back restores the actual context
+  ---
+  duration_ms: 109.959891
+  type: 'test'
+  ...
+# Subtest: home navigation stays a native link with common context and preserved accessible props
+ok 7 - home navigation stays a native link with common context and preserved accessible props
+  ---
+  duration_ms: 85.110918
+  type: 'test'
+  ...
+# Subtest: empty keyword searches all three real domains within the chosen country without profile RPCs
+ok 8 - empty keyword searches all three real domains within the chosen country without profile RPCs
+  ---
+  duration_ms: 189.078756
+  type: 'test'
+  ...
+# Subtest: center resolution, place editing and navigation pending each block submit until their gate clears
+ok 9 - center resolution, place editing and navigation pending each block submit until their gate clears
+  ---
+  duration_ms: 128.253221
+  type: 'test'
+  ...
+# Subtest: a missing center blocks navigation until a deliberate whole-country choice repairs the location
+ok 10 - a missing center blocks navigation until a deliberate whole-country choice repairs the location
+  ---
+  duration_ms: 66.271184
+  type: 'test'
+  ...
+# Subtest: malformed or legacy location context cannot submit or become valid through keyword and domain edits
+ok 11 - malformed or legacy location context cannot submit or become valid through keyword and domain edits
+  ---
+  duration_ms: 262.738379
+  type: 'test'
+  ...
+# Subtest: duplicate, oversized and control-character keywords block submit until explicit keyword repair
+ok 12 - duplicate, oversized and control-character keywords block submit until explicit keyword repair
+  ---
+  duration_ms: 127.308117
+  type: 'test'
+  ...
+# Subtest: keyword composition blocks Enter and submit; ordinary Enter then navigates exactly once
+ok 13 - keyword composition blocks Enter and submit; ordinary Enter then navigates exactly once
+  ---
+  duration_ms: 36.395861
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1173.328301

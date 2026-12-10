@@ -1,62 +1,72 @@
-# Selqiro — avaliku järjestuse paranduse paigaldus
+# Selqiro — otsingukeskse avalehe väljalase
 
-10.12.2026. Viimane kinnitatud Maci ja Productioni rakendus on **main 87615f7**.
-Fotovaliku parandus ning olemasoleva hobusemustandi kahe fotoga avaldamine
-arvutis ja telefonis on vastu võetud. Uus töö parandab avaliku „Uuemad enne”
-järjestuse esimese tegeliku avaldamisaja järgi.
+10.12.2026. **Uus avaleht on kohalikult kontrollitud ja paigaldamiseks valmis.**
+Kinnitatud Productioni lähtekoht on endiselt main
+`5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3`. Uue avalehe Maci paigaldus ja
+Verceli Ready / Production ei ole veel selle dokumendi alusel kinnitatud.
 
-## Üks uus käsk
+## Mis muutub
 
-Paki `selqiro-avaldamisaja-jarjestus-20261210.zip` Downloads kaustas lahti.
-Käivita Terminalis:
+Avaleht avab päris otsingu valikutega **Kuulutused / Teenused / Töö**.
+Märksõna võib jääda tühjaks. Kasutaja valib riigi ning soovi korral kinnitatud
+linna/piirkonna. Otsing viib olemasolevasse tulemuste vaatesse, kus jäävad alles
+valdkonna filtrid ja leheküljed. Päise/logo/mobiilimenüü lingid ja brauseri
+Tagasi säilitavad ühise otsingu konteksti.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-avaldamisaja-jarjestus-20261210/uuenda.py" --publish
+Näidiskuulutused, kujuteldavad hinnad/kaugused ja tegevuseta nupud eemaldatakse.
+Lisamise ja Minu ala lingid viivad olemasolevatesse vaadetesse. Uudiste varasem
+näidislink naaseb päris uudiste etapis. Asukohavalija „Proovi uuesti” jääb nüüd
+kasutatavaks nii Tabiga liikudes kui ka hiirega vajutades.
+
+## Üks paigalduskäsk
+
+Paki **selqiro-avalehe-otsing-20261210.zip** Downloads-kaustas lahti. Käivita:
+
+```sh
+python3 -I -B "$HOME/Downloads/selqiro-avalehe-otsing-20261210/uuenda.py" --publish
 ```
 
-Pakett kontrollib täpset kinnitatud `main 87615f7` lähtepuud, paigaldab
-ettevalmistatud failid, teeb 9 SQL-vastuse ja lähtefailide lepingu ning 3 otsingu
-jätkamise testi, kontrollib genereeritud üleandmist ning teeb värske build'i.
-Seejärel loeb olemasoleva andmebaasi täpse seisu, teeb ühe piiratud
-parandustehingu ja kontrollib tulemust eraldi lugemisega. Commit ja push
-järgnevad ainult kinnitatud tulemusele.
+Paigaldaja nõuab kasutaja olemasolevat Apple Silicon Maci, hoidlat
+`/Users/taivo/selqiro`, täpset main 5bfe267 alust, muutmata indexit ja kinnitatud
+remote'i. Ta kontrollib juba paigaldatud sõltuvusi, säilitab varukoopia,
+paigaldab täpselt seotud failid ning käivitab 13 avalehe testi, genereeritud
+üleandmise kontrolli ja värske build'i. Commit ja push järgnevad alles edukale
+kontrollile. Sõltuvusi uuesti ei paigaldata; SQL-i, Storage'i, võtmeid ega
+profiiliandmeid selles töös ei muudeta.
 
-Lõpus näitab **`SAADA SEE FAIL:`** selle jooksu unikaalse JSON-raporti täpset
-asukohta Downloadsis ning pakett proovib faili Finderis valida. Saada see
-raport. Õnnestumise korral saada ka sama uue commit'i **Ready / Production**
-kuvatõmmis. Vana raportit või eelmise commit'i kuvatõmmist ei loeta uue
-paigalduse kinnituseks.
+Lõpus prinditakse `SAADA SEE FAIL:` koos sama jooksu unikaalse Downloads
+JSON-raporti teega ning fail valitakse võimalusel Finderis. Saada see raport.
+Kui raportit ei loodud, saada STOP-rida. Varasemaid päevikuid ega raporteid
+ei lähtestata. Ootamatu kohaliku või origin/main seisu korral peatutakse.
 
-## Oodatud käitumine
+## Kontrollitud enne väljastamist
 
-Varem loodud, kuid hiljem avaldatud hobusemustand paikneb „Uuemad enne” vaates
-oma esimese avaldamisaja järgi. Juba avaldatud mustandite otsinguread
-uuendatakse salvestatud avaldamisaegade põhjal. Uut kuulutust pole selle
-kontrollimiseks vaja lisada.
+- 40/40 Node-kontrolli: 7 avalehe navigeerimist, 6 saatmise tõket ning
+  27 senise otsingu frontend/hook'i kontrolli.
+- Muudetud rakenduse lint ning värske Next.js 16.4.6 build koos TypeScriptiga
+  ja 68 teega läbisid.
+- 13/13 tegelike komponentide brauserijuhtu: asukoha valik, taastamine,
+  hilised vastused, klaviatuur, eesti/inglise keel, 320/390 px vaated.
+- 6/6 eraldi päris Nexti tootmisserveri juhtumit: tegelik navigeerimine,
+  brauseri Tagasi ning päise ja mobiilimenüü konteksti säilimine.
 
-Omaniku „Loodud” säilitab mustandi loomise aja. Esimene avaldamisaeg,
-kehtivuse lõpp ja avaldamisajalugu jäävad alles. Hilisem teksti või fotode
-muutmine ning pikendamine ei tee kuulutust uuesti esmakordselt avaldatuks.
-Kaugusotsingus jääb põhireegliks kaugus; avaldamisaeg eristab võrdse kaugusega
-tulemusi. Tavakuulutuste, teenuste ja töö olemasolev ajaallikas säilib.
+Brauserikatsete teenusevastused on kontrollitud ja sünteetilised. Päris Nexti
+katses on välised lugemised blokeeritud. Need katsed ei kinnita päris
+telefoniseadet, teenuse andmekatvust, koormust ega Productioni väljalaset.
+Tõendid: `tests/home-search/proof/verification.json` ning
+`home-search-prepared-20261210.json`.
 
-Kui enne parandust avatud tulemuste järgmise lehekülje lugemine annab vea,
-vali **„Näita algusest”**. Vana turuotsingu jätkamisviide aegub teadlikult,
-et uue järjestuse puhul ei tekiks vahelejäänud või korduvaid lehekülgi.
+## Pärast Ready / Production
 
-## Peatumine ja tõendi piir
+Võrdle paigaldusraporti commit'i Verceli uue **Ready / Production** reaga.
+Seejärel ava avaleht ja proovi märksõna koos valitud asukohaga; vaheta
+Kuulutused/Teenused/Töö, ava tulemused ja liigu Tagasi. Järgmine tooteetapp
+pärast avalehe vastuvõttu on profiili tutvustus, jälgimine, piltidega teated
+ja Uudised. Täielik taastatud järjekord on `PRODUCT_WORK_QUEUE.md` failis.
 
-Ootamatu kohaliku või remote seisu, tundmatu SQL-lepingu või ebaselge vastuse
-korral pakett peatub ja annab raporti. Ära kustuta päevikuid ega lähtesta
-paigalduse märget. Ebakindla SQL-toimingu jätkamine saab ainult kinnitatud
-seisu lugeda; sama toimingut ei saadeta automaatselt uuesti.
+## Varasemad vastuvõtud säilivad
 
-Vana asukohaotsingu paigaldajat, SOURCE/Storage parandust ega fotovaliku
-paketti pole vaja uuesti käivitada. Teenuseühendust ja võtmeid selles sammus
-uuesti ei seadistata. `SERVICE_ACCESS.json` ajalooline seadistus on sihi
-taustinfo; praegune käsk on siin ja üks järgmine tegevus `CURRENT_STATE.json`-is.
-
-Ettevalmistuse SQL-, kliendi- ja build'i tõendid on
-`publication-order-prepared-20261210.json` ning
-`../../tests/discovery-publication-order/proofs/` all. Need ei kinnita veel
-uut Maci paigaldust, elavat andmebaasi ega uut Productioni versiooni.
+Kahe fotoga mustandist avaldamine arvutis ja telefonis, esimese avaldamisaja
+järjestus ning telefonis asukohaotsing ja profiili asukoha säilimine on
+kasutaja kinnitatud. Nende vanu paigaldajaid ega juba läbitud käsikatseid ei
+korrata. Täpsed tõendipiirid säilivad vastuvõtufailides.

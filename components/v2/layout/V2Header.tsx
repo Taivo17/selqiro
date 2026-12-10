@@ -6,7 +6,6 @@ import type { Language } from "@/lib/i18n/translations";
 import { shellUiMessages } from "@/lib/i18n/catalogs/shellUi";
 
 
-import Link from "next/link";
 import V2AccountActions from "../../../src/features/v2-shell/components/V2AccountActions";
 import V2LanguageSelect from "@/src/shared/i18n/V2LanguageSelect";
 import DiscoveryNavigationLink from "@/src/shared/discovery/DiscoveryNavigationLink";
@@ -16,7 +15,6 @@ const desktopNavigationItems = (uiLanguage: Language) => { const t = (key: keyof
   { id: "listings", label: t("listings"), href: "/v2/products" },
   { id: "services", label: t("services"), href: "/v2/services" },
   { id: "jobs", label: t("jobs"), href: "/v2/jobs" },
-  { id: "news", label: t("news"), href: "/v2" },
 ]; };
 
 export default function V2Header({ authReturnHref }: { authReturnHref?: string }) {
@@ -25,12 +23,12 @@ export default function V2Header({ authReturnHref }: { authReturnHref?: string }
   return (
     <header data-v2-header className="sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur-xl">
       <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 py-3 sm:px-5 sm:py-4 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <Link
+        <DiscoveryNavigationLink
           href="/v2"
           className="shrink-0 text-2xl font-black tracking-tight"
         >
           Selqiro
-        </Link>
+        </DiscoveryNavigationLink>
 
         <div className="col-span-2 row-start-2 flex min-w-0 items-center justify-end gap-3 md:justify-between xl:col-span-1 xl:col-start-2 xl:row-start-1">
         <nav className="hidden min-w-0 items-center gap-1 md:flex" aria-label={t("main_navigation")}>
