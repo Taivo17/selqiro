@@ -1,45 +1,43 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — uute kuulutuste lisamine vastu võetud; olemasoleva mustandi fotovaliku kontrollitud lähtekoodiparandus valmis
+Seisukirje: 10.12.2026 Europe/Tallinn — 87615f7 paigaldus ja olemasoleva hobusemustandi kahe fotoga avaldamine arvutis ning telefonis vastu võetud
 
 ## Praegune checkpoint
 
-c3185be Ready / Production ja uue pildiga hobusekuulutuse lisamine arvutis ning telefonis on vastu võetud. Olemasoleva mustandi foto kadumise põhjus on failivaliku ja fookusel omaniku kontrolli võistlus. Nelja väikese rakendusfaili parandus, üheksa Node-kontrolli, üheksa tegelike komponentide brauserijuhtu ja värske build on ette valmistatud ning läbitud; uus parandus vajab veel Maci paigaldust ja olemasoleva mustandi tegelikku kasutust.
+87615f7 Ready / Production ning olemasoleva hobusemustandi fotode lisamine ja avaldamine kahe pildiga arvutis ja telefonis on kinnitatud. Mustandi fotovaliku viga on selles kasutusulatuses lõpetatud. Kasutaja küsimuse koodiaudit kinnitas eraldi järjestusvea: avalik „Uuemad enne” kasutab hobuse mustandi created_at aega; published_at ja 90-päevane kehtivus algavad avaldamisest. Järjestuse parandust pole veel rakendatud.
 
 ## Lähtekood ja tõendi piir
 
-- **Dokumentatsioon:** Eelmised CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad bait-baidilt history/before-draft-photo-selection-20261210-c3185be/ all. Eelmise 7 testi ulatus on vastuvõtuaktis täpsustatud: galerii ja owner-context olid seal asendatud, päris failivalikut ei kontrollitud.
-- **Mustandi fotovalik:** Päris failisisendi change kopeerib FileListi ja tühjendab sisendi kohe. Autoriseeritud avamise valik ootab mälus sama omaniku ajutise kontrolli lõppu ning lisandub viimasesse sama mustandi galeriisse. Kasutaja, identiteedi, pakkumise, hetktõmmise või seansi muutus ja selge reload tühistavad valiku. Native cancel puhastab valiku; avaldamise ready/serverikontroll säilib. Täpne arhitektuur: docs/architecture/horse-draft-photo-selection-20261210.md.
-- **SQL-paranduse vastuvõtt:** Eelmise paketi üks apply eemaldas kaks ettenähtud vana Storage-policy’t. Eraldi readback kinnitas tulemuse ja säiliva õiguste lepingu. Seda SQL-i, diagnostikat, ühendamist ega eelmist paigaldajat ei korrata. Täpne audit on source-repair-accepted-20261210.json.
-- **Uus paigaldaja:** Eraldi selqiro-mustandi-fotovalik-20261210.zip kasutab täpset 3492-failist c3185be alust, privaatset varukoopiat, üheksat sihitud Node-testi, genereeritud üleandmise kontrolli ning värsket build’i enne commit/push’i. Ainult lähtekoodi väljastus; SQL/Storage/Keychain/teenuse-API päringumooduleid pole. Maci lõppseis ja deployment ei ole ettevalmistuse tõend.
-- **Vastu võetud alus:** Maci paigaldusraport lõppes 10.12 kell 14:04:39 Tallinn: main c3185be59e7412f9a22fdc799690d419ee6bb77c, tree 06df3c126d50fd22163a07718a68e7faf4a28aff, puhas tööpuu/index ja kinnitatud push. Raporti SHA-256 4296b3ad4058d71afdfe3916b222a131eb0fd40e17641085d34c03fb7a534693. Samad main ja tree loeti ka hoidlast eraldi üle.
+- **Vastu võetud paigaldus:** Maci jooks 10.12.2026 kell 15:19:50–15:20:55 Tallinn lõpetas 26 faili paigalduse. Main 87615f785f1766c541ef74e641913456343acf48; tree 8e74bd70b7dd504efea54f747ad2136f21665054. Raporti SHA-256 3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461. Täpne audit ja tõendi piir: docs/continuity/draft-photos-accepted-20261210.json.
+- **Mustandi fotovalik:** Sama omaniku ajutine fookusekontroll säilitab lubatud failivaliku; omaniku, seansi või pakkumise muutus tühistab selle. Neli rakendusfaili on 87615f7 koosseisus. Kohalikud tõendid ja arhitektuur säilivad tests/horse-draft-photos/ ning docs/architecture/horse-draft-photo-selection-20261210.md all.
+- **Avaldamisaja küsimus:** Aktiivne asukohaotsing võtab horse_offers.created_at väärtuse discovery_private.offers.sort_at väljale. Serveri esimene avaldamine kirjutab eraldi published_at ja active_until. Avalik otsingukaart kellaaega ei näita; omaniku Loodud tähendab õigesti mustandi loomist. Koodiaudit: docs/architecture/horse-publication-order-audit-20261210.md. Kasutaja kahe kirje kellaaegu ei loetud uuesti andmebaasist.
+- **Ajalugu:** c3185be algpildi Storage-parandus ja uute kuulutuste lisamine arvutis/telefonis jäävad vastu võetuks. Allikas: source-repair-accepted-20261210.json. Väljastatud ZIP-i, varasemaid tõendeid ja päevikuid ei muudeta. Eelmise etapi käivitusjuhis säilib Git-commit’is 87615f7; see ei ole järgmine käsk.
 
 ## Tegelik kohalik katse
 
-- Varasema c3185be Maci 9 + 7 testi, handoff ja build on oma algses ulatuses vastu võetud. Vana galerii-stub/direct-onChange ei tõendanud päris failivalikut; seda tõendipiiri ei laiendata.
-- Uus baseline kordas vana koodiga focus → change → owner-read vea: pärast valmisoleku taastumist 0 fotot. Parandatud tegelikud komponendid läbisid Chromiumis 9/9 juhtu koos kohaliku dekodeeritud eelvaate, sama faili retry, cancel, omaniku/seansi vahetuse ja kümne foto piiriga. Auth/DB lugemised ja väljuv HTTP on sünteetilised; kasutaja Maci native dialoogi ega telefoni mustandi teed see ei tõenda.
-- Sihitud valikukontrolleri Node 9/9 PASS; värske Next 16.4.6 build, TypeScript ja kõik 68 ettenähtud route-artifacti PASS. Rakenduse sisendräsid jäid build’i ajal samaks. Pärast build’i läbis sama kood üheksa brauserijuhtu selle uue build’i CSS-iga. Tõendid: tests/horse-draft-photos/proof/.
-- Paigaldaja kaheksa isoleeritud kontrolli katavad täpse lähtepuu, kasutaja muudatuste säilitamise, vale HEAD/remote/indexi, võõra SQL-jätkuseisu keelu, commit’i/jätkamise ja privaatse täpse raporti. Git-push, Maci protsessid ja rakenduse build on nendes paigaldaja kontrollides sünteetilised. Lõpppaketi kontrolli väljastusakt on ZIP-i kõrval; see ei asenda päris Maci raportit.
+- Värske Maci raport kinnitab üheksa sihitud Node-testi, genereeritud üleandmise kontrolli ja build’i õnnestumist. Paigaldatud 26 faili, täielik lõplik lähtepuu/index ja push vastavad täpselt väljastatud paketile; sama commit ja tree loeti Gitist eraldi üle.
+- Varem kontrollitud tegelike komponentide Chromium 9/9 ja vana koodi baseline säilivad muutmata tõendina. Selles katses olid Auth/DB vastused sünteetilised. Kaheksa paigaldajakatset olid isoleeritud; päris Maci õnnestumise tõend on uus raport.
+- Selle vastuvõtu käigus tehti raporti, paketi ja lähtekoodi lugemine ning dokumentatsiooni kooskõlakontroll. Rakendustesti, build’i, teenusepäringut ega vana SQL-paigaldust ei korratud. Uusi rakenduse või SQL-i muudatusi ei tehtud.
 
 ## Production / kasutajaliides
 
-- Kasutaja 14:06 Tallinn kuvatõmmis näitab main c3185be Ready 55s / Production. Paigaldusraport ise jättis Verceli kontrollimata; kuvatõmmis on eraldi kinnitus.
-- Kasutaja kinnitas lisamisvormi kaudu avaldamist arvutis ja telefonis. 14:16–14:19 kuvatõmmistel on õnnestumise teade ja avalikud pildiga hobusekuulutused, sh Jaani Pood telefoni katse.
-- Olemasoleva mustandi Muuda-vaate Lisa fotosid avas arvutis failivalija, kuid valik ei ilmunud. Uus kohalik parandus ja testid on valmis; Maci rakendamine, uus main commit/push, matching Ready / Production ja sama mustandi tegelik foto/avaldamise tulemus on veel kinnitamata. Telefoni sama muutmistee on proovimata.
-- Edukaid uusi kuulutusi, mustandeid, brauseri taastamisandmeid ja varasemaid päevikuid säilitatakse. Kasutajalt ei küsita uuesti Vaata toimingu andmeid ega vana diagnostika kordamist.
+- Kasutaja 10.12.2026 15:25:14 Tallinn kuvatõmmis näitab main 87615f7, Ready 23s ja sinist Production märget. Raporti enda READY_NOT_CHECKED ja NOT_CHECKED väärtused säilivad; kuvatõmmis ja kasutajakatse on eraldi tõendid.
+- Kasutaja kinnitas olemasoleva „hobutest mustandi lisamine 2 pildiga” mustandi fotode lisamist ja avaldamist arvutis ning „Hobutest telefonis mustandist 2 pildiga” avaldamist telefonis. Avalikel kaartidel on põhipildid nähtavad; kummagi kahe foto õnnestumine põhineb kasutaja selgesõnalisel kinnitusel.
+- Fotovaliku vastuvõtt katab need kaks kasutusteed. See ei ole kõigi brauserite, kümne foto ega kõigi identiteetide uus täielik katse. Uute kuulutuste varem õnnestunud lisamist ei ole vaja korrata.
+- Avaliku „Uuemad enne” mustandiajast lähtuv järjestus on lähtekoodis kinnitatud ja veel parandamata. Paigaldatud fotovaliku parandus ei muutnud andmebaasi, Storage’i ega avaldamisaegade lepingut.
 
 ## Üks järgmine töö
 
-Laadi alla selqiro-mustandi-fotovalik-20261210.zip, paki Downloads-kaustas lahti ja käivita HOSTED_PORTAL.md üks uuenda.py --publish käsk. Saada selle jooksu SAADA SEE FAIL JSON. Uue commit’i Ready / Production järel värskenda lehte ning jätka sama olemasolevat hobusemustandit Minu ala → Muuda → Lisa fotosid; kinnita, et eelvaade ja loendur ilmuvad ning sama mustand avaldub. Uue kuulutuse juba õnnestunud katseid ei korrata.
+Valmista ette sihitud avaliku uusimate järjestuse parandus: hobusekuulutuse sort_at peab lähtuma esimesest published_at ajast ning olemasolevad tuletatud otsinguread tuleb uuendada salvestatud avaldamisaegade põhjal. Kontrolli sama töö juures tavakuulutuse avaldamisaja allikat. Säilita algne created_at, hilisema muutmise ja pikendamise eristus ning kehtivusaeg. Järjestuse muudatus vajab oma kontrolle ja eraldi paigaldust; fotovaliku paketti ega juba õnnestunud mustandikatseid ei korrata.
 
-**Peatumisel:** STOP-i korral saada täpselt sama jooksu uus raport; kui seda ei loodud, saada STOP-rida. Säilita olemasolevad mustandid, brauseri andmed ja päevikud. Kinnitamata vana toimingu katkestamist ei loeta lõpetamiseks. Uut tühja kuulutust ei kasutata olemasoleva mustandi taastamisena.
+**Peatumisel:** Fotovaliku töö on vastu võetud. Säilita väljastatud pakett, raportid, mustandid ja edukad kuulutused. Avaldamisaja koodiaudit ei ole uus live-andmebaasi lugemine ega paigaldus. Uue järjestusparanduse puhul peatu, kui tegelik lähte- või andmebaasiseis ei vasta kinnitatud alusele; ära suuna vana paigaldajat kordama.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva etapi üks käsk ja olemasoleva mustandi kontroll.
-- docs/continuity/source-repair-accepted-20261210.json — eelmise paigalduse, SQL-i, Giti ja kasutajatestide tõendipiirid.
-- docs/architecture/horse-draft-photo-selection-20261210.md ning tests/horse-draft-photos/ — paranduse leping ja täpsed kohalikud tõendid.
+- docs/continuity/HOSTED_PORTAL.md — lõpetatud fotoparanduse seis; uut kasutajakäsku ei ole.
+- docs/continuity/draft-photos-accepted-20261210.json — Maci raporti, paketi, Giti, kuvatõmmise ja kasutajakatse eraldi tõendid.
+- docs/architecture/horse-publication-order-audit-20261210.md — kinnitatud järjestuse põhjus ja järgmise paranduse piir.
 
 ## Säilivad piirid
 
@@ -73,9 +71,9 @@ Laadi alla selqiro-mustandi-fotovalik-20261210.zip, paki Downloads-kaustas lahti
 
 ## Keskkond
 
-- Kinnitatud siht /Users/taivo/selqiro, main c3185be ja https://github.com/Taivo17/selqiro.git. Enne Maci kirjutusi kontrollitakse kogu lähtepuud/indexit, haru, HEAD-i ja remote’i. Kasutaja muudatuse korral peatatakse.
-- Olemasolev Production https://selqiro.vercel.app. Teenuseid, kontosid, ühendusi ja sõltuvusi ei lisata. Uus parandaja kasutab ainult lähtekoodi, kohalikke kontrolle ning hoidla olemasolevat Giti autentimist.
-- Uus paigalduspäevik asub eraldi v2-draft-photos-20261210 juures. Iga jooks väljastab täpse privaatse unikaalse Downloads JSON-i ja bounded Finder-valiku. Eelmised väljastused ja raportid säilivad.
+- Viimane kinnitatud Maci /Users/taivo/selqiro seis: main 87615f7, puhas lõplik tööpuu/index ja kinnitatud push. Selle vestluse read-only Git fetch kinnitas sama origin/main commit’i ja tree; hilisemaid Maci muudatusi see ei tõenda.
+- Production https://selqiro.vercel.app. Fotovaliku paigaldaja teenuse/API/andmebaasi/Storage’i/Keychaini päringuloendurid on nullis. Teenuseid, kontosid, ühendusi ja sõltuvusi ei lisatud.
+- Käesolev vastuvõtu- ja ajaauditi dokumentatsioon on eraldi docs-harus work/mustandi-vastuvott-20261210, alusel 87615f7. See ei ole uus Maci paigaldus ega uus Productioni rakendusversioon.
 
 ## Ajalugu (mitte praegused käsud)
 
