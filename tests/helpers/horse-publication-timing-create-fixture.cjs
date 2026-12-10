@@ -4,12 +4,20 @@ const {clientHookHarness} = require('./horse-publication-timing-hook-harness.cjs
 const {fixture, draft, policies, actor} = require('./horse-publication-timing-fixture.cjs');
 const {HorsePublicationSession} = require('../../src/entities/horse-offer/model/horsePublicationSession.ts');
 const {PublicationPhotoPreparationLane} = require('../../src/entities/listing/model/publicationPhotoPreparationLane.ts');
+const {selectOfferLocation} = require('../../src/entities/location/model/offerLocation.ts');
 const nodes = tree => Array.isArray(tree) ? tree.flatMap(nodes) : tree && typeof tree === 'object' ? [tree, ...nodes(tree.props?.children)] : [];
 
 /** Real hook and create onSubmit; child fields are inert JSX tokens so the test
  * exercises orchestration without claiming a browser render or user gesture. */
 async function createFixture(work, {count = 1, capture, beforeMount} = {}) {
   const f = fixture(count), form = draft(), saved = new Map(), controllers = [];
+  // The create route now captures its checked location selection. Keep the
+  // synthetic form valid without calling a real location/auth provider.
+  form.horseLocations.specific = selectOfferLocation(form.horseLocations.specific, {
+    location: {country_code: 'EE', country_name: 'Eesti', place_name: 'Paide', region_name: '', latitude: 58.886, longitude: 25.557,
+      precision: 'locality', source: 'geoapify', source_id: 'synthetic-paide', source_kind: 'city'},
+    proof: 'synthetic.horse.location', expires_at: 4102444800,
+  });
   form.files = f.originals; const previous = Object.fromEntries(['localStorage', 'navigator'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   const origin = process.env.NEXT_PUBLIC_SUPABASE_URL; let allowed = true, captures = 0, hashes = 0, ids = 0;
   Object.defineProperty(globalThis, 'localStorage', {configurable: true, value: {
@@ -36,7 +44,7 @@ async function createFixture(work, {count = 1, capture, beforeMount} = {}) {
     'src/features/listing-create/model/useOrdinaryListingCurrency.ts': {useOrdinaryListingCurrency: () => () => {}},
   };
   for (const component of ['OrdinaryPublicationAction', 'OrdinaryListingFields', 'ListingCreateContentTypeSelector', 'HorseOfferTypeSelector',
-    'HorseOfferBasicFields', 'HorseOfferUseFields', 'HorseOfferDisclosureFields', 'HorseOfferPriceFields', 'HorseOfferLocationFields',
+    'HorseOfferBasicFields', 'HorseOfferUseFields', 'HorseOfferDisclosureFields', 'HorseOfferPriceFields', 'HorseOfferLocationFields', 'HorseVerifiedLocationFields',
     'HorseOfferPublicationGate', 'ListingCreateTextFields', 'ListingCreateImageFields', 'LocalListingDraftStatus'])
     overrides[`src/features/listing-create/components/${component}.tsx`] = {__esModule: true, default: component};
   overrides['src/features/horse-publication/components/HorsePublicationAction.tsx'] = {__esModule: true, default: 'HorsePublicationAction'};

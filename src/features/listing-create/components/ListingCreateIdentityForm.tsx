@@ -41,11 +41,13 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const [publicationSubmitting, setPublicationSubmitting] = useState(false);
   const formHeading = useRef<HTMLHeadingElement>(null);
   const focusNextHorseForm = useRef(false);
+  const editorPermission = useRef(false);
   const { ordinaryFields, setOrdinaryFields, ordinaryLocation, setOrdinaryLocation, contentType, setContentType, horseOfferType, setHorseOfferType,
     horseOfferFields, setHorseOfferFields, horseOfferUseFields, setHorseOfferUseFields,
     horseOfferDisclosureFields, setHorseOfferDisclosureFields, horseOfferPriceFields, setHorseOfferPriceFields,
     horseOfferLocationFields, horseLocations, setHorseLocation, horseOfferPublicationConfirmations, setHorseOfferPublicationConfirmations,
-    files, setFiles, title, setTitle, description, setDescription } = useListingCreateDraft(entry, () => publication.ownsForm(entry.actor));
+    files, setFiles, title, setTitle, description, setDescription } = useListingCreateDraft(entry,
+      () => publication.ownsForm(entry.actor) && editorPermission.current);
   const hasTextContext =
     Boolean(title.value.trim()) ||
     Boolean(
@@ -60,27 +62,6 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
   const horseMode =
     liveAnimalCapability?.species ===
     LIVE_ANIMAL_SPECIES.horse;
-  // The old ordinary action may still await its effect cleanup when this form
-  // renders horse mode, another actor or a changed selection. Local dispatch
-  // reads this current scope even through the previous render's callback.
-  const photoScope = useRef({horseMode, files, userId, actor: entry.actor, publication});
-  photoScope.current = {horseMode, files, userId, actor: entry.actor, publication};
-  const canWarmOrdinaryPhoto = useCallback((file: Blob) => {
-    const current = photoScope.current;
-    return current.actor.userId === entry.actor.userId && current.actor.identityId === entry.actor.identityId
-      && !current.horseMode && current.userId === current.actor.userId && current.publication.canAct(current.actor)
-      && current.files.includes(file as File);
-  }, [entry.actor.userId, entry.actor.identityId]);
-  useOrdinaryListingLocation(entry, publication, !horseMode);
-  const chooseCurrency = useOrdinaryListingCurrency(entry, publication, !horseMode);
-
-  const textGuidance =
-    getListingCreateTextGuidance(
-      contentType,
-      horseOfferType,
-      language
-    );
-
   const { t: horseText } = useV2Translation(horsePublicationMessages);
   const [policies, setPolicies] = useState<readonly HorsePolicySnapshot[] | null>(null);
   const [horseError, setHorseError] = useState("");
@@ -91,15 +72,35 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         && files.includes(file as File),
     });
   const horseLocked = horsePublication.view.phase !== "editing";
+  // The horse journal and the editable ordinary draft are independent. Wait
+  // for recovery, then let its operation own this workspace until guarded
+  // reset. Never restore that intent by overwriting the separate draft.
+  const editorAvailable = !!horsePublication.session && !horseLocked;
+  const ordinaryEditorAvailable = editorAvailable && !horseMode;
+  editorPermission.current = editorAvailable;
+  // An old ordinary action may still await effect cleanup. Its retained photo
+  // callback must see recovery's current ownership before starting local work.
+  const photoScope = useRef({ordinaryEditorAvailable, files, userId, actor: entry.actor, publication});
+  photoScope.current = {ordinaryEditorAvailable, files, userId, actor: entry.actor, publication};
+  const canWarmOrdinaryPhoto = useCallback((file: Blob) => {
+    const current = photoScope.current;
+    return current.actor.userId === entry.actor.userId && current.actor.identityId === entry.actor.identityId
+      && current.ordinaryEditorAvailable && current.userId === current.actor.userId && current.publication.canAct(current.actor)
+      && current.files.includes(file as File);
+  }, [entry.actor.userId, entry.actor.identityId]);
+  useOrdinaryListingLocation(entry, publication, ordinaryEditorAvailable);
+  const chooseCurrency = useOrdinaryListingCurrency(entry, publication, ordinaryEditorAvailable);
+  const textGuidance = getListingCreateTextGuidance(horseLocked ? "horse_offer" : contentType,
+    horseLocked ? horsePublication.view.intent?.content.offerType ?? horseOfferType : horseOfferType, language);
   useHorseOfferLocationDefault(entry, publication, horsePublication, horseMode);
   useEffect(() => {
-    if (horseLocked || !focusNextHorseForm.current) return;
+    if (!editorAvailable || !focusNextHorseForm.current) return;
     focusNextHorseForm.current = false;
     if (userId === entry.actor.userId && publication.canAct(entry.actor)) {
       formHeading.current?.focus();
       formHeading.current?.scrollIntoView({block: "start"});
     }
-  }, [horseLocked, userId, entry.actor, publication.canAct]);
+  }, [editorAvailable, userId, entry.actor, publication.canAct]);
   useEffect(() => {
     const session = horsePublication.session;
     if (horseMode && !horseLocked && publication.contextReady && userId === entry.actor.userId && publication.canAct(entry.actor))
@@ -168,7 +169,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
           </div>
 
           <p className="mt-5 rounded-2xl border border-amber-200 bg-white/70 px-4 py-3 text-xs leading-5 text-amber-950/75">
-            {horseMode
+            {horseMode || horseLocked
               ? horseText("explanation")
               : publication.enabled
                 ? t("publicationExplanation")
@@ -182,11 +183,12 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         {publication.contextError ? <button type="button" className="mt-3 font-bold underline" onClick={publication.retryContext}>{t("checkIdentity")}</button> : null}
       </section> : null}
 
+      {!horsePublication.session ? <p role="status" className="rounded-2xl bg-white p-5 text-sm">{horseText("checking")}</p> : null}
       {horseLocked ? horseAction : null}
 
       <fieldset className="min-w-0 space-y-6"
-        hidden={horseMode ? horseLocked : publication.enabled && publication.view.phase !== "editing"}
-        disabled={!publication.contextReady || (horseMode && horseLocked) || (!horseMode && publication.enabled && (publicationSubmitting || publication.view.phase !== "editing"))}>
+        hidden={!editorAvailable || (!horseMode && publication.enabled && publication.view.phase !== "editing")}
+        disabled={!editorAvailable || !publication.contextReady || (!horseMode && publication.enabled && (publicationSubmitting || publication.view.phase !== "editing"))}>
       {!horseMode ? <LocalListingDraftStatus entry={entry} /> : null}
       <ListingCreateContentTypeSelector
         value={contentType}
@@ -217,7 +219,7 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
       {!horseMode ? <OrdinaryListingFields value={ordinaryFields} onChange={setOrdinaryFields} onCurrencyChange={chooseCurrency}
         title={title.value} description={description.value} location={publication.enabled
           ? {actor: entry.actor, draft: ordinaryLocation, onChange: setOrdinaryLocation,
-            disabled: publicationSubmitting || !publication.contextReady} : undefined} /> : null}
+            disabled: !editorAvailable || publicationSubmitting || !publication.contextReady} : undefined} /> : null}
 
       {horseMode && horseOfferType ? (
         <HorseOfferBasicFields
@@ -350,10 +352,10 @@ export default function ListingCreateIdentityForm({ userId, entry, publication }
         />
       ) : null}
       </fieldset>
-      {!horseLocked ? horseAction : null}
-      {!horseMode && publication.enabled && ["needs_files", "resume"].includes(publication.view.phase)
+      {editorAvailable ? horseAction : null}
+      {ordinaryEditorAvailable && publication.enabled && ["needs_files", "resume"].includes(publication.view.phase)
         ? <fieldset disabled={publicationSubmitting || !publication.contextReady}><ListingCreateImageFields files={files} setFiles={setFiles} /></fieldset> : null}
-      {!horseMode ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}
+      {ordinaryEditorAvailable ? <OrdinaryPublicationAction controller={publication} fields={ordinaryFields} title={title.value}
         description={description.value} files={files} location={ordinaryLocation} onSubmittingChange={setPublicationSubmitting}
         canWarmPhoto={canWarmOrdinaryPhoto}
         onCaptureSubmission={() => entry.captureSubmission()} onNew={entry.finishOrdinaryAndPersist}

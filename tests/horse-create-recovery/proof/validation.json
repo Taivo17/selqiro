@@ -1,0 +1,175 @@
+{
+  "format": "selqiro-horse-create-recovery-local-validation-v1",
+  "status": "prepared_local_candidate_not_deployed",
+  "base_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "application_file": {
+    "path": "src/features/listing-create/components/ListingCreateIdentityForm.tsx",
+    "base_sha256": "66627f383e7c6a9c6434ea51bf6cc6315be7a2df6dfff1ba50bd7e4974313245",
+    "candidate_sha256": "e2ee3877279b3395aa5fdecd69283780f81f903e025b2d89176dafb97f9de576"
+  },
+  "changed_file_whitelist": [
+    "src/features/listing-create/components/ListingCreateIdentityForm.tsx",
+    "tests/helpers/horse-publication-timing-create-fixture.cjs",
+    "tests/horse-create-recovery/fixture.jsx",
+    "tests/horse-create-recovery/browser.mjs",
+    "docs/architecture/horse-create-recovery-20261210.md",
+    "tests/horse-create-recovery/proof/before.json",
+    "tests/horse-create-recovery/proof/production-css.json",
+    "tests/horse-create-recovery/proof/build.json",
+    "tests/horse-create-recovery/proof/build.log",
+    "tests/horse-create-recovery/proof/validation.json"
+  ],
+  "file_hashes": [
+    {
+      "path": "src/features/listing-create/components/ListingCreateIdentityForm.tsx",
+      "sha256": "e2ee3877279b3395aa5fdecd69283780f81f903e025b2d89176dafb97f9de576",
+      "bytes": 17731
+    },
+    {
+      "path": "tests/helpers/horse-publication-timing-create-fixture.cjs",
+      "sha256": "426655bc3f973c65113afcbe8bf7ec85c1046207f87d8b43ca3af9d59bea26d0",
+      "bytes": 6315
+    },
+    {
+      "path": "tests/horse-create-recovery/fixture.jsx",
+      "sha256": "f68a176af7bda52a20ea1c56c69acec7f0787b7b2462119f0ff15430a2c59a2c",
+      "bytes": 8709
+    },
+    {
+      "path": "tests/horse-create-recovery/browser.mjs",
+      "sha256": "87e2c9367b916b0371015de8a40c3029e994a9392fd8fb000faead6272334724",
+      "bytes": 15872
+    },
+    {
+      "path": "docs/architecture/horse-create-recovery-20261210.md",
+      "sha256": "849fb02d5dc97ab0c0549754d15ade693e5049e1e1249031ebcca1b7c97e8b43",
+      "bytes": 5100
+    },
+    {
+      "path": "tests/horse-create-recovery/proof/before.json",
+      "sha256": "1f6b5964ffeaacf9c4530af0d9d069a92f8358e9320541b9f31df454b88aea7c",
+      "bytes": 33133
+    },
+    {
+      "path": "tests/horse-create-recovery/proof/production-css.json",
+      "sha256": "762846d3cd9ba51497109b4a99e8b7ea58cdec92e4da781de15c2ee54b900074",
+      "bytes": 27089
+    },
+    {
+      "path": "tests/horse-create-recovery/proof/build.json",
+      "sha256": "c76a24a75a3ab4170e8eaf8dcb89b9fdb3b29576b8ed676dcd28e4522c359c1f",
+      "bytes": 308
+    },
+    {
+      "path": "tests/horse-create-recovery/proof/build.log",
+      "sha256": "dd46fb0fdc1aa32f9e6b6638ebcf2c4d9db3206efd002f937df5373a7bfb4ab9",
+      "bytes": 2832
+    }
+  ],
+  "baseline_browser": {
+    "report": "tests/horse-create-recovery/proof/before.json",
+    "exit_code": 1,
+    "result": "expected_regression_failure",
+    "failure": "An unfinished horse operation cannot render a second ordinary Publish action. 1 !== 0",
+    "base_application_hash_verified": true,
+    "harness_note": "The baseline run preceded the runner-only production-CSS loading and harness-hash reporting extension. Its regression assertions and repository fixture are unchanged; a separate baseline harness hash was not recorded."
+  },
+  "candidate_browser": {
+    "report": "tests/horse-create-recovery/proof/production-css.json",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "production_build_css": true,
+    "browser": "158.0.8127.0",
+    "source_inputs_match_candidate": true,
+    "page_errors": 0,
+    "external_requests": 0
+  },
+  "targeted_existing_tests": {
+    "command": [
+      "node",
+      "--test",
+      "tests/horse-create-next-listing.test.cjs",
+      "tests/horse-publication-session.test.cjs",
+      "tests/horse-photo-preparation-ui.test.cjs",
+      "tests/listing-create-photo-lifecycle.test.cjs",
+      "tests/horse-location-default-hook.test.cjs"
+    ],
+    "exit_code": 0,
+    "tests": 104,
+    "passed": 104,
+    "failed": 0,
+    "duration_ms": 11128,
+    "evidence_capture": "Observed tool stdout. No standalone raw test-output log was retained; these counts are a summary, not a copied log.",
+    "input_hashes": [
+      {
+        "path": "tests/horse-create-next-listing.test.cjs",
+        "sha256": "18ac9c84c5fc3471b0109caa7e2ed25f3806d1982cde90a1b0a782f12eb1e4d2"
+      },
+      {
+        "path": "tests/horse-publication-session.test.cjs",
+        "sha256": "57a24445ade60262410bf39f80bd180aa8f776f62deb12af824aafed5312b8cb"
+      },
+      {
+        "path": "tests/horse-photo-preparation-ui.test.cjs",
+        "sha256": "254ed1bf7d9ad7c38ebd5d33015efaa4ab3f7bd3a46979956e5ef7694aea92d4"
+      },
+      {
+        "path": "tests/listing-create-photo-lifecycle.test.cjs",
+        "sha256": "e3ed8e20b82552f7728612a11193e260c75e1ff2b1f552945100ee422de8b0c0"
+      },
+      {
+        "path": "tests/horse-location-default-hook.test.cjs",
+        "sha256": "83992a9e9d3360f7d5645f36b1aa8cace6aa3ff8633f73c5bc6d5787c9749cb3"
+      }
+    ]
+  },
+  "production_build": {
+    "report": "tests/horse-create-recovery/proof/build.json",
+    "log": "tests/horse-create-recovery/proof/build.log",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "environment": {
+      "NEXT_TELEMETRY_DISABLED": "1",
+      "NEXT_PUBLIC_SUPABASE_URL": "https://abcdefghijklmnopqrst.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "synthetic-build-key"
+    },
+    "application_unchanged_after_build": true
+  },
+  "review": {
+    "scope": "Initial session/loading, synchronous recovery ownership, independent ordinary draft and retained-photo callback permission.",
+    "mode": "independent_read_only",
+    "blocking_findings": 0
+  },
+  "boundary": {
+    "real_react_form_hook_session_and_draft_entry": true,
+    "synthetic_actor_auth_api_policies_defaults_ordinary_controller_and_lock_acquisition": true,
+    "hosted_upload_verified": false,
+    "production_auth_verified": false,
+    "real_lock_contention_verified": false,
+    "source_put_root_cause_established": false,
+    "deployed": false,
+    "main_changed": false,
+    "same_attempt_and_journal_in_fixture": true,
+    "new_source_puts_in_fixture": 0
+  },
+  "review_images_not_in_commit": [
+    {
+      "path": "/workspace/scratch/a15324899dfa/checks/horse-recovery-before/failure.png",
+      "sha256": "a231ccc68a6e78f54aba8c24481a6c5d406887e8fb97d7e84c90b64287ffcc30"
+    },
+    {
+      "path": "/workspace/scratch/a15324899dfa/checks/horse-recovery-production-css/horse-recovery-no-second-form.png",
+      "sha256": "388fe70dae31b444092f4154946d315e95a4c56b75a3259d5385cd82c94b637e"
+    }
+  ],
+  "continuity_entry_for_parent": {
+    "path": "/workspace/scratch/a15324899dfa/checks/horse-recovery-build/dev-log-entry.md",
+    "sha256": "f44935f29b55ad1bbdc5346e0693aa3ba57f67104056e2f739d543cdca71624f",
+    "reason": "Parent integrates dev-log together with CURRENT_STATE and generated handoff in the active investigation PR."
+  }
+}
