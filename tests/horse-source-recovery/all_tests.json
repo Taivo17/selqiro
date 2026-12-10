@@ -1,0 +1,82 @@
+{
+  "format": "selqiro-horse-source-recovery-test-catalog-v1",
+  "dependencies": "Only Node built-ins and dependencies already present in repository package-lock.json. No added dependency or Mac installation is required beyond the existing project installation.",
+  "node_flag_reason": "The real multipart server source imports server-only; its supported react-server export condition must be active in this Node-only test harness.",
+  "recovery_only": {
+    "argv": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-reporter=tap",
+      "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+      "tests/horse-source-recovery/verify-only.test.cjs"
+    ],
+    "expected_tests": 7,
+    "groups": [
+      {
+        "file": "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+        "subtests": [
+          "horse existing draft: owner edit reuses text and offer ID, accepts two photos and publishes the same draft"
+        ]
+      },
+      {
+        "file": "tests/horse-source-recovery/verify-only.test.cjs",
+        "subtests": [
+          "horse SOURCE 403: two resumes with original photos keep the same attempt and perform zero new PUTs",
+          "horse SOURCE cancellation: unknown acknowledgement cannot reset or reopen editing",
+          "horse SOURCE cancellation: confirmed cancellation retains the journal without requiring reset",
+          "horse SOURCE cancellation: only explicit reset after confirmed cancellation clears the journal",
+          "horse SOURCE verification: open zero-part session remains pending before signing expiry",
+          "horse SOURCE verification: open zero-part session remains pending after signing expiry"
+        ]
+      }
+    ]
+  },
+  "combined_with_existing_create_checks": {
+    "argv": [
+      "node",
+      "--conditions=react-server",
+      "--test",
+      "--test-reporter=tap",
+      "tests/horse-create-next-listing.test.cjs",
+      "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+      "tests/horse-source-recovery/verify-only.test.cjs"
+    ],
+    "expected_tests": 16,
+    "groups": [
+      {
+        "file": "tests/horse-create-next-listing.test.cjs",
+        "subtests": [
+          "editing keeps Publish after the form; confirmed success puts the result before hidden horse fields",
+          "restored published result is visible before a fresh blank horse form without automatic reset or republish",
+          "explicit next uses the guarded reset once, reveals the form and moves focus only after success",
+          "busy operation stays visible above locked fields and cannot offer a next-listing reset",
+          "unknown outcome keeps recovery at the top and retains the exact journal without a new-listing action",
+          "next-listing click cannot clear a newer tab intent or reveal and focus a replacement form",
+          "captured next-listing handler loses authority immediately when the actor no longer owns the form",
+          "en: next listing is the first prominent result action and owner editing is unchanged",
+          "et: next listing is the first prominent result action and owner editing is unchanged"
+        ]
+      },
+      {
+        "file": "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+        "subtests": [
+          "horse existing draft: owner edit reuses text and offer ID, accepts two photos and publishes the same draft"
+        ]
+      },
+      {
+        "file": "tests/horse-source-recovery/verify-only.test.cjs",
+        "subtests": [
+          "horse SOURCE 403: two resumes with original photos keep the same attempt and perform zero new PUTs",
+          "horse SOURCE cancellation: unknown acknowledgement cannot reset or reopen editing",
+          "horse SOURCE cancellation: confirmed cancellation retains the journal without requiring reset",
+          "horse SOURCE cancellation: only explicit reset after confirmed cancellation clears the journal",
+          "horse SOURCE verification: open zero-part session remains pending before signing expiry",
+          "horse SOURCE verification: open zero-part session remains pending after signing expiry"
+        ]
+      }
+    ]
+  },
+  "proof_output": "Set SELQIRO_HORSE_SOURCE_RECOVERY_OUTPUT to the current run private report directory. If omitted, proof reports go outside the repository to ../checks/horse-source-recovery.",
+  "executed_here": "Only the 7 new focused recovery tests were executed in this recorded run. The existing 9 test names are read from source, not a new execution claim."
+}

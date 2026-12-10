@@ -1,0 +1,6 @@
+{
+  "format": "selqiro-legacy-storage-policy-20261210-v1",
+  "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+  "before_target_fingerprint": "4c67dcba7cbad6d1bd7b2090ad358e0574a8e2df4d45ee012ea9e323a368cd24",
+  "after_target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
