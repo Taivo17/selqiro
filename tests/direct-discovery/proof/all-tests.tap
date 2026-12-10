@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: empty entry aliases open canonical listings without requiring a keyword or location choice
+ok 1 - empty entry aliases open canonical listings without requiring a keyword or location choice
+  ---
+  duration_ms: 2.675968
+  type: 'test'
+  ...
+# Subtest: one valid legacy tab opens its actual result route and is removed from the destination query
+ok 2 - one valid legacy tab opens its actual result route and is removed from the destination query
+  ---
+  duration_ms: 0.594483
+  type: 'test'
+  ...
+# Subtest: unknown, empty and duplicate legacy tabs default to listings while retaining the supplied search
+ok 3 - unknown, empty and duplicate legacy tabs default to listings while retaining the supplied search
+  ---
+  duration_ms: 0.363065
+  type: 'test'
+  ...
+# Subtest: Unicode, spaces and URL punctuation survive as query data rather than changing the destination
+ok 4 - Unicode, spaces and URL punctuation survive as query data rather than changing the destination
+  ---
+  duration_ms: 0.207983
+  type: 'test'
+  ...
+# Subtest: entry redirects preserve explicit domain filters, paging and repeated values without mutating their input
+ok 5 - entry redirects preserve explicit domain filters, paging and repeated values without mutating their input
+  ---
+  duration_ms: 0.608354
+  type: 'test'
+  ...
+# Subtest: invalid and legacy common location context remains invalid after an entry redirect
+ok 6 - invalid and legacy common location context remains invalid after an entry redirect
+  ---
+  duration_ms: 0.910377
+  type: 'test'
+  ...
+# Subtest: unsupported filters and duplicate keywords reach the existing validators without silent widening
+ok 7 - unsupported filters and duplicate keywords reach the existing validators without silent widening
+  ---
+  duration_ms: 1.176226
+  type: 'test'
+  ...
+# Subtest: query-supplied paths and schemes cannot turn an entry alias into an external redirect
+ok 8 - query-supplied paths and schemes cannot turn an entry alias into an external redirect
+  ---
+  duration_ms: 0.30588
+  type: 'test'
+  ...
+# Subtest: app/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+ok 9 - app/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+  ---
+  duration_ms: 15.278448
+  type: 'test'
+  ...
+# Subtest: app/v2/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+ok 10 - app/v2/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+  ---
+  duration_ms: 2.846274
+  type: 'test'
+  ...
+# Subtest: shared shell search links expose native context URLs while detail and unrelated navigation stay unchanged
+ok 11 - shared shell search links expose native context URLs while detail and unrelated navigation stay unchanged
+  ---
+  duration_ms: 383.315466
+  type: 'test'
+  ...
+# Subtest: center resolution ignores late previous countries and invalid shared context never starts a read
+ok 12 - center resolution ignores late previous countries and invalid shared context never starts a read
+  ---
+  duration_ms: 16.295611
+  type: 'test'
+  ...
+# Subtest: missing center stays a visible error until an explicit retry and old failures cannot overwrite the retry
+ok 13 - missing center stays a visible error until an explicit retry and old failures cannot overwrite the retry
+  ---
+  duration_ms: 18.43954
+  type: 'test'
+  ...
+# Subtest: location pagination retires late appended pages on country changes and retains each matching card once
+ok 14 - location pagination retires late appended pages on country changes and retains each matching card once
+  ---
+  duration_ms: 124.343714
+  type: 'test'
+  ...
+# Subtest: clicked-page resume performs one fresh cursor read and a stale cursor requires explicit start from beginning
+ok 15 - clicked-page resume performs one fresh cursor read and a stale cursor requires explicit start from beginning
+  ---
+  duration_ms: 70.406889
+  type: 'test'
+  ...
+# Subtest: StrictMode effect replay retires prior reads and does not create an extra persisted center operation
+ok 16 - StrictMode effect replay retires prior reads and does not create an extra persisted center operation
+  ---
+  duration_ms: 91.955858
+  type: 'test'
+  ...
+# Subtest: editing a public place immediately hides old results and late selection cannot replace a newer query
+ok 17 - editing a public place immediately hides old results and late selection cannot replace a newer query
+  ---
+  duration_ms: 113.526801
+  type: 'test'
+  ...
+# Subtest: country changes retire suggestions and keyboard Enter selects only the current highlighted result
+ok 18 - country changes retire suggestions and keyboard Enter selects only the current highlighted result
+  ---
+  duration_ms: 54.447102
+  type: 'test'
+  ...
+# Subtest: URL filter edits do not legitimize a center lacking its country and browser Back restores actual context
+ok 19 - URL filter edits do not legitimize a center lacking its country and browser Back restores actual context
+  ---
+  duration_ms: 36.511829
+  type: 'test'
+  ...
+# Subtest: public center read settles after its 30 second local bound even when transport ignores abort
+ok 20 - public center read settles after its 30 second local bound even when transport ignores abort
+  ---
+  duration_ms: 54.266521
+  type: 'test'
+  ...
+# Subtest: country and opaque center survive all three tabs with Unicode query and no domain filter leakage
+ok 21 - country and opaque center survive all three tabs with Unicode query and no domain filter leakage
+  ---
+  duration_ms: 2.422538
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate, raw-coordinate or legacy location context cannot become a trusted center by switching tabs
+ok 22 - invalid, duplicate, raw-coordinate or legacy location context cannot become a trusted center by switching tabs
+  ---
+  duration_ms: 0.654813
+  type: 'test'
+  ...
+# Subtest: global navigation retains common search only between exact discovery routes and preserves invalid context
+ok 23 - global navigation retains common search only between exact discovery routes and preserves invalid context
+  ---
+  duration_ms: 0.731269
+  type: 'test'
+  ...
+# Subtest: deliberate country or place selection removes prior coordinates, legacy city and paging while keeping query/category
+ok 24 - deliberate country or place selection removes prior coordinates, legacy city and paging while keeping query/category
+  ---
+  duration_ms: 0.272499
+  type: 'test'
+  ...
+# Subtest: resolved center must match both selected country and shared center ID, with no unexpected payload
+ok 25 - resolved center must match both selected country and shared center ID, with no unexpected payload
+  ---
+  duration_ms: 0.81868
+  type: 'test'
+  ...
+# Subtest: domain URL filters reject duplicates, unsupported values, old offset and contradictory remote view
+ok 26 - domain URL filters reject duplicates, unsupported values, old offset and contradictory remote view
+  ---
+  duration_ms: 0.824668
+  type: 'test'
+  ...
+# Subtest: nearest response preserves zero distance without coercion and existing public card parsing
+ok 27 - nearest response preserves zero distance without coercion and existing public card parsing
+  ---
+  duration_ms: 31.133893
+  type: 'test'
+  ...
+# Subtest: nearest response fails closed on context, private fields, order, duplicate cards, bad cursor and scalar drift
+ok 28 - nearest response fails closed on context, private fields, order, duplicate cards, bad cursor and scalar drift
+  ---
+  duration_ms: 1.65145
+  type: 'test'
+  ...
+# Subtest: country-only response includes unknown precision without inventing distance and keeps verified precision when known
+ok 29 - country-only response includes unknown precision without inventing distance and keeps verified precision when known
+  ---
+  duration_ms: 0.874152
+  type: 'test'
+  ...
+# Subtest: cursor accepts only bounded opaque JSON objects and page cardinality remains bounded
+ok 30 - cursor accepts only bounded opaque JSON objects and page cardinality remains bounded
+  ---
+  duration_ms: 1.286733
+  type: 'test'
+  ...
+# Subtest: overlapping pages append each public offer once and retain ordinary card eligibility order
+ok 31 - overlapping pages append each public offer once and retain ordinary card eligibility order
+  ---
+  duration_ms: 0.375724
+  type: 'test'
+  ...
+# Subtest: marketplace and service adapters bind country, opaque center, keyword/category and cursor at every read
+ok 32 - marketplace and service adapters bind country, opaque center, keyword/category and cursor at every read
+  ---
+  duration_ms: 272.385806
+  type: 'test'
+  ...
+# Subtest: remote adapter sends no center or distance while country scope remains mandatory
+ok 33 - remote adapter sends no center or distance while country scope remains mandatory
+  ---
+  duration_ms: 159.316242
+  type: 'test'
+  ...
+# Subtest: job response rejects wrong remote/local view and expiry at read boundary
+ok 34 - job response rejects wrong remote/local view and expiry at read boundary
+  ---
+  duration_ms: 274.691348
+  type: 'test'
+  ...
+# Subtest: public center transport has bounded anonymous requests and selection must return the clicked canonical place
+ok 35 - public center transport has bounded anonymous requests and selection must return the clicked canonical place
+  ---
+  duration_ms: 22.36779
+  type: 'test'
+  ...
+# Subtest: center errors and oversized replies are surfaced without an automatic retry
+ok 36 - center errors and oversized replies are surfaced without an automatic retry
+  ---
+  duration_ms: 2.897971
+  type: 'test'
+  ...
+# Subtest: clicked-page metadata is bound to the exact URL, audience/filter signature, card and age
+ok 37 - clicked-page metadata is bound to the exact URL, audience/filter signature, card and age
+  ---
+  duration_ms: 64.204685
+  type: 'test'
+  ...
+# Subtest: homepage choice accepts one supported tab and defaults other values to listings
+ok 38 - homepage choice accepts one supported tab and defaults other values to listings
+  ---
+  duration_ms: 1.293602
+  type: 'test'
+  ...
+# Subtest: homepage handoff keeps the exact common search and omits domain filters and paging
+ok 39 - homepage handoff keeps the exact common search and omits domain filters and paging
+  ---
+  duration_ms: 1.517649
+  type: 'test'
+  ...
+# Subtest: new home navigation opens listings with the common search instead of another landing page
+ok 40 - new home navigation opens listings with the common search instead of another landing page
+  ---
+  duration_ms: 0.3195
+  type: 'test'
+  ...
+# Subtest: malformed common locations and duplicate keywords remain malformed across home and domain links
+ok 41 - malformed common locations and duplicate keywords remain malformed across home and domain links
+  ---
+  duration_ms: 1.090258
+  type: 'test'
+  ...
+# Subtest: only exact home and discovery routes transfer search context
+ok 42 - only exact home and discovery routes transfer search context
+  ---
+  duration_ms: 0.174773
+  type: 'test'
+  ...
+# Subtest: homepage URL edits and country clearing stay on home, and browser Back restores the actual context
+ok 43 - homepage URL edits and country clearing stay on home, and browser Back restores the actual context
+  ---
+  duration_ms: 87.131845
+  type: 'test'
+  ...
+# Subtest: legacy home navigation stays a native listings link with common context and accessible props
+ok 44 - legacy home navigation stays a native listings link with common context and accessible props
+  ---
+  duration_ms: 104.871333
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1734.732104

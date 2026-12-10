@@ -1,4 +1,13 @@
-# Homepage search browser regression
+# Historical homepage checks
+
+The separate landing page shipped in `8d4e143` is superseded by direct
+discovery entry. Its original proof files describe that release, not the
+current entry behavior. Shared navigation tests here follow the corrected
+canonical links. Current route/result/browser checks and evidence live in
+`tests/direct-discovery`; do not rerun this historical browser fixture as a
+current homepage acceptance check.
+
+## Historical fixture and commands
 
 `browser.mjs` bundles the actual V2 page, shell, header, mobile navigation,
 homepage search feature, discovery hooks, HTTP response parsing and location

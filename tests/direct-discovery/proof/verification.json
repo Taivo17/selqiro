@@ -1,0 +1,129 @@
+{
+  "format": "selqiro-direct-discovery-verification-20261210-v1",
+  "status": "PASS_LOCAL_PREPARATION",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "base_commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "base_tree": "0970d583589ec125607333dcd574045b63f2c58a",
+  "product_contract": "General entry and logo open existing listing results without a separate homepage form; services/jobs remain one choice away. Common search context and existing result readers remain the basis.",
+  "application_source_sha256": {
+    "app/page.tsx": "55bbe4abcaa013915461ebe106ec7407c04b95f6c2d2abbc772aab6a2ec858b8",
+    "app/v2/page.tsx": "b036a3a7798c82c87709453704e092567e78f1f81d76fc061697dd1abcbf51fa",
+    "components/v2/layout/V2Header.tsx": "8cd6683b0896d501587d1ce221e2c8fe25f4f38a7e9f8eb78434db818ffebd76",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "c3a11b7378d11c2240db9d26257a4e4c5183742abfc851fd55ec75b45161f247",
+    "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx": "763b0cd5887c8b46d9a20aeeb3c9e3cc0facb4c2f5517030694c690677a827e3",
+    "src/shared/discovery/discoveryLocation.ts": "8763237400a57ec8d8cf7d317fafe08d87e80fe8477c2734b20136eb54bd17a7",
+    "src/shared/discovery/discoveryEntry.ts": "45178e55656b8c6a5182322aa15fc8e290c837872229233585cb27fb5a8cdc24"
+  },
+  "test_source_sha256": {
+    "tests/direct-discovery/entry.test.cjs": "728625f74841c42f6c2c42a130b29792700ece01c9f604f562924996b1a4fbd9",
+    "tests/direct-discovery/browser.mjs": "0c1d8cc07b1782d59ffd76774f7efec4f4bf85a831f0c70c8081ad1fdb4e395b",
+    "tests/direct-discovery/fixture.jsx": "3e44956fdba4019ed54dd9317da5be1b0c772bf49329fb4f3c5343b2d904390e",
+    "tests/direct-discovery/native-next-smoke.mjs": "acc58341a56a646311163b1432e4383f32b06c3276d57c43e3d294c411454799",
+    "tests/home-search/navigation.test.cjs": "101193eded6cd51f7a4080ccd217c72a6fb64d5b56ec35014b86dbe3261478c3",
+    "tests/discovery-location-v1/frontend.test.cjs": "b8ab7fb5cde0092953f95ac8ebeaa4a9ff48801bd30a0b5f9bcb47cde10b6104",
+    "tests/discovery-location-v1/frontend-hooks.test.cjs": "4d98219bc637013ca530362c4f40e2449158a542ddb90ded217cd4376e96ceeb"
+  },
+  "node": {
+    "command": "node --test --test-reporter=tap tests/direct-discovery/entry.test.cjs tests/home-search/navigation.test.cjs tests/discovery-location-v1/frontend.test.cjs tests/discovery-location-v1/frontend-hooks.test.cjs",
+    "tests": 44,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "evidence": "all-tests.tap"
+  },
+  "lint": {
+    "exit_code": 0,
+    "command": "node node_modules/eslint/bin/eslint.js app/page.tsx app/v2/page.tsx components/v2/layout/V2Header.tsx src/features/v2-shell/components/V2MobileNavigation.tsx src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx src/shared/discovery/discoveryLocation.ts src/shared/discovery/discoveryEntry.ts",
+    "scope": "The seven changed application files; captured tool exit was 0 with no diagnostics."
+  },
+  "build": {
+    "exit_code": 0,
+    "next_version": "16.4.6",
+    "typescript": "PASS",
+    "routes": 68,
+    "build_id": "mxlvyybQ91sv9WXSRsS8l",
+    "evidence": "build.log",
+    "original_log_sha256": "b17af5e094178dc12b3a6094df3d4cbe7f957619cff32f2131753cf9cb76c5c6",
+    "normalization": "Trailing whitespace and blank EOF lines removed from archived log only. Original build output retained outside the checkout.",
+    "configuration": "Synthetic https://selqiro-build.invalid and local integration v1; no production credentials.",
+    "built_files_sha256": {
+      ".next/BUILD_ID": "2bdf7c39eac7c788c9d37627060528f83aad49749fb6d1d3676721f77bb830b6",
+      ".next/server/app-paths-manifest.json": "fc2e84ec9d53a3595615eed6c26f1da1a5fc7faae0179de14092db0a15382eaa",
+      ".next/server/app/page.js": "01f18ee0a3bb1404d05a1445d61d05de32405968f657cf883a39a1d5318c3f3b",
+      ".next/server/app/v2/page.js": "ff3064dddab0ddba70bb6e743820e9ee49086f3b289fc8bccc3f6df69755f1f1",
+      ".next/server/app/v2/services/page.js": "3e19ce96fed869276c400b8ca3360e4a7137f6e72e640590d6db6275d53278d0",
+      ".next/server/app/v2/jobs/page.js": "59d2979ac2d31a540875457ea1dd3d14999978b7455089d084b4223a618c7a79",
+      ".next/server/app/v2/products/page.js": "24de336d52708bc773c31ec42ed5ca1ca5e0cc09deca1b2a9f321e103b785d7b",
+      ".next/static/chunks/1ogpo_m34xgpt.css": "92d68c356e8ab84231a351edd3f392e052a92db11f0bf01ff41cfa81a120b67f",
+      ".next/static/chunks/3v-nguli78e09.css": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+    }
+  },
+  "component_browser": {
+    "passed": 9,
+    "failed": 0,
+    "source_count": 107,
+    "evidence": "browser.json",
+    "boundary": "Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here; native redirects are tested separately."
+  },
+  "native_next_browser": {
+    "passed": 7,
+    "failed": 0,
+    "http_redirect_variants": 9,
+    "source_count": 27,
+    "evidence": "native-next.json",
+    "boundary": "Actual Next 16 production server, root and /v2 redirects, built discovery routes, React hydration, Next Link, browser Back, header/mobile navigation and production CSS. Fresh anonymous browser context uses English by default. Every nonlocal browser HTTP request receives a local synthetic failure; same-origin API requests are blocked too. No result rows, Supabase database, place/provider service, hosted deployment or real account behavior is verified.",
+    "cleanup": {
+      "browser_closed": true,
+      "server_group_stopped": true,
+      "server_exit": {
+        "code": 143,
+        "signal": null
+      }
+    }
+  },
+  "visual_review": {
+    "reviewed_by_root": [
+      "direct-discovery-desktop-empty-query.png",
+      "direct-discovery-mobile-320-results.png"
+    ],
+    "widths_tested": [
+      390,
+      320
+    ],
+    "horizontal_overflow": false,
+    "mobile_actions": [
+      "Leia",
+      "Lisa",
+      "Sõnumid",
+      "Minu ala"
+    ],
+    "mobile_boundary": "Cards load with empty keyword before user action. Existing search/location controls place cards below the first mobile viewport; above-the-fold cards are not claimed.",
+    "screenshot_files": "Local test screenshots are identified by their hashes in the respective browser reports; no user screenshots are copied into source."
+  },
+  "independent_review": {
+    "result": "no_release_blockers",
+    "evidence": "entry-review.json"
+  },
+  "previous_release": {
+    "evidence": "previous-installation-audit.json",
+    "technical_installation_confirmed": true,
+    "separate_homepage_product_acceptance": false
+  },
+  "boundaries": [
+    "No database, storage, keychain, profile, email, payments, AI or dependency changes.",
+    "No synthetic fixture records were added to application content.",
+    "Local browser results do not prove hosted data, real accounts, production deployment or real phone acceptance.",
+    "No real Next detail page is tested by the component fixture; it uses actual card return metadata and a placeholder detail destination.",
+    "New Mac installation, new Ready / Production and user acceptance remain pending."
+  ],
+  "evidence_sha256": {
+    "all-tests.tap": "955dac7eb56afd776ad6d21fbd2b81c2585eb4599286e61bb4a73734cabbafc8",
+    "browser.json": "c1bb05745af4fa0aa336696492e110a0c821881bc143db43f82cec093e61f6e7",
+    "build.log": "f686eb04b962ac85d6abe6a1acb1fcb1cb00fe3cd9fa0a85bf8bfae0d6a32873",
+    "entry-review.json": "33e66b8c15076eba75cba6e8d10b2ca460ebed3f02c0d3c2e17be5220b3d2975",
+    "native-next.json": "f52bc8c35820e351ffb7877e1310a4a15aa4955bbef45d264099e22149373e4e",
+    "previous-installation-audit.json": "75a3623117dcfd62ec30562db7b41d4ad6594debc6be31071a72f188e2e59fbd"
+  }
+}

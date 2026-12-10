@@ -1,0 +1,166 @@
+{
+  "code_only_scope": {
+    "counters": {
+      "api_request_count": 0,
+      "database_apply_count": 0,
+      "keychain_read_count": 0,
+      "storage_update_count": 0
+    },
+    "foreign_operation_intents_absent": true,
+    "request_counts": {
+      "api_requests": 0,
+      "database_requests": 0,
+      "storage_requests": 0
+    },
+    "states": {
+      "account_closure_deletion": "not_performed",
+      "api_operations": "not_performed",
+      "application_row_deletion": "not_performed",
+      "database": "not_performed",
+      "dependency_install": "not_performed",
+      "keychain_operations": "not_performed",
+      "legacy_ad_backfill": "not_performed",
+      "provider_configuration": "not_performed",
+      "smtp_auth_configuration": "not_performed",
+      "storage_object_operations": "not_performed",
+      "storage_operations": "not_performed",
+      "storage_state": "not_performed"
+    }
+  },
+  "evidence_boundary": {
+    "browser_status_in_report": "NOT_CHECKED",
+    "database_storage_keychain_or_service_api_called_here": false,
+    "fresh_remote_read_performed_here": false,
+    "independent_signed_mac_attestation": false,
+    "installer_executed_here": false,
+    "mac_build_artifacts_attached": false,
+    "mac_index_bytes_attached": false,
+    "raw_mac_test_or_build_logs_attached": false,
+    "raw_report_copied_publicly": false,
+    "report_consistency_and_hash_audit_only": true,
+    "separate_ready_production_screenshot": "Supplied by the user; parent agent owns its review. Not established by this execution report audit.",
+    "vercel_status_in_report": "READY_NOT_CHECKED"
+  },
+  "format": "selqiro-home-search-mac-report-audit-20261210-v1",
+  "immutable_prior_delivery": {
+    "added": 23,
+    "entry_sha256": "572f37ffe1cb62a2240e981856f987b1331d0ab221bf7efc080bd354134d4005",
+    "manifest_pins_verified": 57,
+    "manifest_sha256": "345a5ea3ba10f61bcae8abe94fd5492ba0f4880757f0ea6758fc2f1bec31bc3e",
+    "modified": 13,
+    "payload_files": 36,
+    "zip_bytes": 563934,
+    "zip_files": 59,
+    "zip_sha256": "3027610798e30bc7d86c71d37d1430825a16fc25d72f7a77ea7677f02789fa19"
+  },
+  "input": {
+    "finished_at_utc": "2026-12-10T16:09:12.169+00:00",
+    "report_bytes": 1092710,
+    "report_sha256": "67112c6baba9f58055c76ebcbf48af871c4d9e2cb1f7f75541070043c4c3da4e",
+    "started_at_utc": "2026-12-10T16:08:05.676+00:00"
+  },
+  "next_base": {
+    "accepted_dependencies_sha256": "b1537807de1214d4f535f7094a2583f38c07b1be89b767e811ebd4dd9fd92f9e",
+    "accepted_input_report_bytes": 1092710,
+    "accepted_input_report_sha256": "67112c6baba9f58055c76ebcbf48af871c4d9e2cb1f7f75541070043c4c3da4e",
+    "accepted_inventory_bytes": 863227,
+    "accepted_inventory_sha256": "9a2d3c3ba1b3df88cc13dc20b8bca4f8b3186578edca59b29a84742012669e27",
+    "all_committed_blob_bytes_verified_locally": true,
+    "commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+    "complete_index_entries_sha256": "4fa37b9215e5b37b938c5e83b2d33954d974ecc1954fc8e6e62c4ad0e37c69f7",
+    "dependency_installed_lock_sha256": "b2c134e290bc64ab86f7638a6a2fa0c93dbd101ca2e7162a46172c206616bfe0",
+    "dependency_lock_sha256": "881953199f41d902987b85866c1d12a67e856f582a7e826dbcbc305f99e6696d",
+    "dependency_package_sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+    "journal_inventory_entries_source": "84f6357973a944af8af3864e821cac3ed47a8c935cf3d6f9e64441532025112c",
+    "source_count": 3564,
+    "tree": "0970d583589ec125607333dcd574045b63f2c58a"
+  },
+  "product_direction_acceptance": "Correction required: the user intended direct listings/results entry and removal of the separate homepage. Successful technical execution does not accept the superseded homepage direction.",
+  "reported_execution": {
+    "all_commands": 597,
+    "all_commands_cleanup_confirmed": true,
+    "base_commit": "5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3",
+    "build_artifact_hashes": 73,
+    "build_artifact_map_sha256": "ed7a27684a010057fcf98dbc0def0eaed5a4a29bb7b83261d37c137d5d01839f",
+    "build_id_sha256": "ecf03534c2a32fd5daf161a4ae6988c0ec13f8521dce68d8f1d51648a5a0ef1a",
+    "build_routes": 68,
+    "checks": {
+      "build": {
+        "command_sequence": 246,
+        "proof": {
+          "compiled_successfully": true,
+          "framework": "Next.js",
+          "version": "16.4.6"
+        },
+        "status": "passed",
+        "stdout_bytes": 2716,
+        "stdout_sha256": "1771606febc57c56901daa18d2da181f68c7bfa8d224d800bb8ef978bbab35fa"
+      },
+      "handoff": {
+        "command_sequence": 191,
+        "proof": {
+          "generated_handoff": "matches_current_state"
+        },
+        "status": "passed",
+        "stdout_bytes": 19,
+        "stdout_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583"
+      },
+      "v2_home_search": {
+        "command_sequence": 136,
+        "proof": {
+          "cancelled": 0,
+          "fail": 0,
+          "pass": 13,
+          "reporter": "tap",
+          "required_tests": [
+            "homepage choice accepts one supported tab and defaults other values to listings",
+            "homepage handoff keeps the exact common search and omits domain filters and paging",
+            "returning home remembers the source domain while repeated home navigation keeps its choice",
+            "malformed common locations and duplicate keywords remain malformed across home and domain links",
+            "only exact home and discovery routes transfer search context",
+            "homepage URL edits and country clearing stay on home, and browser Back restores the actual context",
+            "home navigation stays a native link with common context and preserved accessible props",
+            "empty keyword searches all three real domains within the chosen country without profile RPCs",
+            "center resolution, place editing and navigation pending each block submit until their gate clears",
+            "a missing center blocks navigation until a deliberate whole-country choice repairs the location",
+            "malformed or legacy location context cannot submit or become valid through keyword and domain edits",
+            "duplicate, oversized and control-character keywords block submit until explicit keyword repair",
+            "keyword composition blocks Enter and submit; ordinary Enter then navigates exactly once"
+          ],
+          "skipped": 0,
+          "suites": 0,
+          "tests": 13,
+          "todo": 0,
+          "unselected_pattern_skips": 0
+        },
+        "status": "passed",
+        "stdout_bytes": 3358,
+        "stdout_sha256": "7f5f3260ad7b385a9ec78fc6ea7c536583f698866fa7d5b36f3fefcce6653996"
+      }
+    },
+    "checks_before_stage_commit_and_push": true,
+    "commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+    "commit_command_sequence": 450,
+    "commit_parent_exact": true,
+    "dependencies_match_accepted_snapshot": true,
+    "package_and_check_input_pins_match": true,
+    "payload_scope_exact": true,
+    "permitted_absent_mirror_config_exits": 24,
+    "push": "verified",
+    "push_command_sequence": 563,
+    "related_runtimes_observed": 0,
+    "remote_readbacks_after_push": 3,
+    "runtime_observation_phases": [
+      "before_source_writes",
+      "before_fresh_build",
+      "before_commit_and_publish"
+    ],
+    "runtime_probes": 12,
+    "runtime_signals_sent": false,
+    "scope": "v2_home_search",
+    "source_files": 3564,
+    "stage": "complete",
+    "tree": "0970d583589ec125607333dcd574045b63f2c58a"
+  },
+  "result": "PASS_REPORT_MATCHES_SEALED_RELEASE"
+}

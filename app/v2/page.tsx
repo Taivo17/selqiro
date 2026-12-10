@@ -1,10 +1,8 @@
-import V2Shell from "../../components/v2/layout/V2Shell";
-import V2HomePage from "../../components/v2/home/V2HomePage";
+import { redirect } from "next/navigation";
+import { discoveryEntryHref, type DiscoveryEntrySearchParams } from "../../src/shared/discovery/discoveryEntry";
 
-export default function V2Page() {
-  return (
-    <V2Shell>
-      <V2HomePage />
-    </V2Shell>
-  );
+export default async function V2EntryPage({ searchParams }: {
+  searchParams: Promise<DiscoveryEntrySearchParams>;
+}) {
+  redirect(discoveryEntryHref(await searchParams));
 }

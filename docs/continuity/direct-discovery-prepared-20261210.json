@@ -1,0 +1,55 @@
+{
+  "format": "selqiro-direct-discovery-prepared-20261210-v1",
+  "status": "LOCAL_CHANGE_VERIFIED_AWAITING_MAC_RELEASE",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "base_commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "base_tree": "0970d583589ec125607333dcd574045b63f2c58a",
+  "work_branch": "work/otse-kuulutustesse-20261210",
+  "correction_source": "User supplied prior-conversation excerpt: remove the separate homepage and open actual listings immediately. See home-search-installation-20261210.json.",
+  "application_changes": [
+    "app/page.tsx",
+    "app/v2/page.tsx",
+    "components/v2/layout/V2Header.tsx",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx",
+    "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx",
+    "src/shared/discovery/discoveryLocation.ts",
+    "src/shared/discovery/discoveryEntry.ts"
+  ],
+  "proof": "tests/direct-discovery/proof/verification.json",
+  "proof_sha256": "4c01a2a4cd7b1c66a5bde3d5af8a45ab667da2380354d0d452ff15ec7b0249b2",
+  "checks": {
+    "node_passed": 44,
+    "component_browser_passed": 9,
+    "native_next_browser_passed": 7,
+    "native_http_redirect_variants": 9,
+    "changed_application_lint": "PASS",
+    "fresh_build": "PASS",
+    "next_version": "16.4.6",
+    "routes": 68,
+    "build_id": "mxlvyybQ91sv9WXSRsS8l"
+  },
+  "updater": {
+    "name": "selqiro-otse-kuulutustesse-20261210",
+    "expected_source_count": 3564,
+    "scope": "Code only, exact baseline and complete tree/index checks, local test/handoff/fresh build before commit/push.",
+    "mac_command": "python3 -I -B \"$HOME/Downloads/selqiro-otse-kuulutustesse-20261210/uuenda.py\" --publish",
+    "mac_run": "PENDING",
+    "vercel_ready_production": "PENDING",
+    "user_acceptance": "PENDING"
+  },
+  "preserved_acceptance": [
+    "Desktop and phone publication with two draft photos.",
+    "Publication-time ordering.",
+    "Phone location search; changing search location preserves profile location."
+  ],
+  "next_stage": "After direct entry is accepted: profile introduction, following, image posts and real News, as recorded in PRODUCT_WORK_QUEUE.md.",
+  "publication_approval": {
+    "status": "PENDING_EXPLICIT_APPROVAL",
+    "blocked_action": "GitHub create_tree to Taivo17/selqiro",
+    "source": "automatic_approval_review",
+    "reason": "Implementation was authorized, but the review requires explicit authorization to disclose changed source, tests, proofs and technical documentation to the external repository.",
+    "new_remote_tree_branch_or_pr_created": false,
+    "retry_or_alternate_upload_performed": false,
+    "allowed_continuation": "Finish and present the local reviewed package, then ask for this publication approval. Do not execute or ask the user to execute --publish while approval is pending."
+  }
+}

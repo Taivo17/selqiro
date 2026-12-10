@@ -1,72 +1,71 @@
-# Selqiro — otsingukeskse avalehe väljalase
+# Selqiro — otse kuulutustesse avanemine
 
-10.12.2026. **Uus avaleht on kohalikult kontrollitud ja paigaldamiseks valmis.**
-Kinnitatud Productioni lähtekoht on endiselt main
-`5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3`. Uue avalehe Maci paigaldus ja
-Verceli Ready / Production ei ole veel selle dokumendi alusel kinnitatud.
+10.12.2026. **Kasutaja kokkulepe: eraldi avaleht jääb ära.** Portaali
+üldaadress ja logo avavad kohe olemasoleva kuulutuste vaate.
+
+Paigaldatud lähtekoht on `main 8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1`.
+Selle Maci raport, push ning sama commit'i Ready / Production kuvatõmmis on
+kontrollitud. Eelmise eraldi otsinguvormiga avalehe tootetõlgendus ei ole
+vastu võetud; käesolev parandus viib sisenemise kasutaja varasema kokkuleppega
+vastavusse. Uue paranduse Maci väljalase on veel ootel.
+
+**Avaldamise luba on ootel.** Automaatne kinnituskontroll peatas paranduse
+lähtekoodi, testide ja tehniliste tõendite üleslaadimise GitHubi hoidlasse
+`Taivo17/selqiro`. Kohalik parandus on valmis ülevaatamiseks. Ära käivita
+`--publish` enne selle paranduse avaldamise kinnitamist.
 
 ## Mis muutub
 
-Avaleht avab päris otsingu valikutega **Kuulutused / Teenused / Töö**.
-Märksõna võib jääda tühjaks. Kasutaja valib riigi ning soovi korral kinnitatud
-linna/piirkonna. Otsing viib olemasolevasse tulemuste vaatesse, kus jäävad alles
-valdkonna filtrid ja leheküljed. Päise/logo/mobiilimenüü lingid ja brauseri
-Tagasi säilitavad ühise otsingu konteksti.
+- Üldaadress ja `/v2` avavad kohe `/v2/products` tegelikud tulemused.
+  Märksõna ja linna valimine pole sirvimise eeltingimus.
+- Logo ja „Leia” avavad kuulutused. Teenused ja töö on ühe valiku kaugusel.
+  Märksõna, riik ja kinnitatud keskpunkt säilivad rubriikide vahel.
+- Arvuti päises on üks rubriikide menüü. Telefonis jäävad ülal rubriigid ning
+  all Leia / Lisa / Sõnumid / Minu ala. Uudised lisandub päris uudistevooga.
+- Vanad teenuse/töö otselingid ja nende päringu väärtused säilivad.
+  Puuduliku või vigase asukohaga link ei muutu vaikimisi laiemaks otsinguks.
 
-Näidiskuulutused, kujuteldavad hinnad/kaugused ja tegevuseta nupud eemaldatakse.
-Lisamise ja Minu ala lingid viivad olemasolevatesse vaadetesse. Uudiste varasem
-näidislink naaseb päris uudiste etapis. Asukohavalija „Proovi uuesti” jääb nüüd
-kasutatavaks nii Tabiga liikudes kui ka hiirega vajutades.
+Asukoha, tulemuste, filtrite, piltide, detailvaate ja avaldamise olemasolevad
+moodulid jäävad kasutusse. Uut SQL-i ega teenuse seadistust pole vaja.
 
 ## Üks paigalduskäsk
 
-Paki **selqiro-avalehe-otsing-20261210.zip** Downloads-kaustas lahti. Käivita:
+Pärast selle paranduse avaldamise kinnitamist paki
+**selqiro-otse-kuulutustesse-20261210.zip** Downloads-kaustas lahti.
+Käivita olemasolevas terminalis:
 
 ```sh
-python3 -I -B "$HOME/Downloads/selqiro-avalehe-otsing-20261210/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-otse-kuulutustesse-20261210/uuenda.py" --publish
 ```
 
-Paigaldaja nõuab kasutaja olemasolevat Apple Silicon Maci, hoidlat
-`/Users/taivo/selqiro`, täpset main 5bfe267 alust, muutmata indexit ja kinnitatud
-remote'i. Ta kontrollib juba paigaldatud sõltuvusi, säilitab varukoopia,
-paigaldab täpselt seotud failid ning käivitab 13 avalehe testi, genereeritud
-üleandmise kontrolli ja värske build'i. Commit ja push järgnevad alles edukale
-kontrollile. Sõltuvusi uuesti ei paigaldata; SQL-i, Storage'i, võtmeid ega
-profiiliandmeid selles töös ei muudeta.
+Uus paigaldaja nõuab kasutaja Apple Silicon Maci, hoidlat
+`/Users/taivo/selqiro`, täpset `main 8d4e143` alust, muutmata indexit ning
+kinnitatud remote'i. Ta kontrollib juba paigaldatud sõltuvusi, säilitab
+varukoopia ja paigaldab seotud failid. **44 sihitud kontrolli, genereeritud
+üleandmise kontroll ja värske ehitus peavad läbima enne commit'i/push'i.**
 
 Lõpus prinditakse `SAADA SEE FAIL:` koos sama jooksu unikaalse Downloads
 JSON-raporti teega ning fail valitakse võimalusel Finderis. Saada see raport.
-Kui raportit ei loodud, saada STOP-rida. Varasemaid päevikuid ega raporteid
-ei lähtestata. Ootamatu kohaliku või origin/main seisu korral peatutakse.
+Kui raportit ei loodud, saada STOP-rida. Varasemaid päevikuid ja lõpetatud
+paigaldajaid ei lähtestata. Ootamatu kohaliku või origin/main seisu korral
+peatus säilitab sama jooksu tõendid.
 
-## Kontrollitud enne väljastamist
+## Kontrolli ja avaldamise piir
 
-- 40/40 Node-kontrolli: 7 avalehe navigeerimist, 6 saatmise tõket ning
-  27 senise otsingu frontend/hook'i kontrolli.
-- Muudetud rakenduse lint ning värske Next.js 16.4.6 build koos TypeScriptiga
-  ja 68 teega läbisid.
-- 13/13 tegelike komponentide brauserijuhtu: asukoha valik, taastamine,
-  hilised vastused, klaviatuur, eesti/inglise keel, 320/390 px vaated.
-- 6/6 eraldi päris Nexti tootmisserveri juhtumit: tegelik navigeerimine,
-  brauseri Tagasi ning päise ja mobiilimenüü konteksti säilimine.
+Koodi 44 Node-kontrolli, muudetud rakenduse lint ning värske Next.js 16.4.6
+ehitus koos TypeScriptiga ja 68 teega on läbinud. Läbisid ka 9 tegelike
+komponentide brauserikatset ning 7 päris Nexti brauserikatset, sealhulgas
+9 HTTP-ümbersuunamist. 390 ja 320 px vaadetes horisontaalset ülevoolu polnud.
+Täpsed piirid ja räsid on `tests/direct-discovery/proof/verification.json`
+failis. Kohalikud sünteetilised vastused ei kinnita Productioni uut
+väljalaset ega kasutaja päris telefoni.
 
-Brauserikatsete teenusevastused on kontrollitud ja sünteetilised. Päris Nexti
-katses on välised lugemised blokeeritud. Need katsed ei kinnita päris
-telefoniseadet, teenuse andmekatvust, koormust ega Productioni väljalaset.
-Tõendid: `tests/home-search/proof/verification.json` ning
-`home-search-prepared-20261210.json`.
+Pärast paigaldust võrdle raporti commit'i Verceli uue **Ready / Production**
+reaga. Ava portaali üldaadress: kuulutused koos otsingu ja filtritega peavad
+avanema kohe. Kontrolli arvutis ja telefonis logo/Leia, rubriigi vahetust
+ning detailist Tagasi liikumist. Seni vastu võetud fotode, mustandite,
+avaldamisaja ja telefoni asukoha katseid pole vaja korrata.
 
-## Pärast Ready / Production
-
-Võrdle paigaldusraporti commit'i Verceli uue **Ready / Production** reaga.
-Seejärel ava avaleht ja proovi märksõna koos valitud asukohaga; vaheta
-Kuulutused/Teenused/Töö, ava tulemused ja liigu Tagasi. Järgmine tooteetapp
-pärast avalehe vastuvõttu on profiili tutvustus, jälgimine, piltidega teated
-ja Uudised. Täielik taastatud järjekord on `PRODUCT_WORK_QUEUE.md` failis.
-
-## Varasemad vastuvõtud säilivad
-
-Kahe fotoga mustandist avaldamine arvutis ja telefonis, esimese avaldamisaja
-järjestus ning telefonis asukohaotsing ja profiili asukoha säilimine on
-kasutaja kinnitatud. Nende vanu paigaldajaid ega juba läbitud käsikatseid ei
-korrata. Täpsed tõendipiirid säilivad vastuvõtufailides.
+Järgmine tooteetapp pärast sisenemise vastuvõttu on profiili tutvustus,
+jälgimine, piltidega teated ja päris Uudised. Täielik järjekord on
+`PRODUCT_WORK_QUEUE.md` failis.

@@ -18,7 +18,9 @@ test('shared shell search links expose native context URLs while detail and unre
  pathname='/v2/job/one';h.rerender();assert.equal(h.current.props.href,'/v2/products');
  assert.equal(Navigation({...props,href:'/v2/messages'}).props.href,'/v2/messages');
  const Header=h.load('components/v2/layout/V2Header.tsx').default;
- assert.equal(nodes(Header({}),node=>node.type===Navigation&&['/v2/products','/v2/services','/v2/jobs'].includes(node.props.href)).length,3);
+ const headerTree=Header({}),desktop=nodes(headerTree,node=>node.type==='nav')[0];
+ assert.equal(nodes(desktop,node=>node.type===Navigation&&['/v2/products','/v2/services','/v2/jobs'].includes(node.props.href)).length,3);
+ assert.equal(nodes(headerTree,node=>node.type===Navigation&&node.props.children==='Selqiro')[0].props.href,'/v2/products');
  const Mobile=h.load('src/features/v2-shell/components/V2MobileNavigation.tsx').default;
  const mobileTree=Mobile({pathname:'/v2/jobs'}),find=nodes(mobileTree,node=>node.props?.item?.id==='find')[0];
  assert.ok(find);const findLink=find.type(find.props);assert.equal(findLink.type,Navigation);assert.equal(findLink.props.href,'/v2/products');

@@ -1,0 +1,25 @@
+{
+  "base_commit": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "boundary": "Exact previously installed handoff preserved before correcting the separate-homepage interpretation.",
+  "files": [
+    {
+      "bytes": 12944,
+      "file": "CURRENT_STATE.json",
+      "sha256": "2c839f3407656e5af19d99db60f443a15ddd843db06ecd48690cdcaf97d9417a",
+      "source": "docs/continuity/CURRENT_STATE.json"
+    },
+    {
+      "bytes": 12961,
+      "file": "99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "8c5959c822eebbe8decab19118d259f9af0d52d16bda875598eff3098e84cc93",
+      "source": "docs/99_V2_HANDOFF_NEXT_CHAT.md"
+    },
+    {
+      "bytes": 3655,
+      "file": "HOSTED_PORTAL.md",
+      "sha256": "5fb81b7ca13b835af626f8592a74df8f5a5f553b7f0a758557282ecfa9312548",
+      "source": "docs/continuity/HOSTED_PORTAL.md"
+    }
+  ],
+  "format": "selqiro-direct-entry-prior-state-20261210-v1"
+}
