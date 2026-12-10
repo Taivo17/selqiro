@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { OwnerHorseOfferImage } from "../../../entities/horse-offer/model/types";
-import { validateListingCreateImage } from "../../listing-create/model/imageSelection";
+import { useOwnerHorsePhotoSelection, type HorsePhotoSelectionScope } from "../model/useOwnerHorsePhotoSelection";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { horsePublicationMessages } from "../../horse-publication/model/horsePublicationMessages";
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
@@ -15,12 +15,21 @@ export const horseEditorGalleryDirty = (images: readonly OwnerHorseOfferImage[],
   images.length !== photos.length || photos.some((photo, index) => photo.file || photo.image?.id !== images[index]?.id || photo.isPrimary !== images[index]?.isPrimary);
 
 const button = "rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-bold disabled:opacity-40";
-export default function OwnerHorseGalleryEditor({photos, disabled, onChange, title, actor}: {
+export default function OwnerHorseGalleryEditor({photos, disabled, onChange, title, actor, selection: scope}: {
   photos: readonly HorseEditorPhoto[]; disabled: boolean; onChange: (photos: HorseEditorPhoto[]) => void; title: string;
-  actor?: PublicationActor | null;
+  actor?: PublicationActor | null; selection: HorsePhotoSelectionScope;
 }) {
   const {t} = useV2Translation(horsePublicationMessages), picker = useRef<HTMLInputElement>(null);
-  const [previews, setPreviews] = useState<Record<string, string>>({}), [error, setError] = useState(false);
+  const [previews, setPreviews] = useState<Record<string, string>>({});
+  const selection = useOwnerHorsePhotoSelection({photos, disabled, scope, onChange});
+  const cancelSelection = selection.cancel;
+  useEffect(() => {
+    const input = picker.current;
+    if (!input) return;
+    const cancel = () => {input.value = ""; cancelSelection();};
+    input.addEventListener("cancel", cancel);
+    return () => input.removeEventListener("cancel", cancel);
+  }, [cancelSelection]);
   useEffect(() => {
     const urls: Record<string, string> = {};
     for (const photo of photos) if (photo.file) urls[photo.key] = URL.createObjectURL(photo.file);
@@ -36,7 +45,7 @@ export default function OwnerHorseGalleryEditor({photos, disabled, onChange, tit
     if (next.length && !next.some(photo => photo.isPrimary)) next = next.map((photo, index) => ({...photo, isPrimary: index === 0}));
     onChange(next);
   };
-  return <fieldset disabled={disabled} className="rounded-[28px] border border-amber-200 bg-white p-6">
+  return <><fieldset disabled={disabled} className="rounded-[28px] border border-amber-200 bg-white p-6">
     <legend className="sr-only">{t("photos")}</legend>
     <h2 className="text-2xl font-black">{t("photos")}</h2><p className="mt-2 text-sm text-zinc-600">{t("photoHelp")}</p>
     <p className="mt-2 text-sm font-bold">{t("count", {count: photos.length})}</p>
@@ -56,15 +65,16 @@ export default function OwnerHorseGalleryEditor({photos, disabled, onChange, tit
         </div>
       </article>)}
     </div>
+    <button type="button" disabled={disabled || photos.length >= 10} className={`${button} mt-5`} onClick={() => {
+      if (picker.current && selection.open()) {picker.current.value = ""; picker.current.click();}
+    }}>{t("addPhotos")}</button>
+    {selection.error ? <p role="alert" className="mt-3 text-sm text-red-800">{t("checkImages")}</p> : null}
+  </fieldset>
+    {/* A picker opened while editable may return during a focus recheck. Keep
+        its native event reachable; the captured owner permission gates use. */}
     <input ref={picker} type="file" hidden accept="image/jpeg,image/png,image/webp" multiple onChange={event => {
-      if (disabled) return;
       const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = "";
-      const valid = files.filter(file => !validateListingCreateImage(file) && file.size > 0);
-      setError(valid.length !== files.length || valid.length > 10 - photos.length);
-      const additions = valid.slice(0, Math.max(0, 10 - photos.length)).map((file, index) => ({key: crypto.randomUUID(), file, isPrimary: !photos.length && index === 0}));
-      if (additions.length) onChange([...photos, ...additions]);
+      selection.select(files);
     }} />
-    <button type="button" disabled={disabled || photos.length >= 10} className={`${button} mt-5`} onClick={() => picker.current?.click()}>{t("addPhotos")}</button>
-    {error ? <p role="alert" className="mt-3 text-sm text-red-800">{t("checkImages")}</p> : null}
-  </fieldset>;
+  </>;
 }

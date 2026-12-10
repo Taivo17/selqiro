@@ -1,0 +1,44 @@
+{
+  "format": "selqiro-horse-photo-selection-node-v1",
+  "source_base": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+  "node": "v24.22.3",
+  "passed": true,
+  "cases": [
+    "horse picker: focus readiness is checked synchronously and a queued choice appends exactly once after ready render",
+    "horse picker: disabled or already rechecking openings cannot authorize a later file event",
+    "horse picker: cancellation drops its files and a fresh opening accepts the same file again",
+    "horse picker: hard owner or reload revocation cannot revive after the same authority becomes ready again",
+    "horse picker: a session leaving editing revokes the opening even if it returns before a React render",
+    "horse picker: replacement session, owner capture or invalid local draft scope discards a pending choice",
+    "horse picker: delayed append uses the latest gallery and preserves its primary photo",
+    "horse picker: validation rejects empty, unsupported and oversized files without losing valid selections",
+    "horse picker: ten-photo capacity uses the current gallery and does not authorize an eleventh opening"
+  ],
+  "boundary": "Actual photo-selection controller with synthetic permission/session event sources and File objects. Browser and owner-context integration are separately exercised by browser.mjs. No Auth, HTTP, upload or database operation.",
+  "inputs": [
+    {
+      "path": "tests/horse-draft-photos/selection.test.cjs",
+      "sha256": "198a8b40725a1c96050d39c2091feabbbd95c6246a752d95429d3ef2af22bf8e"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/useOwnerHorsePhotoSelection.ts",
+      "sha256": "0dc229c12ebdbe6686400f1289611bed953fe2666d0e9bcd7493873925c9ba77"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/useHorseOwnerContext.ts",
+      "sha256": "22990bf7348ace86cc6728463ec907a9e8323e7f6d261b5313ed0f5bf52313f2"
+    },
+    {
+      "path": "src/features/horse-offer-edit/components/OwnerHorseGalleryEditor.tsx",
+      "sha256": "0986eada1b481d52492ab843cb95a5e639c2ab4760a343950188adcadc962177"
+    },
+    {
+      "path": "src/features/horse-offer-edit/components/OwnerHorseOfferEditor.tsx",
+      "sha256": "a9b9b26f22c6a150fc717c1da5a8b7db0bb5bb128292fa49776dac32f01e0697"
+    },
+    {
+      "path": "src/features/listing-create/model/imageSelection.ts",
+      "sha256": "998d6fe61d3e42ae49f4c24940ef12fcd6946ac9836995dda4c9cc013a58649b"
+    }
+  ]
+}

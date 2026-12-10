@@ -1,56 +1,50 @@
-# Selqiro — pildisaatmise parandus
+# Selqiro — olemasoleva mustandi fotovaliku parandus
 
-10.12.2026: kahe hommikuse SOURCE PUT-i vastus oli 403 AccessDenied.
-V1 sulgemise järel alles jäänud kaks sõnumipiltide reeglit nõuavad õigusi juba
-suletud tabelile ja blokeerivad ka kuulutusepildi kontrolli. Viga on täpsete
-policy-määratlustega lokaalselt korratud. Uus pakett eemaldab need kaks reeglit
-ning parandab hobusekuulutuse taastamisvaate.
+10.12.2026: `main c3185be` on **Ready / Production** ja kasutaja on kinnitanud
+uue hobusekuulutuse avaldamist arvutis ning telefonis. Algpildi Storage-parandus
+on vastu võetud. Praegune parandus puudutab olemasoleva mustandi fotovalikut.
 
-## Üks paigalduskäsk
+## Üks käsk
 
-Laadi vestlusest **selqiro-pildisaatmise-parandus-20261210.zip**, paki see
-Downloads-kaustas lahti ja käivita Terminalis:
+Laadi `selqiro-mustandi-fotovalik-20261210.zip` alla ja paki Downloads-kaustas
+lahti. Käivita Terminalis:
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-pildisaatmise-parandus-20261210/uuenda.py" --publish
+```sh
+python3 -I -B "$HOME/Downloads/selqiro-mustandi-fotovalik-20261210/uuenda.py" --publish
 ```
 
-Pakett kontrollib main 46a5e53, kinnitatud remote’i, kogu lähtepuud/indexit ja
-olemasolevaid sõltuvusi. See paigaldab ettevalmistatud lähtekoodi, teeb sihitud
-kontrollid ja värske build’i. Seejärel kontrollib ta muutmise täpset DB-alust,
-eemaldab ühe tehinguga ainult kaks kasutuseta Storage-policy’t ning kinnitab
-seisu eraldi lugemisega. Alles seejärel teeb ta commit’i ja push’i.
+Pakett kontrollib `/Users/taivo/selqiro` täpset `main c3185be` lähtepuud,
+indeksit ja kinnitatud remote’i. See teeb privaatse varukoopia, rakendab
+fotovaliku lähtekoodi, käivitab üheksa sihitud testi, kontrollib üleandmist,
+teeb värske build’i ning seejärel commit’i ja kontrollitud push’i.
+Sõltuvusi uuesti ei paigaldata. Kasutaja muudatuse või ootamatu seisu korral
+peatus säilitab olemasolevad failid.
 
-Kontosid, kuulutusi, mustandeid, fotobaitide objekte ega vana diagnostika andmeid
-ei kustutata. V1 ligipääsu sulgemine ja SOURCE-i oma õiguskontroll säilivad.
-Kadunud SQL-vastuse järel sama kirjutust uuesti ei saadeta.
+Lõpus näitab `SAADA SEE FAIL:` just selle käivituse privaatset unikaalset
+Downloads JSON-i ning valib võimalusel sama faili Finderis. Saada see raport.
+Kui raportit ei loodud, saada täpne STOP-rida. Varasemad päevikud ja raportid
+jäävad alles; väljastatud paketti ei muudeta tagantjärele.
 
-Lõpus kuvatakse **SAADA SEE FAIL: <täpne absoluutne tee>** ning Finder proovib
-valida selle jooksu JSON-raporti. Saada fail ka STOP-i korral. Kui raportit
-pole loodud, saada STOP-rida. Vanu paigaldajaid ega diagnostikaid ei korrata.
+## Pärast uue commit’i Ready / Productionit
 
-## Olemasolev piltideta mustand
+1. Värskenda portaalilehte ja ava sama identiteediga **Minu ala**.
+2. Ava olemasoleva hobusemustandi **Muuda → Lisa fotosid** ja vali üks foto.
+3. Foto eelvaade ja loendur peavad ilmuma. Lõpeta sama mustandi avaldamine
+   ning kontrolli, et avalikus kuulutuses on pilt olemas.
+4. Saada uue commit’i Ready / Production kuvatõmmis ja selle mustandi tulemus.
 
-Tee see pärast terminali VALMIS-tulemust ja uue commit’i **Ready / Production**
-kinnitust. Vana **Jätka** kontrollib juba saadetud päringut, mille salvestamine
-keelduti; see ei alusta uut pildisaatmist ka algfotode uuesti valimisel.
+Telefoni olemasoleva mustandi teed kasutaja veel proovinud ei ole. Uute
+kuulutuste lisamine arvutis ja telefonis on juba kinnitatud.
 
-1. Ava samas brauseris ja sama identiteediga vana pooleli toiming.
-2. Vajuta **Katkesta toiming** ja oota kinnitust **Toiming on katkestatud**.
-3. Ava **Minu ala** ning olemasoleva **Mustand**-kuulutuse juures **Muuda**.
-4. Vali **Lisa fotosid**, lisa fotod ja vajuta **Avalda kuulutus**.
+## Tõendiulatus ja säilitamine
 
-Maci katses on see Taivo Garaazi olemasolev „hobutest” mustand.
-Serveris olev kuulutuse rida ning tekst säilivad; uut tühja kuulutust ei täideta.
-Tagasi tühja lisamisvormi pöördumine ega brauseri andmete kustutamine pole vajalik.
-Kui katkestamist ei saa kinnitada, jäta seis alles ja saada kuvatav teade.
+Lähtekood läbis üheksa Node-kontrolli, üheksa tegelike komponentide
+Chromiumi juhtu ja värske build’i. Brauseris on Auth/DB lugemisvastused
+sünteetilised; kohaliku faili valik ja eelvaade kasutavad päris DOM-i.
+Need ei kinnita veel uue paketi Maci paigaldust ega päris mustandi avaldamist.
+Tõendid asuvad `tests/horse-draft-photos/proof/` all.
 
-## Tõendi piir
-
-Kohalik SQL-regressioon, täpsete SQL-failide kontroll, UI brauserikatsed ja build
-on ettevalmistuse tõendid. Maci paigaldus, DB-muudatus, commit/push, Production
-ning tegelik piltidega avaldamine kinnitatakse eraldi. Varasemad õnnestunud
-kontrollid jäävad nende algse sisu ja ulatusega alles.
-
-Põhjus, esmased allikad ja kontrollid on
-`docs/architecture/source-storage-policy-repair-20261210.md`-s.
+See on ainult lähtekoodi pakett. Varasemaid SQL/Storage-parandajaid ja
+diagnostikaid selle sammu jaoks ei korrata. Mustandite kustutamine,
+brauseri andmete puhastamine ja vormi uuesti täitmine ei kuulu parandusse.
+Olemasolevad mustandid, edukad kuulutused, fotod ja päevikud säilivad.

@@ -1,0 +1,24 @@
+{
+  "format": "selqiro-continuity-preservation-v1",
+  "base_commit": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+  "files": [
+    {
+      "source": "docs/continuity/CURRENT_STATE.json",
+      "preserved": "CURRENT_STATE.json",
+      "sha256": "00a851d4be62eb9b4d15c41509311f5f625a3bd07d00d4a1ffa349a64659c02d",
+      "bytes": 15142
+    },
+    {
+      "source": "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+      "preserved": "99_V2_HANDOFF_NEXT_CHAT.md",
+      "sha256": "4d5e6af573930a88346c282ae4e21dcc9b35fed66d01f84b79ace7854166cd78",
+      "bytes": 15141
+    },
+    {
+      "source": "docs/continuity/HOSTED_PORTAL.md",
+      "preserved": "HOSTED_PORTAL.md",
+      "sha256": "88a2db8c5862aafcf182320ebfaf3661c3559e285c62c8ba7766838a95988aa2",
+      "bytes": 2816
+    }
+  ]
+}

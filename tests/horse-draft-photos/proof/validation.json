@@ -1,0 +1,169 @@
+{
+  "format": "selqiro-horse-draft-photos-validation-v1",
+  "recorded_at_utc": "2026-12-10T12:44:31.413860+00:00",
+  "source_base": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+  "application_files": [
+    {
+      "path": "src/features/horse-offer-edit/components/OwnerHorseGalleryEditor.tsx",
+      "sha256": "0986eada1b481d52492ab843cb95a5e639c2ab4760a343950188adcadc962177"
+    },
+    {
+      "path": "src/features/horse-offer-edit/components/OwnerHorseOfferEditor.tsx",
+      "sha256": "a9b9b26f22c6a150fc717c1da5a8b7db0bb5bb128292fa49776dac32f01e0697"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/useHorseOwnerContext.ts",
+      "sha256": "22990bf7348ace86cc6728463ec907a9e8323e7f6d261b5313ed0f5bf52313f2"
+    },
+    {
+      "path": "src/features/horse-offer-edit/model/useOwnerHorsePhotoSelection.ts",
+      "sha256": "0dc229c12ebdbe6686400f1289611bed953fe2666d0e9bcd7493873925c9ba77"
+    }
+  ],
+  "baseline": {
+    "passed": false,
+    "original_changed_files_match_source_base": true,
+    "native_change": [
+      {
+        "kind": "focus"
+      },
+      {
+        "kind": "file-change",
+        "files": 1,
+        "disabled": true,
+        "editorMode": "read-only"
+      }
+    ],
+    "after_same_owner_read": {
+      "mode": "publication-edit",
+      "counts": [
+        "0 fotot 10-st"
+      ]
+    },
+    "report": "tests/horse-draft-photos/proof/baseline-browser.json"
+  },
+  "node": {
+    "passed": 9,
+    "failed": 0,
+    "exit_code": 0,
+    "tap": "tests/horse-draft-photos/proof/selection.tap",
+    "report": "tests/horse-draft-photos/proof/selection-report.json"
+  },
+  "build": {
+    "exit_code": 0,
+    "build_id": "c09Y8wPuxnFF3685Z7_SW",
+    "application_inputs_unchanged": true,
+    "report": "tests/horse-draft-photos/proof/build-report.json",
+    "log": "tests/horse-draft-photos/proof/build.log"
+  },
+  "browser": {
+    "passed": 9,
+    "failed": 0,
+    "exit_code": 0,
+    "browser": "158.0.8127.0",
+    "uses_fresh_build_css": true,
+    "local_preview": {
+      "naturalWidth": 12,
+      "localBlob": true
+    },
+    "page_errors": [],
+    "blocked_requests": [],
+    "report": "tests/horse-draft-photos/proof/production-css-browser.json",
+    "screenshot": "Download package: proof/browser-screenshots/pending-focus-photo-retained.png"
+  },
+  "source_hashes_match_at_packaging": true,
+  "boundary": "Actual React editor/gallery/owner-context/session and native DOM file change with controlled focus order in Chromium; only Auth/database reads and outbound HTTP responses are synthetic. Not a real macOS dialog, phone owner-draft test, production publication or database write.",
+  "previous_recovery_test_limit": "The earlier existing-draft orchestration test called a stub gallery onChange and did not verify native picker behavior. It remains unchanged and is not used as picker proof.",
+  "artifacts": [
+    {
+      "path": "tests/horse-draft-photos/README.md",
+      "sha256": "4d07599d98224c9ff80388f56fab0e5663a79f0e5fbd403eabdf4436a6b851c1",
+      "bytes": 6018
+    },
+    {
+      "path": "tests/horse-draft-photos/all_tests.json",
+      "sha256": "d0b228556edc1a3e9b222c4747dc4c8ea3d705ae9ff8ed119ad342f0be383e69",
+      "bytes": 3030
+    },
+    {
+      "path": "tests/horse-draft-photos/browser.mjs",
+      "sha256": "02bd98e8cd2563b9d3a13444c30fecf3cc291a7edfd12f12687caaeac8cef665",
+      "bytes": 17056
+    },
+    {
+      "path": "tests/horse-draft-photos/fixture.jsx",
+      "sha256": "65fdc30e5ac9212c607ea9940b71ced66a2c82e194594cae885adf55f5bb2d79",
+      "bytes": 7852
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/baseline-browser.json",
+      "sha256": "2043258bd745e99fd62d823f65b7d50869ecd1ee6127386111a2da54be3550a4",
+      "bytes": 30133
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/build-report.json",
+      "sha256": "84080ea9541ef54f5a59772cbeafc04392ebc3ae5535a4ba614bcef3350ccc0f",
+      "bytes": 123373
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/build.log",
+      "sha256": "b9debe5b2de308df96b4b2a4d0827553a3732d4015331950c2f03baad89c98e5",
+      "bytes": 2830
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/production-css-browser.json",
+      "sha256": "023f0199545db2927496ec600157e0792a570adf3112e4d3be55beb8a33e064a",
+      "bytes": 28089
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/selection-report.json",
+      "sha256": "9715fc6810b13ac2749c91b34e3c876af00549491b26aff0cc059c2d79d39c68",
+      "bytes": 2429
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/selection.tap",
+      "sha256": "e7ee86051da6238fd9732dd7cf28fb2dc7206162f7dc8eed2fc1465ae7ad5530",
+      "bytes": 2530
+    },
+    {
+      "path": "tests/horse-draft-photos/selection.test.cjs",
+      "sha256": "198a8b40725a1c96050d39c2091feabbbd95c6246a752d95429d3ef2af22bf8e",
+      "bytes": 8310
+    }
+  ],
+  "whitelist": [
+    "src/features/horse-offer-edit/components/OwnerHorseGalleryEditor.tsx",
+    "src/features/horse-offer-edit/components/OwnerHorseOfferEditor.tsx",
+    "src/features/horse-offer-edit/model/useHorseOwnerContext.ts",
+    "src/features/horse-offer-edit/model/useOwnerHorsePhotoSelection.ts",
+    "tests/horse-draft-photos/README.md",
+    "tests/horse-draft-photos/all_tests.json",
+    "tests/horse-draft-photos/browser.mjs",
+    "tests/horse-draft-photos/fixture.jsx",
+    "tests/horse-draft-photos/proof/baseline-browser.json",
+    "tests/horse-draft-photos/proof/build-report.json",
+    "tests/horse-draft-photos/proof/build.log",
+    "tests/horse-draft-photos/proof/production-css-browser.json",
+    "tests/horse-draft-photos/proof/selection-report.json",
+    "tests/horse-draft-photos/proof/selection.tap",
+    "tests/horse-draft-photos/selection.test.cjs",
+    "tests/horse-draft-photos/proof/validation.json"
+  ],
+  "download_only_artifacts": [
+    {
+      "path": "tests/horse-draft-photos/proof/baseline-zero-photos.png",
+      "sha256": "12df6e38c6bdb17cba320d606ff8c7a5af92f0b51ead0cae860ef49f35f838d3",
+      "bytes": 476762,
+      "package_path": "proof/browser-screenshots/baseline-zero-photos.png",
+      "distribution": "User download package only; excluded from repository and Mac source payload."
+    },
+    {
+      "path": "tests/horse-draft-photos/proof/pending-focus-photo-retained.png",
+      "sha256": "32ddeb457553492a1c9158fb42e63f840351162699065382f19bed58958bcc57",
+      "bytes": 503334,
+      "package_path": "proof/browser-screenshots/pending-focus-photo-retained.png",
+      "distribution": "User download package only; excluded from repository and Mac source payload."
+    }
+  ],
+  "packaging_note": "Two synthetic browser screenshots are retained only in the user download package after automatic review refused external GitHub binary upload. Application/test source bytes and all executed evidence remain unchanged."
+}

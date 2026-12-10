@@ -142,6 +142,8 @@ export default function OwnerHorseOfferEditor({userId, offerId}: {userId: string
             </div>}
           onChange={edit => { if (editable) setForm(current => current ? edit(current) : current); }} /> : null}
         <OwnerHorseGalleryEditor title={detail.title} photos={photos} actor={context.active ? context.actor : null}
+          selection={{session: publication.session, capture: context.capturePhotoSelection,
+            allowed: !!(supportedStatus && form && context.active && formSnapshot === context.snapshot && horseLocation.ready)}}
           disabled={!editable} onChange={next => { if (editable) setPhotos(next); }} />
         {form && supportedStatus ? <fieldset disabled={!editable}>
           <HorseOfferPublicationGate offerType={form.offerType} value={confirmations} onPoliciesChange={setPolicies}

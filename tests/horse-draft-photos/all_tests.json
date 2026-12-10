@@ -1,0 +1,46 @@
+{
+  "format": "selqiro-horse-draft-photos-test-catalog-v1",
+  "node": {
+    "argv": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/horse-draft-photos/selection.test.cjs"
+    ],
+    "expected_tests": 9,
+    "subtests": [
+      "horse picker: focus readiness is checked synchronously and a queued choice appends exactly once after ready render",
+      "horse picker: disabled or already rechecking openings cannot authorize a later file event",
+      "horse picker: cancellation drops its files and a fresh opening accepts the same file again",
+      "horse picker: hard owner or reload revocation cannot revive after the same authority becomes ready again",
+      "horse picker: a session leaving editing revokes the opening even if it returns before a React render",
+      "horse picker: replacement session, owner capture or invalid local draft scope discards a pending choice",
+      "horse picker: delayed append uses the latest gallery and preserves its primary photo",
+      "horse picker: validation rejects empty, unsupported and oversized files without losing valid selections",
+      "horse picker: ten-photo capacity uses the current gallery and does not authorize an eleventh opening"
+    ]
+  },
+  "browser": {
+    "argv": [
+      "node",
+      "tests/horse-draft-photos/browser.mjs"
+    ],
+    "expected_cases": 9,
+    "case_names": [
+      "A JPEG selected during a delayed same-owner focus read appends only after readiness returns; publication remains locked meanwhile.",
+      "A valid PNG appends immediately and can be selected again after removal or picker cancellation.",
+      "A hard identity change revokes a queued selection permanently, including return to the same identity.",
+      "An unknown owner read discards pending files; successful identity retry does not revive that selection.",
+      "A publication session entering unknown recovery revokes a pending photo choice and sends no new publication or upload.",
+      "Explicit reload revokes the open picker before the owner read; a new snapshot cannot receive its old files.",
+      "A disabled picker cannot authorize a native input change, and later readiness does not adopt files without an opening ticket.",
+      "Selection validates MIME and empty files, keeps the ten-photo limit, and chooses exactly one primary photo.",
+      "Sign-out removes the editor and revokes queued files without a write."
+    ]
+  },
+  "node_dependencies": "Node built-ins and existing locked TypeScript/React only; no new install.",
+  "browser_dependencies": "Existing locked Next/TypeScript/React/Sharp plus environment-owned Playwright and Chromium; no repository dependency change.",
+  "proof_output_env": "SELQIRO_HORSE_PHOTOS_OUTPUT",
+  "css_root_env": "SELQIRO_HORSE_PHOTOS_CSS_ROOT",
+  "boundary": "Native DOM input change with controlled focus ordering in Chromium, not an actual macOS dialog or phone owner-draft check. Only Auth/database reads and outbound HTTP responses are synthetic. No real upload or database write."
+}

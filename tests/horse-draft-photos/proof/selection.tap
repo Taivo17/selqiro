@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: horse picker: focus readiness is checked synchronously and a queued choice appends exactly once after ready render
+ok 1 - horse picker: focus readiness is checked synchronously and a queued choice appends exactly once after ready render
+  ---
+  duration_ms: 2.466905
+  type: 'test'
+  ...
+# Subtest: horse picker: disabled or already rechecking openings cannot authorize a later file event
+ok 2 - horse picker: disabled or already rechecking openings cannot authorize a later file event
+  ---
+  duration_ms: 0.234953
+  type: 'test'
+  ...
+# Subtest: horse picker: cancellation drops its files and a fresh opening accepts the same file again
+ok 3 - horse picker: cancellation drops its files and a fresh opening accepts the same file again
+  ---
+  duration_ms: 0.29283
+  type: 'test'
+  ...
+# Subtest: horse picker: hard owner or reload revocation cannot revive after the same authority becomes ready again
+ok 4 - horse picker: hard owner or reload revocation cannot revive after the same authority becomes ready again
+  ---
+  duration_ms: 0.26631
+  type: 'test'
+  ...
+# Subtest: horse picker: a session leaving editing revokes the opening even if it returns before a React render
+ok 5 - horse picker: a session leaving editing revokes the opening even if it returns before a React render
+  ---
+  duration_ms: 0.307261
+  type: 'test'
+  ...
+# Subtest: horse picker: replacement session, owner capture or invalid local draft scope discards a pending choice
+ok 6 - horse picker: replacement session, owner capture or invalid local draft scope discards a pending choice
+  ---
+  duration_ms: 0.280411
+  type: 'test'
+  ...
+# Subtest: horse picker: delayed append uses the latest gallery and preserves its primary photo
+ok 7 - horse picker: delayed append uses the latest gallery and preserves its primary photo
+  ---
+  duration_ms: 0.270727
+  type: 'test'
+  ...
+# Subtest: horse picker: validation rejects empty, unsupported and oversized files without losing valid selections
+ok 8 - horse picker: validation rejects empty, unsupported and oversized files without losing valid selections
+  ---
+  duration_ms: 63.142658
+  type: 'test'
+  ...
+# Subtest: horse picker: ten-photo capacity uses the current gallery and does not authorize an eleventh opening
+ok 9 - horse picker: ten-photo capacity uses the current gallery and does not authorize an eleventh opening
+  ---
+  duration_ms: 1.09519
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 555.910657

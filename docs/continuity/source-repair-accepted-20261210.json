@@ -1,0 +1,289 @@
+{
+  "format": "selqiro-source-repair-acceptance-20261210-v1",
+  "audit_date": "2026-12-10",
+  "status": "accepted_with_open_owner_edit_file_selection_issue",
+  "summary_et": "Paranduse paigaldus, kahe vana Storage policy eemaldamine, eraldi SQL-järelkontroll ning täpse lähtekoodi commit/push on raporti ja väljastatud lõppmanifestiga kooskõlas. Kasutaja kinnitas uue vormi kaudu avaldamist arvutis ja telefonis. Olemasoleva mustandi päris failivalik arvutis on eraldi lahendamata viga.",
+  "source_report": {
+    "path": "upload/selqiro-pildisaatmise-parandus-20261210-raport-20261210-120439Z-119aa316f544.json",
+    "bytes": 1595297,
+    "sha256": "4296b3ad4058d71afdfe3916b222a131eb0fd40e17641085d34c03fb7a534693",
+    "stage": "complete",
+    "started_at_utc": "2026-12-10T12:02:46.359+00:00",
+    "finished_at_utc": "2026-12-10T12:04:39.403+00:00"
+  },
+  "release": {
+    "manifest_sha256": "9006afc734eadb0e111cbce4f06ab306e7339b6092cbc26a30a9706057b39457",
+    "sealed_loader_validation": "passed_local_read_only",
+    "runtime_fixed_and_payload_match_prior_sealed_scope_review": true,
+    "baseline_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "baseline_tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+    "baseline_file_count": 3431,
+    "unchanged_source_guard_count": 3425,
+    "payload_file_count": 67,
+    "expected_final_file_count": 3492,
+    "application_files": [
+      "src/features/listing-create/components/ListingCreateIdentityForm.tsx"
+    ],
+    "dependency_manifest_changed": false,
+    "installed_paths_and_initial_hashes_match_manifest": true,
+    "installed_dependencies_match_accepted_dependencies": true,
+    "local_check_contract_matches_release": true,
+    "all_three_database_source_snapshots_match_exact_payload_and_initial_index": true,
+    "evidence_fields": [
+      "package_sha256",
+      "verification_inputs_sha256",
+      "installed_paths",
+      "initial_hashes",
+      "initial_index",
+      "installed_dependencies",
+      "local_check_contract",
+      "database_requests[*].source_snapshot"
+    ]
+  },
+  "database": {
+    "status": "commit_verified",
+    "package_state_validator": "passed_local_read_only",
+    "request_count": 3,
+    "apply_count": 1,
+    "retry_permitted": false,
+    "operations": [
+      {
+        "sequence": 1,
+        "operation": "preflight",
+        "purpose": "preflight",
+        "http_status": 201,
+        "state": "before",
+        "read_only": true,
+        "changed_policy_count": 0,
+        "query_sha256": "aec435dff31d4a63fa0b4d7ac676f91f533e0e5de6886db5952a7e7687baf4bf",
+        "template_sha256": "4d1920c2ee9a11e2491cbd1c56aea28f0e61fe2f5006c9f55703fb2b0da793de"
+      },
+      {
+        "sequence": 2,
+        "operation": "apply",
+        "purpose": "apply",
+        "http_status": 201,
+        "state": "after",
+        "read_only": false,
+        "changed_policy_count": 2,
+        "query_sha256": "30e3974ee40a02e8d771c079b5960455e76e826220141ea8ff4dad8cbdc6137c",
+        "template_sha256": "ccbbdd1eec910d5d975434bdc2a46fc7293416852a55d7420c87dd669bb98c79"
+      },
+      {
+        "sequence": 3,
+        "operation": "verify",
+        "purpose": "readback",
+        "http_status": 201,
+        "state": "after",
+        "read_only": true,
+        "changed_policy_count": 0,
+        "query_sha256": "95a21e8a27af4a014597b1a6130f983df43478a8950fe82c87fd301a6b8ae719",
+        "template_sha256": "3a0beb3fc9201da2e729bfaac1bc0797c1257d73e4e2129437d3ed70a8622e66"
+      }
+    ],
+    "removed_policies": [
+      {
+        "table": "storage.objects",
+        "name": "Participants can upload message images"
+      },
+      {
+        "table": "storage.objects",
+        "name": "Participants can view message images"
+      }
+    ],
+    "unchanged_authority_fingerprint": "72999a69ee5787c8e4b8fac3c22f15858d185c3f0396dbffb8a15a8c97d4754a",
+    "before_target_fingerprint": "4c67dcba7cbad6d1bd7b2090ad358e0574a8e2df4d45ee012ea9e323a368cd24",
+    "after_target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_serialized_stdout_digests_match_commands": [
+      386,
+      445,
+      504
+    ],
+    "commit_confirmation": {
+      "source": "independent_read_only_catalog_query",
+      "sequence": 3,
+      "run_nonce": "e3bb7cfa438b3a0d59c226c34de8d886",
+      "query_sha256": "95a21e8a27af4a014597b1a6130f983df43478a8950fe82c87fd301a6b8ae719"
+    },
+    "evidence_boundary_et": "apply vastus ise ei väida commit’i: apply_committed=false on korrektne. Kinnitus tuleb eraldi kolmanda, ainult lugeva päringu after-tulemusest. Sama authority-räsi seob säilivad policy’d, õigused ja helperite lepingu. Audit ei teinud uusi pilvepäringuid ega ekspordinud kasutajaandmeid.",
+    "evidence_fields": [
+      "database",
+      "database_apply_count",
+      "database_requests",
+      "database_apply_intent",
+      "database_commit_confirmation",
+      "database_release"
+    ]
+  },
+  "mac_validation": {
+    "checks": [
+      {
+        "stage": "v2_source_repair",
+        "status": "passed",
+        "tests": 9,
+        "command_index": 135,
+        "log_sha256": "aa363378fe5d9da3bbd43f306566fb4a53bb411339a876bcd924d9da1e34afe3",
+        "manifest_bound": true
+      },
+      {
+        "stage": "v2_source_recovery",
+        "status": "passed",
+        "tests": 7,
+        "command_index": 190,
+        "log_sha256": "fbe674a8ef5500d5edb4b0e55a31effbb3d7bdc1176e9c29ac707d48c4eedefc",
+        "manifest_bound": true
+      },
+      {
+        "stage": "handoff",
+        "status": "passed",
+        "tests": null,
+        "command_index": 245,
+        "log_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+        "manifest_bound": true
+      },
+      {
+        "stage": "build",
+        "status": "passed",
+        "tests": null,
+        "command_index": 300,
+        "log_sha256": "6a02a1e47a57091ce8bbfb01bf1ef82fa693a3fa287393a3b6f7eee5bbce515c",
+        "manifest_bound": true
+      }
+    ],
+    "test_count": 16,
+    "skipped_tests": 0,
+    "fresh_build_recorded": true,
+    "build_framework": {
+      "framework": "Next.js",
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "build_artifact_hash_count": 73,
+    "all_command_cleanups_confirmed": true,
+    "evidence_boundary_et": "Auditeeriti saadetud raporti täpseid testinimesid, arve ja väljundiräside seost käsukirjetega. Maci toorlogid ja .next failid ei ole selle raportiga kaasas; teste ega build’i ei korratud. Build’i marsruudiloend ei tõenda päris DOM-failivalikut.",
+    "evidence_fields": [
+      "local_checks",
+      "local_check_contract",
+      "build_artifacts",
+      "commands"
+    ]
+  },
+  "git": {
+    "branch": "main",
+    "commit": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+    "parent": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "push": "verified",
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "final_full_index_sha256": "01ee79c1c14515ce42d7a2e39bccdd37ddf63a76fa5264328b2dc80ff2ab6c66",
+    "final_full_tree_listing_sha256": "21bc8b6c51d2977a07b9eb76fd95dd2d4cc1dd7e0f88b1f92cf61e998c58db48",
+    "full_index_and_tree_reconstructed_from_exact_inventory_and_payload": true,
+    "exact_67_path_commit_scope_verified": true,
+    "worktree_and_index_clean_at_final_check": true,
+    "evidence_command_indices": {
+      "git_commit": 712,
+      "git_push": 825,
+      "branch": 831,
+      "full_index": 843,
+      "normal_index_flags": 844,
+      "full_tree": 845,
+      "unstaged_diff": 846,
+      "staged_diff": 847,
+      "untracked_paths": 848,
+      "commit_parent": 849,
+      "commit_subject": 850,
+      "commit_scope": 851,
+      "final_remote_main": 859
+    },
+    "evidence_boundary_et": "Raporti käsuväljundite SHA-256 väärtused võrreldi sõltumatult eeldatud haru, vanemcommit’i, pealkirja, täieliku Giti puu/indexi, täpse 67 faili ja remote main vastusega. Uut GitHubi või Maci päringut ei tehtud; tõend käib raporti lõpphetke kohta.",
+    "root_fresh_remote_confirmation": {
+      "commit": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+      "tree": "06df3c126d50fd22163a07718a68e7faf4a28aff",
+      "method": "git fetch --no-tags origin main then isolated worktree from fetched commit",
+      "date": "2026-12-10"
+    }
+  },
+  "external_acceptance": {
+    "report_vercel": "READY_NOT_CHECKED",
+    "report_browser": "NOT_CHECKED",
+    "evidence_source": "user_statement_and_root_inspected_local_screenshots",
+    "new_create_publication": {
+      "desktop": "user_confirmed_success",
+      "phone": "user_confirmed_success"
+    },
+    "deployment": {
+      "commit": "c3185be",
+      "branch": "main",
+      "status": "Ready",
+      "environment": "Production",
+      "screenshot": "Screenshot 2026-12-10 at 14.06.00.webp",
+      "evidence_boundary": "user-supplied screenshot; not a new Vercel API query"
+    },
+    "existing_draft_owner_edit": {
+      "desktop": "file_picker_opens_but_selected_photo_does_not_appear",
+      "phone": "not_tried"
+    },
+    "evidence_boundary_et": "Paigaldusraport ise jätab Verceli ja brauseri kontrollimata. Uue vormi tegeliku avaldamise vastuvõtt tugineb eraldi kasutajatulemusele; seda ei laiendata mustandi muutmisele ega kõigile kasutusteedele.",
+    "screenshots": [
+      {
+        "file": "Screenshot 2026-12-10 at 14.06.00.webp",
+        "bytes": 122008,
+        "sha256": "0410f87365a045da00bef2830d3f1b1728f55a5815b9cf06c19a7bb7c702206c",
+        "observation": "Vercel main c3185be Ready 55s, blue Production"
+      },
+      {
+        "file": "Screenshot 2026-12-10 at 14.13.13.webp",
+        "bytes": 54378,
+        "sha256": "d18c9ceabf5be7ef6c0154a785a2e9943a85c1d2ffed66cbc5213fe183b982aa",
+        "observation": "Owner horse draft edit, 0 foto 10-st and Lisa fotosid; existing Tarbja location"
+      },
+      {
+        "file": "Screenshot 2026-12-10 at 14.16.02.webp",
+        "bytes": 32230,
+        "sha256": "22a80a6892388c75d79eb55ce0ad3f130bcc8505628ac19e7adbdda1accda23a",
+        "observation": "Horse creation success message Hobuse kuulutus on avaldatud"
+      },
+      {
+        "file": "Screenshot 2026-12-10 at 14.16.19.webp",
+        "bytes": 88222,
+        "sha256": "6f8bb91f785b22f869355fab4b66221921e8cdc3a10a0e06bef39549b8677386",
+        "observation": "Public discovery includes image cards hobusetest 2 and hobusetest arvutis"
+      },
+      {
+        "file": "Screenshot 2026-12-10 at 14.19.33.webp",
+        "bytes": 109060,
+        "sha256": "6de4b7eccc5361c27949c8788dfb6621ebbc09c5b02729529611f7958853b2c3",
+        "observation": "Public discovery includes image card Test telefonis, Jaani Pood"
+      }
+    ]
+  },
+  "seven_test_boundary": {
+    "suite": "v2_source_recovery",
+    "source": "tests/horse-source-recovery/existing-draft-edit.test.cjs",
+    "fixture": "tests/horse-edit-direct.test.cjs",
+    "test_name": "horse existing draft: owner edit reuses text and offer ID, accepts two photos and publishes the same draft",
+    "proven_et": "Sünteetiliste kahe File objektiga käivitati päris owner-editori orkestreerimine, sama offer ID ning andmete/journal’i kontroll; teenusevastused, pilditöötlus, võrk ja püsivus olid asendatud.",
+    "exact_bypass": "Gallery is a null stub; the test calls h.gallery.props.onChange(files.map(...)) directly.",
+    "not_proven": [
+      "real OwnerHorseGalleryEditor implementation",
+      "real React DOM input[type=file] handling",
+      "native file picker or FileList/change event lifecycle",
+      "real asynchronous photo preparation before gallery update",
+      "hosted owner-edit photo upload or draft publication"
+    ],
+    "implication_et": "7/7 PASS ei tõendanud, et päris failivalija valik lisab foto. Kasutaja täheldatud mustandi viga on kooskõlas selle testipiiriga; vana testinime ei tohi käsitleda brauseri või Productioni tõendina."
+  },
+  "audit_actions": {
+    "new_cloud_requests": 0,
+    "rerun_tests": 0,
+    "installer_runs": 0,
+    "application_files_changed": 0,
+    "source_report_modified": false,
+    "released_package_modified": false
+  },
+  "contradictions_found": [],
+  "audit_origin": {
+    "path": "checks/source-repair-acceptance-20261210.json",
+    "sha256": "abd4b082de9679d596f80676f3bb9e763f2f1467e903ea385c052abd54edce17",
+    "scope": "independent report and sealed release audit, followed by root screenshot review"
+  }
+}

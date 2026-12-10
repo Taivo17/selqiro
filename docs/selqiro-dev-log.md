@@ -1,3 +1,58 @@
+## 10.12.2026 — olemasoleva hobusemustandi fotovaliku parandus ette valmistatud
+
+Kasutaja kinnitas pärast c3185be Productionit uute pildiga hobusekuulutuste
+lisamist arvutis ja telefonis. Olemasoleva mustandi Muuda-vaates ei jõudnud
+valitud foto galeriisse. Tegelike komponentide baseline kordas vea: failivalija
+fookus käivitas owner-read’i, disabled fieldset põhjustas change-käsitleja
+varase väljumise ja valmisoleku naasmisel jäi loendur nulli.
+
+Nelja väikese rakendusfaili parandus hoiab lubatud avamise FileListi sama
+omaniku kontrolli ajal mälus ning lisab selle samasse viimasesse galeriiseisu.
+Konto/identiteedi/pakkumise/hetktõmmise või seansi muutus, reload ja native
+cancel tühistavad loa. Sisend puhastatakse kohe; sama faili kordusvalik töötab.
+Avaldamise ready-gate ja serveri õiguskontroll säilivad.
+
+Uued kontrollid: Node 9/9; tegelikud komponendid Chromiumis 9/9; värske
+Next 16.4.6 build ja TypeScript, 68 route-artifacti; sama build’i CSS-iga
+lõplik browser-pass. Auth/DB lugemised ja väljuv HTTP on katses sünteetilised.
+Varasema 7/7 direct-onChange/stub testi tõendipiir on dokumenteeritud.
+Kood ja ainult lähtekoodi paigaldaja on sõltumatult üle vaadatud.
+
+Eraldi selqiro-mustandi-fotovalik-20261210 väljastus lähtub täpsest c3185be
+3492-failisest puust. Kaheksa isoleeritud paigaldajakontrolli katavad varukoopia,
+kasutaja muudatuste säilitamise, vale sihi, jätkamise, raporti ja teenusekirjutuste
+puudumise. Lõpppaketi kontrollitõend on eraldi väljastusaktis. Maci käivitus,
+uus main commit/push, Ready / Production ja sama mustandi tegelik avaldamine
+jäävad järgmise kasutuskatse tõenditeks. SQL-i ega vana paigaldajat ei korrata.
+
+## 10.12.2026 — pildisaatmise parandus Productionis vastu võetud; mustandi fotovalik eraldi avatud
+
+Maci 14:04:39 Tallinn lõpetatud raport SHA-256
+4296b3ad4058d71afdfe3916b222a131eb0fd40e17641085d34c03fb7a534693
+vastab väljastatud lõppmanifestile 9006afc734eadb0e111cbce4f06ab306e7339b6092cbc26a30a9706057b39457.
+Üks SQL apply eemaldas kaks ettenähtud vana Storage-policy’t ning sõltumatu
+readback kinnitas tulemuse. Maci 9 + 7 testi, handoff ja värske build läbisid;
+67 faili muudatus, puhas lõplik tööpuu/index, commit ja push on omavahel seotud.
+Main on c3185be59e7412f9a22fdc799690d419ee6bb77c, tree
+06df3c126d50fd22163a07718a68e7faf4a28aff. Sama main loeti hoidlast üle.
+
+Kasutaja 14:06 kuvatõmmis kinnitab Ready / Productioni. Kasutaja kinnitas
+loomisvormist avaldamist arvutis ja telefonis; 14:16–14:19 piltidel on
+õnnestumise teade ja avalikud fotodega kuulutused, sh Jaani Pood telefoni katse.
+Need on paigaldusraportist eraldi kasutustee tõendid.
+
+Olemasoleva hobusemustandi Muuda-vaates avaneb Lisa fotosid failivalija, kuid
+valitud foto ei jõua galeriisse ja arv jääb nulli. Telefoni sama teed pole
+kasutaja proovinud. Varasem existing-draft-edit test asendas galerii ning
+owner-context’i ja kutsus parent onChange’i otse; 7/7 PASS ei tõendanud päris
+FileList/change/focus sündmuste tööd. See piir on nüüd vastuvõtus selgelt kirjas.
+
+Käsil on ainult selle fotovaliku kordus ja parandamine. Eelmise SQL-i, teenuste
+ühendamise ega edukate uue kuulutuse katsete kordamist pole vaja.
+Täpne audit: `continuity/source-repair-accepted-20261210.json`.
+Kolm eelmist seisufaili säilivad bait-baidilt
+`continuity/history/before-draft-photo-selection-20261210-c3185be/` all.
+
 ## 10.12.2026 — SOURCE 403 põhjuse kordus ja kahe vana Storage-policy parandus ette valmistatud
 
 Kasutaja logide jätkuraport õnnestus: kaks hommikust SOURCE PUT-i said 403
