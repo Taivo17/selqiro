@@ -1,55 +1,52 @@
-# Selqiro — asukohaotsingu vastuvõtt ja järgmine kasutuskontroll
+# Selqiro — hobusekuulutuse pildi saatmise kontroll
 
-09.12.2026 asukohaotsingu paigaldus on lõpetatud. Kasutaja raport kinnitab
-ühe SQL-rakenduse, eraldi järelkontrolli ning commit/push'i:
-`46a5e53a4d56ce2026c765319263c3a54200f593`.
-Kasutaja 21:46:28 kuvatõmmis kinnitab sama commit'i **Ready / Production**.
-GitHubi `main` vastas sellele commit'ile ka selles vestluses.
+10.12.2026: uus hobuse avaldamine jäi telefonis ja arvutis pooleli.
+Mustand on alles. Esimese foto saatmise täpne teenusepoolne põhjus vajab lugemist.
+Kahe korraga avatud vormi viga on lähtekoodist tuvastatud, kuid parandust ei
+ole veel rakendatud. Rakenduse alus on main `46a5e53`.
 
-Vanu `uuenda.py`, `jatka.py` ja diagnostika käske ei korrata.
-Selle vastuvõtu jaoks uut Terminali käsku ei ole.
+## Üks järgmine tegevus
 
-## Avalikus portaalis juba kontrollitud
+Laadi vestlusest **selqiro-pildisaatmise-kontroll-20261210.zip**, paki see
+Downloads-kaustas lahti ning käivita Terminalis:
 
-- Türi soovituse kinnitamine ning kauguse järgi järjestatud kuulutused.
-- Türi/Eesti säilimine Kuulutuste, Teenuste ja Töö vahel.
-- Kuulutuse 221 avamine ja lehe enda tagasinupuga sama otsingu taastamine.
-- Soome valik eemaldab Eesti keskpunkti; tühi tulemus säilitab Soome.
-- Valga/Eesti kohavalik, riigikontekst ning muutunud kaugusjärjestus.
-- Kogu Eesti vaade näitab ka vanemaid pakkumisi. `Näita rohkem`
-  lisas esimesele 30 tulemusele kolm: 33 unikaalset pakkumislinki ning
-  esimese 30 järjekord säilis.
-- Kaugtöö vaade kasutab uudsust ja selgitab kauguse puudumist.
-  Selles katses oli kaugtöö tulemus tühi.
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-pildisaatmise-kontroll-20261210/loe_seis.py"
+```
 
-Need on välja logitud töölauabrauseri vaatlused. Need ei kinnita telefoni,
-uut avaldamist, konto/mustandi mõju, autentitud blokeeringuid ega suure koormuse
-taluvust. Valga puhul polnud sobivat Läti võrdluspakkumist; katse kinnitas
-kohavaliku ja konteksti, mitte uut piiriüleste andmete kontrollpaari.
+Pakett kontrollib tegelikku Maci lähte- ja Git-seisu, loeb kell 09–11 Eesti aja
+loodud mitteavaldatud hobusekatsete praegust pildiseisu ning küsib samade katsete
+Storage-logide kitsast väljavõtet. See ei avalda, saada pilti uuesti ega muuda
+rakenduse, andmebaasi, Storage'i või Verceli seadeid.
 
-## Üks järgmine kontroll — telefonis uus hobusekuulutus
+Lõpus kuvatakse **SAADA SEE FAIL: <täpne absoluutne tee>** ja Finder proovib
+valida selle jooksu JSON-raporti. Saada see fail. Osalise tulemuse korral saada
+sama jooksu raport; kui raportit ei loodud, saada STOP-rida. Varasemaid raporteid
+uuemuse järgi ei valita, päevikuid ega koopiaid ei eemaldata.
 
-1. Ava oma tavalises telefonibrauseris Selqiro ja alusta üht uut
-   testhobusekuulutust. Vali asukohaks näiteks **Paide** ning vajuta
-   sobivale asulasoovitusele. Üks foto on selle asukohakontrolli jaoks piisav.
-2. Avalda ja veendu, et salvestatud kuulutus avaneb ning valitud asukoht on õige.
-3. Ava **Kuulutused**, vali **Eesti** ja kinnita otsingukohaks **Türi**.
-   Uus Paide pakkumine peab olema lähedusotsingus leitav, ligikaudu 12 km kaugusel.
-   Märksõna kasutamisel vali kuulutusele antud nimi.
-4. Muuda otsinguriik korraks **Soomeks**, seejärel vaata Minu alal,
-   et profiili põhiasukoht jäi samaks. Otsingukoht ei muuda profiili.
+## Praeguse brauserivaate tähendus
 
-Saada lühike tulemus ning vea korral kuvatõmmis koos tegevusega, mille järel
-viga tekkis. Sobivaid vanu pakkumisi ei muudeta pelgalt lähedusotsingusse
-ilmumiseks; ilma kinnitatud punktita vana sisu jääb riigivaatesse.
+Ülemine „hobutest”, Tarbja ja kahe foto kirjeldused kuuluvad taastatud
+hobusetoimingule. Selle all nähtav tühi tavakuulutuse vorm ning Türi eeltäide
+kuuluvad uuele redigeeritavale mustandile. Need ei tohi korraga avatuna olla.
+Alumist tühja vormi pole vaja täita. Praegune mustand ning taastamisandmed säilivad.
 
-## Järgmise arendussammu alus
+„Vaata toimingu andmeid” kuvab sisestatud sisu; täpset veakoodi seal ei ole.
+Rohkem kuvatõmmiseid sellest paneelist pole praegu vaja. Fotode kirjelduste arv
+ja varasem lokaalne ettevalmistus ei tõenda piltide jõudmist Storage'i.
 
-Autoriteetne seis on `CURRENT_STATE.json` ja sellest genereeritud
-`../99_V2_HANDOFF_NEXT_CHAT.md`. Vastuvõtu täpne tõend ja piirid:
-`discovery-location-accepted-20261209.json`.
+## Tõendi piir
 
-See dokumentatsiooni vastuvõtt on eraldi harus
-`work/asukohaotsing-vastuvott-20261209`; seda ei eeldata kasutaja Macis
-ega Productionis rakendatuks. Järgmine lähtekoodi muudatus alustab Maci
-tegeliku HEAD-i, tööpuu/indexi ja kinnitatud remote'i kontrollist.
+See on kontrollpakett, mitte avaldamisparandus. Selle 77 kohalikku sihitud
+kontrolli ei kinnita Maci Keychaini, pilve vastust ega tegelikku avaldamist.
+Tühi logitulemus ei tõenda saatmise puudumist. Praegune seansiolek ei asenda
+nurjumise hetke logi. Varem loodud ja täna jätkatud katse võib olla ajalimiidist väljas.
+
+Eilne asukohaotsingu paigaldus ja Ready / Production on varasema tõendi ulatuses
+vastu võetud. Vanu paigaldajaid ja SQL-i ei korrata. Dokumentatsiooni tööjärg
+on eraldi harus `work/asukohaotsing-vastuvott-20261209` ning draft PR-is #1;
+seda ei eeldata Macis ega Productionis rakendatuks.
+
+Täpsed lähtekoodi- ja paketitõendid on
+`horse-source-upload-diagnostic-20261210.json` ning
+`../architecture/horse-source-upload-diagnostic-20261210.md`.

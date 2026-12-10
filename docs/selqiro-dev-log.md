@@ -1,3 +1,34 @@
+## 10.12.2026 — hobuse avaldamine peatus; pildi saatmise kontrollpakett valmis
+
+Kasutaja telefonis (Jaani pood) ja arvutis (Taivo Garaaz) nurjus hobuse
+avaldamine. Arvuti kaks fotot olid ette valmistatud; esimene SOURCE PUT oli
+viimane mõõdetud saatmisetapp. Jätk kontrollis olemasolevat katset ega saatnud
+sama osa uuesti. „hobutest” säilis piltideta mustandina. HTTP-keeldumise põhjus
+pole senisest üldteatest teada; RLS-i, allkirja või CORS-i põhjuseks ei nimetata.
+
+Täiendavad pildid kinnitasid eraldi UI vea: taastatud hobusetoimingu Tarbja
+andmete kõrval jäi avatuks uus tühi tavakuulutuse vorm Türi eeltäitega.
+ListingCreateIdentityForm arvestab horseLocked'i uue vormi peitmisel ainult
+horseMode korral; värske default-mustand on listing. Kitsa paranduse ja puuduva
+fresh-mount regressioonitesti kavand on arhitektuurimärkmes. Rakendust pole muudetud.
+
+Valmis eraldi ainult lugemise pakett selqiro-pildisaatmise-kontroll-20261210.zip.
+See loeb täpse main/HEAD/tree/remote'i kontrolli järel ajavahemiku 09–11 Eesti aja
+hobusekatsete SOURCE-olekut ja sama katsete hulga Storage-logisid. Raportisse
+lähevad piiratud metaandmed, mitte võtmed, fotod, kuulutuse tekst ega täielikud
+URL-id. Varasemad mustandid, paigaldajad ja päevikud säilivad. 77 sihitud kohalikku
+kontrolli ning lahtipakitud ZIP-i tegeliku entry/manifesti kontroll läbisid.
+Need ei kinnita veel Maci või pilve jooksu. Rakenduse build'i ei korratud.
+
+Ainus järgmine käsk ja raporti üleandmine: docs/continuity/HOSTED_PORTAL.md.
+Paketi räsid ja tõendi piirid: horse-source-upload-diagnostic-20261210.json.
+Uus kood, SQL, main-push ega deployment pole selle sammuga tehtud. Dokumentatsioon
+jääb work/asukohaotsing-vastuvott-20261209 harusse, draft PR #1. Eelnev seisukirje,
+üleandmine ja käivitusjuhis säilivad history/before-source-upload-diagnostic-20261210/.
+Allpool olevad vanad NEXT/käivituskäsud on ajalugu.
+
+---
+
 ## 09.12.2026 — asukohaotsingu paigaldus ja avalik kasutustee vastu võetud
 
 Maci lõpuraport kinnitab commit'i `46a5e53a4d56ce2026c765319263c3a54200f593`,

@@ -1,48 +1,46 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 09.12.2026 Europe/Tallinn — asukohaotsingu paigaldus, Production ja avalik kasutustee vastu võetud
+Seisukirje: 10.12.2026 Europe/Tallinn — hobuse avaldamise tõrge; ainult lugemise kontroll valmis
 
 ## Praegune checkpoint
 
-Commit 46a5e53a4d56ce2026c765319263c3a54200f593: kasutaja Maci raport kinnitab ühe SQL-rakenduse, sõltumatu järelkontrolli ning commit/push’i. Sama commit on kasutaja Ready / Production kuvatõmmisel ja GitHubi main-harus. Avalikus portaalis on kontrollitud kohavalik, kaugusjärjestus, kolme otsingusuuna ühine asukoht, riigivahetus, tagasitee ja lisaleht. Järgneb üks uue hobusekuulutuse asukohaga avaldamise kontroll kasutaja telefonis.
+Asukohaotsingu 46a5e53 paigaldus ja avalik kasutustee on varasema tõendi ulatuses vastu võetud. Uus hobuse avaldamine nurjus telefonis ja arvutis; mustand säilis, piltide kinnitamine ei jõudnud lõpuni. Katkekoht on esimese SOURCE-pildi saatmine, täpne HTTP põhjus on veel teadmata. Kahe samaaegse vormi taastamisviga on lähtekoodist tuvastatud. Valmis on eraldi ainult lugemise diagnostika, mitte rakenduse parandus.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud lähtekood:** main 46a5e53a4d56ce2026c765319263c3a54200f593; Git-puu 49da3a5803a1bf5ed10477be743a90926369fdd8. GitHubi haru loeti selles vestluses.
-- **Maci tõend:** Jooks lõpetatud 09.12.2026 kell 21:45:02 Europe/Tallinn; stage=complete, database=commit_verified, push=verified. Raporti lõpu tööpuu/indexi kontrollid läbisid; see ei ole hilisema Maci seisu uus lugemine.
-- **Vastuvõtu tõend:** docs/continuity/discovery-location-accepted-20261209.json seob raporti räsi, kasutaja Production-kuvatõmmise ning selle vestluse avaliku brauserikatse ulatuse.
-- **Tööjärje muudatus:** See dokumentatsiooni vastuvõtt valmistatakse eraldi work/asukohaotsing-vastuvott-20261209 harus. Productioni rakenduse alus on jätkuvalt ülal nimetatud 46a5e53; järgmise koodisammu eel kontrollitakse Maci tegelikku seisu.
-- **Ajalugu:** Eelnev CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad history/before-discovery-location-acceptance-20261209/ all. Vanu paigaldajaid ega päevikuid ei muudeta.
+- **Rakenduse alus:** GitHubi main 46a5e53a4d56ce2026c765319263c3a54200f593, puu 49da3a5803a1bf5ed10477be743a90926369fdd8; 10.12 loetud haru vastab. Rakenduse lähtekoodi ei muudetud.
+- **Maci tõendi piir:** Viimane terminaliraport on 09.12 edukas paigaldus. 10.12 brauseripildid kinnitavad avaldamistõrget, mitte värsket Maci Giti seisu. Uus diagnostika kontrollib haru, HEAD-i, tööpuud/indexit, remote’i ja lähtefaile enne lugemisi.
+- **Uus väljastatud pakett:** selqiro-pildisaatmise-kontroll-20261210.zip; SHA-256 f8419de9dc811541c62a22a288ac341148bbcccdf964912d64e5a72649060b4e. Täpne koopia, manifest ja kohalikud kontrollid: horse-source-upload-diagnostic-20261210.json.
+- **Dokumentatsioon:** See tööjärg salvestatakse eraldi work/asukohaotsing-vastuvott-20261209 harus ja draft PR-is #1. Seda ei eeldata Macis ega Productionis rakendatuks. Eelnev seis säilib history/before-source-upload-diagnostic-20261210/ all.
 
 ## Tegelik kohalik katse
 
-- Muutumatu rakenduse 150 testi ja 73 build-faili tõend kasutati Macis pärast värsket sisendikontrolli uuesti; build=reused_verified.
-- Jätku kuus SQL-lepingu kontrolli ja genereeritud üleandmise kooskõla läbisid värskelt.
-- Kaks ainult lugemise eelkontrolli kinnitasid algseisu; üks SQL-rakendus kinnitas COMMIT’i; eraldi ainult lugemise päring kinnitas sama järelseisu.
-- Selles vestluses rakenduse lähtekoodi ei muudetud. Dokumentatsiooni üleandmine genereeritakse olemasoleva rendereriga ja kontrollitakse --check käsuga.
+- Uue diagnostika 77 sihitud kontrolli läbisid: 21 käivitus-/HTTP-/raportirada, 22 DB-vastuselepingut, 15 logilepingut, 11 SQL-katset ja 8 ClickHouse-katset. ZIP-i lahtipakitud tegelik käivitus laadis kõik 16 kinnitatud moodulit.
+- SQL-katsed olid PGlite 0.3.14 / PostgreSQL 17.5 sünteetilisel skeemil; current_database() kohandati ainult lokaalses testikoopias pärast muutumatu päringu kontekstikeelu kontrolli. Maci/API vastus vajab päris jooksu.
+- Käivitusahela katsed kasutasid sünteetilist võrku, võtmeallikat ja Maci Giti seisu; päris päevik, lukk, nonce, validaatorid ja raporti väljastamine olid ahelas. Puuduv schema-valik eristub tühjast edukast valikust.
+- Rakenduse build’i ega varasemaid laiu rakendusteste ei korratud: rakenduse kood ei muutunud. Taastamisvaate uus regressioonitest ja tegelik UI-parandus on tegemata.
 
 ## Production / kasutajaliides
 
-- Kasutaja 21:46:28 kuvatõmmis näitab 46a5e53 Ready / Production. Raporti READY_NOT_CHECKED jääb ajaloolise jooksu väljaks; kuvatõmmis on eraldi hilisem tõend.
-- Avalik selqiro.vercel.app katse: Türi/Eesti säilis Kuulutused → Teenused → Töö → Kuulutused; kuulutuste kaugusjärjestus oli 0, 0, 2, ligikaudu 12 km ja edasi.
-- Kuulutuse 221 detail avanes; Tagasi kuulutuste juurde taastas sama keskpunkti ja tulemused. Soome valik eemaldas Eesti keskpunkti ning tühi Soome vaade ei toonud Eesti pakkumisi.
-- Valga/Eesti kohavalik ja riigikontekst töötasid; lähimad vaadeldud tulemused olid Tartu 78 km ja Tori 106 km. Sobiva Läti võrdluspakkumise puudumisel ei ole see eraldi piiriülese andmepaari katse.
-- Eesti riigivaates lisandus nupuga järgmine leht: 30 → 33 unikaalset pakkumislinki, esimese 30 järjekord säilis. Riigivaates olid ka vanemad pakkumised, mis lähedusvaates ei ilmunud; kaugtöö tühi vaade kasutas uudsust ja selgitas, et kaugust ei kasutata.
-- Brauserikatse oli välja logitud töölauavaates. Telefoni uus hobuse avaldamine, profiili/mustandi mõju, autentitud blokeeringud ja koormustaluvus ei ole selle katsega kinnitatud.
+- 46a5e53 Ready / Production ning varasema asukohaotsingu avaliku brauserikatse ulatus säilivad dokumendis discovery-location-accepted-20261209.json. Uut deployment’i ei tehtud.
+- 10.12 kasutaja: telefonis Jaani pood, arvutis Taivo Garaaz; hobuse avaldamine ning Jätka/Kontrolli salvestatud tulemust ei jõudnud eduni. Arvuti hobutest jäi Minu alas piltideta mustandiks.
+- Arvuti esimese katse kuvatõmmis: 2 ettevalmistatud fotot, 1 saatmiskatse, kogukestus 4,434 s ja saatmine 0,5344 s. Pildi verify/WEB/publish etappi seal ei ole. Telefoni jätk oli 0,7716 s, ilma uue saatmiseta.
+- Taastatud hobusetoiming (hobutest, Tarbja, 2 foto kirjeldust) ja uus tühi tavakuulutuse vorm (profiilist Türi) ilmusid korraga. Lähtekood kinnitab tööala lukustuse viga; Tarbja asukoha ülekirjutamist need pildid ei tõenda.
+- Vaata toimingu andmeid näitab sisestatud sisu, mitte veakoodi. SOURCE-i keeldumise põhjus, andmebaasi praegune seis ja logide olemasolu vajavad diagnostika tulemust. Fotode kirjelduste arv ei tõenda üleslaadimist.
 
 ## Üks järgmine töö
 
-Kasutaja telefonis: lisa üks uus testhobusekuulutus, vali asukoha soovitusest selgelt näiteks Paide, avalda ning kontrolli sama pakkumist Türi/Eesti lähedusotsingus. Seejärel kontrolli, et otsinguriigi ajutine muutmine ei muutnud profiili põhiasukohta. Saada tulemus ja vajadusel kuvatõmmis; vana paigalduskäsku ei korrata.
+Paki selqiro-pildisaatmise-kontroll-20261210.zip Downloads-kaustas lahti ja käivita üks kord: python3 -I -B "$HOME/Downloads/selqiro-pildisaatmise-kontroll-20261210/loe_seis.py". Saada selle jooksu SAADA SEE FAIL real näidatud JSON. See on lugemiskontroll; uut kuulutust ei looda ega fotot korrata. Tulemuse järel tehakse tõendatud saatmisparandus ja taastamisvaate kitsas parandus koos vajalike kontrollidega.
 
-**Peatumisel:** Lõpetatud asukohaotsingu pakette, SQL-i ja diagnostikat ei korrata. Uue kasutusvea korral säilita täpne tegevus, nähtav teade, URL ja kuvatõmmis ning diagnoosi ainult seda teed. Enne järgmisi Maci kirjutusi kontrollitakse tegelikku haru, HEAD-i, tööpuud/indexit ja kinnitatud remote’i; dokumentatsiooniharu ei eeldata Macis rakendatuks.
+**Peatumisel:** Säilita praegune mustand, brauseri taastamisandmed ja varasemad päevikud. Alumist tühja vormi ei kasutata pooleli hobusekuulutuse jätkamiseks. Vanu asukoha paigaldajaid ega edukat SQL-i ei korrata. Osalise diagnostika korral saada sama jooksu raport; kui seda ei loodud, saada STOP-rida. Ilma teenuse tõendita ei nimetata 403, RLS-i, CORS-i ega allkirja vea põhjuseks ega laiendata õigusi.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks järgmine telefoni kasutuskontroll; käivitatavat paigalduskäsku pole.
-- docs/continuity/discovery-location-accepted-20261209.json — uued paigalduse ja avaliku brauserikatse tõendid ning piirid.
-- docs/architecture/discovery-location-20261209.md — otsingu ja hobuse kinnitatud asukoha leping; selle varasemad paigaldusseisu kirjeldused on ajalugu.
-- docs/architecture/discovery-location-warn-recovery-20261209.md — lõpetatud käivitus- ja SQL-paranduse põhjendus.
+- docs/continuity/HOSTED_PORTAL.md — üks uus ainult lugemise käsk ja raporti üleandmine.
+- docs/continuity/horse-source-upload-diagnostic-20261210.json — külmutatud pakett, testitõendid ja nähtud katkekoht.
+- docs/architecture/horse-source-upload-diagnostic-20261210.md — tegelik saatmisahel, taastamisvaate põhjus ja vajaliku paranduse piir.
+- docs/continuity/discovery-location-accepted-20261209.json — säiliv asukoha paigalduse/Productioni/public-katse tõend.
 
 ## Säilivad piirid
 
@@ -76,9 +74,9 @@ Kasutaja telefonis: lisa üks uus testhobusekuulutus, vali asukoha soovitusest s
 
 ## Keskkond
 
-- Maci viimane raportiga kontrollitud siht /Users/taivo/selqiro, main 46a5e53; värske GitHubi main vastab. Maci hilisemat tööpuud selles vestluses ei loetud.
-- Olemasolev Production: https://selqiro.vercel.app. Verceli tõend pärineb kasutaja kuvatõmmisest; avalik kasutustee kontrolliti eraldi brauseris.
-- Supabase vyjletlmwoiwxsnsunlm: raporti üks rakendus ja sõltumatu kataloogi järelkontroll kinnitatud. Selles vestluses uut SQL-i ega andmebaasi halduspäringut ei tehtud.
+- Kinnitatud siht /Users/taivo/selqiro, main 46a5e53. Diagnostika kasutab Maci olemasolevat kontrollitud Keychaini lugemist; uut võtit ei küsita. Ainult diagnostika enda privaatne päevik/raport kirjutatakse.
+- Production https://selqiro.vercel.app. Uues veauuringus pilve haldusliideseid ei käivitatud; kasutaja autentitud brauseritoiminguid näitavad tema kuvatõmmised.
+- Supabase vyjletlmwoiwxsnsunlm. Pakett loeb ühe READ ONLY / ROLLBACK DB-päringu ja võimalusel ühe leitud katsetega piiratud Storage-logide GET-päringu. Ajavahemik 10.12 kell 09–11 Eesti aja; kuni 20 samas vahemikus loodud mitteavaldatud hobusekatset.
 
 ## Ajalugu (mitte praegused käsud)
 
