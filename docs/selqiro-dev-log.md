@@ -4328,3 +4328,73 @@ värsket build'i, teeb ühe kaitstud SQL-toimingu ning eraldi järelkontrolli.
 Commit/push nõuavad kinnitatud tulemust. Uue paketi tegelik Maci raport,
 SQL-i kinnitatud seis ja Ready / Production on väljastamisel veel ootel.
 Üks kehtiv käsk on `docs/continuity/HOSTED_PORTAL.md` failis.
+
+
+<!-- SELQIRO_PUBLICATION_ORDER_ACCEPTED_20261210 -->
+## 10.12.2026 — avaldamisaja järjestus tootmises vastu võetud
+
+Maci 16:54:48 Europe/Tallinn lõpetatud raport SHA-256
+`89db3f0ca3aaadbabdb8bc7534c43c129ce38d75400c68964dcdb27fb2aaf2c0`
+on kontrollitud suletud avaldamisaja paigaldaja vastu. Üheksa SQL-lepingu
+kontrolli, kolm kasutajaliidese jätkamise testi, üleandmise kontroll ja
+värske Next.js 16.4.6 build läbisid. Raport sisaldab 73 build'i artefakti,
+sealhulgas 68 marsruuti.
+
+Kolm järjestikust SQL-päringut on eelkontroll, üks parandustehing ning eraldi
+järellugemine. Muudeti 12 hobuse tuletatud otsingurea `sort_at` väärtust;
+kuulutuste algallika ajatemplid säilivad. Järellugemine kinnitas parandatud
+seisu enne commit'i/push'i. Raport ja eraldi remote Git-lugemine kinnitavad
+main `5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3`, tree
+`652c3142b2c0d9205f11ec48d8b94c654245f522`; see vastab suletud paketile.
+
+Kasutaja kuvatõmmisel on sama 5bfe267 Ready / Production. Kasutaja kinnitas:
+„nüüd on mustandist tehtud kuulutused kõige ees”. Avaliku vaate kuvatõmmisel
+on telefonis ja arvutis mustandist avaldatud kuulutused vastavalt esimene ning
+teine. See kinnitab nende asukohta tegelikus kasutusvoos; uus järjestus ei anna
+mustanditele eraldi eelist, vaid kasutab esimest tegelikku avaldamisaega.
+
+Praegune seis ja genereeritud üleandmine on uuendatud lõpetatud tööks.
+Uut paigalduskäsku pole. Ettevalmistuse tõendid, suletud pakett ja algne raport
+säilivad muutmata. Vastuvõtt ei teinud uusi andmebaasi-, Storage'i ega
+brauseritoiminguid; toorraportit ja kuvatõmmiseid avalikku hoidlat ei lisata.
+Täpne kokkuvõte: `docs/continuity/publication-order-accepted-20261210.json`.
+
+
+<!-- SELQIRO_HOME_SEARCH_PREPARED_20261210 -->
+## 10.12.2026 — telefoni asukohaotsing vastu võetud; otsingukeskne avaleht valmis
+
+Kasutaja kinnitas telefonis asukoha järgi otsingu toimimist ja seda, et
+otsingukoha vahetamine ei muutnud profiili asukohta. See võtab vastu need kaks
+kasutusteed; ei väida kõigi riigipiiri või koormuse juhtumite uut kontrolli.
+Järgmine lubatud töö 09.12 taastatud järjekorras on otsingukeskne avaleht.
+
+Uus V2 avaleht kasutab olemasolevaid otsingu URL-i, keskpunkti ja asukohavalija
+mooduleid. Kuulutused/Teenused/Töö, märksõna ning riik ja soovi korral
+kinnitatud koht avavad vastava päris tulemuste vaate. Päise/logo/mobiilimenüü
+lingid kannavad konteksti kaasa; brauseri Tagasi taastab avalehe valikud.
+Näidiskuulutused, väljamõeldud hinnad/kaugused ning tegevuseta nupud eemaldati.
+Pakkumise lisamise ja Minu ala lingid viivad olemasolevatesse vaadetesse.
+
+Vigane või kinnitamata asukoht, märksõna viga, teksti koostamine ning asukoha
+kinnitamise või navigeerimise ootel olek takistavad saatmist. Ainult avaleht
+lubab kinnitatud koha väljal Enteriga otsida. Brauserikatse leidis senise
+asukohavalija „Proovi uuesti” nupu kadumise fookuse liikumisel. Fookuse piiri
+laiendamine kogu valijale säilitab taastamise nupu klaviatuuri ja hiire jaoks.
+Valijast lahkumine sulgeb soovitused; riigivahetus tühistab varasema päringu.
+
+Kontrollid: 40/40 Node-katset, lint, värske Next.js 16.4.6 build koos
+TypeScriptiga ja 68 teega, 13/13 päriskomponentide brauserijuhtu ning 6/6
+päris Nexti navigeerimise juhtumit läbisid. 320/390 px vaated ei ületanud
+ekraani laiust. Teenusevastused olid sünteetilised või blokeeritud; päris
+kasutaja, andmebaasi, telefoni ega Productioni uut kontrolli ei väideta.
+Lähte ja tõendite räsid on `tests/home-search/proof/verification.json` failis.
+
+Rakenduse alus jääb main 5bfe267; kuue vastuvõtudokumendi cb31e6c muudatused
+on kaasatud. Ainult koodi Maci paigaldaja nõuab täpset alust, 13 uut sihitud
+testi, üleandmist ja värsket build'i enne commit/push'i. SQL-i, Storage'i,
+profiili asukohta, tulemuste lugejat ega sõltuvusi ei muudeta. Maci jooks ning
+matching Ready / Production ja avalehe kasutajakatse on väljastamisel ootel.
+
+Tööjärjekord on `docs/continuity/PRODUCT_WORK_QUEUE.md`; järgmine tooteetapp
+pärast avalehe vastuvõttu on profiili tutvustus, jälgimine, piltidega teated
+ja Uudised. Senised fotode, järjestuse ja telefoni asukoha vastuvõtud säilivad.

@@ -16,6 +16,6 @@ function CurrentDiscoveryLink(props: Props) {
 
 /** The shared shell stays statically renderable; only these search links read the current query. */
 export default function DiscoveryNavigationLink(props: Props) {
-  if (!["/v2/products", "/v2/services", "/v2/jobs"].includes(props.href)) return <Link {...props} />;
+  if (!["/v2", "/v2/products", "/v2/services", "/v2/jobs"].includes(props.href)) return <Link {...props} />;
   return <Suspense fallback={<Link {...props} />}><CurrentDiscoveryLink {...props} /></Suspense>;
 }

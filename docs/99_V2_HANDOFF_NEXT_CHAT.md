@@ -1,44 +1,45 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — avaldamisaja järjestuse parandus ette valmistatud; Maci/SQL/Production kinnitus ootel
+Seisukirje: 10.12.2026 Europe/Tallinn — telefoni asukohaotsing vastu võetud; otsingukeskne avaleht kontrollitud ja paigaldamiseks valmis
 
 ## Praegune checkpoint
 
-87615f7 fotoparandus on Ready / Production ning olemasolevate hobusemustandite kahe fotoga avaldamine arvutis ja telefonis on vastu võetud. Uus avaliku järjestuse parandus on ette valmistatud: hobusekuulutuse sort_at kasutab esimest published_at aega; olemasolevad tuletatud otsinguread uuendatakse samadest salvestatud aegadest. Algne created_at ja kehtivus säilivad. Uue paketi tegelik Maci paigaldus ja SQL-i järelkontroll on ootel.
+Telefonis asukohaotsing ja profiili asukoha säilimine on kasutaja poolt vastu võetud. Järgmine lubatud töö — otsingukeskne avaleht — on valmis ja kohalikult kontrollitud. Kuulutused/Teenused/Töö, märksõna, riik ja kinnitatud koht avavad olemasolevad tulemuste vaated. Uue avalehe Maci paigaldus ja Ready / Production vastuvõtt on veel ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud alus:** Maci main 87615f7, tree 8e74bd70b7dd504efea54f747ad2136f21665054; 3511 lähtefaili. Fotoparanduse raporti SHA-256 3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461. Vana pakett, raportid ja sündmused säilivad.
-- **Uus järjestus:** Eraldi supabase/repairs/20261210_discovery_publication_order muudab kaks funktsiooni ja ainult olemasolevate hobuseprojektsiooni ridade sort_at väärtuse. Ajaloolist discovery-location-v1 väljastust ega paigalduskviitungit ei kirjutata ümber. Algne created_at, esimene published_at ja active_until jäävad samaks.
-- **Tavakuulutus ja jätkamine:** Tavakuulutuse lõplik kirjutaja loob avaliku rea alles avaldamisel ning created_at võrdub muutumatu kviitungi published_at ajaga; haru jääb samaks. Teenused/töö jäävad samaks. Vana turuotsingu kursor aegub; kuvatud tulemuste lugemisvea juures saab valida Näita algusest.
-- **Tõendi piir:** SQL-katsed kasutavad täpseid deklaratsioone ning sünteetilist lõplikkuse/teenuseseadete tunnistajat. Uut elavat andmebaasi, Storage’i ega kasutajakontot ettevalmistuses ei kasutatud. Arhitektuur, lähteviited ja kontrollid: docs/architecture/horse-publication-order-audit-20261210.md.
+- **Avalehe leping:** Avaleht kasutab olemasolevaid useDiscoveryUrl, useDiscoveryCenter ja DiscoveryLocationPicker mooduleid. Otsing viib samadesse piiratud lehekülgedega tulemusevaadetesse. URL säilitab märksõna, riigi, kinnitatud keskpunkti ja avalehel otsinguliigi.
+- **Kinnitatud rakendus:** main 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3, tree 652c3142b2c0d9205f11ec48d8b94c654245f522. Värske origin/main kontroll 10.12.2026 on sama. Avaldamisaja ja fotode vastuvõtt säilib.
+- **Piir:** Uut andmebaasi, SQL-i, salvestusõigust, profiilikirjutust, tulemuste lugejat ega makse-/AI-/uudiste funktsiooni ei lisata. Näidiskuulutused eemaldatakse avalehelt ning seni avalehele viinud Uudiste näidislink peidetakse päris uudiste etapini.
+- **Tööharu:** work/otsingukeskne-avaleht-20261210, algus cb31e6c9981606dbae2f5e4f14010a8db79b80b8 dokumentide vastuvõtust. Maci paigalduse alus jääb main 5bfe267; kuue vastuvõtudokumendi muudatused tulevad kaasa.
 
 ## Tegelik kohalik katse
 
-- Täpne SQL-muutus läbis 11 sisulist juhtumit (12 Node-testi): vana viga kordus, esimese avaldamise järjestus paranes, hilisemad muudatused ei tõsta kuulutust ette, riigi/nähtavuse/lehekülgede piirid säilivad. 5001 sünteetilisest reast luges esimene lehekülg indeksist 31; see pole samaaegsuse mõõtmine.
-- Täielikud genereeritud SQL-mallid läbisid 19 juhtumit (20 Node-testi, 31 oodatud keeldumist). Eraldi sünteetiline poole tehingu viga tõestas tagasipööramist. Kohalik PGlite 0.3.14 / PostgreSQL 17.5, ilma päris teenuseta.
-- Kolm tegeliku komponendi/hook’i/lehekülgede juhtimise testi kinnitasid vana kursori vea järel teadliku algusest alustamise. See pole päris brauseri katse. Üheksa Python-kontrolli kinnitasid SQL-vastuse ja lähtefailide lepingut.
-- Värske Next.js 16.4.6 build koos TypeScriptiga läbis, 68 teed, build ID LgMmiKZ16hgp48g0zwDKF; sünteetiline .invalid Supabase seadistus. Tõendid ja allikaräsid: tests/discovery-publication-order/proofs/. Vana fotoparanduse edukaid kasutajakatseid ei korratud.
+- 40/40 Node-kontrolli: avalehe navigeerimine 7, saatmise/IME/asukoha tõkked 6 ja senised otsingu frontend/hook kontrollid 27. Muudetud rakenduse lint läbis.
+- Värske Next.js 16.4.6 build koos TypeScriptiga ja 68 teega läbis. Build ID ZBJyUuhtpnBlyEqQ9QX-U. Sünteetiline ehituse seade ei kasuta Productioni võtmeid.
+- Tegelike komponentide ja ehitatud CSS-iga brauserikatse 13/13, sh 320/390 px, klaviatuur, uuesti proovimine ja hilise vastuse tühistamine. Eraldi päris Nexti tootmisserveri navigeerimiskatse 6/6. Need on kohalikud kontrollid, mitte kasutaja telefoni või päris tulemuste uus vastuvõtt.
+- Täpne sisendite/räsitud tõendite koond on tests/home-search/proof/verification.json. Üleandmise kontroll on nõutud enne väljastamist ja Maci commit/push’i.
 
 ## Production / kasutajaliides
 
-- Kasutaja 10.12.2026 15:25:14 Tallinn kuvatõmmis kinnitas main 87615f7 Ready / Production. Raport, Git ja kasutajakatse on eraldi tõendid: docs/continuity/draft-photos-accepted-20261210.json.
-- Olemasoleva „hobutest mustandi lisamine 2 pildiga” avaldamine arvutis ja „Hobutest telefonis mustandist 2 pildiga” avaldamine telefonis on kasutaja poolt kinnitatud. Fotovaliku töö on selles kasutusulatuses lõpetatud.
-- Uue avaldamisaja järjestuse Maci raport, elava SQL-i järelkontroll ja uus Production kinnitus puuduvad. Kohalikud ettevalmistuskatsed ei asenda neid. Praegune Production jääb viimase kinnitatud 87615f7 juurde kuni uue tõendini.
+- Kinnitatud Productioni lähtekoht on 5bfe267. Kahe fotoga mustandist avaldamine arvutis ja telefonis ning esimese tegeliku avaldamisaja järjestus on kasutaja poolt vastu võetud; neid katseid ei korrata.
+- Kasutaja 10.12.2026: telefonis asukoha järgi otsing toimib; otsingukoha vahetamine ei vahetanud profiilis asukohta. See sulgeb nende kahe kasutustee senise lahtise kontrolli, mitte kõik koormuse, riigipiiri või kontode juhtumid.
+- Uue avalehe Maci paigaldus, Verceli Ready / Production ning kasutaja päris avalehe katse ei ole veel kinnitatud.
 
 ## Üks järgmine töö
 
-Käivita Downloadsis lahti pakitud uus selqiro-avaldamisaja-jarjestus-20261210/uuenda.py käsuga --publish vastavalt HOSTED_PORTAL.md juhisele. Pakett kontrollib lähtepuud, teeb sihitud kontrollid ja värske build’i, rakendab ühe kaitstud SQL-paranduse, kinnitab tulemuse eraldi lugemisega ning alles siis teeb commit’i/push’i. Saada SAADA SEE FAIL real nimetatud selle jooksu JSON-raport ja uue commit’i Ready / Production kinnitus; seejärel kontrollitakse olemasolevate mustandist avaldatud kuulutuste järjestust.
+Väljasta kontrollitud ainult koodi pakett selqiro-avalehe-otsing-20261210.zip. Kasutaja käivitab HOSTED_PORTAL.md ühe käsu main 5bfe267 pealt; paigaldaja nõuab täpset alust, 13 sihitud testi, üleandmist ja värsket build’i enne commit/push’i. Seejärel kontrolli sama jooksu raportit, uue commit’i Ready / Production ja avalehe päris otsingut. Pärast vastuvõttu jätka PRODUCT_WORK_QUEUE.md järgmist etappi. Vanade asukoha või fotode paigaldajaid ei käivitata.
 
-**Peatumisel:** Ootamatu kohaliku/remote lähtepuu, andmebaasi lepingu või ebaselge SQL-vastuse korral commit’i/push’i ei tehta. Saada sama jooksu JSON-raport. Ühe paigalduse püsivat märget ei lähtestata; ebakindla apply järel saab jätkamine ainult seisu lugeda. Vanu asukoha-, Storage- ega fotovaliku pakette ei korrata.
+**Peatumisel:** Säilita vastu võetud main 5bfe267 ja ajaloolised tõendid. Uus avalehe paigaldaja muudab ainult täpselt seotud lähtefaile; SQL-i, võtmeid, Storage’i ega profiile ei kirjuta. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ning peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks uus Maci käsk ja oodatud raport.
-- docs/continuity/publication-order-prepared-20261210.json — ettevalmistuse tõendid ning täpsed sisendräsid.
-- supabase/repairs/20261210_discovery_publication_order/README.md — muutuse, tehingu ja kontrollide piir.
-- docs/architecture/horse-publication-order-audit-20261210.md — ajaväljade tähendus ja tavakuulutuse audit.
+- docs/continuity/PRODUCT_WORK_QUEUE.md — taastatud ja kasutaja kinnitatud tööjärjekord; aktiivne avalehe etapp.
+- docs/architecture/home-search-20261210.md — avalehe ulatus, ühine otsing, tagasiliikumine ja kontrollide piir.
+- docs/continuity/home-search-prepared-20261210.json ja tests/home-search/proof/verification.json — uue avalehe kontrollitud ulatus ja tõendite piir.
+- docs/continuity/HOSTED_PORTAL.md — käesoleva avalehe väljalaske seis ja paigaldus.
+- docs/continuity/discovery-phone-accepted-20261210.json ja publication-order-accepted-20261210.json — kasutaja vastuvõtud, mida ei korrata.
 
 ## Säilivad piirid
 
@@ -68,13 +69,13 @@ Käivita Downloadsis lahti pakitud uus selqiro-avaldamisaja-jarjestus-20261210/u
 - Kasutaja nõustus otsingukeskse avalehega ning valikutega Kuulutused/Teenused/Töö. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb ka üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi, ühe korra koos eristuva tausta/märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Avalehe ümberkujundus, Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
+- Praegu tehakse kasutaja lubatud otsingukeskset avalehte. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks.
 
 ## Keskkond
 
-- Viimane kinnitatud Maci /Users/taivo/selqiro seis: puhas main 87615f785f1766c541ef74e641913456343acf48; tree 8e74bd70b7dd504efea54f747ad2136f21665054. Uus paigaldaja nõuab seda täpset kohalikku ja origin/main alust.
-- Production https://selqiro.vercel.app. Kasutatakse olemasolevat projekti, ühendust ja sõltuvusi. Uus pakett teeb ühe piiratud SQL-paranduse ning eraldi lugemise; Storage-objekte ja teenusepakkuja seadeid ei muudeta.
-- Ettevalmistus on harus work/avaldamisaja-jarjestus-20261210. Aluseks on 87615f7 rakendus ning docs-only vastuvõtt 7863f06. Haru või Preview olemasolu ei kinnita Maci/SQL/Production paigaldust.
+- Kasutaja Mac /Users/taivo/selqiro; kinnitatud main 5bfe267543e269bf6ba9eb05d8eff7bb69c16cc3. Teenuse autentimine ja sätted jäävad olemasolevaks.
+- Olemasolev Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post on hilisem avamiseelne töö.
+- Avalehe kandidaat on isoleeritud tööharus. Sünteetiline ehituse ja brauseri seadistus ei kasuta tegelikke kontosid ega muuda teenust.
 
 ## Ajalugu (mitte praegused käsud)
 

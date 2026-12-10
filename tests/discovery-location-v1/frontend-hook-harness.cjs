@@ -14,6 +14,7 @@ function hookHarness(overrides={},surface={}){
   useSyncExternalStore(subscribe,snapshot){React.useEffect(()=>subscribe(()=>{dirty=true;}),[subscribe]);return snapshot();},
   useId(){const ref=React.useRef('test-id-'+cursor);return ref.current;},
  };React.useLayoutEffect=React.useEffect;
+ if(overrides.react?.useTransition)React.useTransition=overrides.react.useTransition;
  const schedule=(fn,delay=0)=>{const id=++timerId;timers.set(id,{fn,at:now+delay});return id;},cancel=id=>timers.delete(id);
  const window={location:{pathname:'/v2/products',search:'?country=EE'},history:{scrollRestoration:'auto',state:null,replaceState(){}},scrollY:0,scrollTo(){},
   setTimeout:schedule,clearTimeout:cancel,addEventListener(name,fn){if(!listeners.has(name))listeners.set(name,new Set());listeners.get(name).add(fn);},removeEventListener(name,fn){listeners.get(name)?.delete(fn);},...surface.window};

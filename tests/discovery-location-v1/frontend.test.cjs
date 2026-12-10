@@ -42,9 +42,9 @@ test('global navigation retains common search only between exact discovery route
     assert.deepEqual([...url.searchParams.entries()],[['country','EE'],['center',CENTER],['q','Türi õmblus']]);
     assert.equal(url.pathname,'/v2/'+to);
   }
-  for (const from of [null,'/v2','/v2/job/one','/v2/services/new','/v2/profile/one','/v2/my-area'])
+  for (const from of [null,'/v2/job/one','/v2/services/new','/v2/profile/one','/v2/my-area'])
     assert.equal(locations.discoveryNavigationUrl(from,'/v2/products',params),'/v2/products');
-  for (const to of ['/v2','/v2/messages','/v2/sell','/v2/products?category=vehicles','https://other.invalid'])
+  for (const to of ['/v2/messages','/v2/sell','/v2/products?category=vehicles','https://other.invalid'])
     assert.equal(locations.discoveryNavigationUrl('/v2/jobs',to,params),to);
   const invalid = new URL(locations.discoveryNavigationUrl('/v2/products','/v2/jobs',new URLSearchParams('center='+CENTER)),'https://test.invalid');
   assert.equal(locations.readDiscoveryLocation(invalid.searchParams).error,'invalid');
