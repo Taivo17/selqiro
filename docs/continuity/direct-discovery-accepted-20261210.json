@@ -1,0 +1,55 @@
+{
+  "format": "selqiro-direct-discovery-accepted-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "status": "INSTALLED_AND_DIRECT_LISTINGS_ENTRY_ACCEPTED",
+  "commit": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+  "tree": "b89255044e82616eeffe900bf1deae491f10d69a",
+  "parent": "8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1",
+  "report": {
+    "filename": "selqiro-otse-kuulutustesse-20261210-raport-20261210-172004Z-64a7801c4efc.json",
+    "sha256": "111dd1b757963b9cbddf26f88aa2cc7fa390318612ac0d6329c11b9a8ced4b13",
+    "bytes": 1099780,
+    "audit": "tests/clear-location/proof/previous-installation-audit.json",
+    "audit_sha256": "d3516a97114c4c94f17fcb54e15a870c271faec889269b87154fcc923cbce382"
+  },
+  "installation": {
+    "package_exactly_matches_sealed_release": true,
+    "complete_source_files": 3584,
+    "tests_passed": 44,
+    "build_routes": 68,
+    "handoff_passed": true,
+    "commit_push_readback_matches": true,
+    "fresh_origin_main_read_matches": true
+  },
+  "authorization": {
+    "source": "User replied jah luban to the concrete request to upload source/tests/documentation to Taivo17/selqiro and continue publication. The Mac --publish run is now reported complete.",
+    "prior_approval_pause_fulfilled": true,
+    "historical_pending_documents_are_not_current_instructions": true
+  },
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-12-10 at 19.35.01.webp",
+      "sha256": "89e8eba756c14e57139710c26c3d5ec7b0e4c0513dabd6f8e97325b74c256ae5",
+      "bytes": 121840,
+      "observation": "Vercel shows Open Selqiro directly in listings, commit00bdfb9 on main, Ready34s and Production. Preview5ee066c is a separate earlier entry."
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 19.44.50.webp",
+      "sha256": "fdc69bb930f983fc5d083dd1a42f59e7b002890f84f06184d8bdff6814383519",
+      "bytes": 43166,
+      "observation": "Actual listings view with the new navigation. Country Eesti remains selected after the city input is cleared; cards are hidden, minimum-place-input help and nearest-first label remain. This is the newly reported defect, not acceptance of clearing."
+    }
+  ],
+  "user_confirmation": "esileht on nüüd kuulutused",
+  "accepted_scope": [
+    "The portal opens actual listings instead of the separate homepage.",
+    "Matching main commit is shown Ready / Production in the supplied dashboard screenshot."
+  ],
+  "not_claimed": [
+    "No independent Vercel deployment-ID/API verification.",
+    "No fresh full authenticated account, mobile navigation, detail-return or all-domain production acceptance is inferred.",
+    "The city-clear behavior is not yet fixed in this installed release."
+  ],
+  "followup": "Deliberate complete clearing of city/region must keep selected country and restore matching country results automatically; keyword/domain filters remain, sort becomes newest.",
+  "next_product_stage": "After the focused city-clear correction: profile introduction, following, image posts and real News as recorded in PRODUCT_WORK_QUEUE.md."
+}

@@ -31,42 +31,42 @@
     "Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.",
     "Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.",
     "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
-    "Praegu parandatakse sisenemine vastavalt kasutaja saadetud varasemale kokkuleppele: kohe kuulutused, arvutis üks rubriikide menüü ja telefonis ühendatud Leia. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks."
+    "Kohe kuulutustesse avanemine on 00bdfb9 alusel vastu võetud. Praegune jätkuparandus taastab linna/piirkonna tühjendamisel valitud riigi tulemused. Uudised, piltidega teated, tutvustus, esiletõstmine, reklaamid, maksed, konto sulgemine ja salvestatud otsing jäävad järgmisteks eraldi töödeks."
   ],
-  "checkpoint": "8d4e143 paigaldus ja Ready / Production on tehniliselt kinnitatud. Kasutaja varasem väljavõte kinnitab kohe kuulutustesse avanemist; eraldi otsinguavalehe tõlgendus on parandatud. 44 sihitud kontrolli, lint, värske ehitus ning 9 komponendi- ja 7 päris Nexti brauserikatset läbisid. Uue paranduse Maci väljalase ja kasutaja vastuvõtt on ootel. Automaatne kinnituskontroll peatas GitHubi üleslaadimise; selle konkreetse paranduse välisesse hoidlasse avaldamise luba on ootel.",
+  "checkpoint": "main 00bdfb9 raport, Git-puu ja Ready / Production kuvatõmmis kattuvad; kasutaja kinnitas kohe kuulutustesse avanemist. Uus tähelepanek: kohanime tühjendamine jättis tulemused peitu. Ühise välja parandus taastab valitud riigi tulemused, säilitades märksõna ja filtrid. 54 sihitud kontrolli, lint, värske ehitus ja 8 brauserikatset läbisid; uue paranduse Maci väljalase on ootel.",
   "environment": [
-    "Kasutaja Mac /Users/taivo/selqiro; tehniliselt kinnitatud main 8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1. Teenuse autentimine ja sätted jäävad olemasolevaks.",
+    "Kasutaja Mac /Users/taivo/selqiro; kinnitatud main 00bdfb91054b5dc0931053281c34b14fe433ebed. Teenuse autentimine ja sätted jäävad olemasolevaks.",
     "Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post on hilisem avamiseelne töö.",
-    "Parandus on isoleeritud tööharus work/otse-kuulutustesse-20261210. Kohalik ehitus kasutab sünteetilisi teenuseseadeid."
+    "Parandus on isoleeritud tööharus work/asukoha-tuhjendamine-20261210. Kohalik ehitus kasutab sünteetilisi teenuseseadeid."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "44/44 Node-kontrolli: otsene sissepääs 10, ühine navigeerimine 7 ja senise asukohaotsingu frontend/hook kontrollid 27; null ebaõnnestumist või vahelejätmist. Seitsme muudetud rakenduse faili lint läbis.",
-    "Värske Next.js 16.4.6 build koos TypeScriptiga ja 68 teega läbis. Build ID mxlvyybQ91sv9WXSRsS8l; Productioni võtmeid ei kasutatud.",
-    "9/9 tegelike komponentide brauserikatset ja 7/7 päris Nexti brauserikatset läbisid; viimane sisaldab 9 HTTP-ümbersuunamist. 390/320 px vaated mahuvad laiusesse, koodi/ehituse räsid ei muutunud ning brauserivigu polnud.",
-    "Tõend: tests/direct-discovery/proof/verification.json. Vastused on kohalikud sünteetilised andmed või tõrked; Productioni andmeid, kontosid ega päris telefoni ei kinnitata. Mobiili tulemused laaditakse automaatselt, kuid asukohaväljad võivad need esimesest ekraanist allapoole viia."
+    "54/54 Node-kontrolli: 10 uut tühjendamise regressiooni ja 44 senist sisenemise/asukoha kontrolli. Samad uued testid annavad eelmise koodiga 7 tõrget ja parandatud koodiga null.",
+    "Muudetud ühise komponendi lint ja värske Next.js 16.4.6 ehitus koos TypeScriptiga ja 68 teega läbisid; build ID 7bLLaA5ZUvoRC3OSpHf57.",
+    "8/8 tegelike komponentide brauserikatset läbisid: kolm rubriiki, riigi/filtrite säilimine, hilinenud vastus, vana lehekülje eemaldamine, vigane URL ning 390/320 px vaated. Vigu ega lähtefailide muutumist jooksu ajal polnud.",
+    "Tõend: tests/clear-location/proof/verification.json. Transport ja Next-navigeerimine on selles brauserifiksatuuris kontrollitud; Productioni andmeid, päris Safarit/telefoni või uut paigaldust ei kinnitata."
   ],
-  "next_action": "Valmis paranduspakett selqiro-otse-kuulutustesse-20261210.zip esitatakse kasutajale ülevaatamiseks. Automaatne kinnituskontroll keeldus GitHubi create_tree toimingust: lähtekoodi, testide ja tehniliste tõendite saatmiseks Taivo17/selqiro hoidlasse on nõutud selle paranduse selge luba. Kuni luba on ootel, ära avalda teise kanali kaudu ega käivita --publish. Pärast luba jätka sama valmis paketiga main 8d4e143 pealt; 44 testi, üleandmine ja värske ehitus peavad läbima enne commit/push’i. Seejärel kontrolli raportit, Ready / Production ja otsest algvaadet; järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja Uudised.",
+  "next_action": "Paigalda selqiro-asukoha-tuhjendamine-20261210.zip täpselt main 00bdfb9 pealt. 54 testi, üleandmise kontroll ja värske ehitus peavad läbima enne commit/push’i. Seejärel kontrolli raportit ja sama commit’i Ready / Production; kasutaja tühjendab valitud linna ning näeb valitud riigi tulemusi koos säilinud märksõna/filtritega. Järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja Uudised.",
   "production": [
-    "8d4e143 tehniline paigaldus: kasutaja raporti täpne paketi-, puu- ja push-seos on kontrollitud; Verceli kuvatõmmis näitab sama commit’i Ready / Production. See ei ole eraldi avalehe tootetõlgenduse vastuvõtt.",
-    "Kahe fotoga mustandist avaldamine arvutis ja telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on varasemalt kasutaja kinnitatud. Neid katseid ei korrata.",
-    "Praeguse otsese sissepääsu paranduse Maci paigaldus, Ready / Production ja kasutaja päris kasutustee on veel ootel."
+    "00bdfb9 paigaldus ja otsene kuulutuste algvaade on oma ulatuses vastu võetud; eraldi fail direct-discovery-accepted-20261210.json seob raporti, kuvatõmmised ja kasutaja kinnituse.",
+    "Kahe fotoga mustandist avaldamine arvutis ja telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on varasemalt kasutaja kinnitatud. Neid ei korrata.",
+    "Uue asukohavälja tühjendamise paranduse Maci paigaldus, Ready / Production ja päris kasutaja vastuvõtt on veel ootel."
   ],
   "read_next": [
-    "docs/continuity/PRODUCT_WORK_QUEUE.md — taastatud järjekord; etapp 2 tähendab kohe kuulutusi.",
-    "docs/architecture/direct-discovery-entry-20261210.md — sisenemine, menüüd, otselinkide ja vigaste päringute säilimine.",
-    "docs/continuity/direct-discovery-prepared-20261210.json ja tests/direct-discovery/proof/verification.json — uus kohalik tõend; Maci/Productioni vastuvõtt on ootel.",
-    "docs/continuity/home-search-installation-20261210.json — eelmise paigalduse tehniline tõend ning kasutaja parandatud tootetõlgendus.",
-    "docs/continuity/HOSTED_PORTAL.md — käesoleva paranduse üks paigalduskäsk ja väljalaske piir.",
+    "docs/continuity/PRODUCT_WORK_QUEUE.md — järjekord; otsene kuulutuste algvaade on vastu võetud.",
+    "docs/architecture/discovery-clear-location-20261210.md — tühjendamise käitumine ja säilivad piirid.",
+    "docs/continuity/clear-location-prepared-20261210.json ja tests/clear-location/proof/verification.json — uus kohalik tõend; Maci/Productioni vastuvõtt ootel.",
+    "docs/continuity/direct-discovery-accepted-20261210.json — eelmise paigalduse täpne vastuvõtt.",
+    "docs/continuity/HOSTED_PORTAL.md — käesoleva paranduse üks paigalduskäsk.",
     "docs/continuity/discovery-phone-accepted-20261210.json ja publication-order-accepted-20261210.json — varasemad vastuvõtud säilivad."
   ],
-  "recorded_on": "10.12.2026 Europe/Tallinn — eraldi avalehe tõlgendus parandatakse: portaal avaneb kohe kuulutustes",
+  "recorded_on": "10.12.2026 Europe/Tallinn — otsene kuulutuste algvaade vastu võetud; asukohavälja tühjendamise parandus valmis",
   "source": {
-    "Paigaldatud lähtekoht": "main 8d4e14354eca88bce8c29b2e6ccda7cd7ded5fa1, tree 0970d583589ec125607333dcd574045b63f2c58a. Täpne uus alus on raporti ja origin/main lugemisega kinnitatud.",
-    "Piir": "Sama tulemuste lugeja ja asukohaotsing; uusi SQL-i, Storage’i, profiilikirjutuse, sõltuvuste, maksete, AI või uudiste muudatusi ei lisata. Vana avalehe moodulid jäävad kasutamata ja nende tõendid ajalooks.",
-    "Sissepääsu leping": "Üldaadress ja /v2 suunavad /v2/products lehele. Üks varasem tab=services/jobs säilitab otselingi sihi. Kõik muud päringu väärtused ja kordused säilivad sihtlehe kontrollideni; logo/Leia viivad kuulutustesse.",
-    "Tööharu": "work/otse-kuulutustesse-20261210, algus paigaldatud main 8d4e143 pealt. Varasem home-search ettevalmistuse tõend säilib oma algses ulatuses.",
-    "Väljalaske luba": "Selle paranduse GitHubi create_tree lükkas automaatne kinnituskontroll tagasi välise lähtekoodi/metaandmete avaldamise loa puudumise tõttu. Ebaõnnestunud toimingut ei korratud; uut GitHubi puud, haru ega PR-i pole loodud. Kohalik ülevaadatav paranduspakk valmib enne loa küsimist."
+    "Paigaldatud lähtekoht": "main 00bdfb91054b5dc0931053281c34b14fe433ebed, tree b89255044e82616eeffe900bf1deae491f10d69a. Raport, täielik 3584 faili inventar ja origin/main lugemine kinnitatud.",
+    "Muudatus": "Ainult DiscoveryLocationPicker: kasutaja lõplik tühi sisend kutsub olemasolevat riigivaadet. Ootel valikud katkestatakse; riik, märksõna ja rubriigi filtrid säilivad, sort/lehekülg lähtestuvad.",
+    "Piir": "Osaline kohanimi jääb kinnitamist ootama; vigast või lahendamata URL-i ei laiendata tühja renderdatud välja tõttu. SQL-i, Storage’i, profiili, teenuseseadete ega sõltuvuste muudatusi ei lisata.",
+    "Tööharu": "work/asukoha-tuhjendamine-20261210, algus paigaldatud main 00bdfb9 pealt.",
+    "Varasem avaldamisluba": "Eelmise paranduse GitHubi avaldamise peatus on kasutaja jah luban vastuse ja tehtud Maci paigaldusega lõpetatud. Ajaloolised loa oote tekstid ei ole praegune juhis."
   },
-  "stop_rule": "Säilita main 8d4e143 tehnilise paigalduse ja varasemate vastuvõttude tõendid. Uus paigaldaja muudab ainult seotud lähtefaile; SQL-i, võtmeid, Storage’i ega profiile ei kirjuta. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ja peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata."
+  "stop_rule": "Säilita main 00bdfb9 paigalduse ja varasemate vastuvõttude tõendid. Uus paigaldaja muudab ainult seotud lähtefaile. Ootamatu kohaliku või origin/main seisu korral säilita sama jooksu raport ja peatu; lõpetatud paigaldajaid ega päevikuid ei lähtestata."
 }
