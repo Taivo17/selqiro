@@ -7,8 +7,8 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | Järjekord | Töö | Seis ja tulemus |
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
-| 2 | Kohe kuulutustesse avanev portaal | **Kohe kuulutustesse avanemine on kasutaja kinnitatud, main `00bdfb9` Ready / Production.** Praegune väike jätkuparandus: linna/piirkonna täielik tühjendamine taastab valitud riigi tulemused. Märksõna ja muud filtrid säilivad; Teenused/Töö kasutavad sama käitumist. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | Valikuline püsiv tutvustus; eraldi piltidega teated; valitud jälgitavate profiilide sisu serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Püsiva valikulise tutvustuse kuvaparandus on kohalikult kontrollitud ja paigaldamiseks valmis. Järgneb jälgimine, seejärel eraldi piltidega teated ja valitud jälgitavate profiilide sisu serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -38,11 +38,22 @@ plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
   otsinguavaleht oli tehniliselt paigaldatud, kuid selle tootetõlgendus
   parandati väljalaskes `00bdfb9`. Kasutaja kinnitas: „esileht on nüüd kuulutused”.
 - Sama katse leidis tühjendamise puuduse: tühi linna/piirkonna väli jättis vana
-  lähedusotsingu ootele. Praegune parandus kasutab tühjendamisel valitud riigi
-  vaadet automaatselt. See ei muuda järgmiste tooteetappide järjekorda.
+  lähedusotsingu ootele. Parandus `972c021` on nüüd paigaldatud. Kasutaja
+  kinnitas: „jah, asukoha kustutamisel tulevad viimati lisatud”. See sulgeb
+  kuulutuste tühjendamise kasutustee vastuvõtu ning säilitab edasise järjekorra.
 
 Vastuvõtud: `draft-photos-accepted-20261210.json`,
 `publication-order-accepted-20261210.json`,
-`discovery-location-accepted-20261209.json` ja
-`discovery-phone-accepted-20261210.json` ja
-`direct-discovery-accepted-20261210.json` samas kaustas.
+`discovery-location-accepted-20261209.json`,
+`discovery-phone-accepted-20261210.json`,
+`direct-discovery-accepted-20261210.json` ja
+`clear-location-accepted-20261210.json` samas kaustas.
+
+## Käimasoleva etapi esimene väljalase
+
+`profile-introduction-prepared-20261210.json` seob ühe selge tutvustusjaotise
+olemasoleva salvestuslepinguga. Tühja teksti korral jaotist ei kuvata;
+näidisteated ja toiminguta päisenupud on eemaldatud. 92 testi, 11 piiratud
+UI-juhtumit ja värske build läbisid. Maci paigaldus ja päris profiilikatse
+on ootel. Jälgimine ja Uudised pole veel avatud; järgmine serverileping ning
+vajalik piiratud kataloogilugemine on arhitektuuri auditidokumendis.

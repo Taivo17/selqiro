@@ -1,0 +1,53 @@
+{
+  "format": "selqiro-clear-location-accepted-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "status": "INSTALLED_AND_LISTINGS_CLEAR_LOCATION_ACCEPTED",
+  "commit": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "tree": "a599ea20f4de39227800d5f6bac081947e5e3cc3",
+  "parent": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+  "report": {
+    "filename": "selqiro-asukoha-tuhjendamine-20261210-raport-20261210-181205Z-953f0d0fe921.json",
+    "sha256": "c10079782afeac777eae7d6803b0957712c70c847f91b84fa96bbde0e5bf2f5d",
+    "bytes": 1076435,
+    "finished_at_utc": "2026-12-10T18:12:05.449+00:00",
+    "audit": "docs/continuity/proofs/clear-location-installation-audit-20261210.json",
+    "audit_sha256": "6e822f34d404aa84cbe432bf5412310000f6de59e24a6255fb566c06ee5c519c",
+    "report_boundary": "Report and sealed-package consistency checked; raw Mac logs/build artifacts and independently signed execution attestation are not attached. Vercel and browser are separate evidence."
+  },
+  "installation": {
+    "package_exactly_matches_sealed_release": true,
+    "package_zip_sha256": "90c9cd254eacbda853d4e01a4c7ade344d51ea64fbc121d29e2d833e0e02f96f",
+    "package_manifest_sha256": "d912cdd2f959c0e4c6816e407e3a7f1e156b67fa5949256aa57792023df5d641",
+    "complete_source_files": 3599,
+    "all_committed_blob_bytes_verified": true,
+    "tests_passed": 54,
+    "build_routes": 68,
+    "handoff_passed": true,
+    "checks_before_commit_push": true,
+    "commit_push_readback_matches": true,
+    "fresh_origin_main_read_matches": true,
+    "origin_main_read_method": "Git fetch origin main and separate GitHub GET ref read; both resolve to the reported commit.",
+    "database_storage_keychain_api_operation_counts": 0
+  },
+  "screenshot": {
+    "filename": "Screenshot 2026-12-10 at 20.12.40.webp",
+    "sha256": "c9e771c1bd376990a59dc859db6fab1f277786734084f55b1c60ddc5eb559f26",
+    "bytes": 117984,
+    "observation": "Vercel shows Restore country results when clearing search location, main 972c021, Ready 22s and Production. The d244415 Preview entry is separate."
+  },
+  "user_confirmation": "jah, asukoha kustutamisel tulevad viimati lisatud",
+  "accepted_scope": [
+    "The exact clear-location package is installed on main, with the same commit shown Ready / Production in the supplied screenshot.",
+    "In the ongoing listings test, the user confirms that clearing the location restores the latest offers.",
+    "The prior direct-listings entry acceptance remains valid."
+  ],
+  "not_claimed": [
+    "No independent Vercel deployment-ID/API verification; the screenshot is the deployment-state evidence.",
+    "The latest confirmation does not identify a device or independently cover service/job clearing, a second country or keyword/category retention in Production.",
+    "No new full-portal, authentication or performance acceptance is inferred."
+  ],
+  "prior_verification": "tests/clear-location/proof/verification.json records 54 Node tests, 8 controlled component-browser cases and a fresh build before delivery. Those boundaries remain explicit.",
+  "completed_action": "The delivered updater is complete; do not rerun or reset it. Prepared/pending documents remain historical evidence rather than current instructions.",
+  "next_product_stage": "Profile introduction, following, image posts and real News, according to PRODUCT_WORK_QUEUE.md.",
+  "documentation_scope": "This acceptance follow-up changes documentation only; the installed application remains at main 972c021."
+}

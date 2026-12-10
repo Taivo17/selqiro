@@ -1,0 +1,113 @@
+{
+  "format": "selqiro-profile-introduction-verification-20261210-v1",
+  "status": "LOCAL_CHANGE_VERIFIED_AWAITING_MAC_RELEASE",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "baseline_commit": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "baseline_tree": "a599ea20f4de39227800d5f6bac081947e5e3cc3",
+  "changed_runtime": [
+    {
+      "path": "src/features/profile-editor/components/ProfileEditorPage.tsx",
+      "sha256": "98456571d8db6f75c59a7d1b19b00181e1ce054023ec64fb8cbb97a6335cea95"
+    },
+    {
+      "path": "src/features/profile-editor/i18n/messages.ts",
+      "sha256": "8748c53aaf7060fa70e8c2833e50fe81c2da09807cc59264b686b33e62df5ced"
+    },
+    {
+      "path": "src/features/public-profile/components/PublicProfilePage.tsx",
+      "sha256": "21b04d10e91f85c1322baa4ecbebc0e8755b302e9bc9f844d8cfe33605670223"
+    }
+  ],
+  "changed_existing_tests": [
+    {
+      "path": "tests/profile-editor.test.cjs",
+      "sha256": "cf11bbb1c65ca1d9fd377e131b84a0a11207d805fbf659bbc21455681535ec1b"
+    },
+    {
+      "path": "tests/profile-location-v1/browser-smoke.mjs",
+      "sha256": "429d85cbaf366c803db57292a87508983782652edef4e7c303f62cf157788068"
+    }
+  ],
+  "node": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/profile-editor.test.cjs",
+      "tests/profile-location-v1/client.test.cjs",
+      "tests/business-address-point-v1/client-session.test.cjs",
+      "tests/account-public-profile-v1/profile-read.test.cjs",
+      "tests/public-profile-map-v1/client.test.cjs"
+    ],
+    "exit_code": 0,
+    "tests": 92,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "log": "node-tests.tap",
+    "sha256": "3b49796e5f22f1fafe4750da91936a8300ec926691c90384dd26f7081eca22bd"
+  },
+  "existing_fixture_correction": {
+    "file": "tests/profile-editor.test.cjs",
+    "reason": "The existing rendered-form test lacked current addressDraft/addressLookup fields required by the already-installed V3 editor. The same TypeError was reproduced on the exact installed 972c021 runtime before adding only those fixture defaults. No assertions were removed.",
+    "baseline_reproduction_log_sha256": "28cde5c53b499a481f4b9491608c0f367630f587e74d1686e056f5829b9c3fcb"
+  },
+  "existing_browser_selector_update": {
+    "file": "tests/profile-location-v1/browser-smoke.mjs",
+    "reason": "Only the two exact label selectors now use Tutvustus (Valikuline). Historical proof records were preserved. The broader old harness was not rerun; the bounded candidate fixture exercised this label and existing save wiring."
+  },
+  "browser": {
+    "status": "PASS",
+    "cases": 11,
+    "log": "browser.json",
+    "sha256": "1d21a1e6299139baff0840208a4338f2bdf8bfab6c5c1203ac7eecc8b86815bc",
+    "harness": "check.mjs",
+    "harness_sha256": "14a9544d83eb1582e925c75612c5daea1fa9a1b1257093eecec356acf5d651b5",
+    "viewports": [
+      320,
+      390,
+      1280
+    ],
+    "external_requests": 0,
+    "javascript_errors": 0,
+    "boundary": "PublicProfilePage and its actual child section components are rendered with React SSR and shown in Chromium with the candidate production CSS. Profile data is synthetic; child read hooks supply controlled loading states. Provider controls are anonymous, map coordinates absent. Editor uses the existing profile-location-v1 synthetic actor/RPC/HTTP fixture with actual editor, hook, session and client. No Next server, live backend, account, DB, storage or production write is exercised.",
+    "visual_review": "Browser reviewer inspected all four recorded screenshots; root inspected the desktop and 390px public introduction render. Screenshot bytes are transient UI evidence and are not an application input."
+  },
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "next_version": "16.4.6",
+    "build_id": "BsfvPOS_jScWbSi_OvNK0",
+    "routes": 68,
+    "log": "build.log",
+    "sha256": "448ecc06e273cba7ed9ededed5a6cb35189b0e1e3179af885beff97b3c363725",
+    "environment": "Synthetic build-only NEXT_PUBLIC_SUPABASE_URL=https://selqiro-build.invalid, NEXT_PUBLIC_SUPABASE_ANON_KEY=local-build-only, NEXT_PUBLIC_SELQIRO_V2_LOCAL_INTEGRATION=v1; no production credentials or services.",
+    "boundary": "Initial run lacked required public build config and stopped; the configured fresh run completed compilation, typecheck and static generation.",
+    "raw_log_sha256": "c033d8449246f4fa062cd8fb00fff7d9548ced6e06ddce1858c7963e6591cf2e",
+    "log_normalization": "Only CR progress endings, trailing line whitespace and terminal blank lines normalized for Git; raw execution log preserved in scratch."
+  },
+  "lint": {
+    "status": "NO_NEW_FINDINGS",
+    "log": "lint-comparison.json",
+    "sha256": "ccfdeec74dd5551e66020bddf77785a4ad75fa866899df481fdaa5a92d5c791d",
+    "pre_existing_diagnostics": 9,
+    "boundary": "Nine unchanged react-hooks/refs findings in existing ProfileEditorPage lines 22-23 also occur on installed baseline. Public profile page and message catalog have none. Lint is not claimed globally passing."
+  },
+  "scope": {
+    "runtime_files": 3,
+    "existing_test_files": 2,
+    "new_database_writes": false,
+    "schema_changes": false,
+    "dependency_changes": false,
+    "following_enabled": false,
+    "news_enabled": false,
+    "production_or_live_account_test": false
+  },
+  "preserved": "Existing profile visibility, owner identity, expected revision, V3 save payload, optional bio limit/clearing, provider controls, safe website, public location and actual offering components remain in place.",
+  "next": "Mac exact-baseline updater runs the same 92-test gate and fresh build before commit/push. Match the resulting commit to Ready / Production, then confirm saved introduction on the actual public profile. Following requires the bounded fresh catalog read described in the architecture audit.",
+  "independent_source_review": {
+    "status": "PASS",
+    "log": "source-review.json",
+    "sha256": "5d5ee8cef712fd6e6f8ae6db03bf9a10d4146f0581aec23686c4725f33b34c4b"
+  }
+}

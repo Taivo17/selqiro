@@ -1,0 +1,562 @@
+TAP version 13
+# Subtest: empty canonical result stops before media, offers, raw tables or private account reads
+ok 1 - empty canonical result stops before media, offers, raw tables or private account reads
+  ---
+  duration_ms: 1011.245392
+  type: 'test'
+  ...
+# Subtest: a missing slug performs no request
+ok 2 - a missing slug performs no request
+  ---
+  duration_ms: 188.531775
+  type: 'test'
+  ...
+# Subtest: readable private and business profiles preserve media fit and address privacy
+ok 3 - readable private and business profiles preserve media fit and address privacy
+  ---
+  duration_ms: 340.912202
+  type: 'test'
+  ...
+# Subtest: canonical transport error remains an error and does not request alternative profile data
+ok 4 - canonical transport error remains an error and does not request alternative profile data
+  ---
+  duration_ms: 146.495073
+  type: 'test'
+  ...
+# Subtest: successful media null hides the earlier card when the delegated profile is unavailable
+ok 5 - successful media null hides the earlier card when the delegated profile is unavailable
+  ---
+  duration_ms: 199.50554
+  type: 'test'
+  ...
+# Subtest: media transport error preserves readable card but omits unavailable managed-cover positioning
+ok 6 - media transport error preserves readable card but omits unavailable managed-cover positioning
+  ---
+  duration_ms: 408.874872
+  type: 'test'
+  ...
+# Subtest: real media parser rejects another identity and never copies its decorative values
+ok 7 - real media parser rejects another identity and never copies its decorative values
+  ---
+  duration_ms: 128.393861
+  type: 'test'
+  ...
+# Subtest: existing public page distinguishes empty, load and error states without rendering offers
+ok 8 - existing public page distinguishes empty, load and error states without rendering offers
+  ---
+  duration_ms: 1213.603075
+  type: 'test'
+  ...
+# Subtest: owner v3 snapshot is closed and binds point to business, address text and coarse country
+ok 9 - owner v3 snapshot is closed and binds point to business, address text and coarse country
+  ---
+  duration_ms: 5.716896
+  type: 'test'
+  ...
+# Subtest: address suggestions are closed, bounded, original-text matched and accept a 32768-byte proof
+ok 10 - address suggestions are closed, bounded, original-text matched and accept a 32768-byte proof
+  ---
+  duration_ms: 2.295377
+  type: 'test'
+  ...
+# Subtest: Find is explicit, preview is not a selection, Use point joins the single profile Save
+ok 11 - Find is explicit, preview is not a selection, Use point joins the single profile Save
+  ---
+  duration_ms: 3.605405
+  type: 'test'
+  ...
+# Subtest: double Find dispatches once; a preview outside the returned choices cannot become a point
+ok 12 - double Find dispatches once; a preview outside the returned choices cannot become a point
+  ---
+  duration_ms: 1.394073
+  type: 'test'
+  ...
+# Subtest: editing the address clears its old point and proof without rewriting provider spelling
+ok 13 - editing the address clears its old point and proof without rewriting provider spelling
+  ---
+  duration_ms: 3.548308
+  type: 'test'
+  ...
+# Subtest: full coarse point changes invalidate address points even if city text and provider identity stay the same
+ok 14 - full coarse point changes invalidate address points even if city text and provider identity stay the same
+  ---
+  duration_ms: 1.006491
+  type: 'test'
+  ...
+# Subtest: country/place typing invalidates point immediately, and restore recovers it plus visibility without losing bio
+ok 15 - country/place typing invalidates point immediately, and restore recovers it plus visibility without losing bio
+  ---
+  duration_ms: 0.679431
+  type: 'test'
+  ...
+# Subtest: saved point survives hiding or city visibility, while neither setting can find or select a new point
+ok 16 - saved point survives hiding or city visibility, while neither setting can find or select a new point
+  ---
+  duration_ms: 0.952491
+  type: 'test'
+  ...
+# Subtest: hiding after selecting an unsaved replacement discards that replacement and retains a matching saved point
+ok 17 - hiding after selecting an unsaved replacement discards that replacement and retains a matching saved point
+  ---
+  duration_ms: 1.883299
+  type: 'test'
+  ...
+# Subtest: individual profiles and unconfirmed localities never dispatch address lookup
+ok 18 - individual profiles and unconfirmed localities never dispatch address lookup
+  ---
+  duration_ms: 0.764739
+  type: 'test'
+  ...
+# Subtest: empty lookup creates no imaginary marker or write and allows the existing address to save with a bio
+ok 19 - empty lookup creates no imaginary marker or write and allows the existing address to save with a bio
+  ---
+  duration_ms: 0.701203
+  type: 'test'
+  ...
+# Subtest: late address results are dropped after address, full locality, visibility, revision, actor or suspension changes
+ok 20 - late address results are dropped after address, full locality, visibility, revision, actor or suspension changes
+  ---
+  duration_ms: 1.81754
+  type: 'test'
+  ...
+# Subtest: lost Save acknowledgement requires matching address point, not only matching text/locality, and never retries
+ok 21 - lost Save acknowledgement requires matching address point, not only matching text/locality, and never retries
+  ---
+  duration_ms: 6.237798
+  type: 'test'
+  ...
+# Subtest: same revision with a changed point cannot classify an uncertain Save as unapplied
+ok 22 - same revision with a changed point cannot classify an uncertain Save as unapplied
+  ---
+  duration_ms: 0.621644
+  type: 'test'
+  ...
+# Subtest: expired address selection cannot be used and lookup failure does not auto retry
+ok 23 - expired address selection cannot be used and lookup failure does not auto retry
+  ---
+  duration_ms: 0.45928
+  type: 'test'
+  ...
+# Subtest: server expiry of address selection preserves a saved locality and all other entered details
+ok 24 - server expiry of address selection preserves a saved locality and all other entered details
+  ---
+  duration_ms: 0.499861
+  type: 'test'
+  ...
+# Subtest: lookup account or revision rejection requires the editor refresh/conflict path before further work
+ok 25 - lookup account or revision rejection requires the editor refresh/conflict path before further work
+  ---
+  duration_ms: 1.514694
+  type: 'test'
+  ...
+# Subtest: the save payload has only public text fields and captured actor/revision
+ok 26 - the save payload has only public text fields and captured actor/revision
+  ---
+  duration_ms: 25.347454
+  type: 'test'
+  ...
+# Subtest: name/description limits and explicit business address visibility are enforced
+ok 27 - name/description limits and explicit business address visibility are enforced
+  ---
+  duration_ms: 1.103547
+  type: 'test'
+  ...
+# Subtest: external profile links reject executable, credentialed and malformed schemes
+ok 28 - external profile links reject executable, credentialed and malformed schemes
+  ---
+  duration_ms: 0.981123
+  type: 'test'
+  ...
+# Subtest: public address allowlist requires both business type and exact visibility
+ok 29 - public address allowlist requires both business type and exact visibility
+  ---
+  duration_ms: 12.71196
+  type: 'test'
+  ...
+# Subtest: owner snapshots are exact and cannot expose another actor or private address
+ok 30 - owner snapshots are exact and cannot expose another actor or private address
+  ---
+  duration_ms: 0.939301
+  type: 'test'
+  ...
+# Subtest: actual Supabase transport pins the verified account and dispatches one exact RPC
+ok 31 - actual Supabase transport pins the verified account and dispatches one exact RPC
+  ---
+  duration_ms: 152.954473
+  type: 'test'
+  ...
+# Subtest: profile read is actor-bound and malformed acknowledgements become uncertain
+ok 32 - profile read is actor-bound and malformed acknowledgements become uncertain
+  ---
+  duration_ms: 281.783808
+  type: 'test'
+  ...
+# Subtest: historical CRLF and CR descriptions normalize before save acknowledgement comparison
+ok 33 - historical CRLF and CR descriptions normalize before save acknowledgement comparison
+  ---
+  duration_ms: 20.996861
+  type: 'test'
+  ...
+# Subtest: only exact server error tags are trusted and mutation transport never retries
+ok 34 - only exact server error tags are trusted and mutation transport never retries
+  ---
+  duration_ms: 211.47907
+  type: 'test'
+  ...
+# Subtest: same-identity refresh keeps unsaved text and detects a newer saved revision
+ok 35 - same-identity refresh keeps unsaved text and detects a newer saved revision
+  ---
+  duration_ms: 1.060202
+  type: 'test'
+  ...
+# Subtest: two Save clicks dispatch one mutation and the confirmed name change notifies identity readers
+ok 36 - two Save clicks dispatch one mutation and the confirmed name change notifies identity readers
+  ---
+  duration_ms: 0.615744
+  type: 'test'
+  ...
+# Subtest: an owned identity without a profile can be created with its first explicit Save
+ok 37 - an owned identity without a profile can be created with its first explicit Save
+  ---
+  duration_ms: 0.279209
+  type: 'test'
+  ...
+# Subtest: invalid form and replaced account cannot dispatch a save
+ok 38 - invalid form and replaced account cannot dispatch a save
+  ---
+  duration_ms: 0.349645
+  type: 'test'
+  ...
+# Subtest: identity retirement discards late save completion and cannot revive the old form
+ok 39 - identity retirement discards late save completion and cannot revive the old form
+  ---
+  duration_ms: 0.488835
+  type: 'test'
+  ...
+# Subtest: a save interrupted by refresh is uncertain until a separate current read confirms it
+ok 40 - a save interrupted by refresh is uncertain until a separate current read confirms it
+  ---
+  duration_ms: 0.396266
+  type: 'test'
+  ...
+# Subtest: a lost acknowledgement is read back without repeating the mutation
+ok 41 - a lost acknowledgement is read back without repeating the mutation
+  ---
+  duration_ms: 0.465309
+  type: 'test'
+  ...
+# Subtest: unchanged readback keeps entered text and requires a deliberate new Save
+ok 42 - unchanged readback keeps entered text and requires a deliberate new Save
+  ---
+  duration_ms: 0.338198
+  type: 'test'
+  ...
+# Subtest: a conflicting result keeps the local draft and only explicit reload replaces it
+ok 43 - a conflicting result keeps the local draft and only explicit reload replaces it
+  ---
+  duration_ms: 0.375664
+  type: 'test'
+  ...
+# Subtest: an uncertain result with different newer details becomes conflict instead of overwriting
+ok 44 - an uncertain result with different newer details becomes conflict instead of overwriting
+  ---
+  duration_ms: 0.350897
+  type: 'test'
+  ...
+# Subtest: public mapper includes safe website and explicitly public business address only
+ok 45 - public mapper includes safe website and explicitly public business address only
+  ---
+  duration_ms: 318.948998
+  type: 'test'
+  ...
+# Subtest: rendered text form keeps one Save and read-only identity fields, with image inputs outside the form
+ok 46 - rendered text form keeps one Save and read-only identity fields, with image inputs outside the form
+  ---
+  duration_ms: 1509.471964
+  type: 'test'
+  ...
+# Subtest: canonical profile editor owns its actor refresh, other My Area routes retain reload behavior
+ok 47 - canonical profile editor owns its actor refresh, other My Area routes retain reload behavior
+  ---
+  duration_ms: 3.638845
+  type: 'test'
+  ...
+# Subtest: v3 envelope is exact, actor-bound, private and keeps valid zero coordinates
+ok 48 - v3 envelope is exact, actor-bound, private and keeps valid zero coordinates
+  ---
+  duration_ms: 2.743319
+  type: 'test'
+  ...
+# Subtest: suggestions retain Unicode and reject wrong-country, malformed or duplicate proofs
+ok 49 - suggestions retain Unicode and reject wrong-country, malformed or duplicate proofs
+  ---
+  duration_ms: 0.768044
+  type: 'test'
+  ...
+# Subtest: unchanged legacy text can save a bio with keep and no geocoding
+ok 50 - unchanged legacy text can save a bio with keep and no geocoding
+  ---
+  duration_ms: 1.294785
+  type: 'test'
+  ...
+# Subtest: typing a country or place discards its proof and blocks the main save
+ok 51 - typing a country or place discards its proof and blocks the main save
+  ---
+  duration_ms: 1.066902
+  type: 'test'
+  ...
+# Subtest: a stale country suggestion cannot replace the selected country
+ok 52 - a stale country suggestion cannot replace the selected country
+  ---
+  duration_ms: 0.26605
+  type: 'test'
+  ...
+# Subtest: one select save contains canonical text and only an opaque location proof
+ok 53 - one select save contains canonical text and only an opaque location proof
+  ---
+  duration_ms: 0.371988
+  type: 'test'
+  ...
+# Subtest: actual business location change clears the old address and exact visibility
+ok 54 - actual business location change clears the old address and exact visibility
+  ---
+  duration_ms: 0.31909
+  type: 'test'
+  ...
+# Subtest: reselecting the same business place keeps its deliberate address visibility
+ok 55 - reselecting the same business place keeps its deliberate address visibility
+  ---
+  duration_ms: 0.2194
+  type: 'test'
+  ...
+# Subtest: explicit clear empties both location texts and address while restore preserves other draft edits
+ok 56 - explicit clear empties both location texts and address while restore preserves other draft edits
+  ---
+  duration_ms: 0.408964
+  type: 'test'
+  ...
+# Subtest: same-identity refresh preserves an unsaved location and detects another revision
+ok 57 - same-identity refresh preserves an unsaved location and detects another revision
+  ---
+  duration_ms: 0.582154
+  type: 'test'
+  ...
+# Subtest: double Save dispatches once and an actor switch cannot adopt its late result
+ok 58 - double Save dispatches once and an actor switch cannot adopt its late result
+  ---
+  duration_ms: 0.501323
+  type: 'test'
+  ...
+# Subtest: lost acknowledgement reconciles both profile and canonical location without retrying the save
+ok 59 - lost acknowledgement reconciles both profile and canonical location without retrying the save
+  ---
+  duration_ms: 0.714253
+  type: 'test'
+  ...
+# Subtest: matching text with a different canonical point cannot confirm an uncertain save
+ok 60 - matching text with a different canonical point cannot confirm an uncertain save
+  ---
+  duration_ms: 0.326741
+  type: 'test'
+  ...
+# Subtest: expired proof keeps other edits, requires selection again and never auto retries
+ok 61 - expired proof keeps other edits, requires selection again and never auto retries
+  ---
+  duration_ms: 0.353571
+  type: 'test'
+  ...
+# Subtest: the suggestion session debounces and does not request during IME composition or initial saved state
+ok 62 - the suggestion session debounces and does not request during IME composition or initial saved state
+  ---
+  duration_ms: 47.988395
+  type: 'test'
+  ...
+# Subtest: country, language and actor changes cancel requests and ignore late results
+ok 63 - country, language and actor changes cancel requests and ignore late results
+  ---
+  duration_ms: 14.963711
+  type: 'test'
+  ...
+# Subtest: lookup errors do not trigger hidden retries and suspend can resume the same request
+ok 64 - lookup errors do not trigger hidden retries and suspend can resume the same request
+  ---
+  duration_ms: 23.140821
+  type: 'test'
+  ...
+# Subtest: v3 owner read pins the captured token and uses only the v3 RPC
+ok 65 - v3 owner read pins the captured token and uses only the v3 RPC
+  ---
+  duration_ms: 275.986431
+  type: 'test'
+  ...
+# Subtest: actual save transport sends canonical patch plus opaque proof and validates exact acknowledgement
+ok 66 - actual save transport sends canonical patch plus opaque proof and validates exact acknowledgement
+  ---
+  duration_ms: 210.740301
+  type: 'test'
+  ...
+# Subtest: wrong canonical point, unknown fields or unchanged revision acknowledgements are uncertain
+ok 67 - wrong canonical point, unknown fields or unchanged revision acknowledgements are uncertain
+  ---
+  duration_ms: 163.21046
+  type: 'test'
+  ...
+# Subtest: safe errors map without exposing raw response detail and no mutation retry occurs
+ok 68 - safe errors map without exposing raw response detail and no mutation retry occurs
+  ---
+  duration_ms: 212.217759
+  type: 'test'
+  ...
+# Subtest: suggest transport uses captured actor/country/language and rejects a wrong-country response
+ok 69 - suggest transport uses captured actor/country/language and rejects a wrong-country response
+  ---
+  duration_ms: 99.685558
+  type: 'test'
+  ...
+# Subtest: rendered shared picker has two labelled comboboxes, approximate copy and provider attribution
+ok 70 - rendered shared picker has two labelled comboboxes, approximate copy and provider attribution
+  ---
+  duration_ms: 213.860567
+  type: 'test'
+  ...
+# Subtest: public location parser distinguishes an unavailable profile from a readable profile without a map
+ok 71 - public location parser distinguishes an unavailable profile from a readable profile without a map
+  ---
+  duration_ms: 4.447139
+  type: 'test'
+  ...
+# Subtest: public location parser rejects wrong identity, extra private fields and malformed envelopes
+ok 72 - public location parser rejects wrong identity, extra private fields and malformed envelopes
+  ---
+  duration_ms: 3.58294
+  type: 'test'
+  ...
+# Subtest: only bounded locality or region coordinates and canonical countries can become a public map
+ok 73 - only bounded locality or region coordinates and canonical countries can become a public map
+  ---
+  duration_ms: 0.712299
+  type: 'test'
+  ...
+# Subtest: actual Supabase map transport performs one identity-bound RPC and preserves null semantics
+ok 74 - actual Supabase map transport performs one identity-bound RPC and preserves null semantics
+  ---
+  duration_ms: 559.967829
+  type: 'test'
+  ...
+# Subtest: invalid identity and an already aborted caller perform no map request
+ok 75 - invalid identity and an already aborted caller perform no map request
+  ---
+  duration_ms: 164.88198
+  type: 'test'
+  ...
+# Subtest: map transport fails closed on errors or another identity and never retries or leaks backend text
+ok 76 - map transport fails closed on errors or another identity and never retries or leaks backend text
+  ---
+  duration_ms: 223.087091
+  type: 'test'
+  ...
+# Subtest: caller cancellation ends a hung map read even when the transport ignores abort
+ok 77 - caller cancellation ends a hung map read even when the transport ignores abort
+  ---
+  duration_ms: 54.392712
+  type: 'test'
+  ...
+# Subtest: the map deadline ends an unresponsive transport after twelve seconds without retry
+ok 78 - the map deadline ends an unresponsive transport after twelve seconds without retry
+  ---
+  duration_ms: 80.903634
+  type: 'test'
+  ...
+# Subtest: public profile starts bounded media and map reads together and joins only the matching locality
+ok 79 - public profile starts bounded media and map reads together and joins only the matching locality
+  ---
+  duration_ms: 363.016961
+  type: 'test'
+  ...
+# Subtest: an explicit unavailable result from either guarded reader removes the earlier public profile
+ok 80 - an explicit unavailable result from either guarded reader removes the earlier public profile
+  ---
+  duration_ms: 561.386154
+  type: 'test'
+  ...
+# Subtest: a missing map or map transport failure keeps a readable profile without a fabricated point
+ok 81 - a missing map or map transport failure keeps a readable profile without a fabricated point
+  ---
+  duration_ms: 478.340163
+  type: 'test'
+  ...
+# Subtest: a concurrent place or visibility change cannot attach a stale map to the public card
+ok 82 - a concurrent place or visibility change cannot attach a stale map to the public card
+  ---
+  duration_ms: 570.076191
+  type: 'test'
+  ...
+# Subtest: map visibility independently rejects hidden, unknown, private-exact and inconsistent profiles
+ok 83 - map visibility independently rejects hidden, unknown, private-exact and inconsistent profiles
+  ---
+  duration_ms: 0.461143
+  type: 'test'
+  ...
+# Subtest: OSM maps use a fixed origin and unmarked coarse bounds with a wider region view
+ok 84 - OSM maps use a fixed origin and unmarked coarse bounds with a wider region view
+  ---
+  duration_ms: 1.23187
+  type: 'test'
+  ...
+# Subtest: map bounds remain finite and ordered at the equator, poles and international date line
+ok 85 - map bounds remain finite and ordered at the equator, poles and international date line
+  ---
+  duration_ms: 0.719751
+  type: 'test'
+  ...
+# Subtest: only explicitly public business addresses get an encoded official Google Maps link
+ok 86 - only explicitly public business addresses get an encoded official Google Maps link
+  ---
+  duration_ms: 0.439269
+  type: 'test'
+  ...
+# Subtest: address links cannot change the destination origin or exceed bounded encoded URL length
+ok 87 - address links cannot change the destination origin or exceed bounded encoded URL length
+  ---
+  duration_ms: 0.276515
+  type: 'test'
+  ...
+# Subtest: the real private map card renders a labelled lazy iframe and a separate larger-map link
+ok 88 - the real private map card renders a labelled lazy iframe and a separate larger-map link
+  ---
+  duration_ms: 73.117884
+  type: 'test'
+  ...
+# Subtest: the real business map card keeps the coarse map separate from its public street-address action
+ok 89 - the real business map card keeps the coarse map separate from its public street-address action
+  ---
+  duration_ms: 79.409377
+  type: 'test'
+  ...
+# Subtest: hidden profiles render no map or address link even if stale fields remain populated
+ok 90 - hidden profiles render no map or address link even if stale fields remain populated
+  ---
+  duration_ms: 154.309743
+  type: 'test'
+  ...
+# Subtest: legacy or absent map points retain honest text feedback without fake coordinates or a gray placeholder
+ok 91 - legacy or absent map points retain honest text feedback without fake coordinates or a gray placeholder
+  ---
+  duration_ms: 104.314828
+  type: 'test'
+  ...
+# Subtest: map UI translates between Estonian and English while user location text is escaped unchanged
+ok 92 - map UI translates between Estonian and English while user location text is escaped unchanged
+  ---
+  duration_ms: 124.296387
+  type: 'test'
+  ...
+1..92
+# tests 92
+# suites 0
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4686.308253
