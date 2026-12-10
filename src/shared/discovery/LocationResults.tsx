@@ -25,7 +25,7 @@ export default function LocationResults<Card>(props: {kind: "listing" | "service
     {props.loading && !props.page ? <p role="status" className="py-8">{t("loading")}</p> : null}
     {props.page?.items.length === 0 && !busy && !props.error ? <div className="rounded-2xl bg-white p-6"><h3 className="text-xl font-bold">{t(props.nearest ? "emptyNearest" : "emptyCountry")}</h3>
       <p className="mt-2 text-sm leading-6 text-neutral-600">{t("emptyHelp")}</p><button type="button" className={`${button} mt-4`} onClick={props.clearFilters}>{t("clearFilters")}</button></div> : null}
-    {props.resumed ? <button type="button" className={`${button} mb-5`} disabled={busy} onClick={props.fromBeginning}>{t("fromBeginning")}</button> : null}
+    {!props.invalidFilters && (props.resumed || (props.error && props.page !== null)) ? <button type="button" className={`${button} mb-5`} disabled={busy} onClick={props.fromBeginning}>{t("fromBeginning")}</button> : null}
     <div ref={grid} className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {props.page?.items.map(item => {
         const distance = item.distanceM === null ? null : t(item.precision === "region" ? "regionDistance" : "distance",

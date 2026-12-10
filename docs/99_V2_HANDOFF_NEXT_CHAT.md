@@ -1,45 +1,44 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — uute kuulutuste lisamine vastu võetud; olemasoleva mustandi fotovaliku kontrollitud lähtekoodiparandus valmis
+Seisukirje: 10.12.2026 Europe/Tallinn — avaldamisaja järjestuse parandus ette valmistatud; Maci/SQL/Production kinnitus ootel
 
 ## Praegune checkpoint
 
-c3185be Ready / Production ja uue pildiga hobusekuulutuse lisamine arvutis ning telefonis on vastu võetud. Olemasoleva mustandi foto kadumise põhjus on failivaliku ja fookusel omaniku kontrolli võistlus. Nelja väikese rakendusfaili parandus, üheksa Node-kontrolli, üheksa tegelike komponentide brauserijuhtu ja värske build on ette valmistatud ning läbitud; uus parandus vajab veel Maci paigaldust ja olemasoleva mustandi tegelikku kasutust.
+87615f7 fotoparandus on Ready / Production ning olemasolevate hobusemustandite kahe fotoga avaldamine arvutis ja telefonis on vastu võetud. Uus avaliku järjestuse parandus on ette valmistatud: hobusekuulutuse sort_at kasutab esimest published_at aega; olemasolevad tuletatud otsinguread uuendatakse samadest salvestatud aegadest. Algne created_at ja kehtivus säilivad. Uue paketi tegelik Maci paigaldus ja SQL-i järelkontroll on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Dokumentatsioon:** Eelmised CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad bait-baidilt history/before-draft-photo-selection-20261210-c3185be/ all. Eelmise 7 testi ulatus on vastuvõtuaktis täpsustatud: galerii ja owner-context olid seal asendatud, päris failivalikut ei kontrollitud.
-- **Mustandi fotovalik:** Päris failisisendi change kopeerib FileListi ja tühjendab sisendi kohe. Autoriseeritud avamise valik ootab mälus sama omaniku ajutise kontrolli lõppu ning lisandub viimasesse sama mustandi galeriisse. Kasutaja, identiteedi, pakkumise, hetktõmmise või seansi muutus ja selge reload tühistavad valiku. Native cancel puhastab valiku; avaldamise ready/serverikontroll säilib. Täpne arhitektuur: docs/architecture/horse-draft-photo-selection-20261210.md.
-- **SQL-paranduse vastuvõtt:** Eelmise paketi üks apply eemaldas kaks ettenähtud vana Storage-policy’t. Eraldi readback kinnitas tulemuse ja säiliva õiguste lepingu. Seda SQL-i, diagnostikat, ühendamist ega eelmist paigaldajat ei korrata. Täpne audit on source-repair-accepted-20261210.json.
-- **Uus paigaldaja:** Eraldi selqiro-mustandi-fotovalik-20261210.zip kasutab täpset 3492-failist c3185be alust, privaatset varukoopiat, üheksat sihitud Node-testi, genereeritud üleandmise kontrolli ning värsket build’i enne commit/push’i. Ainult lähtekoodi väljastus; SQL/Storage/Keychain/teenuse-API päringumooduleid pole. Maci lõppseis ja deployment ei ole ettevalmistuse tõend.
-- **Vastu võetud alus:** Maci paigaldusraport lõppes 10.12 kell 14:04:39 Tallinn: main c3185be59e7412f9a22fdc799690d419ee6bb77c, tree 06df3c126d50fd22163a07718a68e7faf4a28aff, puhas tööpuu/index ja kinnitatud push. Raporti SHA-256 4296b3ad4058d71afdfe3916b222a131eb0fd40e17641085d34c03fb7a534693. Samad main ja tree loeti ka hoidlast eraldi üle.
+- **Vastu võetud alus:** Maci main 87615f7, tree 8e74bd70b7dd504efea54f747ad2136f21665054; 3511 lähtefaili. Fotoparanduse raporti SHA-256 3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461. Vana pakett, raportid ja sündmused säilivad.
+- **Uus järjestus:** Eraldi supabase/repairs/20261210_discovery_publication_order muudab kaks funktsiooni ja ainult olemasolevate hobuseprojektsiooni ridade sort_at väärtuse. Ajaloolist discovery-location-v1 väljastust ega paigalduskviitungit ei kirjutata ümber. Algne created_at, esimene published_at ja active_until jäävad samaks.
+- **Tavakuulutus ja jätkamine:** Tavakuulutuse lõplik kirjutaja loob avaliku rea alles avaldamisel ning created_at võrdub muutumatu kviitungi published_at ajaga; haru jääb samaks. Teenused/töö jäävad samaks. Vana turuotsingu kursor aegub; kuvatud tulemuste lugemisvea juures saab valida Näita algusest.
+- **Tõendi piir:** SQL-katsed kasutavad täpseid deklaratsioone ning sünteetilist lõplikkuse/teenuseseadete tunnistajat. Uut elavat andmebaasi, Storage’i ega kasutajakontot ettevalmistuses ei kasutatud. Arhitektuur, lähteviited ja kontrollid: docs/architecture/horse-publication-order-audit-20261210.md.
 
 ## Tegelik kohalik katse
 
-- Varasema c3185be Maci 9 + 7 testi, handoff ja build on oma algses ulatuses vastu võetud. Vana galerii-stub/direct-onChange ei tõendanud päris failivalikut; seda tõendipiiri ei laiendata.
-- Uus baseline kordas vana koodiga focus → change → owner-read vea: pärast valmisoleku taastumist 0 fotot. Parandatud tegelikud komponendid läbisid Chromiumis 9/9 juhtu koos kohaliku dekodeeritud eelvaate, sama faili retry, cancel, omaniku/seansi vahetuse ja kümne foto piiriga. Auth/DB lugemised ja väljuv HTTP on sünteetilised; kasutaja Maci native dialoogi ega telefoni mustandi teed see ei tõenda.
-- Sihitud valikukontrolleri Node 9/9 PASS; värske Next 16.4.6 build, TypeScript ja kõik 68 ettenähtud route-artifacti PASS. Rakenduse sisendräsid jäid build’i ajal samaks. Pärast build’i läbis sama kood üheksa brauserijuhtu selle uue build’i CSS-iga. Tõendid: tests/horse-draft-photos/proof/.
-- Paigaldaja kaheksa isoleeritud kontrolli katavad täpse lähtepuu, kasutaja muudatuste säilitamise, vale HEAD/remote/indexi, võõra SQL-jätkuseisu keelu, commit’i/jätkamise ja privaatse täpse raporti. Git-push, Maci protsessid ja rakenduse build on nendes paigaldaja kontrollides sünteetilised. Lõpppaketi kontrolli väljastusakt on ZIP-i kõrval; see ei asenda päris Maci raportit.
+- Täpne SQL-muutus läbis 11 sisulist juhtumit (12 Node-testi): vana viga kordus, esimese avaldamise järjestus paranes, hilisemad muudatused ei tõsta kuulutust ette, riigi/nähtavuse/lehekülgede piirid säilivad. 5001 sünteetilisest reast luges esimene lehekülg indeksist 31; see pole samaaegsuse mõõtmine.
+- Täielikud genereeritud SQL-mallid läbisid 19 juhtumit (20 Node-testi, 31 oodatud keeldumist). Eraldi sünteetiline poole tehingu viga tõestas tagasipööramist. Kohalik PGlite 0.3.14 / PostgreSQL 17.5, ilma päris teenuseta.
+- Kolm tegeliku komponendi/hook’i/lehekülgede juhtimise testi kinnitasid vana kursori vea järel teadliku algusest alustamise. See pole päris brauseri katse. Üheksa Python-kontrolli kinnitasid SQL-vastuse ja lähtefailide lepingut.
+- Värske Next.js 16.4.6 build koos TypeScriptiga läbis, 68 teed, build ID LgMmiKZ16hgp48g0zwDKF; sünteetiline .invalid Supabase seadistus. Tõendid ja allikaräsid: tests/discovery-publication-order/proofs/. Vana fotoparanduse edukaid kasutajakatseid ei korratud.
 
 ## Production / kasutajaliides
 
-- Kasutaja 14:06 Tallinn kuvatõmmis näitab main c3185be Ready 55s / Production. Paigaldusraport ise jättis Verceli kontrollimata; kuvatõmmis on eraldi kinnitus.
-- Kasutaja kinnitas lisamisvormi kaudu avaldamist arvutis ja telefonis. 14:16–14:19 kuvatõmmistel on õnnestumise teade ja avalikud pildiga hobusekuulutused, sh Jaani Pood telefoni katse.
-- Olemasoleva mustandi Muuda-vaate Lisa fotosid avas arvutis failivalija, kuid valik ei ilmunud. Uus kohalik parandus ja testid on valmis; Maci rakendamine, uus main commit/push, matching Ready / Production ja sama mustandi tegelik foto/avaldamise tulemus on veel kinnitamata. Telefoni sama muutmistee on proovimata.
-- Edukaid uusi kuulutusi, mustandeid, brauseri taastamisandmeid ja varasemaid päevikuid säilitatakse. Kasutajalt ei küsita uuesti Vaata toimingu andmeid ega vana diagnostika kordamist.
+- Kasutaja 10.12.2026 15:25:14 Tallinn kuvatõmmis kinnitas main 87615f7 Ready / Production. Raport, Git ja kasutajakatse on eraldi tõendid: docs/continuity/draft-photos-accepted-20261210.json.
+- Olemasoleva „hobutest mustandi lisamine 2 pildiga” avaldamine arvutis ja „Hobutest telefonis mustandist 2 pildiga” avaldamine telefonis on kasutaja poolt kinnitatud. Fotovaliku töö on selles kasutusulatuses lõpetatud.
+- Uue avaldamisaja järjestuse Maci raport, elava SQL-i järelkontroll ja uus Production kinnitus puuduvad. Kohalikud ettevalmistuskatsed ei asenda neid. Praegune Production jääb viimase kinnitatud 87615f7 juurde kuni uue tõendini.
 
 ## Üks järgmine töö
 
-Laadi alla selqiro-mustandi-fotovalik-20261210.zip, paki Downloads-kaustas lahti ja käivita HOSTED_PORTAL.md üks uuenda.py --publish käsk. Saada selle jooksu SAADA SEE FAIL JSON. Uue commit’i Ready / Production järel värskenda lehte ning jätka sama olemasolevat hobusemustandit Minu ala → Muuda → Lisa fotosid; kinnita, et eelvaade ja loendur ilmuvad ning sama mustand avaldub. Uue kuulutuse juba õnnestunud katseid ei korrata.
+Käivita Downloadsis lahti pakitud uus selqiro-avaldamisaja-jarjestus-20261210/uuenda.py käsuga --publish vastavalt HOSTED_PORTAL.md juhisele. Pakett kontrollib lähtepuud, teeb sihitud kontrollid ja värske build’i, rakendab ühe kaitstud SQL-paranduse, kinnitab tulemuse eraldi lugemisega ning alles siis teeb commit’i/push’i. Saada SAADA SEE FAIL real nimetatud selle jooksu JSON-raport ja uue commit’i Ready / Production kinnitus; seejärel kontrollitakse olemasolevate mustandist avaldatud kuulutuste järjestust.
 
-**Peatumisel:** STOP-i korral saada täpselt sama jooksu uus raport; kui seda ei loodud, saada STOP-rida. Säilita olemasolevad mustandid, brauseri andmed ja päevikud. Kinnitamata vana toimingu katkestamist ei loeta lõpetamiseks. Uut tühja kuulutust ei kasutata olemasoleva mustandi taastamisena.
+**Peatumisel:** Ootamatu kohaliku/remote lähtepuu, andmebaasi lepingu või ebaselge SQL-vastuse korral commit’i/push’i ei tehta. Saada sama jooksu JSON-raport. Ühe paigalduse püsivat märget ei lähtestata; ebakindla apply järel saab jätkamine ainult seisu lugeda. Vanu asukoha-, Storage- ega fotovaliku pakette ei korrata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käesoleva etapi üks käsk ja olemasoleva mustandi kontroll.
-- docs/continuity/source-repair-accepted-20261210.json — eelmise paigalduse, SQL-i, Giti ja kasutajatestide tõendipiirid.
-- docs/architecture/horse-draft-photo-selection-20261210.md ning tests/horse-draft-photos/ — paranduse leping ja täpsed kohalikud tõendid.
+- docs/continuity/HOSTED_PORTAL.md — üks uus Maci käsk ja oodatud raport.
+- docs/continuity/publication-order-prepared-20261210.json — ettevalmistuse tõendid ning täpsed sisendräsid.
+- supabase/repairs/20261210_discovery_publication_order/README.md — muutuse, tehingu ja kontrollide piir.
+- docs/architecture/horse-publication-order-audit-20261210.md — ajaväljade tähendus ja tavakuulutuse audit.
 
 ## Säilivad piirid
 
@@ -73,9 +72,9 @@ Laadi alla selqiro-mustandi-fotovalik-20261210.zip, paki Downloads-kaustas lahti
 
 ## Keskkond
 
-- Kinnitatud siht /Users/taivo/selqiro, main c3185be ja https://github.com/Taivo17/selqiro.git. Enne Maci kirjutusi kontrollitakse kogu lähtepuud/indexit, haru, HEAD-i ja remote’i. Kasutaja muudatuse korral peatatakse.
-- Olemasolev Production https://selqiro.vercel.app. Teenuseid, kontosid, ühendusi ja sõltuvusi ei lisata. Uus parandaja kasutab ainult lähtekoodi, kohalikke kontrolle ning hoidla olemasolevat Giti autentimist.
-- Uus paigalduspäevik asub eraldi v2-draft-photos-20261210 juures. Iga jooks väljastab täpse privaatse unikaalse Downloads JSON-i ja bounded Finder-valiku. Eelmised väljastused ja raportid säilivad.
+- Viimane kinnitatud Maci /Users/taivo/selqiro seis: puhas main 87615f785f1766c541ef74e641913456343acf48; tree 8e74bd70b7dd504efea54f747ad2136f21665054. Uus paigaldaja nõuab seda täpset kohalikku ja origin/main alust.
+- Production https://selqiro.vercel.app. Kasutatakse olemasolevat projekti, ühendust ja sõltuvusi. Uus pakett teeb ühe piiratud SQL-paranduse ning eraldi lugemise; Storage-objekte ja teenusepakkuja seadeid ei muudeta.
+- Ettevalmistus on harus work/avaldamisaja-jarjestus-20261210. Aluseks on 87615f7 rakendus ning docs-only vastuvõtt 7863f06. Haru või Preview olemasolu ei kinnita Maci/SQL/Production paigaldust.
 
 ## Ajalugu (mitte praegused käsud)
 

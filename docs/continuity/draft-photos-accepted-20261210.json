@@ -1,0 +1,195 @@
+{
+  "format": "selqiro-draft-photo-acceptance-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "status": "accepted_mac_release_production_and_two_photo_desktop_phone_draft_paths",
+  "accepted_application_commit": "87615f785f1766c541ef74e641913456343acf48",
+  "accepted_application_tree": "8e74bd70b7dd504efea54f747ad2136f21665054",
+  "mac_report_audit": {
+    "format": "selqiro-draft-photo-report-acceptance-20261210-v1",
+    "status": "accepted_report_matches_immutable_release",
+    "method": "Read-only recomputation of package/archive hashes, Git blob/tree/index output representations and cross-check of exported Mac command/result evidence. No installer, test, build or external service was run in this audit.",
+    "execution_report": {
+      "filename": "selqiro-mustandi-fotovalik-20261210-raport-20261210-132055Z-908fe40898eb.json",
+      "sha256": "3e805481246deb107142a343ea1c4f12fe2a55b2245c91406c775ce349122461",
+      "bytes": 1073333,
+      "started_at_utc": "2026-12-10T13:19:50.834+00:00",
+      "source_published_at_utc": "2026-12-10T13:20:51.780+00:00",
+      "finished_at_utc": "2026-12-10T13:20:55.855+00:00"
+    },
+    "release": {
+      "manifest_sha256": "6339de47d7f57695ad4cb97f7bf00f9f26f0d6d216ecd7129231cac8bcc142fb",
+      "entry_sha256": "13a108a4ae2abde00fc2a4b02d72c2374d805792d9161ef0bfbac2313cb5a67a",
+      "zip_sha256": "b9274cc0b24922582eb5716f382f65b4e7fd6f7d281be3081f221825a46c80bd",
+      "zip_bytes": 1480500,
+      "zip_members": 57,
+      "zip_crc_passed": true,
+      "directory_members_match_zip": true,
+      "manifest_pins_verified": 55,
+      "runtime_files": 15,
+      "fixed_files": 3,
+      "payload_files": 26,
+      "artifact_files": 11
+    },
+    "source": {
+      "base_commit": "c3185be59e7412f9a22fdc799690d419ee6bb77c",
+      "base_tree": "06df3c126d50fd22163a07718a68e7faf4a28aff",
+      "base_entries": 3492,
+      "committed": "87615f785f1766c541ef74e641913456343acf48",
+      "expected_committed_tree": "8e74bd70b7dd504efea54f747ad2136f21665054",
+      "committed_entries": 3511,
+      "changed_paths": 26,
+      "modified_paths": 7,
+      "new_paths": 19,
+      "all_payload_sha256_and_old_baselines_match": true,
+      "all_26_staged_content_output_hashes_match": true,
+      "initial_inventory_source_sha256": "17bba32136b1b2ddef196018beef4ef798fcb90d3469d9eb3b45cb32b6e830af",
+      "initial_index_entries_sha256": "01ee79c1c14515ce42d7a2e39bccdd37ddf63a76fa5264328b2dc80ff2ab6c66",
+      "final_index_entries_sha256": "cce5861a11c0837bebd3381a318abe17e5b7cfee0a2133fd1eac65f0a82955ad",
+      "final_tree_output_sha256": "8ab38520620630ac70836c7bcad3d293da0f4051c03278a8bfcd1a432f4121c7",
+      "final_full_index_output_matches": 9,
+      "final_full_tree_output_matches": 5,
+      "final_full_tree_check_after_push": true,
+      "final_clean_staged_unstaged_untracked_outputs": true,
+      "single_parent_matches_base": true,
+      "subject_matches": true,
+      "commit_scope_matches": true,
+      "push": "verified",
+      "post_push_remote_head_output_matches": 3,
+      "raw_initial_index_sha256_reported": "f4931d4b53121ed3bd28418363113a2ca5b965ca09340e3c269c0f759b785d55",
+      "raw_committed_index_sha256_reported": "b55cd5a1d6f3acb9f55f54d664d32c8d9c8d39ea78100b814ae4289cbb2dd18d"
+    },
+    "mac_validation": {
+      "tests": {
+        "status": "passed",
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "log_sha256": "2bc3a7bbd027de6fb6d6af86891590bc4fbaddc8cc52fd56a8111f0451526471"
+      },
+      "handoff": {
+        "status": "passed",
+        "bytes": 19,
+        "sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+        "proof": {
+          "generated_handoff": "matches_current_state"
+        },
+        "inputs_sha256": "6339de47d7f57695ad4cb97f7bf00f9f26f0d6d216ecd7129231cac8bcc142fb",
+        "verified_at_utc": "2026-12-10T13:20:05.824+00:00"
+      },
+      "fresh_build": {
+        "status": "passed",
+        "bytes": 2716,
+        "sha256": "0a8d757badfd8decd400bc726bcadf661ca01709a357f110ff0802f9af1dc786",
+        "proof": {
+          "framework": "Next.js",
+          "version": "16.4.6",
+          "compiled_successfully": true
+        },
+        "inputs_sha256": "6339de47d7f57695ad4cb97f7bf00f9f26f0d6d216ecd7129231cac8bcc142fb",
+        "verified_at_utc": "2026-12-10T13:20:14.664+00:00"
+      },
+      "build_artifact_hashes_recorded": 73,
+      "required_build_routes": 68,
+      "build_contract_matches_release": true,
+      "installed_dependencies_exactly_match_accepted_inventory": true,
+      "all_checks_precede_commit": true
+    },
+    "execution_scope": {
+      "recorded_commands": 587,
+      "command_cleanups_confirmed": 587,
+      "runtime_observation_phases": 3,
+      "related_runtime_signals_sent": false,
+      "database_applies": 0,
+      "api_requests": 0,
+      "keychain_reads": 0,
+      "storage_updates": 0,
+      "storage_object_operations": "not_performed",
+      "dependency_install": "not_performed",
+      "application_row_deletion": "not_performed",
+      "audit_service_calls": 0,
+      "installer_or_application_checks_rerun": false,
+      "screenshots_copied_or_uploaded": false
+    },
+    "evidence_limits": [
+      "This accepts the user-provided execution report against immutable release bytes; it is not a new inspection of the user Mac or live repository.",
+      "Full Git tree and index entry output hashes were reconstructed independently; the private raw Mac index bytes and original Mac test/build logs were not supplied. Their exported structured proof and command hashes are mutually consistent with the pinned runner checks.",
+      "The report explicitly leaves Vercel Ready/Production and real-browser acceptance unchecked. User screenshots and desktop/phone publication confirmation must be recorded separately.",
+      "No claim about publication timestamps or ordering is established by this updater report."
+    ]
+  },
+  "independent_report_audit_sha256": "97e5098a99d84be2a35798a07b20b6a16991d6de3ccad434598d25abba269172",
+  "independent_repository_read": {
+    "method": "git fetch of approved Taivo17/selqiro origin/main followed by commit and tree read",
+    "commit": "87615f785f1766c541ef74e641913456343acf48",
+    "tree": "8e74bd70b7dd504efea54f747ad2136f21665054",
+    "matches_mac_report_and_reconstructed_package_tree": true,
+    "user_mac_reinspected": false
+  },
+  "deployment_evidence": {
+    "source": "user_supplied_dashboard_screenshot",
+    "commit_short": "87615f7",
+    "branch": "main",
+    "status": "Ready",
+    "duration_displayed": "23s",
+    "environment": "Production",
+    "environment_label_color": "blue",
+    "deployment_api_read": false
+  },
+  "user_acceptance": {
+    "source": "explicit user message in this conversation after the supplied deployment screenshot",
+    "desktop": {
+      "path": "existing horse draft -> owner edit -> add photos -> publish",
+      "title": "hobutest mustandi lisamine 2 pildiga",
+      "identity": "Taivo Garaaz",
+      "photo_count_reported": 2,
+      "result": "succeeded"
+    },
+    "phone": {
+      "path": "existing horse draft -> add photos -> publish",
+      "title": "Hobutest telefonis mustandist 2 pildiga",
+      "identity": "Jaani Pood",
+      "photo_count_reported": 2,
+      "result": "succeeded"
+    },
+    "main_images_in_public_cards_visible": true,
+    "full_two_photo_galleries_independently_opened": false,
+    "scope_limit": "Acceptance of the two user-reported paths; not a new all-browser, all-identity or ten-photo test."
+  },
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-12-10 at 15.25.14.webp",
+      "sha256": "ef148c3cea9786a7e5cbe3530288d1a71e4e47b1c30e8a94106d687545ca2c9f",
+      "bytes": 124856,
+      "accepted_scope": "User dashboard screenshot: 87615f7, main, Ready 23s, blue Production.",
+      "copied_into_repository": false
+    },
+    {
+      "filename": "Screenshot 2026-12-10 at 15.38.46.webp",
+      "sha256": "9d31b31fdb8a1b776543d69b2f78ac4d81baaadab089584c9b3850913e65ffbf",
+      "bytes": 111412,
+      "accepted_scope": "Public grid contains both named draft-publication test cards with visible main images. Full two-photo galleries are confirmed by the user statement, not this card screenshot.",
+      "copied_into_repository": false
+    }
+  ],
+  "publication_time_question": {
+    "source_audit": "docs/architecture/horse-publication-order-audit-20261210.md",
+    "public_horse_newest_order": "created_at via discovery sort_at",
+    "first_publication_time": "published_at set from server clock at first successful publication",
+    "initial_expiry": "90 days after first successful publication",
+    "public_search_card_displays_timestamp": false,
+    "live_test_row_timestamps_reread": false,
+    "ordering_repair_implemented": false,
+    "ordering_repair_deployed": false
+  },
+  "current_acceptance_work": {
+    "application_or_sql_edits": false,
+    "installer_replayed": false,
+    "application_tests_or_build_repeated": false,
+    "database_or_storage_calls": false,
+    "documentation_check": "generated handoff and documentation-only Git diff checked",
+    "released_zip_or_old_proof_modified": false,
+    "raw_report_uploaded_to_repository": false
+  },
+  "documentation_scope": "This acceptance and source audit are recorded on a separate documentation branch based on 87615f7. They are not another user Mac installation or Production application deployment."
+}

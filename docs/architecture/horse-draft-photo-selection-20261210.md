@@ -7,9 +7,9 @@ avaldamist arvutis ja telefonis. Algpildi Storage-õiguse parandus on lõpetatud
 seda ega SQL-diagnostikat ei korrata. Täpne vastuvõtt:
 `docs/continuity/source-repair-accepted-20261210.json`.
 
-Olemasoleva mustandi `Muuda → Lisa fotosid` avab arvutis failivalija, kuid
-valitud foto ei ilmu ja loendur jääb nulli. Telefoni sama teed pole kasutaja
-veel proovinud. Mustandi tekst ja serveririda on alles.
+Enne parandust avas olemasoleva mustandi `Muuda → Lisa fotosid` arvutis
+failivalija, kuid valitud foto ei ilmunud ja loendur jäi nulli. Telefoni
+sama teed polnud kasutaja siis veel proovinud. Mustandi tekst ja serveririda olid alles.
 
 ## Kohalik kordus
 
@@ -69,9 +69,12 @@ brauserikäik kasutas selle build’i CSS-i. `proof/` sisaldab vana korduse,
 Node-kontrollide, lõpliku brauserikäigu ja build’i täpseid tulemusi.
 Eelvaade on kohaliku faili tõend; päris üleslaadimist ei tehtud.
 
-Maci paigaldus, uus commit/push, matching Ready / Production ja olemasoleva
-mustandi tegelik avaldamine kinnitatakse eraldi. Varem õnnestunud uue
-kuulutuse katseid ei korrata põhjenduseta.
+10.12.2026 kinnitas uus Maci raport paigalduse, üheksa Node-testi, handoff’i,
+build’i ja commit/push’i: `87615f785f1766c541ef74e641913456343acf48`. Kasutaja
+15:25:14 kuvatõmmis kinnitas sama commit’i Ready / Productioni. Kasutaja
+avaldas olemasoleva mustandi kahe fotoga nii arvutis kui ka telefonis.
+Need on kohalikest sünteetilistest kontrollidest eraldi tõendid. Täpne
+vastuvõtt: `docs/continuity/draft-photos-accepted-20261210.json`.
 
 ## Paigaldusulatus
 
