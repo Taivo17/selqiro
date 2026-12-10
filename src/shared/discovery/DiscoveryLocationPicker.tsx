@@ -50,6 +50,9 @@ export default function DiscoveryLocationPicker(props: Props) {
   useEffect(() => {onEditing(editing || pending);}, [editing, pending, onEditing]);
   useEffect(() => {if (open && index >= 0) document.getElementById(`${listId}-${index}`)?.scrollIntoView({block: "nearest"});}, [open, index, listId]);
   function edit(value: string) {
+    // An intentional clear uses the same country view as the explicit button.
+    // A blank value during IME composition is still an unfinished place edit.
+    if (!composing && !locationQuery(value)) {countryView(); return;}
     selectRequest.current?.abort(); setSelection({key: contextKey, pending: false, error: null});
     props.onEditing(true); setDraft({key: contextKey, query: value, editing: true}); setOpen(true); setIndex(-1);
   }
@@ -108,7 +111,8 @@ export default function DiscoveryLocationPicker(props: Props) {
           aria-controls={open && suggestions.length ? listId : undefined} aria-activedescendant={open && index >= 0 && index < suggestions.length ? `${listId}-${index}` : undefined}
           aria-describedby={`${id}-status`} aria-invalid={!!props.error && !editing} value={query} maxLength={120} className={control}
           placeholder={t("placeHint")} autoComplete="off" spellCheck={false} onChange={event => edit(event.target.value)} onFocus={() => setOpen(true)}
-          onKeyDown={keyDown} onCompositionStart={() => setComposing(true)} onCompositionEnd={() => setComposing(false)} />
+          onKeyDown={keyDown} onCompositionStart={() => setComposing(true)}
+          onCompositionEnd={event => {setComposing(false); if (!locationQuery(event.currentTarget.value)) countryView();}} />
         {open && suggestions.length ? <ul role="listbox" id={listId} aria-label={t("place")} className="absolute z-40 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border bg-white p-1 shadow-xl">
           {suggestions.map((item, i) => <li role="option" id={`${listId}-${i}`} key={item.proof} aria-selected={i === index}
             onMouseDown={event => event.preventDefault()} onClick={() => void choose(item)}

@@ -7,7 +7,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | Järjekord | Töö | Seis ja tulemus |
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
-| 2 | Kohe kuulutustesse avanev portaal | **Praegune lubatud töö.** Üldaadress ja logo avavad olemasolevad päris kuulutused koos otsingu, asukoha ja filtritega, ka tühja märksõnaga. Teenused ja töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. |
+| 2 | Kohe kuulutustesse avanev portaal | **Kohe kuulutustesse avanemine on kasutaja kinnitatud, main `00bdfb9` Ready / Production.** Praegune väike jätkuparandus: linna/piirkonna täielik tühjendamine taastab valitud riigi tulemused. Märksõna ja muud filtrid säilivad; Teenused/Töö kasutavad sama käitumist. |
 | 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | Valikuline püsiv tutvustus; eraldi piltidega teated; valitud jälgitavate profiilide sisu serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
@@ -36,9 +36,13 @@ plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
   avaneb kohe kuulutustesse. Arvutis üks rubriikide menüü, telefonis ühendatud
   „Leia”; „Uudised” lisandub päris uudistevooga etapis 3. `8d4e143` eraldi
   otsinguavaleht oli tehniliselt paigaldatud, kuid selle tootetõlgendus
-  parandatakse enne etapi 2 vastuvõttu.
+  parandati väljalaskes `00bdfb9`. Kasutaja kinnitas: „esileht on nüüd kuulutused”.
+- Sama katse leidis tühjendamise puuduse: tühi linna/piirkonna väli jättis vana
+  lähedusotsingu ootele. Praegune parandus kasutab tühjendamisel valitud riigi
+  vaadet automaatselt. See ei muuda järgmiste tooteetappide järjekorda.
 
 Vastuvõtud: `draft-photos-accepted-20261210.json`,
 `publication-order-accepted-20261210.json`,
 `discovery-location-accepted-20261209.json` ja
-`discovery-phone-accepted-20261210.json` samas kaustas.
+`discovery-phone-accepted-20261210.json` ja
+`direct-discovery-accepted-20261210.json` samas kaustas.

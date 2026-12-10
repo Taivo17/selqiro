@@ -1,0 +1,32 @@
+{
+  "format": "selqiro-clear-location-prepared-20261210-v1",
+  "status": "LOCAL_CHANGE_VERIFIED_AWAITING_MAC_RELEASE",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "base_commit": "00bdfb91054b5dc0931053281c34b14fe433ebed",
+  "base_tree": "b89255044e82616eeffe900bf1deae491f10d69a",
+  "work_branch": "work/asukoha-tuhjendamine-20261210",
+  "application_changes": [
+    "src/shared/discovery/DiscoveryLocationPicker.tsx"
+  ],
+  "proof": "tests/clear-location/proof/verification.json",
+  "proof_sha256": "73d44c5a0e6cf91933ec6386720d53d6d58aefd7e482474a9a30652e5412a49f",
+  "checks": {
+    "node_passed": 54,
+    "new_regressions": 10,
+    "browser_passed": 8,
+    "changed_application_lint": "PASS",
+    "fresh_build": "PASS",
+    "routes": 68,
+    "build_id": "7bLLaA5ZUvoRC3OSpHf57"
+  },
+  "updater": {
+    "name": "selqiro-asukoha-tuhjendamine-20261210",
+    "expected_source_count": 3584,
+    "code_only": true,
+    "mac_run": "PENDING",
+    "ready_production": "PENDING",
+    "user_acceptance": "PENDING"
+  },
+  "authorization": "Continuation of the user-authorized Selqiro repair/publication workflow in the existing repository. Prior explicit GitHub upload/publication approval remains fulfilled; this source snapshot does not claim that a new Mac run or deployment already occurred.",
+  "next_stage": "Profile introduction, following, image posts and real News after this focused discovery correction."
+}

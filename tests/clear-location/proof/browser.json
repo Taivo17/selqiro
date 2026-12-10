@@ -1,0 +1,859 @@
+{
+  "format": "selqiro-clear-location-browser-v1",
+  "started_at": "2026-12-10T17:54:02.824Z",
+  "boundary": "Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Shared input is real. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here; native redirects are tested separately.",
+  "mocks": [
+    "next/navigation",
+    "next/link",
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/features/v2-shell/components/V2AccountActions.tsx",
+    "src/shared/provider-controls/useViewerReadScope.ts",
+    "src/shared/supabase/browserClient.ts",
+    "lib/supabase.ts"
+  ],
+  "inputs": [
+    {
+      "path": "app/globals.css",
+      "sha256": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651"
+    },
+    {
+      "path": "app/v2/jobs/page.tsx",
+      "sha256": "6899e6cc8ecaafb5a766e30d1569ea699e3191abbc5924afffceaffd92c84a77"
+    },
+    {
+      "path": "app/v2/products/page.tsx",
+      "sha256": "019a0d78ab5208dfa600298651a5426881849fe581671492f8501c05e22b9710"
+    },
+    {
+      "path": "app/v2/services/page.tsx",
+      "sha256": "3b0ea3781c5c42b9d1459f93591b8b91d51385ef50c0cdd8da3a5ea372b2b8f2"
+    },
+    {
+      "path": "components/v2/layout/V2Header.tsx",
+      "sha256": "8cd6683b0896d501587d1ce221e2c8fe25f4f38a7e9f8eb78434db818ffebd76"
+    },
+    {
+      "path": "components/v2/layout/V2Shell.tsx",
+      "sha256": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c"
+    },
+    {
+      "path": "components/v2/products/V2ProductDiscoveryPage.tsx",
+      "sha256": "92786f32b2dded3a13e6e16604f883d1ac83ddcf273f9e1a78f95ccad86f4f69"
+    },
+    {
+      "path": "components/v2/services/V2ServicesPage.tsx",
+      "sha256": "74af1574663c357a07af3b90a81a8d80516329ef0d18d61a798301dbf31f91e3"
+    },
+    {
+      "path": "lib/categories.ts",
+      "sha256": "2b3bb98a9cbc2a718a42018a69553c0e202d26105ab71d80b5846b5f500f3ebf"
+    },
+    {
+      "path": "lib/geography/countries.ts",
+      "sha256": "072f95986ba33d9d1c520e8da31fee93ea128c874262aff7d17e7b9f661697e2"
+    },
+    {
+      "path": "lib/i18n/catalogs/horsePublic.ts",
+      "sha256": "66c7597ab07fee3002bec0a2c4cc9f4f175b6e0088162320693a29c153f84455"
+    },
+    {
+      "path": "lib/i18n/catalogs/interfaceFeedback.ts",
+      "sha256": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302"
+    },
+    {
+      "path": "lib/i18n/catalogs/listingPresentation.ts",
+      "sha256": "0cd62ea15512190d6e392df3e0e82f4280166b01c9d4464372b65196ca1ec0d0"
+    },
+    {
+      "path": "lib/i18n/catalogs/marketplaceUi.ts",
+      "sha256": "7a83d71e82370027f9b6237bdd174a92294c65f05063fbfdcfe9a4703f4b0355"
+    },
+    {
+      "path": "lib/i18n/catalogs/publicUi.ts",
+      "sha256": "d844fb2a88cf8a5171381be637774cb9996bc9317d25bad45140c6ad1a19273c"
+    },
+    {
+      "path": "lib/i18n/catalogs/shellUi.ts",
+      "sha256": "2b1bb5441207842bbacba1a656d33418c38b35ebdf0c1c226f45e940c4ea92e4"
+    },
+    {
+      "path": "lib/i18n/interfaceMessage.ts",
+      "sha256": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    },
+    {
+      "path": "src/entities/conversation/model/contactDiagnostic.ts",
+      "sha256": "42c309d5a0e896bed0d8782871b3b551cf5da680ba0c70961c864a5298cffb0b"
+    },
+    {
+      "path": "src/entities/conversation/model/listingContact.ts",
+      "sha256": "f012b599c79e218bf7d685764c98a7276f0f7c459fcf12b578e916a1be12e80c"
+    },
+    {
+      "path": "src/entities/conversation/model/messagingValidation.ts",
+      "sha256": "0086229b1787ef583876f3d1ab938e3356d830b1ac424ccdb6eabaa5b0d2d7ee"
+    },
+    {
+      "path": "src/entities/horse-offer/model/publicHorse.ts",
+      "sha256": "4bb9a5abfd0fae5b74f70dbb25e44bc29e5933f72c85327da21f56b5e5a25814"
+    },
+    {
+      "path": "src/entities/job/api/jobClient.ts",
+      "sha256": "35c2aa1bf699de2312d68ea74b609fa060a53aad08193478900dd3a56a10847c"
+    },
+    {
+      "path": "src/entities/job/api/jobLocationClient.ts",
+      "sha256": "ffe90d7fee2574add61a16a465d60048bfe96e2c3c28fa54f6d3fbf8f14c8a41"
+    },
+    {
+      "path": "src/entities/job/model/jobContent.ts",
+      "sha256": "0c7d8a829b2945c04a9bbd9c12a5a63eb8b61bad83fa5699529caf6415ecd256"
+    },
+    {
+      "path": "src/entities/job/model/jobIntent.ts",
+      "sha256": "a480b47eae7b1d9d8b565fafa4528e3f548cd314eb60991b4d1fa2145df23586"
+    },
+    {
+      "path": "src/entities/job/model/jobLocation.ts",
+      "sha256": "45fd36eba6d5c62defc624071c8e530baa2e6e768d10fc8355903703c2f2b989"
+    },
+    {
+      "path": "src/entities/job/model/jobParsers.ts",
+      "sha256": "6c8b138c17a3daabdc197ef654e0b5a2658765dc209b5b5ccde19a5a2eeb9be8"
+    },
+    {
+      "path": "src/entities/job/model/jobReadFailure.ts",
+      "sha256": "9773c1105f506f3c9efc3dab2ffd797372691f7c4a45b29181f646fe9eb15053"
+    },
+    {
+      "path": "src/entities/job/model/types.ts",
+      "sha256": "4f602d1f4e9b567754fe0dcf237033b3e894d40adcdcecfca6cbf3d0f057bbc1"
+    },
+    {
+      "path": "src/entities/listing/model/listingCondition.ts",
+      "sha256": "c4ec9d364ec152e87b8fefe37aadddc6b151498b8ca3543c505bbd03e2188037"
+    },
+    {
+      "path": "src/entities/listing/model/listingMediaUrl.ts",
+      "sha256": "ca6b7bcf171031d39d428df676f2108f4515992eac81b2a73339a636950d2453"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferPresentation.ts",
+      "sha256": "b06491dead495644be5c27fd16c76b8658c988abe5de0d2174df429c133f84d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTerms.ts",
+      "sha256": "2d4d5af38898495713929ca415e2e1da92ee61a3599eb3c2b036922ef3720865"
+    },
+    {
+      "path": "src/entities/listing/model/listingOfferTermsMessages.ts",
+      "sha256": "6139028862764a0f6fbbe5c17ddd3f06041ec64cee711103bab4d197343decf3"
+    },
+    {
+      "path": "src/entities/listing/model/listingPriceInput.ts",
+      "sha256": "6554b08dbcb07d731cf5bc4802ac91a9f5db6f611c4514f35e2b41051d1cb2d2"
+    },
+    {
+      "path": "src/entities/listing/model/listingRentalPolicy.json",
+      "sha256": "fbb224e4c14b55263bca7518582b72c7019524f8403a83f6cdd68905d5b58e79"
+    },
+    {
+      "path": "src/entities/listing/model/priceDisplay.ts",
+      "sha256": "fa5771d8cf8e364c35257cf0f03241f17449d50374c4cb7861d5d0bb100eb728"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/offerTermsRead.ts",
+      "sha256": "344e376a0ef0db69efa58242bae05c2fa46b4e8a92fbed2ae8ee12a73756ceb9"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/presentation.ts",
+      "sha256": "a4d4eb3c214b51a5780df8488127180067393892543c21e1e9fc41abe4f5a0ff"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/priceRead.ts",
+      "sha256": "0d30d3619224f07911ee8e7e2573a8d0f6647a4db1be151d763875d96a66ec42"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/publicMarketplace.ts",
+      "sha256": "ddb5a54716d5e8de1106f74a7cabde10c24ae06f9b55fb82b466ec2428590353"
+    },
+    {
+      "path": "src/entities/listing/model/publicRead/publicSearchV2.ts",
+      "sha256": "705ca630ab27471061d276141b156e116e775c1177004fc7cfef772322258f69"
+    },
+    {
+      "path": "src/entities/listing/model/publicSearch.ts",
+      "sha256": "782aa9ea3d3715539ae9340b261cd53430e720c5a594957f4dcc3ad3dfb5c599"
+    },
+    {
+      "path": "src/entities/listing/ui/ListingPrice.tsx",
+      "sha256": "63348a25fdf6e706ff71f5ee394cf8f350973ec225ecae74c1f560c4ca5035a1"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/entities/location/model/offerLocation.ts",
+      "sha256": "cc0bf15a49f03115f2bad2f9d36301d23d82cd4ac21b6d6e381c5ff610074c95"
+    },
+    {
+      "path": "src/entities/service-category/api/getServiceCategories.ts",
+      "sha256": "538ab117aad08a04eb15893a2d61c94286e3cd7179d7da0e4b05b5e3a175ed62"
+    },
+    {
+      "path": "src/entities/service-category/model/types.ts",
+      "sha256": "fff02792f4385242df60e65258b317618df7297dc5ac9a55a7b452647d914f19"
+    },
+    {
+      "path": "src/entities/service/model/publicService.ts",
+      "sha256": "cfb931c863a0a94e8099e89c210cae029711410daf1cfae8333b599d020d70f6"
+    },
+    {
+      "path": "src/features/jobs/components/JobCard.tsx",
+      "sha256": "07067b90086fa25224f3de1130945f9058d2ca132b7d98925a1057793d324c61"
+    },
+    {
+      "path": "src/features/jobs/components/JobCountryField.tsx",
+      "sha256": "f070a387a96c05fe7e9b46ac1d194d08f4dad0ccde6309bb1bc55df3599a9132"
+    },
+    {
+      "path": "src/features/jobs/components/JobDiscoveryPage.tsx",
+      "sha256": "e2ef3b3fbcd33726d9addfb26a06c7158984caaa6caf99ce35b3df80b2105a96"
+    },
+    {
+      "path": "src/features/jobs/components/JobSearchForm.tsx",
+      "sha256": "db06ae8aadea4080aa4bc43337e18b8d807cf94444a8e5413036d5429c34500f"
+    },
+    {
+      "path": "src/features/jobs/components/jobStyles.ts",
+      "sha256": "718a87f3079b1c3b709cff2be5aebec5ba098b35c4c2a770cd16e1ff2f356aba"
+    },
+    {
+      "path": "src/features/jobs/model/jobForm.ts",
+      "sha256": "e53f413710f2ceed208e25a9e2ccd8cfd2c004c1b7f602b70686742d5f240fd4"
+    },
+    {
+      "path": "src/features/jobs/model/jobMessages.ts",
+      "sha256": "070cca79257191a555caa4091ecf9afea29b4811b8d9136c16963dcc186cb89c"
+    },
+    {
+      "path": "src/features/jobs/model/jobSearchPurpose.ts",
+      "sha256": "0a41443e77d144a20882fbecf7b2dfa671a0a0c0d431588f07807f9fb1ddaca4"
+    },
+    {
+      "path": "src/features/jobs/model/useJobCategories.ts",
+      "sha256": "c84998515e9ff7425a73ae11cc455d8ad134ac0115119bb30b2050f0e3c63361"
+    },
+    {
+      "path": "src/features/listing-navigation/model/listingReturnContext.ts",
+      "sha256": "ee97ea6564b40b2f3354d0fff2d2df5b075bba7addf43543bbc0c24363994344"
+    },
+    {
+      "path": "src/features/public-listing-search/components/ListingSearchPage.tsx",
+      "sha256": "c86658042d9c82105d5aa7bb668e255518c6b7c6e7ec811e43b39e38260343f5"
+    },
+    {
+      "path": "src/features/public-listing-search/components/SearchFilters.tsx",
+      "sha256": "d067ba3a2e62bad3c07ce21db6f1e117441f594bbc6ded1f1f9fc95501079d72"
+    },
+    {
+      "path": "src/features/public-listing-search/components/SearchResultCard.tsx",
+      "sha256": "f10b126020353c58eab0fc150b6c813266481ffcf53f5f97306c71b9b8fa1c49"
+    },
+    {
+      "path": "src/features/public-listing-search/model/searchReturnWindow.ts",
+      "sha256": "99735890a226f09308b61e8af61efea9a57b2490e409d2454dc1ef082aea5f0d"
+    },
+    {
+      "path": "src/features/service-category-selection/model/useServiceCategories.ts",
+      "sha256": "5edd8b58ff24e80d2d2a2071625ea770bcdf0fe50153a3f53036de64a305dc9c"
+    },
+    {
+      "path": "src/features/service-detail/components/ServiceDiscoveryCard.tsx",
+      "sha256": "5c03e018dca664d1b9ad9db9b3e53aaee299aad60d6a9b6b881532a57c098642"
+    },
+    {
+      "path": "src/features/service-editor/model/serviceEditorMessages.ts",
+      "sha256": "ea745b9e1ed24adf30f2341876c96a71d0bae0b15bf68275836e063d651faf61"
+    },
+    {
+      "path": "src/features/service-navigation/model/serviceReturnContext.ts",
+      "sha256": "a52837e1512162471719313f68b0aef4a6bf992c56998b81c6fa8df7bf50604b"
+    },
+    {
+      "path": "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx",
+      "sha256": "763b0cd5887c8b46d9a20aeeb3c9e3cc0facb4c2f5517030694c690677a827e3"
+    },
+    {
+      "path": "src/features/v2-shell/components/V2MobileNavigation.tsx",
+      "sha256": "c3a11b7378d11c2240db9d26257a4e4c5183742abfc851fd55ec75b45161f247"
+    },
+    {
+      "path": "src/shared/async/awaitBoundedRead.ts",
+      "sha256": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849"
+    },
+    {
+      "path": "src/shared/async/waitForReadRetry.ts",
+      "sha256": "892e78ef2063172d8e08083a1baddb0055ae8e8c9f27cbaa616bf35a3449afb5"
+    },
+    {
+      "path": "src/shared/currency/listingCurrencies.generated.ts",
+      "sha256": "bbcaf613ee86d4041bce74b829abc45d992fec8ec75000c42ad6da45ff05b581"
+    },
+    {
+      "path": "src/shared/discovery/DiscoveryLocationPicker.tsx",
+      "sha256": "00d3388f45c40a7d91f1cdf1cc414c12dc258e143fc24dbae3383eb861384fa5"
+    },
+    {
+      "path": "src/shared/discovery/DiscoveryNavigationLink.tsx",
+      "sha256": "5849f041d853084b2339183a223fc2011357abf95850fb83d392e46748db3e44"
+    },
+    {
+      "path": "src/shared/discovery/LocationResults.tsx",
+      "sha256": "395a38131fe0327c93149b98bff777cf4aa72d18ef2246be12b62257d18b4bcc"
+    },
+    {
+      "path": "src/shared/discovery/discoveryConstants.ts",
+      "sha256": "c64edd569cb681f1cae89d515b5b07a58867cf68d52f74fcfeff1b0b40a5e905"
+    },
+    {
+      "path": "src/shared/discovery/discoveryFilters.ts",
+      "sha256": "6c457963e7dbd0ff1e7188768dc38706e83a5bb9f724aeb0e76a085b0a59c287"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocation.ts",
+      "sha256": "8763237400a57ec8d8cf7d317fafe08d87e80fe8477c2734b20136eb54bd17a7"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocationClient.ts",
+      "sha256": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9"
+    },
+    {
+      "path": "src/shared/discovery/discoveryMessages.ts",
+      "sha256": "2c6ebcdbc95cd4af006ab3b2843818af029582135885a6f826cc51aae283f2a7"
+    },
+    {
+      "path": "src/shared/discovery/locationSearchClient.ts",
+      "sha256": "b6d9fbe1268c7ffc239cd1506aa021bdd41842aeb13824d0c163be97edbc9417"
+    },
+    {
+      "path": "src/shared/discovery/locationSearchResponse.ts",
+      "sha256": "546361c95b811e1b562f1b020b72478c4c4c90872f1480679ca70d2d0e0a319e"
+    },
+    {
+      "path": "src/shared/discovery/locationSearchReturn.ts",
+      "sha256": "c8eacb00a588c70af89cc53939a2375315a9d27c5802a8d2101e9d806509ec0f"
+    },
+    {
+      "path": "src/shared/discovery/readDiscoveryPage.ts",
+      "sha256": "9617bebecc56a8c783e5df9d59d09c4e9a9c4aaaec157e3aa13b94b181b0d9f5"
+    },
+    {
+      "path": "src/shared/discovery/scrollPages.ts",
+      "sha256": "8300fcdd4891008fa8767fa035abe4e2d5cef774493d5a1d0254718bad290003"
+    },
+    {
+      "path": "src/shared/discovery/useDiscoveryCenter.ts",
+      "sha256": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599"
+    },
+    {
+      "path": "src/shared/discovery/useDiscoveryUrl.ts",
+      "sha256": "7ee3049279f27f102b1a817a80cdce90e9e9365fc1d9d394680c491c69fd3cf0"
+    },
+    {
+      "path": "src/shared/discovery/useLocationResults.ts",
+      "sha256": "78aede07976f42531359ec4cea019f9a23d60650321def99887fb215dff8a465"
+    },
+    {
+      "path": "src/shared/discovery/useScrollBatchTrigger.ts",
+      "sha256": "277f78b40d6b90b64e5c6bfb8ec6470a44e5dec2c912fb5f83e8fd1f3c01fd28"
+    },
+    {
+      "path": "src/shared/discovery/useScrollPages.ts",
+      "sha256": "77ded78560ec18340363a78fa6a95e3bdbdc2651414a313c5deb6968e59606f0"
+    },
+    {
+      "path": "src/shared/i18n/V2LanguageSelect.tsx",
+      "sha256": "b6bbd90338e34a00ab67a1b5a39f014ab81d6beab5a5f2a4f97d4c2c01a59b70"
+    },
+    {
+      "path": "src/shared/i18n/marketplaceMessages.ts",
+      "sha256": "dc84659e8681a62237c54bb596fa86aecde59ed6feb1f1d7d57111e268b0ce9b"
+    },
+    {
+      "path": "src/shared/location/lookupSession.ts",
+      "sha256": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7"
+    },
+    {
+      "path": "src/shared/marketplace/offerTheme.ts",
+      "sha256": "57a108266b01963dd7c471a56562d651219c3d369d9ca4138dee2d8525c686a6"
+    },
+    {
+      "path": "src/shared/media/PublicImageStatus.tsx",
+      "sha256": "29f1b94749b9fbd428de2c7f47d1bffb9dea40546b2acbd70d88efc6f1cf0089"
+    },
+    {
+      "path": "src/shared/media/publicImageDemand.ts",
+      "sha256": "12da7b5b980f63b00473ca8fd905b1f7bdb2b169b048881316944ea1074f0f09"
+    },
+    {
+      "path": "src/shared/media/publicMediaVariant.ts",
+      "sha256": "ad970da60279c9e1af3caab80a051808dc5ba99ff102c3efd82c1f7926ff69e1"
+    },
+    {
+      "path": "src/shared/media/usePublicImage.ts",
+      "sha256": "51060335a98e513b25db465fd66ce62b2a1854c393104e826c8eeb66f63ae7be"
+    },
+    {
+      "path": "src/shared/profile-media/ProfileAvatar.tsx",
+      "sha256": "31fd862265db58e1a3abf2b287311a6f0d2c5294cb5e40ba79e0b1aaca6c523d"
+    },
+    {
+      "path": "src/shared/profile-media/profileImageUrl.ts",
+      "sha256": "64f4478cdaf8b45c1fe545cdadaed1d439311cef107840f8515525f5431764c0"
+    },
+    {
+      "path": "tests/clear-location/browser.mjs",
+      "sha256": "f3e5d9aa74baf356a66b4d8615c5246bde7d9972bf32aecad3cca1f082ebb841"
+    },
+    {
+      "path": "tests/direct-discovery/fixture.jsx",
+      "sha256": "3e44956fdba4019ed54dd9317da5be1b0c772bf49329fb4f3c5343b2d904390e"
+    }
+  ],
+  "css": [
+    {
+      "path": ".next/static/chunks/1ogpo_m34xgpt.css",
+      "sha256": "92d68c356e8ab84231a351edd3f392e052a92db11f0bf01ff41cfa81a120b67f"
+    },
+    {
+      "path": ".next/static/chunks/3v-nguli78e09.css",
+      "sha256": "6929088fec4876c558ae8fadbad6e0d1e8fd8df76dccb4d7c72f8c52915d72d0"
+    }
+  ],
+  "cases": [
+    {
+      "name": "products: fully empty input automatically restores whole-country results, keeps country/keyword/domain filters and shows newest first; partial input stays blocked.",
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=EE&center=98000000-0000-4000-8000-000000000001",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": "98000000-0000-4000-8000-000000000001",
+            "p_filters": {
+              "query": "Türi remont",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "Türi remont",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "services: fully empty input automatically restores whole-country results, keeps country/keyword/domain filters and shows newest first; partial input stays blocked.",
+      "requests": [
+        {
+          "kind": "categories",
+          "table": "service_categories"
+        },
+        {
+          "kind": "categories",
+          "table": "service_categories"
+        },
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=FI&center=98000000-0000-4000-8000-000000000002",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_services_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": "98000000-0000-4000-8000-000000000002",
+            "p_filters": {
+              "query": "Türi remont",
+              "category": "vehicle_machinery",
+              "subcategory": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_services_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "Türi remont",
+              "category": "vehicle_machinery",
+              "subcategory": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "jobs: fully empty input automatically restores whole-country results, keeps country/keyword/domain filters and shows newest first; partial input stays blocked.",
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=EE&center=98000000-0000-4000-8000-000000000001",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "get_job_categories_v1",
+          "args": {},
+          "aborted": false,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_jobs_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": "98000000-0000-4000-8000-000000000001",
+            "p_filters": {
+              "query": "Türi remont",
+              "category": "engineering",
+              "workplace_type": null,
+              "employment_type": "employment",
+              "working_time": "full_time",
+              "view": "local"
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_jobs_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "Türi remont",
+              "category": "engineering",
+              "workplace_type": null,
+              "employment_type": "employment",
+              "working_time": "full_time",
+              "view": "local"
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "Clearing while the old nearest-results request is pending aborts it; its deliberately late transport completion cannot restore old cards or distances.",
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=EE&center=98000000-0000-4000-8000-000000000001",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": "98000000-0000-4000-8000-000000000001",
+            "p_filters": {
+              "query": "remont",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": null,
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "EE",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "remont",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": null,
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "Whitespace-only explicit clearing recovers from a stale location sort/cursor/offset and starts at the first page without dropping country/keyword/condition.",
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=FI&center=98000000-0000-4000-8000-000000000002",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "kept",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "An already-empty input on an invalid shared URL remains blocked on mount and focus; no silent country default or broad search is introduced.",
+      "requests": [],
+      "navigations": []
+    },
+    {
+      "name": "390px: clearing the selected city returns country results with keyword/filter preserved and no horizontal overflow.",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=FI&center=98000000-0000-4000-8000-000000000002",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": "98000000-0000-4000-8000-000000000002",
+            "p_filters": {
+              "query": "kept",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "kept",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    },
+    {
+      "name": "320px: clearing the selected city returns country results with keyword/filter preserved and no horizontal overflow.",
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "requests": [
+        {
+          "kind": "location",
+          "action": "resolve",
+          "path": "/api/discovery/locations?country=FI&center=98000000-0000-4000-8000-000000000002",
+          "body": null,
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": "98000000-0000-4000-8000-000000000002",
+            "p_filters": {
+              "query": "kept",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        },
+        {
+          "kind": "rpc",
+          "name": "search_public_marketplace_location_v1",
+          "args": {
+            "p_country_code": "FI",
+            "p_center_id": null,
+            "p_filters": {
+              "query": "kept",
+              "category": null,
+              "subcategory": null,
+              "detail_category": null,
+              "condition": "used",
+              "transaction_kind": null
+            },
+            "p_result_limit": 30,
+            "p_cursor": null
+          },
+          "aborted": true,
+          "completed": true
+        }
+      ],
+      "navigations": []
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "file": "clear-location-country-results.png",
+      "sha256": "38b67a03d102997f3397829e44a2882ec5f3087f98c3789c1f4cf953ba271203"
+    },
+    {
+      "file": "clear-location-mobile-390.png",
+      "sha256": "50809d928899720e272715daf0e55c7c94f85a15da580077154c2b65d75b5626"
+    },
+    {
+      "file": "clear-location-mobile-320.png",
+      "sha256": "7330139a5e914c23c459a05336b111c1a9cab828f9a31ddef9ecc079f118b972"
+    }
+  ],
+  "page_errors": [],
+  "blocked_requests": [],
+  "build_id": "7bLLaA5ZUvoRC3OSpHf57",
+  "bundle_sha256": "63b96d067418be9f13608936283019664bbebd4c7e551122a3ad3b40d707dee0",
+  "browser": "158.0.8127.0",
+  "input_drift": [],
+  "finished_at": "2026-12-10T17:54:11.628Z",
+  "passed": true
+}
