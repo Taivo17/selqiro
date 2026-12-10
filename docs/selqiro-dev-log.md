@@ -1,3 +1,137 @@
+## 10.12.2026 — SOURCE 403 põhjuse kordus ja kahe vana Storage-policy parandus ette valmistatud
+
+Kasutaja logide jätkuraport õnnestus: kaks hommikust SOURCE PUT-i said 403
+AccessDenied. Mõlema Content-Length kattub ning allkirjaaken oli saatmisel
+kehtiv. Edukat diagnostika DB-lugemist ei korratud. Täpne uus vastuvõtt on
+`continuity/horse-source-logs-accepted-20261210.json`-s.
+
+V1 sulgemine jättis Storage'isse kaks permissive sõnumipiltide reeglit, mis
+viitavad õigusteta conversation_participants tabelile. Kõigi26 policy audit
+ja21 PostgreSQL-regressioonijuhtu näitavad42501 ka SOURCE INSERT/UPSERT/SELECT
+puhul; mõlema reegli eemaldamine kõrvaldab vea, V1 piirangud säilivad.
+Varasem10policyaudit seda ajaloolist sõltuvust ei katnud. Õigusi tagasi ei anta.
+
+Ette valmistatud guarded preflight/apply/verify eemaldab ainult need kaks
+policy't ja säilitab kogu ülejäänud seotud kataloogi autoriteedi. TegelikeSQL-ide
+18 kontrolli ning3 kviitungitesti läbisid. Lisatud on varem kontrollitud sama
+UIkandidaat (6brauserijuhtu/104varasemat testi/build), mis väldib taastatud
+hobusekatse kõrval teist tühja vormi. Uus taastamiskatse kinnitab olemasoleva
+mustandi muutmisvaate tee pärast vana toimingu kinnitatud katkestamist.
+
+Uus paigalduspakk kontrollib Maci lähtepuud, teeb sihitud testid/build'i ning
+kinnitab SQL-i eraldi lugemisega enne commit/push'i. Maci paigaldust,
+Productionit ega päris fotodega avaldamist pole selle ettevalmistusega
+kinnitatud. Täpne ulatus: `architecture/source-storage-policy-repair-20261210.md`.
+
+## 10.12.2026 — DB-diagnostika vastu võetud; logide jätk ja taastamisvaate kandidaat
+
+Kasutaja 12:22 Tallinn diagnostikaraport (83101 baiti; SHA-256
+6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284)
+kinnitab Maci main 46a5e53 ja muutumatu lähte/Git-seisu. DB HTTP201 täielik
+28133-baidine READ ONLY vastus sobib lepinguga. Leiti kaks hommikust
+hobusetoimingut, konto/identiteedi/käsu seosed sobivad; esimestel fotodel on
+avatud provider'i seansid, kuid osi ja objekte vaatlushetkel 0. Teisel fotol
+seanssi pole. Algsest PUT-i vastusest põhjust veel ei teata.
+
+OSALINE tuli logide HTTP200/74-baidisest query_error vastusest. Vaba veateksti
+vana validaator ei säilitanud. Vana scalar-WITH päring ebaõnnestub Logflare'i
+avaliku lähtekoodi sqlparser 0.64.0 parseriga; uus SELECT/alamSELECT läbib parseri
+ja roundtrip'i. 12 ClickHouse/lepingu testi läbisid. Hosted parseri versioon
+ja algne veatekst jäävad teadmata. Edukat andmebaasipäringut ei korrata.
+
+Uus eraldi selqiro-pildilogide-jatk-20261210.zip seob täpse vana privaatse
+raporti ja selle kaks katset ühe logs-GET-iga. 0 DB-päringut, 0 üleslaadimist,
+0 SQL/Git-kirjutust. Tegeliku entry/eraldi worker'i/raporti ahel läbis 8 testi
+ja 10 stsenaariumi sünteetilise Mac/Git/Keychain/võrgu piiriga. Uus täpne
+Downloads-koopia ning Finderi valimine säilivad. Lahtipakitud entry ja ZIP CRC
+on kontrollitud; vana väljastatud ZIP jääb muutmata. Täpne paketi räsi ja
+teostus: docs/continuity/horse-source-log-continuation-20261210.json.
+
+Õiguste kitsas audit võrdles 14 funktsiooni ja 10 Storage-policy'd. Kohalik
+PGlite gate/RLS-katse lubab SOURCE-i ka writer-helper EXEC=false korral:
+postgres SECURITY DEFINER wrapper toimib. Sellest ei järeldu live-PUT-i
+õnnestumine. GRANT-i ega RLS-i ei muudeta oletuse põhjal.
+
+Taastamisvaate UI-parandus valmis ühe komponendi muudatusena. Värske ordinary
+mustandi ja taastatud horse-journal'i vana brauserikatse leidis teise
+avaldamisnupu; uus kood hoiab kogu tööala sama toimingu all ja säilitab eraldi
+ordinary mustandi. 6 brauserijuhtu production-build'i CSS-iga, 104 varasemat
+asjakohast testi ning build läbisid. Sõltumatu kitsas ülevaatus leidis 0 blokeerivat
+viga. Kood on commit 2ceaede10230ca5cf192f6c7d33708566d07b9d9, draft PR #2;
+Macis/main'is rakendamata ja Productionis kinnitamata. See ei paranda iseenesest
+SOURCE-saatmise põhjust. Aktiivne järgmine samm on uue logiraporti lugemine.
+
+Eelnev CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad
+history/before-source-log-continuation-20261210/ all; aktiivne dokumendiharu
+ja draft PR #1 jäävad tootmiskoodist eraldi.
+
+## 10.12.2026 — hobuse avaldamine peatus; pildi saatmise kontrollpakett valmis
+
+Kasutaja telefonis (Jaani pood) ja arvutis (Taivo Garaaz) nurjus hobuse
+avaldamine. Arvuti kaks fotot olid ette valmistatud; esimene SOURCE PUT oli
+viimane mõõdetud saatmisetapp. Jätk kontrollis olemasolevat katset ega saatnud
+sama osa uuesti. „hobutest” säilis piltideta mustandina. HTTP-keeldumise põhjus
+pole senisest üldteatest teada; RLS-i, allkirja või CORS-i põhjuseks ei nimetata.
+
+Täiendavad pildid kinnitasid eraldi UI vea: taastatud hobusetoimingu Tarbja
+andmete kõrval jäi avatuks uus tühi tavakuulutuse vorm Türi eeltäitega.
+ListingCreateIdentityForm arvestab horseLocked'i uue vormi peitmisel ainult
+horseMode korral; värske default-mustand on listing. Kitsa paranduse ja puuduva
+fresh-mount regressioonitesti kavand on arhitektuurimärkmes. Rakendust pole muudetud.
+
+Valmis eraldi ainult lugemise pakett selqiro-pildisaatmise-kontroll-20261210.zip.
+See loeb täpse main/HEAD/tree/remote'i kontrolli järel ajavahemiku 09–11 Eesti aja
+hobusekatsete SOURCE-olekut ja sama katsete hulga Storage-logisid. Raportisse
+lähevad piiratud metaandmed, mitte võtmed, fotod, kuulutuse tekst ega täielikud
+URL-id. Varasemad mustandid, paigaldajad ja päevikud säilivad. 77 sihitud kohalikku
+kontrolli ning lahtipakitud ZIP-i tegeliku entry/manifesti kontroll läbisid.
+Need ei kinnita veel Maci või pilve jooksu. Rakenduse build'i ei korratud.
+
+Ainus järgmine käsk ja raporti üleandmine: docs/continuity/HOSTED_PORTAL.md.
+Paketi räsid ja tõendi piirid: horse-source-upload-diagnostic-20261210.json.
+Uus kood, SQL, main-push ega deployment pole selle sammuga tehtud. Dokumentatsioon
+jääb work/asukohaotsing-vastuvott-20261209 harusse, draft PR #1. Eelnev seisukirje,
+üleandmine ja käivitusjuhis säilivad history/before-source-upload-diagnostic-20261210/.
+Allpool olevad vanad NEXT/käivituskäsud on ajalugu.
+
+---
+
+## 09.12.2026 — asukohaotsingu paigaldus ja avalik kasutustee vastu võetud
+
+Maci lõpuraport kinnitab commit'i `46a5e53a4d56ce2026c765319263c3a54200f593`,
+ühe SQL-rakenduse, sõltumatu kataloogi järelkontrolli ning commit/push'i.
+150 muutumatu rakenduse testi ja 73 build-faili tõend kontrolliti uuesti
+sisendite vastu; kuus SQL-jätkukontrolli ning handoff läbisid värskelt.
+Sama commit on kasutaja 21:46:28 Ready / Production kuvatõmmisel ja
+selle vestluse GitHubi main-lugemises.
+
+Avalikus välja logitud brauseris kontrolliti Türi kohavalikut, kuulutuste
+kaugusjärjestust, keskpunkti säilimist Kuulutused/Teenused/Töö vahel,
+kuulutuse 221 detaililt tagasitulekut, Soome valimisel keskpunkti eemaldamist,
+Valga/Eesti konteksti ning riigivaate lisalehte. 30 tulemusele lisandus kolm:
+33 unikaalset pakkumislinki; esimese 30 järjekord säilis. Kaugtöö tühi vaade
+selgitas kauguse puudumist ja kasutas uudsuse järjestust.
+
+Tõend ja täpsed piirid on
+`docs/continuity/discovery-location-accepted-20261209.json`.
+Varasema raporti READY_NOT_CHECKED / NOT_CHECKED väärtusi ei kirjutata ümber;
+uus vastuvõtt lisab eraldi hilisemad tõendid. Valga katse ei sisaldanud sobivat
+Läti võrdluspakkumist. Telefoni uus hobuse avaldamine, profiili/mustandi mõju,
+autenditud blokeeringud ja koormustaluvus ei ole selle brauserikatsega tõendatud.
+
+Järgmine kasutustest: telefonis uus selgelt valitud Paide asukohaga
+testhobusekuulutus → leidmine Türi lähedusotsingus → profiili asukoha säilimine
+pärast otsinguriigi vahetust. Vana paigalduskäsku ei korrata. Arenduse
+dokumentatsiooni vastuvõtt on eraldi work/asukohaotsing-vastuvott-20261209
+harus; main-haru ja kasutaja Maci ei uuendata selle dokumentatsioonisammuga.
+
+Eelnev CURRENT_STATE, genereeritud üleandmine ja HOSTED_PORTAL säilivad
+history/before-discovery-location-acceptance-20261209/ all. Allpool olevad
+kehtivaks nimetatud vanad käsud on ajaloolised; praegune juhis on
+CURRENT_STATE.json ja HOSTED_PORTAL.md.
+
+---
+
 ## 09.12.2026 — parandatud käivitus pärast LOCAL_ERROR teadet
 
 Kell 21:26 saadetud kuvatõmmisel peatus WARN-jätk kohe `LOCAL_ERROR`

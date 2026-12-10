@@ -1,53 +1,56 @@
-# Selqiro — asukohaotsingu paranduse jätk
+# Selqiro — pildisaatmise parandus
 
-09.12.2026 kell 21:05 tehtud lugemiskontroll õnnestus. See kinnitas
-paigalduseelse kataloogi, uute otsinguobjektide puudumise ja Supabase’i
-WARN-seadistuse, mille varasem eelkontroll tagasi lükkas.
+10.12.2026: kahe hommikuse SOURCE PUT-i vastus oli 403 AccessDenied.
+V1 sulgemise järel alles jäänud kaks sõnumipiltide reeglit nõuavad õigusi juba
+suletud tabelile ja blokeerivad ka kuulutusepildi kontrolli. Viga on täpsete
+policy-määratlustega lokaalselt korratud. Uus pakett eemaldab need kaks reeglit
+ning parandab hobusekuulutuse taastamisvaate.
 
-21:26 kohe peatunud jätkupaketi käivitusviga on parandatud:
-varasem diagnostika kasutab `diagnostic.lock`, kaks paigalduspäevikut
-`update.lock`. Vale nimega faili otsimine peatas enne uue päeviku loomist.
-Uus pakett kontrollib õiget faili igas lukukontrollis. Kui eelmise kohe
-peatunud paketi juurde on siiski loodud päevik, peatub ka see jätk ning
-säilitab selle; uut kirjutamiskatset ei alustata selle teadmata seisu kõrval.
+## Üks paigalduskäsk
 
-## Üks käsk
-
-Paki `selqiro-asukohaotsingu-kaivitus-20261209.zip` Downloads-kausta.
-Käivita Selqiro projekti Terminalis:
+Laadi vestlusest **selqiro-pildisaatmise-parandus-20261210.zip**, paki see
+Downloads-kaustas lahti ja käivita Terminalis:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-asukohaotsingu-kaivitus-20261209/jatka.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-pildisaatmise-parandus-20261210/uuenda.py" --publish
 ```
 
-Pakett võtab üle täpselt praeguse kohaliku lähtepuu ning kontrollib kõigi
-kolme eelmise jooksu tõendeid ja muutumatuid päevikuid. Muutumatu rakenduse
-150 kontrolli ja 73 build-faili tõend säilivad. Parandatud SQL-kontrollid
-ja tööüleandmise kontroll tehakse värskelt.
+Pakett kontrollib main 46a5e53, kinnitatud remote’i, kogu lähtepuud/indexit ja
+olemasolevaid sõltuvusi. See paigaldab ettevalmistatud lähtekoodi, teeb sihitud
+kontrollid ja värske build’i. Seejärel kontrollib ta muutmise täpset DB-alust,
+eemaldab ühe tehinguga ainult kaks kasutuseta Storage-policy’t ning kinnitab
+seisu eraldi lugemisega. Alles seejärel teeb ta commit’i ja push’i.
 
-Uus lugemine peab kinnitama algse kataloogi, sihtobjektide puudumise,
-paigaldusrolli ja sobiva laiendiversiooni. WARN-režiimis peab kontrollfaili
-vaikimisi cube-versioon olema täpselt 1.5. Uus pakett ei lülita teenusepakkuja
-WARN-seadistust välja ega muuda selle rolle.
+Kontosid, kuulutusi, mustandeid, fotobaitide objekte ega vana diagnostika andmeid
+ei kustutata. V1 ligipääsu sulgemine ja SOURCE-i oma õiguskontroll säilivad.
+Kadunud SQL-vastuse järel sama kirjutust uuesti ei saadeta.
 
-Sobiv lähteolukord lubab ühe uue eraldi SQL-rakenduse. Edukas sõltumatu
-järelkontroll on kohustuslik enne commit/push’i. Ebaselge uue rakenduse
-tulemuse korral ei tehta teist kirjutust; säilitatakse raport.
+Lõpus kuvatakse **SAADA SEE FAIL: <täpne absoluutne tee>** ning Finder proovib
+valida selle jooksu JSON-raporti. Saada fail ka STOP-i korral. Kui raportit
+pole loodud, saada STOP-rida. Vanu paigaldajaid ega diagnostikaid ei korrata.
 
-Commit’i pealkiri: `Add country-bounded location search`.
-Lõpus näitab `SAADA SEE FAIL` selle jooksu JSON-raporti täpset teed ja
-pakett proovib valida sama faili Finderis. Saada see JSON.
-Õnnestumisel lisa sama commit’i **Ready / Production** kuvatõmmis.
+## Olemasolev piltideta mustand
 
-Vanu `uuenda.py`, esimest `jatka.py` ja lõpetatud diagnostikat ei korrata.
-Nende päevikud ja ühekordsed markerid jäävad muutmata.
+Tee see pärast terminali VALMIS-tulemust ja uue commit’i **Ready / Production**
+kinnitust. Vana **Jätka** kontrollib juba saadetud päringut, mille salvestamine
+keelduti; see ei alusta uut pildisaatmist ka algfotode uuesti valimisel.
 
-## Pärast kinnitatud avaldamist
+1. Ava samas brauseris ja sama identiteediga vana pooleli toiming.
+2. Vajuta **Katkesta toiming** ja oota kinnitust **Toiming on katkestatud**.
+3. Ava **Minu ala** ning olemasoleva **Mustand**-kuulutuse juures **Muuda**.
+4. Vali **Lisa fotosid**, lisa fotod ja vajuta **Avalda kuulutus**.
 
-Kontrolli Türi/Eesti otsingukoha säilimist Kuulutuste, Teenuste ja Töö
-vahel, Valga/Eesti riigipiiri, järgmiste tulemuste laadimist ning
-pakkumiselt tagasi tulekut. Kinnitatud punktita vanad pakkumised on
-riigivaates; kaugtöö vaade jääb füüsilise kauguseta. Värskelt ja selgelt
-valitud asukohaga testpakkumine võimaldab kontrollida lähedusjärjestust.
+Maci katses on see Taivo Garaazi olemasolev „hobutest” mustand.
+Serveris olev kuulutuse rida ning tekst säilivad; uut tühja kuulutust ei täideta.
+Tagasi tühja lisamisvormi pöördumine ega brauseri andmete kustutamine pole vajalik.
+Kui katkestamist ei saa kinnitada, jäta seis alles ja saada kuvatav teade.
 
-Täpsustus: `docs/architecture/discovery-location-warn-recovery-20261209.md`.
+## Tõendi piir
+
+Kohalik SQL-regressioon, täpsete SQL-failide kontroll, UI brauserikatsed ja build
+on ettevalmistuse tõendid. Maci paigaldus, DB-muudatus, commit/push, Production
+ning tegelik piltidega avaldamine kinnitatakse eraldi. Varasemad õnnestunud
+kontrollid jäävad nende algse sisu ja ulatusega alles.
+
+Põhjus, esmased allikad ja kontrollid on
+`docs/architecture/source-storage-policy-repair-20261210.md`-s.

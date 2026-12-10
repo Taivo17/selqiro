@@ -1,0 +1,73 @@
+{
+  "format": "selqiro-source-put-logs-accepted-20261210-v1",
+  "source_report": {
+    "filename": "selqiro-pildilogide-jatk-20261210-raport-20261210-105632Z-422593f99487.json",
+    "sha256": "f8ca915566c9ac984255b666a2d6c10243fe25e33741f831df73c331214492d8",
+    "bytes": 38573,
+    "nonce": "983e9e70dbfacbeb06c1c6ac36af3f87",
+    "finished_at_utc": "2026-12-10T10:56:32.648+00:00",
+    "manifest_sha256": "7c608a65020b043c172dfdf258f6359d375b2405125f08f1dc2376a2f56eb80a",
+    "query_sha256": "068cd50dd63886b0c20241b2f83387d870e6ddeb628e74daabe6381d0bb1aad6"
+  },
+  "local_state": {
+    "commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+    "tree": "49da3a5803a1bf5ed10477be743a90926369fdd8",
+    "branch": "main",
+    "approved_remote": "https://github.com/Taivo17/selqiro.git",
+    "tracked_changes": 0,
+    "untracked_count": 0,
+    "sources": {
+      "package.json": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+      "package-lock.json": "881953199f41d902987b85866c1d12a67e856f582a7e826dbcbc305f99e6696d",
+      "src/entities/listing/api/publicationJourneyClient.ts": "e7752f57df8c3dd0864848b10174564737ee5cd2d82e37821e29f72295eac647",
+      "src/entities/horse-offer/model/horsePublicationSession.ts": "424ba50f2efaeca76654adc557cfa407d3d8adf1a093157e4b27e2a157f2a22a",
+      "src/server/listing-publication/multipart/s3Transport.ts": "560b0aa1a882ab507ef933d8245a6613c174c2e334d83413b8e5a68f914b9e52",
+      "src/server/listing-publication/multipart/hostedS3Credentials.ts": "eb15e4c2f960a5b68d8d6739ffef93e9aae5ffb113d6511ae9338f42df146fde",
+      "src/server/horse-publication/components.ts": "90c3fe3eb5a64d37ee7141b10a662fdccdbd5d2ff926a689de4a715cf8f4bb79",
+      "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql": "7e92d34dc4979ce38c9328168ab527add01e4a23299f6cb0f1225eefb703b510",
+      "src/entities/listing/api/completePublicationImage.ts": "aac02ab2ff63c519c937b0f9ef7b863f6e47ff280f756cf22b209edaf19461d8"
+    },
+    "git_files": {
+      "HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+      "index": "24fc200d5b0e09bac345d05708bfd182b82860b652c7c19a429706062e43d76f",
+      "refs/heads/main": "b3b33a09ade7b388c32b81f62aada6d493a0da70e3b8a587c886a4bba711659d",
+      "packed-refs": "106542c9e2ef004ede806a3200d9ebfee78d3b7c61bf566fee07d62446696926"
+    }
+  },
+  "result": "complete",
+  "database_reads": 0,
+  "storage_writes": 0,
+  "publication_retry": false,
+  "log_read_count": 1,
+  "truncated": false,
+  "put_observations": [
+    {
+      "attempt_id": "6a8d32bc-1ec7-461b-9dcd-5143249f4cb4",
+      "slot_id": "62a730fc-fd00-435a-8f8a-c7a27cc7f71f",
+      "timestamp": "2026-12-10T07:56:23.387000Z",
+      "http_status": 403,
+      "error_code": "AccessDenied",
+      "classification": "other",
+      "content_length": 37042,
+      "matches_planned_source_length": true,
+      "seconds_since_sign_epoch": 1.387
+    },
+    {
+      "attempt_id": "295eedac-bcf8-4525-be35-03ad913022d4",
+      "slot_id": "578fe2f8-b8d9-4ad3-99c2-11e49fb08d35",
+      "timestamp": "2026-12-10T08:08:34.289000Z",
+      "http_status": 403,
+      "error_code": "AccessDenied",
+      "classification": "other",
+      "content_length": 603102,
+      "matches_planned_source_length": true,
+      "seconds_since_sign_epoch": 1.289
+    }
+  ],
+  "boundaries": [
+    "The two full Storage responses were not preserved in the application. AccessDenied alone does not distinguish an RLS expression denial from a relation privilege failure.",
+    "Both requests were within the 600-second signing window. A later expired-window observation is not the reason for these requests failing.",
+    "This report reuses the already accepted database result. No second diagnostic database read or publication attempt was made.",
+    "A separate local reproduction with the exact legacy policy expression fingerprints identifies an unavoidable conversation_participants privilege error after the V1 revocation. Hosted success after the repair still requires execution and user confirmation."
+  ]
+}

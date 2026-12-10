@@ -1,0 +1,308 @@
+{
+  "format": "selqiro-legacy-storage-policy-20261210-v1",
+  "source_report_sha256": "6f81e3d281c057bcdd3bf36ba047ce4b5e0ca408b453bd425b1b374d5e2ae284",
+  "source_commit": "46a5e53a4d56ce2026c765319263c3a54200f593",
+  "project_ref": "vyjletlmwoiwxsnsunlm",
+  "instance_id": "2d088814-0900-448a-a9d1-7b05470cb1d2",
+  "release_id": "listing-publication-hosted-preview-v1",
+  "storage_authority_version": "source-part-rfc3986-v1",
+  "target_policies": [
+    {
+      "name": "Participants can upload message images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "266a26e16f00fadd7d0bb8bd2014f47a43da0de4cbe7fac69a8de454b086b089",
+      "using_sha256": null
+    },
+    {
+      "name": "Participants can view message images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "266a26e16f00fadd7d0bb8bd2014f47a43da0de4cbe7fac69a8de454b086b089"
+    }
+  ],
+  "remaining_storage_policies": [
+    {
+      "name": "legacy_messages_bucket_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.buckets",
+      "permissive": false,
+      "check_sha256": "19f0ecd34632f4ae8a2b84a92313635d829f4ba288d9e2d461fa81b819d53c96",
+      "using_sha256": "19f0ecd34632f4ae8a2b84a92313635d829f4ba288d9e2d461fa81b819d53c96"
+    },
+    {
+      "name": "Anyone can view listing images",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "578ca6473f3520ea5b63c201ff322e0c02c47afeef378761afb08839efbd8c0d"
+    },
+    {
+      "name": "Identity media public read",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "1d0e4fbd3d3b4d075eb7dadb667663ab7ed9391360fc59e6e61e6a5232d4b51d"
+    },
+    {
+      "name": "Users can delete active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "df8d6a27c1e2d63fd8d1a980b7f0081f157b72e48bd816c6696573ca88dc0aca"
+    },
+    {
+      "name": "Users can delete draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071"
+    },
+    {
+      "name": "Users can delete their own listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "0aa151b761cbc17a4e3f30010f93a4580e9cd6063441bf584ee247abca7489b0"
+    },
+    {
+      "name": "Users can list active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "df8d6a27c1e2d63fd8d1a980b7f0081f157b72e48bd816c6696573ca88dc0aca"
+    },
+    {
+      "name": "Users can list draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "r",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071"
+    },
+    {
+      "name": "Users can update their own listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "0aa151b761cbc17a4e3f30010f93a4580e9cd6063441bf584ee247abca7489b0"
+    },
+    {
+      "name": "Users can upload active product showcase images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "ba6dd0750cf793da4abfdc3e105b4e66177c568b27203535528b32bca0796a04",
+      "using_sha256": null
+    },
+    {
+      "name": "Users can upload draft service images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "7102f171fee95da5b8c4f58729074f0ac14b63720e1483df58fbcc0da42f3071",
+      "using_sha256": null
+    },
+    {
+      "name": "Users can upload listing images",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "578ca6473f3520ea5b63c201ff322e0c02c47afeef378761afb08839efbd8c0d",
+      "using_sha256": null
+    },
+    {
+      "name": "Users delete own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111"
+    },
+    {
+      "name": "Users update own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": null,
+      "using_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111"
+    },
+    {
+      "name": "Users upload own identity media",
+      "roles": [
+        "PUBLIC"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "8f2040473c415a15405575bf987ab561eb08ad6cb94f0ac11dca96592ffd3111",
+      "using_sha256": null
+    },
+    {
+      "name": "legacy_media_delete_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "d",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": null,
+      "using_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd"
+    },
+    {
+      "name": "legacy_media_insert_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "using_sha256": null
+    },
+    {
+      "name": "legacy_media_update_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd",
+      "using_sha256": "0e010df9455e216ece6b0c916a7dad3a2dec6349a9284c9b65c9bd03ddc5d9cd"
+    },
+    {
+      "name": "legacy_messages_retired_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "0411a31c923b99e6cf6e0cfa0b91bbe54e6fa327eab41a3361789302a4dfdc7b",
+      "using_sha256": "0411a31c923b99e6cf6e0cfa0b91bbe54e6fa327eab41a3361789302a4dfdc7b"
+    },
+    {
+      "name": "listing_hosted_multipart_operation_fence",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2",
+      "using_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2"
+    },
+    {
+      "name": "listing_hosted_multipart_source_part",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": true,
+      "check_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0",
+      "using_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0"
+    },
+    {
+      "name": "message_attachments_v2_server_only",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "2c0061a79ed418e8d1169d87e2797b2c7170ba158f17a5f5c7b8e69d4e6326d5",
+      "using_sha256": "2c0061a79ed418e8d1169d87e2797b2c7170ba158f17a5f5c7b8e69d4e6326d5"
+    },
+    {
+      "name": "message_legacy_account_insert_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "a",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817",
+      "using_sha256": null
+    },
+    {
+      "name": "message_legacy_account_update_v1",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "w",
+      "relation": "storage.objects",
+      "permissive": false,
+      "check_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817",
+      "using_sha256": "814ccd86f23e3b62981ea656e0b38527330c82395f02885dcd4ad71b8bac5817"
+    }
+  ]
+}

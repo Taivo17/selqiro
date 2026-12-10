@@ -1,0 +1,195 @@
+{
+  "format": "selqiro-legacy-storage-policy-sql-proof-v1",
+  "passed": true,
+  "cases": [
+    {
+      "label": "real preflight recognizes exact production policy shape",
+      "passed": true
+    },
+    {
+      "label": "verify does not call an uninstalled repair complete",
+      "passed": true,
+      "error": "legacy_storage_policy_not_installed"
+    },
+    {
+      "label": "bad authority cannot change policy",
+      "passed": true,
+      "error": "legacy_storage_policy_original_fingerprint_changed"
+    },
+    {
+      "label": "bad original target cannot change policy",
+      "passed": true,
+      "error": "legacy_storage_policy_original_fingerprint_changed"
+    },
+    {
+      "label": "first DROP failure rolls back both policies",
+      "passed": true,
+      "error": "fixture_fail_after_first_drop"
+    },
+    {
+      "label": "late failure rolls back both completed DROPs",
+      "passed": true,
+      "error": "fixture_fail_after_both_drops"
+    },
+    {
+      "label": "column-only legacy exposure refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_retired_table_exposure"
+    },
+    {
+      "label": "target role drift refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_target_drift_or_partial"
+    },
+    {
+      "label": "target expression drift refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_target_drift_or_partial"
+    },
+    {
+      "label": "legacy Storage fence drift refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_surviving_policy_drift"
+    },
+    {
+      "label": "legacy table fence drift refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_retired_table_fence_drift"
+    },
+    {
+      "label": "mixed target state is not silently repaired",
+      "passed": true,
+      "error": "legacy_storage_policy_target_drift_or_partial"
+    },
+    {
+      "label": "SOURCE helper definition drift binds preflight to apply",
+      "passed": true,
+      "error": "legacy_storage_policy_original_fingerprint_changed"
+    },
+    {
+      "label": "wrong project refuses before DROP",
+      "passed": true,
+      "error": "legacy_storage_policy_project_binding"
+    },
+    {
+      "label": "real apply drops exactly two policies and preserves rows and all surviving policies",
+      "passed": true
+    },
+    {
+      "label": "independent read-only verify confirms installed state and original authority",
+      "passed": true
+    },
+    {
+      "label": "complete installed state is idempotent with matching authority and target",
+      "passed": true
+    },
+    {
+      "label": "both targets absent with surviving fence drift is not accepted",
+      "passed": true,
+      "error": "legacy_storage_policy_surviving_policy_drift"
+    }
+  ],
+  "receipts": {
+    "before": {
+      "stage": "preflight",
+      "state": "before",
+      "format": "selqiro-legacy-storage-policy-20261210-v1",
+      "read_only": true,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "target_fingerprint": "4c67dcba7cbad6d1bd7b2090ad358e0574a8e2df4d45ee012ea9e323a368cd24",
+      "changed_policy_count": 0,
+      "account_rows_exported": false,
+      "authority_fingerprint": "2be3fc6e4716ad3f363a019c3992a63b05be14f0ef4ea325149cf19cc3ce368c"
+    },
+    "apply": {
+      "stage": "apply",
+      "state": "after",
+      "format": "selqiro-legacy-storage-policy-20261210-v1",
+      "read_only": false,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_policy_count": 2,
+      "account_rows_exported": false,
+      "authority_fingerprint": "2be3fc6e4716ad3f363a019c3992a63b05be14f0ef4ea325149cf19cc3ce368c"
+    },
+    "verify": {
+      "stage": "verify",
+      "state": "after",
+      "format": "selqiro-legacy-storage-policy-20261210-v1",
+      "read_only": true,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_policy_count": 0,
+      "account_rows_exported": false,
+      "authority_fingerprint": "2be3fc6e4716ad3f363a019c3992a63b05be14f0ef4ea325149cf19cc3ce368c"
+    },
+    "already_after": {
+      "stage": "preflight",
+      "state": "after",
+      "format": "selqiro-legacy-storage-policy-20261210-v1",
+      "read_only": true,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_policy_count": 0,
+      "account_rows_exported": false,
+      "authority_fingerprint": "2be3fc6e4716ad3f363a019c3992a63b05be14f0ef4ea325149cf19cc3ce368c"
+    },
+    "idempotent_apply": {
+      "stage": "apply",
+      "state": "after",
+      "format": "selqiro-legacy-storage-policy-20261210-v1",
+      "read_only": false,
+      "run_nonce": "0123456789abcdef0123456789abcdef",
+      "recognized": true,
+      "apply_committed": false,
+      "base_fingerprint": "11d941fcb2ca56a3b0427df7c597b921a6a23e1d24b778fde4722f9f91f56967",
+      "context_verified": true,
+      "account_rows_read": false,
+      "authority_verified": true,
+      "target_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_policy_count": 0,
+      "account_rows_exported": false,
+      "authority_fingerprint": "2be3fc6e4716ad3f363a019c3992a63b05be14f0ef4ea325149cf19cc3ce368c"
+    }
+  },
+  "inputs": {
+    "templates": {
+      "preflight": "4d1920c2ee9a11e2491cbd1c56aea28f0e61fe2f5006c9f55703fb2b0da793de",
+      "apply": "ccbbdd1eec910d5d975434bdc2a46fc7293416852a55d7420c87dd669bb98c79",
+      "verify": "3a0beb3fc9201da2e729bfaac1bc0797c1257d73e4e2129437d3ed70a8622e66"
+    },
+    "expected_contract": "a1eee6e43b756c0866f51a7220764b8b4803ecb92daf56a83c535866ba9f3d6c",
+    "script": "7576a23bb23f4b5de2fc0670f9a7380ae638a4fe5a0cc17432876f56da6600d2"
+  },
+  "boundaries": [
+    "Local PGlite PostgreSQL engine; no network, production changes, or uploads.",
+    "All 26 Storage policy expressions/commands/roles are exact recorded production definitions.",
+    "Tables and policy helper implementations are synthetic; authorization regression proof is supplied separately.",
+    "Receipt is catalog evidence; independent verify is required after apply."
+  ],
+  "postgres": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
+}

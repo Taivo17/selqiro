@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "started_at": "2026-12-10T10:38:12.861117+00:00",
+  "finished_at": "2026-12-10T10:38:36.053992+00:00",
+  "exit_code": 0,
+  "boundary": "Local production build with a synthetic Supabase URL/key. No deployment or production service call is claimed."
+}

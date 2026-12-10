@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "inputs": {
+    "sql_contract.py": "afaf7e860b6e8fc0f4e1fda996291aac4871f92ef59882bbd3fabd98b4b96092",
+    "tests/sql-proof.json": "b639bc37408f43abc07729cf8f710434074735f448da0f4d69588a5f01025423",
+    "tests/test_contract.py": "e3b1cf3ec76da7ef82acebb1e2d33417a19c79a64b8f13dc8028ded528982322"
+  }
+}
