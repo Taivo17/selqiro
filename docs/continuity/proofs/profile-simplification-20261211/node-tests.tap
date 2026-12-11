@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: empty canonical result stops before media, offers, raw tables or private account reads
+ok 1 - empty canonical result stops before media, offers, raw tables or private account reads
+  ---
+  duration_ms: 575.429783
+  type: 'test'
+  ...
+# Subtest: a missing slug performs no request
+ok 2 - a missing slug performs no request
+  ---
+  duration_ms: 202.295755
+  type: 'test'
+  ...
+# Subtest: readable private and business profiles preserve media fit and address privacy
+ok 3 - readable private and business profiles preserve media fit and address privacy
+  ---
+  duration_ms: 355.599123
+  type: 'test'
+  ...
+# Subtest: canonical transport error remains an error and does not request alternative profile data
+ok 4 - canonical transport error remains an error and does not request alternative profile data
+  ---
+  duration_ms: 172.751308
+  type: 'test'
+  ...
+# Subtest: successful media null hides the earlier card when the delegated profile is unavailable
+ok 5 - successful media null hides the earlier card when the delegated profile is unavailable
+  ---
+  duration_ms: 202.422318
+  type: 'test'
+  ...
+# Subtest: media transport error preserves readable card but omits unavailable managed-cover positioning
+ok 6 - media transport error preserves readable card but omits unavailable managed-cover positioning
+  ---
+  duration_ms: 354.223948
+  type: 'test'
+  ...
+# Subtest: real media parser rejects another identity and never copies its decorative values
+ok 7 - real media parser rejects another identity and never copies its decorative values
+  ---
+  duration_ms: 135.99654
+  type: 'test'
+  ...
+# Subtest: existing public page distinguishes empty, load and error states without rendering offers
+ok 8 - existing public page distinguishes empty, load and error states without rendering offers
+  ---
+  duration_ms: 981.889951
+  type: 'test'
+  ...
+# Subtest: private and business public profiles include their actual job cards and correct public job link
+ok 9 - private and business public profiles include their actual job cards and correct public job link
+  ---
+  duration_ms: 1720.611449
+  type: 'test'
+  ...
+# Subtest: private task sharing resolves through the existing anonymous public job contract without private fields
+ok 10 - private task sharing resolves through the existing anonymous public job contract without private fields
+  ---
+  duration_ms: 136.060126
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3483.206547

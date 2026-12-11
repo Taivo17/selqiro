@@ -1,0 +1,11 @@
+{
+  "format": "selqiro-profile-simplification-focused-lint-v1",
+  "command": [
+    "node_modules/.bin/eslint",
+    "src/features/public-profile/components/PublicProfilePage.tsx"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "source_sha256": "e3b80e2992a2646fa79f2010a2a6407d17a038d1693d0ebf00a7406f557f7eaa"
+}
