@@ -1,0 +1,47 @@
+{
+  "format": "selqiro-profile-introduction-accepted-20261210-v1",
+  "recorded_on": "2026-12-10 Europe/Tallinn",
+  "repository_recorded_on": "2026-12-11 Europe/Tallinn",
+  "status": "INSTALLED_AND_PUBLIC_INTRODUCTION_VISIBILITY_ACCEPTED",
+  "commit": "9d893f0807180a5d6a13c66103f1d808268601d1",
+  "tree": "c38c4de7ed2400df7e93ad14b672e0ee5991fb29",
+  "parent": "972c021c26c332b3d08ba605c35f44ec1d139197",
+  "report": {
+    "filename": "selqiro-profiili-tutvustus-20261210-raport-20261210-190443Z-29a4f50aa982.json",
+    "sha256": "eb1c07766a97c510083676a9f1fc9bc60b24f3b4ed9e3aa62b15518078409aff",
+    "audit": "docs/continuity/proofs/profile-introduction-installation-audit-20261210.json",
+    "audit_sha256": "f79fc410f9af0e24f3458c7820016879cbfed6baabebbdb543f6045f158163bc"
+  },
+  "installation": {
+    "package_exactly_matches_sealed_release": true,
+    "package_zip_sha256": "bfc8df4a9d679d127c5d6c1fe67b4533f8065818188aba744ca375b07213b038",
+    "package_manifest_sha256": "10c3e4edd282a5cefbcc3a04282f0300c13f1704cc75bc6ac3a0100f0a5120cf",
+    "complete_source_files": 3614,
+    "tests_passed": 92,
+    "handoff_passed": true,
+    "build_routes": 68,
+    "checks_before_commit_push": true,
+    "commit_push_readback_matches": true,
+    "fresh_origin_main_read_matches": true,
+    "database_storage_keychain_api_operation_counts": 0
+  },
+  "production_evidence": {
+    "kind": "User-supplied Vercel dashboard screenshot",
+    "observation": "Present saved profile introductions without sample updates; main 9d893f0, Ready 37s / Production.",
+    "boundary": "Visual deployment-state evidence; not an independent Vercel deployment-ID/API verification."
+  },
+  "user_confirmation": "Tutvustus on nähtav",
+  "accepted_scope": [
+    "The reviewed introduction release is installed on main, matching the commit shown Ready / Production in the supplied screenshot.",
+    "The user confirms the saved introduction is visible and supplies the public-profile screenshot.",
+    "Previous country-search, draft-photo and publication-order acceptances remain in their stated scopes."
+  ],
+  "not_claimed": [
+    "The visibility confirmation is not a new mobile, empty-text, multiline-save or business-profile acceptance.",
+    "Image announcements, following and real News are not activated by this release.",
+    "The private raw installation report is not copied into this repository."
+  ],
+  "prior_verification": "docs/continuity/proofs/profile-introduction-20261210/verification.json records the earlier local 92 Node tests, 11 controlled component-browser cases and build. It remains immutable historical proof.",
+  "completed_action": "The introduction updater is complete; do not rerun or reset it. Prepared/pending documents describe the historical preparation, not current installation instructions.",
+  "next_product_stage": "Apply the separately requested 11 December profile simplification, then following, image announcements and real News according to PRODUCT_WORK_QUEUE.md."
+}

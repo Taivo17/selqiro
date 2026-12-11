@@ -1,45 +1,48 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 10.12.2026 Europe/Tallinn — profiili püsiv tutvustus kohalikult kontrollitud
+Seisukirje: 11.12.2026 Europe/Tallinn — profiili lihtsustamine kohalikult kontrollitud
 
 ## Praegune checkpoint
 
-Profiili valikuline püsiv tutvustus on esimese sidusa rakendussammuna valmis ja kohalikult kontrollitud. Senine bio kuvatakse ühe jaotisena; tühja teksti korral jaotist ei ole. Näidisteated ja toiminguta päisenupud on eemaldatud. Paigaldatud Production on endiselt vastu võetud main 972c021; uue paketi Maci jooks ja kasutajakinnitus on ootel.
+Tutvustuse väljalase 9d893f0 on paigaldatud ja nähtavus kasutaja kinnitatud. Kasutaja otsustas 11.12 jätta tutvustuse tekstipõhiseks, teha värske info piltidega teadetena ning loobuda eraldi tootenäidiste plokist. Avaliku profiili kuvamuudatus on kohalikult kontrollitud: tootenäidiste osa on eemaldatud ja tutvustusele järgnevad tegelikud pakkumised. Uue paketi Maci paigaldus ja Production-kinnitus on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Jätkamisluba:** Kasutaja teeme järgmise ja varasem avaldamisluba kehtivad. Jälgimine, piltidega teated ja päris Uudised ei ole selle paketi osa; nende audit ja järgmine leping on kirjas.
-- **Muudatus:** Kolm profiili kuvafaili; olemasoleva bio salvestus, 2000 märgi piir, tühjendamine, identiteedi/revisjoni ning asukoha leping säilivad. Kahe olemasoleva testi fixture/label viidi praeguse kujuga kooskõlla; sõltuvusi ega skeemi ei muudeta.
-- **Paigaldatud alus:** main 972c021c26c332b3d08ba605c35f44ec1d139197, tree a599ea20f4de39227800d5f6bac081947e5e3cc3, 3599 faili; riigivaate taastumine on kasutaja kinnitatud.
-- **Tõendi piir:** 92 olemasolevat Node-testi, 11 tegelike komponentide piiratud sünteetilist UI-juhtumit ja värske ehitus; päris konto ega Productioni tutvustuse salvestamist pole selles keskkonnas tehtud.
-- **Tööharu:** work/profiili-tutvustus-20261210; sisaldab ka eelmise asukohaparanduse vastuvõtudokumente. Paigalduspaki alus on tegelik main 972c021, mitte hilisem dokumentatsiooniharu.
+- **Kasutaja otsus:** 11.12.2026: „jätame tutvustuse tekstipõhise, värske info teeme piltidega ja loobume tootenäidiste plokist”. See on praeguse kuvamuudatuse konkreetne lähteülesanne; järgmiste funktsioonide valmimist sellest ei järeldata.
+- **Muudatus:** PublicProfilePage.tsx eemaldab tootenäidiste impordi, avamisoleku, handler’i ja kuvamise. Tutvustuse tekst, tegelikud teenused/kuulutused/tööpakkumised ning profiili asukohateave kasutavad seniseid komponente. Andmebaasi, Storage’i, salvestatud tootenäidiseid ega API-lepinguid ei muudeta.
+- **Paigaldatud alus:** main 9d893f0807180a5d6a13c66103f1d808268601d1, tree c38c4de7ed2400df7e93ad14b672e0ee5991fb29, 3614 faili; tutvustuse nähtavus on vastu võetud oma tõendiulatuses.
+- **Tõendi piir:** 10 olemasolevat Node-testi, 11 tegelike komponentide piiratud sünteetilist UI-juhtumit, ühe muudetud komponendi lint ja värske ehitus läbisid. UI kasutab kontrollitud lugemis-hook’e ning olemasolevat redaktori sünteetilist salvestuskatset; päris kontot, Next-serverit ega Productioni toiminguid ei kasutatud.
+- **Tööharu:** work/profiili-lihtsustamine-20261211; uus pakett lähtub täpsest paigaldatud main 9d893f0-st.
 
 ## Tegelik kohalik katse
 
-- 92/92 testi läbisid viies olemasolevas profiili, asukoha, ettevõtte aadressipunkti ja avaliku lugemise/map komplektis. Vana render-fixture puudus kordus ka alusel 972c021 ning parandati ainult fixture andmetes.
-- 11/11 piiratud UI-juhtumit: üks tutvustus, tühi/null/whitespace, EN/ET, tekstina HTML, reavahed, 2000 märki ja 320/390/1280 px. Olemasoleva sünteetilise salvestuse järel säilisid tutvustus ja asukoht.
-- Next.js 16.4.6 värske build läbis, 68 teed, build BsfvPOS_jScWbSi_OvNK0; kasutati sünteetilisi build-sätteid. Tõend: proofs/profile-introduction-20261210/verification.json.
-- Lint ei lisanud leide: redaktori muutmata ridadel 22–23 on samad üheksa react-hooks/refs teadet nagu paigaldatud alusel. Täielikku puhast lint-tulemust ei väideta.
+- 10/10 olemasolevat Node-testi läbisid: tests/account-public-profile-v1/profile-read.test.cjs ja tests/personal-job-integrations.test.cjs. Ebaõnnestumisi ega vahelejätmisi ei olnud.
+- Muudetud PublicProfilePage.tsx sihitud ESLint-kontroll läbis. Next.js 16.4.6 värske build läbis, 68 teed, build EEJThvLsN3jI5n2LKlO3R; kasutati sünteetilisi build-sätteid.
+- 11/11 piiratud UI-juhtumit Chromium 138.0.7204.0-s, laiustel 320/390/1280 px. Välispäringuid 0, JavaScripti vigu 0, sisendite muutusi kontrolli ajal 0. Tegelikud komponendid renderdati React SSR-i ja selle build’i CSS-iga, sünteetiliste andmete/lugemis-hook’idega.
+- Töölaua ja 390 px kuvatõmmiste visuaalne ülevaatus kinnitas tutvustuse ning pakkumiste järjestuse, tootenäidiste puudumise ja horisontaalse ülevoolu puudumise. Olemasolev redaktori sünteetiline salvestuskatse läbis; päris kasutaja salvestust sellest ei järeldata.
+- Täpsed käsud, failiräsid, brauserikatse piir ja sõltumatu ülevaatus: proofs/profile-simplification-20261211/verification.json, SHA-256 e0ed89f295678438e69b0c37096075ea88eef23ebb3a8d786b201f5ff8448472.
 
 ## Production / kasutajaliides
 
-- Paigaldatud ja vastu võetud: 972c021 asukohavälja tühjendamine ning 00bdfb9 kohe kuulutustesse avanemine; varasemad fotode, mustandite, järjestuse ja telefoni asukoha vastuvõtud säilivad.
-- Uue tutvustuse Maci --publish jooks, sellele vastav Ready / Production ning kasutaja päris profiilikatse on ootel. Kohalikku või Preview kontrolli ei nimetata Productioni kinnituseks.
+- Paigaldatud ja vastu võetud: 9d893f0 tutvustuse nähtavus; 972c021 asukohavälja tühjendamine; 00bdfb9 kohe kuulutustesse avanemine. Fotode, mustandite, järjestuse ja telefoni asukoha varasemad vastuvõtud säilivad.
+- 9d893f0 paigaldusraport, täpne GitHubi main-puu ja kasutaja Ready 37s / Production kuvatõmmis kattuvad. Kasutaja kinnitas: „Tutvustus on nähtav”. See ei lisa tühjendamise, mobiili ega ettevõtte profiili uut kasutuskatset.
+- Tootenäidiste ploki eemaldamise uus Maci jooks, sellele vastav Ready / Production ning kasutajakinnitus on ootel.
 
 ## Üks järgmine töö
 
-Paigalda selqiro-profiili-tutvustus-20261210.zip olemasoleva Maci --publish töövooga; võta vastu sama jooksu raport, täpse commit’i Ready / Production ja üks tutvustuse muutmise/avaliku kuva katse. Seejärel jätka jälgimise serverilepinguga: enne uusi kirjutusi loe auditidokumendi piiratud värske kataloog. Tööjärjekord: tutvustus → jälgimine → piltidega teated ja päris Uudised.
+Koosta kontrollitud profiili lihtsustamise väljalase selqiro-profiili-lihtsustamine-20261211.zip täpsele main 9d893f0 alusele ning paigalda tavapärase Maci --publish töövooga. Võta vastu sama jooksu raport ja vastava commit’i Ready / Production ning kasutaja kinnitus ploki kadumise kohta. Järgmised funktsioonid on jälgimine → piltidega teated → päris Uudised; jälgimise kirjutuslepingu eel vajatakse auditidokumendi kitsast värsket kataloogilugemist.
 
 **Peatumisel:** Säilita eelmine paigaldus, väljastatud paketid ja päevikud. Uue paketi ootamatu alus, osaline jooks või ebakindel tulemus peatab selle sama raportiga; ära lähtesta päevikuid ega korda oletuslikku kirjutust. Jälgimist ei ehitata vana pimedalt ümberlülitava RPC ega kogu jälgimisnimekirja brauserisse laadimise peale.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/profile-introduction-prepared-20261210.json ja proofs/profile-introduction-20261210/verification.json — uus piiratud väljalase ja tõendid.
-- docs/continuity/HOSTED_PORTAL.md — pakett, käsk ja päris kasutajakatse.
-- docs/architecture/profile-introduction-following-audit-20261210.md — olemasolev tutvustuse leping, jälgimise kitsas kataloog ja järgmine teostus.
+- docs/architecture/profile-content-decision-20261211.md — kinnitatud tekstipõhine tutvustus, piltidega teated ja tootenäidiste avaliku ploki lõpetamine.
+- docs/continuity/proofs/profile-simplification-20261211/verification.json — käesoleva muudatuse täpsed kohalikud kontrollid ja nende piirid.
+- docs/continuity/HOSTED_PORTAL.md — käimasoleva paketi alus, käsk ja piiratud kasutajakatse.
+- docs/continuity/profile-introduction-accepted-20261210.json ja proofs/profile-introduction-installation-audit-20261210.json — eelmise tutvustuse paigalduse vastuvõtt.
+- docs/architecture/profile-introduction-following-audit-20261210.md — järgmise jälgimislepingu kitsas kataloog ja olemasolevad piirid.
 - docs/continuity/PRODUCT_WORK_QUEUE.md — kokkulepitud tootejärjekord.
-- docs/continuity/clear-location-accepted-20261210.json ning proofs/clear-location-installation-audit-20261210.json — paigaldatud alus ja varasem vastuvõtt.
 
 ## Säilivad piirid
 
@@ -65,17 +68,17 @@ Paigalda selqiro-profiili-tutvustus-20261210.zip olemasoleva Maci --publish tö�
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
-- Kasutaja toetab valikulist püsivat tutvustust ja piltidega teateid, uusim ees ning vanemad piiratud lehekülgedena. Töökindluse/asukoha vastuvõtu järel algas tutvustuse etapp. Jälgimine, piltidega teated, päris Uudised, esiletõstmine, reklaamid, konto sulgemine ja maksed on edasine töö.
+- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Selle kuvamuudatusega olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine, teated ja päris Uudised on edasine töö.
 - Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Kohe kuulutustesse avanemine on 00bdfb9 ning asukohavälja tühjendamisel riigivaate taastumine on 972c021 alusel oma tõendiulatuses vastu võetud. Järgmine tooteetapp on tutvustus, jälgimine, piltidega teated ja päris Uudised; järgnevad esiletõstmine, reklaamid ning avamiseelne lõpetamine. Salvestatud otsing jääb hilisemaks tööks.
+- Kohe kuulutustesse avanemine on 00bdfb9, asukohavälja tühjendamisel riigivaate taastumine on 972c021 ning tutvustuse nähtavus on 9d893f0 alusel oma tõendiulatuses vastu võetud. Praegune väike muudatus eemaldab tootenäidiste ploki. Järgnevad jälgimine, piltidega teated ja päris Uudised, esiletõstmine, reklaamid ning avamiseelne lõpetamine.
 
 ## Keskkond
 
-- Kasutaja Mac /Users/taivo/selqiro, kinnitatud main 972c021c26c332b3d08ba605c35f44ec1d139197. Uus pakett kontrollib täielikku allikapuud ja olemasolevaid sõltuvusi.
+- Kasutaja Mac /Users/taivo/selqiro, kinnitatud main 9d893f0807180a5d6a13c66103f1d808268601d1. Uus pakett kontrollib täielikku allikapuud ja olemasolevaid sõltuvusi.
 - Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.
-- Uus samm muudab ainult kuvakoodi, olemasolevate testide sobivust ja tööjärge; andmebaasi, Storage’i, autentimist ega sõltuvusi ei paigalda.
+- Käesolev muudatus puudutab profiili koostavat kuvakoodi ja tööjärge. Teenuse konfiguratsiooni, SQL-i, salvestatud kirjeid ega pilte ei muudeta.
 
 ## Ajalugu (mitte praegused käsud)
 

@@ -1,0 +1,97 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> selqiro@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 57ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.9s
+  Running TypeScript ...
+  Finished TypeScript in 11.5s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/33) ...
+  Generating static pages using 8 workers (8/33) 
+  Generating static pages using 8 workers (16/33) 
+  Generating static pages using 8 workers (24/33) 
+✓ Generating static pages using 8 workers (33/33) in 602ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/ai-corrections
+├ ○ /admin/identities
+├ ƒ /admin/identities/[identityId]
+├ ○ /admin/reports
+├ ƒ /api/ai/analyze-listing
+├ ƒ /api/ai/enrich-listing
+├ ƒ /api/discovery/locations
+├ ƒ /api/location/geocode
+├ ƒ /api/location/search
+├ ƒ /api/product-showcases/delete
+├ ƒ /api/v2/horse-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/horse-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/horse-publication/[action]
+├ ƒ /api/v2/job-location/save
+├ ƒ /api/v2/listing-contact/[action]
+├ ƒ /api/v2/listing-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/listing-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/message-images/[action]
+├ ƒ /api/v2/messaging/[action]
+├ ƒ /api/v2/offer-location/[action]
+├ ƒ /api/v2/profile-location/[action]
+├ ƒ /api/v2/profile-media/[action]
+├ ƒ /api/v2/publication/[action]
+├ ƒ /api/v2/service-images/delete
+├ ƒ /api/v2/service-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/service-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/service-publication/[action]
+├ ○ /auth
+├ ○ /feed
+├ ƒ /listing/[id]
+├ ○ /messages
+├ ƒ /messages/[conversationId]
+├ ○ /my-page
+├ ○ /profile
+├ ○ /sell
+├ ƒ /store/[slug]
+├ ƒ /v2
+├ ○ /v2/admin
+├ ○ /v2/energy
+├ ƒ /v2/horse-offer/[id]
+├ ƒ /v2/job/[id]
+├ ○ /v2/jobs
+├ ƒ /v2/listing/[id]
+├ ○ /v2/messages
+├ ƒ /v2/messages/[conversationId]
+├ ○ /v2/my-area
+├ ○ /v2/my-area/account
+├ ƒ /v2/my-area/horse-offers/[id]
+├ ƒ /v2/my-area/horse-offers/[id]/edit
+├ ○ /v2/my-area/jobs
+├ ƒ /v2/my-area/jobs/[id]/edit
+├ ○ /v2/my-area/jobs/new
+├ ƒ /v2/my-area/listings/[id]/edit
+├ ƒ /v2/my-area/listings/[id]/store-categories
+├ ○ /v2/my-area/profile
+├ ƒ /v2/my-area/services/[id]/edit
+├ ○ /v2/products
+├ ƒ /v2/profile/[slug]
+├ ○ /v2/sell
+├ ƒ /v2/service/[id]
+├ ○ /v2/services
+├ ○ /v2/services/new
+└ ƒ /v2/showcase/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,77 @@
+{
+  "format": "selqiro-profile-simplification-verification-v1",
+  "status": "LOCAL_CHANGE_VERIFIED_AWAITING_MAC_RELEASE",
+  "recorded_at": "2026-12-11T11:14:41.247465+00:00",
+  "base_commit": "9d893f0807180a5d6a13c66103f1d808268601d1",
+  "base_tree": "c38c4de7ed2400df7e93ad14b672e0ee5991fb29",
+  "runtime_change": {
+    "path": "src/features/public-profile/components/PublicProfilePage.tsx",
+    "sha256": "e3b80e2992a2646fa79f2010a2a6407d17a038d1693d0ebf00a7406f557f7eaa",
+    "scope": "Remove the separate product-showcase section and its otherwise unused import, expansion-state variant and callback."
+  },
+  "node_tests": {
+    "status": "PASS",
+    "exit_code": 0,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/account-public-profile-v1/profile-read.test.cjs",
+      "tests/personal-job-integrations.test.cjs"
+    ],
+    "log": "node-tests.tap",
+    "sha256": "738ffd80e6809ded8d82afc76289f5a684e5d28e032daa10585f1d88d93d6b2c"
+  },
+  "build": {
+    "status": "PASS",
+    "exit_code": 0,
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "next_version": "16.4.6",
+    "build_id": "EEJThvLsN3jI5n2LKlO3R",
+    "app_path_count": 68,
+    "log": "build.log",
+    "sha256": "a046c41cf101ff038b41ad1916d2cf0341499f8baf4337d54d7a2aae63db6026",
+    "environment": "Synthetic build-only Supabase URL/key and the existing V2 local integration mode; no live service credentials."
+  },
+  "lint": {
+    "status": "PASS",
+    "exit_code": 0,
+    "proof": "lint.json",
+    "sha256": "39d7b482eff65e3099010972464fb41685c7388e12c7f1ce7de150b4c4d91020"
+  },
+  "browser": {
+    "status": "PASS",
+    "exit_code": 0,
+    "cases": 11,
+    "browser_version": "138.0.7204.0",
+    "viewports": [
+      320,
+      390,
+      1280
+    ],
+    "external_requests": 0,
+    "javascript_errors": 0,
+    "input_drift": [],
+    "log": "ui-report.json",
+    "sha256": "14929a659632e9aaa874ed832e6bc4135da002a569e817a178295514427ef5bb",
+    "harness": "check.mjs",
+    "harness_sha256": "2d7ee25ca2ae367eadebe6643d22752b55c4f564f630c75b9299741112312478",
+    "boundary": "PublicProfilePage and its actual child section components are rendered with React SSR and shown in Chromium with the candidate production CSS. Profile data is synthetic; child read hooks supply controlled loading states. Provider controls are anonymous, map coordinates absent. Editor uses the existing profile-location-v1 synthetic actor/RPC/HTTP fixture with actual editor, hook, session and client. No Next server, live backend, account, DB, storage or production write is exercised.",
+    "visual_review": "Root inspected the desktop and 390px mobile public-profile screenshots. Introduction precedes real offer sections; no showcase section or horizontal overflow. Screenshot bytes are transient UI evidence.",
+    "initial_environment_issue": "The first invocation could not launch the system Chromium wrapper because its referenced binary was absent; zero cases ran. The same check then passed using an isolated Chromium helper without application dependency changes."
+  },
+  "independent_review": {
+    "status": "PASS",
+    "proof": "source-review.json",
+    "sha256": "cbf6c12cdfc81855bc07a929400e37c7a04ee6d3a67e21512bcc1d21c1a981b2"
+  },
+  "production": "No new Mac updater run, Production deployment or live-user acceptance is claimed by this local evidence."
+}

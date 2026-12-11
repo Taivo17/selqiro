@@ -14,7 +14,6 @@ import {
 } from "react";
 import { usePublicProfile } from "../model/usePublicProfile";
 import PublicProfileListingsSection from "./PublicProfileListingsSection";
-import PublicProfileProductShowcasesSection from "./PublicProfileProductShowcasesSection";
 import PublicProfileServicesSection from "./PublicProfileServicesSection";
 import ProviderControlsBoundary from "../../viewer-provider-controls/components/ProviderControlsBoundary";
 import PublicProfileProviderMenu from "./PublicProfileProviderMenu";
@@ -23,7 +22,6 @@ import { profileEditorMessages } from "../../profile-editor/i18n/messages";
 import PublicProfileLocationCard from "./PublicProfileLocationCard";
 
 type ExpandedPublicProfileSection =
-  | "showcases"
   | "services"
   | "listings"
   | "jobs"
@@ -94,19 +92,6 @@ function PublicProfileContent({slug}: {slug: string}) {
     expandedProfileState.slug === slug
       ? expandedProfileState.section
       : null;
-
-  const handleShowcasesExpandedChange =
-    useCallback(
-      (nextExpanded: boolean) => {
-        setExpandedProfileState(previous => !nextExpanded && (previous.slug !== slug || previous.section !== "showcases") ? previous : ({
-          slug,
-          section: nextExpanded
-            ? "showcases"
-            : null,
-        }));
-      },
-      [slug]
-    );
 
   const handleServicesExpandedChange =
     useCallback(
@@ -192,18 +177,6 @@ function PublicProfileContent({slug}: {slug: string}) {
             <h2 id="profile-introduction-title" className="text-2xl font-black">{profileText("bio")}</h2>
             <p className="mt-4 whitespace-pre-line text-base leading-7 text-neutral-700 [overflow-wrap:anywhere]">{introduction}</p>
           </section> : null}
-          <PublicProfileProductShowcasesSection
-            key={`showcases-${profile.slug}`}
-            profile={profile}
-            expanded={
-              expandedSection ===
-              "showcases"
-            }
-            onExpandedChange={
-              handleShowcasesExpandedChange
-            }
-          />
-
           <PublicProfileServicesSection
             key={`services-${profile.slug}`}
             profile={profile}
