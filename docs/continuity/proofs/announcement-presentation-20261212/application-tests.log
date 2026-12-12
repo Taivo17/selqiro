@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: one public announcement card renders real text, publication time and thumbnail gallery with authorized image variants
+ok 1 - one public announcement card renders real text, publication time and thumbnail gallery with authorized image variants
+  ---
+  duration_ms: 282.92152
+  type: 'test'
+  ...
+# Subtest: a text-only public announcement does not render an empty photo placeholder
+ok 2 - a text-only public announcement does not render an empty photo placeholder
+  ---
+  duration_ms: 95.057707
+  type: 'test'
+  ...
+# Subtest: background demand keeps three active reads while all ten eventually complete
+ok 3 - background demand keeps three active reads while all ten eventually complete
+  ---
+  duration_ms: 248.138768
+  type: 'test'
+  ...
+# Subtest: bounded backlog rejects overflow and queued/active cancellation is idempotent
+ok 4 - bounded backlog rejects overflow and queued/active cancellation is idempotent
+  ---
+  duration_ms: 84.291453
+  type: 'test'
+  ...
+# Subtest: synchronous completion drains a bounded queue without reentrant over-allocation
+ok 5 - synchronous completion drains a bounded queue without reentrant over-allocation
+  ---
+  duration_ms: 64.735667
+  type: 'test'
+  ...
+# Subtest: offscreen cards and horizontally clipped thumbnails have no source until observed
+ok 6 - offscreen cards and horizontally clipped thumbnails have no source until observed
+  ---
+  duration_ms: 70.822901
+  type: 'test'
+  ...
+# Subtest: real image hooks share the three-slot lane and display all ten images
+ok 7 - real image hooks share the three-slot lane and display all ten images
+  ---
+  duration_ms: 34.889161
+  type: 'test'
+  ...
+# Subtest: selected main and viewer reads start immediately despite a full background lane
+ok 8 - selected main and viewer reads start immediately despite a full background lane
+  ---
+  duration_ms: 25.362992
+  type: 'test'
+  ...
+# Subtest: a failed background image detaches before the next queued source starts
+ok 9 - a failed background image detaches before the next queued source starts
+  ---
+  duration_ms: 37.53619
+  type: 'test'
+  ...
+# Subtest: unmounting an active background image cancels its source before releasing its slot
+ok 10 - unmounting an active background image cancels its source before releasing its slot
+  ---
+  duration_ms: 29.455355
+  type: 'test'
+  ...
+# Subtest: unmounting a queued or unobserved image never starts it later
+ok 11 - unmounting a queued or unobserved image never starts it later
+  ---
+  duration_ms: 29.013261
+  type: 'test'
+  ...
+# Subtest: a stalled request fails after 65 seconds and the next request can finish
+ok 12 - a stalled request fails after 65 seconds and the next request can finish
+  ---
+  duration_ms: 43.621177
+  type: 'test'
+  ...
+# Subtest: a queued deadline removes its demand rather than starting an obsolete request
+ok 13 - a queued deadline removes its demand rather than starting an obsolete request
+  ---
+  duration_ms: 84.521975
+  type: 'test'
+  ...
+# Subtest: late events from an earlier A cannot settle a new A after A -> B -> A
+ok 14 - late events from an earlier A cannot settle a new A after A -> B -> A
+  ---
+  duration_ms: 45.01333
+  type: 'test'
+  ...
+# Subtest: explicit retry preserves the exact URL and rejects an old element error
+ok 15 - explicit retry preserves the exact URL and rejects an old element error
+  ---
+  duration_ms: 52.467084
+  type: 'test'
+  ...
+# Subtest: effect replay restores only the newly granted foreground source
+ok 16 - effect replay restores only the newly granted foreground source
+  ---
+  duration_ms: 70.17225
+  type: 'test'
+  ...
+# Subtest: effect replay releases and reacquires a background slot without leaving a blank image
+ok 17 - effect replay releases and reacquires a background slot without leaving a blank image
+  ---
+  duration_ms: 21.939965
+  type: 'test'
+  ...
+# Subtest: a stale permitted ticket cannot bypass a full queue or settle its replacement after effect replay
+ok 18 - a stale permitted ticket cannot bypass a full queue or settle its replacement after effect replay
+  ---
+  duration_ms: 21.675525
+  type: 'test'
+  ...
+# Subtest: failed thumbnail becomes a real image after its own main image succeeds
+ok 19 - failed thumbnail becomes a real image after its own main image succeeds
+  ---
+  duration_ms: 23.545684
+  type: 'test'
+  ...
+# Subtest: main-success recovery retries once per source; repeated failure remains explicitly retryable
+ok 20 - main-success recovery retries once per source; repeated failure remains explicitly retryable
+  ---
+  duration_ms: 41.918078
+  type: 'test'
+  ...
+# Subtest: a distinct legacy thumbnail URL is not recovered using another main URL
+ok 21 - a distinct legacy thumbnail URL is not recovered using another main URL
+  ---
+  duration_ms: 49.66578
+  type: 'test'
+  ...
+# Subtest: all ten thumbnail controls stay selectable and load as their strip positions become visible
+ok 22 - all ten thumbnail controls stay selectable and load as their strip positions become visible
+  ---
+  duration_ms: 57.152397
+  type: 'test'
+  ...
+# Subtest: thumbnail failure and retry labels use the existing Estonian image translations
+ok 23 - thumbnail failure and retry labels use the existing Estonian image translations
+  ---
+  duration_ms: 47.368638
+  type: 'test'
+  ...
+# Subtest: switching a thumbnail source resets recovery and ignores the old failed element
+ok 24 - switching a thumbnail source resets recovery and ignores the old failed element
+  ---
+  duration_ms: 47.132158
+  type: 'test'
+  ...
+# Subtest: thumbnail layout renders only small images and opens the clicked photo in the modal
+ok 25 - thumbnail layout renders only small images and opens the clicked photo in the modal
+  ---
+  duration_ms: 336.947655
+  type: 'test'
+  ...
+# Subtest: single-photo thumbnail opens by keyboard activation and closing never leaves a large inline image
+ok 26 - single-photo thumbnail opens by keyboard activation and closing never leaves a large inline image
+  ---
+  duration_ms: 167.922964
+  type: 'test'
+  ...
+# Subtest: thumbnail viewer preserves touch swipe navigation without an inline hero
+ok 27 - thumbnail viewer preserves touch swipe navigation without an inline hero
+  ---
+  duration_ms: 69.782818
+  type: 'test'
+  ...
+# Subtest: navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+ok 28 - navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+  ---
+  duration_ms: 128.464035
+  type: 'test'
+  ...
+# Subtest: pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+ok 29 - pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+  ---
+  duration_ms: 67.026589
+  type: 'test'
+  ...
+# Subtest: photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+ok 30 - photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+  ---
+  duration_ms: 147.178762
+  type: 'test'
+  ...
+# Subtest: keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+ok 31 - keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+  ---
+  duration_ms: 104.443383
+  type: 'test'
+  ...
+# Subtest: enlarged-view navigation has a fresh idle period on opening, movement and reopening
+ok 32 - enlarged-view navigation has a fresh idle period on opening, movement and reopening
+  ---
+  duration_ms: 134.795594
+  type: 'test'
+  ...
+# Subtest: touch gestures reveal the arrows after inactivity and preserve swipe navigation
+ok 33 - touch gestures reveal the arrows after inactivity and preserve swipe navigation
+  ---
+  duration_ms: 62.649611
+  type: 'test'
+  ...
+# Subtest: the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+ok 34 - the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+  ---
+  duration_ms: 226.284246
+  type: 'test'
+  ...
+# Subtest: cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+ok 35 - cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+  ---
+  duration_ms: 107.389082
+  type: 'test'
+  ...
+# Subtest: shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+ok 36 - shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+  ---
+  duration_ms: 55.528945
+  type: 'test'
+  ...
+# Subtest: enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+ok 37 - enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+  ---
+  duration_ms: 48.278847
+  type: 'test'
+  ...
+# Subtest: viewer navigation and language changes keep selection and the exact authorized URL
+ok 38 - viewer navigation and language changes keep selection and the exact authorized URL
+  ---
+  duration_ms: 66.321138
+  type: 'test'
+  ...
+# Subtest: a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+ok 39 - a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+  ---
+  duration_ms: 44.6518
+  type: 'test'
+  ...
+# Subtest: empty/single galleries and a replaced selection never create invalid image requests
+ok 40 - empty/single galleries and a replaced selection never create invalid image requests
+  ---
+  duration_ms: 143.384973
+  type: 'test'
+  ...
+# Subtest: ordinary listings retain medium/thumb/full choices, image order and cover fallback
+ok 41 - ordinary listings retain medium/thumb/full choices, image order and cover fallback
+  ---
+  duration_ms: 2.981061
+  type: 'test'
+  ...
+# Subtest: en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 42 - en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 49.771594
+  type: 'test'
+  ...
+# Subtest: et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 43 - et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 40.771077
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2591.247355

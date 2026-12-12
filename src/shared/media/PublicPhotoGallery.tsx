@@ -18,6 +18,8 @@ type Props = {
   title: string;
   photos: readonly PublicGalleryPhoto[];
   className?: string;
+  /** Thumbnail cards open the viewer directly, without loading a large inline image. */
+  layout?: "hero" | "thumbnails";
 };
 
 function useGalleryNavigation(active: boolean, photoKey: string) {
@@ -43,8 +45,9 @@ function useGalleryNavigation(active: boolean, photoKey: string) {
 }
 
 /** Presentation only: sources come from each listing's existing public read contract. */
-export default function PublicPhotoGallery({ title, photos, className = "" }: Props) {
+export default function PublicPhotoGallery({ title, photos, className = "", layout = "hero" }: Props) {
   const { t } = useV2Translation(publicUiMessages);
+  const thumbnailsOnly = layout === "thumbnails";
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -54,11 +57,11 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
   const selectedIndex = Math.max(0, photos.findIndex(photo => photo.id === selectedId));
   const photo = photos[selectedIndex];
   const viewerOpen = expanded && !!photo;
-  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, loaded: imageReady, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(photo?.src);
+  const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, loaded: imageReady, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(thumbnailsOnly ? null : photo?.src);
   const {ref: fullImageRef, key: fullImageKey, src: fullImageSource, failed: fullImageFailed, loading: fullImageLoading, onLoad: fullImageLoaded, onError: fullImageErrored, retry: fullImageRetry} = usePublicImage(viewerOpen ? photo.fullSrc || photo.src : null);
   const multiple = photos.length > 1;
   const navigationKey = JSON.stringify([photo?.id, photo?.src, photos.length]);
-  const galleryNavigation = useGalleryNavigation(multiple && !viewerOpen, navigationKey);
+  const galleryNavigation = useGalleryNavigation(multiple && !viewerOpen && !thumbnailsOnly, navigationKey);
   const viewerNavigation = useGalleryNavigation(multiple && viewerOpen, navigationKey);
 
   function revealNavigation() {
@@ -96,6 +99,7 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (thumbnailsOnly && !viewerOpen) return;
     if (!multiple || event.altKey || event.ctrlKey || event.metaKey) return;
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
@@ -158,7 +162,7 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
   return (
     <section className={`min-w-0 ${className}`} aria-label={t("gallery_title", { title })} onKeyDown={handleKeyDown}>
       {photo ? <>
-        <div className="relative overflow-hidden rounded-[26px] bg-neutral-100"
+        {!thumbnailsOnly ? <div className="relative overflow-hidden rounded-[26px] bg-neutral-100"
           onPointerEnter={galleryNavigation.reveal} onPointerMove={galleryNavigation.reveal}>
           <button type="button" aria-haspopup="dialog" aria-label={t("enlarge_image_of_count", { index: selectedIndex + 1, count: photos.length })}
             className="block w-full cursor-zoom-in rounded-[26px] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-amber-500"
@@ -189,20 +193,24 @@ export default function PublicPhotoGallery({ title, photos, className = "" }: Pr
           {multiple ? <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-2 text-xs font-semibold text-white">
             {selectedIndex + 1} / {photos.length}
           </span> : null}
-        </div>
+        </div> : null}
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {t("image_of_count", { index: selectedIndex + 1, count: photos.length })}
         </p>
-        {multiple ? <div className="mt-4 flex max-w-full gap-3 overflow-x-auto overscroll-x-contain pb-3 pr-2"
+        {multiple || thumbnailsOnly ? <div className={(thumbnailsOnly ? "px-1 pt-1 " : "mt-4 pr-2 ") + "flex max-w-full gap-3 overflow-x-auto overscroll-x-contain pb-3"}
           aria-label={t("gallery_thumbnails", { title })}>
           {photos.map((item, index) => <PublicPhotoThumbnail key={JSON.stringify([item.id, item.src, item.thumbnailSrc])}
             photo={item} index={index} count={photos.length} selected={index === selectedIndex}
-            mainImageReady={imageReady && photo.src === item.src}
-            onSelect={() => { setSelectedId(item.id); galleryNavigation.reveal(); }} />)}
+            mainImageReady={!thumbnailsOnly && imageReady && photo.src === item.src} opensViewer={thumbnailsOnly}
+            onSelect={() => {
+              setSelectedId(item.id);
+              if (thumbnailsOnly) { viewerNavigation.reveal(); setExpanded(true); }
+              else galleryNavigation.reveal();
+            }} />)}
         </div> : null}
-      </> : <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[26px] bg-neutral-100 text-neutral-500">
+      </> : !thumbnailsOnly ? <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[26px] bg-neutral-100 text-neutral-500">
         {t("no_image")}
-      </div>}
+      </div> : null}
 
       {viewerOpen ? <dialog ref={dialogRef} aria-label={t("gallery_title", { title })} aria-modal="true"
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-black/95 p-3 text-white open:flex open:flex-col sm:p-5"

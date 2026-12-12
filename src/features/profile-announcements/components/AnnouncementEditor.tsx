@@ -11,18 +11,18 @@ import { prepareAnnouncementPhoto } from "../model/photoPreparation";
 import AnnouncementPhotoPreview from "./AnnouncementPhotoPreview";
 import type { AnnouncementOwner, AnnouncementOwnerLease } from "../model/ownerLease";
 import type { ConversationActorContext } from "../../listing-conversation/model/useConversationActor";
+import { announcementButton, announcementCompactButton, announcementDestructiveButton, announcementFieldFocusClass, announcementLinkClass, announcementNeutralButton, announcementSecondaryButton, announcementSectionClass, announcementTheme } from "../../../shared/marketplace/announcementTheme";
 
-const button = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-bold hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-40";
-const primary = button + " border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800";
+const button = announcementNeutralButton;
 
 export default function AnnouncementEditor({announcementId}: {announcementId?: string}) {
   const {t} = useV2Translation(announcementMessages);
   const context = useAnnouncementOwner();
   if (announcementId && !announcementUuid(announcementId)) return <p>{t("notFound")}</p>;
   return <div className="mx-auto w-full max-w-4xl space-y-6">
-    <header className="rounded-[30px] border border-neutral-200 bg-white p-6 sm:p-8">
-      <Link href="/v2/my-area#my-area-announcements" className="text-sm font-bold text-emerald-800 hover:underline">← {t("back")}</Link>
-      <h1 className="mt-5 text-3xl font-black tracking-tight">{t(announcementId ? "edit" : "add")}</h1>
+    <header className={announcementSectionClass + " p-6 sm:p-8"}>
+      <Link href="/v2/my-area#my-area-announcements" className={announcementLinkClass + " text-sm"}>← {t("back")}</Link>
+      <h1 className={"mt-5 text-3xl font-black tracking-tight " + announcementTheme.text}>{t(announcementId ? "edit" : "add")}</h1>
       <p className="mt-3 leading-7 text-neutral-600">{t("intro")}</p>
     </header>
     {context.anonymous ? <section className="rounded-[30px] bg-white p-6">
@@ -76,7 +76,7 @@ function EditorForm({session, actor, ready}: {session: AnnouncementEditorSession
       <p id="announcement-text-help" className="mt-2 text-sm leading-6 text-neutral-600">{t("textHint")}</p>
       <textarea id="announcement-text" rows={6} maxLength={L.text} disabled={!editable} value={view.text}
         aria-describedby="announcement-text-help" onChange={event => session.setText(event.target.value)}
-        className="mt-4 w-full resize-y rounded-2xl border border-neutral-300 bg-white p-4 leading-7 focus:outline-2 focus:outline-emerald-700 disabled:opacity-70" />
+        className={"mt-4 w-full resize-y rounded-2xl border border-neutral-300 bg-white p-4 leading-7 disabled:opacity-70 " + announcementFieldFocusClass} />
       <p className="mt-2 text-right text-xs text-neutral-500">{view.text.length}/{L.text}</p>
     </section>
     <section className="rounded-[30px] border border-neutral-200 bg-white p-6 sm:p-8">
@@ -87,10 +87,10 @@ function EditorForm({session, actor, ready}: {session: AnnouncementEditorSession
           <AnnouncementPhotoPreview photo={photo} announcementId={view.id} actor={actor} alt={t("photoAlt", {index: index + 1})} />
           <p className="mt-3 text-xs font-semibold text-neutral-600">{t(photo.status === "ready" ? "photoReady" : photo.status === "unknown" ? "photoUnknown" : "photoLocal")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className={button + " px-3 text-xs"} disabled={!ready || (!editable && !(view.phase === "uncertain" && photo.status === "unknown"))}
+            <button type="button" className={announcementCompactButton} disabled={!ready || (!editable && !(view.phase === "uncertain" && photo.status === "unknown"))}
               onClick={() => session.removePhoto(photo.id)}>{t("removePhoto")}</button>
-            <button type="button" className={button + " px-3 text-xs"} disabled={!editable || index === 0} onClick={() => session.movePhoto(photo.id, -1)} aria-label={t("previousPhoto")}>↑</button>
-            <button type="button" className={button + " px-3 text-xs"} disabled={!editable || index === view.photos.length - 1} onClick={() => session.movePhoto(photo.id, 1)} aria-label={t("nextPhoto")}>↓</button>
+            <button type="button" className={announcementCompactButton} disabled={!editable || index === 0} onClick={() => session.movePhoto(photo.id, -1)} aria-label={t("previousPhoto")}>↑</button>
+            <button type="button" className={announcementCompactButton} disabled={!editable || index === view.photos.length - 1} onClick={() => session.movePhoto(photo.id, 1)} aria-label={t("nextPhoto")}>↓</button>
           </div>
         </div>)}
       </div>
@@ -103,7 +103,7 @@ function EditorForm({session, actor, ready}: {session: AnnouncementEditorSession
           onChange={event => {const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ""; session.selectFiles(files);}} />)}
       {view.photos.some(photo => photo.status === "local") ? <p className="mt-3 text-xs leading-5 text-neutral-500">{t("draftPhotoNotice")}</p> : null}
     </section>
-    <section className="rounded-[30px] border border-emerald-200 bg-white p-6 sm:p-8">
+    <section className={"rounded-[30px] border p-6 sm:p-8 " + announcementTheme.border + " " + announcementTheme.surface}>
       <div role="status" aria-live="polite" className="text-sm leading-6 text-neutral-700">
         {!ready ? t("ownerPending") : busy ? t(view.phase === "uploading" ? "preparing" : view.phase === "checking" ? "checking" : view.phase === "loading" ? "loading" : "saving")
           : view.message ? t(view.message) : null}
@@ -120,13 +120,13 @@ function EditorForm({session, actor, ready}: {session: AnnouncementEditorSession
         </div>
       </div> : view.phase === "uncertain" ? <button type="button" className={button + " mt-4"} disabled={!ready} onClick={() => void session.check()}>{t("checkSaved")}</button>
         : <div className="mt-4 flex flex-wrap gap-3">
-          <button type="submit" className={primary} disabled={!editable}>{t(view.post?.state === "published" ? "saveChanges" : "publish")}</button>
-          {view.post?.state !== "published" ? <button type="button" className={button} disabled={!editable} onClick={() => void session.save("draft")}>{t("saveDraft")}</button> : null}
+          <button type="submit" className={announcementButton + " w-full sm:w-auto"} disabled={!editable}>{t(view.post?.state === "published" ? "saveChanges" : "publish")}</button>
+          {view.post?.state !== "published" ? <button type="button" className={announcementSecondaryButton + " w-full sm:w-auto"} disabled={!editable} onClick={() => void session.save("draft")}>{t("saveDraft")}</button> : null}
           {view.post ? <button type="button" className={button} disabled={!editable} onClick={() => setConfirmRemove(true)}>{t("remove")}</button> : null}
         </div>}
       {confirmRemove && editable ? <div className="mt-5 rounded-2xl border border-red-100 bg-red-50 p-4">
         <p className="font-semibold">{t("confirmRemove")}</p><div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" className={button + " text-red-800"} onClick={() => {setConfirmRemove(false); void session.save("removed");}}>{t("remove")}</button>
+          <button type="button" className={announcementDestructiveButton} onClick={() => {setConfirmRemove(false); void session.save("removed");}}>{t("remove")}</button>
           <button type="button" className={button} onClick={() => setConfirmRemove(false)}>{t("cancel")}</button>
         </div>
       </div> : null}

@@ -4398,3 +4398,29 @@ matching Ready / Production ja avalehe kasutajakatse on väljastamisel ootel.
 Tööjärjekord on `docs/continuity/PRODUCT_WORK_QUEUE.md`; järgmine tooteetapp
 pärast avalehe vastuvõttu on profiili tutvustus, jälgimine, piltidega teated
 ja Uudised. Senised fotode, järjestuse ja telefoni asukoha vastuvõtud säilivad.
+
+
+## 12.12.2026 — teadete paigaldus vastu võetud; kujunduse viimistlus
+
+Maci jätkamisraport `aa2c5734…` kinnitab commit’i `3c92d96`, ühe SQL-i
+paigalduse ja sõltumatu lugemise. GitHubi main-puu ning kasutaja
+Ready 56s / Production kattuvad; teate lisamine on kasutaja kinnitatud.
+Täpsed piirid on `docs/continuity/profile-announcements-accepted-20261212.json`.
+
+Kasutaja järgmine soov on üks tervik: selged salvestusnupud, avalikul
+teatel pisipildid ning oma tunnusvärv. Uus teostus kasutab rahulikku lillat,
+ühist värvimoodulit ja senise galerii valikulist pisipildivaadet.
+Nuppude senine valge/tumeda tausta klassikonflikt eemaldati.
+Selle muudatuse kontrollid seotakse `proofs/announcement-presentation-20261212`
+tõendiga; Productionisse jõudmine ja uus kasutuskatse on eraldi.
+
+Järgmine suurem etapp säilib: aktiivse profiili enda ja tema jälgitavate
+profiilide avaliku sisu Uudised. Andmebaasi paigaldust ei korrata.
+
+Kujunduse kontrolltulemus: 43/43 sihitud testi, lint, TypeScript ja värske
+Next.js build (72 teed) läbisid. 975 rakenduse ehitussisendit säilisid.
+Päris brauseri/telefoni katset ei väideta; selle tulemus jääb eraldi.
+
+Uus väike Git-põhine kasutajaliidese paigaldaja läbis 19/19 kontrolli.
+Pakett seob pärast commit’i täpse lähtepuu, 43 rakenduse testi ja värske
+buildi nõude. SQL-i ega varasemaid suuri paigalduspakke ei käivitata.
