@@ -1,9 +1,12 @@
-# Selqiro — V1 jälgimise korrastus enne V2 serverilepingut
+# Selqiro — V1 jälgimise kataloog vastu võetud
 
 12.12.2026. Paigaldatud ja vastu võetud alus on
 `main 1dacd60d804ad59947a2abb4ccc723617a03bd96`,
 puu `a05568e846962d3d1e970433738017285cd1f577` (3629 faili).
-Praegune tööharu on `work/v1-jalgimise-korrastus-20261212`.
+Korrastuse tööharu on `work/v1-jalgimise-korrastus-20261212`;
+[GitHubi mustand-PR #10](https://github.com/Taivo17/selqiro/pull/10) on avatud.
+Korrastuse commit on `c853633d4a8c7cfa57279ccaf0d39dfd9d9b7eaa`,
+puu `a9984b3a873da1e1986add3a3a278b9c983c8597`.
 
 ## Profiili lihtsustamise vastuvõtt on lõpetatud
 
@@ -43,7 +46,8 @@ kontroll. See ei ole kogu andmebaasi korrastamise vastuvõtt. Täpne failide,
 kasutusseoste ja serveri kontrolliküsimuste kaart on failis
 `docs/architecture/legacy-following-retirement-audit-20261212.md`.
 
-Lähtekood on harul `work/v1-jalgimise-korrastus-20261212`. Paigaldatud
+Kasutaja lubas 12.12 korrastuse eraldi tööharule saata ja avada mustand-PR-i.
+See luba on täidetud; seda ei küsita uuesti. Paigaldatud
 Production-alus on endiselt `1dacd60`; käesolevat korrastust pole Maci ega
 Productioni paigaldatud. Live-andmebaasi õiguste muudatust pole tehtud.
 V2 kasutuses olevaid jagatud API-sid ja serverifunktsioone hinnatakse nende
@@ -68,61 +72,66 @@ lähtekoodiauditi ega kirjutusvaba kataloogipaketi jätkamist.
 
 Täpsed käsud, tulemused ja piirid:
 `proofs/legacy-following-cleanup-20261212/verification.json`.
-Kohalik SQL-fixture ei tõenda praeguse live Supabase’i õigusi; selleks on
-järgmine kirjutusvaba kataloogilugemine.
+Kohalik SQL-fixture ja järgnev tegelik kataloogikäik on erinevad tõendid.
+Varasemat `verification.json` faili vastuvõtuga ümber ei kirjutata.
 
-## Käivita üks kirjutusvaba Maci kataloogikontroll
+## Maci kirjutusvaba kataloogikäik on vastu võetud
 
-Valmis pakett on **selqiro-jalgimise-kontroll-20261212.zip**. Laadi see alla
-ja paki Downloads-kaustas lahti. Käivita Maci terminalis täpselt:
+Kasutaja tagastas `selqiro-jalgimise-kontroll-20261212-raport-20261212-085657Z-0f818227337a.json`.
+Käik toimus 12.12 kell **10:56:49–10:56:57 Europe/Tallinn** ja lõpetas
+olekuga **READ_ONLY_CATALOG_CAPTURED**, `complete=true`, viga puudub.
+Ükski inventeeritud objekt ei puudu; ülepiire ega ootamatuid ülekoormusi pole.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-jalgimise-kontroll-20261212/loe_seis.py"
-```
+| Kinnitatud tõend | Tulemus |
+| --- | --- |
+| Paki/CLI/SQL seos | Manifest, 15 paki faili, 5 CLI pin’i ja nonce’iga SQL-i räsi/pikkus kattuvad. |
+| Protsessid ja päringud | Üks READ ONLY kataloogipäring; 7 Git-lugemist enne ja 7 pärast; kõik 15 käsku lõppesid kinnitatult. |
+| Kohalik lähtekoht | Sama `1dacd60` / `a05568e` enne ja pärast; jälgitav tööpuu puhas. |
+| Parseri korduskontroll | Kataloog võeti uuesti vastu ja kokkuvõte kattub. |
+| Nimetatud ulatus | 25 funktsiooni, 10 tabelit, 5 skeemi, 12 rolli, 20 liikmesust, 1 trigger ja 172 otsest sõltuvust. |
 
-Lugeja kontrollib olemasolevat `/Users/taivo/selqiro` projekti, täpset
-paigaldatud `1dacd60` alust ja seotud Supabase’i sihti. Ta kasutab olemasolevat
-viie faili järgi fikseeritud CLI-d **2.117.0** ning selle senist ühendust.
-Rakenduse lähtekoodi selle käsuga ei paigaldata ega avaldata.
+**Seda kataloogikäsku ei ole vaja uuesti käivitada ega uut raportit küsida.**
+Pakk, varasemad päevikud ja kasutaja toorraport säilivad. Hoidlasse on lisatud
+ainult kompaktne vastuvõtt ja räsid:
+`proofs/legacy-following-cleanup-20261212/catalog-acceptance.json`.
+Rakendusridu, jälgimisnimekirju, sõnumeid ega kontode sisu ei loetud.
 
-Tehakse **üks READ ONLY kataloogipäring** 25 nimetatud funktsiooni ja
-10 tabeli metaandmete kohta. Nimetatud ulatus hõlmab jälgimistabeli struktuuri,
-RLS-i, poliitikaid, õigusi, piiranguid, indekseid, triggereid, RPC-sid ja
-nende otseseid autoriteedi sõltuvusi. Tabeliridu, jälgimisnimekirju ega
-profiilide sisu ei loeta. Päring lõpeb `ROLLBACK`-iga; sellel on tähtaja ja
-väljundi suuruse piir ning automaatset kordust ei tehta.
+## Mida kataloog kinnitas ja mida järgmisena teha
 
-Lõpus näitab rida **SAADA SEE FAIL:** selle sama jooksu uut raportit
-Downloads-kaustas; lugeja valib täpselt selle faili Finderis. Raporti nimi
-algab `selqiro-jalgimise-kontroll-20261212-raport-`. **Saada see raport siia
-vestlusse**, et jätkata sama auditit värske live-kataloogi alusel.
+Neli vana jälgimise SECURITY DEFINER RPC-d on alles ning `anon` ja
+`authenticated` rollidel on EXECUTE koos skeemi USAGE õigusega.
+`store_follows` vana konto-ID-põhine RLS ja otseõigused ei moodusta uut
+aktiivse profiiliga seotud V2 lepingut. Nullable identiteediseosed ei ole
+kataloogi põhjal usaldusväärseks tunnistatud.
 
-Kui käik peatub, saada sama jooksu raport. Kui raportit ei loodud, saada
-STOP-rida. Varasemad raportid ja päevikud säilivad. Osaline või piirist
-suurem kataloogitulemus märgitakse raportis eraldi; see vajab ülevaatust
-ning ei tähenda andmebaasi parandamist.
+Täpsed leiud ja järgmise muudatuse piirid:
+`docs/architecture/legacy-following-catalog-accepted-20261212.md`.
+Vana lähteaudit jääb ajalooliseks:
+`docs/architecture/legacy-following-retirement-audit-20261212.md`.
+Kataloog kinnitab nimetatud struktuuri ja õigusi lugemise hetkel; see ei
+ole kõigi HTTP kasutusteede, kogu andmebaasi ega V2 jälgimise vastuvõtt.
 
-## Jätkamine pärast raportit
+Järgmine funktsionaalne töö on **üks terviklik V2 jälgimise lahendus**:
+autentitud konto, oodatud aktiivne identiteet, kanooniline omanik,
+konto/sihtprofiili nähtavus ja mõlemapoolsed blokeeringud. **Jälgi / Lõpeta
+jälgimine** annab serverile selge soovitud oleku; ebaselge vastus lepitatakse
+lugemisega. Lukkude järjekord peab vältima vastastikuste jälgimiste ummikseisu.
 
-Värske kataloogiraport tuleb üle vaadata **enne V2 jälgimise migratsiooni
-või kirjutuslepingu tegemist**. Vana SQL-allika põhjal ei väideta, millised
-õigused live-andmebaasis tegelikult kehtivad. Kitsas lugemisulatus ja selle
-piirid on kirjas 12.12 auditidokumendis; varasem analüüs on failis
-`docs/architecture/profile-introduction-following-audit-20261210.md`.
+Sama kaitstud migratsioon sulgeb neli vana jälgimise RPC-d ja aegunud
+API-rollide otseõigused. Vana tabel ning seda kasutavad halduslugejad säilivad.
+Teadmata või vastuolulisi vanu seoseid ei arvata, täideta ega aktiveerita
+vaikimisi. Jagatud V2 abilisi ei eemaldata nime `v1` järgi.
 
-V2 jälgimise leping seob autentitud konto, oodatud aktiivse identiteedi ja
-sihtprofiili. **Jälgi / Lõpeta jälgimine** annab serverile selge soovitud
-oleku ning kasutab kontrollitud vastust. Vana pimedalt ümberlülitav RPC ja
-kogu jälgimisnimekirja brauserisse lugemine ei ole selle lepingu alus.
+**Live-kirjutust, V2 jälgimise teostust ega uut Production-paigaldust pole
+käesoleva auditi ja dokumentide vastuvõtuga tehtud.** Main jääb `1dacd60`.
 
 ## Edasine tootejärjekord
 
 Tekstipõhine tutvustus ja tootenäidiste avaliku ploki lõpetamine on
-vastu võetud. Järgneb **jälgimine → piltidega teated → päris Uudised**.
-Olemasolevaid näiteid ja pilte ei teisendata automaatselt uuteks teadeteks.
-Teadete vanem sisu ja Uudiste voog kasutavad serveris piiratud lehekülgi.
+vastu võetud. Järgneb **jälgimine koos vana ligipääsu sulgemisega → piltidega
+teated → päris Uudised**. Olemasolevaid näiteid ja pilte ei teisendata
+uuteks teadeteks. Vanem sisu ja voog kasutavad serveris piiratud lehekülgi.
 
 Sisude jaotus on failis `docs/architecture/profile-content-decision-20261211.md`
 ja ülejäänud tööjärjekord failis `PRODUCT_WORK_QUEUE.md`. Varasemad fotode,
-mustandist avaldamise, avaldamisaja järjestuse ja asukoha vastuvõtud
-säilivad oma tõendiulatuses.
+mustandist avaldamise, avaldamisaja järjestuse ja asukoha vastuvõtud säilivad.

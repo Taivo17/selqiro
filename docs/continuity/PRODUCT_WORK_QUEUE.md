@@ -1,7 +1,7 @@
 # Selqiro — kokkulepitud tööjärjekord
 
 Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 11.12 sisude otsuse ning
-12.12 profiili vastuvõtu ja V1 jälgimise korrastamise suunisega.
+12.12 profiili ning V1 jälgimise piiratud live-kataloogi vastuvõtuga.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. Piiratud V1 jälgimise, varasema voo/navigatsiooni ja vanade teede lähtekoodikorrastus on kohalikult kontrollitud. Valmis Maci lugejaga tuleb saada üks kitsas värske kirjutusvaba kataloogiraport enne V2 jälgimise migratsiooni või kirjutuslepingut, siis piltidega teated ja valitud jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. Piiratud V1 lähtekoodikorrastus on GitHubi mustand-PR-is #10; üks tegelik kirjutusvaba kataloogiraport on vastu võetud. Järgmine töö on terviklik autentitud V2 jälgimine koos nelja vana RPC ja aegunud otseõiguste sulgemisega, siis piltidega teated ja valitud jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -98,22 +98,31 @@ uut GUI-, mobiili- ega hydration-tõendit ei ole. See piir ei takista
 kirjutusvaba auditi jätkamist. Täpsed tõendid ja piirid on failis
 `proofs/legacy-following-cleanup-20261212/verification.json`.
 
-Järgmine samm on valmis **selqiro-jalgimise-kontroll-20261212.zip** paketi
-üks kirjutusvaba Maci käik ning **sama jooksu raporti tagastamine enne V2
-jälgimise migratsiooni või kirjutuslepingut**. Käsk ja raporti tagastamise
-juhis on failis `HOSTED_PORTAL.md`. Lugeja kasutab olemasolevat fikseeritud
-CLI-d 2.117.0 ja küsib piiratud metaandmeid 25 nimetatud funktsiooni ning
-10 tabeli kohta. Rakendust ega andmebaasiparandust selle käsuga ei paigaldata.
+12.12 kasutaja lubas valmis korrastuse GitHubi eraldi tööharule saata ja
+avada mustand-PR-i. See on täidetud:
+[PR #10](https://github.com/Taivo17/selqiro/pull/10),
+korrastuse commit `c853633d4a8c7cfa57279ccaf0d39dfd9d9b7eaa`,
+puu `a9984b3a873da1e1986add3a3a278b9c983c8597`. Seda luba uuesti ei küsita.
 
-Ulatus ja järgmise sammu piir on failis
-`docs/architecture/legacy-following-retirement-audit-20261212.md`.
-Varasemad SQL-definitsioonid ei ole praeguste live-õiguste tõend. Ühiseid V2
-kasutuses olevaid API-sid ja serverifunktsioone ei eemaldata üksnes nime
-`v1` järgi. Uut Production-paigaldust ega live-andmebaasi kirjutust pole
-käesoleva lähteetapi käigus tehtud.
+**Maci üks kirjutusvaba kataloogikäik on vastu võetud.** 12.12 kell
+10:56 Tallinn saadud raport on täielik nimetatud ulatuses: 25 funktsiooni,
+10 tabelit, 5 skeemi, 12 rolli, 20 liikmesust, 1 trigger, 172 otsest sõltuvust.
+Manifesti/SQL-i räsid, parser, üks päring, kõik 15 käsu lõpetamist ja sama
+lähtepuu enne/pärast on kinnitatud. Puudumisi, ülepiire ega ootamatuid
+ülekoormusi pole. Sama kontrolli uuesti ei käivitata ega uut raportit küsita.
+Vastuvõtt: `proofs/legacy-following-cleanup-20261212/catalog-acceptance.json`.
 
-Edasine järjekord säilib: **jälgimine → piltidega teated → päris Uudised**.
-Jälgimine seotakse aktiivse profiiliga ja selge soovitud olekuga. Ükski neist
-kolmest funktsioonist ei valmi pelgalt kasutuseta V1 lähtekoodi eemaldamisega.
-Varasem serverilepingu ja nimetatud kataloogiobjektide lähtekoht on failis
-`docs/architecture/profile-introduction-following-audit-20261210.md`.
+Kataloog kinnitas neli vana SECURITY DEFINER jälgimise RPC-d ja aegunud
+konto-ID-põhised tabeliõigused/RLS-i. Täpne uus analüüs on failis
+`docs/architecture/legacy-following-catalog-accepted-20261212.md`.
+Varasem lähteaudit ja kohalikud kontrollitõendid säilivad ajalooliselt.
+Kataloogi vastuvõtt ei tähenda kogu andmebaasi korrastatust ega V2 jälgimise
+valmimist; live-kirjutust ja uut Production-paigaldust pole tehtud.
+
+Järgmine töö: **terviklik V2 jälgimine koos vanade RPC-de ja aegunud
+otseõiguste sulgemisega → piltidega teated → päris Uudised**. Jälgimine seob
+autentitud konto ja oodatud aktiivse profiili, kontrollib kanoonilist omanikku,
+nähtavust ning mõlemapoolseid blokeeringuid. Soovitud olek on selge boolean;
+ebaselge vastus lepitatakse lugemisega. Lukkude järjekord väldib vastastikuste
+jälgimiste ummikseisu. Vana tabel ja halduslugejad säilivad, teadmata või
+vastuolulisi vanu seoseid ei täideta ega loeta automaatselt usaldatuks.
