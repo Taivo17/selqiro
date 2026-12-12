@@ -1,0 +1,14 @@
+{
+  "format": "selqiro-profile-simplification-source-review-v1",
+  "result": "PASS",
+  "reviewer": "independent read-only agent",
+  "source_sha256": "e3b80e2992a2646fa79f2010a2a6407d17a038d1693d0ebf00a7406f557f7eaa",
+  "findings": [
+    "One runtime file removes only the showcase import, expansion-state variant, callback and JSX block.",
+    "Introduction, real offer sections, visibility and location components retain their existing code.",
+    "Existing stored showcase records, images and server contracts are unchanged.",
+    "Product decision and docs distinguish the current simplification from future following, image announcements and News.",
+    "Historical UI harness and five baseline document copies are preserved."
+  ],
+  "boundary": "Read-only diff and document review; no production browser or backend test."
+}

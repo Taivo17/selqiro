@@ -1,74 +1,84 @@
-# Selqiro — profiili püsiv tutvustus
+# Selqiro — avaliku profiili lihtsustamine
 
-10.12.2026. Paigaldatud ja kasutaja kinnitatud alus on
-`main 972c021c26c332b3d08ba605c35f44ec1d139197`.
-Profiili tutvustuse muudatus on kohalikult kontrollitud ning valmis uueks
-Maci paigalduseks. Selle väljalaske Production-kinnitus on veel ootel.
+11.12.2026. Paigaldatud alus on
+`main 9d893f0807180a5d6a13c66103f1d808268601d1`,
+puu `c38c4de7ed2400df7e93ad14b672e0ee5991fb29` (3614 faili).
+Sama versiooni Ready / Production ja tutvustuse nähtavus on kasutaja
+kuvatõmmise ning kinnitusega vastu võetud. Selle varasema paketi
+paigaldajat pole vaja uuesti käivitada.
 
-## Muudatus
+## Kasutaja kinnitatud muudatus
 
-Olemasolev profiili tutvustus kuvatakse avalikul profiilil ühe jaotisena enne
-pakkumisi. Tühi tekst jätab jaotise välja. Reavahetused säilivad ja pikk tekst
-mahub ka kitsale ekraanile. Redaktoris on välja nimi **Tutvustus (Valikuline)**;
-tekst püsib, kuni kasutaja seda muudab või eemaldab. Senine 2000 märgi piir ja
-salvestamise leping säilivad.
+Tutvustus jääb tekstipõhiseks. Avalikult profiililt eemaldatakse eraldi
+**Tootenäidiste / Mida see profiil pakub** plokk. Teenused, kuulutused ja
+tööpakkumised järgnevad tutvustusele seniste päris pakkumiskomponentidena.
+Profiilipilt, kaanepilt, asukohateave ja kaart jäävad oma senistesse osadesse.
 
-Avalikult profiililt eemaldatakse kaks näidisteadet, Quick Update'i plokk
-ja päise nupud, millel puudus toiming. Tegelikud pakkumised, asukohakaart,
-veebilehelink ning toimivad pakkuja- ja pakkumisekontrollid jäävad alles.
-Jälgimine, piltidega teated ja päris Uudised on järgmised eraldi tööd.
-
-## Paigaldus
-
-Laadi alla ja paki Downloads-kaustas lahti uus
-**selqiro-profiili-tutvustus-20261210.zip**. Käivita olemasolevas
-`/Users/taivo/selqiro` projekti terminalis:
-
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-profiili-tutvustus-20261210/uuenda.py" --publish
-```
-
-Pakett ootab täpselt kinnitatud `972c021` lähtekohta ja selle 3599 failiga
-allikapuud. Paigaldaja kontrollib paketti, kogu allikapuud, indexit ja
-olemasolevaid sõltuvusi; käivitab samad 92 profiili/asukoha testi ning värske
-build'i enne commit'i/push'i. See on ainult koodi ja dokumentatsiooni pakett:
-SQL-i, Storage'i, võtmeid ega sõltuvuste paigaldamist selles pole.
-
-Oodatav commit'i pealkiri on **Present saved profile introductions without
-sample updates**. Verceli Ready / Production ei ole paigaldaja enda väide.
-Lõpus saadud **SAADA SEE FAIL:** rida osutab sama jooksu JSON-raportile
-Downloads-kaustas; paigaldaja valib faili Finderis. Saada see raport ning
-tekkinud commit'ile vastav Ready / Production kuvatõmmis.
-
-Kui jooks peatub, säilita sama raport, pakett ja päevikud. Ära lähtesta
-päevikut ega käivita vana paranduse paketti. Kasuta täpset STOP-teadet järgmise
-tegevuse määramiseks.
+Tootenäidised on eraldi salvestatud kirjed. Käesolev kuvamuudatus ei kustuta
+neid ega nende pilte ning ei avalda neid automaatselt uute teadetena.
+Värske info jaoks tulevad hiljem piltidega teated. Jälgimine, teadete
+avaldamine ning päris Uudised on järgmised eraldi tööd.
 
 ## Kohalik kontroll
 
-- 92/92 testi viiest olemasolevast profiili, asukoha, ettevõtte aadressipunkti,
-  avaliku profiili lugemise ja kaardi komplektist.
-- 11/11 piiratud tegelike komponentide UI-juhtumit kontrollitud andmetega:
-  üks tutvustus, tühjad väärtused, EN/ET, turvaline tekstikuva, reavahed,
-  320/390/1280 px ning olemasolev sünteetiline salvestus koos asukoha säilimisega.
-- Next.js 16.4.6 värske build läbis, 68 teed. Brauseris kasutati selle ehituse
-  CSS-i; päris kontot ega Productioni salvestust siin ei kasutatud.
-- Lint ei lisanud leide. Redaktori varasematel muutmata ridadel on alusega
-  samad üheksa `react-hooks/refs` teadet; täielikku puhast lint-tulemust ei väideta.
+Kontrollitud muudatusest koostatakse
+**selqiro-profiili-lihtsustamine-20261211.zip**.
 
-Täpsed lähtekoodi räsi- ja tõendiseosed:
-`profile-introduction-prepared-20261210.json` ning
-`proofs/profile-introduction-20261210/verification.json`.
+- 10/10 olemasolevat Node-testi avaliku profiili lugemise ja isiklike
+  tööpakkumiste integratsiooni komplektidest.
+- 11/11 piiratud tegelike komponentide UI-juhtumit Chromiumis, laiustel
+  320/390/1280 px; välispäringuid ja JavaScripti vigu ei olnud.
+- Next.js 16.4.6 värske build läbis, 68 teed. Build ID:
+  `EEJThvLsN3jI5n2LKlO3R`.
+- Muudetud `PublicProfilePage.tsx` sihitud ESLint-kontroll läbis.
+- Sõltumatu lähtekoodi ülevaatus läbis. Töölaua ja 390 px kuvatõmmistel
+  järgnesid tutvustusele teenused, kuulutused ja töö; tootenäidiste plokki
+  ega horisontaalset ülevoolu ei olnud.
+
+Brauserikatse kasutas tegelike komponentide React SSR-kuva ja uue build'i
+CSS-i koos kontrollitud sünteetiliste andmete/lugemis-hook'idega. Redaktori
+salvestuskatse kasutas olemasolevat sünteetilist kasutaja/RPC/HTTP fixture'it.
+See ei ole Next-serveri, päris konto ega Productioni andmete katse.
+Esimene brauseri käivitus peatus testikeskkonna puuduva binaari tõttu enne
+ühegi juhtumi algust; sama kontroll läbis eraldi Chromiumi abil.
+
+Täpsed käsud, failiräsid ja piirid:
+`proofs/profile-simplification-20261211/verification.json`.
+
+Pakett lähtub täpsest `9d893f0` allikapuust ja kasutab olemasolevat Maci
+paigaldustöövoogu. Selles sammus ei paigaldata sõltuvusi ega muudeta SQL-i,
+Storage'i, autentimist või teenuse seadistusi.
+
+## Paigaldus pärast valmis paketi saamist
+
+Laadi valmis pakett alla ja paki Downloads-kaustas lahti. Käivita
+olemasolevas `/Users/taivo/selqiro` projekti terminalis:
+
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-profiili-lihtsustamine-20261211/uuenda.py" --publish
+```
+
+Oodatav commit'i pealkiri on **Simplify public profiles by removing product
+showcases**. Verceli Ready / Production on eraldi kontroll, mida paigaldaja
+ise ei kinnita. Lõpus saadud **SAADA SEE FAIL:** rida osutab sama jooksu
+JSON-raportile Downloads-kaustas; paigaldaja valib faili Finderis.
+
+Kui jooks peatub, säilita sama raport, pakett ja päevikud. Täpne STOP-teade
+määrab jätkamise; varasemaid päevikuid ega avaldatud pakette ei lähtestata.
 
 ## Üks päris kasutajakatse pärast Ready / Production staatust
 
-1. Ava **Minu ala → Minu profiil** ja kirjuta tutvustusse paar rida.
-2. Salvesta ning ava sama profiili avalik vaade. Tutvustus peab olema üks kord
-   enne pakkumisi; reavahetused peavad säilima.
-3. Soovi korral tühjenda tutvustus ja salvesta. Avalikult profiililt peab selle
-   jaotis kaduma; varem salvestatud tekst ei tohi tagasi ilmuda.
+1. Ava avalik profiil, kus varem oli Tootenäidiste plokk.
+2. Kontrolli, et tutvustuse järel on tegelikud pakkumised ning Tootenäidiste
+   plokki enam ei kuvata.
+3. Ava üks teenus või kuulutus ja tule profiilile tagasi. Pakkumise avamine
+   ja profiilile naasmine peavad toimima.
 
 Varasemad fotode, mustandist avaldamise, avaldamisaja järjestuse ja asukoha
-vastuvõtud säilivad. Neid pole selle väikese kuvamuudatuse tõttu vaja korrata.
-Järgmine töö on jälgimise serverileping ja kitsas värske kataloogilugemine
-faili `docs/architecture/profile-introduction-following-audit-20261210.md` järgi.
+vastuvõtud säilivad oma tõendiulatuses. Eelmise tutvustuse vastuvõtt on failis
+`profile-introduction-accepted-20261210.json`.
+
+Kinnitatud sisustruktuur on failis
+`docs/architecture/profile-content-decision-20261211.md`. Järgmine suurem
+etapp on jälgimise serverileping koos varasema auditi piiratud värske
+kataloogilugemisega; sellele järgnevad piltidega teated ja päris Uudised.
