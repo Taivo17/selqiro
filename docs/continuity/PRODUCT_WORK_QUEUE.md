@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96` on paigaldatud ja teate lisamine kasutaja kinnitatud. Praegu valmib pisipiltide, selgete salvestusnuppude ja lilla tunnusvärvi viimistlus**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96` on paigaldatud ja teate lisamine kasutaja kinnitatud. Pisipiltide, selgete salvestusnuppude ja lilla tunnusvärvi 3b8b444 on Macis olemas; 43 testi ja build-käsk läbisid, kuid build’i järelkontrolli peatus vajab uut eraldi jätkamispakki**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -204,3 +204,13 @@ Praegune töö on **teadete kujundus** tööharul `work/teadete-vaade-20261212`.
 paigalduse või diagnostika käske ei korrata. Selle järel **päris Uudised**:
 aktiivse profiili enda avaldatud avalik sisu koos jälgitavate profiilide
 sisuga, piiratud serveripõhiste lehekülgedena ja duplikaatideta.
+
+
+## Kujunduse paigalduse jätk — 12.12.2026 17:01 Europe/Tallinn
+
+Uus raport kinnitab kohalikku main 3b8b444 ning 43 läbitud testi. Build
+lõpetas exit 0, kuid väljundiräside kontroll peatus enne push’i. Järgmine
+tegevus on uus selqiro-teadete-kujunduse-jatk-20261212/jatka.py --publish;
+täpne käsk on HOSTED_PORTAL.md-s. Algset kujunduse paigaldajat ei korrata.
+Rakenduse commit säilib; uus jätk kontrollib Next.js-i sõltuvuslinke ja teeb
+ühe build’i enne avaldamist. Uudiste teostus järgneb kujunduse vastuvõtule.

@@ -33,41 +33,41 @@
     "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
     "Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Edasi teadete kujundus → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine."
   ],
-  "checkpoint": "Piltidega teated on main 3c92d96 / Ready 56s / Production. Maci jätkamisraport kinnitab ühe SQL-paigalduse ja sõltumatu järelkontrolli; kasutaja kinnitas teate lisamist. Uus eraldi kujundusparandus lisab pisipildist avaneva galerii, selged salvestusnupud ja lilla teadete tunnusvärvi. 43 sihitud kontrolli, lint ja värske 72-teeline Next.js build läbisid; uue paigalduse ja päris kasutuskatse kinnitus on veel eraldi.",
+  "checkpoint": "Teadete kujundus 3b8b444 on Maci main-harus; 43 testi ja tööüleandmise kontroll läbisid. Värske build lõpetas exit 0, kuid järelkontroll peatus EXTERNAL_INPUT_SYMLINK_REFUSED juures enne väljundite räsitõendi salvestamist ja push’i. Production/main jääb 3c92d96. Eraldi jätk säilitab algsed tõendid, kontrollib Next.js-i sõltuvuslinke ja teeb ühe uue build’i enne sama rakenduse commit’i avaldamist.",
   "environment": [
-    "Kasutaja Mac: olemasolev selqiro projekt; paigaldatud main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a ja puu 1cb171a37371343b9bfee2c6eb19388b1da1ae6c.",
-    "Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.",
-    "Selles tööetapis muudetakse ja kontrollitakse kasutajaliidest. Hosted-andmebaasi, Storage’i, võtmeid ega teenuse seadistusi ei muudeta."
+    "Kasutaja Mac: olemasolev ~/selqiro; peatunud käivituse järgi main 3b8b444, puu da0885d4392232bcf37561a7ec690b79952e5980.",
+    "GitHubi main ja Production: 3c92d96. Uut rakenduse commit’i ei looda ning algse rakenduse tööharu sihti ei nihutata.",
+    "Jätk kasutab sama kontrollitud originaalabikoodi uut muutmata koopiat ja eraldi päevikukausta. Algse päeviku lukk võetakse ainult samaaegse käivitamise vältimiseks; vanu faile ei kirjutata."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "43/43 sihitud galerii, avaliku teadekaardi ja pildilaadimise kontrolli läbisid; null ebaõnnestumist ja null vahelejäetud testi. Ühise galerii senine vaikimisi vaade, pisipildi otseavamine, ühe foto juht, fookuse tagastus ning pildilaadimise järjekord/taastumine on kontrollitud sünteetilisel DOM-piiril.",
-    "Sihitud ESLint ja värske Next.js16.4.6 build koos TypeScriptiga läbisid. 72 route’i; 975 ehitussisendi räsi jäi samaks. Vajalikud lilla kujunduse klassid on koostatud CSS-is.",
-    "Päris brauserikatse ei lõpetanud: kohalik Chromiumi binaar puudub ja pilvebrauser ei pääsenud kohaliku serverini (ERR_CONNECTION_REFUSED). Sünteetiline DOM-katse ei tõenda füüsilist telefoni ega brauseri küljendust. Uue Productioni kasutuskatse jääb eraldi.",
-    "Täpsed käsud, logid, lähteräsid ja piirid: proofs/announcement-presentation-20261212/verification.json. Uut SQL-kontrolli ega varasemat paigaldust selle UI-muudatuse jaoks ei korrata.",
-    "Uue kasutajaliidese paigaldaja 19/19 kontrolli läbisid eraldatud päris Git-hoidlatega, sh muutmata kasutajafailide säilitamine, ebaselge push’i kontrolllugemine, lõpetatud kontrollide taaskasutus ja muutunud buildi tõrjumine. Täpne tõend: tests/announcement-presentation-runner-proof.json; see ei ole Maci käivitus."
+    "Kasutaja uue Maci raporti 43/43 sihitud testi ja genereeritud tööüleandmise kontroll on läbitud; build-käsk lõpetas exit 0 ning kõik 150 käsuprotsessi on lõpetatuks kinnitatud. Build’i väljundite räsitõend ja build-check kirje puuduvad.",
+    "Sama kontrolli viga korrati olemasoleva kohaliku Next.js build’i väljunditel: .next/node_modules sisaldab sharp’i ja @aws-sdk/client-s3 suhtelisi linke sama projekti node_modules-kausta. Maci raport ei nimeta konkreetset tõrjutud linki; jätk kontrollib seetõttu esmalt kõiki algseid sisendeid muutmata range kontrolliga.",
+    "Uue väljundikontrolli 25/25 failisüsteemikatset läbisid. Olemasoleva kohaliku build’i lugemine kinnitas 1695 faili, 1978 kirjet ja kaks lubatud sõltuvuslinki; rakenduse teste ega build’i siin ei korratud.",
+    "Jätkamise 9/9 kontrollrühma läbisid päris ajutiste Git-hoidlate, lukkude, päevikute ja raportifailidega. Uus build on nendes katsetes käsupiiril simuleeritud; kordusel säilivad tõendid ja ebaselge push kinnitatakse lugemisega. Täpne tõend: tests/announcement-presentation-continue-proof.json. Kõik uued Python-failid läbivad Python 3.9 süntaksikontrolli.",
+    "Päris Maci jätkamine, uus main push, Verceli Ready / Production ja uus kujunduse kasutuskatse on eraldi järgmised tõendid."
   ],
-  "next_action": "Käivita uus selqiro-teadete-kujundus-20261212/uuenda.py --publish Maci tavapärases projekti terminalis pärast paki väljastamist. See kontrollib main 3c92d96 alust, hangib täpse kontrollitud tööharu commit’i, teeb sihitud testid ja värske build’i ning saadab sama commit’i main-harusse. Edasi sama commit’i Ready / Production ja pisipiltide/salvestusnupu kasutuskatse. Seejärel päris Uudised.",
+  "next_action": "Käivita Macis uus selqiro-teadete-kujunduse-jatk-20261212/jatka.py --publish. Jätk loeb täpselt peatunud algset päevikut, säilitab 43 testi ja tööüleandmise kontrolli ning teeb ühe uue build’i koos parandatud sõltuvuslinkide kontrolliga. Seejärel sama rakenduse 3b8b444 täpne push, uus raport, Ready / Production ja pisipiltide/nuppude tegelik katse. Algset uuenda.py käsku selle peatuse järel ei korrata.",
   "production": [
-    "Piltidega teated main 3c92d96 on paigaldatud: raport complete, push verified, üks apply ja eraldi read-only verify; sama commit on kasutaja kuvatõmmisel Ready 56s / Production.",
-    "Kasutaja kinnitas teate lisamist ning palus parandada nupu ja fotode kujundust. Mustandi taasavamise, profiilivahetuse ja telefoni teadete kasutuskatset sellest lühikinnitusest ei järeldata.",
-    "Jälgimise 22a9e04 arvuti/telefoni ja profiilide eraldatuse varasem vastuvõtt säilib. Kõik muud varasemad vastuvõtud säilivad oma tõendiulatuses.",
-    "Uus pisipiltide ja lilla teadete kujundus on kohalikult kontrollitud; uus commit/Production ning kasutaja tegelik kujunduskatse on eraldi järgmine samm."
+    "Production/main on 3c92d96; piltidega teadete algne paigaldus ja lisamine on kinnitatud.",
+    "Kujunduse 3b8b444 on Macis olemas, kuid 15:01 UTC raport kinnitab push_attempted=false. Selle versiooni Preview build läbis varem; Preview ei tõenda Productioni avaldamist.",
+    "Uus jätk ei tee andmebaasi, Storage’i, lähtekoodi, sõltuvuste ega keskkonnaseadete muudatusi. Kontrollitud sama commit saadetakse main-harusse alles pärast tõendatud build’i.",
+    "Varasemad jälgimise ja teadete vastuvõtud säilivad oma tõendiulatuses; mustandi taasavamist, profiilivahetust ja telefoni kasutust ei järeldata üksnes teate lisamise kinnitusest."
   ],
   "read_next": [
-    "docs/continuity/profile-announcements-accepted-20261212.json — paigaldatud 3c92d96 ja tegeliku kasutajakinnituse piir.",
-    "docs/architecture/profile-announcement-presentation-20261212.md — pisipiltide ja tunnusvärvi leping.",
-    "docs/continuity/proofs/announcement-presentation-20261212/verification.json — uue kujunduse sihitud kontrollid ja build.",
-    "scripts/releases/announcement_presentation/README.txt ning docs/continuity/HOSTED_PORTAL.md — üks kehtiv käivituskäsk.",
-    "docs/architecture/profile-announcements-and-own-news-20261212.md ning PRODUCT_WORK_QUEUE.md — järgnev Uudiste ulatus."
+    "docs/continuity/announcement-presentation-build-stop-20261212.json — peatunud käivituse täpne tõend ja piir.",
+    "docs/architecture/announcement-presentation-continuation-20261212.md — sõltuvuslinkide kontroll ja jätkamise leping.",
+    "scripts/releases/announcement_presentation_continue/README.txt — uus üks käivituskäsk.",
+    "tests/announcement-presentation-continue-proof.json — sihitud runner’i kontrollid; mitte Maci käivituse tõend.",
+    "docs/architecture/profile-announcements-and-own-news-20261212.md — järgmine Uudiste etapp."
   ],
-  "recorded_on": "12.12.2026 Europe/Tallinn — teadete paigaldus vastu võetud; pisipiltide ja nuppude viimistlus",
+  "recorded_on": "12.12.2026 Europe/Tallinn — kujunduse Maci build läbis; järelkontrolli jätkamine",
   "source": {
-    "Paigaldatud alus": "main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a; tree 1cb171a37371343b9bfee2c6eb19388b1da1ae6c. Maci raport, värske GitHubi main-lugemine ja kasutaja sama commit’i Ready / Production kuvatõmmis kattuvad.",
-    "Vastuvõtt": "profile-announcements-accepted-20261212.json säilitab raporti räsi, SQL-i järelkinnituse, taaskasutatud 82 testi ja 77 buildifaili ning eraldi Verceli/kasutaja kinnituse. Algseid väljastatud pakke, SQL-i ega diagnostikat ei korrata.",
-    "Praegune tööharu": "work/teadete-vaade-20261212 algab täpselt paigaldatud 3c92d96 commit’ist. Muutus puudutab teadete kujundust ja ühise galerii valikulist pisipildivaadet. Algne PR #11 säilib varasema teostuse ülevaatena; seda ei ühendata eraldi.",
-    "Kasutaja soov": "Teate all pisipildid, vajutades vastava foto galerii; selgelt nähtav salvestamine; teadetele eraldi värvus nagu toodetel, teenustel ja tööl. Valitud toon on lilla.",
-    "Järgmine tooteetapp": "Päris Uudised aktiivse profiili enda avaldatud avalikust sisust ja tema jälgitavate profiilide sisust. Selle kujundusparandusega koondvoogu veel ei avata."
+    "Paigaldatud Production": "main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a; varasem teadete SQL, Ready / Production ja teate lisamine on oma tõendiulatuses vastu võetud.",
+    "Maci lähtekood": "Uus raport kinnitab kohalikku main 3b8b44432ec798912f04593b110615999787e270, puud da0885d4392232bcf37561a7ec690b79952e5980, puhtaid faile ja 43 läbitud testi. push_attempted=false.",
+    "Peatunud käivitus": "announcement-presentation-build-stop-20261212.json seob täpse raporti a472a3d9449c70eeaca7e5b79a484f9eb1bdc3798bf7530639f6deef4a2c850a; algseid pakke ja päevikuid ei muudeta.",
+    "Jätkamise lähtekood": "work/teadete-kujunduse-jatk-20261212 sisaldab uut eraldi runner’it ja tööjärge. Algne work/teadete-vaade-20261212 jääb täpselt commit’ile 3b8b444. Jätk avaldab sama rakenduse commit’i, mitte runner’i tööharu.",
+    "Järgmine tooteetapp": "Pärast kujunduse Ready / Production ja tegelikku pisipiltide/nuppude katset jätkub aktiivse profiili enda ning tema jälgitavate profiilide avalik Uudiste voog."
   },
-  "stop_rule": "Säilita kasutaja muudatused ja varasemad paketid/päevikud. Uus kasutajaliidese paigaldaja nõuab täpset main-alust või oma tõendatud jätkuseisu; lahknevust ei parandata force-push’i, reset’i ega puhastusega. See ei tee SQL-i, Storage’i ega teenuse seadistuse muudatusi. Ebaselge push kontrollitakse lugemisega; sama kirjutust pimesi ei korrata."
+  "stop_rule": "Säilita algne ZIP, selle päevik ja kasutaja failid. Jätk seob täpse peatunud raporti ning nõuab samu lähtefaile, Giti indexit, Node’i, sõltuvusi ja keskkonnafailide metaandmeid. Ainult .next/node_modules all olevad suhtelised lingid sama kontrollitud projekti sõltuvustesse on lubatud. Ebaselget uut build’i või push’i ei korrata pimesi. Lahknevus peatab ilma reset’i, force-push’i, kustutuse või SQL-ita."
 }
