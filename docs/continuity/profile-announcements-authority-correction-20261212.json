@@ -1,0 +1,68 @@
+{
+  "format": "selqiro-profile-announcements-authority-correction-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "input_diagnostic_sha256": "58de97ac2481f94b67080f4bd3569ec4838f22b6d94dc5bdd23042d6d62c0d6d",
+  "original_failed_report_sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570",
+  "interpretation": {
+    "current_blocking_predicate": "storage_owner_role_usage=false",
+    "current_exact_guard_sqlstate": "42501",
+    "original_opaque_cli_error_cause": "not retroactively established",
+    "catalog_state": "before",
+    "original_database_apply_count": 0
+  },
+  "correction": {
+    "policy_authority": [
+      "inherited authority from actual storage.objects owner",
+      "registered SIGHUP/string supautils.policy_grants for exact current role and relation"
+    ],
+    "ordinary_lock_privileges": "actual PG17 SHARE ROW EXCLUSIVE and bucket FOR SHARE prerequisites checked separately",
+    "role_or_acl_grants": false,
+    "ownership_changes": false,
+    "provider_setting_changes": false,
+    "final_database_authority_enforcement": "actual LOCK and CREATE POLICY operations remain in guarded transaction"
+  },
+  "preserved_sql": {
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c",
+    "changes_sha256": "4b00eccfae687e26184dfc07605b4faa778b559353b9577f84c8df35fa86ec9f"
+  },
+  "corrected_files_sha256": {
+    "execution-prerequisite.sql": "339c689439b14da724348bc6d21e3d885e2c30dfb19f3935cdea0e25bda0c3a5",
+    "preflight.sql": "2661623f4e8c7fa4d12d26791431f6f26991b1773c81240dd9ca4a522d3128c9",
+    "apply.sql": "779c57928bb0a3e944e74acdb10769d44259311d765c4b14e38f1b8f55702aaf",
+    "verify.sql": "af8c055ebe34bef3372ce8f13e3a5b2033b7794bee3125a977c9c4575adc3335"
+  },
+  "contract_sha256": "c74cfa6db0d4685a730cd520fbd2d379e884542b585ea2f0987609718a8a392d",
+  "primary_source": {
+    "repository": "supabase/supautils",
+    "revision": "f5f96758c728d88a61d8eb6f860f966745ee49b9",
+    "registration": "https://github.com/supabase/supautils/blob/f5f96758c728d88a61d8eb6f860f966745ee49b9/src/supautils.c",
+    "exact_role_and_table": "https://github.com/supabase/supautils/blob/f5f96758c728d88a61d8eb6f860f966745ee49b9/src/policy_grants.c",
+    "hosted_delegation_configuration": "not inferred from provider source; checked fresh by guarded installer"
+  },
+  "verification": {
+    "fixture": "isolated PostgreSQL17.6, non-superuser",
+    "check_groups": 13,
+    "passed": true,
+    "evidence": "tests/profile-announcements-v1/sql/authority-proof.json",
+    "receipts": "tests/profile-announcements-v1/sql/authority-receipts.json",
+    "native_supautils_hook_tested": false,
+    "registered_metadata_parser_test": "explicit synthetic test copies only",
+    "live_database_writes": 0
+  },
+  "continuation": {
+    "package_name": "selqiro-profiili-teadete-jatk-20261212",
+    "entry": "jatka.py --publish",
+    "phase": "source frozen and 24 focused checks passed; sealed artifact validates exact candidate overlay and CSS equivalence",
+    "preserve_original_package_and_journal": true,
+    "preserve_diagnostic_package_and_journal": true,
+    "reuse_saved_application_tests_and_build": "requires original evidence, application/dependency inputs and current bounded source checks",
+    "fresh_handoff_check": true,
+    "maximum_apply_attempts": 1,
+    "independent_readback_before_commit_push": true,
+    "accepted_database_state_not_claimed": true,
+    "focused_checks_passed": 24,
+    "focused_evidence": "tests/profile-announcements-continue-v1/proof.json",
+    "css_equivalence": "required separate frozen before/after tree proof included in sealed artifact"
+  }
+}

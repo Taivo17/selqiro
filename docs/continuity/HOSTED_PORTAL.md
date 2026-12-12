@@ -95,17 +95,38 @@ ei säilinud tuvastatavat SQLSTATE'i ega eranditunnust; konkreetset põhjust ei
 saa selle raporti järgi nimetada. GitHubi main on endiselt `22a9e04`.
 
 Täpsed seosed on failis
-`profile-announcements-preflight-stopped-20261212.json`. Järgmine käsk on
-eraldi **ainult lugemise diagnostika**
-`selqiro-profiili-teadete-eelkontroll-20261212/loe_seis.py`.
-See säilitab algse paigaldaja, päeviku, lähtekoodi, sõltuvused ja build'i;
-kontrollib nende seoseid ning teeb kõige rohkem ühe päringu. Käsu kordamisel
-antakse tagasi sama raport. Eelkontrolli õigused ja kataloogiseis kuvatakse
-eraldi; ainult diagnostika tulemus ei tõenda paigaldust.
+`profile-announcements-preflight-stopped-20261212.json`. Eraldi ainult
+lugemise diagnostika lõpetati kell 13.26; selle vastuvõtt on failis
+`profile-announcements-preflight-accepted-20261212.json`.
 
-Diagnoosi järel saab jätkata täpselt seotud paigaldust, kasutades säilinud
-teste/buildi. Uut rakenduse testi- või buildiringi praegune tõrge ei põhjenda.
-Seejärel võetakse vastu uue raportiga sama commit'i Ready / Production.
+## 12.12 kell 13.26: praegune õigusekontrolli takistus tuvastatud
+
+Üks read-only päring lõpetas koodiga 0. Täpne algne õigusekontroll tagastas
+`42501`: ainus väär eeldus oli `storage_owner_role_usage`, ülejäänud 15
+kontrolli läbisid. Kataloog vastab täpselt oodatud `before` seisule. Algne
+päevik, lähtekood, sõltuvused, 82 testi tõendid ja 77 buildi kontrollfaili
+säilisid muutumatult; apply on endiselt 0. See tõendab praegust takistust,
+mitte varasema üldise CLI-vea täpset põhjust tagantjärele.
+
+Parandatud eeltingimus kontrollib tegeliku tabeli omaniku päritud õigust või
+Supabase'i registreeritud täpset poliitikaõiguse delegeerimist. Sama
+toetatud kontrolliviis on varasemates Selqiro Storage'i väljalasetes olemas.
+Eraldi kontrollitakse päriselt vajalikke tabeli- ja realuku õigusi.
+Rolli liikmesust, omanikku ega teenuse seadistust ei muudeta. Muudatuse
+tegelik SQL-keha ning enne/pärast kataloogiräsid jäävad samaks.
+
+13 sihitud PostgreSQL17.6 kontrollrühma läbisid. Kohalik Supautils-hook
+puudub; 16 registreeritud seadistuse parserijuhtu on selgelt sünteetilised.
+Tegelik hosted-eeltingimus ja SQL-operatsioonid jõustavad õigused värskelt.
+Täpsed piirid: `profile-announcements-authority-correction-20261212.json`.
+
+Jätkamise juhend on
+`scripts/releases/profile_announcements_continue/README.txt`. Eraldi
+jätkamispakk seob mõlemad raportid ja säilitab algsed päevikud. See kasutab
+kontrollitud säilinud rakenduse tõendeid, kontrollib uue tööüleandmise
+kooskõla ning lubab ühe paigalduskatse ja sõltumatu read-only järelkontrolli.
+Alles kinnitatud tulemuse järel tehakse commit/push. Seejärel võetakse
+vastu uue raportiga sama commit'i Ready / Production.
 Arvutis ja telefonis kontrollitakse kahe fotoga avaldamist, mustandist
 jätkamist, muutmist/kustutamist ning aktiivsete profiilide eraldatust.
 

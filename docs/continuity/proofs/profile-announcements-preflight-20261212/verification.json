@@ -184,10 +184,15 @@
     "branch": "work/profiili-teated-20261212",
     "draft_pr": 11,
     "remote_last_confirmed_head": "64dc7560e85317ca4cc785943f378c39d3f36c61",
-    "tree_creation": "rejected_by_automatic_approval_review",
-    "branch_ref_update_attempted": false,
-    "reason": "Retained short approval replies did not establish exact source/document upload authorization or destination trust; repository read confirmed public visibility. No further upload attempted.",
-    "next_action": "Upload prepared diagnostic source, tests and handoff documents to the authorized work branch and draft PR; main unchanged.",
-    "explicit_authorization_received": "2026-12-12: user replied Luban. to the exact public repository/work-branch/PR upload request"
+    "tree_creation": "confirmed_after_explicit_user_approval",
+    "branch_ref_update_attempted": true,
+    "next_action": "Finish exact guarded SQL authority correction and continuation; production announcement acceptance remains pending.",
+    "explicit_authorization_received": "2026-12-12: user replied Luban. to the exact public repository/work-branch/PR upload request",
+    "initial_automatic_review_rejection": "Retained short approval replies did not establish exact source/document upload authorization or destination trust; repository read confirmed public visibility. No further upload attempted.",
+    "remote_commit_confirmed": "997b68947a0e922adabe59c8e446df62dc29220e",
+    "remote_tree_confirmed": "78a392df5dc2f976578ef14810aeae270615223d",
+    "remote_parent_confirmed": "64dc7560e85317ca4cc785943f378c39d3f36c61",
+    "main_readback_unchanged": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+    "draft_pr_updated": true
   }
 }

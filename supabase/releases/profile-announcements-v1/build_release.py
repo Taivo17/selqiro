@@ -27,28 +27,7 @@ SET LOCAL statement_timeout='20s';
 SET LOCAL lock_timeout='2s';
 SET LOCAL idle_in_transaction_session_timeout='25s';
 """
-authority="""DO $announcements_authority$
-BEGIN
- IF current_user<>'postgres' OR current_setting('server_version_num')::integer<>170006
- OR NOT coalesce(has_schema_privilege('postgres','auth','USAGE'),false)
- OR NOT coalesce(has_table_privilege('postgres',to_regclass('auth.users'),'SELECT'),false)
- OR NOT coalesce(has_any_column_privilege('postgres',to_regclass('auth.users'),'UPDATE'),false)
- OR coalesce(row_security_active(to_regclass('auth.users')),true)
- OR NOT coalesce(has_schema_privilege('postgres','account_lifecycle_private','USAGE'),false)
- OR NOT coalesce(has_table_privilege('postgres',to_regclass('account_lifecycle_private.account_states'),'SELECT'),false)
- OR NOT coalesce(has_any_column_privilege('postgres',to_regclass('account_lifecycle_private.account_states'),'UPDATE'),false)
- OR coalesce(row_security_active(to_regclass('account_lifecycle_private.account_states')),true)
- OR NOT coalesce(has_schema_privilege('postgres','storage','USAGE'),false)
- OR NOT coalesce(pg_has_role('postgres','supabase_storage_admin','USAGE'),false)
- OR NOT coalesce(has_table_privilege('postgres',to_regclass('storage.objects'),'SELECT'),false)
- OR NOT coalesce(has_table_privilege('postgres',to_regclass('storage.buckets'),'SELECT'),false)
- OR coalesce(row_security_active(to_regclass('storage.objects')),true)
- OR coalesce(row_security_active(to_regclass('storage.buckets')),true) THEN
-  RAISE EXCEPTION 'PROFILE_ANNOUNCEMENTS_EXECUTION_AUTHORITY_REQUIRED' USING ERRCODE='42501';
- END IF;
-END;
-$announcements_authority$;
-"""
+authority=read('execution-prerequisite.sql')
 def state(value):
  return f"CASE WHEN {value}->>'baseline'={q(pins['baseline_sha256'])} AND ({value}->>'absent')::boolean AND NOT ({value}->>'namespace_occupied')::boolean THEN 'before' WHEN {value}->>'baseline'={q(pins['baseline_sha256'])} AND {value}->>'installed'={q(pins['installed_sha256'])} THEN 'after' ELSE 'unknown' END"
 def guard(expected):
@@ -90,7 +69,7 @@ contract={'format':'selqiro-profile-announcements-release-contract-v1',**pins,
  'source_commit':'22a9e04f7ce51d81cfaa0fe457c567945ac03148','source_tree':'721043a84053fc0f846d70b8f876ae5e88da1b9c',
  'following_baseline_sha256':'dec0dbd1c126098657cafa897df3778ad9207de14e575c3eaa397b46b20fe71c',
  'following_installed_sha256':'10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974',
- 'changes_sha256':sha(changes),'sql_sha256':{n:sha(read(n)) for n in ['preflight.sql','apply.sql','verify.sql','state-query.sql','changes.sql','baseline-query.sql','new-catalog-query.sql',*parts]},
+ 'changes_sha256':sha(changes),'sql_sha256':{n:sha(read(n)) for n in ['preflight.sql','apply.sql','verify.sql','execution-prerequisite.sql','state-query.sql','changes.sql','baseline-query.sql','new-catalog-query.sql',*parts]},
  'receipt_keys':['format','run_nonce','stage','state','recognized','announcements_verified','media_policy_verified','read_only','baseline_sha256','installed_sha256'],
  'storage_bucket':'listing-publication-private','storage_namespace':'announcements-v1/',
  'new_provider_resources':False,'cleanup_grace_hours':24,'cleanup_write_drain_minutes':10,'cleanup_claim_limit':2}

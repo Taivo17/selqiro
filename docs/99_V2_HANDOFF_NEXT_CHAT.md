@@ -1,19 +1,19 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 12.12.2026 Europe/Tallinn — Storage’i eelkontrolli praegune takistus kinnitatud
+Seisukirje: 12.12.2026 Europe/Tallinn — Storage’i õiguse kontrolli parandus ja seotud jätkamine
 
 ## Praegune checkpoint
 
-Teadete Maci 82 testi, handoff ja build läbisid. 12.12 kell 13.26 diagnostika kinnitas: ainus väär eeldus on Storage’i omanikurolli päritud õigus (42501); baas on täpne before, apply=0, algne päevik/build säilinud. Parandatakse toetatud delegeeritud poliitikaõiguse kontrolli. Production 22a9e04.
+Teadete Maci 82 testi ja build säilivad. 13.26 diagnostika kinnitas Storage’i omanikurolli kontrolli takistuse, täpse before-seisu ja apply=0. Parandus läbis 13 SQL- ning jätkamine 24 sihitud kontrolli. Järgneb üks seotud Maci jätkamiskäsk; Production on endiselt 22a9e04.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** main 22a9e04f7ce51d81cfaa0fe457c567945ac03148; tree 721043a84053fc0f846d70b8f876ae5e88da1b9c. Värske GitHubi lugemine kinnitas sama alust; järgnev Maci pakett nõuab seda täpselt.
-- **Tööharu:** work/profiili-teated-20261212; draft PR #11. Kasutaja andis nüüd täpse loa diagnostika lähtekoodi, testide ja tööjärje dokumentide avalikku GitHubi saatmiseks. Remote kontrollitud alus 64dc7560; lähtekoodi üleslaadimine jätkub.
+- **Tööharu:** work/profiili-teated-20261212 ja draft PR #11: diagnostika salvestatud 997b6894, puu 78a392df; main eraldi kinnitatud endiselt 22a9e04. Täpne avaliku üleslaadimise luba on olemas. Parandatud SQL-i jätk lisatakse samale tööharule.
 - **Tooteotsus:** docs/architecture/profile-announcements-and-own-news-20261212.md täpsustab oma sisu Uudistes. See asendab vanema ainult jälgitavate profiilide sõnastuse. Käesolev väljalase ei ava koondatud Uudiste voogu.
 - **Kontrollid:** docs/continuity/proofs/profile-announcements-20261212/verification.json seob kohalikud testid, buildi, allikaräsid ja piirid. SQL/runneri tõendid on seal viidatud; need ei ole hosted Supabase katse.
-- **Paigalduspakk:** selqiro-profiili-teated-20261212.zip sisaldab kogu muutust, täpset lähtepuud, Maci värskeid kontrolle ning eraldi SQL-eelkontrolli, üht päevikustatud apply-katset ja sõltumatut järelpäringut. Paketi lõplik räsi/kandidaatpuu kinnitatakse eraldi väljastuskviitungis.
+- **Paigalduspakk:** Uus selqiro-profiili-teadete-jatk-20261212.zip seob täpselt algse peatunud jooksu, lõpetatud diagnostika, parandatud SQL-i ja eraldi jätkamispäeviku. Algseid pakke ega päevikuid ei muudeta. Lõplik ZIP-räsi, kandidaatpuu ja piiratud CSS-võrdlus on eraldi väljastustõendis.
 - **Varasem vastuvõtt:** profile-following-accepted-20261212.json säilitab jälgimise Maci raporti, SQL-kinnituse ning arvuti/telefoni ja profiilivahetuse kasutajakinnituse. Jälgimise paigaldust ega vana diagnostikat ei korrata.
 - **Peatunud jooks:** profile-announcements-preflight-accepted-20261212.json seob uue raporti 58de97ac2481…, täpse enne-seisu ja ainsa puuduva Storage-rolli pärimisõiguse. Algne ZIP ja päevik säilivad; uus jätk kasutab seniseid teste/buildi.
 
@@ -24,7 +24,7 @@ Teadete Maci 82 testi, handoff ja build läbisid. 12.12 kell 13.26 diagnostika k
 - Algse Maci runneri/paketi 28/28 kohalikku testi läbisid. Kasutaja uus Maci raport kinnitab 82/82 rakenduse testi, handoff’i ja Next.js16.4.6 buildi; 77 buildi faili on päevikus seotud. Neid kontrolle ei korrata diagnostika jaoks.
 - Värske Next.js16.4.6 Turbopack build läbis, 72 route’i; 983 ehitussisendi räsi jäi samaks. TypeScript ja sihitud lint läbisid. Mõlema uue API-tee jälitusmanifest sisaldab native-pilditöötluse faile, Sharpi ja libvipsi.
 - Automaatset GUI-/telefonikatset ei loeta tehtuks: kohalik Chromiumi käivitusfail puudub. Tegelik foto valimine, mustandist jätkamine ja avalik galerii kontrollitakse kasutaja portaalis pärast sama väljalaske Ready / Production kinnitust.
-- Eraldi diagnostika 39 kontrolli läbisid: 8 PostgreSQL17.6, 10 sidumise, 13 veaväljundi ja 8 töövoo/paketi katset. Täpne uus tõend on profile-announcements-preflight-20261212/verification.json; Maci diagnostika kinnitatud; päris teate avaldamine ootel.
+- Diagnostika 39, parandatud SQL-õiguse 13 PG17.6 kontrollrühma ning jätkamiskäsu 24 kontrolli läbisid. Jätkamise tõend: tests/profile-announcements-continue-v1/proof.json. Supautils-hook puudub kohalikult; 16 parserivarianti on sünteetilised, hosted SQL jõustab päris õigused. Teate kasutuskatse on ootel.
 
 ## Production / kasutajaliides
 
@@ -35,18 +35,18 @@ Teadete Maci 82 testi, handoff ja build läbisid. 12.12 kell 13.26 diagnostika k
 
 ## Üks järgmine töö
 
-Salvesta lubatud diagnostika GitHubi tööharule. Koosta täpselt seotud SQL-õiguse eelkontrolli parandus, kasutades juba olemasolevat toetatud poliitikaõiguse delegeerimist; säilita Maci testid/build. Seejärel üks guarded apply ja sõltumatu readback, commit/push ning sama commit’i Ready / Production ja teate kasutuskatse. Koondatud Uudised jääb järgmiseks.
+Käivita Maci projekti kaustas uus selqiro-profiili-teadete-jatk-20261212/jatka.py --publish; hoia mõlemad varasemad pakid alles. Jätk kontrollib säilinud teste/buildi ja lähtepuud, teeb värske handoff-kontrolli, SQL-eelkontrolli, ühe apply ning sõltumatu readback’i. Edasi sama commit’i Ready / Production ja teate kasutuskatse. Koondatud Uudised jääb järgmiseks.
 
 **Peatumisel:** Säilita algne teadete paigalduspakk, päevik ja läbitud testid/build. Diagnostika näitas 42501 ning storage_owner_role_usage=false, kuid ei ole paigaldusluba ega apply-kviitung. Õigusi, rolle ega Storage’i seadistust ei laiendata. Kasuta täpset toetatud eelkontrolli ja lõpliku SQL-i õiguste jõustamist. Kasutaja täpne luba avalikule tööharule/PR #11-le saatmiseks on nüüd olemas. Main jääb guarded paigalduseni 22a9e04 peale.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/profile-announcements-preflight-accepted-20261212.json — uus read-only diagnoos, säilinud kontrollid ja selge GitHubi luba.
+- docs/continuity/profile-announcements-authority-correction-20261212.json — praegune takistus, täpne SQL-parandus ja kontrollide piirid.
 - docs/continuity/proofs/profile-announcements-preflight-20261212/verification.json — ühe päringuga diagnostika 39 kontrolli, faili räsid ja kohaliku katse piirid.
 - docs/architecture/profile-announcements-and-own-news-20261212.md — kehtiv sisude ja oma Uudiste otsus.
 - docs/continuity/proofs/profile-announcements-20261212/verification.json — kohalike katsete/buildi täpne tõend ja piirid.
 - src/features/profile-announcements/README.md ning src/server/profile-announcements/README.md — koostamise, taastumise, piltide ja avalike lugemiste leping.
-- supabase/releases/profile-announcements-v1/README.md ja expected-contract.json — guarded SQL ning range järelkontroll.
+- scripts/releases/profile_announcements_continue/README.txt — säilinud tõenditega jätkamine; algsed kaustad jäävad alles.
 - scripts/releases/profile_announcements/README.txt — uue paigaldaja käivitamine ja sama jooksu kontrollitud jätkamine.
 - docs/continuity/HOSTED_PORTAL.md ning PRODUCT_WORK_QUEUE.md — paigaldatud alus, ettevalmistus ja järgnev järjekord.
 

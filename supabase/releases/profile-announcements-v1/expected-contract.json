@@ -8,9 +8,10 @@
   "following_installed_sha256": "10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974",
   "changes_sha256": "4b00eccfae687e26184dfc07605b4faa778b559353b9577f84c8df35fa86ec9f",
   "sql_sha256": {
-    "preflight.sql": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
-    "apply.sql": "a1082632f574bd8c186fceb7eb8d7b8e468e5daa5ab771d081d7e642417833a4",
-    "verify.sql": "28f28af407fc252ff2838f5d09adfefa4d8507b7427d970597ff7fce328e2b27",
+    "preflight.sql": "2661623f4e8c7fa4d12d26791431f6f26991b1773c81240dd9ca4a522d3128c9",
+    "apply.sql": "779c57928bb0a3e944e74acdb10769d44259311d765c4b14e38f1b8f55702aaf",
+    "verify.sql": "af8c055ebe34bef3372ce8f13e3a5b2033b7794bee3125a977c9c4575adc3335",
+    "execution-prerequisite.sql": "339c689439b14da724348bc6d21e3d885e2c30dfb19f3935cdea0e25bda0c3a5",
     "state-query.sql": "882ff938c9aa4faaa69855a19a3655605e113e9abacbc8749cd6d7d7238d9f8f",
     "changes.sql": "4b00eccfae687e26184dfc07605b4faa778b559353b9577f84c8df35fa86ec9f",
     "baseline-query.sql": "7337d03cba0e0af8b63a9adca0114f1f243611f00d97099ce9b486168a8e8a42",

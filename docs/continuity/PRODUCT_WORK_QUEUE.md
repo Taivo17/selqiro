@@ -177,3 +177,17 @@ paigaldavat päringut. Algne päevik ja tõendid säilivad. Järgmine samm on
 eraldi ühe päringuga `selqiro-profiili-teadete-eelkontroll-20261212/loe_seis.py`,
 seejärel selle raportile vastav täpne jätk. Paigaldajat pimesi ei korrata.
 Tõend: `profile-announcements-preflight-stopped-20261212.json`.
+
+## 12.12 kell 13.26: diagnostika vastu võetud
+
+Üks ainult lugemise kontroll kinnitas praeguse takistuse: vana eeltingimus
+nõuab Storage’i omanikurolli pärimist. Ülejäänud 15 kontrolli läbisid,
+algne päevik ja rakenduse tõendid säilisid, andmebaasi apply on 0.
+Täpsed tulemused: `profile-announcements-preflight-accepted-20261212.json`.
+
+Parandus arvestab toetatud täpset poliitikaõiguse delegeerimist ning tegelikke
+lukuõigusi. 13 sihitud PG17.6 kontrollrühma läbisid; Supautils-hook’i
+kohalikku katset sellest ei järeldata. Järgmine samm on eraldi seotud jätk
+`scripts/releases/profile_announcements_continue/README.txt` järgi.
+Jälgimise paigaldust ega õnnestunud rakenduse teste/buildi ei korrata.
+Teadete kasutuskinnitus ja oma + jälgitavate sisu Uudised jäävad järjekorda.
