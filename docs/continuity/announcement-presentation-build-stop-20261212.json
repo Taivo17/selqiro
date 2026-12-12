@@ -1,0 +1,39 @@
+{
+  "format": "selqiro-announcement-presentation-build-stop-v1",
+  "observed_on": "2026-12-12 Europe/Tallinn",
+  "report_filename": "selqiro-teadete-kujundus-20261212-raport-20261212-150103Z-72c905cd5080.json",
+  "report_sha256": "a472a3d9449c70eeaca7e5b79a484f9eb1bdc3798bf7530639f6deef4a2c850a",
+  "report_bytes": 75261,
+  "original_manifest_sha256": "d40278bc290d298233d5968c6b4ca5c489f16e127acf6d5abadac4515bb2cbcc",
+  "local_commit": "3b8b44432ec798912f04593b110615999787e270",
+  "local_tree": "da0885d4392232bcf37561a7ec690b79952e5980",
+  "remote_base": "3c92d96da20f8f2a8963a6368a3402dcf8049e1a",
+  "stage": "build",
+  "stop": "EXTERNAL_INPUT_SYMLINK_REFUSED",
+  "tests": {
+    "pass": 43,
+    "fail": 0,
+    "skipped": 0,
+    "command_index": 82
+  },
+  "handoff": {
+    "passed": true,
+    "command_index": 109
+  },
+  "build_command": {
+    "exit_code": 0,
+    "cleanup": "confirmed",
+    "command_index": 136,
+    "finished_at": "2026-12-12T15:01:01.206+00:00"
+  },
+  "commands": 150,
+  "all_process_cleanup_confirmed": true,
+  "build_output_fingerprint_saved": false,
+  "build_check_saved": false,
+  "push_attempted": false,
+  "database_operations": 0,
+  "storage_operations": 0,
+  "cause_scope": "The report has no offending link path. Existing local Next output reproduces the overly strict .next boundary using relative links to the same pinned project dependencies. Strict source/dependency input guards remain unchanged.",
+  "continuation": "Separate sealed runner; exact old journal read only, tests and handoff reused with identical inputs, one new build with bounded links, same application candidate push and independent readback.",
+  "raw_private_report_committed": false
+}

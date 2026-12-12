@@ -1,61 +1,35 @@
-# Selqiro — teadete kujundusparanduse paigaldus
+# Selqiro — teadete kujunduse peatunud paigalduse jätk
 
-12.12.2026 Europe/Tallinn. Paigaldatud alus on
-`main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a`,
-puu `1cb171a37371343b9bfee2c6eb19388b1da1ae6c`.
-Portaal: <https://selqiro.vercel.app>.
+12.12.2026 Europe/Tallinn. Raport kinnitab Maci main `3b8b444`, 43 läbitud
+testi ja edukalt lõpetanud build-käsku. Build’i väljundite järelkontroll
+peatus `EXTERNAL_INPUT_SYMLINK_REFUSED` juures enne push’i. Production on `3c92d96`.
 
-## Paigaldatud ja vastu võetud
+## Üks järgmine käsk
 
-Maci jätkamisraport lõppes 12.12 kell 14:00:36 Tallinna aja järgi olekuga
-`complete`: üks SQL-kirjutuskatse, eraldi read-only järelkontroll ning
-commit/push on kinnitatud. 82 rakenduse testi ja 77 buildifaili säilisid
-kontrollitult; jätk neid uuesti ei käivitanud. GitHubi main-puu kattub.
-Sama `3c92d96` on kasutaja kuvatõmmisel **Ready 56s / Production**.
-Kasutaja kinnitas teate lisamist.
-
-Täpsed seosed ja piirid: `profile-announcements-accepted-20261212.json`.
-Teadete paigaldus, selle diagnostika ja jätkamiskäsk on lõpetatud.
-Varasemad pakid ja päevikud jäävad ajalooks.
-
-## Praegune muudatus
-
-Uus `work/teadete-vaade-20261212` tööharu lisab avalikule teatele suure pildi
-asemel pisipildirea, millest avaneb galerii valitud foto juures. Teadete
-värvus on lilla ning salvestamise/avaldamise nupp saab üheselt tumeda tausta.
-Muudatuse leping: `docs/architecture/profile-announcement-presentation-20261212.md`.
-
-## Üks käivituskäsk
-
-Laadi uus `selqiro-teadete-kujundus-20261212.zip` alla ja paki lahti
-Downloads-kausta. Tavapärases Selqiro terminalis:
+Paki uus `selqiro-teadete-kujunduse-jatk-20261212.zip` Downloads-kausta ja käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teadete-kujundus-20261212/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teadete-kujunduse-jatk-20261212/jatka.py" --publish
 ```
 
-Käsk kontrollib main-haru, täpset lähteversiooni, puhast tööpuud ja indexit
-ning kinnitatud GitHubi sihtkohta. See hangib räsiga seotud tööharu commit’i,
-kontrollib selle eelkäijat ja puud, uuendab kohaliku main-haru, teeb
-sihitud rakendusetestid, tööüleandmise kontrolli ning värske build’i.
-Alles seejärel saadab sama commit’i GitHubi main-harusse ja kontrollib
-kaugseisu eraldi. Andmebaasipäringuid selles paranduses ei ole.
+Algse ZIP-i Downloads-kausta pole vaja; vajalikud täpsed muutmata abifailid
+on uues pakis kaasas. Senine paigalduspäevik peab alles olema. Jätk loeb ja
+lukustab selle, kuid kasutab kirjutamiseks eraldi uut päevikut.
 
-Kui kohalik töö või remote on vahepeal muutunud, säilib see ja käsk peatub.
-Lõpus väljastatakse täpne uus `SAADA SEE FAIL: <path>` raport ning Finder
-valib sama faili. Raporti puudumisel tuleb saata kuvatud STOP-rida.
-Uut tööharu PR-i ei ühendata enne selle käivituse lõpetamist eraldi.
+43 testi ja algse tööüleandmise kontroll säilivad samade sisendite korral.
+Üks uus build on vajalik, sest esimese ehituse väljundite räside salvestamine
+jäi pooleli. Lubatud on ainult Next.js-i suhtelised lingid `.next/node_modules`
+alt sama projekti eraldi kontrollitud sõltuvustesse. Muutunud sisend peatab.
 
-## Pärast uut Ready / Production kinnitust
+Jätk saadab täpselt rakenduse commit’i `3b8b444` main-harusse. Selle runner’i
+arendusharu ei ole uus rakenduse kandidaat. SQL-i ega Storage’i toiminguid pole.
+Algset `selqiro-teadete-kujundus-20261212/uuenda.py` käsku ei korrata.
 
-1. Ava olemasoleva teate muutmine: „Salvesta muudatused” peab olema tumelilla
-   ja loetav; uuel teatel on eraldi „Salvesta mustand”.
-2. Ava avaliku profiili Värske info: tekstile järgnevad väikesed pisipildid.
-   Vajuta teist pilti — galerii peab algama teisest fotost.
-3. Kontrolli sulgemist, edasi/tagasi liikumist ja sama vaadet telefonis.
-   Salvestamisel jääb aktiivse profiili senine haldusvoog samaks.
+## Käivituse tulemus
 
-Varem eraldi kinnitamata teate mustandi taasavamist, profiilide eraldatust
-ning telefoni avaldamist saab kontrollida sama lühikese kasutuskäigu käigus.
-Uudiste koondvoog ei ole selle kujundusparanduse osa; see on järgmine töö,
-kus ühendatakse aktiivse profiili enda ja tema jälgitavate profiilide avalik sisu.
+Saada lõpus `SAADA SEE FAIL: <path>` real nimetatud uus JSON-raport. Finder
+märgib täpselt sama faili. Kui raportit ei teki, saada kuvatud STOP-rida.
+
+Seejärel `3b8b444` Ready / Production ning olemasoleva teate teine pisipilt,
+galerii sulgemine/edasi-tagasi ja salvestusnupu loetavus arvutis ning telefonis.
+Selle vastuvõtu järel jätkub oma ja jälgitavate profiilide Uudiste etapp.

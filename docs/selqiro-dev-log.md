@@ -4424,3 +4424,17 @@ Päris brauseri/telefoni katset ei väideta; selle tulemus jääb eraldi.
 Uus väike Git-põhine kasutajaliidese paigaldaja läbis 19/19 kontrolli.
 Pakett seob pärast commit’i täpse lähtepuu, 43 rakenduse testi ja värske
 buildi nõude. SQL-i ega varasemaid suuri paigalduspakke ei käivitata.
+
+
+## 12.12.2026 — teadete kujunduse build-väljundite kontrolli jätk
+
+Maci 15:01 UTC raport: kohalik main 3b8b444, 43 testi ja handoff läbitud,
+build exit 0; järelkontroll peatus EXTERNAL_INPUT_SYMLINK_REFUSED juures enne
+väljundiräside salvestamist ja push’i. Algne range .next piir tõrjub Next.js-i
+suhtelisi pakilinke sama projekti kontrollitud node_modules-kausta.
+
+Uus eraldi jätk lubab täpselt need kontrollitud sõltuvuslingid, säilitab
+algse range sisendikontrolli ning varasemad 43 testi/handoff-tõendi. Üks uus
+build seob seekord väljundiräsid. Algne päevik on ainult loetav; uuel jätkul
+on eraldi päevik ja ühe-katse build/push piir. Rakenduse kood jääb 3b8b444;
+Production/main on seni 3c92d96. Uudiste töö järgneb selle kujunduse vastuvõtule.

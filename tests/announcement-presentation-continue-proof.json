@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "recorded_at_utc": "2026-12-12T15:11:57.394042+00:00",
+  "command": "python3 -I -B tests/announcement-presentation-continue.test.py",
+  "groups_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "fixture": "Temporary real Git repositories, bare origin and private journal files; Node/test/handoff subprocess outputs simulated at their command boundary.",
+  "application_tests_rerun": false,
+  "application_build_rerun": false,
+  "live_github_or_database_operations": false,
+  "mac_execution": false,
+  "simulated_commands": {
+    "original_simulated_builds": 9,
+    "continuation_simulated_builds": 6
+  },
+  "source_sha256": {
+    "tests/announcement-presentation-continue.test.py": "1b7949ae429c820e70c1c76c4561daeb2d61d8740ef69aa3482cdc19be370688",
+    "scripts/releases/announcement_presentation_continue/build_outputs.py": "c7067c20dd891da7d554a49218698e97fc0a8ad2053c955c066600547c38bd4e",
+    "scripts/releases/announcement_presentation_continue/prior.py": "021fbd1c0b510bc2ab1600311565cceb6c1d569c0b717a695d478363176af167",
+    "scripts/releases/announcement_presentation_continue/verification.py": "8537c04d75a940425846ad6ff43a324d7f588bc45922156e81e0033a5a956279",
+    "scripts/releases/announcement_presentation_continue/workflow.py": "2ac8d6a653a7c14cb6a47012ba1beed5acb42d86eaf3b43d4a8cd8c36b8280be"
+  }
+}
