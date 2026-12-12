@@ -1,0 +1,193 @@
+{
+  "format": "selqiro-profile-announcements-preflight-verification-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "input_report_sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570",
+  "original_manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+  "diagnostic_package": {
+    "filename": "selqiro-profiili-teadete-eelkontroll-20261212.zip",
+    "bytes": 43968,
+    "sha256": "b741583b12e390198c4c7f939f1d6fdb84bab98d9ee7faa652e9a11115daf7bc",
+    "entries": 16,
+    "manifest_sha256": "1b9cf52fae7c4ff8327d0b2e3c59ba2934066c6f4486db1b4dbe9157ccf5f018",
+    "entry_sha256": "b289673f4d930def9657b8c006b1254b7c17adcb8883ad2bc75519d307495e1e"
+  },
+  "tests": {
+    "total": 39,
+    "passed": true,
+    "groups": [
+      {
+        "path": "tests/profile-announcements-preflight-v1/native.mjs",
+        "passed": 8,
+        "evidence": "tests/profile-announcements-preflight-v1/proof.json",
+        "scope": "isolated PostgreSQL 17.6 fixture, non-superuser"
+      },
+      {
+        "path": "tests/profile-announcements-preflight-v1/binding.test.py",
+        "passed": 10,
+        "scope": "offline original source, journal, sealed package and build binding"
+      },
+      {
+        "path": "tests/profile-announcements-preflight-v1/error-summary.test.py",
+        "passed": 13,
+        "scope": "pure bounded error parsing and privacy"
+      },
+      {
+        "path": "tests/profile-announcements-preflight-v1/runner.test.py",
+        "passed": 8,
+        "scope": "workflow, replay, package integrity and local fault cases"
+      }
+    ]
+  },
+  "additional_validation": {
+    "actual_original_package_and_uploaded_report_bound_offline": true,
+    "original_temporary_journal_bytes_unchanged": true,
+    "independent_review": "no blocking findings in request-once journal, result parser, workflow, original read-only binding, transport and reporting",
+    "sealed_artifact_audit": {
+      "passed": true,
+      "unique_safe_regular_files": 16,
+      "payload_pins_verified_by_actual_bootstrap": 14,
+      "all_python_parses_as_3_9": true,
+      "help_exit": 0,
+      "publish_argument_exit": 2,
+      "unsupported_linux_no_argument_exit": 1,
+      "zip_crc_valid": true,
+      "package_bytes_preserved": true,
+      "database_calls": 0
+    }
+  },
+  "limits": {
+    "live_database_requests": 0,
+    "database_installation_performed": false,
+    "original_installer_changed": false,
+    "original_release_sql_changed": false,
+    "application_tests_repeated": false,
+    "application_build_repeated": false,
+    "mac_diagnostic_run": "awaiting user",
+    "production_announcement_acceptance": "pending",
+    "root_cause": "not established by the original failed report"
+  },
+  "preserved_mac_result": {
+    "application_tests": 82,
+    "handoff": "passed",
+    "build": "passed",
+    "database_apply_count": 0
+  },
+  "diagnostic_boundary": {
+    "maximum_database_requests": 1,
+    "repeated_command": "return preserved report without another request",
+    "read_only_sql": true,
+    "source_and_passed_build_checked_before_and_after": true,
+    "separate_private_journal": true,
+    "commit_push": false,
+    "raw_errors_keys_and_user_content_exported": false,
+    "result_is_installation_receipt": false
+  },
+  "source_hashes": {
+    "scripts/diagnostics/profile_announcements_preflight/README.txt": {
+      "bytes": 1521,
+      "sha256": "7e3cc0b956de0be0e43f4a0bec13172ad9ece889da77fbe561b1cbf0943a850d"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/binding.py": {
+      "bytes": 19161,
+      "sha256": "fa775b7d2364370696e08313732a199727adf7847c35dfd2d71a8b503745409b"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/bootstrap.py": {
+      "bytes": 4344,
+      "sha256": "522d45ffb3151c80ff3855d12008e871c7991446da61398890cdccdef3e93676"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/error_summary.py": {
+      "bytes": 15041,
+      "sha256": "656da9b7f2876e930a38d7206f0685638300dba2564845585aed07c1fe1392e1"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/journal.py": {
+      "bytes": 5976,
+      "sha256": "8a92dd1010e87a52193c026453a56b5f1f5d70b8cd23efa3a54950d2e2b9b9d5"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/package.py": {
+      "bytes": 3171,
+      "sha256": "886d923d523dbd1a758ed686f60ca0f00a432f2b1a80ec60d709ce25c726b174"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/parser.py": {
+      "bytes": 6028,
+      "sha256": "70a762548120f0fafeae56916d89055f48c51ea18e4de183c96675e3ea746f2d"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/process_cleanup.py": {
+      "bytes": 3930,
+      "sha256": "899c6d3d0287f94dd17d16c849955a7a148f36b8322a179403fefbcd2d56d7d0"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/process_snapshot.py": {
+      "bytes": 7092,
+      "sha256": "d0dd12d88379e781c9d9aa6632dbe21bc75d8ab53f60c28152fdcecc4a640bb2"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/reporting.py": {
+      "bytes": 4659,
+      "sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/reused-helpers.json": {
+      "bytes": 1578,
+      "sha256": "fd4b0c7a29ff68385e62a49941af7a1f12e5025349d765f50be976f5b3f2962b"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/support.py": {
+      "bytes": 3348,
+      "sha256": "4cb5358cfa24814038264220db8f4b0e43d5e0b6b2ba225d24caa89e1fc0c1af"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/transport.py": {
+      "bytes": 8607,
+      "sha256": "fd539a02e73a152139fc36f8531cb50e1b848eee5dcf222586ef768f599f9461"
+    },
+    "scripts/diagnostics/profile_announcements_preflight/workflow.py": {
+      "bytes": 7962,
+      "sha256": "a8fd334cfde2410d1e1cb76f1eb35a871cadf2fb4b990dec7d96ecccbe91cd40"
+    },
+    "supabase/diagnostics/profile-announcements-preflight-v1/build_diagnostic.py": {
+      "bytes": 8315,
+      "sha256": "f8d180fd365ae113a645584d705b5cedce01d309f0b6436c562c47531e83278f"
+    },
+    "supabase/diagnostics/profile-announcements-preflight-v1/diagnostic.sql": {
+      "bytes": 46802,
+      "sha256": "dad8c8c088afc16f79b2660aa76d05eb23cf56edc168fda580d418440deba3bc"
+    },
+    "supabase/diagnostics/profile-announcements-preflight-v1/expected-contract.json": {
+      "bytes": 1744,
+      "sha256": "cc08ab4a9a55e5f46ef430a41a629a4c2ffc6667517d385a6c92b6ddcd151842"
+    },
+    "tests/profile-announcements-preflight-v1/binding.test.py": {
+      "bytes": 17680,
+      "sha256": "8c45f6857111f1d6db4057b1189742e59a7e22a9764561408aeece81b5c7a5f5"
+    },
+    "tests/profile-announcements-preflight-v1/error-summary.test.py": {
+      "bytes": 11904,
+      "sha256": "558b900e59b2ee21a62cd749e7880acfc173ad659bb4f19693d8ef07022ce1de"
+    },
+    "tests/profile-announcements-preflight-v1/native.mjs": {
+      "bytes": 13605,
+      "sha256": "7f554955bad46fe2a99a9a32a645a20dd77c1560d18a07436f1162a163557ed8"
+    },
+    "tests/profile-announcements-preflight-v1/proof.json": {
+      "bytes": 1633,
+      "sha256": "6ac6c2739d4fc40ec5e9e693817749e02509a7aaf14c8ef3120359414628f3a1"
+    },
+    "tests/profile-announcements-preflight-v1/receipts.json": {
+      "bytes": 25812,
+      "sha256": "f0a793e5d82a9de341ad0f97009aa2c361749c19731eb052ecdeb2bbf56e0aa8"
+    },
+    "tests/profile-announcements-preflight-v1/runner.test.py": {
+      "bytes": 10058,
+      "sha256": "2f86f53debcd8146c5a0c3aa874f414d6cacb2df257708b25bdc6081d2fabbc2"
+    }
+  },
+  "source_publication": {
+    "local_change_commit": "620cd7d728539aede676500ff2b8934984cd0987",
+    "local_change_tree": "d0409beae9e93758be226dcbe9530d1165a38443",
+    "github_repository": "Taivo17/selqiro",
+    "repository_visibility_confirmed": "public",
+    "branch": "work/profiili-teated-20261212",
+    "draft_pr": 11,
+    "remote_last_confirmed_head": "64dc7560e85317ca4cc785943f378c39d3f36c61",
+    "tree_creation": "rejected_by_automatic_approval_review",
+    "branch_ref_update_attempted": false,
+    "reason": "Retained short approval replies did not establish exact source/document upload authorization or destination trust; repository read confirmed public visibility. No further upload attempted.",
+    "next_action": "Upload prepared diagnostic source, tests and handoff documents to the authorized work branch and draft PR; main unchanged.",
+    "explicit_authorization_received": "2026-12-12: user replied Luban. to the exact public repository/work-branch/PR upload request"
+  }
+}

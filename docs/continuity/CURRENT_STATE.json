@@ -33,28 +33,31 @@
     "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
     "Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Edasi piltidega teated → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine."
   ],
-  "checkpoint": "Piltidega profiiliteadete V2 teostus on ette valmistatud eraldi tööharul: Minu ala koostamine, mustandid, avaldamine, muutmine/kustutamine ja avaliku profiili Värske info. Vastuvõetud Production on endiselt main 22a9e04; uut live-paigaldust ega portaali kasutuskatset pole tehtud. Järgmine samm on kontrollitud Maci paigaldus ja sama väljalaske vastuvõtt.",
+  "checkpoint": "Teadete Maci 82 testi, handoff ja build läbisid. 12.12 kell 13.26 diagnostika kinnitas: ainus väär eeldus on Storage’i omanikurolli päritud õigus (42501); baas on täpne before, apply=0, algne päevik/build säilinud. Parandatakse toetatud delegeeritud poliitikaõiguse kontrolli. Production 22a9e04.",
   "environment": [
     "Kasutaja Mac /Users/taivo/selqiro; vastu võetud main 22a9e04f7ce51d81cfaa0fe457c567945ac03148 ja tree 721043a84053fc0f846d70b8f876ae5e88da1b9c.",
     "Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.",
-    "Kohalikud testid kasutavad sünteetilist Supabase URL/key ja PostgreSQL17.6 eraldatud klastrit. Maci värsked testid/build ja üks live-SQL tehing koos eraldi järelkontrolliga on uue paketi järgmine samm."
+    "Maci paigaldaja 12.12 uus raport kinnitas värskeid teste/buildi; read-only eelkontroll ebaõnnestus enne kirjutust. Kohalikud diagnostikakatsed kasutavad eraldatud PostgreSQL17.6 fixture’t; hosted-andmebaasi uut päringut selles tööruumis ei tehtud."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
     "Rakenduse 82/82 testi läbisid, sh 21 serveri, 27 teadete kasutajaliidese ning ühise galerii, profiili privaatsuse ja jälgimise regressioonikontrollid. Täpsed käsud ja lähtefailide räsid on verification.json tõendis; kontrolliti ka päris eraldatud native-pilditöötlust.",
     "Native PostgreSQL17.6: 40/40 kontrollrühma non-superuser postgres all, sh CAS/paralleelsus, nähtavus, Storage õigused, kirjutuse ühekordsus, füüsiline koristus, 210 seotud ajaloolise foto järel uue lisamine ning täielik preflight/apply/verify ja tagasipööre kõrvalekalde korral. Sünteetiline kohalik fixture.",
-    "Maci runneri/paketi 28/28 kohalikku testi läbisid, sh päris fixture-kviitungite range parser. Kõik 23 Python-faili parsiti Python3.9 grammatika järgi; Macis pole uut paketti veel käivitatud.",
+    "Algse Maci runneri/paketi 28/28 kohalikku testi läbisid. Kasutaja uus Maci raport kinnitab 82/82 rakenduse testi, handoff’i ja Next.js16.4.6 buildi; 77 buildi faili on päevikus seotud. Neid kontrolle ei korrata diagnostika jaoks.",
     "Värske Next.js16.4.6 Turbopack build läbis, 72 route’i; 983 ehitussisendi räsi jäi samaks. TypeScript ja sihitud lint läbisid. Mõlema uue API-tee jälitusmanifest sisaldab native-pilditöötluse faile, Sharpi ja libvipsi.",
-    "Automaatset GUI-/telefonikatset ei loeta tehtuks: kohalik Chromiumi käivitusfail puudub. Tegelik foto valimine, mustandist jätkamine ja avalik galerii kontrollitakse kasutaja portaalis pärast sama väljalaske Ready / Production kinnitust."
+    "Automaatset GUI-/telefonikatset ei loeta tehtuks: kohalik Chromiumi käivitusfail puudub. Tegelik foto valimine, mustandist jätkamine ja avalik galerii kontrollitakse kasutaja portaalis pärast sama väljalaske Ready / Production kinnitust.",
+    "Eraldi diagnostika 39 kontrolli läbisid: 8 PostgreSQL17.6, 10 sidumise, 13 veaväljundi ja 8 töövoo/paketi katset. Täpne uus tõend on profile-announcements-preflight-20261212/verification.json; Maci diagnostika kinnitatud; päris teate avaldamine ootel."
   ],
-  "next_action": "Lõpeta valmis teadete väljalaske kasutuselevõtt: kasutaja käivitab selqiro-profiili-teated-20261212 paketi uuenda.py --publish; võta vastu selle konkreetne uus raport ja sama commit'i Ready / Production. Seejärel kontrolli arvutis ja telefonis kahe fotoga teadet, mustandist jätkamist, muutmist/kustutamist ja profiilide eraldatust. Pärast vastuvõttu alusta päris Uudiseid: aktiivse profiili enda ja tema jälgitavate profiilide avalik sisu, serveris piiratud leheküljed ja üks kaart kirje kohta.",
+  "next_action": "Salvesta lubatud diagnostika GitHubi tööharule. Koosta täpselt seotud SQL-õiguse eelkontrolli parandus, kasutades juba olemasolevat toetatud poliitikaõiguse delegeerimist; säilita Maci testid/build. Seejärel üks guarded apply ja sõltumatu readback, commit/push ning sama commit’i Ready / Production ja teate kasutuskatse. Koondatud Uudised jääb järgmiseks.",
   "production": [
     "Paigaldatud ja vastu võetud on V2 jälgimine main 22a9e04; Maci raport, sõltumatu SQL-järelkontroll, GitHubi puu ja kasutaja Ready 41s / Production kattuvad.",
     "Taivo Garaaz ja Milline Vedu jälgivad eraldi; arvuti alustamine/lõpetamine, tagasi vahetades säilinud valik ning telefoni mõlemad tegevused on kasutaja poolt kinnitatud.",
-    "Uue piltidega teadete SQL-i, Next.js väljalaset ja tegelikku portaali kasutust pole selle ettevalmistusega Productionis kinnitatud. Koondatud Uudiste voog on järgmine eraldi arendus.",
+    "Piltidega teadete paigaldus peatus enne andmebaasi kirjutust ja commit/pushi. Draft PR #11 Preview ei ole Productioni ega tegeliku teate kasutuse kinnitus. Koondatud Uudiste voog on järgmine eraldi arendus.",
     "Varasemad tootenäidiste eemaldamise, tutvustuse, asukoha, fotode, mustandite ja avaldamisaja vastuvõtud säilivad oma tõendiulatuses."
   ],
   "read_next": [
+    "docs/continuity/profile-announcements-preflight-accepted-20261212.json — uus read-only diagnoos, säilinud kontrollid ja selge GitHubi luba.",
+    "docs/continuity/proofs/profile-announcements-preflight-20261212/verification.json — ühe päringuga diagnostika 39 kontrolli, faili räsid ja kohaliku katse piirid.",
     "docs/architecture/profile-announcements-and-own-news-20261212.md — kehtiv sisude ja oma Uudiste otsus.",
     "docs/continuity/proofs/profile-announcements-20261212/verification.json — kohalike katsete/buildi täpne tõend ja piirid.",
     "src/features/profile-announcements/README.md ning src/server/profile-announcements/README.md — koostamise, taastumise, piltide ja avalike lugemiste leping.",
@@ -62,14 +65,15 @@
     "scripts/releases/profile_announcements/README.txt — uue paigaldaja käivitamine ja sama jooksu kontrollitud jätkamine.",
     "docs/continuity/HOSTED_PORTAL.md ning PRODUCT_WORK_QUEUE.md — paigaldatud alus, ettevalmistus ja järgnev järjekord."
   ],
-  "recorded_on": "12.12.2026 Europe/Tallinn — piltidega profiiliteadete ettevalmistus",
+  "recorded_on": "12.12.2026 Europe/Tallinn — Storage’i eelkontrolli praegune takistus kinnitatud",
   "source": {
     "Paigaldatud alus": "main 22a9e04f7ce51d81cfaa0fe457c567945ac03148; tree 721043a84053fc0f846d70b8f876ae5e88da1b9c. Värske GitHubi lugemine kinnitas sama alust; järgnev Maci pakett nõuab seda täpselt.",
-    "Tööharu": "work/profiili-teated-20261212. Teostus kasutab vastu võetud aktiivse profiili omanikukontrolli ja olemasolevat privaatset pildisalvestust eraldi announcements-v1 võtmetega.",
+    "Tööharu": "work/profiili-teated-20261212; draft PR #11. Kasutaja andis nüüd täpse loa diagnostika lähtekoodi, testide ja tööjärje dokumentide avalikku GitHubi saatmiseks. Remote kontrollitud alus 64dc7560; lähtekoodi üleslaadimine jätkub.",
     "Tooteotsus": "docs/architecture/profile-announcements-and-own-news-20261212.md täpsustab oma sisu Uudistes. See asendab vanema ainult jälgitavate profiilide sõnastuse. Käesolev väljalase ei ava koondatud Uudiste voogu.",
     "Kontrollid": "docs/continuity/proofs/profile-announcements-20261212/verification.json seob kohalikud testid, buildi, allikaräsid ja piirid. SQL/runneri tõendid on seal viidatud; need ei ole hosted Supabase katse.",
     "Paigalduspakk": "selqiro-profiili-teated-20261212.zip sisaldab kogu muutust, täpset lähtepuud, Maci värskeid kontrolle ning eraldi SQL-eelkontrolli, üht päevikustatud apply-katset ja sõltumatut järelpäringut. Paketi lõplik räsi/kandidaatpuu kinnitatakse eraldi väljastuskviitungis.",
-    "Varasem vastuvõtt": "profile-following-accepted-20261212.json säilitab jälgimise Maci raporti, SQL-kinnituse ning arvuti/telefoni ja profiilivahetuse kasutajakinnituse. Jälgimise paigaldust ega vana diagnostikat ei korrata."
+    "Varasem vastuvõtt": "profile-following-accepted-20261212.json säilitab jälgimise Maci raporti, SQL-kinnituse ning arvuti/telefoni ja profiilivahetuse kasutajakinnituse. Jälgimise paigaldust ega vana diagnostikat ei korrata.",
+    "Peatunud jooks": "profile-announcements-preflight-accepted-20261212.json seob uue raporti 58de97ac2481…, täpse enne-seisu ja ainsa puuduva Storage-rolli pärimisõiguse. Algne ZIP ja päevik säilivad; uus jätk kasutab seniseid teste/buildi."
   },
-  "stop_rule": "Säilita vastu võetud alus ja varasemad päevikud. Kasutaja luba kokkulepitud jätkamiseks ning tööharule/PR-ile kehtib. Uus pakett nõuab täpset main 22a9e04 alust; kõrvalekallet ei kirjutata üle. Ebaselge SQL-kirjutus lubab ainult sõltumatut lugemist, mitte uut pimedat apply-katset. Valminud teostus/build ei asenda Maci paigalduse ega Verceli/portaali vastuvõttu. Vanad jälgimise paigaldajad ja diagnostika jäävad lõpetatuks."
+  "stop_rule": "Säilita algne teadete paigalduspakk, päevik ja läbitud testid/build. Diagnostika näitas 42501 ning storage_owner_role_usage=false, kuid ei ole paigaldusluba ega apply-kviitung. Õigusi, rolle ega Storage’i seadistust ei laiendata. Kasuta täpset toetatud eelkontrolli ja lõpliku SQL-i õiguste jõustamist. Kasutaja täpne luba avalikule tööharule/PR #11-le saatmiseks on nüüd olemas. Main jääb guarded paigalduseni 22a9e04 peale."
 }

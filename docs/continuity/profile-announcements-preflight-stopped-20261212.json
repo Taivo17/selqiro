@@ -1,0 +1,86 @@
+{
+  "format": "selqiro-profile-announcements-preflight-stop-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "input_report": {
+    "filename": "selqiro-profiili-teated-20261212-raport-20261212-110238Z-880a5c6f40a4.json",
+    "bytes": 661289,
+    "sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570"
+  },
+  "original_package": {
+    "filename": "selqiro-profiili-teated-20261212.zip",
+    "sha256": "792b7a18180609ff686ef5389365d595e1c00b36fc6d7666add625502c847202",
+    "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e"
+  },
+  "passed": {
+    "application_tests": 82,
+    "handoff": "passed",
+    "build": "passed",
+    "build_artifacts": 77
+  },
+  "database": {
+    "request_count": 1,
+    "request": {
+      "stage": "preflight",
+      "run_nonce": "40bbd89c33760439e72357702b20919a",
+      "project_ref": "vyjletlmwoiwxsnsunlm",
+      "read_only": true,
+      "status": "not_confirmed",
+      "started_at_utc": "2026-12-12T11:02:30.588+00:00",
+      "template_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "executed_sql_sha256": "cdaeee1d2b27d7b9719e809ae26516b25e000b59cf2b1b6eb6ed5f4d12651d49",
+      "executed_sql_bytes": 40213,
+      "finished_at_utc": "2026-12-12T11:02:38.196+00:00",
+      "error_code": "CLI_EXECUTION_FAILED"
+    },
+    "apply_count": 0,
+    "installation_performed": false
+  },
+  "failure": {
+    "stage": "database_preflight",
+    "exit_code": 1,
+    "elapsed_seconds": 7.571,
+    "timeout_seconds": 50,
+    "stdout_bytes": 283,
+    "stderr_bytes": 27,
+    "stdout_sha256": "2db63e4b3aa37724000959f4ea428f4d00f9a1e542d5822673ef341bc2760f6d",
+    "stderr_sha256": "d63ec9b582f91b009666c34b62e1182141e707f0fc265622635695ee17cbd8c7",
+    "stdout_complete": true,
+    "stderr_complete": true,
+    "cleanup_status": "confirmed",
+    "safe_error": {
+      "kind": "unknown",
+      "evidence_quality": "none",
+      "shapes": {
+        "stdout": {
+          "format": "json",
+          "root": "object",
+          "known_keys": [
+            "error"
+          ],
+          "unknown_key_count": 1
+        },
+        "stderr": {
+          "format": "text",
+          "line_count": 1
+        }
+      },
+      "code_candidate_count": 0,
+      "marker_candidate_count": 0,
+      "reason": "no_error_evidence"
+    }
+  },
+  "publication": {
+    "commit": null,
+    "push": "not_run",
+    "main_last_observed": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+    "draft_pr": "https://github.com/Taivo17/selqiro/pull/11"
+  },
+  "interpretation": {
+    "root_cause": "not_identified_by_report",
+    "stopped_at_build_is_stale_stage_label": true,
+    "preserve_successful_tests_and_build": true,
+    "do_not_blindly_repeat_installer": true,
+    "next_action": "separately sealed one-request read-only diagnostic"
+  },
+  "diagnostic": "scripts/diagnostics/profile_announcements_preflight/README.txt"
+}

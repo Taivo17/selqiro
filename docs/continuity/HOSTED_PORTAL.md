@@ -85,11 +85,27 @@ Maci raport ise märkis Verceli ja brauseri kontrollimata; need võeti vastu
 blokeeringu, võrgukatkestuse ega suure koormuse pärisportaali katset sellest
 vastuvõtust ei järeldata. Nende kohalike testide tõendiulatus säilib eraldi.
 
-## Järgmine samm: teadete paigaldus ja kasutuskatse
+## 12.12 kell 13.02: teadete paigaldus peatus eelkontrollis
 
-Uus Maci pakett teeb värsked testid/buildi, ühe täpselt seotud SQL-paigalduse
-ja eraldi järelkontrolli ning alles seejärel commit/pushi. Selle tulemus
-võetakse vastu uue raporti ja sama commit'i Ready / Production tõendiga.
+Uus Maci raport kinnitas 82 testi, tööüleandmise kontrolli ja build'i.
+Üks ainult lugemise `database_preflight` väljus koodiga 1 pärast 7,571 sekundit.
+Raportis olev `stopped_at=build` on viimase etapi silt: build ise läbis.
+`database_apply_count=0`, commit puudub ja push ei käivitunud. CLI väljundist
+ei säilinud tuvastatavat SQLSTATE'i ega eranditunnust; konkreetset põhjust ei
+saa selle raporti järgi nimetada. GitHubi main on endiselt `22a9e04`.
+
+Täpsed seosed on failis
+`profile-announcements-preflight-stopped-20261212.json`. Järgmine käsk on
+eraldi **ainult lugemise diagnostika**
+`selqiro-profiili-teadete-eelkontroll-20261212/loe_seis.py`.
+See säilitab algse paigaldaja, päeviku, lähtekoodi, sõltuvused ja build'i;
+kontrollib nende seoseid ning teeb kõige rohkem ühe päringu. Käsu kordamisel
+antakse tagasi sama raport. Eelkontrolli õigused ja kataloogiseis kuvatakse
+eraldi; ainult diagnostika tulemus ei tõenda paigaldust.
+
+Diagnoosi järel saab jätkata täpselt seotud paigaldust, kasutades säilinud
+teste/buildi. Uut rakenduse testi- või buildiringi praegune tõrge ei põhjenda.
+Seejärel võetakse vastu uue raportiga sama commit'i Ready / Production.
 Arvutis ja telefonis kontrollitakse kahe fotoga avaldamist, mustandist
 jätkamist, muutmist/kustutamist ning aktiivsete profiilide eraldatust.
 

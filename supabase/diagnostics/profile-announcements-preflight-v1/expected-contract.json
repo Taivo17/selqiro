@@ -1,0 +1,50 @@
+{
+  "format": "selqiro-profile-announcements-preflight-diagnostic-contract-v1",
+  "result_format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+  "source": {
+    "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+    "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+    "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+    "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+  },
+  "expected": {
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+  },
+  "authority_checks": [
+    "current_user_is_postgres",
+    "server_version_is_170006",
+    "auth_schema_usage",
+    "auth_users_select",
+    "auth_users_update_any_column",
+    "auth_users_rls_inactive",
+    "account_schema_usage",
+    "account_states_select",
+    "account_states_update_any_column",
+    "account_states_rls_inactive",
+    "storage_schema_usage",
+    "storage_owner_role_usage",
+    "storage_objects_select",
+    "storage_buckets_select",
+    "storage_objects_rls_inactive",
+    "storage_buckets_rls_inactive"
+  ],
+  "markers": {
+    "PROFILE_ANNOUNCEMENTS_EXECUTION_AUTHORITY_REQUIRED": "42501",
+    "PROFILE_ANNOUNCEMENTS_RELEASE_STATE_MISMATCH": "55000"
+  },
+  "result_keys": [
+    "format",
+    "run_nonce",
+    "read_only",
+    "source",
+    "expected",
+    "authority_checks",
+    "authority",
+    "observation",
+    "catalog_state"
+  ],
+  "sql_sha256": "dad8c8c088afc16f79b2660aa76d05eb23cf56edc168fda580d418440deba3bc",
+  "sql_bytes": 46802,
+  "output_max_bytes": 16384
+}

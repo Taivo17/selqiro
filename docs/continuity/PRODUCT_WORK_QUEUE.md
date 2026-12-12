@@ -170,3 +170,10 @@ kuvamine on käesolev teostus; koondatud Uudiste voog tuleb pärast seda.
 Teadete ettevalmistuse täpsed kontrollid on failis
 `proofs/profile-announcements-20261212/verification.json`. Productioni
 alus on endiselt `22a9e04`; uus paigaldus ja kasutajakinnitus on eraldi.
+
+**12.12 kell 13.02 täpsustus:** Maci uued 82 testi, handoff ja build läbisid,
+kuid esimene read-only SQL-eelkontroll peatus üldise CLI-veaga enne ühtegi
+paigaldavat päringut. Algne päevik ja tõendid säilivad. Järgmine samm on
+eraldi ühe päringuga `selqiro-profiili-teadete-eelkontroll-20261212/loe_seis.py`,
+seejärel selle raportile vastav täpne jätk. Paigaldajat pimesi ei korrata.
+Tõend: `profile-announcements-preflight-stopped-20261212.json`.
