@@ -1,7 +1,7 @@
 # Selqiro — kokkulepitud tööjärjekord
 
 Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 11.12 sisude otsuse ning
-12.12 profiili vastuvõtu ning V2 jälgimise tervikliku väljalaske ettevalmistusega.
+12.12 profiili ning V2 jälgimise Production-vastuvõtuga.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine koos nelja vana RPC ja aegunud otseõiguste sulgemisega on valmis ning kontrollitud (106 rakenduse + 43 native PostgreSQL + 26 runneri/paketi katset, värske build). Tööharu mustand-PR #10 ja kaitstud Maci väljalase ootavad Production-vastuvõttu. Seejärel piltidega teated ja valitud jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Järgmine töö: piltidega teated**, seejärel valitud jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -50,9 +50,10 @@ Vastuvõtud: `draft-photos-accepted-20261210.json`,
 `direct-discovery-accepted-20261210.json` ja
 `clear-location-accepted-20261210.json` ning
 `profile-introduction-accepted-20261210.json` ning
-`profile-simplification-accepted-20261212.json` samas kaustas.
+`profile-simplification-accepted-20261212.json` ja
+`profile-following-accepted-20261212.json` samas kaustas.
 
-## Profiili sisu vastuvõtt ja praegune V1 korrastus
+## Profiili sisu ning jälgimise varasemad etapid
 
 `profile-introduction-accepted-20261210.json` võtab vastu täpse `9d893f0`
 paigalduse ja avaliku tutvustuse nähtavuse. Maci raportis läbisid 92 testi,
@@ -87,15 +88,16 @@ jäänud teostus vajab V2 töökindluse jaoks korrastamist. Kümme kasutuseta
 lähtefaili on eemaldatud ning vanade teede ja juursuunamise testid korrastatud.
 Ulatus on jälgimine, varasem voog/navigatsioon ja vanad aadressid; kogu
 andmebaasi korrastatust ei väideta. Lähtekood on kontrollitud tööharul
-`work/v1-jalgimise-korrastus-20261212`; paigaldatud main on endiselt `1dacd60`.
+`work/v1-jalgimise-korrastus-20261212`; selle lähteauditi ajal oli paigaldatud
+main `1dacd60`. Hilisem jälgimise paigaldus `22a9e04` on allpool vastu võetud.
 
 Läbisid 83/83 rakenduse sihitud testi, värske Next.js build 68 teega ning
 6/6 tegeliku kohaliku HTTP serveri ümbersuunamise/404 kontrolli.
 Kataloogipäringu 14/14 kontrolli läbisid eraldatud native PostgreSQL 17.6
 fixture’is; parseri 21/21, lugeja 17/17 ja paketi töövoo 8/8 kohalikku testi
-läbisid. Chromiumi binaari puudumise tõttu brauserikatset ei tehtud:
-uut GUI-, mobiili- ega hydration-tõendit ei ole. See piir ei takista
-kirjutusvaba auditi jätkamist. Täpsed tõendid ja piirid on failis
+läbisid. Chromiumi binaari puudumise tõttu selles lähteauditiks tehtud kontrollis
+brauserikatset ei tehtud. Hilisem kasutaja arvuti/telefoni põhivoo kinnitus
+on eraldi vastuvõtt ega kirjuta seda ajaloolist tulemust ümber. Täpsed tõendid ja piirid on failis
 `proofs/legacy-following-cleanup-20261212/verification.json`.
 
 12.12 kasutaja lubas valmis korrastuse GitHubi eraldi tööharule saata ja
@@ -116,27 +118,38 @@ Kataloog kinnitas neli vana SECURITY DEFINER jälgimise RPC-d ja aegunud
 konto-ID-põhised tabeliõigused/RLS-i. Täpne uus analüüs on failis
 `docs/architecture/legacy-following-catalog-accepted-20261212.md`.
 Varasem lähteaudit ja kohalikud kontrollitõendid säilivad ajalooliselt.
-Kataloogi vastuvõtt ei tähenda kogu andmebaasi korrastatust ega V2 jälgimise
-valmimist; live-kirjutust ja uut Production-paigaldust pole tehtud.
+Kataloogi vastuvõtt üksi ei tähendanud kogu andmebaasi korrastatust ega V2
+jälgimise valmimist. Sellele järgnenud live-paigaldus on eraldi vastu võetud
+allpool; kogu andmebaasi korrastatust endiselt ei väideta.
 
-## V2 jälgimise terviklik väljalase on valmis
+## V2 jälgimine on paigaldatud ja vastu võetud
 
-Avalikul profiilil on autentitud **Jälgi / Lõpeta jälgimine**, mis kuulub
-aktiivsele identiteedile. Server kontrollib omandit, konto/sihtprofiili olekut
-ning mõlemapoolseid blokeeringuid. Selge soovitud olek, revisjon ja eraldi
-kontrolllugemine väldivad pimedat ümberlülitamist ebaselge vastuse järel.
+**12.12.2026: main `22a9e04`, Ready 41s / Production.** Lõpetatud Maci
+raport vastab väljastatud paketile ning GitHubi main-puule
+`721043a84053fc0f846d70b8f876ae5e88da1b9c`. Macis läbisid värsked 106 testi,
+üleandmise kontroll ja build; commit/push on kontrollitud.
 
-Sama kontrollitud tehing loob uue privaatse paariseisu ja sulgeb vana
-jälgimise neli RPC-d ning tabeli/veeru API õigused. Pärandtabel ja halduslugejad
-säilivad; vanu teadmata omandiga seoseid ei võeta vaikimisi V2 jälgimisteks.
+Eelkontrollile järgnes üks SQL-kirjutuskatse ja eraldi ainult lugemise
+järelpäring. See kinnitas uut privaatset paariseisu ning nelja vana
+jälgimis-RPC ja tabeli/veeru API õiguste sulgemist enne commit/pushi.
+Vanad read ja vajalikud halduslugejad säilivad. Vana teadmata omandiga
+seost ei võeta vaikimisi üle uueks V2 jälgimiseks.
 
-106 rakenduse, 43 päris kohaliku PostgreSQL17.6 ning 26 runneri/paketi katset
-ja värske build läbisid. Täpne uus tõend:
-`proofs/profile-following-v2-20261212/verification.json`. Selle etapi
-brauserikatse ei käivitunud puuduva Chromiumi binaari tõttu; tegelik
-arvuti/telefoni põhivoog kinnitatakse pärast paigaldust.
+Kasutaja kinnitas: Taivo Garaaz jälgib Jaani Poodi, Milline Vedu ei jälgi;
+profiile vahetades jäävad valikud eraldi. Töölaua pildid näitavad alustamist,
+lõpetamist ning tagasi vahetades säilinud valikut. Telefonis saab jälgimist
+alustada ja lõpetada kasutaja sõnaselge katsekinnituse järgi.
 
-**Kohe järgmine samm on valmis Maci paketi paigaldus ning selle vastuvõtt.**
-Seejärel **piltidega teated → päris Uudised**. Uut auditivooru ega vana
-kataloogiraporti kordamist ei vajata. Paigaldatud alus on kuni kinnitatud
-uue tulemuseni `main 1dacd60`.
+Täpsed tõendid ja piirid: `profile-following-accepted-20261212.json`.
+Ettevalmistuse 106 rakenduse, 43 native PostgreSQL17.6 ning 26 runneri/paketi
+katset ja build säilivad failis
+`proofs/profile-following-v2-20261212/verification.json`. Ettevalmistuse
+brauseriautomaatika ei käivitunud puuduva Chromiumi tõttu; hilisem tegelik
+kasutuskinnitus on eraldi tõend.
+
+**Kohe järgmine töö on piltidega teadete koostamine ja avaldamine aktiivse
+profiili alt ning nende kuvamine profiilil, uusim ees ja vanemad piiratud
+lehekülgedena.** Olemasoleva teate- ja pilditee sobivus kontrollitakse selle
+teostuse alguses. Seejärel tuleb **päris Uudised** valitud jälgitavate
+profiilide sisust. Jälgimise paigaldust, vana kataloogikäsku ega edukaid
+kasutuskatseid ei korrata. Tööharu/PR-i varasem kasutajaluba kehtib.
