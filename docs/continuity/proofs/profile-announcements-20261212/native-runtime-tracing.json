@@ -1,0 +1,35 @@
+{
+  "build_id": "hU1oZh6RXgSVdq4KRln0N",
+  "routes": [
+    {
+      "checks": {
+        "libvips": true,
+        "native_sharp": true,
+        "src/server/listing-publication/images/image-contract.cjs": true,
+        "src/server/listing-publication/images/sanitize.cjs": true,
+        "src/server/listing-publication/images/worker.cjs": true
+      },
+      "files": 255,
+      "manifest_sha256": "faad847f3778f9b25a94b5d7d280927d68c3818b6d72da3a33f21373421dbf60",
+      "native_binary": [
+        "node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node"
+      ],
+      "route": "app/api/v2/announcements/[action]/route.js.nft.json"
+    },
+    {
+      "checks": {
+        "libvips": true,
+        "native_sharp": true,
+        "src/server/listing-publication/images/image-contract.cjs": true,
+        "src/server/listing-publication/images/sanitize.cjs": true,
+        "src/server/listing-publication/images/worker.cjs": true
+      },
+      "files": 254,
+      "manifest_sha256": "88f30cbb73bb3d07d9a25ccec2c5d9c059d1dc7bc7487180d3c3122a68283fd7",
+      "native_binary": [
+        "node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node"
+      ],
+      "route": "app/api/v2/announcements/media/[announcementId]/[assetId]/route.js.nft.json"
+    }
+  ]
+}

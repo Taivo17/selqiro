@@ -1,0 +1,85 @@
+{
+  "bucket": {
+    "id": "listing-publication-private",
+    "public": false,
+    "file_size_limit": 26214400,
+    "allowed_mime_types": [
+      "application/octet-stream",
+      "image/webp"
+    ]
+  },
+  "following": {
+    "absent": false,
+    "baseline": "dec0dbd1c126098657cafa897df3778ad9207de14e575c3eaa397b46b20fe71c",
+    "installed": "10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974"
+  },
+  "storage_policies": [
+    {
+      "name": "listing_hosted_multipart_operation_fence",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "command": "*",
+      "permissive": false,
+      "check_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2",
+      "using_sha256": "9d800e3e64b692b0e5962b8ae68d90f957e9798ac96ae7f146a3d59b739e08c2"
+    },
+    {
+      "name": "listing_hosted_multipart_source_part",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "*",
+      "permissive": true,
+      "check_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0",
+      "using_sha256": "2093c38c5e1fb83d707fe5a6220b771b0568cfbbfd24d3e0d4f54e72934b6cd0"
+    }
+  ],
+  "storage_relations": [
+    {
+      "rls": true,
+      "kind": "r",
+      "name": "storage.buckets",
+      "owner": "supabase_storage_admin",
+      "columns": [
+        {
+          "name": "allowed_mime_types",
+          "type": "text[]"
+        },
+        {
+          "name": "file_size_limit",
+          "type": "bigint"
+        },
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "public",
+          "type": "boolean"
+        }
+      ],
+      "force_rls": false,
+      "persistence": "p"
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "name": "storage.objects",
+      "owner": "supabase_storage_admin",
+      "columns": [
+        {
+          "name": "bucket_id",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ],
+      "force_rls": false,
+      "persistence": "p"
+    }
+  ]
+}

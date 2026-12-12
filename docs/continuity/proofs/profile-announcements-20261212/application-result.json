@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/profile-announcements-v1/server.test.cjs",
+    "tests/profile-announcements-v1/ui-owner-hook.test.cjs",
+    "tests/profile-announcements-v1/ui-owner-photo-preview.test.cjs",
+    "tests/profile-announcements-v1/ui-public-card.test.cjs",
+    "tests/profile-announcements-v1/ui-public-reader.test.cjs",
+    "tests/profile-announcements-v1/ui-session.test.cjs",
+    "tests/profile-announcements-v1/ui-transport.test.cjs",
+    "tests/public-photo-gallery.test.cjs",
+    "tests/profile-read-privacy-callers.test.cjs",
+    "tests/profile-following-v1/client-transport-ui.test.cjs"
+  ],
+  "exit_code": 0,
+  "log": "application-tests.tap",
+  "log_sha256": "7401a757b0a8349ea4bf6a547fe515052ba21cd103bdee1364b21e39e4961578",
+  "seconds": 3.256,
+  "totals": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 82,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 82,
+    "todo": 0
+  }
+}

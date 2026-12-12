@@ -1,0 +1,1612 @@
+{
+  "schema": {
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "CREATE"
+      },
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "USAGE"
+      }
+    ],
+    "owner": "postgres"
+  },
+  "functions": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.asset_json(profile_announcements_private.assets)",
+      "volatility": "s",
+      "definition_sha256": "8db06abb5ba280d626788ece4e2dfbc3470e88b291736fd9c043a0a17255d021"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": false,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.check_cursor(jsonb,integer)",
+      "volatility": "i",
+      "definition_sha256": "5b12e2b1eeec76c717a0ed0e81f49895c9b02dd1f98277fec4d30c8634d6846a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.detach_deleted_post()",
+      "volatility": "v",
+      "definition_sha256": "368ac7932ef527e708393ad7fe49dbe7650de90f779cf4c2e54423034d51cb85"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.media_json(profile_announcements_private.assets)",
+      "volatility": "s",
+      "definition_sha256": "97523756ca66eab710b81832b2637ec798cb7663fe7f6b274a5231d5667ab0b5"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)",
+      "volatility": "s",
+      "definition_sha256": "0a2bcafca2cb1dcdac74f88e2d8d25c1dcba8a959bac729724b7fa38299c8e8d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.public_owner(uuid,uuid)",
+      "volatility": "s",
+      "definition_sha256": "e7ca924bd50c557d9f686b9dbfb72a733404774746e174115fece423e816cee3"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.require_actor(uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "9484e82ee9f59939739541a63a212ea5275e6b572a49142778ce19e6e78ff9cc"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.require_service()",
+      "volatility": "v",
+      "definition_sha256": "7d5572e5cdcd23ddcd69ecf060577464b3b9b2440ac3b420d174d4ba99876aa1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": false,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.valid_id(uuid)",
+      "volatility": "i",
+      "definition_sha256": "b0188819781eae8a3d35919c0e47ace2ac0ecb3bce721ddcd262feade09d0ea0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": false,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_announcements_private.valid_text(text)",
+      "volatility": "i",
+      "definition_sha256": "ad3ac1277764bb715923dcb13c11ce65db8c2c963d59c4591845613699bd5933"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.begin_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,uuid,text,integer)",
+      "volatility": "v",
+      "definition_sha256": "05eef3e6681edee4f7bbd53a74fb60dbec156205599cdccb3d09070f12828051"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.claim_profile_announcement_cleanup_v1(uuid)",
+      "volatility": "v",
+      "definition_sha256": "2d37b593978bf8f1cf88be9e9e4c1001a59ca4848477107c175f267d62a76131"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.finish_profile_announcement_cleanup_v1(uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "c3ba66d3feb21e52a333c593627d04e38cfd15f94d673bb11233dd79ab7e64d6"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.finish_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,integer,integer)",
+      "volatility": "v",
+      "definition_sha256": "95b411d74725c1e153217ada899f25b66b195ed1fbfd36e48787e061e940415f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_my_profile_announcement_media_v1(uuid,uuid,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "db186740e84c3b701b89f20226f2af3fc55f6b1382227fe6a12274aa47f5c8d4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "43a03efb5eaa3675fd740a8c095670063acf8f0e5b56eb91c31e3cd3d9ee2f55"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_my_profile_announcement_v1(uuid,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "9b6ba80deab32b20ae656430f6bc17ab2b527c82e73152a5dfc61f61b1e140ff"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_my_profile_announcements_v1(uuid,uuid,jsonb,integer)",
+      "volatility": "v",
+      "definition_sha256": "6d714b56dedf0ab6596517673cb94a80be797c9a4aaf13dd6c84aa14fdc3ec9a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_public_profile_announcement_media_v1(uuid,uuid,uuid)",
+      "volatility": "s",
+      "definition_sha256": "0592fdb5778eaa0d9c99978e1f28499d55a8a1500efc775de3d2169124ca7aab"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_public_profile_announcements_v1(uuid,jsonb,integer)",
+      "volatility": "s",
+      "definition_sha256": "22d673ef1a56ef4360869612dabe246e90b09f7694fc941b0e0ea588439bbb81"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.prepare_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,text,integer,integer,integer,uuid)",
+      "volatility": "v",
+      "definition_sha256": "b61a9c02772c5517e0c4e1e29604d666d6bab7f9275e70c35c6faa61f1b957ac"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.save_my_profile_announcement_v1(uuid,uuid,uuid,uuid,uuid,text,text,uuid[])",
+      "volatility": "v",
+      "definition_sha256": "d88884c4fa7421ea8f8299ddcfebca77a6cf00063634953dde1bcddf5a7bb759"
+    }
+  ],
+  "relations": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "assets",
+      "owner": "postgres",
+      "columns": [
+        {
+          "acl": null,
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "announcement_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "object_path",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "source_sha256",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "source_bytes",
+          "type": "integer",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "status",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "sha256",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "bytes",
+          "type": "integer",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "width",
+          "type": "integer",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "height",
+          "type": "integer",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "write_token",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "write_started_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "write_deadline",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "ready_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "attached_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "detached_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "cleanup_claim_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "cleanup_claimed_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX assets_object_path_key ON profile_announcements_private.assets USING btree (object_path)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX assets_pkey ON profile_announcements_private.assets USING btree (id)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX assets_write_token_key ON profile_announcements_private.assets USING btree (write_token)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_assets_owner ON profile_announcements_private.assets USING btree (identity_id, user_id, created_at) WHERE (status <> 'retired'::text)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_assets_post ON profile_announcements_private.assets USING btree (announcement_id, id)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_assets_user ON profile_announcements_private.assets USING btree (user_id, created_at) WHERE ((attached_at IS NULL) AND (status <> 'retired'::text))"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_cleanup ON profile_announcements_private.assets USING btree (COALESCE(detached_at, created_at), id) WHERE ((deleted_at IS NULL) AND (attached_at IS NULL))"
+        }
+      ],
+      "policies": 0,
+      "triggers": [],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "assets_bytes_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((bytes >= 1) AND (bytes <= 4194304)))"
+        },
+        {
+          "name": "assets_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((object_path = (((('announcements-v1/'::text || (identity_id)::text) || '/'::text) || (id)::text) || '.webp'::text)))"
+        },
+        {
+          "name": "assets_check1",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((status <> ALL (ARRAY['writing'::text, 'ready'::text])) OR ((sha256 IS NOT NULL) AND (bytes IS NOT NULL) AND (width IS NOT NULL) AND (height IS NOT NULL) AND (write_token IS NOT NULL) AND (write_started_at IS NOT NULL) AND (write_deadline IS NOT NULL))))"
+        },
+        {
+          "name": "assets_check2",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((status <> 'ready'::text) OR (ready_at IS NOT NULL)))"
+        },
+        {
+          "name": "assets_check3",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((((write_token IS NULL) = (write_started_at IS NULL)) AND ((write_token IS NULL) = (write_deadline IS NULL))))"
+        },
+        {
+          "name": "assets_check4",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((attached_at IS NULL) OR (detached_at IS NULL)))"
+        },
+        {
+          "name": "assets_check5",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((cleanup_claim_id IS NULL) = (cleanup_claimed_at IS NULL)))"
+        },
+        {
+          "name": "assets_check6",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((deleted_at IS NULL) OR ((status = 'retired'::text) AND (cleanup_claim_id IS NOT NULL))))"
+        },
+        {
+          "name": "assets_check7",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((isfinite(created_at) AND ((write_started_at IS NULL) OR isfinite(write_started_at)) AND ((write_deadline IS NULL) OR isfinite(write_deadline)) AND ((ready_at IS NULL) OR isfinite(ready_at)) AND ((attached_at IS NULL) OR isfinite(attached_at)) AND ((detached_at IS NULL) OR isfinite(detached_at)) AND ((cleanup_claimed_at IS NULL) OR isfinite(cleanup_claimed_at)) AND ((deleted_at IS NULL) OR isfinite(deleted_at))))"
+        },
+        {
+          "name": "assets_height_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((height >= 1) AND (height <= 2048)))"
+        },
+        {
+          "name": "assets_id_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((id)::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'::text))"
+        },
+        {
+          "name": "assets_object_path_key",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (object_path)"
+        },
+        {
+          "name": "assets_pkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "assets_sha256_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))"
+        },
+        {
+          "name": "assets_source_bytes_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((source_bytes >= 1) AND (source_bytes <= 2097152)))"
+        },
+        {
+          "name": "assets_source_sha256_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((source_sha256 ~ '^[0-9a-f]{64}$'::text))"
+        },
+        {
+          "name": "assets_status_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((status = ANY (ARRAY['reserved'::text, 'writing'::text, 'ready'::text, 'retired'::text])))"
+        },
+        {
+          "name": "assets_width_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((width >= 1) AND (width <= 2048)))"
+        },
+        {
+          "name": "assets_write_token_key",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "UNIQUE (write_token)"
+        }
+      ]
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "cleanup_batches",
+      "owner": "postgres",
+      "columns": [
+        {
+          "acl": null,
+          "name": "claim_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX cleanup_batches_pkey ON profile_announcements_private.cleanup_batches USING btree (claim_id)"
+        }
+      ],
+      "policies": 0,
+      "triggers": [],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "cleanup_batches_created_at_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (isfinite(created_at))"
+        },
+        {
+          "name": "cleanup_batches_pkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (claim_id)"
+        }
+      ]
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "posts",
+      "owner": "postgres",
+      "columns": [
+        {
+          "acl": null,
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "revision",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "text",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "state",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "asset_ids",
+          "type": "uuid[]",
+          "default": "ARRAY[]::uuid[]",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "first_published_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX posts_pkey ON profile_announcements_private.posts USING btree (id)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_owner_page ON profile_announcements_private.posts USING btree (identity_id, user_id, updated_at DESC, id DESC) WHERE (state <> 'removed'::text)"
+        },
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE INDEX profile_announcements_public_page ON profile_announcements_private.posts USING btree (identity_id, first_published_at DESC, id DESC) WHERE (state = 'published'::text)"
+        }
+      ],
+      "policies": 0,
+      "triggers": [
+        {
+          "name": "profile_announcement_delete_detaches_photos",
+          "enabled": "O",
+          "definition_sha256": "be65416708f6d2f89052d9b892aab206a4e0fe0b19efd31edb7380e3e3ae7323"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "posts_asset_ids_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((cardinality(asset_ids) <= 10) AND (array_position(asset_ids, NULL::uuid) IS NULL)))"
+        },
+        {
+          "name": "posts_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((state <> 'published'::text) OR (first_published_at IS NOT NULL)))"
+        },
+        {
+          "name": "posts_check1",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((state <> 'removed'::text) OR (cardinality(asset_ids) = 0)))"
+        },
+        {
+          "name": "posts_check2",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((isfinite(created_at) AND isfinite(updated_at) AND ((first_published_at IS NULL) OR isfinite(first_published_at))))"
+        },
+        {
+          "name": "posts_id_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((id)::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'::text))"
+        },
+        {
+          "name": "posts_identity_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "posts_pkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "posts_revision_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((revision)::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'::text))"
+        },
+        {
+          "name": "posts_state_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((state = ANY (ARRAY['draft'::text, 'published'::text, 'removed'::text])))"
+        },
+        {
+          "name": "posts_text_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (profile_announcements_private.valid_text(text))"
+        },
+        {
+          "name": "posts_user_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    }
+  ],
+  "extra_types": 0,
+  "storage_policy": {
+    "roles": [
+      "anon",
+      "authenticated"
+    ],
+    "command": "*",
+    "permissive": false,
+    "check_sha256": "1ff0abe81c36fad8773b0633c553eac425283dbabad368f80951aed1527ea2ec",
+    "using_sha256": "1ff0abe81c36fad8773b0633c553eac425283dbabad368f80951aed1527ea2ec"
+  },
+  "api_permissions": [
+    {
+      "role": "anon",
+      "tables": [
+        {
+          "name": "assets",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "cleanup_batches",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "posts",
+          "table": false,
+          "columns": false
+        }
+      ],
+      "functions": [
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.asset_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.check_cursor(jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.detach_deleted_post()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.media_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.public_owner(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_actor(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_service()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_id(uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_text(text)"
+        },
+        {
+          "execute": false,
+          "signature": "public.begin_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,uuid,text,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.claim_profile_announcement_cleanup_v1(uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.finish_profile_announcement_cleanup_v1(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.finish_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,integer,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_media_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcements_v1(uuid,uuid,jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_public_profile_announcement_media_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_public_profile_announcements_v1(uuid,jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.prepare_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,text,integer,integer,integer,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.save_my_profile_announcement_v1(uuid,uuid,uuid,uuid,uuid,text,text,uuid[])"
+        }
+      ],
+      "private_schema": false
+    },
+    {
+      "role": "authenticated",
+      "tables": [
+        {
+          "name": "assets",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "cleanup_batches",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "posts",
+          "table": false,
+          "columns": false
+        }
+      ],
+      "functions": [
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.asset_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.check_cursor(jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.detach_deleted_post()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.media_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.public_owner(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_actor(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_service()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_id(uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_text(text)"
+        },
+        {
+          "execute": true,
+          "signature": "public.begin_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,uuid,text,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.claim_profile_announcement_cleanup_v1(uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.finish_profile_announcement_cleanup_v1(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.finish_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,integer,integer)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_my_profile_announcement_media_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_my_profile_announcement_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_my_profile_announcements_v1(uuid,uuid,jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_public_profile_announcement_media_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_public_profile_announcements_v1(uuid,jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.prepare_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,text,integer,integer,integer,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.save_my_profile_announcement_v1(uuid,uuid,uuid,uuid,uuid,text,text,uuid[])"
+        }
+      ],
+      "private_schema": false
+    },
+    {
+      "role": "service_role",
+      "tables": [
+        {
+          "name": "assets",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "cleanup_batches",
+          "table": false,
+          "columns": false
+        },
+        {
+          "name": "posts",
+          "table": false,
+          "columns": false
+        }
+      ],
+      "functions": [
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.asset_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.check_cursor(jsonb,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.detach_deleted_post()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.media_json(profile_announcements_private.assets)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.public_owner(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_actor(uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.require_service()"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_id(uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "profile_announcements_private.valid_text(text)"
+        },
+        {
+          "execute": false,
+          "signature": "public.begin_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,uuid,text,integer)"
+        },
+        {
+          "execute": true,
+          "signature": "public.claim_profile_announcement_cleanup_v1(uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.finish_profile_announcement_cleanup_v1(uuid,uuid)"
+        },
+        {
+          "execute": true,
+          "signature": "public.finish_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,integer,integer)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_media_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_photo_v1(uuid,uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcement_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_my_profile_announcements_v1(uuid,uuid,jsonb,integer)"
+        },
+        {
+          "execute": true,
+          "signature": "public.get_public_profile_announcement_media_v1(uuid,uuid,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.get_public_profile_announcements_v1(uuid,jsonb,integer)"
+        },
+        {
+          "execute": true,
+          "signature": "public.prepare_profile_announcement_photo_v1(uuid,uuid,uuid,uuid,text,integer,text,integer,integer,integer,uuid)"
+        },
+        {
+          "execute": false,
+          "signature": "public.save_my_profile_announcement_v1(uuid,uuid,uuid,uuid,uuid,text,text,uuid[])"
+        }
+      ],
+      "private_schema": false
+    }
+  ]
+}

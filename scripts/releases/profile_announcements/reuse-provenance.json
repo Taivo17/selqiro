@@ -1,0 +1,90 @@
+{
+  "format": "selqiro-profile-announcements-runner-reuse-v1",
+  "source_zip": "selqiro-v2-jalgimine-20261212.zip",
+  "source_zip_sha256": "dbc36b29d6b80f7a4e4f25d07c2013144868aa955bb082973601de6caaab8a2a",
+  "source_execution_report_sha256": "bb41a730d6c9a50fe28ede37313b85684a1c891846f4afe99028b7abe65ba3cd",
+  "source_status": "Accepted Mac production runner; original release remains unchanged",
+  "copied_modules": {
+    "bootstrap.py": {
+      "source_sha256": "0b7128640ffd71d3a2886dd06e00b3b5b37967ba2f35f4aa331cf129aa96b1ff",
+      "initial_namespace_copy_sha256": "9bb153fa02644cbbb6cdae7827e9b77ced45bcff86f6d645cb6563c49da294b8"
+    },
+    "cli.py": {
+      "source_sha256": "f59c4c95aeee541515ccc5fb294d7ab51bb9139160ae57aea1676ac0f7fcb353",
+      "initial_namespace_copy_sha256": "3c2fd7d49249f3aa8c6c4474dfb766bf75acb4a94a9123a2208e00288b3a3898"
+    },
+    "database.py": {
+      "source_sha256": "4e9327991c3b9122e8108b4246fd6cefe88340fd36a4003e7d274c4f81fc5ec0",
+      "initial_namespace_copy_sha256": "7da73e03a88dffb9df65e1e3ed086d6f4df513f10924a062ae5092d071fc3c7d"
+    },
+    "database_protocol.py": {
+      "source_sha256": "8bbaaf826093ef38cc1724c8bacb0cb76216b6a24f8be244efe0ac96d28e498e",
+      "initial_namespace_copy_sha256": "5f5ae44de4215f8d99d06a9af7b4298b396da793be5fa26e9aa752dcc0866d8a"
+    },
+    "dependencies.py": {
+      "source_sha256": "568b5503fc951cd7f0d64e202c84a8b092e365dc2ac718e9e20082b5570837ea",
+      "initial_namespace_copy_sha256": "9c3cbb52caadbfbca129d6e7945cb069f452d3431b55def92b5a3effb3e2c3c8"
+    },
+    "error_summary.py": {
+      "source_sha256": "8915646aa97df72b2d379f7b2fd3d1b9c57a8aa9d747c8306f49d40d42e1cf47",
+      "initial_namespace_copy_sha256": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c"
+    },
+    "git_checks.py": {
+      "source_sha256": "d5dc3e33c4187f26ca01e0ed1436b9d61678de1ddf79fce2da05eb8356ad8d4a",
+      "initial_namespace_copy_sha256": "f39427e17a3edf155603e380772f7df82108c83a3a2fe4c9dd4ebb8e5351d06b"
+    },
+    "git_command.py": {
+      "source_sha256": "821fed1b859eb06484625e34d8d1cf25931927486f526eb6ca6e1de3be1048eb",
+      "initial_namespace_copy_sha256": "f1f84c0bc233f1968fb99e7233d41dacd3603757d2f538344328f37306ffb07d"
+    },
+    "journal.py": {
+      "source_sha256": "b63236a9cafb0717a2ed9d89a4e9a945538e08898cbbab585a1f8ce2be796a4e",
+      "initial_namespace_copy_sha256": "49b9bf83a05886e00973114227300eaa15f8d38e86d13a3690fa71d0f5aa5292"
+    },
+    "local_checks.py": {
+      "source_sha256": "ff65c16ff5251d53a628e832f4dd6e48e8ebaad9d0fde0ecc2ef2e8dde68b232",
+      "initial_namespace_copy_sha256": "e7c73089978e36b17a0f0900db3cbe25fcf42d05b11346726e114d6a32b2ebd0"
+    },
+    "package.py": {
+      "source_sha256": "c8f91196eaf7b24fc5c6058a6d67d61310989b67b9b3404cc35862b696c0ce30",
+      "initial_namespace_copy_sha256": "0447b02996376c61a1d28eca96d93c03ff9dbccadfc37ff50c1f4db1fbe9a3df"
+    },
+    "process_cleanup.py": {
+      "source_sha256": "19d8b385772e0a777134533af7391a2dcfb666c7afbfe22f6b85a4a38de98de5",
+      "initial_namespace_copy_sha256": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a"
+    },
+    "process_snapshot.py": {
+      "source_sha256": "546d5c8efd65fb2dc9f5f11f0166fb4b2e8edfbba6680cac5e88af5477cb545f",
+      "initial_namespace_copy_sha256": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a"
+    },
+    "release_scope.py": {
+      "source_sha256": "cc743a6561eba5ed61f484ec2785024440e338a6c82b86ba58594e8260eece22",
+      "initial_namespace_copy_sha256": "9d19290192f99943d01ae461da3c7f928e898519732e0274023b5184aa55dc88"
+    },
+    "reporting.py": {
+      "source_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+      "initial_namespace_copy_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5"
+    },
+    "runtime_check.py": {
+      "source_sha256": "6c4d94542ac975ba24727c0d70975ff8424db1206bf52baaff06136479d40a6b",
+      "initial_namespace_copy_sha256": "7433c89838cf638122a12f6bd6ee655b01f89698eed28b22d5c4caf8d60a88a8"
+    },
+    "source_stage.py": {
+      "source_sha256": "3ddfc2f8788de9e05e8767e7f2107788eab262d0df60c386b6ebbf9d196ec2f5",
+      "initial_namespace_copy_sha256": "76d14a7b2fd26353195609fc358833d9c0f4101e0641d11ad575f3f3a700e7e8"
+    },
+    "support.py": {
+      "source_sha256": "997188d624efce41043993f1e4a59167e0f793f3de66deeef061b5affd3f3112",
+      "initial_namespace_copy_sha256": "2c58f313fa5cf0afde2b2638a73ce107c9ae8cadd75b739d11da2d81536c7c2c"
+    },
+    "transport.py": {
+      "source_sha256": "691eb9cc546e743d469bc9ddcbed67bc525aff765e24578f4b1609398d295ea1",
+      "initial_namespace_copy_sha256": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145"
+    },
+    "workflow.py": {
+      "source_sha256": "7634b690fcf66dbd2ce60b999c016f89d841f805c3a644591ed7a45d0e87a95b",
+      "initial_namespace_copy_sha256": "da8390a3082b5d64383c2b666f0f79d32140461b466f9fe64db335709ae1224c"
+    }
+  },
+  "changes": "Independent announcement namespace and journal; updated accepted baseline; announcement SQL receipt fields; deletion-aware prior inventory; exact next.config.ts payload allowance for native image tracing. Final changes are versioned source, not claimed byte-identical."
+}

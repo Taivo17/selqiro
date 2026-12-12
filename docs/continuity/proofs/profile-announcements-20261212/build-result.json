@@ -1,0 +1,15 @@
+{
+  "build_id": "hU1oZh6RXgSVdq4KRln0N",
+  "command": [
+    "node",
+    "node_modules/next/dist/bin/next",
+    "build"
+  ],
+  "environment": "synthetic Supabase URL/key only; no live service actions",
+  "exit_code": 0,
+  "input_count": 983,
+  "input_drift": [],
+  "node": "v24.24.0",
+  "routes": 72,
+  "seconds": 23.809
+}

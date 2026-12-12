@@ -1,0 +1,14 @@
+[
+  "--test",
+  "--test-reporter=tap",
+  "tests/profile-announcements-v1/server.test.cjs",
+  "tests/profile-announcements-v1/ui-owner-hook.test.cjs",
+  "tests/profile-announcements-v1/ui-owner-photo-preview.test.cjs",
+  "tests/profile-announcements-v1/ui-public-card.test.cjs",
+  "tests/profile-announcements-v1/ui-public-reader.test.cjs",
+  "tests/profile-announcements-v1/ui-session.test.cjs",
+  "tests/profile-announcements-v1/ui-transport.test.cjs",
+  "tests/public-photo-gallery.test.cjs",
+  "tests/profile-read-privacy-callers.test.cjs",
+  "tests/profile-following-v1/client-transport-ui.test.cjs"
+]

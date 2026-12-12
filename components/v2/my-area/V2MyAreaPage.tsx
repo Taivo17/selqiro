@@ -25,6 +25,8 @@ import { jobMessages } from "../../../src/features/jobs/model/jobMessages";
 import { getOfferTheme,offerButtonLayout } from "../../../src/shared/marketplace/offerTheme";
 import { profileEditorMessages } from "../../../src/features/profile-editor/i18n/messages";
 import { accountStateMessages } from "../../../src/features/account-lifecycle/i18n/messages";
+import MyAreaAnnouncementsSection from "../../../src/features/profile-announcements/components/MyAreaAnnouncementsSection";
+import { announcementMessages } from "../../../src/features/profile-announcements/model/messages";
 
 const actionClass = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-bold shadow-sm transition hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 const navClass = "flex min-h-11 items-center rounded-2xl px-4 py-3 text-sm font-bold text-neutral-700 hover:bg-neutral-100 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
@@ -57,6 +59,7 @@ export default function V2MyAreaPage() {
   const {t: jobText} = useV2Translation(jobMessages);
   const {t: profileText} = useV2Translation(profileEditorMessages);
   const {t: accountText} = useV2Translation(accountStateMessages);
+  const {t: announcementText} = useV2Translation(announcementMessages);
 
   const { identity, actor, loading, anonymous, error, refresh } = useMyAreaIdentity();
   const integrated = v2IntegrationEnabled();
@@ -81,6 +84,7 @@ export default function V2MyAreaPage() {
           <a href="#my-area-listings" className={navClass}>{t("listings")}</a>
           <a href="#my-area-services" className={navClass}>{t("services")}</a>
           <a href="#my-area-jobs" className={navClass}>{jobText("myJobs")}</a>
+          <a href="#my-area-announcements" className={navClass}>{announcementText("announcements")}</a>
           <a href="#my-area-categories" className={navClass}>{t("store_categories")}</a>
           <a href="#my-area-provider-controls" className={navClass}>{providerText("management")}</a>
           <Link href={messagesHref} className={navClass}>{t("messages")}</Link>
@@ -106,6 +110,7 @@ export default function V2MyAreaPage() {
                 <Link href="/v2/sell" className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>{t("add_listing")}</Link>
                 <Link href="/v2/services/new" className={`${offerButtonLayout} ${getOfferTheme("service").button}`}>{serviceText("addService")}</Link>
                 <Link href="/v2/my-area/jobs/new" className={`${offerButtonLayout} ${getOfferTheme("job").button}`}>{jobText("addJob")}</Link>
+                <Link href="/v2/my-area/announcements/new" className={actionClass}>{announcementText("add")}</Link>
                 <a href="#my-area-categories" className={actionClass}>{t("store_categories")}</a>
                 <a href="#my-area-provider-controls" className={actionClass}>{providerText("management")}</a>
                 <Link href={messagesHref} className={actionClass}>{t("open_messages")}</Link>
@@ -133,6 +138,7 @@ export default function V2MyAreaPage() {
         <div id="my-area-listings" className="min-w-0 scroll-mt-28"><MyAreaListingsSection /></div>
         <div id="my-area-services" className="min-w-0 scroll-mt-28"><MyAreaServicesSection /></div>
         <MyJobsSection identity={identity} actor={actor} loading={loading} error={error}/>
+        <MyAreaAnnouncementsSection />
 
         {integrated ? <ManagedStoreCategorySection actor={actor} loading={loading} error={error} /> : null}
         <ProviderManagementSection />

@@ -55,7 +55,9 @@ function descendants(tree) {
 const nodes = (tree, type) => descendants(tree).filter(node => node.type === type);
 
 function mountedGallery(initialProps = { title: 'Horse test', photos }) {
-  const state = [], effects = [], refs = [];
+  const newHooks = () => ({ state: [], effects: [], refs: [], memos: [] });
+  const rootHooks = newHooks(), childHooks = new Map();
+  let currentHooks = rootHooks;
   let cursor = 0, dirty = false, tree, props = initialProps;
   let now = 0, nextTimer = 0;
   const timers = new Map();
@@ -68,9 +70,20 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
     isConnected = true;
     focusVisible = false;
     children = new Set();
+    attributes = new Map();
     focus() { doc.activeElement = this; }
     contains(other) { return this === other || this.children.has(other); }
     matches(selector) { return selector === ':focus-visible' && this.focusVisible; }
+    getAttribute(name) { return this.attributes.get(name) ?? null; }
+    setAttribute(name, value) { this.attributes.set(name, value); }
+    removeAttribute(name) { this.attributes.delete(name); }
+  }
+  // Navigation tests use already-cached images; image deadlines/retries have
+  // their own hook tests. Real usePublicImage effects still settle these reads.
+  class ImageElement extends Element {
+    complete = true;
+    naturalWidth = 640;
+    get currentSrc() { return this.getAttribute('src') || ''; }
   }
   class Dialog extends Element {
     open = false;
@@ -84,6 +97,7 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
   const hooks = {
     useState(initial) {
       const at = cursor++;
+      const { state } = currentHooks;
       if (!(at in state)) state[at] = typeof initial === 'function' ? initial() : initial;
       return [state[at], next => {
         const value = typeof next === 'function' ? next(state[at]) : next;
@@ -92,33 +106,72 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
     },
     useRef(initial) {
       const at = cursor++;
+      const { refs } = currentHooks;
       return refs[at] || (refs[at] = { current: initial });
+    },
+    useMemo(create, deps) {
+      const at = cursor++;
+      const { memos } = currentHooks;
+      const previous = memos[at];
+      if (!previous || deps.length !== previous.deps.length
+        || deps.some((dep, i) => !Object.is(dep, previous.deps[i]))) {
+        memos[at] = { deps, value: create() };
+      }
+      return memos[at].value;
     },
     useEffect(run, deps) {
       const at = cursor++;
+      const { effects } = currentHooks;
       const previous = effects[at];
       if (!previous || deps.some((dep, i) => !Object.is(dep, previous.deps[i]))) {
         effects[at] = { run, deps, previousCleanup: previous?.cleanup, changed: true };
       }
     },
   };
-  const modules = createModules(hooks, { document: doc, HTMLElement: Element, window: clock });
+  const modules = createModules(hooks, { document: doc, HTMLElement: Element, window: clock, ...clock });
   const Gallery = modules.load(galleryModule).default;
   const domRefs = new Map();
+  function expand(node, seen, location = 'root') {
+    if (Array.isArray(node)) return node.map((child, index) => expand(child, seen, `${location}/${child?.key ?? index}`));
+    if (!node || typeof node !== 'object' || !node.props) return node;
+    if (typeof node.type === 'function') {
+      const id = `${location}:${node.type.name}`;
+      seen.add(id);
+      if (!childHooks.has(id)) childHooks.set(id, newHooks());
+      const previousHooks = currentHooks, previousCursor = cursor;
+      currentHooks = childHooks.get(id);
+      cursor = 0;
+      const result = node.type(node.props);
+      currentHooks = previousHooks;
+      cursor = previousCursor;
+      return expand(result, seen, `${id}/render`);
+    }
+    return { ...node, props: { ...node.props, children: expand(node.props.children, seen, `${location}/children`) } };
+  }
   function render() {
+    currentHooks = rootHooks;
     cursor = 0;
     dirty = false;
-    tree = Gallery(props);
+    const seen = new Set();
+    tree = expand(Gallery(props), seen);
+    for (const [id, instance] of childHooks) if (!seen.has(id)) {
+      for (const effect of instance.effects) effect?.cleanup?.();
+      childHooks.delete(id);
+    }
     const present = new Set();
     for (const node of descendants(tree)) {
       const ref = node.props?.ref;
       if (!ref || typeof ref !== 'object') continue;
       present.add(ref);
-      if (!domRefs.has(ref)) domRefs.set(ref, node.type === 'dialog' ? new Dialog() : new Element());
+      if (!domRefs.has(ref)) domRefs.set(ref, node.type === 'dialog' ? new Dialog() : node.type === 'img' ? new ImageElement() : new Element());
       ref.current = domRefs.get(ref);
+      if (node.type === 'img') {
+        if (node.props.src) ref.current.setAttribute('src', node.props.src);
+        else ref.current.removeAttribute('src');
+      }
     }
     for (const ref of domRefs.keys()) if (!present.has(ref)) ref.current = null;
-    for (const effect of effects) if (effect?.changed) {
+    for (const instance of [rootHooks, ...childHooks.values()]) for (const effect of instance.effects) if (effect?.changed) {
       effect.changed = false;
       effect.previousCleanup?.();
       effect.cleanup = effect.run();
@@ -130,7 +183,7 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
     for (let i = 0; dirty && i < 10; i++) render();
     assert.equal(dirty, false);
   }
-  render();
+  act(render);
   return {
     get tree() { return tree; },
     doc, opener,
@@ -156,9 +209,9 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
       act(container.props.onFocus);
     },
     blurNavigation(container) { opener.focus(); act(container.props.onBlur); },
-    update(next) { props = next; render(); },
-    language(value) { modules.language(value); render(); },
-    unmount() { for (const effect of effects) effect?.cleanup?.(); },
+    update(next) { act(() => { props = next; render(); }); },
+    language(value) { act(() => { modules.language(value); render(); }); },
+    unmount() { for (const instance of [rootHooks, ...childHooks.values()]) for (const effect of instance.effects) effect?.cleanup?.(); },
   };
 }
 function button(gallery, name) {

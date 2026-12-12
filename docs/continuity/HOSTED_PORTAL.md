@@ -1,4 +1,4 @@
-# Selqiro — V2 jälgimine on vastu võetud
+# Selqiro — piltidega teated on ette valmistatud
 
 12.12.2026 Europe/Tallinn. Paigaldatud ja vastu võetud versioon on
 `main 22a9e04f7ce51d81cfaa0fe457c567945ac03148`,
@@ -6,7 +6,26 @@ puu `721043a84053fc0f846d70b8f876ae5e88da1b9c`,
 parent `1dacd60d804ad59947a2abb4ccc723617a03bd96`.
 Portaal: <https://selqiro.vercel.app>.
 
-## Paigaldus ja tegelik kasutus
+## Uus ettevalmistus: piltidega teated
+
+Tööharu `work/profiili-teated-20261212` lisab Minu alasse päris teadete
+koostamise, kuni 10 fotot, mustandid, avaldamise, muutmise ja kustutamise.
+Avaliku profiili **Värske info** kasutab sama avalikku kaarti, mida saab
+hiljem kasutada Uudistes. Esialgu kuvatakse kolm teadet ning vanemad
+piiratud lehekülgedena. Uudiste koondvoogu see väljalase veel ei ava.
+
+Uus paigalduspakk on `selqiro-profiili-teated-20261212.zip`. Alus on ülal
+nimetatud vastu võetud main-puu. Kohalik teostus, testid ja build on
+ettevalmistuse tõendid; uut live-SQL paigaldust, Ready / Production
+väljalaset ja kasutaja teatekatset pole veel kinnitatud. Täpne uus tõend:
+`proofs/profile-announcements-20261212/verification.json`.
+
+12.12 täpsustatud Uudiste reegel: aktiivse profiili **enda avaldatud sisu
+ja jälgitavate profiilide sisu**. Mustandid jäävad Minu alasse; enda
+jälgimist ega duplikaatkaarte ei lisata. Otsus ja esimese teadete väljalaske
+leping: `docs/architecture/profile-announcements-and-own-news-20261212.md`.
+
+## Vastu võetud jälgimise paigaldus ja tegelik kasutus
 
 Maci raport lõppes **12.12 kell 11:41:49 Tallinna aja järgi** olekuga
 `complete`. Raporti manifest, SQL-failid ja lähtepuu vastavad väljastatud
@@ -26,7 +45,7 @@ Täpsed failiräsid, paigalduse seosed ja tõendipiirid:
 [`profile-following-accepted-20261212.json`](profile-following-accepted-20261212.json).
 Tööharu `work/v1-jalgimise-korrastus-20261212` ja
 [PR #10](https://github.com/Taivo17/selqiro/pull/10) koondavad teostuse ning
-selle vastuvõtu dokumentatsiooni. Käesolev jätk muudab dokumente.
+selle varasema vastuvõtu dokumentatsiooni.
 
 ## Mis on paigaldatud
 
@@ -66,19 +85,19 @@ Maci raport ise märkis Verceli ja brauseri kontrollimata; need võeti vastu
 blokeeringu, võrgukatkestuse ega suure koormuse pärisportaali katset sellest
 vastuvõtust ei järeldata. Nende kohalike testide tõendiulatus säilib eraldi.
 
-## Järgmine töö: piltidega teated
+## Järgmine samm: teadete paigaldus ja kasutuskatse
 
-Tutvustus jääb tekstipõhiseks. Värske info ja piltidega töönäited kuuluvad
-teadetesse. Järgmine teostus hõlmab aktiivse profiili omaniku teadete
-koostamist ja avaldamist ning avalikul profiilil uusim-ees piiratud
-lehekülgi. Olemasoleva teate- ja pilditee sobivus kontrollitakse enne uue
-kirjutuslepingu lisamist; vanu tootenäiteid automaatselt teadeteks ei muudeta.
+Uus Maci pakett teeb värsked testid/buildi, ühe täpselt seotud SQL-paigalduse
+ja eraldi järelkontrolli ning alles seejärel commit/pushi. Selle tulemus
+võetakse vastu uue raporti ja sama commit'i Ready / Production tõendiga.
+Arvutis ja telefonis kontrollitakse kahe fotoga avaldamist, mustandist
+jätkamist, muutmist/kustutamist ning aktiivsete profiilide eraldatust.
 
-Pärast teadete valmimist tuleb **päris Uudised** ainult kasutaja valitud
-jälgitavate profiilide sisust. Täpne järjekord on `PRODUCT_WORK_QUEUE.md`;
-sisude otsus `docs/architecture/profile-content-decision-20261211.md`.
+Pärast teadete vastuvõttu tuleb **päris Uudised** aktiivse profiili enda
+ja tema valitud jälgitavate profiilide avalikust sisust. Täpne järjekord
+on `PRODUCT_WORK_QUEUE.md`.
 
-Jälgimise paigaldaja, SQL ja varasem kataloogidiagnostika on lõpetatud.
+Varasem jälgimise paigaldaja, SQL ja kataloogidiagnostika on lõpetatud.
 Neid ei käivitata uuesti ega küsita sama katset või luba uuesti. Säilivad
 väljastatud paketid, päevikud ja ajaloolised kontrollid. Varasemad profiili,
 asukoha, fotode, mustandite ja avaldamisaja vastuvõtud jäävad kehtima oma

@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Järgmine töö: piltidega teated**, seejärel valitud jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated on ette valmistatud eraldi tööharul; paigaldus ja kasutuskatse on järgmised**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -150,6 +150,23 @@ kasutuskinnitus on eraldi tõend.
 **Kohe järgmine töö on piltidega teadete koostamine ja avaldamine aktiivse
 profiili alt ning nende kuvamine profiilil, uusim ees ja vanemad piiratud
 lehekülgedena.** Olemasoleva teate- ja pilditee sobivus kontrollitakse selle
-teostuse alguses. Seejärel tuleb **päris Uudised** valitud jälgitavate
-profiilide sisust. Jälgimise paigaldust, vana kataloogikäsku ega edukaid
+teostuse alguses. Seejärel tuleb **päris Uudised** aktiivse profiili enda
+avalikust sisust ja tema valitud jälgitavate profiilide sisust. Jälgimise paigaldust, vana kataloogikäsku ega edukaid
 kasutuskatseid ei korrata. Tööharu/PR-i varasem kasutajaluba kehtib.
+
+## 12.12 jätk: oma sisu Uudistes ja päris teated
+
+Kasutaja palus jätkata ning täpsustas, et Uudistes peaks nägema ka enda
+lisatud kuulutusi ja teateid. Seega ühendab tulevane voog aktiivse profiili
+enda **avaldatud avaliku sisu** ning tema jälgitavate profiilide sisu.
+Profiili vahetades vahetub ka oma sisu ulatus. Enda jälgimist ega
+duplikaatkaarte ei lisata; mustandid jäävad Minu alasse.
+
+Täpne otsus ja teadete esimese väljalaske leping:
+`docs/architecture/profile-announcements-and-own-news-20261212.md`.
+Tööharu on `work/profiili-teated-20261212`. Teadete koostamine ja profiilil
+kuvamine on käesolev teostus; koondatud Uudiste voog tuleb pärast seda.
+
+Teadete ettevalmistuse täpsed kontrollid on failis
+`proofs/profile-announcements-20261212/verification.json`. Productioni
+alus on endiselt `22a9e04`; uus paigaldus ja kasutajakinnitus on eraldi.
