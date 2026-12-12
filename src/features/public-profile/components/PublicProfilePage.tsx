@@ -17,6 +17,7 @@ import PublicProfileListingsSection from "./PublicProfileListingsSection";
 import PublicProfileServicesSection from "./PublicProfileServicesSection";
 import ProviderControlsBoundary from "../../viewer-provider-controls/components/ProviderControlsBoundary";
 import PublicProfileProviderMenu from "./PublicProfileProviderMenu";
+import ProfileFollowButton from "../../profile-following/components/ProfileFollowButton";
 import PublicProfileJobsSection from "../../jobs/components/PublicProfileJobsSection";
 import { profileEditorMessages } from "../../profile-editor/i18n/messages";
 import PublicProfileLocationCard from "./PublicProfileLocationCard";
@@ -165,6 +166,7 @@ function PublicProfileContent({slug}: {slug: string}) {
             </div>
 
             <div className="flex shrink-0 flex-wrap gap-3 pt-0 empty:hidden md:pt-8">
+              {profile.identityId ? <ProfileFollowButton identityId={profile.identityId} profileKey={slug} /> : null}
               <PublicProfileProviderMenu profile={profile} />
             </div>
           </div>

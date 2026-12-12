@@ -26,7 +26,7 @@ const dynamic = [
   ['app/store/[slug]/page.tsx', 'slug', '/v2/profile/42'],
 ];
 const redirects = [
-  ['app/page.tsx', '/v2'], ['app/feed/page.tsx', '/v2'],
+  ['app/feed/page.tsx', '/v2'],
   ['app/messages/page.tsx', '/v2/messages'], ['app/my-page/page.tsx', '/v2/my-area'],
   ['app/sell/page.tsx', '/v2/sell'], ['app/profile/page.tsx', '/v2/my-area/profile'],
 ];
@@ -40,6 +40,17 @@ const isNotFound = error => error.digest === 'NEXT_HTTP_ERROR_FALLBACK;404';
 for (const [file, target] of redirects) test(`retired entry ${file} redirects without mounting legacy code`, () => {
   assert.throws(() => routeLoad(file).default(), redirectTo(target));
 });
+test('root entry awaits search parameters and opens current discovery without loading a legacy client', async () => {
+  const entryLoad = loader(), Page = entryLoad('app/page.tsx').default;
+  await assert.rejects(Page({searchParams: Promise.resolve({})}), redirectTo('/v2/products'));
+  await assert.rejects(Page({searchParams: Promise.resolve({tab: 'services', country: 'EE', q: 'Türi'})}),
+    redirectTo('/v2/services?country=EE&q=T%C3%BCri'));
+  assert.deepEqual(new Set(entryLoad.inputs.keys()), new Set([
+    'app/page.tsx', 'src/shared/discovery/discoveryEntry.ts', 'src/shared/discovery/discoveryLocation.ts',
+    'src/entities/location/model/countries.ts', 'src/entities/location/model/countries.generated.ts',
+    'src/entities/location/model/location.ts',
+  ]));
+});
 for (const [file, key, target] of dynamic) test(`retired detail ${file} only transfers its validated identifier`, async () => {
   await assert.rejects(routeLoad(file).default({params: Promise.resolve({[key]: '42'}),
     searchParams: Promise.resolve({next: 'https://foreign.invalid', publish: 'yes'})}), redirectTo(target));
@@ -51,7 +62,7 @@ for (const file of adminPages) test(`retired administration ${file} is unavailab
   assert.throws(() => routeLoad(file).default(), isNotFound);
 });
 test('all old pages are explicitly retired except the shared authentication page', () => {
-  const expected = new Set([...redirects, ...dynamic].map(([file]) => file).concat(adminPages, 'app/auth/page.tsx'));
+  const expected = new Set([...redirects, ...dynamic].map(([file]) => file).concat(adminPages, 'app/auth/page.tsx', 'app/page.tsx'));
   function pages(directory) {
     return fs.readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
       const file = path.join(directory, entry.name);

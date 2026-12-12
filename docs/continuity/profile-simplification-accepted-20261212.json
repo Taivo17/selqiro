@@ -1,0 +1,98 @@
+{
+  "format": "selqiro-profile-simplification-accepted-20261212-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "repository_recorded_on": "2026-12-12 Europe/Tallinn",
+  "status": "INSTALLED_AND_PUBLIC_PROFILE_SIMPLIFICATION_ACCEPTED",
+  "commit": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+  "tree": "a05568e846962d3d1e970433738017285cd1f577",
+  "parent": "9d893f0807180a5d6a13c66103f1d808268601d1",
+  "acceptance_source": {
+    "filename": "selqiro-profiili-lihtsustamine-20261211-seis.json",
+    "sha256": "b1bc9ae9920a2fa6e0ff3a76611bc4c9b7cefcd07763f5f44d9fe206ad6d410a",
+    "status": "PRODUCTION_INSTALLED_PROFILE_SIMPLIFICATION_ACCEPTED",
+    "boundary": "Varasemas vastuvõtus kontrollitud sama jooksu Maci raport, GitHubi lugemistulemus ning kasutaja Verceli ja avaliku profiili kuvatõmmised. Käesolev kirje kannab selle vastuvõtu repo dokumentidesse; paigaldust ega kasutuskatset ei korrata."
+  },
+  "report": {
+    "filename": "selqiro-profiili-lihtsustamine-20261211-raport-20261212-075733Z-6e7f0a797a51.json",
+    "sha256": "8268c61664eecab151813c360efff1915471dd6cd13e83a532e3251189a0c5ae",
+    "bytes": 1064996,
+    "stage": "complete",
+    "finished_at_utc": "2026-12-12T07:57:33.727+00:00"
+  },
+  "installation": {
+    "package_exactly_matches_sealed_release": true,
+    "package_zip_sha256": "81056b15c04641f96078dfbe848e333a7ac37082ccce67db2216b36241babb9c",
+    "package_manifest_sha256": "8aad70f84cfb59778e742fd8ed3c735ec00ae89619331fb024bf3cb2a04faff0",
+    "complete_source_files": 3629,
+    "manifest_bound_files_verified": 44,
+    "payload_files_verified": 21,
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "handoff_passed": true,
+    "build_framework": "Next.js",
+    "build_version": "16.4.6",
+    "build_routes": 68,
+    "build_artifacts": 73,
+    "checks_before_commit_push": true,
+    "commit_push_readback_matches": true,
+    "fresh_origin_main_read_matches": true,
+    "candidate_tree_matches_github_main": true,
+    "database_storage_keychain_api_operation_counts": 0
+  },
+  "github_readback": {
+    "checked_on": "2026-12-12 Europe/Tallinn",
+    "source": "https://api.github.com/repos/Taivo17/selqiro/branches/main",
+    "branch": "main",
+    "commit": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+    "tree": "a05568e846962d3d1e970433738017285cd1f577",
+    "parents": [
+      "9d893f0807180a5d6a13c66103f1d808268601d1"
+    ]
+  },
+  "runtime_change": {
+    "path": "src/features/public-profile/components/PublicProfilePage.tsx",
+    "sha256": "e3b80e2992a2646fa79f2010a2a6407d17a038d1693d0ebf00a7406f557f7eaa",
+    "description": "Avaliku profiili koostest eemaldati tootenäidiste sektsioon ning ainult sellele vajalik import, olekuvariant ja callback. Tekstipõhine tutvustus säilib; sellele järgnevad tegelikud teenused, kuulutused ja sobiva profiili tööpakkumised.",
+    "data_scope": "Olemasolevaid näidiskirjeid ja fotosid ei kustutatud ega teisendatud automaatselt uuteks teadeteks."
+  },
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-12-12 at 09.58.17.webp",
+      "sha256": "daecb8463c841a905102103bf127284d41691aa848ee56e2b12f8b218078496d",
+      "bytes": 120782,
+      "kind": "vercel",
+      "observation": "Ready 24s / Production, main 1dacd60, Simplify public profiles by removing product showcases"
+    },
+    {
+      "filename": "Screenshot 2026-12-12 at 10.01.18.webp",
+      "sha256": "d634b59af3e27bb38bfb827d74b925f4f179cc2296e04290ca1f217b1af9d45d",
+      "bytes": 91174,
+      "kind": "public_profile_desktop",
+      "observation": "Tutvustus → Pakutavad teenused; tootenäidiste plokk puudub; profiili päis, asukohateave ja kaart on nähtaval"
+    }
+  ],
+  "production_evidence": {
+    "kind": "Kasutaja esitatud Verceli juhtpaneeli ja avaliku profiili töölaua kuvatõmmised",
+    "observation": "Simplify public profiles by removing product showcases; main 1dacd60, Ready 24s / Production. Avalikul profiilil järgneb tekstipõhisele Tutvustusele Pakutavad teenused; tootenäidiste plokk puudub ning profiili päis, asukohateave ja kaart on nähtaval.",
+    "boundary": "Verceli seis on kuvatõmmise tõend, mitte sõltumatu deployment-ID või API kontroll. Maci raport ise Verceli ega brauseri kontrolli ei väida."
+  },
+  "accepted_scope": [
+    "Profiili lihtsustamise väljalase on main-harus paigaldatud täpselt kontrollitud lähtepuuga; kasutaja kuvatõmmisel on sama commit Ready / Production.",
+    "Taivo Garaazi avaliku profiili töölauavaates on tekstipõhine tutvustus ja vahetult järgnev teenuste plokk; eraldi tootenäidiste plokki ei kuvata.",
+    "Varasem tutvustuse nähtavus, riigiotsing, fotod, mustandist avaldamine ja avaldamisaja järjestus säilivad oma varasema vastuvõtu ulatuses."
+  ],
+  "not_claimed": [
+    "Uut telefoni, ettevõtteprofiili, tutvustuse salvestamise ega pakkumise avamise ja profiilile naasmise kasutuskatset ei järeldata töölaua kuvatõmmisest.",
+    "Jälgimine, piltidega teadete koostamine ja päris Uudised ei valminud selle väljalaskega.",
+    "Käesolev dokument ei ole uue V1 lähtekoodikorrastuse testitulemus ega paigaldusvastuvõtt.",
+    "Privaatset Maci toorraportit, protsessinimekirju, keskkonda ega saladusi reposse ei kopeerita."
+  ],
+  "prior_verification": {
+    "path": "docs/continuity/proofs/profile-simplification-20261211/verification.json",
+    "sha256": "e0ed89f295678438e69b0c37096075ea88eef23ebb3a8d786b201f5ff8448472",
+    "boundary": "Varasema lähteetapi 10 Node-testi, 11 kontrollitud komponendi-brauserijuhtu, sihitud lint ja build on ajalooline muutmata tõend. Need ei kinnita hilisema V1 korrastuse tulemust."
+  },
+  "completed_action": "Profiili lihtsustamise paigaldus on lõpetatud. Paigaldajat ei käivitata uuesti ega lähtestata selle päevikuid. Main 1dacd60 dokumentide ootel-staatus kirjeldab sama väljalaske varasemat ettevalmistust ja on selle vastuvõtuga asendatud.",
+  "next_product_stage": "Piiratud V1 jälgimise lähtekoodi korrastus ja audit; seejärel kitsas värske kirjutusvaba serverikataloogi kontroll enne V2 jälgimise kirjutuslepingut. Piltidega teated ja päris Uudised järgnevad PRODUCT_WORK_QUEUE.md järgi."
+}

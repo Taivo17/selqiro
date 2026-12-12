@@ -1,0 +1,12 @@
+{
+  "source_package": "selqiro-pildisaatmise-kontroll-20261210.zip",
+  "source_package_sha256": "f8419de9dc811541c62a22a288ac341148bbcccdf964912d64e5a72649060b4e",
+  "original_file_sha256": {
+    "reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "process_snapshot.py": "ee109f5f048b848c478bd70d14d81574b5276d909c1d486c92da1a7f32f893ba",
+    "process_cleanup.py": "22df40c8126df3096b9b8a471e04b8fd76623b6ccad2ef09dd47eca426beab25",
+    "error_summary.py": "ecbba154cd92a983aac7814e92ae5af5b7628a42c7ba676b280bad7390734e3c",
+    "transport.py": "2cf16335ac2b3e5523773b7f5bdfb0e387e5aa86f02aedc438812b6dc11e78f6"
+  },
+  "only_changes": "Internal helper import prefix renamed from selqiro_discovery_config_ to selqiro_follow_catalog_. No old photo query, logs collector or credential reader is included."
+}

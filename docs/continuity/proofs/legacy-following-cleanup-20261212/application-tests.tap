@@ -1,0 +1,508 @@
+TAP version 13
+# Subtest: empty entry aliases open canonical listings without requiring a keyword or location choice
+ok 1 - empty entry aliases open canonical listings without requiring a keyword or location choice
+  ---
+  duration_ms: 8.151142
+  type: 'test'
+  ...
+# Subtest: one valid legacy tab opens its actual result route and is removed from the destination query
+ok 2 - one valid legacy tab opens its actual result route and is removed from the destination query
+  ---
+  duration_ms: 0.906288
+  type: 'test'
+  ...
+# Subtest: unknown, empty and duplicate legacy tabs default to listings while retaining the supplied search
+ok 3 - unknown, empty and duplicate legacy tabs default to listings while retaining the supplied search
+  ---
+  duration_ms: 0.763461
+  type: 'test'
+  ...
+# Subtest: Unicode, spaces and URL punctuation survive as query data rather than changing the destination
+ok 4 - Unicode, spaces and URL punctuation survive as query data rather than changing the destination
+  ---
+  duration_ms: 0.291494
+  type: 'test'
+  ...
+# Subtest: entry redirects preserve explicit domain filters, paging and repeated values without mutating their input
+ok 5 - entry redirects preserve explicit domain filters, paging and repeated values without mutating their input
+  ---
+  duration_ms: 0.463375
+  type: 'test'
+  ...
+# Subtest: invalid and legacy common location context remains invalid after an entry redirect
+ok 6 - invalid and legacy common location context remains invalid after an entry redirect
+  ---
+  duration_ms: 0.955631
+  type: 'test'
+  ...
+# Subtest: unsupported filters and duplicate keywords reach the existing validators without silent widening
+ok 7 - unsupported filters and duplicate keywords reach the existing validators without silent widening
+  ---
+  duration_ms: 1.002706
+  type: 'test'
+  ...
+# Subtest: query-supplied paths and schemes cannot turn an entry alias into an external redirect
+ok 8 - query-supplied paths and schemes cannot turn an entry alias into an external redirect
+  ---
+  duration_ms: 0.27915
+  type: 'test'
+  ...
+# Subtest: app/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+ok 9 - app/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+  ---
+  duration_ms: 22.140796
+  type: 'test'
+  ...
+# Subtest: app/v2/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+ok 10 - app/v2/page.tsx awaits promised query values and emits the real Next redirect to the canonical result route
+  ---
+  duration_ms: 3.496013
+  type: 'test'
+  ...
+# Subtest: all existing country dropdown values and canonical ISO codes resolve exactly without prefix guessing
+ok 11 - all existing country dropdown values and canonical ISO codes resolve exactly without prefix guessing
+  ---
+  duration_ms: 154.772803
+  type: 'test'
+  ...
+# Subtest: legacy selection preserves the editor country value and coarse preview, stripping all write/search capabilities
+ok 12 - legacy selection preserves the editor country value and coarse preview, stripping all write/search capabilities
+  ---
+  duration_ms: 20.651599
+  type: 'test'
+  ...
+# Subtest: legacy autocomplete only invokes bounded suggest, and retains a visible quota/unavailable failure
+ok 13 - legacy autocomplete only invokes bounded suggest, and retains a visible quota/unavailable failure
+  ---
+  duration_ms: 162.689151
+  type: 'test'
+  ...
+# Subtest: ordinary editor autocomplete renders Unicode suggestions and selects only a legacy preview
+ok 14 - ordinary editor autocomplete renders Unicode suggestions and selects only a legacy preview
+  ---
+  duration_ms: 56.693871
+  type: 'test'
+  ...
+# Subtest: autocomplete exposes an explicit error and retry while preserving the typed text
+ok 15 - autocomplete exposes an explicit error and retry while preserving the typed text
+  ---
+  duration_ms: 2.702434
+  type: 'test'
+  ...
+# Subtest: stale country/query results are hidden at the render boundary and region results do not enter a locality-only preview
+ok 16 - stale country/query results are hidden at the render boundary and region results do not enter a locality-only preview
+  ---
+  duration_ms: 7.229143
+  type: 'test'
+  ...
+# Subtest: composition immediately suspends a pending autocomplete and cannot select a previous suggestion
+ok 17 - composition immediately suspends a pending autocomplete and cannot select a previous suggestion
+  ---
+  duration_ms: 5.981332
+  type: 'test'
+  ...
+# Subtest: manual unselected city saves with null coordinates and never geocodes a guessed first result
+ok 18 - manual unselected city saves with null coordinates and never geocodes a guessed first result
+  ---
+  duration_ms: 23.101492
+  type: 'test'
+  ...
+# Subtest: an unrelated category edit preserves location labels and both null or existing preview coordinates
+ok 19 - an unrelated category edit preserves location labels and both null or existing preview coordinates
+  ---
+  duration_ms: 17.011487
+  type: 'test'
+  ...
+# Subtest: explicit coarse preview remains editable and zero coordinates are not converted to missing data
+ok 20 - explicit coarse preview remains editable and zero coordinates are not converted to missing data
+  ---
+  duration_ms: 8.683843
+  type: 'test'
+  ...
+# Subtest: retired public endpoints return410 without reading malicious bodies, importing DB access or requesting a provider
+ok 21 - retired public endpoints return410 without reading malicious bodies, importing DB access or requesting a provider
+  ---
+  duration_ms: 7.282458
+  type: 'test'
+  ...
+# Subtest: retired my-page hook no longer geocodes manual text while keeping an explicit zero preview
+ok 22 - retired my-page hook no longer geocodes manual text while keeping an explicit zero preview
+  ---
+  duration_ms: 3.870259
+  type: 'test'
+  ...
+# Subtest: retired entry app/feed/page.tsx redirects without mounting legacy code
+ok 23 - retired entry app/feed/page.tsx redirects without mounting legacy code
+  ---
+  duration_ms: 9.576771
+  type: 'test'
+  ...
+# Subtest: retired entry app/messages/page.tsx redirects without mounting legacy code
+ok 24 - retired entry app/messages/page.tsx redirects without mounting legacy code
+  ---
+  duration_ms: 4.781624
+  type: 'test'
+  ...
+# Subtest: retired entry app/my-page/page.tsx redirects without mounting legacy code
+ok 25 - retired entry app/my-page/page.tsx redirects without mounting legacy code
+  ---
+  duration_ms: 7.356191
+  type: 'test'
+  ...
+# Subtest: retired entry app/sell/page.tsx redirects without mounting legacy code
+ok 26 - retired entry app/sell/page.tsx redirects without mounting legacy code
+  ---
+  duration_ms: 7.920675
+  type: 'test'
+  ...
+# Subtest: retired entry app/profile/page.tsx redirects without mounting legacy code
+ok 27 - retired entry app/profile/page.tsx redirects without mounting legacy code
+  ---
+  duration_ms: 5.752221
+  type: 'test'
+  ...
+# Subtest: root entry awaits search parameters and opens current discovery without loading a legacy client
+ok 28 - root entry awaits search parameters and opens current discovery without loading a legacy client
+  ---
+  duration_ms: 202.252564
+  type: 'test'
+  ...
+# Subtest: retired detail app/listing/[id]/page.tsx only transfers its validated identifier
+ok 29 - retired detail app/listing/[id]/page.tsx only transfers its validated identifier
+  ---
+  duration_ms: 16.97102
+  type: 'test'
+  ...
+# Subtest: retired detail app/messages/[conversationId]/page.tsx only transfers its validated identifier
+ok 30 - retired detail app/messages/[conversationId]/page.tsx only transfers its validated identifier
+  ---
+  duration_ms: 6.315543
+  type: 'test'
+  ...
+# Subtest: retired detail app/store/[slug]/page.tsx only transfers its validated identifier
+ok 31 - retired detail app/store/[slug]/page.tsx only transfers its validated identifier
+  ---
+  duration_ms: 6.341468
+  type: 'test'
+  ...
+# Subtest: retired administration app/admin/page.tsx is unavailable
+ok 32 - retired administration app/admin/page.tsx is unavailable
+  ---
+  duration_ms: 4.716833
+  type: 'test'
+  ...
+# Subtest: retired administration app/admin/reports/page.tsx is unavailable
+ok 33 - retired administration app/admin/reports/page.tsx is unavailable
+  ---
+  duration_ms: 6.413405
+  type: 'test'
+  ...
+# Subtest: retired administration app/admin/ai-corrections/page.tsx is unavailable
+ok 34 - retired administration app/admin/ai-corrections/page.tsx is unavailable
+  ---
+  duration_ms: 6.685238
+  type: 'test'
+  ...
+# Subtest: retired administration app/admin/identities/page.tsx is unavailable
+ok 35 - retired administration app/admin/identities/page.tsx is unavailable
+  ---
+  duration_ms: 6.141906
+  type: 'test'
+  ...
+# Subtest: retired administration app/admin/identities/[identityId]/page.tsx is unavailable
+ok 36 - retired administration app/admin/identities/[identityId]/page.tsx is unavailable
+  ---
+  duration_ms: 15.944322
+  type: 'test'
+  ...
+# Subtest: all old pages are explicitly retired except the shared authentication page
+ok 37 - all old pages are explicitly retired except the shared authentication page
+  ---
+  duration_ms: 3.205292
+  type: 'test'
+  ...
+# Subtest: retired detail identifiers cannot change host, route, or parse as a different bigint
+ok 38 - retired detail identifiers cannot change host, route, or parse as a different bigint
+  ---
+  duration_ms: 0.602944
+  type: 'test'
+  ...
+# Subtest: built legacy store routes accept one encoded Unicode segment without double encoding
+ok 39 - built legacy store routes accept one encoded Unicode segment without double encoding
+  ---
+  duration_ms: 0.264422
+  type: 'test'
+  ...
+# Subtest: legacy store routes reject encoded and double-encoded route separators
+ok 40 - legacy store routes reject encoded and double-encoded route separators
+  ---
+  duration_ms: 0.419586
+  type: 'test'
+  ...
+# Subtest: sign-in accepts V2 destinations and falls back safely for V1 or foreign return URLs
+ok 41 - sign-in accepts V2 destinations and falls back safely for V1 or foreign return URLs
+  ---
+  duration_ms: 0.773475
+  type: 'test'
+  ...
+# Subtest: shared authentication uses the V2 header, even without a V2 flag or next parameter
+ok 42 - shared authentication uses the V2 header, even without a V2 flag or next parameter
+  ---
+  duration_ms: 108.542142
+  type: 'test'
+  ...
+# Subtest: sign-in browse link cannot route back to a retired interface
+ok 43 - sign-in browse link cannot route back to a retired interface
+  ---
+  duration_ms: 69.677051
+  type: 'test'
+  ...
+# Subtest: V2 mobile and account navigation stays V2 with integration=false
+ok 44 - V2 mobile and account navigation stays V2 with integration=false
+  ---
+  duration_ms: 352.903945
+  type: 'test'
+  ...
+# Subtest: V2 mobile and account navigation stays V2 with integration=true
+ok 45 - V2 mobile and account navigation stays V2 with integration=true
+  ---
+  duration_ms: 216.807897
+  type: 'test'
+  ...
+# Subtest: My Area stays inside V2 with integration=false
+ok 46 - My Area stays inside V2 with integration=false
+  ---
+  duration_ms: 138.11814
+  type: 'test'
+  ...
+# Subtest: My Area stays inside V2 with integration=true
+ok 47 - My Area stays inside V2 with integration=true
+  ---
+  duration_ms: 48.342088
+  type: 'test'
+  ...
+# Subtest: public detail preserves private and business seller presentation through one bounded RPC
+ok 48 - public detail preserves private and business seller presentation through one bounded RPC
+  ---
+  duration_ms: 876.59285
+  type: 'test'
+  ...
+# Subtest: absent public seller presentation never falls back to private profile tables
+ok 49 - absent public seller presentation never falls back to private profile tables
+  ---
+  duration_ms: 132.243759
+  type: 'test'
+  ...
+# Subtest: unavailable public item returns null without owner or profile fallback
+ok 50 - unavailable public item returns null without owner or profile fallback
+  ---
+  duration_ms: 140.496178
+  type: 'test'
+  ...
+# Subtest: public detail transport denial exposes a safe error without private profile retry
+ok 51 - public detail transport denial exposes a safe error without private profile retry
+  ---
+  duration_ms: 123.1802
+  type: 'test'
+  ...
+# Subtest: public detail keeps exact money while exposing no private owner identity or coordinates
+ok 52 - public detail keeps exact money while exposing no private owner identity or coordinates
+  ---
+  duration_ms: 72.070841
+  type: 'test'
+  ...
+# Subtest: private fields in a public response are rejected before reaching presentation
+ok 53 - private fields in a public response are rejected before reaching presentation
+  ---
+  duration_ms: 284.513252
+  type: 'test'
+  ...
+# Subtest: another listing or extra envelope fields cannot select a fallback reader
+ok 54 - another listing or extra envelope fields cannot select a fallback reader
+  ---
+  duration_ms: 146.146909
+  type: 'test'
+  ...
+# Subtest: an obsolete public-detail response does not revive V1 table or profile reads
+ok 55 - an obsolete public-detail response does not revive V1 table or profile reads
+  ---
+  duration_ms: 41.859149
+  type: 'test'
+  ...
+# Subtest: missing V2 readiness cannot select the retired private-table reader
+ok 56 - missing V2 readiness cannot select the retired private-table reader
+  ---
+  duration_ms: 46.766038
+  type: 'test'
+  ...
+# Subtest: retired My Area does not load a private-profile callback or a legacy writer
+ok 57 - retired My Area does not load a private-profile callback or a legacy writer
+  ---
+  duration_ms: 22.188991
+  type: 'test'
+  ...
+# Subtest: microsecond deadlines and original CAS text remain exact, including UTC offset forms
+ok 58 - microsecond deadlines and original CAS text remain exact, including UTC offset forms
+  ---
+  duration_ms: 4.989987
+  type: 'test'
+  ...
+# Subtest: state rejects foreign actor/target, contradictory ownership flags and unbounded metadata
+ok 59 - state rejects foreign actor/target, contradictory ownership flags and unbounded metadata
+  ---
+  duration_ms: 29.788228
+  type: 'test'
+  ...
+# Subtest: all control targets are explicit and exact; identifiers never round through JS numbers
+ok 60 - all control targets are explicit and exact; identifiers never round through JS numbers
+  ---
+  duration_ms: 0.498826
+  type: 'test'
+  ...
+# Subtest: management page proves counts, kind, unique rows and server-active state together
+ok 61 - management page proves counts, kind, unique rows and server-active state together
+  ---
+  duration_ms: 7.875531
+  type: 'test'
+  ...
+# Subtest: GET is account bound with one captured bearer and no browser credentials, redirects or cache
+ok 62 - GET is account bound with one captured bearer and no browser credentials, redirects or cache
+  ---
+  duration_ms: 23.574034
+  type: 'test'
+  ...
+# Subtest: hide and unblock send only expected target/revision fields; server owns all durations and actual account lookup
+ok 63 - hide and unblock send only expected target/revision fields; server owns all durations and actual account lookup
+  ---
+  duration_ms: 9.781159
+  type: 'test'
+  ...
+# Subtest: temporary hiding and permanent blocking never send one another's CAS values
+ok 64 - temporary hiding and permanent blocking never send one another's CAS values
+  ---
+  duration_ms: 1.734972
+  type: 'test'
+  ...
+# Subtest: read errors have safe typed codes and never expose SQL detail, JWTs or response text
+ok 65 - read errors have safe typed codes and never expose SQL detail, JWTs or response text
+  ---
+  duration_ms: 11.093522
+  type: 'test'
+  ...
+# Subtest: write ambiguity is never replayed and carries its own revision for explicit readback
+ok 66 - write ambiguity is never replayed and carries its own revision for explicit readback
+  ---
+  duration_ms: 8.858562
+  type: 'test'
+  ...
+# Subtest: aborting an already dispatched mutation is uncertain; pre-aborted/cross-account calls never send
+ok 67 - aborting an already dispatched mutation is uncertain; pre-aborted/cross-account calls never send
+  ---
+  duration_ms: 1.367704
+  type: 'test'
+  ...
+# Subtest: overlarge and redirect responses fail closed without a fallback write
+ok 68 - overlarge and redirect responses fail closed without a fallback write
+  ---
+  duration_ms: 49.767452
+  type: 'test'
+  ...
+# Subtest: configuration, target permissions and management bounds reject before network
+ok 69 - configuration, target permissions and management bounds reject before network
+  ---
+  duration_ms: 0.697203
+  type: 'test'
+  ...
+# Subtest: management fetch is bounded to 25 and never downloads the entire personal list
+ok 70 - management fetch is bounded to 25 and never downloads the entire personal list
+  ---
+  duration_ms: 0.555846
+  type: 'test'
+  ...
+# Subtest: actual PostgreSQL-WASM GET/SET/LIST wire replies satisfy the real application parser contract
+ok 71 - actual PostgreSQL-WASM GET/SET/LIST wire replies satisfy the real application parser contract
+  ---
+  duration_ms: 2.820578
+  type: 'test'
+  ...
+# Subtest: one account subscription serves any number of cards; a late bootstrap cannot undo logout
+ok 72 - one account subscription serves any number of cards; a late bootstrap cannot undo logout
+  ---
+  duration_ms: 184.218675
+  type: 'test'
+  ...
+# Subtest: account change aborts captured actors synchronously; token refresh and identity updates preserve the account generation
+ok 73 - account change aborts captured actors synchronously; token refresh and identity updates preserve the account generation
+  ---
+  duration_ms: 30.341662
+  type: 'test'
+  ...
+# Subtest: hide is explicit, double confirmation sends once, and confirmed Undo uses the exact earlier revision
+ok 74 - hide is explicit, double confirmation sends once, and confirmed Undo uses the exact earlier revision
+  ---
+  duration_ms: 183.37682
+  type: 'test'
+  ...
+# Subtest: lost hide receipt blocks all replay until an explicit read confirms its attempted revision
+ok 75 - lost hide receipt blocks all replay until an explicit read confirms its attempted revision
+  ---
+  duration_ms: 179.389927
+  type: 'test'
+  ...
+# Subtest: a different-tab hide is not claimed as the missing response; a verified read releases the UI without replay
+ok 76 - a different-tab hide is not claimed as the missing response; a verified read releases the UI without replay
+  ---
+  duration_ms: 118.167688
+  type: 'test'
+  ...
+# Subtest: a removed blocked-account row after a lost unblock can be closed without falsely announcing success
+ok 77 - a removed blocked-account row after a lost unblock can be closed without falsely announcing success
+  ---
+  duration_ms: 113.197345
+  type: 'test'
+  ...
+# Subtest: stale Undo does not remove a newer hide; a fresh read requires another explicit confirmation
+ok 78 - stale Undo does not remove a newer hide; a fresh read requires another explicit confirmation
+  ---
+  duration_ms: 101.192694
+  type: 'test'
+  ...
+# Subtest: unblocking adopts the complete receipt: other-person block and temporary hide remain
+ok 79 - unblocking adopts the complete receipt: other-person block and temporary hide remain
+  ---
+  duration_ms: 36.522608
+  type: 'test'
+  ...
+# Subtest: account replacement retires late write results without exposing confirmation to the next account
+ok 80 - account replacement retires late write results without exposing confirmation to the next account
+  ---
+  duration_ms: 62.930113
+  type: 'test'
+  ...
+# Subtest: a failed preflight never enables a write; checking again performs only a read
+ok 81 - a failed preflight never enables a write; checking again performs only a read
+  ---
+  duration_ms: 61.0254
+  type: 'test'
+  ...
+# Subtest: legacy block reader sees both directions and keeps the peer block after the own row is removed
+ok 82 - legacy block reader sees both directions and keeps the peer block after the own row is removed
+  ---
+  duration_ms: 10.204425
+  type: 'test'
+  ...
+# Subtest: EN and ET provide the same complete provider-control vocabulary with the agreed 24-hour duration
+ok 83 - EN and ET provide the same complete provider-control vocabulary with the agreed 24-hour duration
+  ---
+  duration_ms: 12.793492
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2391.920209

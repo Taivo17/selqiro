@@ -1,0 +1,16 @@
+{
+  "file_name": "selqiro-jalgimise-kontroll-20261212.zip",
+  "bytes": 39911,
+  "sha256": "d5f50995db2b3b3876497ad72cb71fde2b3d92bdc7eeeaeb0081a2fdd98d5e75",
+  "manifest_sha256": "7f5d1aaca0804f76af2ec4ca41d857e23af691d4925eea70956cb19ece516608",
+  "entry_sha256": "4d710be517e60fc83fc12ccdcfedcf329a988162001d109281b6de699c2bb92b",
+  "payload_files": 15,
+  "total_files": 17,
+  "exact_archive_validation": {
+    "manifest_files": "PASS",
+    "python_3_9_syntax": "PASS",
+    "help_exit": 0,
+    "service_requests": 0,
+    "mac_execution": "NOT_PERFORMED"
+  }
+}

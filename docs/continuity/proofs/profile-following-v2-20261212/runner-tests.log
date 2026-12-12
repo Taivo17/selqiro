@@ -1,0 +1,45 @@
+Captured offline Python checks, workdir /workspace/scratch/a15324899dfa/selqiro
+
+COMMAND: python3 -I -B tests/profile-following-v1/runner.test.py
+EXIT_CODE: 0
+OUTPUT:
+test_apply_timeout_runs_only_readback_after_the_write (__main__.RunnerTests.test_apply_timeout_runs_only_readback_after_the_write) ... ok
+test_deleted_file_without_preserved_backup_is_not_adopted (__main__.RunnerTests.test_deleted_file_without_preserved_backup_is_not_adopted) ... ok
+test_each_report_handoff_uses_new_unique_private_downloads_path (__main__.RunnerTests.test_each_report_handoff_uses_new_unique_private_downloads_path) ... ok
+test_explicit_publish_required_before_database (__main__.RunnerTests.test_explicit_publish_required_before_database) ... ok
+test_guarded_apply_requires_separate_readback (__main__.RunnerTests.test_guarded_apply_requires_separate_readback) ... ok
+test_interruption_after_sql_file_before_intent_allows_unique_readback (__main__.RunnerTests.test_interruption_after_sql_file_before_intent_allows_unique_readback) ... ok
+test_matching_preexisting_database_is_independently_read_and_never_reapplied (__main__.RunnerTests.test_matching_preexisting_database_is_independently_read_and_never_reapplied) ... ok
+test_modified_source_and_unrelated_files_are_preserved (__main__.RunnerTests.test_modified_source_and_unrelated_files_are_preserved) ... ok
+test_no_followup_command_after_unconfirmed_cleanup (__main__.RunnerTests.test_no_followup_command_after_unconfirmed_cleanup) ... ok
+test_old_main_or_dirty_worktree_stops_before_source_changes (__main__.RunnerTests.test_old_main_or_dirty_worktree_stops_before_source_changes) ... ok
+test_protocol_rejects_replayed_nonce_wrong_hash_extra_rows_and_wrong_flags (__main__.RunnerTests.test_protocol_rejects_replayed_nonce_wrong_hash_extra_rows_and_wrong_flags) ... ok
+test_push_lost_response_reconciles_matching_remote_without_second_push (__main__.RunnerTests.test_push_lost_response_reconciles_matching_remote_without_second_push) ... ok
+test_query_binds_five_file_pin_project_nonce_and_clean_environment (__main__.RunnerTests.test_query_binds_five_file_pin_project_nonce_and_clean_environment) ... ok
+test_release_errors_export_only_fixed_marker_and_sqlstate (__main__.RunnerTests.test_release_errors_export_only_fixed_marker_and_sqlstate) ... ok
+test_report_copy_failure_names_verified_current_original (__main__.RunnerTests.test_report_copy_failure_names_verified_current_original) ... ok
+test_source_or_build_guard_failure_stops_before_database (__main__.RunnerTests.test_source_or_build_guard_failure_stops_before_database) ... ok
+test_successful_database_after_commit_or_push_interruption_only_reads_on_resume (__main__.RunnerTests.test_successful_database_after_commit_or_push_interruption_only_reads_on_resume) ... ok
+test_ten_legacy_source_deletions_keep_exact_backups_and_resume_safely (__main__.RunnerTests.test_ten_legacy_source_deletions_keep_exact_backups_and_resume_safely) ... ok
+test_unconfirmed_apply_that_reads_before_does_not_retry_write_on_resume (__main__.RunnerTests.test_unconfirmed_apply_that_reads_before_does_not_retry_write_on_resume) ... ok
+test_unknown_preflight_does_not_reach_apply (__main__.RunnerTests.test_unknown_preflight_does_not_reach_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.026s
+
+OK
+
+COMMAND: python3 -I -B tests/profile-following-v1/runner-package.test.py
+EXIT_CODE: 0
+OUTPUT:
+test_builder_recovers_the_accepted_complete_base_and_dependencies (__main__.PackageTests.test_builder_recovers_the_accepted_complete_base_and_dependencies) ... ok
+test_exact_package_loads_deletion_without_reading_a_missing_payload (__main__.PackageTests.test_exact_package_loads_deletion_without_reading_a_missing_payload) ... ok
+test_extra_fixed_file_and_deleted_unowned_path_are_rejected (__main__.PackageTests.test_extra_fixed_file_and_deleted_unowned_path_are_rejected) ... ok
+test_no_argument_requires_explicit_publish_before_any_workflow (__main__.PackageTests.test_no_argument_requires_explicit_publish_before_any_workflow) ... ok
+test_source_payload_tamper_cannot_be_installed (__main__.PackageTests.test_source_payload_tamper_cannot_be_installed) ... ok
+test_sql_and_runtime_tamper_are_rejected_before_execution (__main__.PackageTests.test_sql_and_runtime_tamper_are_rejected_before_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.109s
+
+OK

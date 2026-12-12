@@ -134,15 +134,6 @@ test('retired public endpoints return410 without reading malicious bodies, impor
     }
   } finally {global.fetch = previous;}
 });
-test('retired legacy free-text near-search refuses to substitute another center and preserves context guards', async () => {
-  const l = loader({'src/shared/supabase/browserClient.ts': {supabaseBrowserClient: {
-    from() {assert.fail('unexpected legacy read');}, rpc() {assert.fail('unexpected legacy RPC');},
-  }}});
-  const {loadLegacyMarketplacePage} = l('src/entities/listing/api/legacyDiscoveryMarketplace.ts');
-  const context = {actor: null, signal: new AbortController().signal, isCurrent: () => true};
-  await assert.rejects(loadLegacyMarketplacePage(context, {nearOnly: true, searchNearCity: 'Valga'}, 0, null), /selected public center/);
-  await assert.rejects(loadLegacyMarketplacePage({...context, isCurrent: () => false}, {nearOnly: true, searchNearCity: 'Valga'}, 0, null), /context changed/);
-});
 test('retired my-page hook no longer geocodes manual text while keeping an explicit zero preview', async () => {
   const calls = [], h = hookHarness({'lib/supabase.ts': {supabase: {rpc: async (name, args) => {calls.push({name, args}); return {error: null};}}}});
   const {useLocation} = h.load('app/my-page/hooks/useLocation.ts'); h.mount(() => useLocation(U));

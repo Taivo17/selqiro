@@ -1,0 +1,131 @@
+{
+  "format": "selqiro-legacy-following-catalog-acceptance-20261212-v1",
+  "decision": "accepted_bounded_read_only_catalog",
+  "report": {
+    "filename": "selqiro-jalgimise-kontroll-20261212-raport-20261212-085657Z-0f818227337a.json",
+    "bytes": 313308,
+    "sha256": "2a2da7dc59dfb6c58a1ca326b7d8bde663e8d045a054194f6247d65b9ab2592d",
+    "status": "READ_ONLY_CATALOG_CAPTURED",
+    "error_code": null
+  },
+  "capture": {
+    "started_at_utc": "2026-12-12T08:56:49.806+00:00",
+    "finished_at_utc": "2026-12-12T08:56:57.884+00:00",
+    "started_at_tallinn": "2026-12-12T10:56:49.806+02:00",
+    "finished_at_tallinn": "2026-12-12T10:56:57.884+02:00",
+    "timezone": "Europe/Tallinn"
+  },
+  "binding": {
+    "package_manifest_sha256": "7f5d1aaca0804f76af2ec4ca41d857e23af691d4925eea70956cb19ece516608",
+    "template_sha256": "5a87c770f88e2fb08b894e043c42968fd2d20184b47ae87e802380c2e0073b3a",
+    "executed_sql_sha256": "041d16f9cc711adcaf03be4a1f280682855e58cf3a99800f027c044022cbf860",
+    "executed_sql_bytes": 21821,
+    "nonce_matches": true,
+    "package_files_match_source": 15,
+    "cli_pin_files_match": 5,
+    "cli_version": "2.117.0"
+  },
+  "execution": {
+    "read_only": true,
+    "transaction_read_only": "on",
+    "catalog_requests": 1,
+    "commands": 15,
+    "git_reads_before": 7,
+    "git_reads_after": 7,
+    "all_exit_codes_zero": true,
+    "all_process_cleanup_confirmed": true,
+    "all_streams_complete": true,
+    "catalog_elapsed_seconds": 7.781,
+    "retry_performed": false,
+    "parser_revalidation_passed": true,
+    "recomputed_summary_matches": true
+  },
+  "local_before": {
+    "head": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+    "tree": "a05568e846962d3d1e970433738017285cd1f577",
+    "origin": "https://github.com/Taivo17/selqiro.git",
+    "tracked_worktree_clean": true,
+    "index_flags_supported": true,
+    "project_ref": "vyjletlmwoiwxsnsunlm"
+  },
+  "local_after": {
+    "head": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+    "tree": "a05568e846962d3d1e970433738017285cd1f577",
+    "origin": "https://github.com/Taivo17/selqiro.git",
+    "tracked_worktree_clean": true,
+    "index_flags_supported": true,
+    "project_ref": "vyjletlmwoiwxsnsunlm"
+  },
+  "local_state_unchanged": true,
+  "catalog": {
+    "complete": true,
+    "counts": {
+      "functions": 25,
+      "relations": 10,
+      "schemas": 5,
+      "roles": 12,
+      "memberships": 20,
+      "triggers": 1,
+      "dependencies": 172
+    },
+    "missing_objects": [],
+    "overflow_paths": [],
+    "unexpected_overloads": [],
+    "uninspectable_function_kinds": []
+  },
+  "legacy_rpc_evidence": [
+    {
+      "signature": "public.get_identity_store_follow_status_v2(uuid,uuid)",
+      "definition_sha256": "3f08a67c3687a14feb43cb9c456e6618b0f10d525869400aa9acbd7c5845e8e2",
+      "owner": "postgres",
+      "security_definer": true,
+      "anon_execute_and_schema_usage": true,
+      "authenticated_execute_and_schema_usage": true
+    },
+    {
+      "signature": "public.get_store_follow_state_identity(uuid,uuid)",
+      "definition_sha256": "c403c392d3c4cef5edaf99a6c91e4f3649a0fc604969a7cca82310d6e7c0b9ef",
+      "owner": "postgres",
+      "security_definer": true,
+      "anon_execute_and_schema_usage": true,
+      "authenticated_execute_and_schema_usage": true
+    },
+    {
+      "signature": "public.get_store_follow_state_identity(uuid)",
+      "definition_sha256": "259bdc54062627f3308c8868e25883d87519df89c241b4ac2a318d588ed5c783",
+      "owner": "postgres",
+      "security_definer": true,
+      "anon_execute_and_schema_usage": true,
+      "authenticated_execute_and_schema_usage": true
+    },
+    {
+      "signature": "public.toggle_store_follow_identity(uuid)",
+      "definition_sha256": "dcf9a80128a5690bd45718a064285417d6f0d0a7a31861aa298c1ae9e16eee62",
+      "owner": "postgres",
+      "security_definer": true,
+      "anon_execute_and_schema_usage": true,
+      "authenticated_execute_and_schema_usage": true
+    }
+  ],
+  "authorization": {
+    "date": "2026-12-12",
+    "scope": "Publish prepared cleanup to Taivo17/selqiro work/v1-jalgimise-korrastus-20261212 and open draft PR",
+    "user_confirmation": "jah luban",
+    "main_merge_or_production_deploy_in_this_step": false
+  },
+  "source": {
+    "installed_main": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+    "cleanup_remote_commit": "c853633d4a8c7cfa57279ccaf0d39dfd9d9b7eaa",
+    "cleanup_tree": "a9984b3a873da1e1986add3a3a278b9c983c8597",
+    "draft_pr": "https://github.com/Taivo17/selqiro/pull/10",
+    "draft": true
+  },
+  "limits": [
+    "Named metadata scope only; no application, follows, messages or account rows were read.",
+    "Capture supports definitions and effective privileges at the recorded time, not a complete database audit or HTTP exploit test.",
+    "Direct pg_depend omits some quoted SQL and PL/pgSQL body references; admin routines still read store_follows.",
+    "Raw CLI output is intentionally absent; its reported hash cannot independently be reconstructed from exported catalog formatting.",
+    "No live database writes, revocations, V2 following implementation or new production acceptance occurred."
+  ],
+  "next_action": "Prepare authenticated explicit desired-state V2 following and retire four legacy RPCs plus obsolete direct grants in the same guarded migration; preserve admin dependencies and treat unknown legacy relationships as untrusted. No repeat catalog run is required for the accepted bounded scope."
+}

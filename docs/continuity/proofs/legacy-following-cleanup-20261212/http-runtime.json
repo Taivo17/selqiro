@@ -1,0 +1,79 @@
+{
+  "status": "PARTIAL",
+  "scope": "Built local Next.js HTTP runtime, with attempted but unavailable browser automation",
+  "build_id": "udgkegLF_fW4r6tSP3_cD",
+  "http_checks": [
+    {
+      "name": "HTTP redirect /",
+      "status": "PASS",
+      "evidence": {
+        "status": 307,
+        "location": "/v2/products"
+      }
+    },
+    {
+      "name": "HTTP redirect /feed",
+      "status": "PASS",
+      "evidence": {
+        "status": 307,
+        "location": "/v2"
+      }
+    },
+    {
+      "name": "HTTP redirect /v2",
+      "status": "PASS",
+      "evidence": {
+        "status": 307,
+        "location": "/v2/products"
+      }
+    },
+    {
+      "name": "HTTP redirect /store/test-profile",
+      "status": "PASS",
+      "evidence": {
+        "status": 307,
+        "location": "/v2/profile/test-profile"
+      }
+    },
+    {
+      "name": "HTTP redirect /store/T%C3%BCri-tall",
+      "status": "PASS",
+      "evidence": {
+        "status": 307,
+        "location": "/v2/profile/T%C3%BCri-tall"
+      }
+    },
+    {
+      "name": "Retired store rejects encoded route separator",
+      "status": "PASS",
+      "evidence": {
+        "status": 404,
+        "location": null
+      }
+    }
+  ],
+  "http_passed": 6,
+  "browser_checks_executed": 0,
+  "browser_blocker": {
+    "kind": "missing_executable",
+    "wrapper": "/usr/bin/chromium",
+    "missing_wrapper_target": "/usr/lib/chromium/chromium",
+    "missing_playwright_binary": "/home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+    "playwright_version": "1.62.1",
+    "runtime_inventory": "No chrome/chromium/headless-shell executable found in the installed primary runtime."
+  },
+  "server_stopped": true,
+  "limitations": [
+    "Local built application only; no production site, database or authenticated account was accessed.",
+    "Synthetic localhost Supabase configuration has no real listings or public profile data.",
+    "All browser requests outside the local Next server are blocked.",
+    "No following feature, authenticated identity transition, SQL permission or media upload is exercised.",
+    "No browser DOM, visual, mobile or hydrated navigation evidence was obtained: the available Chromium wrapper target and Playwright expected browser executable are missing."
+  ],
+  "artifacts": {
+    "result.json": "ec462ad0e4f7649e9919cfa5d84702c11296cb1281edce0ccd32baa09921e6e1",
+    "result-initial-separate-session.json": "1bdd3cb651d937a2cc1cf5fee500b14ff0c7180c0d26c50e05eb10fec3676330",
+    "server.log": "9d7c73f5c6128a49ab29a2436be761651f726231eeb87b38a970b366e0cdc6ff",
+    "verify.cjs": "665920543e0fb7c67ff00b0462eaff8ee58d11d9d0cce8570b99a31b765929f1"
+  }
+}

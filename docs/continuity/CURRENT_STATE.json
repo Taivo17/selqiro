@@ -31,43 +31,47 @@
     "Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.",
     "Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.",
     "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
-    "Kohe kuulutustesse avanemine on 00bdfb9, asukohavälja tühjendamisel riigivaate taastumine on 972c021 ning tutvustuse nähtavus on 9d893f0 alusel oma tõendiulatuses vastu võetud. Praegune väike muudatus eemaldab tootenäidiste ploki. Järgnevad jälgimine, piltidega teated ja päris Uudised, esiletõstmine, reklaamid ning avamiseelne lõpetamine."
+    "Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0 ning tootenäidiste avaliku ploki eemaldamine 1dacd60 on vastu võetud. V2 jälgimine ja vana jälgimisligipääsu sulgemine on tervikliku väljalaskena valmis ja kohalikult kontrollitud; Maci/Production-vastuvõtt järgneb. Siis piltidega teated → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine."
   ],
-  "checkpoint": "Tutvustuse väljalase 9d893f0 on paigaldatud ja nähtavus kasutaja kinnitatud. Kasutaja otsustas 11.12 jätta tutvustuse tekstipõhiseks, teha värske info piltidega teadetena ning loobuda eraldi tootenäidiste plokist. Avaliku profiili kuvamuudatus on kohalikult kontrollitud: tootenäidiste osa on eemaldatud ja tutvustusele järgnevad tegelikud pakkumised. Uue paketi Maci paigaldus ja Production-kinnitus on ootel.",
+  "checkpoint": "V2 Jälgi / Lõpeta jälgimine on terviklikult valmis koos nelja vana RPC ja store_follows API-õiguste sulgemisega. 106 rakenduse testi, 43 päris kohaliku PostgreSQL17.6 kontrolli ja värske 68-teeline build läbisid. Muudatus kuulub tööharu mustand-PR-i #10 ning täpselt main 1dacd60 alusele koostatud Maci paigalduspaketti. Live SQL-i ega uut Production-paigaldust pole siin tehtud.",
   "environment": [
-    "Kasutaja Mac /Users/taivo/selqiro, kinnitatud main 9d893f0807180a5d6a13c66103f1d808268601d1. Uus pakett kontrollib täielikku allikapuud ja olemasolevaid sõltuvusi.",
+    "Kasutaja Mac /Users/taivo/selqiro, vastu võetud main 1dacd60d804ad59947a2abb4ccc723617a03bd96 ja tree a05568e846962d3d1e970433738017285cd1f577.",
     "Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.",
-    "Käesolev muudatus puudutab profiili koostavat kuvakoodi ja tööjärge. Teenuse konfiguratsiooni, SQL-i, salvestatud kirjeid ega pilte ei muudeta."
+    "Kohalik kontroll: Node v24.24.0, Next.js16.4.6; synthetic Supabase URL/key. PostgreSQL17.6 eraldatud sünteetiline klaster mitme ühendusega; teenuse võtmeid ega live-ridu ei kasutatud. Maci pakett nõuab varasema vastu võetud paigalduse täpseid sõltuvusi."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "10/10 olemasolevat Node-testi läbisid: tests/account-public-profile-v1/profile-read.test.cjs ja tests/personal-job-integrations.test.cjs. Ebaõnnestumisi ega vahelejätmisi ei olnud.",
-    "Muudetud PublicProfilePage.tsx sihitud ESLint-kontroll läbis. Next.js 16.4.6 värske build läbis, 68 teed, build EEJThvLsN3jI5n2LKlO3R; kasutati sünteetilisi build-sätteid.",
-    "11/11 piiratud UI-juhtumit Chromium 138.0.7204.0-s, laiustel 320/390/1280 px. Välispäringuid 0, JavaScripti vigu 0, sisendite muutusi kontrolli ajal 0. Tegelikud komponendid renderdati React SSR-i ja selle build’i CSS-iga, sünteetiliste andmete/lugemis-hook’idega.",
-    "Töölaua ja 390 px kuvatõmmiste visuaalne ülevaatus kinnitas tutvustuse ning pakkumiste järjestuse, tootenäidiste puudumise ja horisontaalse ülevoolu puudumise. Olemasolev redaktori sünteetiline salvestuskatse läbis; päris kasutaja salvestust sellest ei järeldata.",
-    "Täpsed käsud, failiräsid, brauserikatse piir ja sõltumatu ülevaatus: proofs/profile-simplification-20261211/verification.json, SHA-256 e0ed89f295678438e69b0c37096075ea88eef23ebb3a8d786b201f5ff8448472."
+    "106/106 rakenduse testi läbisid, sh 18 kliendi/sessiooni/transport/UI ning 5 tegeliku hooki ja sessiooni integratsioonikatset. Need kontrollivad ebaselget kirjutusvastust, profiili/tokeni/blokeeringu muutust ja hilinenud vastuseid.",
+    "Native PostgreSQL17.6: 43/43 katset läbisid non-superuser postgres all, sh täielik preflight/apply/verify, rollback vale järelkataloogi korral, API õigused, CAS/tombstone/replay, konto/aktiivne profiil/omand/mõlemapoolsed blokeeringud, paralleelsed päris ühendused ja pärandandmete säilimine. See on sünteetiline kohalik fixture, mitte live Supabase.",
+    "Maci runner: 20/20 katkestuse/jätkamise/raporti katset ning 6/6 paketi tervikluse katset läbisid. SQL kirjutuskatse päevikustatakse enne käivitust; ebaselge tulemus lubab ainult eraldi lugemist.",
+    "Värske Next.js build läbis 68 teega, build ID KVftxRqqJhLipwyf-qjmD. 948 sisendfaili räsi jäid buildi ajal samaks. Lint ja brauserifixture bundle koostamine läbisid.",
+    "Tegelik Chromiumi käivitus lõppes enne lehe loomist: /usr/lib/chromium/chromium puudub. Uut GUI-, mobiili- ega hydration-tõendit ei ole; 0 brauserijuhtu jooksis. Lühike tegeliku portaali katse tehakse pärast paigaldust.",
+    "Täpsed käsud, failiräsid, tulemused ja piirid: docs/continuity/proofs/profile-following-v2-20261212/verification.json. Varasemad profiili, V1 lähtekorrastuse ja kataloogi vastuvõtud säilivad eraldi."
   ],
-  "next_action": "Koosta kontrollitud profiili lihtsustamise väljalase selqiro-profiili-lihtsustamine-20261211.zip täpsele main 9d893f0 alusele ning paigalda tavapärase Maci --publish töövooga. Võta vastu sama jooksu raport ja vastava commit’i Ready / Production ning kasutaja kinnitus ploki kadumise kohta. Järgmised funktsioonid on jälgimine → piltidega teated → päris Uudised; jälgimise kirjutuslepingu eel vajatakse auditidokumendi kitsast värsket kataloogilugemist.",
+  "next_action": "Käivita valmis selqiro-v2-jalgimine-20261212/uuenda.py --publish kasutaja Macis. Paigaldaja kontrollib kogu aluspuud, säilitab failivarukoopiad, teeb värsked rakendusetestid ja buildi, täpse SQL-eelkontrolli, ühe tehingu ning sõltumatu SQL-järelkontrolli enne main commit/pushi. Võta vastu sama jooksu JSON, matching Vercel Ready / Production ning lühike Jälgi/Lõpeta jälgimine, identiteedi vahetuse ja telefoni katse. Seejärel piltidega teated → päris Uudised. Varasemat kataloogikäsku ei korrata.",
   "production": [
-    "Paigaldatud ja vastu võetud: 9d893f0 tutvustuse nähtavus; 972c021 asukohavälja tühjendamine; 00bdfb9 kohe kuulutustesse avanemine. Fotode, mustandite, järjestuse ja telefoni asukoha varasemad vastuvõtud säilivad.",
-    "9d893f0 paigaldusraport, täpne GitHubi main-puu ja kasutaja Ready 37s / Production kuvatõmmis kattuvad. Kasutaja kinnitas: „Tutvustus on nähtav”. See ei lisa tühjendamise, mobiili ega ettevõtte profiili uut kasutuskatset.",
-    "Tootenäidiste ploki eemaldamise uus Maci jooks, sellele vastav Ready / Production ning kasutajakinnitus on ootel."
+    "Paigaldatud ja vastu võetud: 1dacd60 tootenäidiste avaliku ploki eemaldamine; 9d893f0 tutvustuse nähtavus; 972c021 asukohavälja tühjendamine; 00bdfb9 kohe kuulutustesse avanemine. Fotode, mustandite, järjestuse ja telefoni asukoha varasemad vastuvõtud säilivad.",
+    "1dacd60 Maci raport, GitHubi main-puu ja kasutaja Ready 24s / Production kuvatõmmis kattuvad. Töölaua profiili kuvatõmmis kinnitab tekstipõhise Tutvustuse järel teenuseid ja tootenäidiste puudumist. Uut mobiili, ettevõtteprofiili ega salvestamise katset ei väideta.",
+    "V2 jälgimine ja vana serveriligipääsu sulgemine on valmis lähtekoodis ning kaitstud Maci väljalaskes. Neid ei loeta paigaldatuks enne uut Maci JSON-raportit ja matching Verceli/portaali vastuvõttu. Paigaldatud alus on endiselt 1dacd60."
   ],
   "read_next": [
-    "docs/architecture/profile-content-decision-20261211.md — kinnitatud tekstipõhine tutvustus, piltidega teated ja tootenäidiste avaliku ploki lõpetamine.",
-    "docs/continuity/proofs/profile-simplification-20261211/verification.json — käesoleva muudatuse täpsed kohalikud kontrollid ja nende piirid.",
-    "docs/continuity/HOSTED_PORTAL.md — käimasoleva paketi alus, käsk ja piiratud kasutajakatse.",
-    "docs/continuity/profile-introduction-accepted-20261210.json ja proofs/profile-introduction-installation-audit-20261210.json — eelmise tutvustuse paigalduse vastuvõtt.",
-    "docs/architecture/profile-introduction-following-audit-20261210.md — järgmise jälgimislepingu kitsas kataloog ja olemasolevad piirid.",
-    "docs/continuity/PRODUCT_WORK_QUEUE.md — kokkulepitud tootejärjekord."
+    "docs/architecture/profile-following-v2-20261212.md — valmis funktsiooni leping, pärandi piirid ja lühike portaali vastuvõtt.",
+    "docs/continuity/proofs/profile-following-v2-20261212/verification.json — värsked kohalikud kontrollid ja nende piirid.",
+    "scripts/releases/profile_following/README.txt — konkreetse Maci paigalduse käsk, ühe SQL-katse jätkamine ja raport.",
+    "supabase/releases/profile-following-v1/README.md ning expected-contract.json — SQL protokoll ja exact catalog pins.",
+    "docs/continuity/HOSTED_PORTAL.md — paigaldatud 1dacd60 ning uue väljalaske vastuvõtu ootus.",
+    "docs/architecture/legacy-following-catalog-accepted-20261212.md — varasema kirjutusvaba kataloogi vastu võetud alus.",
+    "docs/architecture/profile-content-decision-20261211.md ja docs/continuity/PRODUCT_WORK_QUEUE.md — sisude jaotus ning järgmine piltidega teadete töö."
   ],
-  "recorded_on": "11.12.2026 Europe/Tallinn — profiili lihtsustamine kohalikult kontrollitud",
+  "recorded_on": "12.12.2026 Europe/Tallinn — V2 jälgimise terviklik väljalase kohalikult kontrollitud, ootel Maci paigaldus",
   "source": {
-    "Kasutaja otsus": "11.12.2026: „jätame tutvustuse tekstipõhise, värske info teeme piltidega ja loobume tootenäidiste plokist”. See on praeguse kuvamuudatuse konkreetne lähteülesanne; järgmiste funktsioonide valmimist sellest ei järeldata.",
-    "Muudatus": "PublicProfilePage.tsx eemaldab tootenäidiste impordi, avamisoleku, handler’i ja kuvamise. Tutvustuse tekst, tegelikud teenused/kuulutused/tööpakkumised ning profiili asukohateave kasutavad seniseid komponente. Andmebaasi, Storage’i, salvestatud tootenäidiseid ega API-lepinguid ei muudeta.",
-    "Paigaldatud alus": "main 9d893f0807180a5d6a13c66103f1d808268601d1, tree c38c4de7ed2400df7e93ad14b672e0ee5991fb29, 3614 faili; tutvustuse nähtavus on vastu võetud oma tõendiulatuses.",
-    "Tõendi piir": "10 olemasolevat Node-testi, 11 tegelike komponentide piiratud sünteetilist UI-juhtumit, ühe muudetud komponendi lint ja värske ehitus läbisid. UI kasutab kontrollitud lugemis-hook’e ning olemasolevat redaktori sünteetilist salvestuskatset; päris kontot, Next-serverit ega Productioni toiminguid ei kasutatud.",
-    "Tööharu": "work/profiili-lihtsustamine-20261211; uus pakett lähtub täpsest paigaldatud main 9d893f0-st."
+    "Kasutaja suunis": "V1 jälgimine oli olemas. V2 töökindluse jaoks tuleb vana teostuse jäänused ja serverilepingu piirid läbi vaadata; uus V2 jälgimine ei tohi tugineda pimedale ümberlülitusele ega kogu jälgimisnimekirja brauserisse laadimisele.",
+    "Live-kataloog": "READ_ONLY_CATALOG_CAPTURED, complete=true; 25 funktsiooni, 10 tabelit, 5 skeemi, 12 rolli, 20 liikmesust, 1 trigger ja 172 otsest sõltuvust. Neli vana SECURITY DEFINER jälgimise RPC-d ja konto-ID-põhised tabeliõigused vajavad V2 üleminekul sulgemist. Uut diagnostikakäiku selle ulatuse jaoks ei vajata.",
+    "Paigaldatud alus": "main 1dacd60d804ad59947a2abb4ccc723617a03bd96, tree a05568e846962d3d1e970433738017285cd1f577, 3629 faili. Profiili lihtsustamise vastuvõtt: docs/continuity/profile-simplification-accepted-20261212.json.",
+    "Praegune muudatus": "Avaliku profiili V2 jälgimisnupp ja aktiivse identiteediga seotud kliendiseanss; kaks autentitud RPC-d ja eraldi privaatne paaritabel; nelja vana RPC ja vana tabeli/veergude API õiguste sulgemine samas tehingus. Pakett sisaldab ka 10 kasutuseta V1 lähtefaili ja ühe vana testifaili eemaldamist.",
+    "Tõendi piir": "Rakenduse, runneri ja päris kohaliku PostgreSQL17.6 kontrollid on lõpetatud. Live-kataloogi 12.12 vastuvõtt on migratsiooni võrdlusalus. Uus live-SQL, Maci käivitus, Vercel Ready / Production ja päris brauseri funktsionaalne vastuvõtt on veel ootel; vana tööharu preview ei tõenda uut Production-seisu.",
+    "Tööharu": "work/v1-jalgimise-korrastus-20261212, olemasolev kasutaja loaga mustand-PR #10 https://github.com/Taivo17/selqiro/pull/10. Varasem vastu võetud kataloogipunkt oli remote 1ad93fe3f187cd00bca5fe88dd52a0c060eefcff, tree 5267ea58ef34bf5e7ddb19c0b2eb2bd07198aa79. Käesolev täielik lähtepuu on uue commit’i sisu; täpne paigaldatav puu seotakse paketi manifestis ja runtime-päevikus, et vältida commit’i eneseviidet.",
+    "Varasem seis": "Eelmise väljalaske ettevalmistuse dokumendid säilivad main 1dacd60 Git-ajaloos. Ajaloolisi vastuvõtte, tõendeid, väljastatud pakette ja päevikuid ei kirjutata ümber."
   },
-  "stop_rule": "Säilita eelmine paigaldus, väljastatud paketid ja päevikud. Uue paketi ootamatu alus, osaline jooks või ebakindel tulemus peatab selle sama raportiga; ära lähtesta päevikuid ega korda oletuslikku kirjutust. Jälgimist ei ehitata vana pimedalt ümberlülitava RPC ega kogu jälgimisnimekirja brauserisse laadimise peale."
+  "stop_rule": "Säilita eelmine paigaldus, paketid ja päevikud. Kasutaja luba tööharule/PR-ile ning konkreetsele jätkamisele kehtib; seda ei küsita uuesti. Kaitstud pakett lubab maksimaalselt ühe SQL-kirjutuskatse ja nõuab sõltumatut järelkontrolli. Tundmatu apply/push tulemus lahendatakse lugemisega. Puuduv uus kinnitus ei ole edu. Vana kataloogidiagnostikat ei korrata ning vana pime toggle ei asenda uut lepingut."
 }

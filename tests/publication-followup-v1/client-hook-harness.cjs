@@ -12,6 +12,7 @@ function clientHookHarness(overrides = {}) {
     useRef(initial) {const i = cursor++; if (!cells[i]) cells[i] = {current: initial}; return cells[i];},
     useEffect(effect, deps) {const i = cursor++, old = cells[i]; if (!old || !deps || deps.some((value, index) => !Object.is(value, old.deps?.[index])))
       pending.push(() => {old?.cleanup?.(); const cell = {deps, effect}; cells[i] = cell; cell.cleanup = effect();});},
+    useLayoutEffect(effect, deps) {return React.useEffect(effect, deps);},
     useMemo(fn, deps) {const i = cursor++, old = cells[i]; if (!old || deps.some((value, index) => !Object.is(value, old.deps[index]))) cells[i] = {deps, value: fn()}; return cells[i].value;},
     useCallback(fn, deps) {return React.useMemo(() => fn, deps);},
   };
