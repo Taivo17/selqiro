@@ -1,0 +1,73 @@
+{
+  "additional_checks": {
+    "exact_receipt_keys": 10,
+    "python39_syntax_modules": 20,
+    "release_sql_hashes_matched": 9
+  },
+  "capture": "Direct subprocess stdout/stderr and exit codes; rerun after the SQL-file nonce recovery fix.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/profile-following-v1/runner.test.py"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 20,
+      "skipped": 0,
+      "tests": 20
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/profile-following-v1/runner-package.test.py"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 6,
+      "skipped": 0,
+      "tests": 6
+    }
+  ],
+  "date": "2026-12-12",
+  "failed": 0,
+  "format": "selqiro-profile-following-runner-tests-v1",
+  "git_mutations": 0,
+  "inputs_sha256": {
+    "scripts/releases/profile_following/bootstrap.py": "0b7128640ffd71d3a2886dd06e00b3b5b37967ba2f35f4aa331cf129aa96b1ff",
+    "scripts/releases/profile_following/cli.py": "f59c4c95aeee541515ccc5fb294d7ab51bb9139160ae57aea1676ac0f7fcb353",
+    "scripts/releases/profile_following/database.py": "4e9327991c3b9122e8108b4246fd6cefe88340fd36a4003e7d274c4f81fc5ec0",
+    "scripts/releases/profile_following/database_protocol.py": "8bbaaf826093ef38cc1724c8bacb0cb76216b6a24f8be244efe0ac96d28e498e",
+    "scripts/releases/profile_following/dependencies.py": "568b5503fc951cd7f0d64e202c84a8b092e365dc2ac718e9e20082b5570837ea",
+    "scripts/releases/profile_following/error_summary.py": "8915646aa97df72b2d379f7b2fd3d1b9c57a8aa9d747c8306f49d40d42e1cf47",
+    "scripts/releases/profile_following/git_checks.py": "d5dc3e33c4187f26ca01e0ed1436b9d61678de1ddf79fce2da05eb8356ad8d4a",
+    "scripts/releases/profile_following/git_command.py": "821fed1b859eb06484625e34d8d1cf25931927486f526eb6ca6e1de3be1048eb",
+    "scripts/releases/profile_following/journal.py": "b63236a9cafb0717a2ed9d89a4e9a945538e08898cbbab585a1f8ce2be796a4e",
+    "scripts/releases/profile_following/local_checks.py": "ff65c16ff5251d53a628e832f4dd6e48e8ebaad9d0fde0ecc2ef2e8dde68b232",
+    "scripts/releases/profile_following/package.py": "c8f91196eaf7b24fc5c6058a6d67d61310989b67b9b3404cc35862b696c0ce30",
+    "scripts/releases/profile_following/process_cleanup.py": "19d8b385772e0a777134533af7391a2dcfb666c7afbfe22f6b85a4a38de98de5",
+    "scripts/releases/profile_following/process_snapshot.py": "546d5c8efd65fb2dc9f5f11f0166fb4b2e8edfbba6680cac5e88af5477cb545f",
+    "scripts/releases/profile_following/release_scope.py": "cc743a6561eba5ed61f484ec2785024440e338a6c82b86ba58594e8260eece22",
+    "scripts/releases/profile_following/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "scripts/releases/profile_following/runtime_check.py": "6c4d94542ac975ba24727c0d70975ff8424db1206bf52baaff06136479d40a6b",
+    "scripts/releases/profile_following/source_stage.py": "3ddfc2f8788de9e05e8767e7f2107788eab262d0df60c386b6ebbf9d196ec2f5",
+    "scripts/releases/profile_following/support.py": "997188d624efce41043993f1e4a59167e0f793f3de66deeef061b5affd3f3112",
+    "scripts/releases/profile_following/transport.py": "691eb9cc546e743d469bc9ddcbed67bc525aff765e24578f4b1609398d295ea1",
+    "scripts/releases/profile_following/workflow.py": "7634b690fcf66dbd2ce60b999c016f89d841f805c3a644591ed7a45d0e87a95b",
+    "tests/profile-following-v1/runner-package.test.py": "af237f27d327e9ab5f4d9ccac1643ac58b9a655b6f78880ff77ae30ecd71cb85",
+    "tests/profile-following-v1/runner.test.py": "7a95626f6f73acec1eee0a6a4e764f1fd1ab9c88cec923fb1a7dd5f3995083d3",
+    "tests/profile-following-v1/runner_helpers.py": "83b0d246584c8503bb7ef3a997758949966c7423791b6640d1c1fd68a1be0abc"
+  },
+  "live_service_calls": 0,
+  "log": "runner-tests.log",
+  "log_sha256": "d3323da063a11a5b2bc023e4684599ddb09a078b6ca644650474fba7f65bba20",
+  "mac_workflow_executed": false,
+  "passed": 26,
+  "skipped": 0,
+  "tests": 26,
+  "workdir": "/workspace/scratch/a15324899dfa/selqiro"
+}

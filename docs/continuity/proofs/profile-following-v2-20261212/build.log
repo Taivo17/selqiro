@@ -1,0 +1,88 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 50ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 10.7s
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/33) ...
+  Generating static pages using 8 workers (8/33) 
+  Generating static pages using 8 workers (16/33) 
+  Generating static pages using 8 workers (24/33) 
+✓ Generating static pages using 8 workers (33/33) in 856ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/ai-corrections
+├ ○ /admin/identities
+├ ƒ /admin/identities/[identityId]
+├ ○ /admin/reports
+├ ƒ /api/ai/analyze-listing
+├ ƒ /api/ai/enrich-listing
+├ ƒ /api/discovery/locations
+├ ƒ /api/location/geocode
+├ ƒ /api/location/search
+├ ƒ /api/product-showcases/delete
+├ ƒ /api/v2/horse-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/horse-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/horse-publication/[action]
+├ ƒ /api/v2/job-location/save
+├ ƒ /api/v2/listing-contact/[action]
+├ ƒ /api/v2/listing-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/listing-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/message-images/[action]
+├ ƒ /api/v2/messaging/[action]
+├ ƒ /api/v2/offer-location/[action]
+├ ƒ /api/v2/profile-location/[action]
+├ ƒ /api/v2/profile-media/[action]
+├ ƒ /api/v2/publication/[action]
+├ ƒ /api/v2/service-images/delete
+├ ƒ /api/v2/service-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/service-owner-media/[attemptId]/[ordinal]
+├ ƒ /api/v2/service-publication/[action]
+├ ○ /auth
+├ ○ /feed
+├ ƒ /listing/[id]
+├ ○ /messages
+├ ƒ /messages/[conversationId]
+├ ○ /my-page
+├ ○ /profile
+├ ○ /sell
+├ ƒ /store/[slug]
+├ ƒ /v2
+├ ○ /v2/admin
+├ ○ /v2/energy
+├ ƒ /v2/horse-offer/[id]
+├ ƒ /v2/job/[id]
+├ ○ /v2/jobs
+├ ƒ /v2/listing/[id]
+├ ○ /v2/messages
+├ ƒ /v2/messages/[conversationId]
+├ ○ /v2/my-area
+├ ○ /v2/my-area/account
+├ ƒ /v2/my-area/horse-offers/[id]
+├ ƒ /v2/my-area/horse-offers/[id]/edit
+├ ○ /v2/my-area/jobs
+├ ƒ /v2/my-area/jobs/[id]/edit
+├ ○ /v2/my-area/jobs/new
+├ ƒ /v2/my-area/listings/[id]/edit
+├ ƒ /v2/my-area/listings/[id]/store-categories
+├ ○ /v2/my-area/profile
+├ ƒ /v2/my-area/services/[id]/edit
+├ ○ /v2/products
+├ ƒ /v2/profile/[slug]
+├ ○ /v2/sell
+├ ƒ /v2/service/[id]
+├ ○ /v2/services
+├ ○ /v2/services/new
+└ ƒ /v2/showcase/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

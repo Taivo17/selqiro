@@ -1,0 +1,123 @@
+{
+  "format": "selqiro-profile-following-browser-v1",
+  "started_at": "2026-12-12T09:27:19.587Z",
+  "boundary": "Actual StrictMode React following button, following hook/session/parser/transport, conversation actor and provider visibility subscriptions. Synthetic Supabase auth/profile observations and HTTP replies; no real authentication, DB, storage or production request.",
+  "cases": [],
+  "failures": [],
+  "page_errors": [],
+  "blocked_requests": [],
+  "inputs": [
+    {
+      "path": "tests/profile-following-v1/browser-fixture.jsx",
+      "sha256": "5413f5f1b6bc8df87823997e211ca932a15120b90e6f2ad0b1c6e1be74ebb605"
+    },
+    {
+      "path": "src/shared/provider-controls/providerControlEvents.ts",
+      "sha256": "f0dc67b5af148fb5ade44a494b6bd22ada3c08a5f8c0fe67c278d3535b9de93a"
+    },
+    {
+      "path": "src/features/profile-following/components/ProfileFollowButton.tsx",
+      "sha256": "39033e95a52d89a053214bdefe9149d99d948270f82c2c84150585d3b2267823"
+    },
+    {
+      "path": "src/features/v2-shell/model/identityEvents.ts",
+      "sha256": "a75aab4d8fc8a6d63be7fd0f39c08d47875b09783b504e1bdca2e6e41f3029f6"
+    },
+    {
+      "path": "src/features/profile-following/model/messages.ts",
+      "sha256": "a2ad6a7da5bf831ae97b9a0963076c7106d5febc2a112ac9a7845cb6564d2ba6"
+    },
+    {
+      "path": "src/features/profile-following/model/useProfileFollowing.ts",
+      "sha256": "32748ec8fbff57c6ad825e913527cc322e39c3ca6059e62342f5be23c295152d"
+    },
+    {
+      "path": "lib/i18n/interfaceMessage.ts",
+      "sha256": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a"
+    },
+    {
+      "path": "src/shared/provider-controls/useViewerReadScope.ts",
+      "sha256": "2b927ee7997db340ca296806ed2b882ccac5421fa4e3486e42c128addfef29cd"
+    },
+    {
+      "path": "src/features/profile-following/model/types.ts",
+      "sha256": "5401676f5f73cb8ae6e7c96845928ffda15867e98d6bcb3effc6f44c164936c2"
+    },
+    {
+      "path": "src/features/profile-following/model/profileFollowingSession.ts",
+      "sha256": "b85382cb97cce9c87d909fbf364b19287ce71be6f5d3f259cd57b508b7d4d2eb"
+    },
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "src/features/profile-following/api/profileFollowingClient.ts",
+      "sha256": "18ef2a141f1bfeb88f2b4faea31a8199e7717eeb3443e583b85fcbf3b6e57596"
+    },
+    {
+      "path": "lib/i18n/catalogs/interfaceFeedback.ts",
+      "sha256": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302"
+    },
+    {
+      "path": "src/features/listing-conversation/model/useConversationActor.ts",
+      "sha256": "befaece8455045cc3a735f44224dbdb8c9deb9db74d2ad41d04dca431041c632"
+    },
+    {
+      "path": "src/shared/provider-controls/useViewerAccount.ts",
+      "sha256": "7d1122895f247e87e494e16ba2621316bfa05aed2a7b1836341738a559e08c8a"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "src/features/profile-following/model/parsers.ts",
+      "sha256": "b76a454a559db5e81b5e7b6806238e4c8d63c92319746b7670777ce015b04266"
+    },
+    {
+      "path": "src/shared/async/awaitBoundedRead.ts",
+      "sha256": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849"
+    },
+    {
+      "path": "src/entities/listing/model/privatePublicationUpload.ts",
+      "sha256": "60cc96c1cb30083c2a21299f7471c1702487d276e512d45e3434dbb135ebc893"
+    },
+    {
+      "path": "src/entities/service/api/serviceOwnerPageHttp.ts",
+      "sha256": "927e26b1690940a740f52d9bc8fd11f264cadb09394e72247f3afd6906921509"
+    },
+    {
+      "path": "src/shared/provider-controls/viewerAccountStore.ts",
+      "sha256": "d73de36daa17bad04c4a9402652c6c0fa9d9fbfa854eebfcd61b61288c9b2be9"
+    },
+    {
+      "path": "src/shared/config/v2Integration.ts",
+      "sha256": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8"
+    },
+    {
+      "path": "src/shared/config/hostedPreviewProtocol.ts",
+      "sha256": "1157911d9c0e130d0874823e56dfb0bb33655890600d7dbf847014040d93d665"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    }
+  ],
+  "mocks": [
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/shared/supabase/browserClient.ts"
+  ],
+  "bundle_sha256": "693eafefc918ecac20679b1a40221fa080014ae2c60a4a802710d4bdb64dd8f2",
+  "css": [
+    {
+      "path": ".next/static/css/48d98e171624c6c4.css",
+      "sha256": "d799bcb51d055c630c7f79719da18a4a146ad48461db4db8649f987bc8eb040d"
+    },
+    {
+      "path": ".next/static/css/cd2e10b0e7c32a46.css",
+      "sha256": "20b1e65dc843fdccaef07795460fe7f206b0dad1b52d034456a119a93958d2e1"
+    }
+  ],
+  "status": "BUNDLE_ONLY"
+}

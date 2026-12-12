@@ -1,0 +1,69 @@
+{
+  "format": "selqiro-profile-following-runner-reuse-v1",
+  "source_zip": "selqiro-profiili-lihtsustamine-20261211.zip",
+  "source_zip_sha256": "81056b15c04641f96078dfbe848e333a7ac37082ccce67db2216b36241babb9c",
+  "source_status": "Accepted Mac production runner; read-only reuse of package modules",
+  "copied_modules": {
+    "support.py": {
+      "source_sha256": "4ec220b1c34396d535cc31777672062b055362e83e827ae24b315784ddc451ff",
+      "initial_namespace_copy_sha256": "3b4e2ad27099d5241b2e2b534011d7cda985653dadaae151e536204e58794525"
+    },
+    "reporting.py": {
+      "source_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+      "initial_namespace_copy_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5"
+    },
+    "process_snapshot.py": {
+      "source_sha256": "4892224d47694b165a8fc624efe33f11346f8d17b5644a69c8e594e6ca5d8569",
+      "initial_namespace_copy_sha256": "546d5c8efd65fb2dc9f5f11f0166fb4b2e8edfbba6680cac5e88af5477cb545f"
+    },
+    "process_cleanup.py": {
+      "source_sha256": "52cf21b942c00eb55ebff9fb37bd8e8823ac2d7a87cc13193bd3c62feca81403",
+      "initial_namespace_copy_sha256": "19d8b385772e0a777134533af7391a2dcfb666c7afbfe22f6b85a4a38de98de5"
+    },
+    "error_summary.py": {
+      "source_sha256": "ecbba154cd92a983aac7814e92ae5af5b7628a42c7ba676b280bad7390734e3c",
+      "initial_namespace_copy_sha256": "ecbba154cd92a983aac7814e92ae5af5b7628a42c7ba676b280bad7390734e3c"
+    },
+    "transport.py": {
+      "source_sha256": "706a4ff176886339469e171d281af086a528581d9dc112753e27facaeeecac44",
+      "initial_namespace_copy_sha256": "691eb9cc546e743d469bc9ddcbed67bc525aff765e24578f4b1609398d295ea1"
+    },
+    "journal.py": {
+      "source_sha256": "c10515c0a04fec0687001a785414d49442f0484f5d2e98d499b43e38741b74ba",
+      "initial_namespace_copy_sha256": "b63236a9cafb0717a2ed9d89a4e9a945538e08898cbbab585a1f8ce2be796a4e"
+    },
+    "runtime_check.py": {
+      "source_sha256": "a412be09e3fa06ea9648c4a8d70970550a54645878175ab82718ca1d4a3a3bc4",
+      "initial_namespace_copy_sha256": "6c4d94542ac975ba24727c0d70975ff8424db1206bf52baaff06136479d40a6b"
+    },
+    "git_command.py": {
+      "source_sha256": "d254503256fe9dd1c2320f038c27e0470b9b6fe90ea83e8ffb6e55440fca2361",
+      "initial_namespace_copy_sha256": "821fed1b859eb06484625e34d8d1cf25931927486f526eb6ca6e1de3be1048eb"
+    },
+    "git_checks.py": {
+      "source_sha256": "f108e549cd76f6120d849748652071caba5ddffeea317ace40902d775e165cbd",
+      "initial_namespace_copy_sha256": "1761ee60f618d06de96009acee86519a772d192b0ecfe231fe5fecd01810f298"
+    },
+    "dependencies.py": {
+      "source_sha256": "b306582da91ebe03f393a33a27fb130a8ed6b12fd3ab1e9eedfdbaba747d4d50",
+      "initial_namespace_copy_sha256": "568b5503fc951cd7f0d64e202c84a8b092e365dc2ac718e9e20082b5570837ea"
+    },
+    "release_scope.py": {
+      "source_sha256": "100d006085ac7fcdd2c6425719a8d7c4a2a92f129718818f03f2d71b0b5f30db",
+      "initial_namespace_copy_sha256": "e3e360c53569d9378b1057476f0455ab19f3449193b940fc44277c5a2ad35c68"
+    },
+    "local_checks.py": {
+      "source_sha256": "cb5c9038563a1713c1f7661852485d4a25305339ca61a125f4ea8d0bf161c581",
+      "initial_namespace_copy_sha256": "a81636290dae1f18bb6b068dda901c8b7713b86f1cb28bde1fb34a627ee9c394"
+    },
+    "source_stage.py": {
+      "source_sha256": "d9aade741be88420a2e769de4363cc294a0c1b54cea06e8a7546b7eeceec3d37",
+      "initial_namespace_copy_sha256": "89d1c33578831d22331482b2fe1bcff5ba37f35eed453999abb547528b2f7903"
+    },
+    "workflow.py": {
+      "source_sha256": "d4418d7d579e945b0393d48ce9c917d3828ad0bf31ba9f0d5d68499953bf5730",
+      "initial_namespace_copy_sha256": "51ae3032a98e1644d56e1618b1f761d837fdc7d7dc53b4b824789fb44d940f01"
+    }
+  },
+  "changes": "Namespace/date update; focused follow-release integration is recorded in source changes, not claimed byte-identical."
+}

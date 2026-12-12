@@ -1,0 +1,33 @@
+{
+  "format": "selqiro-profile-following-release-contract-v1",
+  "baseline_sha256": "61d50450e9ec59e3c7529cd44481ec8aece6fdbd1ce64b47e906dd3f70e17b46",
+  "retired_sha256": "dec0dbd1c126098657cafa897df3778ad9207de14e575c3eaa397b46b20fe71c",
+  "installed_sha256": "10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974",
+  "accepted_report_sha256": "2a2da7dc59dfb6c58a1ca326b7d8bde663e8d045a054194f6247d65b9ab2592d",
+  "source_commit": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+  "source_tree": "a05568e846962d3d1e970433738017285cd1f577",
+  "changes_sha256": "7285fe77fe142958ecb44764a98430f5ca7b3fa3348dce01b895093a6d901902",
+  "sql_sha256": {
+    "preflight.sql": "2eaf9a723ca25ba2e20ffd0f549330c970a797b630ea1ee0f98f78cd723c536b",
+    "apply.sql": "4485dfef31b9412fb1f1a2ff7c8e4d1066cb3e964bc1b8e9ec6c29cfacbce2f4",
+    "verify.sql": "bdf22a6e443407af12badf6c121f37518013016aa3bd5bc1315a4b540ad3bc8c",
+    "state-query.sql": "0b1e09332b11860898587bf1682271b1d6a168ae78764ee9ac0d12f4433d00c0",
+    "changes.sql": "7285fe77fe142958ecb44764a98430f5ca7b3fa3348dce01b895093a6d901902",
+    "01-state.sql": "8decd8213e85f7b5c29877de3c9b5fbee13359efdb2b0aa418ec5c17d7752b8b",
+    "02-context.sql": "55ad06cb62f4386606ce5977877d6782e19df8f19f53a945df6413a61f8f992a",
+    "03-rpc.sql": "f82e38a0cdc66cabebde26cd18a5766d490d6153e2dfb42d0e82c9eccd3cc490",
+    "04-retire.sql": "fd10b345a2ebd2e80521b7535b87b0c962616e3e7fedf4a49c031da479f0fdab"
+  },
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "following_verified",
+    "legacy_closed",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ]
+}

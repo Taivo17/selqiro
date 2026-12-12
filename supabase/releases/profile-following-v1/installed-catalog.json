@@ -1,0 +1,322 @@
+{
+  "schema": {
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "CREATE"
+      },
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "USAGE"
+      }
+    ],
+    "owner": "postgres"
+  },
+  "functions": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_following_private.lock_context(uuid,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "4052dfb5e5106c2d669469af098abb525bb5fd330b67af00d57ec6067af16014"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": false,
+      "language": "sql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "profile_following_private.snapshot(uuid,uuid,uuid,boolean,boolean,uuid,text)",
+      "volatility": "i",
+      "definition_sha256": "23c6c5f548eaf7377f67d0ce142f83fdec38747299b4ccec430dd7c44aee51fa"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.get_my_profile_follow_v2(uuid,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "81040ce2a52b9d33e778b07135adfc18de617eb5a8711d7f19d26d786e2c93c4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "strict": false,
+      "definer": true,
+      "language": "plpgsql",
+      "parallel": "u",
+      "leakproof": false,
+      "signature": "public.set_my_profile_follow_v2(uuid,uuid,uuid,boolean,uuid,uuid)",
+      "volatility": "v",
+      "definition_sha256": "b95e552a60dc6e95858d5ed9c78411314fd0e75e671af087bc3780a174bccd7b"
+    }
+  ],
+  "relations": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "pairs",
+      "owner": "postgres",
+      "columns": [
+        {
+          "acl": null,
+          "name": "follower_identity_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "target_identity_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "follower_user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "target_user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "is_following",
+          "type": "boolean",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "revision",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "acl": null,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        {
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX pairs_pkey ON profile_following_private.pairs USING btree (follower_identity_id, target_identity_id)"
+        }
+      ],
+      "policies": 0,
+      "triggers": 0,
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "pairs_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((follower_identity_id <> target_identity_id))"
+        },
+        {
+          "name": "pairs_check1",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((follower_user_id <> target_user_id))"
+        },
+        {
+          "name": "pairs_follower_identity_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (follower_identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "pairs_follower_user_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (follower_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "pairs_pkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (follower_identity_id, target_identity_id)"
+        },
+        {
+          "name": "pairs_revision_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((revision <> '00000000-0000-0000-0000-000000000000'::uuid))"
+        },
+        {
+          "name": "pairs_target_identity_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (target_identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "pairs_target_user_id_fkey",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (target_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "pairs_updated_at_check",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (isfinite(updated_at))"
+        }
+      ]
+    }
+  ],
+  "extra_types": 0,
+  "api_permissions": [
+    {
+      "get": false,
+      "set": false,
+      "role": "anon",
+      "private_table": false,
+      "private_schema": false,
+      "private_columns": false
+    },
+    {
+      "get": true,
+      "set": true,
+      "role": "authenticated",
+      "private_table": false,
+      "private_schema": false,
+      "private_columns": false
+    },
+    {
+      "get": false,
+      "set": false,
+      "role": "service_role",
+      "private_table": false,
+      "private_schema": false,
+      "private_columns": false
+    }
+  ]
+}

@@ -1,0 +1,4033 @@
+{
+  "roles": [
+    {
+      "name": "anon",
+      "login": false,
+      "exists": true,
+      "inherit": true,
+      "superuser": false,
+      "bypass_rls": false
+    },
+    {
+      "name": "authenticated",
+      "login": false,
+      "exists": true,
+      "inherit": true,
+      "superuser": false,
+      "bypass_rls": false
+    },
+    {
+      "name": "service_role",
+      "login": false,
+      "exists": true,
+      "inherit": true,
+      "superuser": false,
+      "bypass_rls": true
+    }
+  ],
+  "schemas": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "name": "account_lifecycle_private",
+      "owner": "postgres",
+      "exists": true,
+      "acl_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "supabase_admin",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "supabase_admin",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_admin",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "name": "auth",
+      "owner": "supabase_admin",
+      "exists": true,
+      "acl_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "name": "profile_location_private",
+      "owner": "postgres",
+      "exists": true,
+      "acl_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "selqiro_block_removal_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "name": "provider_controls_private",
+      "owner": "postgres",
+      "exists": true,
+      "acl_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "pg_database_owner",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "pg_database_owner",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "selqiro_block_removal_writer_v1",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "pg_database_owner",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "name": "public",
+      "owner": "pg_database_owner",
+      "exists": true,
+      "acl_overflow": false
+    }
+  ],
+  "triggers": [
+    {
+      "name": "validate_profile_active_identity_before_write",
+      "enabled": "O",
+      "function": "public.validate_profile_active_identity_v2()",
+      "relation": "public.profiles",
+      "definition": "CREATE TRIGGER validate_profile_active_identity_before_write BEFORE UPDATE OF active_identity_id ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.validate_profile_active_identity_v2()",
+      "definition_overflow": false
+    }
+  ],
+  "functions": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "account_lifecycle_private.account_is_available(uuid)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=pg_catalog"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "0e5c5deb67bdf8a0f1c087edd287aeab8d3ca04e5548a7679dd526aad7d8d491",
+      "definition_bytes": 628,
+      "security_definer": true,
+      "definition_sha256": "35b2f752b263935eb8f9b9c9ee5ab4aa20d65cbf3fece7f929eca0faf6c145b1",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "supabase_auth_admin",
+      "exists": true,
+      "result": "text",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "auth.role()",
+      "volatility": "s",
+      "search_path": [],
+      "acl_overflow": false,
+      "config_sha256": null,
+      "definition_bytes": 277,
+      "security_definer": false,
+      "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "supabase_auth_admin",
+      "exists": true,
+      "result": "uuid",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "auth.uid()",
+      "volatility": "s",
+      "search_path": [],
+      "acl_overflow": false,
+      "config_sha256": null,
+      "definition_bytes": 274,
+      "security_definer": false,
+      "definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "public.identities",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "profile_location_private.lock_owner(uuid,uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=pg_catalog"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "08b957c1032f3e9f44767c3f9a8c52f4e89f850697f4bc7de09928ba7fed79b3",
+      "definition_bytes": 2156,
+      "security_definer": true,
+      "definition_sha256": "7d39a3c29df91691eaa90f4f47744176dc493c177988c4e77ad9256ddf695422",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "void",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "profile_location_private.require_account(uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=pg_catalog"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "08b957c1032f3e9f44767c3f9a8c52f4e89f850697f4bc7de09928ba7fed79b3",
+      "definition_bytes": 1351,
+      "security_definer": true,
+      "definition_sha256": "e95d649dadf3a73887108c9d5b9961be4eb02966ed29be2e9e6b40fe837e2dcf",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "provider_controls_private.is_own_provider(uuid,uuid,uuid)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "8a99ef30e82bf63f97a0f2bb54e5484d1b27779ff3d93cad1079c2934c2485a6",
+      "definition_bytes": 651,
+      "security_definer": true,
+      "definition_sha256": "5ce01d81253cb4b0b51280561a882734e54c0c9989f1de87812cee6efff3a977",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "void",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "provider_controls_private.lock_target(uuid,text,text)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "8a99ef30e82bf63f97a0f2bb54e5484d1b27779ff3d93cad1079c2934c2485a6",
+      "definition_bytes": 1305,
+      "security_definer": true,
+      "definition_sha256": "def63fc916f253aff7ad435a3f4998977f322a3bcc71c00746453f053c792b97",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "uuid",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "provider_controls_private.require_actor(uuid)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "8a99ef30e82bf63f97a0f2bb54e5484d1b27779ff3d93cad1079c2934c2485a6",
+      "definition_bytes": 500,
+      "security_definer": true,
+      "definition_sha256": "1dedc5e3e1146dcf5c480e23ba5397a9311f8ffe9627c6ddfb0510a75f5aa894",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "jsonb",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "provider_controls_private.resolve_target(uuid,text,text)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "8a99ef30e82bf63f97a0f2bb54e5484d1b27779ff3d93cad1079c2934c2485a6",
+      "definition_bytes": 4498,
+      "security_definer": true,
+      "definition_sha256": "f5ecc7ccd996a7fd13da1b7e5f5154176e5cbd67c6dff9416588418ae48eba55",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "void",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": false
+        }
+      ],
+      "signature": "provider_controls_private.validate_target(text,text)",
+      "volatility": "i",
+      "search_path": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "8a99ef30e82bf63f97a0f2bb54e5484d1b27779ff3d93cad1079c2934c2485a6",
+      "definition_bytes": 1293,
+      "security_definer": false,
+      "definition_sha256": "9a741c20a06678dab480c7a1e869785466cb642efd77c8f102b1f17a46a4f357",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "jsonb",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.admin_dashboard_stats()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 681,
+      "security_definer": true,
+      "definition_sha256": "89c0431da16d1fc9beabc97cffd204971ffdb95fb2cc63e083288b8cf79ca5c4",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(identity_id uuid, display_name text, slug text, owner_user_id uuid, owner_email text, listings_count bigint, followers_count bigint, reports_count bigint, created_at timestamp with time zone)",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.admin_identities_list()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 1119,
+      "security_definer": true,
+      "definition_sha256": "9285afd490e7535216332f75a4f3cdd151ac2e68149a3a44aef788426be718e7",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "dea4cee856bd28f242d5772a4e469a64836a0e8cbde23a167c7eb9f39f70835b",
+      "definition_bytes": 915,
+      "security_definer": true,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(is_following boolean, followers_count bigint)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_identity_store_follow_status_v2(uuid,uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 613,
+      "security_definer": true,
+      "definition_sha256": "3f08a67c3687a14feb43cb9c456e6618b0f10d525869400aa9acbd7c5845e8e2",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(id uuid, identity_id uuid, display_name text, slug text, bio text, avatar_url text, banner_url text, banner_dominant_color text)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_my_active_identity_profile()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a983dc37b42030987a873720dfdd7abc6aedb3d4b2f64c7cd5dd68adfc8158d0",
+      "definition_bytes": 727,
+      "security_definer": true,
+      "definition_sha256": "36733ca034f9de93c57956b3d428c248d58aaec8d0b05d89a73a93aa13fa1756",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(id uuid, type text, display_name text, avatar_url text, business_account_id uuid, role text, is_active boolean, slug text)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_my_identities()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 1106,
+      "security_definer": true,
+      "definition_sha256": "4dce8ba8ee855a770770a939379f6acecb2ee58b34fa348bcba71d5c46a85505",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(identity_profile_id uuid, identity_id uuid, identity_type text, business_account_id uuid, display_name text, slug text, bio text, avatar_url text, banner_url text, banner_dominant_color text, contact_phone text, contact_email text, website_url text, address_text text, city text, country text, lat double precision, lng double precision, location_visibility text, legacy_user_id uuid, is_premium boolean)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_store_by_slug(text)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a983dc37b42030987a873720dfdd7abc6aedb3d4b2f64c7cd5dd68adfc8158d0",
+      "definition_bytes": 3019,
+      "security_definer": true,
+      "definition_sha256": "0cc9f517fa3e013acb86cadbbb0ee8187e93ab1295fe0df974ffccf7c144376d",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(is_following boolean, followers_count bigint)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_store_follow_state_identity(uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 688,
+      "security_definer": true,
+      "definition_sha256": "259bdc54062627f3308c8868e25883d87519df89c241b4ac2a318d588ed5c783",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(is_following boolean, followers_count bigint)",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.get_store_follow_state_identity(uuid,uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 609,
+      "security_definer": true,
+      "definition_sha256": "c403c392d3c4cef5edaf99a6c91e4f3649a0fc604969a7cca82310d6e7c0b9ef",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.is_admin()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 272,
+      "security_definer": true,
+      "definition_sha256": "dd6879861e5c4c49dba365f61f5793a9eafe87f3716598b20abdcf113b197583",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "uuid",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.require_my_active_identity_v2()",
+      "volatility": "s",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "dea4cee856bd28f242d5772a4e469a64836a0e8cbde23a167c7eb9f39f70835b",
+      "definition_bytes": 915,
+      "security_definer": true,
+      "definition_sha256": "400384b1f848b31310975c7aac1059db05c74b9a457ef9347d5ff5636e9162ad",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "TABLE(identity_id uuid, identity_type text, display_name text, avatar_url text, slug text, changed boolean)",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.set_my_active_identity_v2(uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "dea4cee856bd28f242d5772a4e469a64836a0e8cbde23a167c7eb9f39f70835b",
+      "definition_bytes": 2366,
+      "security_definer": true,
+      "definition_sha256": "97ea3d3313c47b5d810191a7270dc6e9c000d1ca598186aa2448968e70b586d9",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.toggle_store_follow_identity(uuid)",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "a90d5406c7d8f6b00e8de7e96010c8d845fbd78bf3325ddb6931ef9c21a2dd90",
+      "definition_bytes": 1458,
+      "security_definer": true,
+      "definition_sha256": "dcf9a80128a5690bd45718a064285417d6f0d0a7a31861aa298c1ae9e16eee62",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "boolean",
+      "language": "sql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.user_has_identity_access_v2(uuid,uuid)",
+      "volatility": "s",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "dea4cee856bd28f242d5772a4e469a64836a0e8cbde23a167c7eb9f39f70835b",
+      "definition_bytes": 1053,
+      "security_definer": true,
+      "definition_sha256": "6881d050cf6f671cb065d9f4cce9f221ac815c08b9521258bd11697c973aa771",
+      "definition_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "kind": "f",
+      "owner": "postgres",
+      "exists": true,
+      "result": "trigger",
+      "language": "plpgsql",
+      "effective": [
+        {
+          "role": "anon",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "authenticated",
+          "execute": false,
+          "role_exists": true,
+          "schema_usage": true
+        },
+        {
+          "role": "service_role",
+          "execute": true,
+          "role_exists": true,
+          "schema_usage": true
+        }
+      ],
+      "signature": "public.validate_profile_active_identity_v2()",
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl_overflow": false,
+      "config_sha256": "dea4cee856bd28f242d5772a4e469a64836a0e8cbde23a167c7eb9f39f70835b",
+      "definition_bytes": 1439,
+      "security_definer": true,
+      "definition_sha256": "6962c783b6dff7625082b0b1f03e07676ecdcf73b2b051ecbb30cb852ecbbb1e",
+      "definition_overflow": false
+    }
+  ],
+  "relations": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "account_states_auth_user_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (account_user_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+          "definition_overflow": false
+        },
+        {
+          "name": "account_states_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (account_user_id)",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "account_lifecycle_private.account_states",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "account_user_id",
+          "type": "uuid",
+          "number": 1,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "state",
+          "type": "text",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "bc587d16fe04f2dc435392330ab3f1d862259110e3f739541615410e35793930"
+        },
+        {
+          "acl": [],
+          "name": "revision",
+          "type": "bigint",
+          "number": 3,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "account_states_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX account_states_pkey ON account_lifecycle_private.account_states USING btree (account_user_id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": true,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "users_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (id)",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "auth.users",
+      "owner": "supabase_auth_admin",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "number": 20,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "banned_until",
+          "type": "timestamp with time zone",
+          "number": 30,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "number": 34,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "users_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX users_pkey ON auth.users USING btree (id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "admin_users_user_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (user_id) REFERENCES public.profiles(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.admin_users",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "user_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "is_active",
+          "type": "boolean",
+          "number": 4,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "admin_users_user_id_unique",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX admin_users_user_id_unique ON public.admin_users USING btree (user_id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "business_accounts_owner_user_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "business_accounts_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (id)",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.business_accounts",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "id",
+          "type": "uuid",
+          "number": 1,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "eea9a3e7c2abe43835e2a6fdf92a7d1e6f145ad6dfbfd243fc5d395e5b390a33"
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "owner_user_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "status",
+          "type": "text",
+          "number": 6,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "bc587d16fe04f2dc435392330ab3f1d862259110e3f739541615410e35793930"
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "business_accounts_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX business_accounts_pkey ON public.business_accounts USING btree (id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "business_members_business_account_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (business_account_id) REFERENCES public.business_accounts(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "business_members_business_account_id_user_id_key",
+          "type": "u",
+          "validated": true,
+          "definition": "UNIQUE (business_account_id, user_id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "business_members_user_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.business_members",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "business_account_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "user_id",
+          "type": "uuid",
+          "number": 3,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "role",
+          "type": "text",
+          "number": 4,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "d3800775c80ef548f1cc4e8c3fefaa2bd70cff06ff6c64be333bf40a89481fe3"
+        },
+        {
+          "acl": [],
+          "name": "status",
+          "type": "text",
+          "number": 5,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "bc587d16fe04f2dc435392330ab3f1d862259110e3f739541615410e35793930"
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "business_members_business_account_id_user_id_key",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX business_members_business_account_id_user_id_key ON public.business_members USING btree (business_account_id, user_id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "identities_business_account_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (business_account_id) REFERENCES public.business_accounts(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "identities_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "identities_user_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.identities",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "id",
+          "type": "uuid",
+          "number": 1,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "eea9a3e7c2abe43835e2a6fdf92a7d1e6f145ad6dfbfd243fc5d395e5b390a33"
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "type",
+          "type": "text",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "user_id",
+          "type": "uuid",
+          "number": 3,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "business_account_id",
+          "type": "uuid",
+          "number": 4,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "status",
+          "type": "text",
+          "number": 7,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "bc587d16fe04f2dc435392330ab3f1d862259110e3f739541615410e35793930"
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "identities_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX identities_pkey ON public.identities USING btree (id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "identity_profiles_created_by_user_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (created_by_user_id) REFERENCES auth.users(id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "identity_profiles_identity_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "identity_profiles_identity_id_key",
+          "type": "u",
+          "validated": true,
+          "definition": "UNIQUE (identity_id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "identity_profiles_slug_key",
+          "type": "u",
+          "validated": true,
+          "definition": "UNIQUE (slug)",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.identity_profiles",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [
+            {
+              "grantee": "anon",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "SELECT"
+            },
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "SELECT"
+            }
+          ],
+          "name": "identity_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "anon",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "SELECT"
+            },
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "SELECT"
+            }
+          ],
+          "name": "slug",
+          "type": "text",
+          "number": 4,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "number": 18,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "identity_profiles_identity_id_key",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX identity_profiles_identity_id_key ON public.identity_profiles USING btree (identity_id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "identity_profiles_slug_key",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX identity_profiles_slug_key ON public.identity_profiles USING btree (slug)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "profiles_active_identity_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (active_identity_id) REFERENCES public.identities(id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "profiles_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "profiles_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (id)",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.profiles",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "id",
+          "type": "uuid",
+          "number": 1,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "UPDATE"
+            }
+          ],
+          "name": "active_identity_id",
+          "type": "uuid",
+          "number": 18,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "profiles_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "store_follows_follower_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (follower_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "store_follows_pkey",
+          "type": "p",
+          "validated": true,
+          "definition": "PRIMARY KEY (id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "store_follows_store_owner_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (store_owner_id) REFERENCES public.profiles(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.store_follows",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [],
+          "name": "id",
+          "type": "uuid",
+          "number": 1,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "eea9a3e7c2abe43835e2a6fdf92a7d1e6f145ad6dfbfd243fc5d395e5b390a33"
+        },
+        {
+          "acl": [],
+          "name": "follower_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "store_owner_id",
+          "type": "uuid",
+          "number": 3,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "number": 4,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+        },
+        {
+          "acl": [],
+          "name": "follower_identity_id",
+          "type": "uuid",
+          "number": 5,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [],
+          "name": "store_identity_id",
+          "type": "uuid",
+          "number": 6,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        }
+      ],
+      "effective": [
+        {
+          "role": "anon",
+          "delete": true,
+          "insert": true,
+          "select": true,
+          "update": true,
+          "trigger": true,
+          "maintain": true,
+          "truncate": true,
+          "references": true
+        },
+        {
+          "role": "authenticated",
+          "delete": true,
+          "insert": true,
+          "select": true,
+          "update": true,
+          "trigger": true,
+          "maintain": true,
+          "truncate": true,
+          "references": true
+        },
+        {
+          "role": "service_role",
+          "delete": true,
+          "insert": true,
+          "select": true,
+          "update": true,
+          "trigger": true,
+          "maintain": true,
+          "truncate": true,
+          "references": true
+        }
+      ],
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "store_follows_identity_unique",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX store_follows_identity_unique ON public.store_follows USING btree (follower_identity_id, store_identity_id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "store_follows_identity_unique_idx",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX store_follows_identity_unique_idx ON public.store_follows USING btree (follower_identity_id, store_identity_id) WHERE ((follower_identity_id IS NOT NULL) AND (store_identity_id IS NOT NULL))",
+          "definition_overflow": false
+        },
+        {
+          "name": "store_follows_pkey",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX store_follows_pkey ON public.store_follows USING btree (id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "selqiro_block_removal_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "selqiro_block_removal_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "keys": [
+        {
+          "name": "user_blocks_blocked_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (blocked_id) REFERENCES public.profiles(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        },
+        {
+          "name": "user_blocks_blocker_id_blocked_id_key",
+          "type": "u",
+          "validated": true,
+          "definition": "UNIQUE (blocker_id, blocked_id)",
+          "definition_overflow": false
+        },
+        {
+          "name": "user_blocks_blocker_id_fkey",
+          "type": "f",
+          "validated": true,
+          "definition": "FOREIGN KEY (blocker_id) REFERENCES public.profiles(id) ON DELETE CASCADE",
+          "definition_overflow": false
+        }
+      ],
+      "kind": "r",
+      "name": "public.user_blocks",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "blocker_id",
+          "type": "uuid",
+          "number": 2,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        },
+        {
+          "acl": [
+            {
+              "grantee": "authenticated",
+              "grantor": "postgres",
+              "grantable": false,
+              "privilege": "INSERT"
+            }
+          ],
+          "name": "blocked_id",
+          "type": "uuid",
+          "number": 3,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "acl_overflow": false,
+          "default_sha256": null
+        }
+      ],
+      "effective": null,
+      "force_rls": false,
+      "acl_overflow": false,
+      "keys_overflow": false,
+      "unique_indexes": [
+        {
+          "name": "user_blocks_blocker_id_blocked_id_key",
+          "ready": true,
+          "valid": true,
+          "definition": "CREATE UNIQUE INDEX user_blocks_blocker_id_blocked_id_key ON public.user_blocks USING btree (blocker_id, blocked_id)",
+          "definition_overflow": false
+        }
+      ],
+      "missing_columns": [],
+      "columns_overflow": false,
+      "unique_indexes_overflow": false
+    }
+  ],
+  "store_follows": {
+    "indexes": [
+      {
+        "name": "idx_store_follows_follower_id",
+        "ready": true,
+        "valid": true,
+        "unique": false,
+        "definition": "CREATE INDEX idx_store_follows_follower_id ON public.store_follows USING btree (follower_id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "idx_store_follows_store_owner_id",
+        "ready": true,
+        "valid": true,
+        "unique": false,
+        "definition": "CREATE INDEX idx_store_follows_store_owner_id ON public.store_follows USING btree (store_owner_id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_follower_identity_id_idx",
+        "ready": true,
+        "valid": true,
+        "unique": false,
+        "definition": "CREATE INDEX store_follows_follower_identity_id_idx ON public.store_follows USING btree (follower_identity_id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_identity_unique",
+        "ready": true,
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX store_follows_identity_unique ON public.store_follows USING btree (follower_identity_id, store_identity_id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_identity_unique_idx",
+        "ready": true,
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX store_follows_identity_unique_idx ON public.store_follows USING btree (follower_identity_id, store_identity_id) WHERE ((follower_identity_id IS NOT NULL) AND (store_identity_id IS NOT NULL))",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_pkey",
+        "ready": true,
+        "valid": true,
+        "unique": true,
+        "definition": "CREATE UNIQUE INDEX store_follows_pkey ON public.store_follows USING btree (id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_store_identity_id_idx",
+        "ready": true,
+        "valid": true,
+        "unique": false,
+        "definition": "CREATE INDEX store_follows_store_identity_id_idx ON public.store_follows USING btree (store_identity_id)",
+        "definition_overflow": false
+      }
+    ],
+    "policies": [
+      {
+        "name": "Users can create own follows",
+        "check": "(auth.uid() = follower_id)",
+        "roles": [
+          "authenticated"
+        ],
+        "using": null,
+        "command": "a",
+        "permissive": true,
+        "expression_overflow": false
+      },
+      {
+        "name": "Users can delete own follows",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "using": "(auth.uid() = follower_id)",
+        "command": "d",
+        "permissive": true,
+        "expression_overflow": false
+      },
+      {
+        "name": "Users can follow stores",
+        "check": "((auth.uid() = follower_id) AND (follower_id <> store_owner_id))",
+        "roles": [
+          "authenticated"
+        ],
+        "using": null,
+        "command": "a",
+        "permissive": true,
+        "expression_overflow": false
+      },
+      {
+        "name": "Users can unfollow stores",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "using": "(auth.uid() = follower_id)",
+        "command": "d",
+        "permissive": true,
+        "expression_overflow": false
+      },
+      {
+        "name": "Users can view their own store follows",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "using": "((auth.uid() = follower_id) OR (auth.uid() = store_owner_id))",
+        "command": "r",
+        "permissive": true,
+        "expression_overflow": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "store_follows_check",
+        "type": "c",
+        "validated": true,
+        "definition": "CHECK ((follower_id <> store_owner_id))",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_follower_id_fkey",
+        "type": "f",
+        "validated": true,
+        "definition": "FOREIGN KEY (follower_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_pkey",
+        "type": "p",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)",
+        "definition_overflow": false
+      },
+      {
+        "name": "store_follows_store_owner_id_fkey",
+        "type": "f",
+        "validated": true,
+        "definition": "FOREIGN KEY (store_owner_id) REFERENCES public.profiles(id) ON DELETE CASCADE",
+        "definition_overflow": false
+      }
+    ],
+    "indexes_overflow": false,
+    "policies_overflow": false,
+    "constraints_overflow": false
+  },
+  "roles_overflow": false,
+  "output_overflow": false,
+  "triggers_overflow": false,
+  "api_role_memberships": [],
+  "memberships_overflow": false,
+  "unexpected_overloads": [],
+  "unexpected_overloads_overflow": false
+}
