@@ -1,0 +1,66 @@
+{
+  "format": "selqiro-profile-announcements-acceptance-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "report": {
+    "filename": "selqiro-profiili-teadete-jatk-20261212-raport-20261212-120036Z-d610f92e1e1e.json",
+    "sha256": "aa2c5734cdbf53d4e70594c8b8eb9e50dadd98cc7684095420554242cbb2559e",
+    "bytes": 1667450,
+    "stage": "complete",
+    "commit": "3c92d96da20f8f2a8963a6368a3402dcf8049e1a",
+    "tree": "1cb171a37371343b9bfee2c6eb19388b1da1ae6c",
+    "push": "verified"
+  },
+  "database": {
+    "status": "verified",
+    "apply_count": 1,
+    "requests": 3,
+    "sequence": [
+      "read-only preflight: before",
+      "one apply: after",
+      "independent read-only verify: after"
+    ],
+    "separate_read_only_verification": true,
+    "announcements_verified": true,
+    "media_policy_verified": true,
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+  },
+  "local_proof": {
+    "status": "reused_verified",
+    "application_tests": 82,
+    "build_artifacts": 77,
+    "app_tests_rerun": false,
+    "build_rerun": false,
+    "fresh_handoff": "passed",
+    "original_and_diagnostic_evidence": "unchanged"
+  },
+  "github": {
+    "main_commit": "3c92d96da20f8f2a8963a6368a3402dcf8049e1a",
+    "tree": "1cb171a37371343b9bfee2c6eb19388b1da1ae6c",
+    "commit_url": "https://github.com/Taivo17/selqiro/commit/3c92d96da20f8f2a8963a6368a3402dcf8049e1a",
+    "vercel_commit_status": "success"
+  },
+  "deployment": {
+    "source": "User-supplied Vercel deployment screenshot, 12 December 2026",
+    "commit_short": "3c92d96",
+    "branch": "main",
+    "status": "Ready",
+    "duration": "56s",
+    "environment": "Production",
+    "installer_itself_checked_vercel": false
+  },
+  "user_acceptance": {
+    "announcement_creation": "User confirmed successful creation",
+    "requested_followup": [
+      "clearer save button",
+      "thumbnail strip below text opening the gallery at the clicked photo",
+      "distinct calm announcement colour"
+    ]
+  },
+  "limits": [
+    "No new hosted query or database mutation was performed for this acceptance.",
+    "The report does not verify Vercel or a browser; screenshot and user confirmation are separate evidence.",
+    "Announcement draft reopening, identity isolation, editing/removal and mobile publication are not separately accepted from this short user confirmation.",
+    "The previous installers, diagnostic, SQL and original proofs remain historical; do not repeat them."
+  ]
+}

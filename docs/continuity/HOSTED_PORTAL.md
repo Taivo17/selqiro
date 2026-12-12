@@ -1,141 +1,61 @@
-# Selqiro — piltidega teated on ette valmistatud
+# Selqiro — teadete kujundusparanduse paigaldus
 
-12.12.2026 Europe/Tallinn. Paigaldatud ja vastu võetud versioon on
-`main 22a9e04f7ce51d81cfaa0fe457c567945ac03148`,
-puu `721043a84053fc0f846d70b8f876ae5e88da1b9c`,
-parent `1dacd60d804ad59947a2abb4ccc723617a03bd96`.
+12.12.2026 Europe/Tallinn. Paigaldatud alus on
+`main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a`,
+puu `1cb171a37371343b9bfee2c6eb19388b1da1ae6c`.
 Portaal: <https://selqiro.vercel.app>.
 
-## Uus ettevalmistus: piltidega teated
+## Paigaldatud ja vastu võetud
 
-Tööharu `work/profiili-teated-20261212` lisab Minu alasse päris teadete
-koostamise, kuni 10 fotot, mustandid, avaldamise, muutmise ja kustutamise.
-Avaliku profiili **Värske info** kasutab sama avalikku kaarti, mida saab
-hiljem kasutada Uudistes. Esialgu kuvatakse kolm teadet ning vanemad
-piiratud lehekülgedena. Uudiste koondvoogu see väljalase veel ei ava.
+Maci jätkamisraport lõppes 12.12 kell 14:00:36 Tallinna aja järgi olekuga
+`complete`: üks SQL-kirjutuskatse, eraldi read-only järelkontroll ning
+commit/push on kinnitatud. 82 rakenduse testi ja 77 buildifaili säilisid
+kontrollitult; jätk neid uuesti ei käivitanud. GitHubi main-puu kattub.
+Sama `3c92d96` on kasutaja kuvatõmmisel **Ready 56s / Production**.
+Kasutaja kinnitas teate lisamist.
 
-Uus paigalduspakk on `selqiro-profiili-teated-20261212.zip`. Alus on ülal
-nimetatud vastu võetud main-puu. Kohalik teostus, testid ja build on
-ettevalmistuse tõendid; uut live-SQL paigaldust, Ready / Production
-väljalaset ja kasutaja teatekatset pole veel kinnitatud. Täpne uus tõend:
-`proofs/profile-announcements-20261212/verification.json`.
+Täpsed seosed ja piirid: `profile-announcements-accepted-20261212.json`.
+Teadete paigaldus, selle diagnostika ja jätkamiskäsk on lõpetatud.
+Varasemad pakid ja päevikud jäävad ajalooks.
 
-12.12 täpsustatud Uudiste reegel: aktiivse profiili **enda avaldatud sisu
-ja jälgitavate profiilide sisu**. Mustandid jäävad Minu alasse; enda
-jälgimist ega duplikaatkaarte ei lisata. Otsus ja esimese teadete väljalaske
-leping: `docs/architecture/profile-announcements-and-own-news-20261212.md`.
+## Praegune muudatus
 
-## Vastu võetud jälgimise paigaldus ja tegelik kasutus
+Uus `work/teadete-vaade-20261212` tööharu lisab avalikule teatele suure pildi
+asemel pisipildirea, millest avaneb galerii valitud foto juures. Teadete
+värvus on lilla ning salvestamise/avaldamise nupp saab üheselt tumeda tausta.
+Muudatuse leping: `docs/architecture/profile-announcement-presentation-20261212.md`.
 
-Maci raport lõppes **12.12 kell 11:41:49 Tallinna aja järgi** olekuga
-`complete`. Raporti manifest, SQL-failid ja lähtepuu vastavad väljastatud
-paketile. Värske GitHubi lugemine kinnitab sama main-commit'i ja puud.
-Verceli commit-status on `success`; kasutaja kuvatõmmisel on sama
-`22a9e04` **Ready 41s / Production**.
+## Üks käivituskäsk
 
-Kasutaja kinnitas ja lisas töölaua kuvatõmmised:
+Laadi uus `selqiro-teadete-kujundus-20261212.zip` alla ja paki lahti
+Downloads-kausta. Tavapärases Selqiro terminalis:
 
-- Taivo Garaaz saab Jaani Poe jälgimist alustada ja lõpetada.
-- Milline Vedu jälgimisvalik jääb eraldi: see profiil Jaani Poodi ei jälgi.
-- Taivo Garaazi profiilile tagasi vahetades on tema jälgimine alles.
-- Telefonis saab jälgimist alustada ja lõpetada. See on kasutaja sõnaselge
-  katsekinnitus; eraldi telefoni kuvatõmmist ei antud.
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-teadete-kujundus-20261212/uuenda.py" --publish
+```
 
-Täpsed failiräsid, paigalduse seosed ja tõendipiirid:
-[`profile-following-accepted-20261212.json`](profile-following-accepted-20261212.json).
-Tööharu `work/v1-jalgimise-korrastus-20261212` ja
-[PR #10](https://github.com/Taivo17/selqiro/pull/10) koondavad teostuse ning
-selle varasema vastuvõtu dokumentatsiooni.
+Käsk kontrollib main-haru, täpset lähteversiooni, puhast tööpuud ja indexit
+ning kinnitatud GitHubi sihtkohta. See hangib räsiga seotud tööharu commit’i,
+kontrollib selle eelkäijat ja puud, uuendab kohaliku main-haru, teeb
+sihitud rakendusetestid, tööüleandmise kontrolli ning värske build’i.
+Alles seejärel saadab sama commit’i GitHubi main-harusse ja kontrollib
+kaugseisu eraldi. Andmebaasipäringuid selles paranduses ei ole.
 
-## Mis on paigaldatud
+Kui kohalik töö või remote on vahepeal muutunud, säilib see ja käsk peatub.
+Lõpus väljastatakse täpne uus `SAADA SEE FAIL: <path>` raport ning Finder
+valib sama faili. Raporti puudumisel tuleb saata kuvatud STOP-rida.
+Uut tööharu PR-i ei ühendata enne selle käivituse lõpetamist eraldi.
 
-Avaliku profiili **Jälgi / Lõpeta jälgimine** kuulub kasutaja aktiivsele
-profiilile. Server kontrollib konto ja identiteedi omandit, profiilide
-saadavust ning mõlemapoolseid blokeeringuid. Kirjutus saadab selge soovitud
-oleku ja revisjoni; ebaselge vastus lahendatakse eraldi kontrolllugemisega.
-Konto, profiili või tokeni vahetus lõpetab vana kliendiseansi.
+## Pärast uut Ready / Production kinnitust
 
-Paigaldus tegi ühe SQL-kirjutuskatse. Täpne eelkontroll, muudatuse kinnitus
-ning **eraldi ainult lugemise järelpäring** kinnitasid uue lepingu ja vana
-jälgimisligipääsu sulgemise enne commit/pushi. Suleti neli vana jälgimise
-RPC-d ja `store_follows` tabeli/veergude API õigused. Pärandtabel, selle read
-ja vajalikud halduslugejad säilivad; vanu seoseid ei võetud vaikimisi V2
-jälgimisteks üle.
+1. Ava olemasoleva teate muutmine: „Salvesta muudatused” peab olema tumelilla
+   ja loetav; uuel teatel on eraldi „Salvesta mustand”.
+2. Ava avaliku profiili Värske info: tekstile järgnevad väikesed pisipildid.
+   Vajuta teist pilti — galerii peab algama teisest fotost.
+3. Kontrolli sulgemist, edasi/tagasi liikumist ja sama vaadet telefonis.
+   Salvestamisel jääb aktiivse profiili senine haldusvoog samaks.
 
-Kümme kasutuseta V1 rakenduse lähtefaili ja üks vana testifail eemaldati.
-See lõpetab kontrollitud jälgimistee ülemineku. Kogu andmebaasi või kõigi
-V1-jäänuste puudumist sellest ei järeldata. Tehniline leping:
-`docs/architecture/profile-following-v2-20261212.md`.
-
-## Kontrollide seos
-
-| Tõend | Tulemus ja piir |
-| --- | --- |
-| Värske Maci jooks | 106/106 rakenduse testi, üleandmise kontroll ja Next.js16.4.6 build läbisid; 68 oodatud teed ja 73 buildi kontrollfaili. Commit ja push kinnitatud. |
-| SQL-paigaldus | Kolm päringut: preflight → üks apply → eraldi read-only verify. Järelkontroll kinnitab uut lepingut ja vana ligipääsu sulgemist. |
-| GitHub / Vercel | Main-puu kattub kontrollitud paketiga; Verceli commit-status success. Ready / Production kinnitub kasutaja sama commit'i kuvatõmmisel. |
-| Tegelik portaali põhivoog | Arvutis alustamine/lõpetamine ja profiilide eraldatus; telefonis mõlemad tegevused kasutaja kinnituse järgi. |
-| Varasemad kohalikud testid | 106 rakenduse, 43 päris kohaliku PostgreSQL17.6 ning 26 paigaldaja/paketi katset läbisid. Need on eraldi ettevalmistuse tõendid. |
-| Varasem brauseriautomaatika | Chromium puudus ja 0 juhtu jooksis. Ajaloolist tulemust ei muudeta hilisema käsitsi katse põhjal. |
-
-Algne muutmata kontrolltõend on
-`proofs/profile-following-v2-20261212/verification.json`.
-Maci raport ise märkis Verceli ja brauseri kontrollimata; need võeti vastu
-ülalkirjeldatud eraldi tõenditega. Uut lehe värskendamise, välja-/sisselogimise,
-blokeeringu, võrgukatkestuse ega suure koormuse pärisportaali katset sellest
-vastuvõtust ei järeldata. Nende kohalike testide tõendiulatus säilib eraldi.
-
-## 12.12 kell 13.02: teadete paigaldus peatus eelkontrollis
-
-Uus Maci raport kinnitas 82 testi, tööüleandmise kontrolli ja build'i.
-Üks ainult lugemise `database_preflight` väljus koodiga 1 pärast 7,571 sekundit.
-Raportis olev `stopped_at=build` on viimase etapi silt: build ise läbis.
-`database_apply_count=0`, commit puudub ja push ei käivitunud. CLI väljundist
-ei säilinud tuvastatavat SQLSTATE'i ega eranditunnust; konkreetset põhjust ei
-saa selle raporti järgi nimetada. GitHubi main on endiselt `22a9e04`.
-
-Täpsed seosed on failis
-`profile-announcements-preflight-stopped-20261212.json`. Eraldi ainult
-lugemise diagnostika lõpetati kell 13.26; selle vastuvõtt on failis
-`profile-announcements-preflight-accepted-20261212.json`.
-
-## 12.12 kell 13.26: praegune õigusekontrolli takistus tuvastatud
-
-Üks read-only päring lõpetas koodiga 0. Täpne algne õigusekontroll tagastas
-`42501`: ainus väär eeldus oli `storage_owner_role_usage`, ülejäänud 15
-kontrolli läbisid. Kataloog vastab täpselt oodatud `before` seisule. Algne
-päevik, lähtekood, sõltuvused, 82 testi tõendid ja 77 buildi kontrollfaili
-säilisid muutumatult; apply on endiselt 0. See tõendab praegust takistust,
-mitte varasema üldise CLI-vea täpset põhjust tagantjärele.
-
-Parandatud eeltingimus kontrollib tegeliku tabeli omaniku päritud õigust või
-Supabase'i registreeritud täpset poliitikaõiguse delegeerimist. Sama
-toetatud kontrolliviis on varasemates Selqiro Storage'i väljalasetes olemas.
-Eraldi kontrollitakse päriselt vajalikke tabeli- ja realuku õigusi.
-Rolli liikmesust, omanikku ega teenuse seadistust ei muudeta. Muudatuse
-tegelik SQL-keha ning enne/pärast kataloogiräsid jäävad samaks.
-
-13 sihitud PostgreSQL17.6 kontrollrühma läbisid. Kohalik Supautils-hook
-puudub; 16 registreeritud seadistuse parserijuhtu on selgelt sünteetilised.
-Tegelik hosted-eeltingimus ja SQL-operatsioonid jõustavad õigused värskelt.
-Täpsed piirid: `profile-announcements-authority-correction-20261212.json`.
-
-Jätkamise juhend on
-`scripts/releases/profile_announcements_continue/README.txt`. Eraldi
-jätkamispakk seob mõlemad raportid ja säilitab algsed päevikud. See kasutab
-kontrollitud säilinud rakenduse tõendeid, kontrollib uue tööüleandmise
-kooskõla ning lubab ühe paigalduskatse ja sõltumatu read-only järelkontrolli.
-Alles kinnitatud tulemuse järel tehakse commit/push. Seejärel võetakse
-vastu uue raportiga sama commit'i Ready / Production.
-Arvutis ja telefonis kontrollitakse kahe fotoga avaldamist, mustandist
-jätkamist, muutmist/kustutamist ning aktiivsete profiilide eraldatust.
-
-Pärast teadete vastuvõttu tuleb **päris Uudised** aktiivse profiili enda
-ja tema valitud jälgitavate profiilide avalikust sisust. Täpne järjekord
-on `PRODUCT_WORK_QUEUE.md`.
-
-Varasem jälgimise paigaldaja, SQL ja kataloogidiagnostika on lõpetatud.
-Neid ei käivitata uuesti ega küsita sama katset või luba uuesti. Säilivad
-väljastatud paketid, päevikud ja ajaloolised kontrollid. Varasemad profiili,
-asukoha, fotode, mustandite ja avaldamisaja vastuvõtud jäävad kehtima oma
-senises tõendiulatuses.
+Varem eraldi kinnitamata teate mustandi taasavamist, profiilide eraldatust
+ning telefoni avaldamist saab kontrollida sama lühikese kasutuskäigu käigus.
+Uudiste koondvoog ei ole selle kujundusparanduse osa; see on järgmine töö,
+kus ühendatakse aktiivse profiili enda ja tema jälgitavate profiilide avalik sisu.

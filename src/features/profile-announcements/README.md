@@ -36,3 +36,12 @@ that later increment is the active profile's own published content plus content
 from followed profiles, deduplicated by content ID. No self-follow is created;
 other identities belonging to the account are not implicitly included. Drafts
 and private data stay outside the feed. This increment does not implement News.
+
+## Presentation refinement, 12 December 2026
+
+Public cards use the shared gallery's optional thumbnails layout, including
+a single photo. Each thumbnail opens the existing native dialog at that image;
+card/full-size images do not load in the collapsed announcement. Other offer
+galleries keep their default hero layout. Announcement violet colours and
+mutually exclusive primary/secondary button palettes come from the shared
+`announcementTheme` helper. Save/publication sessions are unchanged.

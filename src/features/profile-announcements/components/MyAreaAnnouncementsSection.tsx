@@ -8,8 +8,9 @@ import { useAnnouncementOwner } from "../model/useAnnouncementOwner";
 import { announcementMessages } from "../model/messages";
 import { announcementClient } from "../api/announcementClient";
 import { announcementCursorKey, nextAnnouncementCursors } from "../model/pagination";
+import { announcementButton, announcementNeutralButton, announcementSectionClass, announcementTheme } from "../../../shared/marketplace/announcementTheme";
 
-const button = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-bold hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-40";
+const button = announcementNeutralButton;
 export default function MyAreaAnnouncementsSection() {
   const {language, t} = useV2Translation(announcementMessages);
   const context = useAnnouncementOwner(), scope = context.owner ? context.owner.key + ":" + context.owner.generation : "none";
@@ -30,16 +31,16 @@ export default function MyAreaAnnouncementsSection() {
   const page = context.ready && result.key === key ? result.page : null;
   const error = !!context.error || (context.ready && result.key === key && result.error);
   const loading = !error && !context.anonymous && (!context.ready || result.key !== key || !result.page);
-  return <section id="my-area-announcements" aria-busy={loading} className="min-w-0 scroll-mt-28 rounded-[30px] border border-neutral-200 bg-white p-6 sm:p-8">
+  return <section id="my-area-announcements" aria-busy={loading} className={announcementSectionClass + " scroll-mt-28 p-6 sm:p-8"}>
     <header className="flex flex-wrap items-start justify-between gap-4">
-      <div><h2 className="text-2xl font-black">{t("manage")}</h2><p className="mt-2 text-sm leading-6 text-neutral-600">{t("intro")}</p></div>
-      <Link href="/v2/my-area/announcements/new" className={button}>{t("add")}</Link>
+      <div><h2 className={"text-2xl font-black " + announcementTheme.text}>{t("manage")}</h2><p className="mt-2 text-sm leading-6 text-neutral-600">{t("intro")}</p></div>
+      <Link href="/v2/my-area/announcements/new" className={announcementButton}>{t("add")}</Link>
     </header>
     {loading ? <p role="status" className="mt-5 text-sm text-neutral-600">{t("loading")}</p> : error ? <div role="alert" className="mt-5">
       <p className="text-sm text-neutral-600">{t("readError")}</p><button className={button + " mt-3"} type="button" onClick={() => context.error ? context.refresh() : setAttempt(value => value + 1)}>{t("retry")}</button>
     </div> : context.anonymous ? <p className="mt-5 text-sm text-neutral-600">{t("signInHint")}</p> : page?.items.length === 0 ?
-      <p className="mt-5 text-sm text-neutral-600">{t("empty")}</p> : <ul className="mt-5 divide-y divide-neutral-100">
-        {page?.items.map(post => <li key={post.id} className="flex min-w-0 flex-wrap items-center justify-between gap-4 py-4">
+      <p className="mt-5 text-sm text-neutral-600">{t("empty")}</p> : <ul className="mt-5 space-y-3">
+        {page?.items.map(post => <li key={post.id} className={"flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[22px] p-4 " + announcementTheme.card}>
           <div className="min-w-0 flex-1"><p className="line-clamp-2 whitespace-pre-line font-semibold [overflow-wrap:anywhere]">{post.text}</p>
             <p className="mt-2 text-xs text-neutral-500">{t(post.state)} · {new Intl.DateTimeFormat(localeForLanguage(language), {dateStyle: "medium", timeStyle: "short"}).format(new Date(post.firstPublishedAt ?? post.updatedAt))} · {t("photoCount", {count: post.photos.length})}</p>
           </div><Link href={"/v2/my-area/announcements/" + post.id} className={button}>{t("edit")}</Link>

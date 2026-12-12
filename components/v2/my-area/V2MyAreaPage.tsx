@@ -27,6 +27,7 @@ import { profileEditorMessages } from "../../../src/features/profile-editor/i18n
 import { accountStateMessages } from "../../../src/features/account-lifecycle/i18n/messages";
 import MyAreaAnnouncementsSection from "../../../src/features/profile-announcements/components/MyAreaAnnouncementsSection";
 import { announcementMessages } from "../../../src/features/profile-announcements/model/messages";
+import { announcementButton } from "../../../src/shared/marketplace/announcementTheme";
 
 const actionClass = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-bold shadow-sm transition hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 const navClass = "flex min-h-11 items-center rounded-2xl px-4 py-3 text-sm font-bold text-neutral-700 hover:bg-neutral-100 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
@@ -110,7 +111,7 @@ export default function V2MyAreaPage() {
                 <Link href="/v2/sell" className={`${offerButtonLayout} ${getOfferTheme("listing").button}`}>{t("add_listing")}</Link>
                 <Link href="/v2/services/new" className={`${offerButtonLayout} ${getOfferTheme("service").button}`}>{serviceText("addService")}</Link>
                 <Link href="/v2/my-area/jobs/new" className={`${offerButtonLayout} ${getOfferTheme("job").button}`}>{jobText("addJob")}</Link>
-                <Link href="/v2/my-area/announcements/new" className={actionClass}>{announcementText("add")}</Link>
+                <Link href="/v2/my-area/announcements/new" className={announcementButton}>{announcementText("add")}</Link>
                 <a href="#my-area-categories" className={actionClass}>{t("store_categories")}</a>
                 <a href="#my-area-provider-controls" className={actionClass}>{providerText("management")}</a>
                 <Link href={messagesHref} className={actionClass}>{t("open_messages")}</Link>

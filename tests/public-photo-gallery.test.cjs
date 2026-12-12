@@ -187,6 +187,7 @@ function mountedGallery(initialProps = { title: 'Horse test', photos }) {
   return {
     get tree() { return tree; },
     doc, opener,
+    createElement() { return new Element(); },
     act,
     get pendingTimers() { return [...timers.values()]; },
     advance(milliseconds) {
@@ -220,7 +221,7 @@ function button(gallery, name) {
   return found;
 }
 function click(gallery, name) {
-  gallery.act(() => button(gallery, name).props.onClick({ detail: 1, stopPropagation() {}, preventDefault() {} }));
+  gallery.act(() => button(gallery, name).props.onClick({ currentTarget: gallery.opener, detail: 1, stopPropagation() {}, preventDefault() {} }));
 }
 const mainPhoto = gallery => nodes(gallery.tree, 'img')[0].props.src;
 const event = patch => ({ pointerId: 5, pointerType: 'touch', isPrimary: true,
@@ -235,6 +236,65 @@ function arrowsHidden(gallery, large = false) {
   return arrows.every(node => node.props.className.split(' ').includes('opacity-0')
     && node.props.className.split(' ').includes('pointer-events-none'));
 }
+
+const compactPhotos = Object.freeze(photos.map((photo, index) => Object.freeze({
+  ...photo, src: `/public/card-${index}.webp`, thumbnailSrc: `/public/thumb-${index}.webp`, fullSrc: `/public/full-${index}.webp`,
+})));
+
+test('thumbnail layout renders only small images and opens the clicked photo in the modal', () => {
+  const gallery = mountedGallery({ title: 'Announcement', photos: compactPhotos, layout: 'thumbnails' });
+  assert.deepEqual(nodes(gallery.tree, 'img').map(node => node.props.src), compactPhotos.map(photo => photo.thumbnailSrc));
+  assert.equal(nodes(gallery.tree, 'dialog').length, 0);
+  assert.equal(gallery.pendingTimers.length, 0, 'No hidden inline image or navigation work is started');
+  assert.equal(nodes(gallery.tree, 'button').length, 3);
+  const thumbnail = button(gallery, 'Enlarge image 2 of 3');
+  assert.equal(thumbnail.props['aria-haspopup'], 'dialog');
+  assert.equal(thumbnail.props['aria-pressed'], undefined, 'Opening a viewer is not a toggle');
+  const element = gallery.createElement();
+  gallery.act(() => thumbnail.props.onClick({ currentTarget: element, detail: 1 }));
+  const viewer = nodes(gallery.tree, 'dialog')[0];
+  assert.equal(nodes(viewer, 'img')[0].props.src, compactPhotos[1].fullSrc);
+  assert.equal(gallery.doc.body.style.overflow, 'hidden');
+  assert.equal(nodes(gallery.tree, 'img').some(node => compactPhotos.some(photo => photo.src === node.props.src)), false);
+  gallery.act(() => viewer.props.onKeyDown({ key: 'ArrowRight', preventDefault() {}, stopPropagation() {} }));
+  assert.equal(nodes(nodes(gallery.tree, 'dialog')[0], 'img')[0].props.src, compactPhotos[2].fullSrc);
+  gallery.act(() => nodes(gallery.tree, 'dialog')[0].props.onCancel({ preventDefault() {} }));
+  assert.equal(nodes(gallery.tree, 'dialog').length, 0);
+  assert.equal(gallery.doc.activeElement, element, 'Focus returns to the thumbnail even when the pointer had not focused it');
+  assert.equal(gallery.doc.body.style.overflow, 'auto');
+  assert.deepEqual(nodes(gallery.tree, 'img').map(node => node.props.src), compactPhotos.map(photo => photo.thumbnailSrc));
+  gallery.unmount();
+});
+
+test('single-photo thumbnail opens by keyboard activation and closing never leaves a large inline image', () => {
+  const gallery = mountedGallery({ title: 'One announcement photo', photos: compactPhotos.slice(0, 1), layout: 'thumbnails' });
+  assert.equal(nodes(gallery.tree, 'img').length, 1);
+  assert.equal(nodes(gallery.tree, 'img')[0].props.src, compactPhotos[0].thumbnailSrc);
+  let intercepted = false;
+  gallery.act(() => gallery.tree.props.onKeyDown({ key: 'ArrowRight', preventDefault() { intercepted = true; }, stopPropagation() {} }));
+  assert.equal(intercepted, false, 'Closed thumbnail strip does not hijack scrolling keys');
+  gallery.act(() => button(gallery, 'Enlarge image 1 of 1').props.onClick({ currentTarget: gallery.opener, detail: 0 }));
+  assert.equal(nodes(nodes(gallery.tree, 'dialog')[0], 'img')[0].props.src, compactPhotos[0].fullSrc);
+  assert.equal(nodes(nodes(gallery.tree, 'dialog')[0], 'button').length, 1, 'A single image has no navigation arrows');
+  click(gallery, 'Close image');
+  assert.equal(nodes(gallery.tree, 'img').length, 1);
+  assert.equal(nodes(gallery.tree, 'img')[0].props.src, compactPhotos[0].thumbnailSrc);
+  gallery.update({ title: 'Empty', photos: [], layout: 'thumbnails' });
+  assert.equal(nodes(gallery.tree, 'img').length, 0);
+  assert.equal(nodes(gallery.tree, 'button').length, 0);
+  gallery.unmount();
+});
+
+test('thumbnail viewer preserves touch swipe navigation without an inline hero', () => {
+  const gallery = mountedGallery({ title: 'Announcement', photos: compactPhotos, layout: 'thumbnails' });
+  click(gallery, 'Enlarge image 2 of 3');
+  gallery.act(() => surface(gallery, true).props.onPointerDown(event()));
+  gallery.act(() => surface(gallery, true).props.onPointerUp(event({ clientX: 50, clientY: 110 })));
+  assert.equal(nodes(nodes(gallery.tree, 'dialog')[0], 'img')[0].props.src, compactPhotos[2].fullSrc);
+  click(gallery, 'Close image');
+  assert.deepEqual(nodes(gallery.tree, 'img').map(node => node.props.src), compactPhotos.map(photo => photo.thumbnailSrc));
+  gallery.unmount();
+});
 
 test('navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available', () => {
   const gallery = mountedGallery();

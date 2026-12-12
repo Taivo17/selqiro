@@ -1,7 +1,7 @@
 # Selqiro — kokkulepitud tööjärjekord
 
 Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 11.12 sisude otsuse ning
-12.12 profiili ning V2 jälgimise Production-vastuvõtuga.
+12.12 profiili, V2 jälgimise ning piltidega teadete Production-vastuvõtuga.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated on ette valmistatud eraldi tööharul; paigaldus ja kasutuskatse on järgmised**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96` on paigaldatud ja teate lisamine kasutaja kinnitatud. Praegu valmib pisipiltide, selgete salvestusnuppude ja lilla tunnusvärvi viimistlus**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -53,7 +53,7 @@ Vastuvõtud: `draft-photos-accepted-20261210.json`,
 `profile-simplification-accepted-20261212.json` ja
 `profile-following-accepted-20261212.json` samas kaustas.
 
-## Profiili sisu ning jälgimise varasemad etapid
+## Profiili sisu ning jälgimise varasemad etapid (ajalugu)
 
 `profile-introduction-accepted-20261210.json` võtab vastu täpse `9d893f0`
 paigalduse ja avaliku tutvustuse nähtavuse. Maci raportis läbisid 92 testi,
@@ -122,7 +122,7 @@ Kataloogi vastuvõtt üksi ei tähendanud kogu andmebaasi korrastatust ega V2
 jälgimise valmimist. Sellele järgnenud live-paigaldus on eraldi vastu võetud
 allpool; kogu andmebaasi korrastatust endiselt ei väideta.
 
-## V2 jälgimine on paigaldatud ja vastu võetud
+## V2 jälgimise vastuvõtt ja toonane järgmine töö (ajalugu)
 
 **12.12.2026: main `22a9e04`, Ready 41s / Production.** Lõpetatud Maci
 raport vastab väljastatud paketile ning GitHubi main-puule
@@ -154,7 +154,7 @@ teostuse alguses. Seejärel tuleb **päris Uudised** aktiivse profiili enda
 avalikust sisust ja tema valitud jälgitavate profiilide sisust. Jälgimise paigaldust, vana kataloogikäsku ega edukaid
 kasutuskatseid ei korrata. Tööharu/PR-i varasem kasutajaluba kehtib.
 
-## 12.12 jätk: oma sisu Uudistes ja päris teated
+## 12.12 varasem jätk: oma sisu Uudistes ja päris teated (ajalugu)
 
 Kasutaja palus jätkata ning täpsustas, et Uudistes peaks nägema ka enda
 lisatud kuulutusi ja teateid. Seega ühendab tulevane voog aktiivse profiili
@@ -178,7 +178,7 @@ eraldi ühe päringuga `selqiro-profiili-teadete-eelkontroll-20261212/loe_seis.p
 seejärel selle raportile vastav täpne jätk. Paigaldajat pimesi ei korrata.
 Tõend: `profile-announcements-preflight-stopped-20261212.json`.
 
-## 12.12 kell 13.26: diagnostika vastu võetud
+## 12.12 kell 13.26: diagnostika vastu võetud (ajalugu)
 
 Üks ainult lugemise kontroll kinnitas praeguse takistuse: vana eeltingimus
 nõuab Storage’i omanikurolli pärimist. Ülejäänud 15 kontrolli läbisid,
@@ -191,3 +191,16 @@ kohalikku katset sellest ei järeldata. Järgmine samm on eraldi seotud jätk
 `scripts/releases/profile_announcements_continue/README.txt` järgi.
 Jälgimise paigaldust ega õnnestunud rakenduse teste/buildi ei korrata.
 Teadete kasutuskinnitus ja oma + jälgitavate sisu Uudised jäävad järjekorda.
+
+## 12.12 kell 14.00 järel: teated paigaldatud; praegu kujunduse viimistlus
+
+`3c92d96` paigaldusraport, sõltumatu SQL-järelkontroll, GitHubi main ja
+Ready 56s / Production kattuvad. Kasutaja kinnitas teate lisamist ning
+palus nähtavamat salvestamist, suure pildi asemel pisipilte ja teadetele
+oma värvi. Vastuvõtt on `profile-announcements-accepted-20261212.json`.
+
+Praegune töö on **teadete kujundus** tööharul `work/teadete-vaade-20261212`.
+Üks kehtiv paigalduskäsk on `HOSTED_PORTAL.md`-s. Ülalolevaid vana
+paigalduse või diagnostika käske ei korrata. Selle järel **päris Uudised**:
+aktiivse profiili enda avaldatud avalik sisu koos jälgitavate profiilide
+sisuga, piiratud serveripõhiste lehekülgedena ja duplikaatideta.

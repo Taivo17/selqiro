@@ -1,0 +1,110 @@
+{
+  "format": "selqiro-announcement-presentation-verification-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "base_commit": "3c92d96da20f8f2a8963a6368a3402dcf8049e1a",
+  "base_tree": "1cb171a37371343b9bfee2c6eb19388b1da1ae6c",
+  "application": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/public-photo-gallery.test.cjs",
+      "tests/profile-announcements-v1/ui-public-card.test.cjs",
+      "tests/public-media-loading-v1/frontend.test.cjs"
+    ],
+    "tests": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "coverage": [
+      "thumbnail-only layout and no large image reads while closed",
+      "clicked-photo and single-photo dialog entry",
+      "keyboard Escape/focus restoration and touch navigation in synthetic DOM boundary",
+      "existing default gallery, deferred queue, errors/retry and source-change recovery"
+    ]
+  },
+  "lint": {
+    "exit_code": 0,
+    "scope": "Changed gallery/theme/card and announcement components plus My Area page"
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 22.157,
+    "build_id": "Ak26p5UhStS84Vabk5UUa",
+    "routes": 72,
+    "input_count": 975,
+    "input_drift": [],
+    "environment": "synthetic Supabase URL/key only; no live services used",
+    "typescript": "passed within Next.js build"
+  },
+  "http": {
+    "status": "not_completed",
+    "reason": "Local server connection refused in separate tool invocation"
+  },
+  "compiled_css": {
+    ".bg-violet-700": true,
+    ".text-white": true,
+    ".bg-violet-100": true,
+    ".border-violet-200": true,
+    ".h-20": true,
+    ".w-24": true
+  },
+  "browser": {
+    "status": "not_completed",
+    "local_chromium_binary": "absent",
+    "cloud_local_url": "ERR_CONNECTION_REFUSED",
+    "completed_gui_cases": 0,
+    "limit": "Synthetic component tests are not physical browser layout or mobile acceptance. Vercel preview and user production checks are separate."
+  },
+  "source_sha256": {
+    "components/v2/my-area/V2MyAreaPage.tsx": "347a20b5474184b22692466fba6e4a15d45665870ba388382f07fde5b7cfc636",
+    "src/features/profile-announcements/README.md": "750c788363af0169b59baefb45bdeaddeb3ebfaf52b69e1bfab538c4807dc710",
+    "src/features/profile-announcements/components/AnnouncementEditor.tsx": "f51cd23e46dd03fa0000045846683c0b88ac5ca43ef393320a780cbdbc5603b7",
+    "src/features/profile-announcements/components/MyAreaAnnouncementsSection.tsx": "01e09c139144be01540acb0a99269050553a0f42fceb9999d5a6bec21791b6e0",
+    "src/features/profile-announcements/components/PublicAnnouncementCard.tsx": "ee269b0f4a31ef3e9ed4ad432f03fb0b79c6ab3cd8461342b9346c72cd5bafd8",
+    "src/features/profile-announcements/components/PublicProfileAnnouncementsSection.tsx": "0c2ee06ab96c1c50b6c615fb469ec76bc3b6492551856fea3fa53ed51a94a113",
+    "src/shared/media/PublicPhotoGallery.tsx": "0f01ddfb7b94052a0e1c0d3b1f049573d3e146ee3475d5903c236d9e8e5b77cb",
+    "src/shared/media/PublicPhotoThumbnail.tsx": "7921808c5e775b026b915dfa0f1e81b783648546022022fa319873e9ecdef83d",
+    "tests/profile-announcements-v1/ui-public-card.test.cjs": "b3eff67545a5068c89151e6413173d98710485d0bb67863a8b07f6d0df069102",
+    "tests/public-photo-gallery.test.cjs": "9f5e6b8607d742558ab8d0e32bc96bc8f8953fa67db5418ccb7d6733de9d846e",
+    "src/shared/marketplace/announcementTheme.ts": "2024941931722cb78ac88cf4d0448298c9a8956f4ef4e90c02aed830b132bf34"
+  },
+  "artifacts": {
+    "app-paths-manifest.json": {
+      "sha256": "3ce39f4214fcd77b0d36898b5ab7e2236bf8b353ede47ab4430228733171cf68",
+      "bytes": 5150
+    },
+    "application-tests.log": {
+      "sha256": "f5b1bf015cdad5fcd4da9abb638562c38c83ae0893ffc0472043a0f7b78ad507",
+      "bytes": 10562
+    },
+    "app-inputs-before.json": {
+      "sha256": "5a8281fb9b07c5597872092d652839a2f18729e5b3c9a87452a4504323412184",
+      "bytes": 122202
+    },
+    "lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.log": {
+      "sha256": "d6f1f10711835a0a42fdf1ccc5a93445ff18d14155b92040decf8e89a25ef82e",
+      "bytes": 2830
+    }
+  },
+  "boundary": [
+    "This increment changes presentation only. No database or Storage operation was performed.",
+    "Prior 3c92d96 SQL installation was accepted from its original report and user deployment screenshot.",
+    "New candidate commit is created after these files are assembled; package pins exact commit/tree outside that tree.",
+    "Actual new Production state and user desktop/mobile usage require separate confirmation."
+  ],
+  "runner": {
+    "tests": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "proof": "tests/announcement-presentation-runner-proof.json",
+    "proof_sha256": "d9ff957a2e95dac41167905eab9179bcb167375d37d13e2ef3e62c602ed48db8",
+    "scope": "Isolated real Git origins, bounded subprocesses and synthetic Next build receipts; actual Mac remains separate."
+  }
+}
