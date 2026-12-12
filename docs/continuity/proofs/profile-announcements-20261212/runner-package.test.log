@@ -1,0 +1,13 @@
+test_builder_recovers_accepted_following_installation_with_11_deletions (__main__.PackageTests.test_builder_recovers_accepted_following_installation_with_11_deletions) ... ok
+test_exact_package_loads_deletion_without_reading_a_missing_payload (__main__.PackageTests.test_exact_package_loads_deletion_without_reading_a_missing_payload) ... ok
+test_extra_fixed_file_and_deleted_unowned_path_are_rejected (__main__.PackageTests.test_extra_fixed_file_and_deleted_unowned_path_are_rejected) ... ok
+test_native_image_config_is_allowed_without_opening_other_root_files (__main__.PackageTests.test_native_image_config_is_allowed_without_opening_other_root_files) ... ok
+test_no_argument_requires_explicit_publish_before_any_workflow (__main__.PackageTests.test_no_argument_requires_explicit_publish_before_any_workflow) ... ok
+test_reviewed_sql_and_native_fixture_receipts_match_the_mac_protocol (__main__.PackageTests.test_reviewed_sql_and_native_fixture_receipts_match_the_mac_protocol) ... ok
+test_source_payload_tamper_cannot_be_installed (__main__.PackageTests.test_source_payload_tamper_cannot_be_installed) ... ok
+test_sql_and_runtime_tamper_are_rejected_before_execution (__main__.PackageTests.test_sql_and_runtime_tamper_are_rejected_before_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.206s
+
+OK

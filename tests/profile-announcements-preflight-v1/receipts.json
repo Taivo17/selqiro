@@ -1,0 +1,998 @@
+{
+  "before": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": true,
+      "value": {
+        "absent": true,
+        "baseline": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+        "installed": "7c9526cc334eabfb3c8fe8a08bed88744d99f7a964069b6bd2b925a391221322",
+        "namespace_occupied": false
+      },
+      "marker": null,
+      "sqlstate": null
+    },
+    "catalog_state": "before",
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "storageAuthority": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": false,
+      "marker": "PROFILE_ANNOUNCEMENTS_EXECUTION_AUTHORITY_REQUIRED",
+      "sqlstate": "42501"
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": true,
+      "value": {
+        "absent": true,
+        "baseline": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+        "installed": "7c9526cc334eabfb3c8fe8a08bed88744d99f7a964069b6bd2b925a391221322",
+        "namespace_occupied": false
+      },
+      "marker": null,
+      "sqlstate": null
+    },
+    "catalog_state": "before",
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": false,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "catalogMismatch": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": true,
+      "value": {
+        "absent": true,
+        "baseline": "63a7ec692b189026eb0e3c40e045bdcaf54d1723896a654a6913611b826cbf5c",
+        "installed": "7c9526cc334eabfb3c8fe8a08bed88744d99f7a964069b6bd2b925a391221322",
+        "namespace_occupied": false
+      },
+      "marker": null,
+      "sqlstate": null
+    },
+    "catalog_state": "unknown",
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "sqlError": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "22012"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "readOnlyWrite": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "25006"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "readOnlyDdl": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "25006"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "rawError": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "P0001"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "markerMismatch": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "P0001"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  },
+  "canceled": {
+    "format": "selqiro-profile-announcements-preflight-diagnostic-v1",
+    "source": {
+      "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+      "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+      "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+      "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+    },
+    "expected": {
+      "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+      "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c"
+    },
+    "authority": {
+      "ok": true,
+      "marker": null,
+      "sqlstate": null
+    },
+    "read_only": true,
+    "run_nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observation": {
+      "ok": false,
+      "value": null,
+      "marker": null,
+      "sqlstate": "57014"
+    },
+    "catalog_state": null,
+    "authority_checks": [
+      {
+        "name": "current_user_is_postgres",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "server_version_is_170006",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "auth_users_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_update_any_column",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "account_states_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_schema_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_owner_role_usage",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_select",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_objects_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      },
+      {
+        "name": "storage_buckets_rls_inactive",
+        "value": true,
+        "sqlstate": null
+      }
+    ]
+  }
+}

@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     "/api/v2/publication/*": publicationImageFiles,
     "/api/v2/horse-publication/*": publicationImageFiles,
     "/api/v2/service-publication/*": publicationImageFiles,
+    "/api/v2/announcements/*": publicationImageFiles,
   },
 };
 

@@ -1,0 +1,241 @@
+{
+  "format": "selqiro-profile-following-accepted-20261212-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "status": "INSTALLED_AND_ACTIVE_PROFILE_FOLLOWING_ACCEPTED",
+  "commit": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+  "tree": "721043a84053fc0f846d70b8f876ae5e88da1b9c",
+  "parent": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+  "report": {
+    "file": "selqiro-v2-jalgimine-20261212-raport-20261212-094149Z-0a56522e8717.json",
+    "bytes": 1665753,
+    "sha256": "bb41a730d6c9a50fe28ede37313b85684a1c891846f4afe99028b7abe65ba3cd",
+    "stage": "complete",
+    "started_at_utc": "2026-12-12T09:39:36.221+00:00",
+    "finished_at_utc": "2026-12-12T09:41:49.936+00:00"
+  },
+  "package": {
+    "file": "selqiro-v2-jalgimine-20261212.zip",
+    "sha256": "dbc36b29d6b80f7a4e4f25d07c2013144868aa955bb082973601de6caaab8a2a",
+    "manifest_sha256": "e5d56b65fd931eddb29a1910caab3d79936c13d0d91980c9fade032cbd72efc0",
+    "archive_files": 146,
+    "payload_paths": 127,
+    "removed_paths": 11
+  },
+  "installation": {
+    "stage": "complete",
+    "source": {
+      "base": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+      "installed_commit": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+      "tree": "721043a84053fc0f846d70b8f876ae5e88da1b9c",
+      "complete_tree_sha256": "6ec7591c8315d3b46587359c5c73123a0d3c22118089f325f7ceaf0e2221ccfd",
+      "post_commit_tree_readbacks": 5,
+      "verified_push": true
+    },
+    "local_checks": {
+      "v2_profile_following": {
+        "status": "passed",
+        "output_sha256": "00dfd37e8bf902bd6ee9f9c6bf7f67f53e60efa0373fc4baea7004564953a725",
+        "proof": {
+          "reporter": "tap",
+          "unselected_pattern_skips": 0,
+          "tests": 106,
+          "suites": 0,
+          "pass": 106,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "handoff": {
+        "status": "passed",
+        "output_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+        "proof": {
+          "generated_handoff": "matches_current_state"
+        }
+      },
+      "build": {
+        "status": "passed",
+        "output_sha256": "907790f4b6dd24933b5441fe81f703b5d82f155b322be60fd147df8fabec582b",
+        "proof": {
+          "framework": "Next.js",
+          "version": "16.4.6",
+          "compiled_successfully": true
+        }
+      }
+    },
+    "build_routes": 68,
+    "build_artifacts": 73,
+    "commit_push_readback_matches": true,
+    "checks_before_commit_push": true,
+    "application_row_deletion": "not_performed",
+    "storage_operations": "not_performed",
+    "api_operations": "not_performed"
+  },
+  "database": {
+    "requests": 3,
+    "apply_count": 1,
+    "stages": [
+      "preflight",
+      "apply",
+      "verify"
+    ],
+    "independent_read_only_confirmation": true,
+    "baseline_sha256": "61d50450e9ec59e3c7529cd44481ec8aece6fdbd1ce64b47e906dd3f70e17b46",
+    "installed_sha256": "10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974",
+    "following_verified": true,
+    "legacy_closed": true,
+    "verified_at_utc": "2026-12-12T09:40:52.925+00:00",
+    "requests_nonce_and_sql_hashes_bound_to_package": true,
+    "receipt_contract": "selqiro-profile-following-release-v1",
+    "independent_confirmation": {
+      "response": {
+        "baseline_sha256": "61d50450e9ec59e3c7529cd44481ec8aece6fdbd1ce64b47e906dd3f70e17b46",
+        "following_verified": true,
+        "format": "selqiro-profile-following-release-v1",
+        "installed_sha256": "10082dcacaca022875413d44db9914e42dfd4763e1e8019874ca30c66e6ba974",
+        "legacy_closed": true,
+        "read_only": true,
+        "recognized": true,
+        "run_nonce": "2cd945e21d07a273797c99836aea1bfe",
+        "stage": "verify",
+        "state": "after"
+      },
+      "verified_at_utc": "2026-12-12T09:40:52.925+00:00",
+      "separate_read_only_request": true
+    },
+    "scope": "Uus aktiivse identiteedi privaatne jälgimisleping; neli vana jälgimis-RPC-d ning store_follows tabeli/veergude API õigused suletud. Pärandtabel, olemasolevad read ja vajalikud halduslugejad säilivad. See ei kinnita kogu platvormi V1-jäänuste puudumist."
+  },
+  "github_readback": {
+    "checked_on": "2026-12-12 Europe/Tallinn",
+    "source": "https://api.github.com/repos/Taivo17/selqiro/git/matching-refs/heads/main",
+    "commit_source": "https://api.github.com/repos/Taivo17/selqiro/git/commits/22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+    "main": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+    "tree": "721043a84053fc0f846d70b8f876ae5e88da1b9c",
+    "parents": [
+      "1dacd60d804ad59947a2abb4ccc723617a03bd96"
+    ],
+    "implementation_workbranch_commit": "5aa5bd9df702ffa1d4bcf3fa2885c58cf45bc93c",
+    "implementation_workbranch_and_main_tree_match": true,
+    "vercel_status_source": "https://api.github.com/repos/Taivo17/selqiro/commits/22a9e04f7ce51d81cfaa0fe457c567945ac03148/status",
+    "vercel": {
+      "state": "success",
+      "statuses": [
+        {
+          "state": "success",
+          "description": "Deployment has completed",
+          "context": "Vercel",
+          "target_url": "https://vercel.com/taivos-projects/selqiro/3KBB25smCfQqW38d3ap1jShHjhCz",
+          "created_at": "2026-12-12T09:42:28Z"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "filename": "Screenshot 2026-12-12 at 11.47.22.webp",
+      "sha256": "15ab1ed23208bfa5300bc0db5d8b39ed0769ced0051da761f175b64db46ae346",
+      "bytes": 66182,
+      "kind": "public_profile_desktop",
+      "observation": "Aktiivne profiil Taivo Garaaz; siht Jaani Pood; nupp Lõpeta jälgimine ja kinnitus Jälgid nüüd seda profiili."
+    },
+    {
+      "filename": "Screenshot 2026-12-12 at 11.47.33.webp",
+      "sha256": "399a1dcb1706e00ddadfcacac15d9396e0cdde976ca13aed9eec13d1340c781c",
+      "bytes": 65912,
+      "kind": "public_profile_desktop",
+      "observation": "Aktiivne profiil Taivo Garaaz; siht Jaani Pood; nupp Jälgi ja kinnitus Profiili jälgimine on lõpetatud."
+    },
+    {
+      "filename": "Screenshot 2026-12-12 at 11.50.30.webp",
+      "sha256": "aa1317941e7d238143a613f8acd614bad50055a55872b238f22b214b883d6dd5",
+      "bytes": 124562,
+      "kind": "vercel",
+      "observation": "Verceli ülemine rida Complete active-profile following and close legacy access; main 22a9e04; Ready 41s / Production. Tööharu 5aa5bd9 on eraldi Preview."
+    },
+    {
+      "filename": "Screenshot 2026-12-12 at 11.52.29.webp",
+      "sha256": "07a5b48d7ab69a7124ca319066011928304d93a1ef07a88cde223e994abc9608",
+      "bytes": 68040,
+      "kind": "public_profile_desktop",
+      "observation": "Aktiivne profiil Milline Vedu; siht Jaani Pood; nupp Jälgi."
+    },
+    {
+      "filename": "Screenshot 2026-12-12 at 11.52.42.webp",
+      "sha256": "2e0a9e6c6879fd96c6b4e9d14ce7fb22364b03e538dfc7406a4bf8447b51c072",
+      "bytes": 68808,
+      "kind": "public_profile_desktop",
+      "observation": "Aktiivne profiil Taivo Garaaz; siht Jaani Pood; nupp Lõpeta jälgimine."
+    }
+  ],
+  "user_report": {
+    "text": "Jälgimine toimib, profiili vahetamisel jääb jälgime eraldi, testisin milline vedu- taivo garaaz, taivo garaaz jälgib jaani poodi, milline vedu ei jälgi, telefonis saab jälgimida ja lõpetada",
+    "phone_evidence": "User reports successful follow and unfollow on phone; no separate phone screenshot supplied."
+  },
+  "accepted_scope": [
+    "Väljastatud paketi Maci paigaldus, sõltumatu SQL-järelkontroll ja main commit/push on lõpetatud ning täpsed seosed kontrollitud.",
+    "Taivo Garaazi töölauavaates on näha Jaani Poe jälgimise alustamise ja lõpetamise kinnitused.",
+    "Milline Vedu ja Taivo Garaazi kuvatõmmised koos kasutaja katsekirjeldusega kinnitavad jälgimisoleku eraldatust aktiivse profiili järgi ning Taivo Garaazi valiku säilimist profiilile tagasi lülitudes.",
+    "Telefonis Jälgi ja Lõpeta jälgimine õnnestusid kasutaja sõnaselge kinnituse järgi.",
+    "Kasutaja Verceli kuvatõmmisel on sama väljalaske main 22a9e04 Ready 41s / Production.",
+    "Jälgimise vana ligipääs ja kümme kasutuseta V1 rakendusfaili koos ühe vana testiga on selle kontrollitud väljalaske ulatuses korrastatud."
+  ],
+  "evidence_boundaries": [
+    "Maci raport ise märgib Vercel READY_NOT_CHECKED ja browser NOT_CHECKED. Sama commit’i Verceli success-status ning kasutaja Ready 41s / Production kuvatõmmis on eraldi tõendid.",
+    "Telefonis alustamine/lõpetamine on kasutaja sõnaselge kinnitus; eraldi telefoni kuvatõmmist ega uut automaatset brauserikatset ei ole.",
+    "Kasutaja kinnitas aktiivsete profiilide eraldatust ja tagasi vahetades säilinud valikut. Lehe värskendamise, välja-/sisselogimise, enda profiili, blokeeringu, võrgukatkestuse ega samaaegsuse pärisportaali katset sellest ei järeldata.",
+    "Varasem kohalik Chromiumi käivitus ei õnnestunud; selle 0 käivitatud juhtumi ajalooline tõend säilib muutmata. Kohalike PostgreSQL- ja kliendikatsete tulemused jäävad nende enda tõendiulatusse.",
+    "Piltidega teated, päris Uudised ja suure koormuse tõendamine ei kuulunud sellesse väljalaskesse.",
+    "Vastuvõtuks ei käivitatud uut SQL-päringut, paigaldajat ega rakenduse kirjutust. Privaatset toorraportit ega kuvatõmmiseid reposse ei kopeerita."
+  ],
+  "independent_report_audit": {
+    "checks_passed": 37,
+    "checks": {
+      "zip_integrity": true,
+      "zip_hash": true,
+      "manifest_binding": true,
+      "artifacts_sha256": true,
+      "fixed_sha256": true,
+      "runtime_sha256": true,
+      "source_payload": true,
+      "report_complete": true,
+      "base_commit": true,
+      "candidate_tree": true,
+      "new_commit": true,
+      "complete_payload_scope": true,
+      "installed_dependencies": true,
+      "local_check_contract": true,
+      "all_106_application_tests": true,
+      "local_check_v2_profile_following": true,
+      "local_check_handoff": true,
+      "local_check_build": true,
+      "build_artifacts": true,
+      "three_database_requests_one_apply": true,
+      "cli_pin": true,
+      "database_contract": true,
+      "sql_preflight": true,
+      "sql_apply": true,
+      "sql_verify": true,
+      "distinct_request_nonces": true,
+      "apply_intent_bound": true,
+      "independent_confirmation": true,
+      "publication_order": true,
+      "command_statuses": true,
+      "command_cleanup": true,
+      "runtime_observations": true,
+      "tree_before_hash_evidence": true,
+      "tree_after_hash_evidence": true,
+      "commit_parent_evidence": true,
+      "remote_main_evidence": true,
+      "bounded_scope": true
+    },
+    "audit_sha256": "1b2d29e8dbfea878c59c887fb5e6dd4a92681c1f2dcf1aa098c6d02017eec5a8"
+  },
+  "prior_verification": {
+    "path": "docs/continuity/proofs/profile-following-v2-20261212/verification.json",
+    "sha256": "82b4be52c3ceca112daa5cdf070d368fd2a00bbaabd6a4bc1d91c876f26a2611",
+    "boundary": "Muutmata ettevalmistuse 106 rakenduse, 43 native PostgreSQL17.6 ning 26 runneri/paketi katset ja build; kasutaja Maci jooks ja tegelik kasutuskinnitus on eraldi hilisem tõend."
+  },
+  "completed_action": "Jälgimine 22a9e04 on vastu võetud. Paigaldajat, SQL-i ja varasemat kataloogikäsku ei korrata. Ettevalmistuse dokumentide ootel-Maci kirjed on selle vastuvõtuga asendatud; algsed tõendid ja paketid säilivad.",
+  "next_product_stage": "Piltidega teadete koostamine ja avaldamine aktiivse profiili alt, profiilil uusim-ees piiratud leheküljed; seejärel päris Uudised ainult valitud jälgitavate profiilide sisust. Täpne järjekord PRODUCT_WORK_QUEUE.md failis."
+}

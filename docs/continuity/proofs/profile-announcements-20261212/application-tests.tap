@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: commands bind one canonical actor, stable request IDs, bounded text and unique ordered photos
+ok 1 - commands bind one canonical actor, stable request IDs, bounded text and unique ordered photos
+  ---
+  duration_ms: 14.76287
+  type: 'test'
+  ...
+# Subtest: public projection rejects private/draft fields and cursors bound to another last row
+ok 2 - public projection rejects private/draft fields and cursors bound to another last row
+  ---
+  duration_ms: 1.466802
+  type: 'test'
+  ...
+# Subtest: invalid input, failed authentication and mismatched binding cannot reach Storage
+ok 3 - invalid input, failed authentication and mismatched binding cannot reach Storage
+  ---
+  duration_ms: 2.367747
+  type: 'test'
+  ...
+# Subtest: one upload writes only a reserved private immutable path and verifies exact bytes before ready
+ok 4 - one upload writes only a reserved private immutable path and verifies exact bytes before ready
+  ---
+  duration_ms: 2.028688
+  type: 'test'
+  ...
+# Subtest: an ambiguous prepare acknowledgement never starts Storage or replays its write
+ok 5 - an ambiguous prepare acknowledgement never starts Storage or replays its write
+  ---
+  duration_ms: 0.818437
+  type: 'test'
+  ...
+# Subtest: missing/corrupt bytes and mismatched ready metadata never produce publication evidence
+ok 6 - missing/corrupt bytes and mismatched ready metadata never produce publication evidence
+  ---
+  duration_ms: 0.97526
+  type: 'test'
+  ...
+# Subtest: unknown ready acknowledgement is reconciled with an independent read and no second upload
+ok 7 - unknown ready acknowledgement is reconciled with an independent read and no second upload
+  ---
+  duration_ms: 0.632635
+  type: 'test'
+  ...
+# Subtest: late native completion after cancellation cannot reserve a write or touch Storage
+ok 8 - late native completion after cancellation cannot reserve a write or touch Storage
+  ---
+  duration_ms: 12.687186
+  type: 'test'
+  ...
+# Subtest: a save is one authenticated CAS; an unknown result is read without a duplicate save
+ok 9 - a save is one authenticated CAS; an unknown result is read without a duplicate save
+  ---
+  duration_ms: 2.492698
+  type: 'test'
+  ...
+# Subtest: post save rejects a different acknowledgement instead of claiming publication succeeded
+ok 10 - post save rejects a different acknowledgement instead of claiming publication succeeded
+  ---
+  duration_ms: 3.031328
+  type: 'test'
+  ...
+# Subtest: cached public bytes are copies, and every response rechecks current visibility before return
+ok 11 - cached public bytes are copies, and every response rechecks current visibility before return
+  ---
+  duration_ms: 3.867559
+  type: 'test'
+  ...
+# Subtest: private owner media checks captured actor and refuses cross-identity or foreign object bindings
+ok 12 - private owner media checks captured actor and refuses cross-identity or foreign object bindings
+  ---
+  duration_ms: 1.10276
+  type: 'test'
+  ...
+# Subtest: public optional viewer identity is Auth-verified and never trusted from an arbitrary request parameter
+ok 13 - public optional viewer identity is Auth-verified and never trusted from an arbitrary request parameter
+  ---
+  duration_ms: 6.492106
+  type: 'test'
+  ...
+# Subtest: announcement transport accepts a bounded full Unicode page without widening unrelated media budgets
+ok 14 - announcement transport accepts a bounded full Unicode page without widening unrelated media budgets
+  ---
+  duration_ms: 3.096755
+  type: 'test'
+  ...
+# Subtest: cleanup completion needs independent exact absence; an acknowledged delete alone is insufficient
+ok 15 - cleanup completion needs independent exact absence; an acknowledged delete alone is insufficient
+  ---
+  duration_ms: 0.874896
+  type: 'test'
+  ...
+# Subtest: cleanup rejects a forged path or overlarge claim batch before deleting any object
+ok 16 - cleanup rejects a forged path or overlarge claim batch before deleting any object
+  ---
+  duration_ms: 0.399766
+  type: 'test'
+  ...
+# Subtest: HTTP rejects malformed origin/body before IO, uses private response policy and hides exception details
+ok 17 - HTTP rejects malformed origin/body before IO, uses private response policy and hides exception details
+  ---
+  duration_ms: 6.94549
+  type: 'test'
+  ...
+# Subtest: stalled request-body and guard have a wall-clock bound and cannot dispatch after cancellation
+ok 18 - stalled request-body and guard have a wall-clock bound and cannot dispatch after cancellation
+  ---
+  duration_ms: 31.983466
+  type: 'test'
+  ...
+# Subtest: opening drafts and photo previews does not schedule database cleanup work
+ok 19 - opening drafts and photo previews does not schedule database cleanup work
+  ---
+  duration_ms: 1.435801
+  type: 'test'
+  ...
+# Subtest: public media rejects arbitrary transforms and credentials before loading bytes
+ok 20 - public media rejects arbitrary transforms and credentials before loading bytes
+  ---
+  duration_ms: 1.054403
+  type: 'test'
+  ...
+# Subtest: real isolated image processing orients, strips metadata, and binds source format/hash
+ok 21 - real isolated image processing orients, strips metadata, and binds source format/hash
+  ---
+  duration_ms: 316.779214
+  type: 'test'
+  ...
+# Subtest: actual conversation actor focus invalidation suspends picker permission without replacing the owner lease
+ok 22 - actual conversation actor focus invalidation suspends picker permission without replacing the owner lease
+  ---
+  duration_ms: 516.805521
+  type: 'test'
+  ...
+# Subtest: actual identity-changing event synchronously revokes old picker scope and the next identity receives a new lease
+ok 23 - actual identity-changing event synchronously revokes old picker scope and the next identity receives a new lease
+  ---
+  duration_ms: 165.501174
+  type: 'test'
+  ...
+# Subtest: sign-out revokes selection and a late previous session read cannot revive it
+ok 24 - sign-out revokes selection and a late previous session read cannot revive it
+  ---
+  duration_ms: 223.049917
+  type: 'test'
+  ...
+# Subtest: owner-photo failure displays explicit retry; retry succeeds and aborted or stale reads display neither errors nor blob URLs
+ok 25 - owner-photo failure displays explicit retry; retry succeeds and aborted or stale reads display neither errors nor blob URLs
+  ---
+  duration_ms: 172.572512
+  type: 'test'
+  ...
+# Subtest: one public announcement card renders real text and publication time with public card/thumbnail/full image variants
+ok 26 - one public announcement card renders real text and publication time with public card/thumbnail/full image variants
+  ---
+  duration_ms: 361.899483
+  type: 'test'
+  ...
+# Subtest: a text-only public announcement does not render an empty photo placeholder
+ok 27 - a text-only public announcement does not render an empty photo placeholder
+  ---
+  duration_ms: 318.809209
+  type: 'test'
+  ...
+# Subtest: expanded reader replaces bounded 10-item pages and uses the returned cursor exactly
+ok 28 - expanded reader replaces bounded 10-item pages and uses the returned cursor exactly
+  ---
+  duration_ms: 168.397008
+  type: 'test'
+  ...
+# Subtest: preview reader requests only three items and a new target render cannot expose the previous profile page
+ok 29 - preview reader requests only three items and a new target render cannot expose the previous profile page
+  ---
+  duration_ms: 45.048787
+  type: 'test'
+  ...
+# Subtest: visibility invalidation retires an in-flight public response and resets its page cursor
+ok 30 - visibility invalidation retires an in-flight public response and resets its page cursor
+  ---
+  duration_ms: 61.039663
+  type: 'test'
+  ...
+# Subtest: one stable ID is checkpointed as draft before photos, then all ready photos are published together
+ok 31 - one stable ID is checkpointed as draft before photos, then all ready photos are published together
+  ---
+  duration_ms: 9.076851
+  type: 'test'
+  ...
+# Subtest: native picker selection waits through same-owner focus revalidation and is revoked by a real switch
+ok 32 - native picker selection waits through same-owner focus revalidation and is revoked by a real switch
+  ---
+  duration_ms: 0.530214
+  type: 'test'
+  ...
+# Subtest: a same-owner focus refresh queued behind an old load resumes the new actor read instead of staying loading
+ok 33 - a same-owner focus refresh queued behind an old load resumes the new actor read instead of staying loading
+  ---
+  duration_ms: 13.42685
+  type: 'test'
+  ...
+# Subtest: unknown draft save allows only reconciliation and preserves local photos without replaying the write
+ok 34 - unknown draft save allows only reconciliation and preserves local photos without replaying the write
+  ---
+  duration_ms: 1.260143
+  type: 'test'
+  ...
+# Subtest: unknown photo upload is verified once and never uploaded again under that asset ID
+ok 35 - unknown photo upload is verified once and never uploaded again under that asset ID
+  ---
+  duration_ms: 0.875006
+  type: 'test'
+  ...
+# Subtest: an uncertain photo can be explicitly abandoned; a late private upload is not attached
+ok 36 - an uncertain photo can be explicitly abandoned; a late private upload is not attached
+  ---
+  duration_ms: 0.820296
+  type: 'test'
+  ...
+# Subtest: double click and a hard identity change cannot continue a late draft-save acknowledgement
+ok 37 - double click and a hard identity change cannot continue a late draft-save acknowledgement
+  ---
+  duration_ms: 0.583847
+  type: 'test'
+  ...
+# Subtest: late prepared bytes from a revoked owner never dispatch an upload
+ok 38 - late prepared bytes from a revoked owner never dispatch an upload
+  ---
+  duration_ms: 1.636778
+  type: 'test'
+  ...
+# Subtest: editing a public announcement preserves its first publication time and deletion detaches photos
+ok 39 - editing a public announcement preserves its first publication time and deletion detaches photos
+  ---
+  duration_ms: 0.554191
+  type: 'test'
+  ...
+# Subtest: same text and state with a different revision do not acknowledge an uncertain write
+ok 40 - same text and state with a different revision do not acknowledge an uncertain write
+  ---
+  duration_ms: 0.582947
+  type: 'test'
+  ...
+# Subtest: a concurrent saved version locks new writes until the owner explicitly chooses saved or local edits
+ok 41 - a concurrent saved version locks new writes until the owner explicitly chooses saved or local edits
+  ---
+  duration_ms: 0.606451
+  type: 'test'
+  ...
+# Subtest: a failed reconciliation keeps writes locked, while a reserved photo can be checked without reupload
+ok 42 - a failed reconciliation keeps writes locked, while a reserved photo can be checked without reupload
+  ---
+  duration_ms: 0.559406
+  type: 'test'
+  ...
+# Subtest: owner requests carry the captured bearer and bind returned data to the exact active profile
+ok 43 - owner requests carry the captured bearer and bind returned data to the exact active profile
+  ---
+  duration_ms: 21.758495
+  type: 'test'
+  ...
+# Subtest: an uncertain save or malformed receipt is never automatically retried
+ok 44 - an uncertain save or malformed receipt is never automatically retried
+  ---
+  duration_ms: 9.275844
+  type: 'test'
+  ...
+# Subtest: safe error codes are allowed but remote text is never surfaced
+ok 45 - safe error codes are allowed but remote text is never surfaced
+  ---
+  duration_ms: 0.742482
+  type: 'test'
+  ...
+# Subtest: public 10-item multilingual page fits the scoped 128 KiB budget and has no owner fields
+ok 46 - public 10-item multilingual page fits the scoped 128 KiB budget and has no owner fields
+  ---
+  duration_ms: 3.71014
+  type: 'test'
+  ...
+# Subtest: cursor changes replace pages, permit back-navigation branches and reject loops
+ok 47 - cursor changes replace pages, permit back-navigation branches and reject loops
+  ---
+  duration_ms: 0.621701
+  type: 'test'
+  ...
+# Subtest: owner photo bytes use an authenticated bounded request and are not given a public URL
+ok 48 - owner photo bytes use an authenticated bounded request and are not given a public URL
+  ---
+  duration_ms: 7.545865
+  type: 'test'
+  ...
+# Subtest: closed read schema binds account, active identity and target; unavailable is redacted
+ok 49 - closed read schema binds account, active identity and target; unavailable is redacted
+  ---
+  duration_ms: 6.52621
+  type: 'test'
+  ...
+# Subtest: successful write receipt requires the attempt revision and desired boolean, including unchanged and replayed
+ok 50 - successful write receipt requires the attempt revision and desired boolean, including unchanged and replayed
+  ---
+  duration_ms: 0.609383
+  type: 'test'
+  ...
+# Subtest: transport uses captured bearer, expected account and identity and desired-state CAS, without mutable global auth
+ok 51 - transport uses captured bearer, expected account and identity and desired-state CAS, without mutable global auth
+  ---
+  duration_ms: 10.46053
+  type: 'test'
+  ...
+# Subtest: configuration, invalid actor/target/desired revision and own active profile fail before network
+ok 52 - configuration, invalid actor/target/desired revision and own active profile fail before network
+  ---
+  duration_ms: 0.844995
+  type: 'test'
+  ...
+# Subtest: missing release is unavailable while safe authority errors are classified without remote error text
+ok 53 - missing release is unavailable while safe authority errors are classified without remote error text
+  ---
+  duration_ms: 7.594917
+  type: 'test'
+  ...
+# Subtest: network loss, timeout, malformed/oversize acknowledgement and server timeout remain unknown, with no retry
+ok 54 - network loss, timeout, malformed/oversize acknowledgement and server timeout remain unknown, with no retry
+  ---
+  duration_ms: 13.714986
+  type: 'test'
+  ...
+# Subtest: actor abort interrupts a bounded write wait and cannot prove rollback or cause a retry
+ok 55 - actor abort interrupts a bounded write wait and cannot prove rollback or cause a retry
+  ---
+  duration_ms: 0.460106
+  type: 'test'
+  ...
+# Subtest: control hides anonymous/unavailable/initial state and renders calm explicit labels with recovery instead of a toggle
+ok 56 - control hides anonymous/unavailable/initial state and renders calm explicit labels with recovery instead of a toggle
+  ---
+  duration_ms: 74.789056
+  type: 'test'
+  ...
+# Subtest: public detail preserves private and business seller presentation through one bounded RPC
+ok 57 - public detail preserves private and business seller presentation through one bounded RPC
+  ---
+  duration_ms: 623.413232
+  type: 'test'
+  ...
+# Subtest: absent public seller presentation never falls back to private profile tables
+ok 58 - absent public seller presentation never falls back to private profile tables
+  ---
+  duration_ms: 71.151184
+  type: 'test'
+  ...
+# Subtest: unavailable public item returns null without owner or profile fallback
+ok 59 - unavailable public item returns null without owner or profile fallback
+  ---
+  duration_ms: 51.046563
+  type: 'test'
+  ...
+# Subtest: public detail transport denial exposes a safe error without private profile retry
+ok 60 - public detail transport denial exposes a safe error without private profile retry
+  ---
+  duration_ms: 46.689839
+  type: 'test'
+  ...
+# Subtest: public detail keeps exact money while exposing no private owner identity or coordinates
+ok 61 - public detail keeps exact money while exposing no private owner identity or coordinates
+  ---
+  duration_ms: 64.945803
+  type: 'test'
+  ...
+# Subtest: private fields in a public response are rejected before reaching presentation
+ok 62 - private fields in a public response are rejected before reaching presentation
+  ---
+  duration_ms: 304.480067
+  type: 'test'
+  ...
+# Subtest: another listing or extra envelope fields cannot select a fallback reader
+ok 63 - another listing or extra envelope fields cannot select a fallback reader
+  ---
+  duration_ms: 149.818694
+  type: 'test'
+  ...
+# Subtest: an obsolete public-detail response does not revive V1 table or profile reads
+ok 64 - an obsolete public-detail response does not revive V1 table or profile reads
+  ---
+  duration_ms: 36.773866
+  type: 'test'
+  ...
+# Subtest: missing V2 readiness cannot select the retired private-table reader
+ok 65 - missing V2 readiness cannot select the retired private-table reader
+  ---
+  duration_ms: 35.558565
+  type: 'test'
+  ...
+# Subtest: retired My Area does not load a private-profile callback or a legacy writer
+ok 66 - retired My Area does not load a private-profile callback or a legacy writer
+  ---
+  duration_ms: 24.240218
+  type: 'test'
+  ...
+# Subtest: navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+ok 67 - navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+  ---
+  duration_ms: 249.997247
+  type: 'test'
+  ...
+# Subtest: pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+ok 68 - pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+  ---
+  duration_ms: 100.074191
+  type: 'test'
+  ...
+# Subtest: photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+ok 69 - photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+  ---
+  duration_ms: 65.603289
+  type: 'test'
+  ...
+# Subtest: keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+ok 70 - keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+  ---
+  duration_ms: 68.653925
+  type: 'test'
+  ...
+# Subtest: enlarged-view navigation has a fresh idle period on opening, movement and reopening
+ok 71 - enlarged-view navigation has a fresh idle period on opening, movement and reopening
+  ---
+  duration_ms: 66.823626
+  type: 'test'
+  ...
+# Subtest: touch gestures reveal the arrows after inactivity and preserve swipe navigation
+ok 72 - touch gestures reveal the arrows after inactivity and preserve swipe navigation
+  ---
+  duration_ms: 72.734516
+  type: 'test'
+  ...
+# Subtest: the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+ok 73 - the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+  ---
+  duration_ms: 205.313811
+  type: 'test'
+  ...
+# Subtest: cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+ok 74 - cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+  ---
+  duration_ms: 123.059437
+  type: 'test'
+  ...
+# Subtest: shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+ok 75 - shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+  ---
+  duration_ms: 46.56081
+  type: 'test'
+  ...
+# Subtest: enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+ok 76 - enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+  ---
+  duration_ms: 53.552497
+  type: 'test'
+  ...
+# Subtest: viewer navigation and language changes keep selection and the exact authorized URL
+ok 77 - viewer navigation and language changes keep selection and the exact authorized URL
+  ---
+  duration_ms: 50.294647
+  type: 'test'
+  ...
+# Subtest: a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+ok 78 - a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+  ---
+  duration_ms: 61.499459
+  type: 'test'
+  ...
+# Subtest: empty/single galleries and a replaced selection never create invalid image requests
+ok 79 - empty/single galleries and a replaced selection never create invalid image requests
+  ---
+  duration_ms: 143.871114
+  type: 'test'
+  ...
+# Subtest: ordinary listings retain medium/thumb/full choices, image order and cover fallback
+ok 80 - ordinary listings retain medium/thumb/full choices, image order and cover fallback
+  ---
+  duration_ms: 4.417696
+  type: 'test'
+  ...
+# Subtest: en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 81 - en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 63.293907
+  type: 'test'
+  ...
+# Subtest: et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 82 - et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 39.981014
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3172.878835

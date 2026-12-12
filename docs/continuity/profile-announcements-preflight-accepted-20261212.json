@@ -1,0 +1,66 @@
+{
+  "format": "selqiro-profile-announcements-preflight-accepted-v1",
+  "recorded_on": "2026-12-12 Europe/Tallinn",
+  "input_report": {
+    "filename": "selqiro-profiili-teadete-eelkontroll-20261212-raport-20261212-112652Z-a0094d1c805e.json",
+    "bytes": 9431,
+    "sha256": "58de97ac2481f94b67080f4bd3569ec4838f22b6d94dc5bdd23042d6d62c0d6d"
+  },
+  "package_manifest_sha256": "1b9cf52fae7c4ff8327d0b2e3c59ba2934066c6f4486db1b4dbe9157ccf5f018",
+  "original_failed_report_sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570",
+  "request_count": 1,
+  "read_only": true,
+  "command_exit": 0,
+  "cleanup_status": "confirmed",
+  "authority": {
+    "marker": "PROFILE_ANNOUNCEMENTS_EXECUTION_AUTHORITY_REQUIRED",
+    "ok": false,
+    "sqlstate": "42501"
+  },
+  "checks_false": [
+    "storage_owner_role_usage"
+  ],
+  "checks_true": 15,
+  "checks_unconfirmed": [],
+  "catalog_state": "before",
+  "observed_catalog": {
+    "absent": true,
+    "baseline": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed": "7c9526cc334eabfb3c8fe8a08bed88744d99f7a964069b6bd2b925a391221322",
+    "namespace_occupied": false
+  },
+  "source_pins": {
+    "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+    "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+    "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2",
+    "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4"
+  },
+  "preserved_local": {
+    "source_count": 3833,
+    "source_sha256": "fd6d588469d3924edf28bf060e70c176ae35f8ee02a2a626fd5a28750a59c4cc",
+    "payload_count": 116,
+    "backup_count": 8,
+    "absent_count": 0,
+    "base": "22a9e04f7ce51d81cfaa0fe457c567945ac03148",
+    "branch": "main",
+    "index_sha256": "db327ff1951c54a4a61c8a871cbc20fc8ea2fb69b012bd15c786eec63f1f8363",
+    "failed_report_sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570",
+    "original_manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+    "saved_tests": "passed",
+    "saved_build": "passed",
+    "build_artifact_count": 77,
+    "dependencies_sha256": "8cda1dd7b211918d2240fe334c0f567d08da896eb455fb76fa1188d6fe852bbb",
+    "build_artifacts_sha256": "f10d8b657f9ff6ad1c4b98cdcecdc933be006098d00b90a9aa4d86e4c0ca5063",
+    "database_apply_count": 0,
+    "original_journal": "unchanged"
+  },
+  "original_evidence_unchanged": true,
+  "installation_performed": false,
+  "continuation_authorized_by_diagnostic_result": false,
+  "interpretation": "The exact original authority block fails on the sole inherited Storage-owner-role predicate. Existing supported policy delegation must be checked before changing the prerequisite. No database or application installation is claimed.",
+  "github_source_upload_authorization": {
+    "explicit_user_reply": "Luban.",
+    "scope": "Prepared diagnostic source, tests and handoff documents to public Taivo17/selqiro work/profiili-teated-20261212 and existing draft PR #11",
+    "previous_automatic_review_rejection": "resolved by this explicit user authorization"
+  }
+}

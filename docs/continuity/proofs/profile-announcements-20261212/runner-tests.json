@@ -1,0 +1,33 @@
+{
+  "format": "selqiro-profile-announcements-runner-tests-v1",
+  "mac_execution": false,
+  "tests": 28,
+  "passed": true,
+  "python39_parsed_files": 23,
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "tests/profile-announcements-v1/runner.test.py"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "tests": 20,
+      "log": "runner.test.log",
+      "log_sha256": "5fbe320955ed94eefb9f34589da29207027164f5b979c50b8331bf1a38793a75",
+      "seconds": 0.229
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/profile-announcements-v1/runner-package.test.py"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "tests": 8,
+      "log": "runner-package.test.log",
+      "log_sha256": "03ac6bb5ea9e60d1df04ceba07e707c1472d42f0a43a26682472cb87624aacfd",
+      "seconds": 0.279
+    }
+  ]
+}

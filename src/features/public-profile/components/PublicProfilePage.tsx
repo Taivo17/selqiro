@@ -21,11 +21,13 @@ import ProfileFollowButton from "../../profile-following/components/ProfileFollo
 import PublicProfileJobsSection from "../../jobs/components/PublicProfileJobsSection";
 import { profileEditorMessages } from "../../profile-editor/i18n/messages";
 import PublicProfileLocationCard from "./PublicProfileLocationCard";
+import PublicProfileAnnouncementsSection from "../../profile-announcements/components/PublicProfileAnnouncementsSection";
 
 type ExpandedPublicProfileSection =
   | "services"
   | "listings"
   | "jobs"
+  | "announcements"
   | null;
 
 type ExpandedPublicProfileState = {
@@ -179,6 +181,9 @@ function PublicProfileContent({slug}: {slug: string}) {
             <h2 id="profile-introduction-title" className="text-2xl font-black">{profileText("bio")}</h2>
             <p className="mt-4 whitespace-pre-line text-base leading-7 text-neutral-700 [overflow-wrap:anywhere]">{introduction}</p>
           </section> : null}
+          {profile.identityId ? <PublicProfileAnnouncementsSection key={"announcements-" + profile.identityId + "-" + profile.slug}
+            profile={{...profile, identityId: profile.identityId}} expanded={expandedSection === "announcements"}
+            onExpandedChange={expanded => setExpandedProfileState(previous => !expanded && (previous.slug !== slug || previous.section !== "announcements") ? previous : {slug, section: expanded ? "announcements" : null})} /> : null}
           <PublicProfileServicesSection
             key={`services-${profile.slug}`}
             profile={profile}

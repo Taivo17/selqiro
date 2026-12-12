@@ -1,0 +1,97 @@
+{
+  "format": "selqiro-profile-announcements-authority-tests-v1",
+  "postgres": "17.6",
+  "fixture_only": true,
+  "live_requests": 0,
+  "postgres_superuser": false,
+  "supautils_native_hook_tested": false,
+  "registered_metadata_cases_synthetic": true,
+  "limitation": "No local Supautils binary is installed; parser tests substitute fixed pg_settings metadata in a test copy only. Hosted registration, lock privileges and final CREATE POLICY remain freshly enforced by the actual release.",
+  "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+  "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c",
+  "changes_sha256": "4b00eccfae687e26184dfc07605b4faa778b559353b9577f84c8df35fa86ec9f",
+  "execution_prerequisite_sha256": "339c689439b14da724348bc6d21e3d885e2c30dfb19f3935cdea0e25bda0c3a5",
+  "passed": true,
+  "check_count": 13,
+  "checks": [
+    "all three guarded stages share the exact prerequisite; mutation and before/after catalog pins are unchanged",
+    "real inherited relation-owner authority recognizes the exact accepted baseline under non-superuser postgres",
+    "ordinary lock/read privileges alone do not claim policy ownership or delegation",
+    "a spoofed unregistered custom GUC cannot establish provider authority and causes no release write",
+    "synthetic registered-metadata parser accepts exact provider grants and rejects 14 malformed, unrelated or spoofed variants",
+    "stock PostgreSQL still enforces CREATE POLICY ownership and rolls back the entire synthetic-delegation attempt",
+    "SHARE ROW EXCLUSIVE prerequisite matches real PG17 denial with SELECT/INSERT and acceptance with MAINTAIN",
+    "bucket FOR SHARE prerequisite matches real denial without UPDATE and acceptance with a single UPDATE column",
+    "corrected authority still refuses changed private-bucket metadata before the first release write",
+    "unchanged installed-catalog guard still rolls back the schema and Storage fence on unexpected final ACLs",
+    "real native owner install commits the identical approved mutation body and independent verification matches the original installed hash",
+    "an already committed guarded installation still cannot be blindly replayed",
+    "registered-metadata parser also preserves after-state readback; absent actual provider registration remains fail-closed"
+  ],
+  "registered_metadata_cases": [
+    {
+      "name": "exact current role and qualified table",
+      "accepted": true
+    },
+    {
+      "name": "quoted qualified table name",
+      "accepted": true
+    },
+    {
+      "name": "different role",
+      "accepted": false
+    },
+    {
+      "name": "case-distinct role",
+      "accepted": false
+    },
+    {
+      "name": "different table",
+      "accepted": false
+    },
+    {
+      "name": "unqualified absent table",
+      "accepted": false
+    },
+    {
+      "name": "numeric relation OID is not a table name",
+      "accepted": false
+    },
+    {
+      "name": "malformed table identifier",
+      "accepted": false
+    },
+    {
+      "name": "malformed JSON",
+      "accepted": false
+    },
+    {
+      "name": "non-object top level",
+      "accepted": false
+    },
+    {
+      "name": "non-array role grant",
+      "accepted": false
+    },
+    {
+      "name": "non-string array entry",
+      "accepted": false
+    },
+    {
+      "name": "invalid unrelated role entry",
+      "accepted": false
+    },
+    {
+      "name": "wrong registered context",
+      "accepted": false
+    },
+    {
+      "name": "wrong registered type",
+      "accepted": false
+    },
+    {
+      "name": "different registered setting",
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "format": "selqiro-profile-announcements-continuation-focused-proof-v1",
+  "passed": true,
+  "checks": 24,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/profile-announcements-continue-v1/runner.test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 18,
+      "result": "OK",
+      "duration_seconds": 0.187
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "tests/profile-announcements-continue-v1/binding.test.py",
+        "--evidence-root",
+        "<local evidence root>",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 6,
+      "result": "OK",
+      "duration_seconds": 2.722
+    }
+  ],
+  "files_sha256": {
+    "scripts/releases/profile_announcements_continue/bootstrap.py": "2575c16c655dc21ea50786df640809d9c910752604aa963ecd906aae07434b7b",
+    "scripts/releases/profile_announcements_continue/database.py": "4e27d22a232d671ae120890d2cbea4cba2c4df526078a5f15bf237486d1501b6",
+    "scripts/releases/profile_announcements_continue/journal.py": "b2d91ad58bba1b4025920649e53fc822d3d9a0979c6402333421284a2613014d",
+    "scripts/releases/profile_announcements_continue/package.py": "6566cee56cbc252b0a23f243608719bbada463f37d64cca43a8d64bcc832cc03",
+    "scripts/releases/profile_announcements_continue/prior.py": "8fcc8457b44dff5ede1fb9c077286de31d19f22ff05dcfd6ffb1b89f7f03f1d0",
+    "scripts/releases/profile_announcements_continue/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "scripts/releases/profile_announcements_continue/source.py": "03b5279e6821701e833605cb99320ea0efb328783bdfca104e2a6003c657274a",
+    "scripts/releases/profile_announcements_continue/support.py": "ed46fcedd5fc7fedd90ca742d4e0fb591ce42267e32945f825cabd5728d6bf62",
+    "scripts/releases/profile_announcements_continue/workflow.py": "f15522af0eba522442407b360a0eb615b5151c48e90342391ac1a7279b929acb",
+    "tests/profile-announcements-continue-v1/binding.test.py": "5f2b16190c7bd1b381c09130f1879077582fb8b508645743343a8eef6c75ed58",
+    "tests/profile-announcements-continue-v1/runner.test.py": "ad0f92cb2ee7978215cffd5100d5111e7c8e816a04fc0dac2c4ebf9f6a6d95df"
+  },
+  "fixtures": {
+    "original_zip_sha256": "792b7a18180609ff686ef5389365d595e1c00b36fc6d7666add625502c847202",
+    "original_report_sha256": "492f38c0575b0d0307df7b6eb9f9e3ebd1283cd93de1a4a01332928e980c7570",
+    "diagnostic_zip_sha256": "b741583b12e390198c4c7f939f1d6fdb84bab98d9ee7faa652e9a11115daf7bc",
+    "diagnostic_report_sha256": "58de97ac2481f94b67080f4bd3569ec4838f22b6d94dc5bdd23042d6d62c0d6d"
+  },
+  "scope": "Focused local recovery and immutable-history tests; synthetic database transport only. Six history tests load the actual delivered immutable loaders and reports in isolated temporary homes.",
+  "app_tests_rerun": false,
+  "next_build_rerun": false,
+  "live_sql": "not_performed",
+  "mac_execution": "not_performed",
+  "final_package_validation": "pending final source freeze and sealed artifact audit"
+}

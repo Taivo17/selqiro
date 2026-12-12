@@ -1,0 +1,28 @@
+{
+  "format": "selqiro-profile-announcements-preflight-diagnostic-tests-v1",
+  "postgres": "17.6",
+  "fixture_only": true,
+  "live_requests": 0,
+  "postgres_superuser": false,
+  "released_files_changed": false,
+  "synthetic_fault_injections": true,
+  "passed": true,
+  "check_count": 8,
+  "checks": [
+    "diagnostic binds exact released preflight, authority, observation and manifest source pins",
+    "exact released authority and observation return one bounded before receipt in READ ONLY without persistent changes",
+    "missing inherited Storage owner privilege is identified independently from readable matching catalog metadata",
+    "catalog mismatch exports observed hashes and unknown state instead of claiming the expected baseline",
+    "runtime SQL failure is caught as a bounded SQLSTATE with no raw message or context",
+    "READ ONLY rejects injected DML and DDL; rollback preserves rows, schema, tables, routines, policies and local settings",
+    "raw exception text and a release marker paired with the wrong SQLSTATE are never exported",
+    "statement cancellation is caught explicitly as SQLSTATE 57014 and still rolls back cleanly"
+  ],
+  "sql_sha256": "dad8c8c088afc16f79b2660aa76d05eb23cf56edc168fda580d418440deba3bc",
+  "source": {
+    "manifest_sha256": "cf1874b8e569928a5f4d0273aee343fd736845c89a93b8f2abdd52d38a9f3b5e",
+    "preflight_sha256": "ee134f7bd0bb2c5822ff3acd5212e55fa1c83ba389a2bdb9abb4d72d31f270c4",
+    "authority_sha256": "d61dda91393f44d430867245ae3e92ddfc448d8e88d08815ac6fdbb2b5680714",
+    "observation_sha256": "f4fe276569260604fd9e62f6f29d64385c30d018079e02ebfb808455308afec2"
+  }
+}

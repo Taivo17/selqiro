@@ -1,0 +1,12 @@
+{
+  "status": "UNAVAILABLE",
+  "launch_attempted": false,
+  "executed_cases": 0,
+  "paths": {
+    "/usr/bin/chromium": true,
+    "/usr/lib/chromium/chromium": false,
+    "/usr/bin/google-chrome": false,
+    "/opt/google/chrome/chrome": false
+  },
+  "reason": "The installed Chromium wrapper has no browser executable. No actual GUI or native mobile picker case was executed in this environment."
+}

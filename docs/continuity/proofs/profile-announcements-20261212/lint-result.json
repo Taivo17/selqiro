@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "src/entities/profile-announcement",
+    "src/features/profile-announcements",
+    "src/server/profile-announcements",
+    "app/api/v2/announcements",
+    "app/v2/my-area/announcements",
+    "components/v2/my-area/V2MyAreaPage.tsx",
+    "src/features/public-profile/components/PublicProfilePage.tsx",
+    "next.config.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 3.822,
+  "output": ""
+}

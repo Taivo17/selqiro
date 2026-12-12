@@ -1,0 +1,38 @@
+{
+  "preflight": {
+    "stage": "preflight",
+    "state": "before",
+    "format": "selqiro-profile-announcements-release-v1",
+    "read_only": true,
+    "run_nonce": "cccccccccccccccccccccccccccccccc",
+    "recognized": true,
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": null,
+    "media_policy_verified": false,
+    "announcements_verified": false
+  },
+  "apply": {
+    "stage": "apply",
+    "state": "after",
+    "format": "selqiro-profile-announcements-release-v1",
+    "read_only": false,
+    "run_nonce": "cccccccccccccccccccccccccccccccc",
+    "recognized": true,
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c",
+    "media_policy_verified": true,
+    "announcements_verified": true
+  },
+  "verify": {
+    "stage": "verify",
+    "state": "after",
+    "format": "selqiro-profile-announcements-release-v1",
+    "read_only": true,
+    "run_nonce": "cccccccccccccccccccccccccccccccc",
+    "recognized": true,
+    "baseline_sha256": "233e70ef68e580e698738efaab9c2bf7032fc511358912d8aef9df2f4e3d5c9f",
+    "installed_sha256": "f5312f27117b9b347264ce7847c0f807465c82ac865e39c3df9e360d9942d08c",
+    "media_policy_verified": true,
+    "announcements_verified": true
+  }
+}

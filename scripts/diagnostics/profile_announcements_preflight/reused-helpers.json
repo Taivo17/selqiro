@@ -1,0 +1,32 @@
+{
+  "support.py": {
+    "source": "scripts/diagnostics/legacy_following/support.py",
+    "source_sha256": "4cb5358cfa24814038264220db8f4b0e43d5e0b6b2ba225d24caa89e1fc0c1af",
+    "adapted_sha256": "4cb5358cfa24814038264220db8f4b0e43d5e0b6b2ba225d24caa89e1fc0c1af",
+    "change": "module namespace only"
+  },
+  "reporting.py": {
+    "source": "scripts/releases/profile_announcements/reporting.py",
+    "source_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "adapted_sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "change": "module namespace only"
+  },
+  "process_snapshot.py": {
+    "source": "scripts/releases/profile_announcements/process_snapshot.py",
+    "source_sha256": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "adapted_sha256": "d0dd12d88379e781c9d9aa6632dbe21bc75d8ab53f60c28152fdcecc4a640bb2",
+    "change": "module namespace only"
+  },
+  "process_cleanup.py": {
+    "source": "scripts/releases/profile_announcements/process_cleanup.py",
+    "source_sha256": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "adapted_sha256": "899c6d3d0287f94dd17d16c849955a7a148f36b8322a179403fefbcd2d56d7d0",
+    "change": "module namespace only"
+  },
+  "transport.py": {
+    "source": "scripts/releases/profile_announcements/transport.py",
+    "source_sha256": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "adapted_sha256": "fd539a02e73a152139fc36f8531cb50e1b848eee5dcf222586ef768f599f9461",
+    "change": "module namespace only"
+  }
+}
