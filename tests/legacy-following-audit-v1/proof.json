@@ -1,0 +1,50 @@
+{
+  "format": "selqiro-legacy-following-native-fixture-proof-v1",
+  "executed_on": "2026-12-12",
+  "postgres_version": "17.6",
+  "test_exit": 0,
+  "mode": "standalone-no-sockets",
+  "fixture": "/workspace/scratch/a15324899dfa/follow-audit-20261212/legacy-following-fixture-cjh39nml",
+  "sockets_opened": 0,
+  "production_requests": 0,
+  "postmaster_pid_present": false,
+  "query_sha256": "5a87c770f88e2fb08b894e043c42968fd2d20184b47ae87e802380c2e0073b3a",
+  "test_sha256": "12007cd4db01f586afbe5b397e5525038e73523fba03bea51830a13bd40ba3a2",
+  "binaries": {
+    "postgres": {
+      "sha256": "23cd174849b273064c47d581b55be596be2f5cf0ee5d3e76c0146e2464bf873a",
+      "bytes": 9455528
+    },
+    "initdb": {
+      "sha256": "b7db9bc2463a4ffbe1e405977512afb50c9846fd3af2b694e315e6d5a270882a",
+      "bytes": 190840
+    }
+  },
+  "result": {
+    "format": "selqiro-legacy-following-catalog-fixture-v1",
+    "postgres": "17.6",
+    "mode": "standalone-no-sockets",
+    "checks": [
+      "empty catalog records every missing target",
+      "scoped objects and structural columns present",
+      "null function ACL expands PostgreSQL default PUBLIC execute",
+      "inherited table and column-specific privileges are distinct",
+      "function EXECUTE and namespace USAGE are separate",
+      "schema ACL and direct inherited role membership are exported",
+      "named ownership columns include key and unique index evidence",
+      "unknown overload exposes signature only",
+      "direct view dependency is captured without expansion",
+      "live revoke changes effective legacy RPC ACL",
+      "missing helper and large definition remain explicit",
+      "collection overflow is labelled rather than silent truncation",
+      "aggregate byte limit returns only bounded overflow receipt",
+      "read-only probes preserve application fixture row"
+    ],
+    "check_count": 14,
+    "passed": true,
+    "production_requests": 0,
+    "fixture_only": true,
+    "query_bytes": 21658,
+    "response_bytes": 81043
+  }
+}

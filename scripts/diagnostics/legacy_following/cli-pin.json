@@ -1,0 +1,35 @@
+{
+  "version": "2.117.0",
+  "cache_relative": ".npm/_npx/aa8e5c70f9d8d161/node_modules",
+  "entrypoint": "@supabase/cli-darwin-arm64/bin/supabase",
+  "sidecar": "@supabase/cli-darwin-arm64/bin/supabase-go",
+  "files": {
+    "supabase/package.json": {
+      "bytes": 3598,
+      "sha256": "17d239de5b3c7e65f7e44ca1aff9b0c0089c27080bde8403d3be2f49176be633"
+    },
+    "supabase/dist/supabase.js": {
+      "bytes": 2069,
+      "sha256": "21d25b4bfb1870db0aaf0963c028b10d0b0b431485f119abd704c1396c7991e6"
+    },
+    "@supabase/cli-darwin-arm64/package.json": {
+      "bytes": 642,
+      "sha256": "aeb0bf229e1977f2857bce26feb2feceb2c79f5383aecc216cded85539689aea"
+    },
+    "@supabase/cli-darwin-arm64/bin/supabase": {
+      "bytes": 70785296,
+      "sha256": "c2ca0770b4634e85a01254ffdfda1999063e5d424f41dc345839e62171d8bb4b",
+      "first_16_bytes_hex": "cffaedfe0c0000010000000002000000"
+    },
+    "@supabase/cli-darwin-arm64/bin/supabase-go": {
+      "bytes": 38839104,
+      "sha256": "f2590cf902b63a3450fc284d9b54751e48b6fec5881e0924e50df3be3361beda",
+      "first_16_bytes_hex": "cffaedfe0c0000010000000002000000"
+    }
+  },
+  "evidence_zip": "supabase-cli-inspect-20260914-181709-yxs215oi.zip",
+  "evidence_sha256": "af324d59d776570bdb3b641b17f09643871d84974e1915fa876fb89eb2c95ac9",
+  "selection_reason": "Existing matching arm64 native package; public entrypoint and read/dry-run paths reviewed at tag v2.117.0. Not an automatic latest-version selection or proof of the formerly used version.",
+  "origin_limit": "File hashes match the user snapshot; no vendor-signature or native binary reproducible-build verification.",
+  "official_source_tag": "https://github.com/supabase/cli/tree/v2.117.0"
+}

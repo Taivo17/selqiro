@@ -1,0 +1,253 @@
+{
+  "format": "selqiro-legacy-following-catalog-contract-v1",
+  "response_format": "selqiro-legacy-following-catalog-20261212-v1",
+  "envelope": [
+    {
+      "result": "one JSON object"
+    }
+  ],
+  "function_signatures": [
+    "account_lifecycle_private.account_is_available(uuid)",
+    "auth.role()",
+    "auth.uid()",
+    "profile_location_private.lock_owner(uuid,uuid)",
+    "profile_location_private.require_account(uuid)",
+    "provider_controls_private.is_own_provider(uuid,uuid,uuid)",
+    "provider_controls_private.lock_target(uuid,text,text)",
+    "provider_controls_private.require_actor(uuid)",
+    "provider_controls_private.resolve_target(uuid,text,text)",
+    "provider_controls_private.validate_target(text,text)",
+    "public.admin_dashboard_stats()",
+    "public.admin_identities_list()",
+    "public.current_user_has_identity_access(uuid)",
+    "public.get_identity_store_follow_status_v2(uuid,uuid)",
+    "public.get_my_active_identity_profile()",
+    "public.get_my_identities()",
+    "public.get_store_by_slug(text)",
+    "public.get_store_follow_state_identity(uuid)",
+    "public.get_store_follow_state_identity(uuid,uuid)",
+    "public.is_admin()",
+    "public.require_my_active_identity_v2()",
+    "public.set_my_active_identity_v2(uuid)",
+    "public.toggle_store_follow_identity(uuid)",
+    "public.user_has_identity_access_v2(uuid,uuid)",
+    "public.validate_profile_active_identity_v2()"
+  ],
+  "relations": {
+    "account_lifecycle_private.account_states": [
+      "account_user_id",
+      "state",
+      "revision"
+    ],
+    "auth.users": [
+      "id",
+      "created_at",
+      "deleted_at",
+      "banned_until"
+    ],
+    "public.admin_users": [
+      "user_id",
+      "is_active"
+    ],
+    "public.business_accounts": [
+      "id",
+      "owner_user_id",
+      "status"
+    ],
+    "public.business_members": [
+      "business_account_id",
+      "user_id",
+      "status",
+      "role"
+    ],
+    "public.identities": [
+      "id",
+      "type",
+      "user_id",
+      "business_account_id",
+      "status"
+    ],
+    "public.identity_profiles": [
+      "identity_id",
+      "created_by_user_id",
+      "slug"
+    ],
+    "public.profiles": [
+      "id",
+      "active_identity_id"
+    ],
+    "public.store_follows": null,
+    "public.user_blocks": [
+      "blocker_id",
+      "blocked_id"
+    ]
+  },
+  "schema_names": [
+    "account_lifecycle_private",
+    "auth",
+    "profile_location_private",
+    "provider_controls_private",
+    "public"
+  ],
+  "required_role_names": [
+    "anon",
+    "authenticated",
+    "service_role",
+    "selqiro_listing_contact_writer_v1",
+    "postgres"
+  ],
+  "additional_roles": "Only direct owners and direct ACL grantees of the named functions, relations, selected columns and schemas. Direct memberships are read, without recursive expansion.",
+  "limits": {
+    "function_count": 25,
+    "relation_count": 10,
+    "schema_count": 5,
+    "roles": 32,
+    "memberships": 64,
+    "function_definition_bytes": 16384,
+    "object_acl_entries": 32,
+    "column_acl_entries": 16,
+    "columns_per_relation": 32,
+    "keys_per_relation": 16,
+    "unique_indexes_per_relation": 16,
+    "policies": 32,
+    "constraints": 32,
+    "indexes": 32,
+    "triggers": 32,
+    "dependencies": 256,
+    "unexpected_overloads": 32,
+    "expression_characters": 4096,
+    "dependency_description_characters": 512,
+    "payload_bytes": 900000,
+    "runner_stdout_bytes": 1200000
+  },
+  "normal_top_level_keys": [
+    "context",
+    "dependencies",
+    "dependencies_limit",
+    "dependencies_overflow",
+    "format",
+    "functions",
+    "memberships",
+    "memberships_overflow",
+    "output_overflow",
+    "relations",
+    "roles",
+    "roles_overflow",
+    "run_nonce",
+    "schemas",
+    "store_follows",
+    "triggers",
+    "triggers_overflow",
+    "unexpected_overloads",
+    "unexpected_overloads_overflow"
+  ],
+  "overflow_top_level_keys": [
+    "format",
+    "run_nonce",
+    "context",
+    "output_overflow",
+    "observed_bytes"
+  ],
+  "context_keys": [
+    "current_user",
+    "database",
+    "server_version_num",
+    "session_user",
+    "transaction_read_only"
+  ],
+  "function_keys": [
+    "acl",
+    "acl_overflow",
+    "config_sha256",
+    "definition",
+    "definition_bytes",
+    "definition_overflow",
+    "definition_sha256",
+    "effective",
+    "exists",
+    "kind",
+    "language",
+    "oid",
+    "owner",
+    "result",
+    "search_path",
+    "security_definer",
+    "signature",
+    "volatility"
+  ],
+  "relation_keys": [
+    "acl",
+    "acl_overflow",
+    "columns",
+    "columns_overflow",
+    "effective",
+    "exists",
+    "force_rls",
+    "keys",
+    "keys_overflow",
+    "kind",
+    "missing_columns",
+    "name",
+    "oid",
+    "owner",
+    "rls",
+    "unique_indexes",
+    "unique_indexes_overflow"
+  ],
+  "column_keys": [
+    "acl",
+    "acl_overflow",
+    "default_sha256",
+    "effective",
+    "generated",
+    "identity",
+    "name",
+    "not_null",
+    "number",
+    "type"
+  ],
+  "schema_keys": [
+    "acl",
+    "acl_overflow",
+    "effective",
+    "exists",
+    "name",
+    "owner"
+  ],
+  "role_keys": [
+    "bypass_rls",
+    "exists",
+    "inherit",
+    "login",
+    "name",
+    "superuser"
+  ],
+  "membership_keys": [
+    "admin",
+    "grantor",
+    "inherit",
+    "member",
+    "role",
+    "set"
+  ],
+  "dependency_keys": [
+    "class",
+    "object",
+    "object_oid",
+    "referenced_class",
+    "referenced_object",
+    "referenced_oid",
+    "referenced_sub_id",
+    "sub_id",
+    "type"
+  ],
+  "missing_semantics": "Every requested function/relation/schema has exists=false if absent. Every fixed role is represented with exists=false if absent while roles_overflow is false; if roles_overflow is true, the bounded role prefix can omit fixed roles and their presence remains unknown. Nullable metadata and privileges stay null; missing_columns lists requested absent columns. Missing is partial evidence, not proof of retirement or of denial.",
+  "overflow_semantics": "Any *_overflow=true means incomplete evidence. Per-function oversized definitions return null plus full byte length and SHA-256. Collection limits keep a bounded prefix. Aggregate overflow returns only overflow_top_level_keys. Never label an incomplete capture as a repair or runtime success.",
+  "interpretation_limits": [
+    "Effective privileges do not execute or prove RLS behavior. Namespace USAGE is recorded separately from function EXECUTE.",
+    "Direct pg_depend entries do not reveal all PL/pgSQL or quoted SQL references. Unfamiliar dependencies remain unknown.",
+    "No Auth, account, profile, follow or other application rows are read. No historical or present relationship ownership is inferred from this catalog report.",
+    "No DDL, role changes, grants, revokes, target function calls or application probes occur in catalog-query.sql."
+  ],
+  "query_sha256": "5a87c770f88e2fb08b894e043c42968fd2d20184b47ae87e802380c2e0073b3a"
+}

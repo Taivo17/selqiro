@@ -1,0 +1,124 @@
+{
+  "format": "selqiro-legacy-following-cleanup-verification-v1",
+  "recorded_on": "2026-12-12",
+  "user_timezone": "Europe/Tallinn",
+  "scope": "Following, former followed-publisher discovery and header, retired routes and a bounded read-only catalog runner.",
+  "baseline": {
+    "commit": "1dacd60d804ad59947a2abb4ccc723617a03bd96",
+    "tree": "a05568e846962d3d1e970433738017285cd1f577"
+  },
+  "workbranch": "work/v1-jalgimise-korrastus-20261212",
+  "production_source_changed": false,
+  "production_database_queries": 0,
+  "production_database_writes": 0,
+  "removed_unused_source_files": 10,
+  "application_tests": {
+    "passed": 83,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "evidence": {
+      "path": "docs/continuity/proofs/legacy-following-cleanup-20261212/application-tests.tap",
+      "bytes": 20220,
+      "sha256": "3f8ec60a78c095133dbcd6c96164c7fa8be3eb28c3150e185216704c8068ba15"
+    },
+    "commands": [
+      "node --test --test-reporter=tap tests/legacy-retirement-routes.test.cjs tests/direct-discovery/entry.test.cjs tests/profile-read-privacy-callers.test.cjs tests/discovery-location-v1/legacy.test.cjs tests/provider-controls-client.test.cjs tests/viewer-provider-controls-ui.test.cjs"
+    ]
+  },
+  "build": {
+    "exit": 0,
+    "next_version": "16.4.6",
+    "synthetic_local_supabase_only": true,
+    "app_route_count": 68,
+    "build_id": "udgkegLF_fW4r6tSP3_cD",
+    "evidence": {
+      "path": "docs/continuity/proofs/legacy-following-cleanup-20261212/build.log",
+      "bytes": 2823,
+      "sha256": "b5ab424ea27221f34f60c4b1a8f22977c257b0347c3df3ef20b00fb2265d1830",
+      "presentation": "Original log kept in scratch; committed copy removes carriage returns, line-end whitespace and blank EOF lines only."
+    },
+    "raw_output_sha256": "eec5f2e8753af998a7c6b811bb0e7c0d5d185876e81bdd6964d34b65f72b940c",
+    "raw_output_bytes": 2830
+  },
+  "http_runtime": {
+    "passed": 6,
+    "server_stopped": true,
+    "evidence": {
+      "path": "docs/continuity/proofs/legacy-following-cleanup-20261212/http-runtime.json",
+      "bytes": 2665,
+      "sha256": "62b5b03d133f14b350eb7036ae12e582b0bc61807f13dd081ee422fba1bd23c9"
+    }
+  },
+  "browser": {
+    "performed": false,
+    "reason": "Playwright available, but Chromium executable absent; no browser installation performed.",
+    "dom_mobile_hydration_claim": false
+  },
+  "catalog_sql_fixture": {
+    "passed": 14,
+    "failed": 0,
+    "engine": "PostgreSQL 17.6 standalone, no sockets",
+    "evidence": {
+      "path": "tests/legacy-following-audit-v1/proof.json",
+      "bytes": 2008,
+      "sha256": "6421f6e5ae0e01a19a789288e32296aeff9ee7158445aac6e4247964311be3ee"
+    },
+    "target_functions_invoked": 0,
+    "production_requests": 0
+  },
+  "python_suites": [
+    {
+      "file": "tests/legacy-following-audit-v1/parser.test.py",
+      "passed": 21,
+      "failed": 0,
+      "command": "python3 -I -B tests/legacy-following-audit-v1/parser.test.py",
+      "test_sha256": "df40b67603946fd7590bc1c24aac785a8c83395c55d2173f7cdcec5d8d904801"
+    },
+    {
+      "file": "tests/legacy-following-audit-v1/runner-local.test.py",
+      "passed": 17,
+      "failed": 0,
+      "command": "python3 -I -B tests/legacy-following-audit-v1/runner-local.test.py",
+      "test_sha256": "c1a287a3122a4e28a1b475c93d94f8ce9a5549b890e83d2db7b19b3fc458cac9"
+    },
+    {
+      "file": "tests/legacy-following-audit-v1/package.test.py",
+      "passed": 8,
+      "failed": 0,
+      "command": "python3 -I -B tests/legacy-following-audit-v1/package.test.py",
+      "test_sha256": "38a1ca2730874a38755d4d265b035c0f536ce6088a52ebcf735a3caa5d030a20"
+    }
+  ],
+  "independent_review": {
+    "unused_clients": "reviewed and removed, shared V2 modules retained",
+    "runner": "reviewed single request, sealed bytes, fixed target, no retries, bounded process/report",
+    "parser": "privilege presence, missing metadata, role coverage, unknown routine kind, procedure result and configuration hash consistency findings corrected; covered by final 21 parser tests"
+  },
+  "package": {
+    "file_name": "selqiro-jalgimise-kontroll-20261212.zip",
+    "bytes": 39911,
+    "sha256": "d5f50995db2b3b3876497ad72cb71fde2b3d92bdc7eeeaeb0081a2fdd98d5e75",
+    "manifest_sha256": "7f5d1aaca0804f76af2ec4ca41d857e23af691d4925eea70956cb19ece516608",
+    "entry_sha256": "4d710be517e60fc83fc12ccdcfedcf329a988162001d109281b6de699c2bb92b",
+    "payload_files": 15,
+    "total_files": 17,
+    "exact_archive_validation": {
+      "manifest_files": "PASS",
+      "python_3_9_syntax": "PASS",
+      "help_exit": 0,
+      "service_requests": 0,
+      "mac_execution": "NOT_PERFORMED"
+    },
+    "library_file_id": "libfile_fde3_f-d6af31d57fa881919a0e37f93ff12b15_47723c41e94c8191aa89f8c107f6c132",
+    "library_version": 0
+  },
+  "limitations": [
+    "Source cleanup is a workbranch proposal, not a new production deployment.",
+    "No live catalog or current Mac CLI execution has occurred.",
+    "Native PostgreSQL tests use synthetic schema and rows only.",
+    "Catalog completeness is bounded metadata completeness, not a security or RLS acceptance claim.",
+    "This audit does not certify every historical V1 subsystem."
+  ],
+  "next_action": "Return the exact new read-only Mac catalog report before designing the complete V2 following migration and retiring obsolete server access."
+}
