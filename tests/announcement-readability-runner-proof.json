@@ -1,0 +1,52 @@
+{
+  "format": "selqiro-announcement-readability-runner-proof-v1",
+  "recorded_on": "2026-12-13",
+  "result": "passed",
+  "groups": 23,
+  "runtime_and_test_sha256": {
+    "scripts/releases/announcement_readability/README.txt": "6292cb6149c5218c592fd715e29cfa426e4de5923e0d3b8e3ef4b9001da206c0",
+    "scripts/releases/announcement_readability/bootstrap.py": "119c4f862e62fc8d840e4e7c82d52b1134b7be8f28bc8871ed66abb21d27c8b6",
+    "scripts/releases/announcement_readability/build_outputs.py": "f9d68b22d74b95f9fa253b7701e47e7848742befcbcf54ba1ebfc3d001f54bdb",
+    "scripts/releases/announcement_readability/git_guard.py": "dfabcb9a4ca5f9ff5994bfb94068f1a8d92f93b392f5ab234bd48f185df89c10",
+    "scripts/releases/announcement_readability/journal.py": "818b0a2e5876701fe323d4a1fb0d1be4b48759543eb55429f89f4b8d0704d514",
+    "scripts/releases/announcement_readability/package.py": "e7a30e86a6445a97e698f10ca332cc6ef3d8d1e0d0aa7833c17688305a8f5bf3",
+    "scripts/releases/announcement_readability/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "scripts/releases/announcement_readability/support.py": "7b97858a3fb056171f7c9d411ecfd942d69596f75b27a4e736909c6ac9ea2080",
+    "scripts/releases/announcement_readability/verification.py": "db809513dff7b5532e77a9da8f78495a969a0ecf592728b0ef1c38b1510de967",
+    "scripts/releases/announcement_readability/workflow.py": "2131e2413f4af2fe920aae0f989ac1538dad2a0ab9eba0048212d9a46305908c",
+    "tests/announcement-readability-runner.test.py": "17013635f1529d7c2f6b3e231e766721e26ee3560e4695b6dadeaab8dc121365",
+    "tests/announcement-readability-workflow.test.py": "db6517b86073cf16f9cbfa7d91c8c682f22754d3e6c448e5a1b649f2db0a572f"
+  },
+  "commands": [
+    {
+      "test": "tests/announcement-readability-runner.test.py",
+      "exit_code": 0,
+      "seconds": 20.851,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa75ea51d447223630e10a59b5b08df399b543fe72f7d2134b728d97846db60f",
+      "summary": [
+        "Ran 19 tests in 20.704s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "test": "tests/announcement-readability-workflow.test.py",
+      "exit_code": 0,
+      "seconds": 18.183,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "004d614e9e4405f77aa3f29e623f1641fa3c8f2a95cdcdad0a594ac90e4772dd",
+      "summary": [
+        "Ran 4 tests in 18.032s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "python_3_9_syntax": "passed",
+  "fixture_boundary": "Real temporary local Git repositories, bare origin, source/index checks, private durable journals and report copies; application Next/tests commands are simulated at the process boundary. Not a real Mac or production execution.",
+  "old_release_files_changed": false,
+  "reused_build_output_algorithm": "Exact announcement_presentation_continue/build_outputs.py except private namespace import; original 25 filesystem groups retained as historical proof and new end-to-end accepted/rejected links exercised by workflow tests.",
+  "mac_execution": "not_performed",
+  "production_write": "not_performed"
+}

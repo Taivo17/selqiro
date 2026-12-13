@@ -1,0 +1,37 @@
+{
+  "format": "selqiro-announcement-readability-build-output-proof-v1",
+  "started_at": "2026-12-13T10:26:42.980+00:00",
+  "finished_at": "2026-12-13T10:26:59.274+00:00",
+  "seconds": 16.294,
+  "result": "passed",
+  "operation": "Read-only fingerprint of the already completed real Next build; no test or build repeated.",
+  "runtime_sha256": {
+    "scripts/releases/announcement_readability/support.py": "7b97858a3fb056171f7c9d411ecfd942d69596f75b27a4e736909c6ac9ea2080",
+    "scripts/releases/announcement_readability/build_outputs.py": "f9d68b22d74b95f9fa253b7701e47e7848742befcbcf54ba1ebfc3d001f54bdb"
+  },
+  "build_outputs": {
+    "format": "selqiro-next-build-output-v2",
+    "files": 1695,
+    "entries": 1978,
+    "artifacts_sha256": "d0ef7af82625bf850a2df3f07c4250aeee0c931c2f70e9dd799272af54676aaa",
+    "dependencies": {
+      "files": 28067,
+      "sha256": "7f759e38ee74e14fa5dc392d552e990f002d5b17d6df2118032f0da89137e8da"
+    },
+    "allowed_links": [
+      {
+        "path": "node_modules/@aws-sdk/client-s3-ecbef8e33fd0b8f0",
+        "target": "../../../node_modules/@aws-sdk/client-s3",
+        "resolved_dependency": "@aws-sdk/client-s3"
+      },
+      {
+        "path": "node_modules/sharp-20c6a5da84e2135f",
+        "target": "../../node_modules/sharp",
+        "resolved_dependency": "sharp"
+      }
+    ],
+    "sha256": "7f70ce7871c1c35881c3c7a38e3b100689e6c2664eb62dbc78d69cb65f68c845"
+  },
+  "mac_execution": "not_performed",
+  "production_write": "not_performed"
+}

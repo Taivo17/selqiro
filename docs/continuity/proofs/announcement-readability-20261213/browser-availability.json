@@ -1,0 +1,14 @@
+{
+  "status": "not_run",
+  "attempts": [
+    {
+      "tool": "local Playwright Chromium",
+      "result": "/usr/bin/chromium is a wrapper; /usr/lib/chromium/chromium binary absent."
+    },
+    {
+      "tool": "Playwright browser installation",
+      "result": "Browser download returned HTTP 403 Site Unavailable; browser was not installed."
+    }
+  ],
+  "scope": "New component/browser/physical-phone rendering is not claimed. Existing3b8b444 real gallery acceptance is recorded separately. Targeted rendered-component and deferred-session tests, TypeScript and real app build passed."
+}

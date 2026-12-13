@@ -4,6 +4,7 @@ import type { PublicAnnouncement } from "../../../entities/profile-announcement/
 import { announcementPhotoUrl } from "../../../entities/profile-announcement/model/protocol";
 import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import PublicPhotoGallery from "../../../shared/media/PublicPhotoGallery";
+import AnnouncementText from "./AnnouncementText";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { localeForLanguage } from "../../../../lib/i18n/useTranslation";
 import { announcementMessages } from "../model/messages";
@@ -28,7 +29,7 @@ export default function PublicAnnouncementCard({announcement, author}: {announce
       </div>
       <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${announcementTheme.badge}`}>{t("announcements")}</span>
     </header>
-    <p className="whitespace-pre-line text-base leading-7 text-neutral-800 [overflow-wrap:anywhere]">{announcement.text}</p>
+    <AnnouncementText key={announcement.id} text={announcement.text} />
     {announcement.photos.length ? <PublicPhotoGallery layout="thumbnails" className="mt-5" title={t("announcements") + " · " + author.displayName}
       photos={announcement.photos.map(photo => {const url = announcementPhotoUrl(announcement.id, photo.id);
         return {id: photo.id, src: url + "?variant=card", thumbnailSrc: url + "?variant=thumbnail", fullSrc: url};})} /> : null}

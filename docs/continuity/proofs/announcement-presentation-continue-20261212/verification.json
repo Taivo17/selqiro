@@ -1,0 +1,26 @@
+{
+  "format": "selqiro-announcement-presentation-continuation-validation-v1",
+  "status": "passed",
+  "python_39_syntax": "passed",
+  "filesystem_cases": 25,
+  "continuation_groups": 9,
+  "application_sources_unchanged": true,
+  "application_tests_rerun": false,
+  "application_build_rerun": false,
+  "real_build_outputs_read": true,
+  "new_runtime_source_sha256": {
+    "scripts/releases/announcement_presentation_continue/package.py": "365d2726831636c8aeb8045fcc61e444a2a5373b7b6482ce41862e0a325700c8",
+    "scripts/releases/announcement_presentation_continue/prior.py": "021fbd1c0b510bc2ab1600311565cceb6c1d569c0b717a695d478363176af167",
+    "scripts/releases/announcement_presentation_continue/bootstrap.py": "1b219b7d01d02e1d672a2b86c9865a85e10655752b581b92ea80fc19610bd9cf",
+    "scripts/releases/announcement_presentation_continue/workflow.py": "2ac8d6a653a7c14cb6a47012ba1beed5acb42d86eaf3b43d4a8cd8c36b8280be",
+    "scripts/releases/announcement_presentation_continue/build_outputs.py": "c7067c20dd891da7d554a49218698e97fc0a8ad2053c955c066600547c38bd4e",
+    "scripts/releases/announcement_presentation_continue/verification.py": "8537c04d75a940425846ad6ff43a324d7f588bc45922156e81e0033a5a956279",
+    "tests/announcement-presentation-build-outputs.test.py": "140b54350e213c0fd3a133a4aa916c14b37bddcf71d6905067a1ec6a20010eee",
+    "tests/announcement-presentation-continue.test.py": "1b7949ae429c820e70c1c76c4561daeb2d61d8740ef69aa3482cdc19be370688"
+  },
+  "independent_source_review": "passed",
+  "package_audit": "recorded separately after final source commit",
+  "mac_continuation": "not_performed",
+  "database_operations": 0,
+  "storage_operations": 0
+}

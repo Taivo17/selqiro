@@ -151,6 +151,8 @@ export class AnnouncementEditorSession {
         catch (error) {this.emit({phase: "editing", message: error instanceof AnnouncementPhotoTooLarge ? "photoTooLarge" : "imageError"}); return;}
         if (!this.current() || actor.signal.aborted) {this.emit({phase: "editing", message: "ownerPending"}); return;}
         this.pendingPhoto = original.id;
+        // Guard the asset before dispatch. The presentation also reads phase,
+        // so an in-flight request is not displayed as an uncertain failure.
         this.emit({photos: this.view.photos.map(photo => photo.id === original.id ? {...photo, status: "unknown"} : photo)});
         try {
           const receipt = await this.options.client.upload(actor, {announcementId: this.view.id, expectedRevision: this.view.post.revision,

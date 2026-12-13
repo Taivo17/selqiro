@@ -1,0 +1,131 @@
+{
+  "format": "selqiro_announcement_presentation_acceptance_v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "report": {
+    "filename": "selqiro-teadete-kujunduse-jatk-20261212-raport-20261213-092941Z-317160a8a5b2.json",
+    "bytes": 129121,
+    "sha256": "40cfc54f1b3ad97b04caa357f2abdba9d666137027d556e04bf36a3d6c55a44b",
+    "stage": "complete",
+    "started_at_utc": "2026-12-13T09:29:03.654+00:00",
+    "finished_at_utc": "2026-12-13T09:29:41.368+00:00",
+    "manifest_sha256": "8ff9118e0f1627dce911fdd77c96b47d8d6cfdbbec96e6fde2c26ae560f3e640"
+  },
+  "source": {
+    "commit": "3b8b44432ec798912f04593b110615999787e270",
+    "tree": "da0885d4392232bcf37561a7ec690b79952e5980",
+    "files": 3897,
+    "source_sha256": "c663db4d00ed0ea53ad530fcd9fc6aa20476ce27f65f9659397f3f314713a874",
+    "push": "verified",
+    "github_main_independent_read": "matched commit/tree on 2026-12-13"
+  },
+  "checks": {
+    "tests": {
+      "status": "passed",
+      "inputs_sha256": "f07eca9f1c4020b39d96091529d8ed9ce8547ef5ff8480cd55e06323d2a84e9d",
+      "command_index": 82,
+      "stdout_sha256": "7e06bc94d0a46acf4308c5c71b5d80e2044942a8297e8885b555aa496a690199",
+      "result": {
+        "tests": 43,
+        "suites": 0,
+        "pass": 43,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "handoff": {
+      "status": "passed",
+      "inputs_sha256": "f07eca9f1c4020b39d96091529d8ed9ce8547ef5ff8480cd55e06323d2a84e9d",
+      "command_index": 109,
+      "stdout_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+      "result": {
+        "generated_handoff": "matches_current_state"
+      }
+    },
+    "build": {
+      "status": "passed",
+      "inputs_sha256": "f07eca9f1c4020b39d96091529d8ed9ce8547ef5ff8480cd55e06323d2a84e9d",
+      "command_index": 181,
+      "stdout_sha256": "fc724103281eeb5cc49959ca2111b11646f4ea3301630fcc5c12eab8daed08f2",
+      "result": {
+        "version": "16.4.6",
+        "compiled_successfully": true
+      }
+    }
+  },
+  "build_outputs": {
+    "format": "selqiro-next-build-output-v2",
+    "files": 3684,
+    "entries": 4034,
+    "artifacts_sha256": "8c27cf4bd0456ef1b3ee9c42121c84562223ff16d37bfeddee9f28d7f6e43557",
+    "dependencies": {
+      "files": 28056,
+      "sha256": "c02d83bf3d3f30f77070cc5c24ec31ef09a25c29566f2f0b463fe0c9be0594f1"
+    },
+    "allowed_links": [
+      {
+        "path": "node_modules/@aws-sdk/client-s3-ecbef8e33fd0b8f0",
+        "target": "../../../node_modules/@aws-sdk/client-s3",
+        "resolved_dependency": "@aws-sdk/client-s3"
+      },
+      {
+        "path": "node_modules/sharp-20c6a5da84e2135f",
+        "target": "../../node_modules/sharp",
+        "resolved_dependency": "sharp"
+      }
+    ],
+    "sha256": "4d280958dacd76a603e517d57da0daf5c183fb901bbbe841e057ba291de6fbff"
+  },
+  "continuation": {
+    "original_manifest_sha256": "d40278bc290d298233d5968c6b4ca5c489f16e127acf6d5abadac4515bb2cbcc",
+    "original_report_sha256": "a472a3d9449c70eeaca7e5b79a484f9eb1bdc3798bf7530639f6deef4a2c850a",
+    "original_report_bytes": 75261,
+    "original_checkpoint_sequence": 461,
+    "imported_original_command_count": 150,
+    "original_journal_writes": 0,
+    "reuse": [
+      "tests",
+      "handoff"
+    ],
+    "build_repeated_reason": "Original build exited zero but output fingerprint was never saved."
+  },
+  "commands": {
+    "count": 258,
+    "all_cleanup_confirmed": true
+  },
+  "side_effects": {
+    "database": "not_performed",
+    "storage": "not_performed",
+    "dependency_install": "not_performed",
+    "tests_rerun": false,
+    "handoff_rerun": false,
+    "build_attempted": true,
+    "original_evidence_unchanged": true
+  },
+  "production": {
+    "source": "User-supplied Vercel deployments screenshot on 2026-12-13",
+    "commit_short": "3b8b444",
+    "branch": "main",
+    "status": "Ready",
+    "environment": "Production",
+    "displayed_duration": "33s",
+    "deployment_id_api_read": false
+  },
+  "user_acceptance": [
+    "Teated avanevad.",
+    "Pildigalerii avaneb pisipildist.",
+    "Pildid salvestuvad ja teade ilmub."
+  ],
+  "new_findings": [
+    "Töö ja Värske info taustatoonid on liiga sarnased.",
+    "Pikk teade vajab kompaktset eelvaadet ja kogu teksti avamist.",
+    "Üleslaadimise ajal ilmub pildi kinnitamata tulemuse hoiatus, kuigi pildid salvestuvad."
+  ],
+  "limits": [
+    "The completed report confirms its exact run; this is not a new direct read of the Mac filesystem.",
+    "Ready / Production is user screenshot evidence, not a deployment API read.",
+    "No additional phone, draft reopen or identity-switch test is inferred.",
+    "The new photo warning report remains an open UI issue; successful publication does not prove that warning is correct."
+  ]
+}

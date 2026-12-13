@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "old_validator_result": "EXTERNAL_INPUT_SYMLINK_REFUSED",
+  "new_validator_result": {
+    "format": "selqiro-next-build-output-v2",
+    "files": 1695,
+    "entries": 1978,
+    "artifacts_sha256": "1164fbb57596a71d597bc26e2e2c35ea4a2c571340ee9eacc43f136d4cdd089f",
+    "dependencies": {
+      "files": 28067,
+      "sha256": "7f759e38ee74e14fa5dc392d552e990f002d5b17d6df2118032f0da89137e8da"
+    },
+    "allowed_links": [
+      {
+        "path": "node_modules/@aws-sdk/client-s3-ecbef8e33fd0b8f0",
+        "target": "../../../node_modules/@aws-sdk/client-s3",
+        "resolved_dependency": "@aws-sdk/client-s3"
+      },
+      {
+        "path": "node_modules/sharp-20c6a5da84e2135f",
+        "target": "../../node_modules/sharp",
+        "resolved_dependency": "sharp"
+      }
+    ],
+    "sha256": "70777a23571b43d812448f9f7ba0dc5b35e24571654d15297db49fa8faab460d"
+  },
+  "seconds": 19.425,
+  "application_tests_rerun": false,
+  "build_rerun": false,
+  "live_services_used": false,
+  "helper_sha256": "c7067c20dd891da7d554a49218698e97fc0a8ad2053c955c066600547c38bd4e",
+  "regression_tests_passed": 25
+}

@@ -42,6 +42,19 @@ and private data stay outside the feed. This increment does not implement News.
 Public cards use the shared gallery's optional thumbnails layout, including
 a single photo. Each thumbnail opens the existing native dialog at that image;
 card/full-size images do not load in the collapsed announcement. Other offer
-galleries keep their default hero layout. Announcement violet colours and
+galleries keep their default hero layout. Announcement colours and
 mutually exclusive primary/secondary button palettes come from the shared
 `announcementTheme` helper. Save/publication sessions are unchanged.
+
+## Readability refinement, 13 December 2026
+
+Announcements use warm rose surfaces, borders and controls from the same shared
+theme, separating Fresh information from blue jobs. Destructive controls keep
+their independent status colour.
+
+Long public text starts with a deterministic prefix of at most 350 Unicode code
+points and five explicit lines, preferably ending at a word boundary. Short
+text remains complete. The per-card “Show full text” / “Show less” button
+controls the paragraph with `aria-expanded` and a unique `aria-controls` target.
+Expanding reveals the original text, including its line breaks, without a new
+request or mutation. Photos remain directly below the text and control.

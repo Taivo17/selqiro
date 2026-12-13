@@ -1,48 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 12.12.2026 Europe/Tallinn — teadete paigaldus vastu võetud; pisipiltide ja nuppude viimistlus
+Seisukirje: 13.12.2026 Europe/Tallinn — galerii vastu võetud; teadete loetavuse parandus
 
 ## Praegune checkpoint
 
-Piltidega teated on main 3c92d96 / Ready 56s / Production. Maci jätkamisraport kinnitab ühe SQL-paigalduse ja sõltumatu järelkontrolli; kasutaja kinnitas teate lisamist. Uus eraldi kujundusparandus lisab pisipildist avaneva galerii, selged salvestusnupud ja lilla teadete tunnusvärvi. 43 sihitud kontrolli, lint ja värske 72-teeline Next.js build läbisid; uue paigalduse ja päris kasutuskatse kinnitus on veel eraldi.
+Teadete pisipildid ja galerii 3b8b444 on Maci lõpetatud raporti, GitHubi main-puu, sama commit’i Ready / Production kuvatõmmise ning kasutaja kinnituse järgi vastu võetud. Uus eraldi parandus eristab teadete roosaka tausta töö sinisest, lisab pika teksti avamise ja näitab poolelioleva foto üleslaadimise juures edenemist. Uue muudatuse kohalikud testid ja build on läbitud; järgmine samm on uue paki käivitamine Macis. Production on veel 3b8b444.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus:** main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a; tree 1cb171a37371343b9bfee2c6eb19388b1da1ae6c. Maci raport, värske GitHubi main-lugemine ja kasutaja sama commit’i Ready / Production kuvatõmmis kattuvad.
-- **Vastuvõtt:** profile-announcements-accepted-20261212.json säilitab raporti räsi, SQL-i järelkinnituse, taaskasutatud 82 testi ja 77 buildifaili ning eraldi Verceli/kasutaja kinnituse. Algseid väljastatud pakke, SQL-i ega diagnostikat ei korrata.
-- **Praegune tööharu:** work/teadete-vaade-20261212 algab täpselt paigaldatud 3c92d96 commit’ist. Muutus puudutab teadete kujundust ja ühise galerii valikulist pisipildivaadet. Algne PR #11 säilib varasema teostuse ülevaatena; seda ei ühendata eraldi.
-- **Kasutaja soov:** Teate all pisipildid, vajutades vastava foto galerii; selgelt nähtav salvestamine; teadetele eraldi värvus nagu toodetel, teenustel ja tööl. Valitud toon on lilla.
-- **Järgmine tooteetapp:** Päris Uudised aktiivse profiili enda avaldatud avalikust sisust ja tema jälgitavate profiilide sisust. Selle kujundusparandusega koondvoogu veel ei avata.
+- **Paigaldatud Production:** main 3b8b44432ec798912f04593b110615999787e270; puu da0885d4392232bcf37561a7ec690b79952e5980. Maci push ja GitHubi main kattuvad; kasutaja kuvatõmmisel Ready 33s / Production.
+- **Maci lõpetatud jätk:** 13.12 09:29:41 UTC raport: complete, push verified, 43 varasemat testi ja handoff säilisid, üks värske build läbis koos kahe sama projekti sõltuvuslingiga. Algne päevik säilis; SQL/Storage/sõltuvuste kirjutusi ei tehtud.
+- **Uus lähtekood:** work/teadete-loetavus-20261213 algab otse paigaldatud 3b8b444 commit’ist. Sisaldab kolme kasutaja palutud esitlusparandust, uut paigaldajat ning varasema eduka jätkamise lähtekoodi cc7780b baitide säilitamist. Uue kandidaadi täpne räsi seotakse väljastatava ZIP-i manifestis ja PR-is.
+- **Kasutaja tähelepanek:** Teated ja pisipildist galerii avanevad, pildid salvestuvad. Töö/teadete toonid olid liiga lähedased, pikk tekst liiga kõrge ning pooleliolev pilt näitas enneaegset kinnitamata tulemuse hoiatust.
+- **Järgmine tooteetapp:** Pärast selle paranduse paigaldust ja lühikest kasutuskatset jätkub aktiivse profiili enda ning tema jälgitavate profiilide avalik Uudiste voog.
 
 ## Tegelik kohalik katse
 
-- 43/43 sihitud galerii, avaliku teadekaardi ja pildilaadimise kontrolli läbisid; null ebaõnnestumist ja null vahelejäetud testi. Ühise galerii senine vaikimisi vaade, pisipildi otseavamine, ühe foto juht, fookuse tagastus ning pildilaadimise järjekord/taastumine on kontrollitud sünteetilisel DOM-piiril.
-- Sihitud ESLint ja värske Next.js16.4.6 build koos TypeScriptiga läbisid. 72 route’i; 975 ehitussisendi räsi jäi samaks. Vajalikud lilla kujunduse klassid on koostatud CSS-is.
-- Päris brauserikatse ei lõpetanud: kohalik Chromiumi binaar puudub ja pilvebrauser ei pääsenud kohaliku serverini (ERR_CONNECTION_REFUSED). Sünteetiline DOM-katse ei tõenda füüsilist telefoni ega brauseri küljendust. Uue Productioni kasutuskatse jääb eraldi.
-- Täpsed käsud, logid, lähteräsid ja piirid: proofs/announcement-presentation-20261212/verification.json. Uut SQL-kontrolli ega varasemat paigaldust selle UI-muudatuse jaoks ei korrata.
-- Uue kasutajaliidese paigaldaja 19/19 kontrolli läbisid eraldatud päris Git-hoidlatega, sh muutmata kasutajafailide säilitamine, ebaselge push’i kontrolllugemine, lõpetatud kontrollide taaskasutus ja muutunud buildi tõrjumine. Täpne tõend: tests/announcement-presentation-runner-proof.json; see ei ole Maci käivitus.
+- Uue paranduse 78/78 sihitud rakenduse kontrolli läbisid: teksti avamine, avalik kaart, fotode pooleliolev päring ja tegelik tõrge, omaniku seos, avalik lugemine, transport ning galerii/pildilaadimine.
+- Värske Next.js 16.4.6 build ja TypeScript läbisid; 980 rakenduse sisendi räsi säilisid. Kümne muudetud TS/TSX faili sihitud ESLint läbis. Koostamisel kasutati sünteetilisi build-only Supabase väärtusi, pilve kirjutusi ei tehtud.
+- Uue paigaldaja 23/23 kontrollrühma läbisid päris ajutiste Git-hoidlate, lukkude, päevikute ja raportitega. Rakenduse käsud olid runner’i kontrollides simuleeritud; see pole Maci käivituse tõend.
+- Brauserikatse ei käivitunud: kohalik Chromiumi binaar puudub ja selle allalaadimine tagastas HTTP 403. Uue versiooni arvuti/telefoni kasutus on järgmine eraldi tõend. Täpsed kontrollid ja piirid: docs/continuity/proofs/announcement-readability-20261213/verification.json.
 
 ## Production / kasutajaliides
 
-- Piltidega teated main 3c92d96 on paigaldatud: raport complete, push verified, üks apply ja eraldi read-only verify; sama commit on kasutaja kuvatõmmisel Ready 56s / Production.
-- Kasutaja kinnitas teate lisamist ning palus parandada nupu ja fotode kujundust. Mustandi taasavamise, profiilivahetuse ja telefoni teadete kasutuskatset sellest lühikinnitusest ei järeldata.
-- Jälgimise 22a9e04 arvuti/telefoni ja profiilide eraldatuse varasem vastuvõtt säilib. Kõik muud varasemad vastuvõtud säilivad oma tõendiulatuses.
-- Uus pisipiltide ja lilla teadete kujundus on kohalikult kontrollitud; uus commit/Production ning kasutaja tegelik kujunduskatse on eraldi järgmine samm.
+- Production/main 3b8b444 on vastu võetud. Teate lisamine ning pisipildist fotogalerii avamine on kasutaja sõnaselgelt kinnitatud.
+- Uue roosaka tooni, teksti avamise ja foto edenemisteate paigaldust ega kasutamist ei ole veel kinnitatud. Käesolev lähtekood ja kohalik kontroll ei tõenda uut Productioni avaldamist.
+- Foto üleslaadimise unknown olek enne vastust takistab korduskirjutust; uus esitlus eristab selles olekus käimasolevat upload/check faasi tegelikust uncertain tulemusest. Serveri salvestus, õigused, pildid ja taastamine säilivad.
+- Uut mustandi taasavamise, profiilivahetuse või telefoni avaldamise katset ei järeldata ainult olemasoleva galerii ja salvestumise kinnitusest.
 
 ## Üks järgmine töö
 
-Käivita uus selqiro-teadete-kujundus-20261212/uuenda.py --publish Maci tavapärases projekti terminalis pärast paki väljastamist. See kontrollib main 3c92d96 alust, hangib täpse kontrollitud tööharu commit’i, teeb sihitud testid ja värske build’i ning saadab sama commit’i main-harusse. Edasi sama commit’i Ready / Production ja pisipiltide/salvestusnupu kasutuskatse. Seejärel päris Uudised.
+Paki uus selqiro-teadete-loetavus-20261213.zip Downloads-kausta ja käivita tavapärases Selqiro terminalis python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavus-20261213/uuenda.py" --publish. Saada selle käivituse SAADA SEE FAIL real nimetatud JSON. Seejärel sama commit’i Ready / Production ja lühike kontroll: eristuv taust, kogu teksti avamine/sulgemine ning piltide lisamine edenemisteatega.
 
-**Peatumisel:** Säilita kasutaja muudatused ja varasemad paketid/päevikud. Uus kasutajaliidese paigaldaja nõuab täpset main-alust või oma tõendatud jätkuseisu; lahknevust ei parandata force-push’i, reset’i ega puhastusega. See ei tee SQL-i, Storage’i ega teenuse seadistuse muudatusi. Ebaselge push kontrollitakse lugemisega; sama kirjutust pimesi ei korrata.
+**Peatumisel:** Säilita varasemad pakid, päevikud ja kasutaja muudatused. Uus paigaldaja nõuab main-haru täpset paigaldatud lähteversiooni või sama kandidaati, puhast tööpuud/indexit ja kinnitatud remote’i. Build’i suhtelised sõltuvuslingid on lubatud ainult sama kontrollitud node_modules sisse. Ebaselget build’i või push’i ei korrata pimesi. Lahknevus peatab ilma reset’i, force-push’i, kustutuse või SQL-ita.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/profile-announcements-accepted-20261212.json — paigaldatud 3c92d96 ja tegeliku kasutajakinnituse piir.
-- docs/architecture/profile-announcement-presentation-20261212.md — pisipiltide ja tunnusvärvi leping.
-- docs/continuity/proofs/announcement-presentation-20261212/verification.json — uue kujunduse sihitud kontrollid ja build.
-- scripts/releases/announcement_presentation/README.txt ning docs/continuity/HOSTED_PORTAL.md — üks kehtiv käivituskäsk.
-- docs/architecture/profile-announcements-and-own-news-20261212.md ning PRODUCT_WORK_QUEUE.md — järgnev Uudiste ulatus.
+- docs/continuity/announcement-presentation-accepted-20261213.json — lõpetatud jätkamise ning galerii vastuvõtt.
+- docs/architecture/announcement-readability-20261213.md — värv, teksti avamine ja foto edenemisteade.
+- scripts/releases/announcement_readability/README.txt — uus üks käivituskäsk.
+- docs/continuity/proofs/announcement-readability-20261213/verification.json — kontrollide täpne ulatus.
+- docs/architecture/profile-announcements-and-own-news-20261212.md — järgnev Uudiste etapp.
 
 ## Säilivad piirid
 
@@ -68,17 +67,17 @@ Käivita uus selqiro-teadete-kujundus-20261212/uuenda.py --publish Maci tavapär
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
-- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; teadete kujundusviimistlus eelneb koondatud Uudistele.
+- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavuse täpsustus eelneb koondatud Uudistele.
 - Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Edasi teadete kujundus → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine.
+- Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Edasi teadete loetavuse täpsustus → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine.
 
 ## Keskkond
 
-- Kasutaja Mac: olemasolev selqiro projekt; paigaldatud main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a ja puu 1cb171a37371343b9bfee2c6eb19388b1da1ae6c.
-- Production https://selqiro.vercel.app. Põhidomeen selqiro.com ning e-post jäävad avamiseelsesse etappi.
-- Selles tööetapis muudetakse ja kontrollitakse kasutajaliidest. Hosted-andmebaasi, Storage’i, võtmeid ega teenuse seadistusi ei muudeta.
+- Kasutaja Mac: olemasolev ~/selqiro, lõpetatud raportis main 3b8b444; järgmine käsk kontrollib värsket tegelikku seisu enne kirjutusi.
+- GitHubi main ja kasutaja Ready / Production kuvatõmmis kattuvad 3b8b444 commit’iga. Uus tööharu on work/teadete-loetavus-20261213.
+- Uue paranduse paigaldaja kasutab eraldi päevikut. Varem väljastatud ZIP-e ja päevikuid ei muudeta. Andmebaasi, Storage’i, sõltuvuste ega keskkonnaseadete muudatusi pole.
 
 ## Ajalugu (mitte praegused käsud)
 

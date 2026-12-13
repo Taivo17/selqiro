@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "files": [
+    "src/features/profile-announcements/components/AnnouncementEditor.tsx",
+    "src/features/profile-announcements/components/AnnouncementPhotoStatus.tsx",
+    "src/features/profile-announcements/components/AnnouncementText.tsx",
+    "src/features/profile-announcements/components/PublicAnnouncementCard.tsx",
+    "src/features/profile-announcements/model/announcementEditorSession.ts",
+    "src/features/profile-announcements/model/announcementTextPreview.ts",
+    "src/features/profile-announcements/model/messages.ts",
+    "src/features/profile-announcements/model/photoStatusMessage.ts",
+    "src/features/profile-announcements/model/useAnnouncementText.ts",
+    "src/shared/marketplace/announcementTheme.ts"
+  ]
+}

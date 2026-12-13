@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: actual conversation actor focus invalidation suspends picker permission without replacing the owner lease
+ok 1 - actual conversation actor focus invalidation suspends picker permission without replacing the owner lease
+  ---
+  duration_ms: 373.615801
+  type: 'test'
+  ...
+# Subtest: actual identity-changing event synchronously revokes old picker scope and the next identity receives a new lease
+ok 2 - actual identity-changing event synchronously revokes old picker scope and the next identity receives a new lease
+  ---
+  duration_ms: 155.268542
+  type: 'test'
+  ...
+# Subtest: sign-out revokes selection and a late previous session read cannot revive it
+ok 3 - sign-out revokes selection and a late previous session read cannot revive it
+  ---
+  duration_ms: 108.082115
+  type: 'test'
+  ...
+# Subtest: owner-photo failure displays explicit retry; retry succeeds and aborted or stale reads display neither errors nor blob URLs
+ok 4 - owner-photo failure displays explicit retry; retry succeeds and aborted or stale reads display neither errors nor blob URLs
+  ---
+  duration_ms: 250.576643
+  type: 'test'
+  ...
+# Subtest: one public announcement card renders real text, publication time and thumbnail gallery with authorized image variants
+ok 5 - one public announcement card renders real text, publication time and thumbnail gallery with authorized image variants
+  ---
+  duration_ms: 350.269122
+  type: 'test'
+  ...
+# Subtest: a text-only public announcement does not render an empty photo placeholder
+ok 6 - a text-only public announcement does not render an empty photo placeholder
+  ---
+  duration_ms: 76.468226
+  type: 'test'
+  ...
+# Subtest: expanded reader replaces bounded 10-item pages and uses the returned cursor exactly
+ok 7 - expanded reader replaces bounded 10-item pages and uses the returned cursor exactly
+  ---
+  duration_ms: 174.574819
+  type: 'test'
+  ...
+# Subtest: preview reader requests only three items and a new target render cannot expose the previous profile page
+ok 8 - preview reader requests only three items and a new target render cannot expose the previous profile page
+  ---
+  duration_ms: 73.929839
+  type: 'test'
+  ...
+# Subtest: visibility invalidation retires an in-flight public response and resets its page cursor
+ok 9 - visibility invalidation retires an in-flight public response and resets its page cursor
+  ---
+  duration_ms: 84.999768
+  type: 'test'
+  ...
+# Subtest: one stable ID is checkpointed as draft before photos, then all ready photos are published together
+ok 10 - one stable ID is checkpointed as draft before photos, then all ready photos are published together
+  ---
+  duration_ms: 3.569777
+  type: 'test'
+  ...
+# Subtest: native picker selection waits through same-owner focus revalidation and is revoked by a real switch
+ok 11 - native picker selection waits through same-owner focus revalidation and is revoked by a real switch
+  ---
+  duration_ms: 4.01958
+  type: 'test'
+  ...
+# Subtest: a same-owner focus refresh queued behind an old load resumes the new actor read instead of staying loading
+ok 12 - a same-owner focus refresh queued behind an old load resumes the new actor read instead of staying loading
+  ---
+  duration_ms: 3.987551
+  type: 'test'
+  ...
+# Subtest: unknown draft save allows only reconciliation and preserves local photos without replaying the write
+ok 13 - unknown draft save allows only reconciliation and preserves local photos without replaying the write
+  ---
+  duration_ms: 0.734315
+  type: 'test'
+  ...
+# Subtest: unknown photo upload is verified once and never uploaded again under that asset ID
+ok 14 - unknown photo upload is verified once and never uploaded again under that asset ID
+  ---
+  duration_ms: 0.554702
+  type: 'test'
+  ...
+# Subtest: pending uploads display progress only on the active photo while ready and queued photos retain their own labels
+ok 15 - pending uploads display progress only on the active photo while ready and queued photos retain their own labels
+  ---
+  duration_ms: 6.878719
+  type: 'test'
+  ...
+# Subtest: a failed upload displays the warning, explicit verification displays progress, and a pending result keeps writes locked
+ok 16 - a failed upload displays the warning, explicit verification displays progress, and a pending result keeps writes locked
+  ---
+  duration_ms: 1.399153
+  type: 'test'
+  ...
+# Subtest: an uncertain photo can be explicitly abandoned; a late private upload is not attached
+ok 17 - an uncertain photo can be explicitly abandoned; a late private upload is not attached
+  ---
+  duration_ms: 0.542203
+  type: 'test'
+  ...
+# Subtest: double click and a hard identity change cannot continue a late draft-save acknowledgement
+ok 18 - double click and a hard identity change cannot continue a late draft-save acknowledgement
+  ---
+  duration_ms: 0.26964
+  type: 'test'
+  ...
+# Subtest: late prepared bytes from a revoked owner never dispatch an upload
+ok 19 - late prepared bytes from a revoked owner never dispatch an upload
+  ---
+  duration_ms: 1.487477
+  type: 'test'
+  ...
+# Subtest: editing a public announcement preserves its first publication time and deletion detaches photos
+ok 20 - editing a public announcement preserves its first publication time and deletion detaches photos
+  ---
+  duration_ms: 0.390562
+  type: 'test'
+  ...
+# Subtest: same text and state with a different revision do not acknowledge an uncertain write
+ok 21 - same text and state with a different revision do not acknowledge an uncertain write
+  ---
+  duration_ms: 0.272935
+  type: 'test'
+  ...
+# Subtest: a concurrent saved version locks new writes until the owner explicitly chooses saved or local edits
+ok 22 - a concurrent saved version locks new writes until the owner explicitly chooses saved or local edits
+  ---
+  duration_ms: 0.471666
+  type: 'test'
+  ...
+# Subtest: a failed reconciliation keeps writes locked, while a reserved photo can be checked without reupload
+ok 23 - a failed reconciliation keeps writes locked, while a reserved photo can be checked without reupload
+  ---
+  duration_ms: 0.300466
+  type: 'test'
+  ...
+# Subtest: short announcements and text exactly at the preview limit remain complete
+ok 24 - short announcements and text exactly at the preview limit remain complete
+  ---
+  duration_ms: 2.400373
+  type: 'test'
+  ...
+# Subtest: a long paragraph becomes a bounded prefix at a word boundary without changing its saved text
+ok 25 - a long paragraph becomes a bounded prefix at a word boundary without changing its saved text
+  ---
+  duration_ms: 0.367257
+  type: 'test'
+  ...
+# Subtest: a post with many short paragraphs is compact even below the character limit
+ok 26 - a post with many short paragraphs is compact even below the character limit
+  ---
+  duration_ms: 0.121935
+  type: 'test'
+  ...
+# Subtest: unbroken text and emoji keep valid Unicode at the preview boundary
+ok 27 - unbroken text and emoji keep valid Unicode at the preview boundary
+  ---
+  duration_ms: 0.336531
+  type: 'test'
+  ...
+# Subtest: each card expands and collapses independently and displays the complete original text
+ok 28 - each card expands and collapses independently and displays the complete original text
+  ---
+  duration_ms: 58.856485
+  type: 'test'
+  ...
+# Subtest: a refreshed announcement cannot inherit expansion for different text
+ok 29 - a refreshed announcement cannot inherit expansion for different text
+  ---
+  duration_ms: 21.680902
+  type: 'test'
+  ...
+# Subtest: the real text component renders an accessible translated disclosure and no toggle on a short post
+ok 30 - the real text component renders an accessible translated disclosure and no toggle on a short post
+  ---
+  duration_ms: 208.281354
+  type: 'test'
+  ...
+# Subtest: two text disclosures in one render have distinct accessible targets
+ok 31 - two text disclosures in one render have distinct accessible targets
+  ---
+  duration_ms: 56.191131
+  type: 'test'
+  ...
+# Subtest: owner requests carry the captured bearer and bind returned data to the exact active profile
+ok 32 - owner requests carry the captured bearer and bind returned data to the exact active profile
+  ---
+  duration_ms: 7.666304
+  type: 'test'
+  ...
+# Subtest: an uncertain save or malformed receipt is never automatically retried
+ok 33 - an uncertain save or malformed receipt is never automatically retried
+  ---
+  duration_ms: 1.110755
+  type: 'test'
+  ...
+# Subtest: safe error codes are allowed but remote text is never surfaced
+ok 34 - safe error codes are allowed but remote text is never surfaced
+  ---
+  duration_ms: 0.877582
+  type: 'test'
+  ...
+# Subtest: public 10-item multilingual page fits the scoped 128 KiB budget and has no owner fields
+ok 35 - public 10-item multilingual page fits the scoped 128 KiB budget and has no owner fields
+  ---
+  duration_ms: 4.018188
+  type: 'test'
+  ...
+# Subtest: cursor changes replace pages, permit back-navigation branches and reject loops
+ok 36 - cursor changes replace pages, permit back-navigation branches and reject loops
+  ---
+  duration_ms: 0.359796
+  type: 'test'
+  ...
+# Subtest: owner photo bytes use an authenticated bounded request and are not given a public URL
+ok 37 - owner photo bytes use an authenticated bounded request and are not given a public URL
+  ---
+  duration_ms: 1.044245
+  type: 'test'
+  ...
+# Subtest: background demand keeps three active reads while all ten eventually complete
+ok 38 - background demand keeps three active reads while all ten eventually complete
+  ---
+  duration_ms: 454.710737
+  type: 'test'
+  ...
+# Subtest: bounded backlog rejects overflow and queued/active cancellation is idempotent
+ok 39 - bounded backlog rejects overflow and queued/active cancellation is idempotent
+  ---
+  duration_ms: 98.443054
+  type: 'test'
+  ...
+# Subtest: synchronous completion drains a bounded queue without reentrant over-allocation
+ok 40 - synchronous completion drains a bounded queue without reentrant over-allocation
+  ---
+  duration_ms: 49.494158
+  type: 'test'
+  ...
+# Subtest: offscreen cards and horizontally clipped thumbnails have no source until observed
+ok 41 - offscreen cards and horizontally clipped thumbnails have no source until observed
+  ---
+  duration_ms: 49.53517
+  type: 'test'
+  ...
+# Subtest: real image hooks share the three-slot lane and display all ten images
+ok 42 - real image hooks share the three-slot lane and display all ten images
+  ---
+  duration_ms: 53.598736
+  type: 'test'
+  ...
+# Subtest: selected main and viewer reads start immediately despite a full background lane
+ok 43 - selected main and viewer reads start immediately despite a full background lane
+  ---
+  duration_ms: 25.71965
+  type: 'test'
+  ...
+# Subtest: a failed background image detaches before the next queued source starts
+ok 44 - a failed background image detaches before the next queued source starts
+  ---
+  duration_ms: 28.134094
+  type: 'test'
+  ...
+# Subtest: unmounting an active background image cancels its source before releasing its slot
+ok 45 - unmounting an active background image cancels its source before releasing its slot
+  ---
+  duration_ms: 24.095495
+  type: 'test'
+  ...
+# Subtest: unmounting a queued or unobserved image never starts it later
+ok 46 - unmounting a queued or unobserved image never starts it later
+  ---
+  duration_ms: 23.7166
+  type: 'test'
+  ...
+# Subtest: a stalled request fails after 65 seconds and the next request can finish
+ok 47 - a stalled request fails after 65 seconds and the next request can finish
+  ---
+  duration_ms: 27.737091
+  type: 'test'
+  ...
+# Subtest: a queued deadline removes its demand rather than starting an obsolete request
+ok 48 - a queued deadline removes its demand rather than starting an obsolete request
+  ---
+  duration_ms: 36.9753
+  type: 'test'
+  ...
+# Subtest: late events from an earlier A cannot settle a new A after A -> B -> A
+ok 49 - late events from an earlier A cannot settle a new A after A -> B -> A
+  ---
+  duration_ms: 20.038298
+  type: 'test'
+  ...
+# Subtest: explicit retry preserves the exact URL and rejects an old element error
+ok 50 - explicit retry preserves the exact URL and rejects an old element error
+  ---
+  duration_ms: 22.675961
+  type: 'test'
+  ...
+# Subtest: effect replay restores only the newly granted foreground source
+ok 51 - effect replay restores only the newly granted foreground source
+  ---
+  duration_ms: 21.150777
+  type: 'test'
+  ...
+# Subtest: effect replay releases and reacquires a background slot without leaving a blank image
+ok 52 - effect replay releases and reacquires a background slot without leaving a blank image
+  ---
+  duration_ms: 45.448803
+  type: 'test'
+  ...
+# Subtest: a stale permitted ticket cannot bypass a full queue or settle its replacement after effect replay
+ok 53 - a stale permitted ticket cannot bypass a full queue or settle its replacement after effect replay
+  ---
+  duration_ms: 26.400013
+  type: 'test'
+  ...
+# Subtest: failed thumbnail becomes a real image after its own main image succeeds
+ok 54 - failed thumbnail becomes a real image after its own main image succeeds
+  ---
+  duration_ms: 28.649516
+  type: 'test'
+  ...
+# Subtest: main-success recovery retries once per source; repeated failure remains explicitly retryable
+ok 55 - main-success recovery retries once per source; repeated failure remains explicitly retryable
+  ---
+  duration_ms: 28.091049
+  type: 'test'
+  ...
+# Subtest: a distinct legacy thumbnail URL is not recovered using another main URL
+ok 56 - a distinct legacy thumbnail URL is not recovered using another main URL
+  ---
+  duration_ms: 27.898456
+  type: 'test'
+  ...
+# Subtest: all ten thumbnail controls stay selectable and load as their strip positions become visible
+ok 57 - all ten thumbnail controls stay selectable and load as their strip positions become visible
+  ---
+  duration_ms: 26.995571
+  type: 'test'
+  ...
+# Subtest: thumbnail failure and retry labels use the existing Estonian image translations
+ok 58 - thumbnail failure and retry labels use the existing Estonian image translations
+  ---
+  duration_ms: 23.932418
+  type: 'test'
+  ...
+# Subtest: switching a thumbnail source resets recovery and ignores the old failed element
+ok 59 - switching a thumbnail source resets recovery and ignores the old failed element
+  ---
+  duration_ms: 22.723448
+  type: 'test'
+  ...
+# Subtest: thumbnail layout renders only small images and opens the clicked photo in the modal
+ok 60 - thumbnail layout renders only small images and opens the clicked photo in the modal
+  ---
+  duration_ms: 182.712252
+  type: 'test'
+  ...
+# Subtest: single-photo thumbnail opens by keyboard activation and closing never leaves a large inline image
+ok 61 - single-photo thumbnail opens by keyboard activation and closing never leaves a large inline image
+  ---
+  duration_ms: 82.389597
+  type: 'test'
+  ...
+# Subtest: thumbnail viewer preserves touch swipe navigation without an inline hero
+ok 62 - thumbnail viewer preserves touch swipe navigation without an inline hero
+  ---
+  duration_ms: 59.318718
+  type: 'test'
+  ...
+# Subtest: navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+ok 63 - navigation alone hides after three seconds; enlargement, thumbnails and keyboard entry remain available
+  ---
+  duration_ms: 68.690698
+  type: 'test'
+  ...
+# Subtest: pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+ok 64 - pointer movement or entry reveals arrows and each interaction starts a fresh three seconds
+  ---
+  duration_ms: 52.8564
+  type: 'test'
+  ...
+# Subtest: photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+ok 65 - photo and thumbnail selection reveal navigation, including selecting the current thumbnail
+  ---
+  duration_ms: 146.062602
+  type: 'test'
+  ...
+# Subtest: keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+ok 66 - keyboard focus keeps navigation visible, then blur starts another idle period; mouse focus does not pin arrows
+  ---
+  duration_ms: 71.451109
+  type: 'test'
+  ...
+# Subtest: enlarged-view navigation has a fresh idle period on opening, movement and reopening
+ok 67 - enlarged-view navigation has a fresh idle period on opening, movement and reopening
+  ---
+  duration_ms: 101.916359
+  type: 'test'
+  ...
+# Subtest: touch gestures reveal the arrows after inactivity and preserve swipe navigation
+ok 68 - touch gestures reveal the arrows after inactivity and preserve swipe navigation
+  ---
+  duration_ms: 73.176456
+  type: 'test'
+  ...
+# Subtest: the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+ok 69 - the first non-mouse tap in a hidden-arrow viewer gutter reveals controls without closing; visible background taps still close
+  ---
+  duration_ms: 106.825879
+  type: 'test'
+  ...
+# Subtest: cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+ok 70 - cancelled idle callbacks cannot hide new activity and all timer work stops on unmount or losing multiple photos
+  ---
+  duration_ms: 96.458016
+  type: 'test'
+  ...
+# Subtest: shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+ok 71 - shared gallery arrows, thumbnails and keyboard select exact sources and wrap in order
+  ---
+  duration_ms: 71.491089
+  type: 'test'
+  ...
+# Subtest: enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+ok 72 - enlarging uses a modal dialog, exact full source and restores focus/scroll on Escape or close
+  ---
+  duration_ms: 94.982277
+  type: 'test'
+  ...
+# Subtest: viewer navigation and language changes keep selection and the exact authorized URL
+ok 73 - viewer navigation and language changes keep selection and the exact authorized URL
+  ---
+  duration_ms: 96.996773
+  type: 'test'
+  ...
+# Subtest: a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+ok 74 - a horizontal touch swipe changes the photo without opening the viewer; vertical scrolling and cancel do not navigate
+  ---
+  duration_ms: 41.31072
+  type: 'test'
+  ...
+# Subtest: empty/single galleries and a replaced selection never create invalid image requests
+ok 75 - empty/single galleries and a replaced selection never create invalid image requests
+  ---
+  duration_ms: 169.536713
+  type: 'test'
+  ...
+# Subtest: ordinary listings retain medium/thumb/full choices, image order and cover fallback
+ok 76 - ordinary listings retain medium/thumb/full choices, image order and cover fallback
+  ---
+  duration_ms: 5.058189
+  type: 'test'
+  ...
+# Subtest: en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 77 - en: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 73.982623
+  type: 'test'
+  ...
+# Subtest: et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+ok 78 - et: actual SSR output has a keyboard image button, labelled navigation and selected thumbnail
+  ---
+  duration_ms: 73.741658
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3089.383925

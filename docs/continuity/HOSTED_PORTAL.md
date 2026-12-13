@@ -1,61 +1,63 @@
-# Selqiro — teadete kujundusparanduse paigaldus
+# Selqiro — teadete loetavuse parandus
 
-12.12.2026 Europe/Tallinn. Paigaldatud alus on
-`main 3c92d96da20f8f2a8963a6368a3402dcf8049e1a`,
-puu `1cb171a37371343b9bfee2c6eb19388b1da1ae6c`.
+13.12.2026 Europe/Tallinn. Paigaldatud ja vastu võetud alus:
+`main 3b8b44432ec798912f04593b110615999787e270`,
+puu `da0885d4392232bcf37561a7ec690b79952e5980`.
 Portaal: <https://selqiro.vercel.app>.
 
-## Paigaldatud ja vastu võetud
+## Lõpetatud eelmine paigaldus
 
-Maci jätkamisraport lõppes 12.12 kell 14:00:36 Tallinna aja järgi olekuga
-`complete`: üks SQL-kirjutuskatse, eraldi read-only järelkontroll ning
-commit/push on kinnitatud. 82 rakenduse testi ja 77 buildifaili säilisid
-kontrollitult; jätk neid uuesti ei käivitanud. GitHubi main-puu kattub.
-Sama `3c92d96` on kasutaja kuvatõmmisel **Ready 56s / Production**.
-Kasutaja kinnitas teate lisamist.
+13.12 jätkamisraport lõppes `complete`, push on eraldi kinnitatud ja
+GitHubi main kattub. 43 varasemat testi ning tööüleandmise kontroll
+säilisid; üks uus build lõpetas koos sõltuvuslinkide järelkontrolliga.
+Kasutaja Verceli pildil on sama commit **Ready 33s / Production**.
+Kasutaja kinnitas teate avamist, pisipildist galerii avamist ja fotode
+salvestumist. Täpne tõendiulatus:
+`announcement-presentation-accepted-20261213.json`.
+Eelmisi paigaldus- ega jätkamiskäske ei korrata.
 
-Täpsed seosed ja piirid: `profile-announcements-accepted-20261212.json`.
-Teadete paigaldus, selle diagnostika ja jätkamiskäsk on lõpetatud.
-Varasemad pakid ja päevikud jäävad ajalooks.
+## Uus muudatus
 
-## Praegune muudatus
+Teated saavad töö sinisest eristuva sooja roosaka tunnusvärvi. Pikk teade
+avaneb samas kaardis „Näita kogu teksti” nupust ning sulgub „Näita vähem”
+nupust. Foto poolelioleva üleslaadimise juures näidatakse edenemist;
+tegelik kinnitamata tulemus jätab senise kontrollinõude alles.
 
-Uus `work/teadete-vaade-20261212` tööharu lisab avalikule teatele suure pildi
-asemel pisipildirea, millest avaneb galerii valitud foto juures. Teadete
-värvus on lilla ning salvestamise/avaldamise nupp saab üheselt tumeda tausta.
-Muudatuse leping: `docs/architecture/profile-announcement-presentation-20261212.md`.
+## Üks käsk
 
-## Üks käivituskäsk
-
-Laadi uus `selqiro-teadete-kujundus-20261212.zip` alla ja paki lahti
-Downloads-kausta. Tavapärases Selqiro terminalis:
+Paki `selqiro-teadete-loetavus-20261213.zip` Downloads-kausta. Tavapärases
+Selqiro projekti terminalis käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teadete-kujundus-20261212/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavus-20261213/uuenda.py" --publish
 ```
 
-Käsk kontrollib main-haru, täpset lähteversiooni, puhast tööpuud ja indexit
-ning kinnitatud GitHubi sihtkohta. See hangib räsiga seotud tööharu commit’i,
-kontrollib selle eelkäijat ja puud, uuendab kohaliku main-haru, teeb
-sihitud rakendusetestid, tööüleandmise kontrolli ning värske build’i.
-Alles seejärel saadab sama commit’i GitHubi main-harusse ja kontrollib
-kaugseisu eraldi. Andmebaasipäringuid selles paranduses ei ole.
+See iseseisev pakk ei vaja vanade ZIP-ide kaustu. Paigaldaja kontrollib
+tegelikku main-haru, HEAD-i, tööpuud/indexit ja kinnitatud remote'i enne
+kirjutusi. Räsiga seotud kandidaat peab olema üks otsene `3b8b444` laps.
+Järgnevad täpsed sihitud testid, genereeritud tööüleandmise kontroll,
+värske build ja selle väljundite kontroll. Alles seejärel toimub sama
+commit'i push ning eraldi remote'i lugemine.
 
-Kui kohalik töö või remote on vahepeal muutunud, säilib see ja käsk peatub.
-Lõpus väljastatakse täpne uus `SAADA SEE FAIL: <path>` raport ning Finder
-valib sama faili. Raporti puudumisel tuleb saata kuvatud STOP-rida.
-Uut tööharu PR-i ei ühendata enne selle käivituse lõpetamist eraldi.
+Andmebaasi, Storage'i, sõltuvusi ega keskkonnaseadeid ei muudeta.
+Juba kinnitatud samme taaskasutatakse ainult identsete sisendite ja
+build'i väljundite korral. Ebaselget build'i ega push'i ei korrata pimesi.
+Varem väljastatud pakid, päevikud ja kasutaja muudatused säilivad.
 
-## Pärast uut Ready / Production kinnitust
+Lõpus prinditakse `SAADA SEE FAIL: <täpne tee>` ja Finder valib sama
+uue JSON-faili. Saada see raport. Kui raportit ei teki, saada STOP-rida.
+Selle väljalaske draft-PR on ülevaatamiseks; seda ei ühendata enne
+paigaldaja lõpetamist eraldi.
 
-1. Ava olemasoleva teate muutmine: „Salvesta muudatused” peab olema tumelilla
-   ja loetav; uuel teatel on eraldi „Salvesta mustand”.
-2. Ava avaliku profiili Värske info: tekstile järgnevad väikesed pisipildid.
-   Vajuta teist pilti — galerii peab algama teisest fotost.
-3. Kontrolli sulgemist, edasi/tagasi liikumist ja sama vaadet telefonis.
-   Salvestamisel jääb aktiivse profiili senine haldusvoog samaks.
+## Pärast sama commit'i Ready / Production kinnitust
 
-Varem eraldi kinnitamata teate mustandi taasavamist, profiilide eraldatust
-ning telefoni avaldamist saab kontrollida sama lühikese kasutuskäigu käigus.
-Uudiste koondvoog ei ole selle kujundusparanduse osa; see on järgmine töö,
-kus ühendatakse aktiivse profiili enda ja tema jälgitavate profiilide avalik sisu.
+1. Võrdle Värske info roosakat ja Töö sinist tausta.
+2. Ava pikk teade „Näita kogu teksti” nupust ning sulge „Näita vähem” nupust.
+   Lühikesel teatel avamisnuppu pole. Proovi sama telefonis.
+3. Lisa kaks fotot ja avalda teade. Üleslaadimise ajal peab olema
+   „Laadin pilti üles…”, pärast valmimist „Pilt on valmis”. Veateadet
+   näidatakse ainult tegeliku kinnitamata tulemuse puhul.
+4. Ava avaliku teate teisest pisipildist galerii ja kontrolli sulgemist.
+
+Seejärel jätkub kokkulepitud Uudiste vaade: aktiivse profiili enda ja
+tema jälgitavate profiilide avalik sisu, serveris piiratud lehekülgedena.

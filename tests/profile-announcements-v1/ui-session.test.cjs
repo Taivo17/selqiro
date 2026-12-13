@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
-const {loader, deferred} = require('../helpers/jobs-public-loader.cjs');
+const {loader, deferred, language} = require('../helpers/jobs-public-loader.cjs');
+const {React, renderToStaticMarkup} = require('../publication-followup-v1/client-render-runtime.cjs');
 const load = loader();
 const {AnnouncementEditorSession} = load('src/features/profile-announcements/model/announcementEditorSession.ts');
 const {AnnouncementOwnerLease} = load('src/features/profile-announcements/model/ownerLease.ts');
@@ -12,6 +13,10 @@ const file = () => new File([new Uint8Array([1, 2, 3])], 'test.png', {type: 'ima
 const postFor = (attempt, extra = {}) => ({id: attempt.announcementId, identityId: I, userId: U, revision: attempt.nextRevision,
   text: attempt.text.trim(), state: attempt.state, updatedAt: stamp, firstPublishedAt: attempt.state === 'published' ? stamp : null,
   photos: attempt.assetIds.map(id => ({id, width: 100, height: 75})), ...extra});
+
+const PhotoStatus = loader({'src/shared/i18n/V2LanguageProvider.tsx': language('et')})
+  ('src/features/profile-announcements/components/AnnouncementPhotoStatus.tsx').default;
+const photoStatusHtml = (view, index = 0) => renderToStaticMarkup(React.createElement(PhotoStatus, {status: view.photos[index].status, phase: view.phase}));
 
 function fixture(options = {}) {
   let serial = 5, saved = options.saved ?? null, actorAbort = new AbortController();
@@ -87,6 +92,55 @@ test('unknown photo upload is verified once and never uploaded again under that 
   await f.session.save('published');
   assert.deepEqual(f.calls.map(call => call.kind), ['save', 'upload', 'verify', 'save']);
   assert.equal(f.calls[1].input.assetId, f.calls[2].assetId);
+});
+
+test('pending uploads display progress only on the active photo while ready and queued photos retain their own labels', async () => {
+  const first = deferred(), second = deferred(), entered = [deferred(), deferred()];
+  let uploads = 0;
+  const f = fixture({upload: (_who, input) => {
+    const index = uploads++;entered[index].resolve(input);
+    return index === 0 ? first.promise : second.promise;
+  }});
+  f.session.setText('Kahe pildiga teade');f.add();f.add();
+  const saving = f.session.save('published'), firstInput = await entered[0].promise;
+  let view = f.session.getSnapshot();
+  assert.equal(view.phase, 'uploading');assert.equal(view.photos[0].status, 'unknown', 'retain the no-replay guard while awaiting a receipt');
+  assert.match(photoStatusHtml(view), /Laadin pilti üles…/);assert.doesNotMatch(photoStatusHtml(view), /ei õnnestunud|Kontrollin pilti/);
+  assert.match(photoStatusHtml(view, 1), /Uus pilt/);assert.doesNotMatch(photoStatusHtml(view, 1), /Laadin pilti|ei õnnestunud/);
+  await f.session.save('published');assert.equal(uploads, 1);
+
+  first.resolve({assetId: firstInput.assetId, status: 'ready', width: 100, height: 75});
+  const secondInput = await entered[1].promise;view = f.session.getSnapshot();
+  assert.match(photoStatusHtml(view), /Pilt on valmis/);assert.doesNotMatch(photoStatusHtml(view), /Laadin pilti|ei õnnestunud/);
+  assert.match(photoStatusHtml(view, 1), /Laadin pilti üles…/);assert.doesNotMatch(photoStatusHtml(view, 1), /ei õnnestunud/);
+  second.resolve({assetId: secondInput.assetId, status: 'ready', width: 100, height: 75});await saving;
+  view = f.session.getSnapshot();assert.equal(view.phase, 'editing');assert.equal(view.post.state, 'published');
+  assert.ok(view.photos.every(photo => photo.status === 'ready'));
+  assert.deepEqual(f.calls.map(call => call.kind), ['save', 'upload', 'upload', 'save']);
+});
+
+test('a failed upload displays the warning, explicit verification displays progress, and a pending result keeps writes locked', async () => {
+  const upload = deferred(), entered = deferred(), verification = deferred();let reads = 0;
+  const f = fixture({upload: (_who, input) => {entered.resolve(input);return upload.promise;},
+    verify: async (_who, _id, assetId) => ++reads === 1 ? verification.promise : {assetId, status: 'ready', width: 100, height: 75}});
+  f.session.setText('Kontrollitav teade');f.add();const saving = f.session.save('published'), input = await entered.promise;
+  upload.reject(new AnnouncementError('outcome_unknown'));await saving;
+  let view = f.session.getSnapshot();assert.equal(view.phase, 'uncertain');
+  assert.match(photoStatusHtml(view), /Pildi lisamise tulemust ei õnnestunud kinnitada/);
+  await f.session.save('published');assert.equal(f.calls.filter(call => call.kind === 'upload').length, 1);
+
+  const checking = f.session.check();view = f.session.getSnapshot();
+  assert.equal(view.phase, 'checking');assert.match(photoStatusHtml(view), /Kontrollin pilti…/);
+  assert.doesNotMatch(photoStatusHtml(view), /ei õnnestunud|Laadin pilti/);
+  verification.resolve({assetId: input.assetId, status: 'reserved', width: null, height: null});await checking;
+  view = f.session.getSnapshot();assert.equal(view.phase, 'uncertain');assert.equal(view.message, 'photoPending');
+  assert.match(photoStatusHtml(view), /Pildi lisamise tulemust ei õnnestunud kinnitada/);
+  await f.session.save('published');assert.equal(f.calls.filter(call => call.kind === 'save').length, 1);
+
+  await f.session.check();assert.equal(f.session.getSnapshot().phase, 'editing');
+  assert.match(photoStatusHtml(f.session.getSnapshot()), /Pilt on valmis/);
+  await f.session.save('published');assert.equal(f.session.getSnapshot().post.state, 'published');
+  assert.deepEqual(f.calls.map(call => call.kind), ['save', 'upload', 'verify', 'verify', 'save']);
 });
 
 test('an uncertain photo can be explicitly abandoned; a late private upload is not attached', async () => {

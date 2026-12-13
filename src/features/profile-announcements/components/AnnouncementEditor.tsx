@@ -9,6 +9,7 @@ import { AnnouncementEditorSession } from "../model/announcementEditorSession";
 import { announcementClient } from "../api/announcementClient";
 import { prepareAnnouncementPhoto } from "../model/photoPreparation";
 import AnnouncementPhotoPreview from "./AnnouncementPhotoPreview";
+import AnnouncementPhotoStatus from "./AnnouncementPhotoStatus";
 import type { AnnouncementOwner, AnnouncementOwnerLease } from "../model/ownerLease";
 import type { ConversationActorContext } from "../../listing-conversation/model/useConversationActor";
 import { announcementButton, announcementCompactButton, announcementDestructiveButton, announcementFieldFocusClass, announcementLinkClass, announcementNeutralButton, announcementSecondaryButton, announcementSectionClass, announcementTheme } from "../../../shared/marketplace/announcementTheme";
@@ -85,7 +86,7 @@ function EditorForm({session, actor, ready}: {session: AnnouncementEditorSession
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {view.photos.map((photo, index) => <div key={photo.id} className="min-w-0 rounded-[22px] border border-neutral-200 p-3">
           <AnnouncementPhotoPreview photo={photo} announcementId={view.id} actor={actor} alt={t("photoAlt", {index: index + 1})} />
-          <p className="mt-3 text-xs font-semibold text-neutral-600">{t(photo.status === "ready" ? "photoReady" : photo.status === "unknown" ? "photoUnknown" : "photoLocal")}</p>
+          <AnnouncementPhotoStatus status={photo.status} phase={view.phase} />
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={announcementCompactButton} disabled={!ready || (!editable && !(view.phase === "uncertain" && photo.status === "unknown"))}
               onClick={() => session.removePhoto(photo.id)}>{t("removePhoto")}</button>

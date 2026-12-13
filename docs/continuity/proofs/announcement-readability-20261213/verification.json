@@ -1,0 +1,87 @@
+{
+  "format": "selqiro-announcement-readability-verification-v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "application_tests": {
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "tests/profile-announcements-v1/ui-owner-hook.test.cjs",
+      "tests/profile-announcements-v1/ui-owner-photo-preview.test.cjs",
+      "tests/profile-announcements-v1/ui-public-card.test.cjs",
+      "tests/profile-announcements-v1/ui-public-reader.test.cjs",
+      "tests/profile-announcements-v1/ui-session.test.cjs",
+      "tests/profile-announcements-v1/ui-text-disclosure.test.cjs",
+      "tests/profile-announcements-v1/ui-transport.test.cjs",
+      "tests/public-photo-gallery.test.cjs",
+      "tests/public-media-loading-v1/frontend.test.cjs"
+    ],
+    "log": "application-tests.log"
+  },
+  "lint": {
+    "exit_code": 0,
+    "files": [
+      "src/features/profile-announcements/components/AnnouncementEditor.tsx",
+      "src/features/profile-announcements/components/AnnouncementPhotoStatus.tsx",
+      "src/features/profile-announcements/components/AnnouncementText.tsx",
+      "src/features/profile-announcements/components/PublicAnnouncementCard.tsx",
+      "src/features/profile-announcements/model/announcementEditorSession.ts",
+      "src/features/profile-announcements/model/announcementTextPreview.ts",
+      "src/features/profile-announcements/model/messages.ts",
+      "src/features/profile-announcements/model/photoStatusMessage.ts",
+      "src/features/profile-announcements/model/useAnnouncementText.ts",
+      "src/shared/marketplace/announcementTheme.ts"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 24.093,
+    "configuration": "synthetic build-only Supabase URL/key; no cloud writes"
+  },
+  "routes": 72,
+  "application_inputs": {
+    "count": 980,
+    "before_file": "app-inputs-before.json",
+    "unchanged_after_tests_and_build": true
+  },
+  "build_outputs": {
+    "proof": "build-output-proof.json",
+    "same_project_dependency_links_accepted": 2
+  },
+  "runner": {
+    "passed_groups": 23,
+    "proof": "tests/announcement-readability-runner-proof.json",
+    "scope": "Real temporary Git/journals/files; app commands simulated at runner test boundary."
+  },
+  "browser": {
+    "status": "not_run",
+    "attempts": [
+      {
+        "tool": "local Playwright Chromium",
+        "result": "/usr/bin/chromium is a wrapper; /usr/lib/chromium/chromium binary absent."
+      },
+      {
+        "tool": "Playwright browser installation",
+        "result": "Browser download returned HTTP 403 Site Unavailable; browser was not installed."
+      }
+    ],
+    "scope": "New component/browser/physical-phone rendering is not claimed. Existing3b8b444 real gallery acceptance is recorded separately. Targeted rendered-component and deferred-session tests, TypeScript and real app build passed."
+  },
+  "independent_review": "Read-only review of presentation, upload states and installer found no blocking issue. Not a real Mac execution.",
+  "mac_new_release": "not_performed",
+  "production_new_release": "not_performed",
+  "database_write": "not_performed",
+  "storage_write": "not_performed",
+  "evidence_sha256": {
+    "app-inputs-before.json": "cee72f1064b293a899911328e05dc1f408526547fbda3e59b45c6bae50969ba2",
+    "app-paths-manifest.json": "3ce39f4214fcd77b0d36898b5ab7e2236bf8b353ede47ab4430228733171cf68",
+    "application-tests.log": "73e4f62a1465d6a3b7197e1ad1c90ae353d48057f8f7cf34085b873e559776eb",
+    "browser-availability.json": "7e6f3d74d28cb3c96bd6c9fc6e23687aa75fef369d53061b551410536f680649",
+    "build-output-proof.json": "c8dc52207dc73aea3f30a12adacad55c1ae544512533140b2743466bed4759b7",
+    "build-result.json": "110300ebeeaf34f735e04a92376864db736d0522bb3aa1a9b123a88c291ca7cd",
+    "build.log": "104bb61248ebd42adb41a1341b39fa6a8b31b3f0d77ca45ffd47232f9c171fca",
+    "lint-result.json": "7fecf97304dd50a0c140842dddf3872ff783a8d1dcf2061a0f62df02616cae9a",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test-files.json": "ac14b4b71ec1fdc8ee3febcdf62ed85945814868039dc3ad4d4afbdfafa2c6bb"
+  }
+}

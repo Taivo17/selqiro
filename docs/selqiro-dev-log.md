@@ -4424,3 +4424,27 @@ Päris brauseri/telefoni katset ei väideta; selle tulemus jääb eraldi.
 Uus väike Git-põhine kasutajaliidese paigaldaja läbis 19/19 kontrolli.
 Pakett seob pärast commit’i täpse lähtepuu, 43 rakenduse testi ja värske
 buildi nõude. SQL-i ega varasemaid suuri paigalduspakke ei käivitata.
+
+
+## 12.12.2026 — teadete kujunduse build-väljundite kontrolli jätk
+
+Maci 15:01 UTC raport: kohalik main 3b8b444, 43 testi ja handoff läbitud,
+build exit 0; järelkontroll peatus EXTERNAL_INPUT_SYMLINK_REFUSED juures enne
+väljundiräside salvestamist ja push’i. Algne range .next piir tõrjub Next.js-i
+suhtelisi pakilinke sama projekti kontrollitud node_modules-kausta.
+
+Uus eraldi jätk lubab täpselt need kontrollitud sõltuvuslingid, säilitab
+algse range sisendikontrolli ning varasemad 43 testi/handoff-tõendi. Üks uus
+build seob seekord väljundiräsid. Algne päevik on ainult loetav; uuel jätkul
+on eraldi päevik ja ühe-katse build/push piir. Rakenduse kood jääb 3b8b444;
+Production/main on seni 3c92d96. Uudiste töö järgneb selle kujunduse vastuvõtule.
+
+
+## 2026-12-13 — teadete galerii vastu võetud; loetavuse ja foto oleku täpsustus
+
+- Vastu võetud `3b8b444`: 13.12 lõpetatud jätkamisraport (SHA-256 `40cfc54f1b3ad97b04caa357f2abdba9d666137027d556e04bf36a3d6c55a44b`), GitHubi main, sama Ready 33s / Production ning kasutaja teate/galerii kinnitus. Eelmise jooksu 43 testi ja handoff säilisid, üks uus build ning push kinnitatud; algne päevik säilis.
+- Teadete ühine palett muutus soojaks roosakaks; töö sinine säilib. Pikk avalik teade näitab lühikest algust ja pakub „Näita kogu teksti” / „Näita vähem”. Avamine on eraldi kaardi olek, säilitab teksti ning ei tee võrgupäringut.
+- Foto `unknown` märge enne await upload’i oli vajalik korduskirjutuse tõkkeks, kuid UI näitas seda liiga vara veana. Uus väike esitlusabiline eristab uploading/checking edenemist tegelikust uncertain hoiatusest. Seansi kirjutus- ja taastamisloogikat ei muudetud.
+- 78/78 sihitud rakenduse kontrolli, kümne faili ESLint, TypeScript ja värske Next.js 16.4.6 build läbisid; 980 rakendussisendi räsi säilisid. Uue paigaldaja 23/23 kontrollrühma ja päris build’i lubatud sõltuvuslinkide järelkontroll läbisid.
+- Brauserikatse ei käivitunud puuduva binaari tõttu; allalaadimine tagastas HTTP 403. Uut Safari/telefoni/Productioni kasutust ei väideta. Täpsed tõendid: `docs/continuity/proofs/announcement-readability-20261213/verification.json`.
+- Uus iseseisev `selqiro-teadete-loetavus-20261213` paigaldaja kasutab eraldi päevikut ning seob kandidaadi otse paigaldatud `3b8b444` alusega. Varasema jätkamise `cc7780b` lähtekood tuuakse sellesse lähtepuusse säilitatud kujul; varasemaid ZIP-e ega päevikuid ei muudeta. SQL-i/Storage’i kirjutusi pole. Uue kandidaadi Maci paigaldus ning Ready / Production jäävad järgmisteks tõenditeks.
