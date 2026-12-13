@@ -1,0 +1,35 @@
+{
+  "format": "selqiro-owner-content-removal-release-contract-v1",
+  "baseline_sha256": "24e92a0c543bd5ee7f7e4e6784375358c54b859a887cbfddda369afedb6d00ce",
+  "installed_sha256": "b912f29733823148fedb684c39fa66a1d7640552d513fd7242d3275a44e1cc3d",
+  "source_base_commit": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+  "sql_sha256": {
+    "01-state.sql": "15558b883338fcaea4de8b76ca8c869402a236ed9e16d2d6d2afbb2b7ffa96e5",
+    "02-service.sql": "b0b570ee9270e6d547fed78fe470cc9dfbae0e8307449f71db4f5080c5cc9495",
+    "03-horse.sql": "4abc1df00f557bab64c481dfc5ff4911814ef9becfafa835023dd45e7e7e2000",
+    "04-job.sql": "d15fee5fb0fa585a4c790ae065b471bae6f09189dded30f7d456fdb4b20fd2ab",
+    "05-rpc.sql": "6e46e72ea136d60b73123bd225d405a9f41a7ce7a252fe28c173391c3495dde7",
+    "06-legacy.sql": "5e948ac679f32af19e8f1805c969ba4c852a5a3947d74fd0a6ebaf70037856d6",
+    "catalog-query.sql": "05cfbdc5ef8d3e33fbd6db926f07778c0374f7bead7bbb172fd8f442f442b149",
+    "execution-prerequisite.sql": "bd1b525a08a9927223aaa7d633c8123b78a1698e25a77b2ed9a3b9773cac31fc",
+    "changes.sql": "cd7036081a53ac3b36d337d2fcfd33b077f6d3bba9128a2305d717ab5f32e379",
+    "preflight.sql": "992f7c12a7e98f1627199116740448ec8c55b068416761edfb2f77a4044326da",
+    "apply.sql": "99ec4aaa7b7690269447670f9d4b89b98baea01e4cb8a683a770f0c524da4686",
+    "verify.sql": "5ec62d99a5fa6ce9b4710b00380ce3c1064f3505a8ace31cf8f9e1394eb5394b"
+  },
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "removal_verified",
+    "authority_verified",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ],
+  "new_provider_resources": false,
+  "installer_deletes_user_content": false,
+  "catalog_source": "Exact retained application SQL in an isolated PostgreSQL 17.6 fixture; hosted metadata is independently checked before any write."
+}

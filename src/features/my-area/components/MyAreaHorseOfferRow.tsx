@@ -20,9 +20,9 @@ import OwnerListingActions from "./OwnerListingActions";
 
 type Props = { item: MyAreaHorseOfferMarketplaceItemRow; now: number; busy: boolean; disabled: boolean;
   activeIdentityId: string | null; ownerActor?: PublicationActor | null;
-  onRenew: () => void; onStatus: (status: ListingStatus) => void };
+  onRenew: () => void; onStatus: (status: ListingStatus) => void; onDelete?: () => void };
 
-export default function MyAreaHorseOfferRow({ item, now, busy, disabled, activeIdentityId, ownerActor, onRenew, onStatus }: Props) {
+export default function MyAreaHorseOfferRow({ item, now, busy, disabled, activeIdentityId, ownerActor, onRenew, onStatus, onDelete }: Props) {
   const { language, r } = useMarketplaceTranslation();
   const { t } = useV2Translation(accountUiMessages);
   const isWanted = item.contentVariant === "wanted";
@@ -77,15 +77,9 @@ export default function MyAreaHorseOfferRow({ item, now, busy, disabled, activeI
       <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 md:hidden">{t("price")}</span>
       <p className="min-w-0 break-words text-base font-black">{r(priceLabel)}</p>
     </div>
-    {status ? <OwnerListingActions itemKey={item.key} title={label} status={status} activity={activity} busy={busy}
-      disabled={disabled || !item.canChangeStatus} canRenew={canRenew} editHref={editHref} onRenew={onRenew} onStatus={onStatus} />
-      : <div className="grid min-w-0 gap-2">
-        <span className="inline-flex min-h-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-100 px-3 py-2 text-xs font-bold text-neutral-700">
-          {r(OWNER_HORSE_STATUS_LABELS[item.sourceStatus] || item.statusLabel)}
-        </span>
-        {editable ? <Link href={editHref} aria-disabled={disabled} tabIndex={disabled ? -1 : undefined}
-          onClick={event => { if (disabled) event.preventDefault(); }}
-          className="inline-flex min-h-10 items-center justify-center rounded-full border border-neutral-200 px-3 py-2 text-xs font-bold">{t("edit")}</Link> : null}
-      </div>}
+    <OwnerListingActions itemKey={item.key} title={label} status={status ?? item.sourceStatus} activity={activity} busy={busy}
+      disabled={disabled} canChangeStatus={item.canChangeStatus} canRenew={canRenew} editHref={editable ? editHref : null}
+      unavailableLabel={r(OWNER_HORSE_STATUS_LABELS[item.sourceStatus] || item.statusLabel)} onRenew={onRenew} onStatus={onStatus}
+      onDelete={item.identityId === activeIdentityId && isUploadUuid(item.contentId) ? onDelete : undefined} />
   </article>;
 }

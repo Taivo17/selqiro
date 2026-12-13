@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "method": "GET",
+      "path": "/v2/my-area",
+      "status": 200,
+      "expected": 200,
+      "bytes": 32981,
+      "sha256": "39dadde1afbee9e4688b3a5be0a6a3b58a8a43eaf21162c6f502c7611f8217cb",
+      "cache_control": "s-maxage=31536000"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/my-area/jobs",
+      "status": 200,
+      "expected": 200,
+      "bytes": 15461,
+      "sha256": "6404dc4c71cc269fe622f345f79eab008bc6125ec434fe37d8e772f8435af309",
+      "cache_control": "s-maxage=31536000"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/owner-content-removal/remove",
+      "status": 405,
+      "expected": 405,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache_control": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/owner-content-removal/remove",
+      "status": 404,
+      "expected": 404,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache_control": "private, no-store"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/owner-legacy-listing-removal/remove",
+      "status": 405,
+      "expected": 405,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache_control": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/owner-legacy-listing-removal/remove",
+      "status": 404,
+      "expected": 404,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cache_control": "private, no-store"
+    }
+  ],
+  "boundary": "Actual Next production build and local HTTP server. Build-only noncredential Supabase URL/key; hosted runtime intentionally unconfigured, so POST endpoints fail closed. No signed-in browser or real provider calls were tested.",
+  "server_exit_code": 143
+}

@@ -1,0 +1,53 @@
+{
+  "format": "selqiro-announcement-readability-acceptance-v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "source_report": {
+    "filename": "selqiro-teadete-loetavuse-jatk-20261213-raport-20261213-112354Z-9a68cffcd89b.json",
+    "bytes": 282969,
+    "sha256": "90a006a930c09a56c7adf997edbde3cba700ae225e1c512190bcd2ccc9a7b329"
+  },
+  "application": {
+    "commit": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "tree": "e9e4869da5e82a6723400ffb87ecec2645ca2e77",
+    "local_phase": "complete",
+    "push": "verified",
+    "fresh_build": "passed",
+    "reused_application_tests": 78,
+    "handoff": "passed"
+  },
+  "supervision": {
+    "total_commands": 244,
+    "imported_historical_commands": 136,
+    "new_commands": 108,
+    "new_commands_cleanup": "confirmed",
+    "historical_unknown_build_rewritten": false,
+    "process_signals_sent": false
+  },
+  "build": {
+    "stdout_sha256": "2107bc3f2bf84eb27bf7148e0fa898b6acf8ac7e833c003687ff4cd18e0ba7ef",
+    "artifacts_sha256": "468cc8835a02daf527a4f4e43842de1a46fc743539149ff0d0ba8eae8f7c03d5",
+    "files": 3684,
+    "entries": 4034
+  },
+  "production": {
+    "source": "User supplied Vercel deployment screenshot in this conversation",
+    "commit_short": "a95f83b",
+    "branch": "main",
+    "state": "Ready",
+    "environment": "Production",
+    "build_seconds": 31
+  },
+  "user_interface_observed": [
+    "Rose announcement/Fresh Info section distinct from blue job section",
+    "Long announcement excerpt and Näita kogu teksti control",
+    "Thumbnail images remain visible",
+    "My Area announcement list still has all four rows and only edit action; user requested preview/deletion enhancement"
+  ],
+  "limits": [
+    "Screenshot does not by itself confirm expand/collapse click behavior.",
+    "No explicit new phone, identity switch, draft reopen or absence of upload-progress warning acceptance is inferred.",
+    "The continuation made no database change.",
+    "Earlier stopped report and sealed packages remain historical evidence and are not overwritten."
+  ],
+  "next_requested_scope": "My Area previews for announcements/services/jobs and easy per-item deletion for listings, services, jobs and announcements."
+}

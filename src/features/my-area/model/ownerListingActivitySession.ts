@@ -46,6 +46,7 @@ export class OwnerListingActivitySession {
   private filters: MyAreaListingsFilters = {};
   private locked = false;
   private pendingRead = false;
+  private deletionBlocked: () => boolean = () => false;
   constructor(private readonly deps: OwnerListingActivityDependencies) {}
   getSnapshot = () => this.state;
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
@@ -54,6 +55,12 @@ export class OwnerListingActivitySession {
     for (const listener of this.listeners) listener();
   }
   activate() { this.alive = true; }
+  setDeletionGuard(guard: (() => boolean) | null) { this.deletionBlocked = guard ?? (() => false); }
+  removeConfirmed(key: string, actor: ListingActivityActor) {
+    if (!this.alive || !sameListingActor(actor, this.state.actor)) return;
+    this.set({ listings: this.state.listings.filter(row => row.key !== key), confirmation: null,
+      notice: null, problem: null });
+  }
   deactivate() { this.alive = false; this.epoch++; }
   private current(epoch: number) { return this.alive && epoch === this.epoch; }
 
@@ -106,7 +113,7 @@ export class OwnerListingActivitySession {
     return row.contentType === "horse_offer" ? horseActivityStatus(row.sourceStatus) : row.status;
   }
   private canAct() {
-    return this.alive && !this.locked && !this.state.loading && !this.state.needsReload && !!this.state.actor;
+    return this.alive && !this.locked && !this.deletionBlocked() && !this.state.loading && !this.state.needsReload && !!this.state.actor;
   }
   requestRenewal(key: string) {
     if (!this.canAct()) return;

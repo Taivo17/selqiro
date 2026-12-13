@@ -1,0 +1,23 @@
+test_live_candidate_without_cwd_is_ambiguous_and_stops (__main__.CurrentRuntime.test_live_candidate_without_cwd_is_ambiguous_and_stops) ... ok
+test_local_probe_failure_is_durable_and_fails_closed (__main__.CurrentRuntime.test_local_probe_failure_is_durable_and_fails_closed) ... ok
+test_new_runtime_during_observation_is_ambiguous_and_stops (__main__.CurrentRuntime.test_new_runtime_during_observation_is_ambiguous_and_stops) ... ok
+test_present_repository_runtime_stops_without_signalling_historical_pid (__main__.CurrentRuntime.test_present_repository_runtime_stops_without_signalling_historical_pid) ... ok
+test_two_current_quiet_observations_do_not_reconstruct_old_cleanup (__main__.CurrentRuntime.test_two_current_quiet_observations_do_not_reconstruct_old_cleanup) ... ok
+test_all_original_command_consumers_are_rebound_before_real_git (__main__.Supervision.test_all_original_command_consumers_are_rebound_before_real_git) ... ok
+test_allowed_nonzero_exit_still_requires_observed_cleanup (__main__.Supervision.test_allowed_nonzero_exit_still_requires_observed_cleanup) ... ok
+test_bridge_preserves_original_exception_identity_and_safe_code (__main__.Supervision.test_bridge_preserves_original_exception_identity_and_safe_code) ... ok
+test_group_probe_failure_preserves_primary_failure_and_unknown_cleanup (__main__.Supervision.test_group_probe_failure_preserves_primary_failure_and_unknown_cleanup) ... ok
+test_missing_binding_module_stops_before_partial_rebinding (__main__.Supervision.test_missing_binding_module_stops_before_partial_rebinding) ... ok
+test_nested_historical_pending_record_is_not_relabeled_by_new_success (__main__.Supervision.test_nested_historical_pending_record_is_not_relabeled_by_new_success) ... ok
+test_old_pending_active_record_is_preserved_and_prevents_spawn (__main__.Supervision.test_old_pending_active_record_is_preserved_and_prevents_spawn) ... ok
+test_real_failure_keeps_exit_without_exporting_raw_output (__main__.Supervision.test_real_failure_keeps_exit_without_exporting_raw_output) ... ok
+test_real_stderr_bound_fails_with_prefix_evidence_and_cleanup (__main__.Supervision.test_real_stderr_bound_fails_with_prefix_evidence_and_cleanup) ... ok
+test_real_success_has_complete_hashes_exit_and_observed_cleanup (__main__.Supervision.test_real_success_has_complete_hashes_exit_and_observed_cleanup) ... ok
+test_real_timeout_stops_only_its_unreaped_owned_group (__main__.Supervision.test_real_timeout_stops_only_its_unreaped_owned_group) ... ok
+test_reaped_historical_pid_is_never_signalled_even_if_group_has_members (__main__.Supervision.test_reaped_historical_pid_is_never_signalled_even_if_group_has_members) ... ok
+test_spawn_error_keeps_safe_errno_and_does_not_invent_cleanup (__main__.Supervision.test_spawn_error_keeps_safe_errno_and_does_not_invent_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.287s
+
+OK

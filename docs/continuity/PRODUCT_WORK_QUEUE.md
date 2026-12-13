@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96` ning pisipiltide ja galerii `3b8b444` on paigaldatud ja oma tõendiulatuses vastu võetud. 13.12 kasutaja kinnitas teate ning pisipildist galerii avamist. Praegune täpsustus: töö sinisest erinev roosakas teadete toon, pika teksti avamine ja poolelioleva foto edenemisteade**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on paigaldatud oma tõendiulatuses. 13.12 uus Maci raport ning sama commit’i Ready / Production kinnitavad loetavuse jätku lõpetamist. Kasutaja uus vahetu soov: Minu ala teenuste, tööde ja teadete lühivaated ning kõigi sisuliikide lihtne kustutamine haldusreast**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -218,3 +218,20 @@ Rakenduse commit säilib; uus jätk kontrollib Next.js-i sõltuvuslinke ja teeb
 ## 13.12 teadete galerii vastuvõtt ja loetavus
 
 Lõpetatud jätkamisraport kinnitab 43 testi tõendite säilimist, uut edukat build’i koos sõltuvuslinkide kontrolliga ja main push’i. Sama `3b8b444` on GitHubis ning kasutaja Ready / Production kuvatõmmisel. Kasutaja kinnitas teadete ja pisipildist galerii avamist. Vastuvõtt: `announcement-presentation-accepted-20261213.json`. Uus loetavuse täpsustus on kirjeldatud `docs/architecture/announcement-readability-20261213.md`; selle järel jätkub Uudiste vaade.
+
+
+## 13.12 loetavuse paigalduse jätk — praegune järgmine tegevus
+
+78 testi ja handoff läbisid Macis a95f83b peal, kuid build’i lõpptulemus jäi `LOCAL_ERROR` järel salvestamata. Push ei alanud; main/viimane kinnitatud Production on 3b8b444. Kasuta ainult uut `selqiro-teadete-loetavuse-jatk-20261213/jatka.py --publish` käsku HOSTED_PORTAL.md järgi. See säilitab lõpetatud kontrollid ja teeb praeguse protsessiseisu kontrolli järel ühe uue build’i. Vana paigaldajat ei korrata. Seejärel sama a95f83b Ready / Production, lühike kasutuskatse ja kokkulepitud Uudiste etapp.
+
+## 13.12.2026 — Minu ala haldus enne Uudiseid
+
+Loetavuse jätk on vastu võetud failis `announcement-readability-accepted-20261213.json`.
+Kasutaja soovib kuulutuste olemasoleva „Vaata kõiki” eeskujul lühivaadet ka
+teenustele, töödele ja teadetele. Samuti soovib ta „Kustuta” tegevust samas
+kohas, kus muudab kuulutuse olekut, ning lihtsat kustutamist teistel sisuliikidel.
+
+Praegune teostus: kuni viis kirjet, „Vaata kõiki / Näita vähem”, üks nimeline
+kustutamise kinnitus ning serveri omandi- ja versioonikontroll. Paigaldus ja
+tegelik kustutamise kasutustee kinnitatakse eraldi. Uudiste etapp järgneb sellele.
+Arhitektuur: `../architecture/my-area-management-20261213.md`.

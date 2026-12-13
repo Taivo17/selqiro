@@ -1,3 +1,39 @@
+## 13.12.2026 — Minu ala lühivaated ja üksikkirje kustutamine ette valmistatud
+
+Kasutaja kinnitas a95f83b loetavuse paranduse Ready / Production kuvatõmmisega
+ja saatis lõpetatud Maci jätkuraporti (SHA-256
+90a006a930c09a56c7adf997edbde3cba700ae225e1c512190bcd2ccc9a7b329).
+Sama commit ja puu, üks uus build ning main push on kinnitatud; 78 varasemat
+testi säilisid. Vana LOCAL_ERROR paigaldajat ei korrata. Vastuvõtt on failis
+`continuity/announcement-readability-accepted-20261213.json`.
+
+Uus soov: teenuste, tööde ja teadete lühivaade nagu kuulutustel ning lihtne
+kustutamine otse Minu alast. Lahendus näitab alguses kuni viis kirjet,
+„Vaata kõiki / Näita vähem” ja üht nimelist kustutamise kinnitust. Kustutamise
+loogika on väikestes hook’ides ja adapterites; komponent esitab juhte.
+
+Teated ja uuema avaldamissüsteemi tavakuulutused kasutavad senist eemaldamist.
+Teenuse, töö ja hobuse jaoks lisandub privaatne muutumatu kviitung, piiratud
+omanikulugemised ning vana muutmis-/pildikirjutuse tõkked. Pooleli pildikäsud
+suletakse ja täpsed hallatud objektid antakse olemasolevasse koristusse.
+Vanemad arvulised kuulutused saavad eraldi kanoonilise rea ja piltide SHA-256
+versiooniga kustutamistee. Vestlused ja kirjutatud sõnumid säilivad; tundmatuid
+Storage’i radu ei tuletata URL-idest. Katkenud vastus taastatakse lugemisega.
+
+Kontrollid: 238 rakenduse testi, 43 native PostgreSQL 17.6 kontrollrühma,
+26 paigaldaja/pakendi kontrolli, värske Next 16.4.6 build ja kuus kohaliku HTTP
+serveri kontrolli. Brauseris sisselogitud kasutust ei tõendata: keskkonnas
+puudub Chromiumi binaar. Lintis säilivad kaks varasemat kategooria-efekti viga
+ja kaks varasemat img-hoiatust; uusi vigu pole. Täpne tõendipiir:
+`continuity/proofs/my-area-management-20261213/verification.json`.
+
+Uus iseseisev pakk seob täpse a95f83b baasi, kandidaadi, lähtepuu, 238 testi,
+muutmata küpsed protsessijälgimise moodulid ja SQL-i räsid. Andmebaasi lähteseis
+kontrollitakse enne üht kaitstud kirjutust; eraldi lugemine peab tulemuse
+kinnitama enne main push’i. Paigaldaja ise sisu ei kustuta. Maci jooks, uus
+Ready / Production ja kasutaja enda valitud testkirjete tegelik kustutamine
+jäävad väljastuse järgmiseks kinnituseks.
+
 ## 10.12.2026 — mustandi fotovalik arvutis ja telefonis vastu võetud; avaliku järjestuse ajaaudit
 
 Maci 15:20:55 Tallinn lõpetatud raport SHA-256
@@ -4448,3 +4484,14 @@ Production/main on seni 3c92d96. Uudiste töö järgneb selle kujunduse vastuvõ
 - 78/78 sihitud rakenduse kontrolli, kümne faili ESLint, TypeScript ja värske Next.js 16.4.6 build läbisid; 980 rakendussisendi räsi säilisid. Uue paigaldaja 23/23 kontrollrühma ja päris build’i lubatud sõltuvuslinkide järelkontroll läbisid.
 - Brauserikatse ei käivitunud puuduva binaari tõttu; allalaadimine tagastas HTTP 403. Uut Safari/telefoni/Productioni kasutust ei väideta. Täpsed tõendid: `docs/continuity/proofs/announcement-readability-20261213/verification.json`.
 - Uus iseseisev `selqiro-teadete-loetavus-20261213` paigaldaja kasutab eraldi päevikut ning seob kandidaadi otse paigaldatud `3b8b444` alusega. Varasema jätkamise `cc7780b` lähtekood tuuakse sellesse lähtepuusse säilitatud kujul; varasemaid ZIP-e ega päevikuid ei muudeta. SQL-i/Storage’i kirjutusi pole. Uue kandidaadi Maci paigaldus ning Ready / Production jäävad järgmisteks tõenditeks.
+
+
+## 2026-12-13 — loetavuse Maci build’i kinnitamata tulemuse jätk
+
+Maci 10:58 UTC raporti SHA-256 `75f5bec991c528fd68676ec02d296b0d01cbd201267c28cc31a99912da15d175` kinnitab kohaliku main a95f83b, 78 läbitud testi ja genereeritud handoff’i. Build’i käivituse kirje jäi running / cleanup pending olekusse; puuduvad exit-kood, väljundiräsid ja lõpetamistõend. `LOCAL_ERROR` ei anna algset erindit. Push ei alanud ning GitHubi main on eraldi lugemise järgi 3b8b444.
+
+Uus eraldi jätk säilitab algse ZIP-i ja päeviku, loeb täpselt seotud checkpoint’i ning kasutab põhjalikumat olemasolevat protsessijälgijat. 136 lõpetatud käsku ja mõlemad läbitud kontrollid säilivad; vana teadmata build’i kirjet ei muudeta lõpetatuks. Praeguste seotud runtime’ide kontroll ei saada vana PID-i järgi signaale. Identsete sisendite ja praeguse seotud runtime’i puudumise korral tehakse üks uus build, mille lõpetamine ja väljundid peavad olema kinnitatud enne sama a95f83b push’i. Rakenduse koodi ei muudeta.
+
+Jätku allikad on eraldi `work/teadete-loetavuse-jatk-20261213` harus; rakenduse PR #14 jääb a95f83b peale. Täpne käsk on HOSTED_PORTAL.md-s, tõendipiirid announcement-readability-stopped-20261213.json-is ning jätku kontrollid proofs/announcement-readability-continuation-20261213/verification.json-is. Uus Maci raport, Ready / Production ja päris kasutus on järgmised tõendid.
+
+Jätku kontrollid: 44/44 rühma (18 protsessijälgimine, 15 töövoog, 11 pakend) ja Python 3.9 süntaks läbisid. Tegelik saadetud raport valideeriti eraldi. Päris alamprotsessi- ning Git-katsed jooksid Linuxis koos testipõhise ps-adapteriga; Maci cwd-vaatlused ja Next build olid katses simuleeritud. Vana ZIP taastati bait-baidilt ning viis mature runtime-faili säilisid. Uut rakenduse build’i ega teste arenduskeskkonnas ei korratud.

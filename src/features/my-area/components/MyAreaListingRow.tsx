@@ -21,8 +21,9 @@ import ManagedOwnerImage from "../../listing-edit/components/ManagedOwnerImage";
 import OwnerListingActions from "./OwnerListingActions";
 
 type Props = { listing: MyAreaListingMarketplaceItemRow; now: number; busy: boolean; disabled: boolean;
-  activeIdentityId: string | null; ownerActor?: PublicationActor | null; onRenew: () => void; onStatus: (status: ListingStatus) => void };
-export default function MyAreaListingRow({ listing, now, busy, disabled, activeIdentityId, ownerActor, onRenew, onStatus }: Props) {
+  activeIdentityId: string | null; ownerActor?: PublicationActor | null; onRenew: () => void;
+  onStatus: (status: ListingStatus) => void; onDelete?: () => void };
+export default function MyAreaListingRow({ listing, now, busy, disabled, activeIdentityId, ownerActor, onRenew, onStatus, onDelete }: Props) {
   const { language: uiLanguage, t } = useV2Translation(accountUiMessages);
 
   const storedActivity = getListingActivity(listing.status, listing.activeUntil, now, uiLanguage);
@@ -54,7 +55,9 @@ export default function MyAreaListingRow({ listing, now, busy, disabled, activeI
         <ListingPrice price={listing} terms={listing.terms} labelClassName="text-base" />
       </div>
       <OwnerListingActions itemKey={listing.key} title={listing.title} status={listing.status} activity={activity}
-        closedLabel={listingClosedLabel(listing.terms, uiLanguage)} canRenew={canRenew} disabled={disabled} busy={busy} editHref={listing.editHref} onRenew={onRenew} onStatus={onStatus} />
+        closedLabel={listingClosedLabel(listing.terms, uiLanguage)} canRenew={canRenew} disabled={disabled} busy={busy}
+        editHref={listing.editHref} onRenew={onRenew} onStatus={onStatus}
+        onDelete={listing.identityId === activeIdentityId && isRenewableListingId(listing.id) ? onDelete : undefined} />
     </div>
   );
 }

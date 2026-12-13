@@ -1,63 +1,58 @@
-# Selqiro — teadete loetavuse parandus
+# Selqiro — Minu ala halduse paigaldus
 
-13.12.2026 Europe/Tallinn. Paigaldatud ja vastu võetud alus:
-`main 3b8b44432ec798912f04593b110615999787e270`,
-puu `da0885d4392232bcf37561a7ec690b79952e5980`.
-Portaal: <https://selqiro.vercel.app>.
+Seis: 13.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
+Teadete loetavuse parandus `a95f83b` on Maci raporti ja sama commit’i
+Ready / Production kuvatõmmise järgi paigaldatud. Selle vana jätkamiskäsku
+uuesti ei käivitata.
 
-## Lõpetatud eelmine paigaldus
+## Üks praegune käsk
 
-13.12 jätkamisraport lõppes `complete`, push on eraldi kinnitatud ja
-GitHubi main kattub. 43 varasemat testi ning tööüleandmise kontroll
-säilisid; üks uus build lõpetas koos sõltuvuslinkide järelkontrolliga.
-Kasutaja Verceli pildil on sama commit **Ready 33s / Production**.
-Kasutaja kinnitas teate avamist, pisipildist galerii avamist ja fotode
-salvestumist. Täpne tõendiulatus:
-`announcement-presentation-accepted-20261213.json`.
-Eelmisi paigaldus- ega jätkamiskäske ei korrata.
-
-## Uus muudatus
-
-Teated saavad töö sinisest eristuva sooja roosaka tunnusvärvi. Pikk teade
-avaneb samas kaardis „Näita kogu teksti” nupust ning sulgub „Näita vähem”
-nupust. Foto poolelioleva üleslaadimise juures näidatakse edenemist;
-tegelik kinnitamata tulemus jätab senise kontrollinõude alles.
-
-## Üks käsk
-
-Paki `selqiro-teadete-loetavus-20261213.zip` Downloads-kausta. Tavapärases
-Selqiro projekti terminalis käivita:
+Laadi uus `selqiro-minu-ala-haldus-20261213.zip` alla ja paki lahti Downloads-kausta.
+Tekkiva kausta nimi on `selqiro-minu-ala-haldus-20261213`.
+Tavapärases Selqiro terminalis käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavus-20261213/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-minu-ala-haldus-20261213/uuenda.py" --publish
 ```
 
-See iseseisev pakk ei vaja vanade ZIP-ide kaustu. Paigaldaja kontrollib
-tegelikku main-haru, HEAD-i, tööpuud/indexit ja kinnitatud remote'i enne
-kirjutusi. Räsiga seotud kandidaat peab olema üks otsene `3b8b444` laps.
-Järgnevad täpsed sihitud testid, genereeritud tööüleandmise kontroll,
-värske build ja selle väljundite kontroll. Alles seejärel toimub sama
-commit'i push ning eraldi remote'i lugemine.
+Varasemaid pakikaustu pole selle käsu jaoks vaja. Paigaldaja kontrollib
+olemasoleva `~/selqiro` projekti main-haru, tööpuud/indexit ja kinnitatud
+remote’i. Lähteversioon on täpne `a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26`.
+Kasutaja muudatusi ei kirjutata üle.
 
-Andmebaasi, Storage'i, sõltuvusi ega keskkonnaseadeid ei muudeta.
-Juba kinnitatud samme taaskasutatakse ainult identsete sisendite ja
-build'i väljundite korral. Ebaselget build'i ega push'i ei korrata pimesi.
-Varem väljastatud pakid, päevikud ja kasutaja muudatused säilivad.
+Järjekord: kontrollitud kandidaat → sihitud testid → üleandmise kooskõla →
+värske build → olemasoleva andmebaasi eelkontroll → üks kaitstud SQL-tehing →
+eraldi ainult lugemise kinnitus → sama commit’i main push.
 
-Lõpus prinditakse `SAADA SEE FAIL: <täpne tee>` ja Finder valib sama
-uue JSON-faili. Saada see raport. Kui raportit ei teki, saada STOP-rida.
-Selle väljalaske draft-PR on ülevaatamiseks; seda ei ühendata enne
-paigaldaja lõpetamist eraldi.
+Paigaldus ise ei kustuta ühtegi kuulutust, teenust, tööpakkumist ega teadet.
+Selle järel saab kasutaja portaalis valida konkreetse kirje ja kinnitada
+kustutamise. Uut Supabase’i projekti, kontosüsteemi ega teenuseühendust ei looda.
 
-## Pärast sama commit'i Ready / Production kinnitust
+## Raport ja peatumine
 
-1. Võrdle Värske info roosakat ja Töö sinist tausta.
-2. Ava pikk teade „Näita kogu teksti” nupust ning sulge „Näita vähem” nupust.
-   Lühikesel teatel avamisnuppu pole. Proovi sama telefonis.
-3. Lisa kaks fotot ja avalda teade. Üleslaadimise ajal peab olema
-   „Laadin pilti üles…”, pärast valmimist „Pilt on valmis”. Veateadet
-   näidatakse ainult tegeliku kinnitamata tulemuse puhul.
-4. Ava avaliku teate teisest pisipildist galerii ja kontrolli sulgemist.
+Lõpus näitab terminal `SAADA SEE FAIL: <täpne fail>` ja Finder valib sama
+unikaalse JSON-i. Saada see fail ning sama commit’i Ready / Production kinnitus.
+Kui raportit ei teki, saada kuvatud STOP-rida. Varasemaid raporteid säilitatakse.
 
-Seejärel jätkub kokkulepitud Uudiste vaade: aktiivse profiili enda ja
-tema jälgitavate profiilide avalik sisu, serveris piiratud lehekülgedena.
+Kui SQL-i vastus jääb ebaselgeks, kontrollitakse tulemust ainult lugemisega.
+Kui kontroll ei kinnita uut seisundit, main push ei alga. Ebaselget kirjutust
+või push’i automaatselt uuesti ei saadeta. Juba läbitud kontrolle kasutatakse
+uuesti ainult täpse lähtekoodi, sõltuvuste ja tõendite vastavuse korral.
+
+Draft-PR on muudatuse ülevaatamiseks. Ära ühenda seda enne paigaldaja käivitamist:
+paigaldaja seob andmebaasi tulemuse ja täpse kandidaat-commit’i avaldamise.
+
+## Pärast sama commit’i Ready / Productionit
+
+1. Ava Minu ala: teenused, tööpakkumised ja teated on alguses kuni viis kirjet.
+   Rohkema sisu puhul ava „Vaata kõiki” ja seejärel „Näita vähem”.
+2. Vali kuulutuse või teenuse haldusmenüüs „Kustuta”; tööl ja teatel on see
+   otse rea juures. Esmalt vali kinnituses „Loobu” ja veendu, et sisu jääb alles.
+3. Kustuta üks enda valitud testkirje iga sisuliigi juures. Veendu, et just
+   see kirje kaob ja järgmine kirje jääb alles. Kui piltide lõppkoristus on
+   ootel, eristab kasutajaliides seda juba kustutatud sisust.
+4. Vaheta Taivo Garaazi ja Milline Vedu profiili. Haldus ja kinnitused peavad
+   jääma aktiivse profiili piiresse. Telefonis kontrolli samade nuppude kasutust.
+
+Pärast selle etapi vastuvõttu järgneb aktiivse profiili enda ja tema jälgitavate
+profiilide avaldatud sisu ühine Uudiste vaade.

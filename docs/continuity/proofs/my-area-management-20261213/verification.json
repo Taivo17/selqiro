@@ -1,0 +1,81 @@
+{
+  "format": "selqiro-my-area-management-verification-v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "source_base": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+  "branch": "work/minu-ala-haldus-20261213",
+  "application": {
+    "passed": 238,
+    "failed": 0,
+    "skipped": 0,
+    "files": {
+      "tests/my-area-management/announcements.test.cjs": "1bb75ecea1e75a64e18142aa39c00d052ecad5c21a46d022e1779708c161608d",
+      "tests/my-area-management/removal-server.test.cjs": "5f0e01b2fb378bd4c8f7b6104844a409ed0f4fbe25c22c3d577565cd5fcb5e5d",
+      "tests/my-area-management/legacy-removal.test.cjs": "9935e0d509f4c4d4a0325858ef77a21dc0eddacde40ba3b53c80a351e6cebb60",
+      "tests/my-area-management-v1/service-job-preview.test.cjs": "71cf1941ea438dc34a3756f5c97140c6aba2c8aebdc6094d10694d9aed1a7219",
+      "tests/my-area-management-v1/service-job-removal-hook.test.cjs": "90f01eee4db0f4bb8eadad9ed742beb39d073fba39c5037af0e548ee1aa1a6d4",
+      "tests/owner-content-deletion.test.cjs": "db3fc56dfd7395f91a416c9aa38527c40d841ef382ade53e22544fbda9bd3cd4",
+      "tests/owner-listing-activity.test.cjs": "223765bbd5d465faecb814ad7ca247c98609bf0d31eba7721c663a05b18159c9",
+      "tests/horse-my-area-parity.test.cjs": "b16144b6c64fbb6da4d29afc3f461eef98e1540046104495afafd69170ba962a"
+    },
+    "source_hashes_file": "application-source-hashes.json",
+    "source_hashes_sha256": "9371f1afbbcc097b6697cb3412ffa6b849c7cb16873930b2b797c369379ab904"
+  },
+  "database": {
+    "passed_groups": 43,
+    "native_postgres": "17.6",
+    "guarded_envelope_executed": true,
+    "proof_path": "tests/my-area-management/sql/proof/native-proof.json",
+    "proof_sha256": "57949d8adbfdd3d07874b0e4388e39e1cfe13501051f9ba2c8b5e5212f2b3f80",
+    "recorded_inputs_verified": 136,
+    "baseline_sha256": "24e92a0c543bd5ee7f7e4e6784375358c54b859a887cbfddda369afedb6d00ce",
+    "installed_sha256": "b912f29733823148fedb684c39fa66a1d7640552d513fd7242d3275a44e1cc3d",
+    "contract_sha256": "dc6380cc92b8a02908aaf7899651e39aa1ae4621ea4e678184c5c1acba678e23",
+    "boundary": "Disposable local PostgreSQL with exact retained SQL, synthetic Auth rows and provider metadata; no hosted readiness or physical Storage deletion claim."
+  },
+  "installer": {
+    "passed": 26,
+    "failed": 0,
+    "python39_syntax_files": 14,
+    "proven_supervisor_files_unchanged": 5,
+    "boundary": "Real temporary local Git and journal files, fake CLI/Next boundaries, Linux ps adapter only in supervisor smoke test. Actual Mac run not performed."
+  },
+  "build": {
+    "passed": true,
+    "next": "16.4.6",
+    "typescript": "passed",
+    "boundary": "Linux build with noncredential https://selqiro-build.invalid public config. Initial build without public config stopped at prerender; corrected build-only fixture succeeded. This does not claim real service auth or a Mac build."
+  },
+  "local_http": {
+    "passed": 6,
+    "proof": "http.json",
+    "signed_in_browser_tested": false,
+    "boundary": "Actual Next production server, pages 200, methods refused, unconfigured capability POST404. Chromium binary unavailable."
+  },
+  "lint": {
+    "new_errors": 0,
+    "known_unchanged_errors": 2,
+    "known_unchanged_warnings": 2,
+    "proof": "lint.json"
+  },
+  "logs": {
+    "application-source-hashes.json": "9371f1afbbcc097b6697cb3412ffa6b849c7cb16873930b2b797c369379ab904",
+    "application-tests.log": "d8a80420e4ab49d7313faefe4a8f04316c7a3ecfbcb638c4d4f16627c09567ac",
+    "build.log": "f0fb0946d6a0425e7c003923709f4d2370477324e5482bceeec7599fd9ea0bd6",
+    "http.json": "48f1786c39ca8b87fd27147ed3a57d932ff66c159d604bef0e67e28cbc800ba4",
+    "lint.json": "b45cc68083816824d1c7559ab69e862dfcb48f0cd1f8e62b6053aa5899ed16ac",
+    "native-tests.log": "cd0d834194e7743155ec96f247ee24ddd3ebf8f7836132b6ce1fe8f5a76f4dfc",
+    "runner-tests.log": "0e24450ed9c14c50a4097bcb57ea008780ea5ca63427e11ccaaa830ba7ddd117"
+  },
+  "deployment": {
+    "database_changed": false,
+    "user_content_deleted": false,
+    "new_main_push_performed": false,
+    "mac_installation_report_required": true,
+    "same_commit_ready_production_required": true
+  },
+  "package_boundary": "Closed distributable verification is recorded separately after commit and ZIP sealing; this file does not claim a package has run on the user Mac.",
+  "source_review": {
+    "diff_check": "passes for code/documentation; raw test/build logs retain exact original whitespace and CR bytes",
+    "user_content_or_credentials_included": false
+  }
+}

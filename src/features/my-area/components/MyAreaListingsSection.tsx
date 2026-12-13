@@ -21,6 +21,10 @@ import MyAreaHorseOfferRow from "./MyAreaHorseOfferRow";
 import MyAreaListingRow from "./MyAreaListingRow";
 import ListingRenewalConfirmation from "./ListingRenewalConfirmation";
 import PublicationCleanupStatus from "./PublicationCleanupStatus";
+import OwnerDeleteConfirmation from "../../my-area-management/components/OwnerDeleteConfirmation";
+import { myAreaManagementMessages } from "../../my-area-management/model/myAreaManagementMessages";
+import { ownerListingDeletionMessages } from "../model/ownerListingDeletionMessages";
+import { useMyAreaListingDeletion } from "../model/useMyAreaListingDeletion";
 
 const LISTING_PREVIEW_LIMIT = 5;
 const ALL_CATEGORIES = "all";
@@ -28,6 +32,8 @@ const control = "min-h-11 min-w-0 rounded-full border border-neutral-200 bg-whit
 
 export default function MyAreaListingsSection() {
   const { language: uiLanguage, t } = useV2Translation(accountUiMessages);
+  const { t: manage } = useV2Translation(myAreaManagementMessages);
+  const { t: deletionText } = useV2Translation(ownerListingDeletionMessages);
 
   const listingManagementLimit = v2IntegrationEnabled() ? 100 : 500;
   const [searchInput, setSearchInput] = useState("");
@@ -38,6 +44,7 @@ export default function MyAreaListingsSection() {
   const state = useMyAreaListings({ limit: listingManagementLimit, offset: 0, statusFilter,
     searchQuery: debouncedSearch, storeCategoryFilter: selectedCategoryId === ALL_CATEGORIES ? null : selectedCategoryId });
   const { listings, loading, error, session } = state;
+  const deletion = useMyAreaListingDeletion(session);
   const { categories, loading: categoriesLoading, error: categoriesError } = useMyAreaStoreCategories();
   const now = useListingActivityClock();
   const lastIdentity = useRef<string | null>(null);
@@ -57,8 +64,9 @@ export default function MyAreaListingsSection() {
     if (id && id !== lastIdentity.current) { lastIdentity.current = id; setShowAll(false); }
   }, [state.actor?.identityId]);
   const editingSearch = searchInput.trim() !== debouncedSearch;
-  const busy = state.busyKey !== null;
-  const disabled = busy || loading || editingSearch || state.needsReload || state.confirmation !== null;
+  const busy = state.busyKey !== null || deletion.state.busy;
+  const disabled = busy || loading || editingSearch || state.needsReload || state.confirmation !== null || deletion.session.isBlocking();
+  const deletionFeedback = deletion.state.feedback ?? (deletion.state.recovery ? "uncertain" : null);
   const visible = showAll ? listings : listings.slice(0, LISTING_PREVIEW_LIMIT);
   const capped = listings.length >= listingManagementLimit;
   const filtersActive = !!searchInput.trim() || statusFilter !== "all" || selectedCategoryId !== ALL_CATEGORIES;
@@ -103,6 +111,15 @@ export default function MyAreaListingsSection() {
       </p>
     </div>
     {state.notice ? <p role="status" className="mb-4 rounded-2xl bg-neutral-50 p-4 text-sm">{renderUiMessage(uiLanguage, state.notice)}</p> : null}
+    {deletionFeedback ? <div role={deletion.state.recovery || deletionFeedback === "prepareFailed" ? "alert" : "status"}
+      className="mb-4 rounded-2xl border border-neutral-200 bg-white p-4 text-sm leading-6">
+      <p>{deletionText(deletionFeedback)}</p>
+      {deletion.state.recovery ? <button type="button" disabled={busy || loading}
+        onClick={() => { void deletion.session.check(deletion.state.recovery); }} className={`${control} mt-3`}>
+        {manage(deletion.state.checking ? "checking" : "checkOutcome")}
+      </button> : deletionFeedback === "prepareFailed" ? <button type="button" disabled={busy || loading}
+        onClick={() => { void session.reload(); }} className={`${control} mt-3`}>{t("reload_list")}</button> : null}
+    </div> : null}
     {state.problem || error ? <div role="alert" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
       <p className="text-sm leading-6">{renderUiMessage(uiLanguage, state.problem || error)}</p>
       <button type="button" disabled={busy || loading} onClick={() => { void session.reload(); }} className={`${control} mt-3`}>
@@ -120,14 +137,20 @@ export default function MyAreaListingsSection() {
         ? <MyAreaHorseOfferRow key={listing.key} item={listing} now={now} busy={state.busyKey === listing.key}
             disabled={disabled} activeIdentityId={state.actor?.identityId ?? null} ownerActor={state.actor}
             onRenew={() => session.requestRenewal(listing.key)}
-            onStatus={status => { void session.changeStatus(listing.key, status); }} />
+            onStatus={status => { void session.changeStatus(listing.key, status); }}
+            onDelete={() => { void deletion.session.request(listing); }} />
         : <MyAreaListingRow key={listing.key} listing={listing} now={now} busy={state.busyKey === listing.key}
             disabled={disabled} activeIdentityId={state.actor?.identityId ?? null} ownerActor={state.actor}
             onRenew={() => session.requestRenewal(listing.key)}
-            onStatus={status => { void session.changeStatus(listing.key, status); }} />)}
+            onStatus={status => { void session.changeStatus(listing.key, status); }}
+            onDelete={() => { void deletion.session.request(listing); }} />)}
     </div> : null}
     {state.confirmation ? <ListingRenewalConfirmation confirmation={state.confirmation} busy={busy}
       onCancel={() => session.cancelRenewal()} onConfirm={() => { void session.confirmRenewal(state.confirmation); }} /> : null}
+    {deletion.state.confirmation ? <OwnerDeleteConfirmation title={deletion.state.confirmation.title}
+      busy={deletion.state.busy} confirmDisabled={loading || editingSearch || state.needsReload}
+      onCancel={() => deletion.session.cancel()}
+      onConfirm={() => { void deletion.session.confirm(deletion.state.confirmation); }} /> : null}
     {v2IntegrationEnabled() && state.actor ? <PublicationCleanupStatus actor={state.actor} /> : null}
   </section>;
 }

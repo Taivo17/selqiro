@@ -1,0 +1,2441 @@
+{
+  "tables": [
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "horse_publication_private.commands",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "attempt_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "horse_offer_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "request_key",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_removal_horse_commands",
+          "enabled": "O",
+          "definition_sha256": "ac87008339ab67348ca7499ecdbecf5ca0fa49e5fdf093b8bf34d2153db8ec1b"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "jobs_private.requests",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "request_key",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_job_request_removed",
+          "enabled": "O",
+          "definition_sha256": "f282d07dffcc9231a1bb3539ccb43522b52a8a818d7d4f986d0f45bb4e67ee7b"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "owner_content_removal_private.legacy_receipts",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "expected_revision",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "listing_id",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "not_null": true
+        },
+        {
+          "name": "request_key",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "retained_urls",
+          "type": "text[]",
+          "default": "ARRAY[]::text[]",
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_legacy_receipt_immutable",
+          "enabled": "O",
+          "definition_sha256": "1b2f2eea7d732f8439b5008cf367546fdf9ced03ba5d63beee5e0e78d20a97bb"
+        },
+        {
+          "name": "owner_legacy_receipt_no_truncate",
+          "enabled": "O",
+          "definition_sha256": "6f9025e73e802ec40683ff6c34d7b4cc7178a579f9f6ca38543a8b20bd421613"
+        }
+      ],
+      "force_rls": false,
+      "removal_constraints": [
+        {
+          "name": "legacy_receipts_expected_revision_check",
+          "definition": "CHECK ((expected_revision ~ '^[0-9a-f]{64}$'::text))"
+        },
+        {
+          "name": "legacy_receipts_listing_id_check",
+          "definition": "CHECK ((listing_id > 0))"
+        },
+        {
+          "name": "legacy_receipts_listing_id_key",
+          "definition": "UNIQUE (listing_id)"
+        },
+        {
+          "name": "legacy_receipts_pkey",
+          "definition": "PRIMARY KEY (actor_user_id, request_key)"
+        },
+        {
+          "name": "legacy_receipts_removed_at_check",
+          "definition": "CHECK (isfinite(removed_at))"
+        },
+        {
+          "name": "legacy_receipts_request_key_check",
+          "definition": "CHECK ((request_key <> '00000000-0000-0000-0000-000000000000'::uuid))"
+        }
+      ],
+      "removal_policy_count": 0
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "MAINTAIN"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "REFERENCES"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRIGGER"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "TRUNCATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "UPDATE"
+        }
+      ],
+      "rls": true,
+      "kind": "r",
+      "name": "owner_content_removal_private.receipts",
+      "owner": "postgres",
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "content_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "content_type",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "expected_revision",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "not_null": true
+        },
+        {
+          "name": "request_key",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "retained_files",
+          "type": "integer",
+          "default": "0",
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_removal_receipt_immutable",
+          "enabled": "O",
+          "definition_sha256": "b2395bcc19311fdf2adb25636c02ed01668f9a2a172b48650e395f6a286f0773"
+        }
+      ],
+      "force_rls": false,
+      "removal_constraints": [
+        {
+          "name": "receipts_content_type_check",
+          "definition": "CHECK ((content_type = ANY (ARRAY['horse_offer'::text, 'service'::text, 'job'::text])))"
+        },
+        {
+          "name": "receipts_content_type_content_id_key",
+          "definition": "UNIQUE (content_type, content_id)"
+        },
+        {
+          "name": "receipts_expected_revision_check",
+          "definition": "CHECK ((expected_revision > 0))"
+        },
+        {
+          "name": "receipts_pkey",
+          "definition": "PRIMARY KEY (actor_user_id, request_key)"
+        },
+        {
+          "name": "receipts_removed_at_check",
+          "definition": "CHECK (isfinite(removed_at))"
+        },
+        {
+          "name": "receipts_retained_files_check",
+          "definition": "CHECK ((retained_files >= 0))"
+        }
+      ],
+      "removal_policy_count": 0
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.conversations",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "listing_id",
+          "type": "bigint",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_image_snapshot",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_price_snapshot",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_title_snapshot",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        }
+      ],
+      "triggers": [
+        {
+          "name": "guard_listing_contact",
+          "enabled": "O",
+          "definition_sha256": "9f8b81f4ae4f8d130ad94478ed80685d9c7f27e7aee9719023af9ce88491cdc7"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.horse_offer_images",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "horse_offer_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_removal_horse_images",
+          "enabled": "O",
+          "definition_sha256": "d26f613c5a2a6ecee6eb4a2e35a92cfdf683546d3734c995ee8a3f630ca12346"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.horse_offer_publication_events",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "horse_offer_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_removal_horse_events",
+          "enabled": "O",
+          "definition_sha256": "30d2b9c7c578c7bc72af30b8cf9b4c2b2438ff1217a82f8471ad37c76007954d"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.horse_offers",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "edit_revision",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_removal_horse_canonical",
+          "enabled": "O",
+          "definition_sha256": "a43964c3c0a7fb8100861c9362844c3aee8470541dae15449f677008e97ebe6d"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.jobs",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "edit_revision",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_job_removed",
+          "enabled": "O",
+          "definition_sha256": "016327430daa5985d0b9c4bfdf7b0cc6949a59d27a58c6ddf5e4cc5f054d20eb"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.listing_images",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "listing_id",
+          "type": "bigint",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "medium_url",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "original_url",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "thumb_url",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        }
+      ],
+      "triggers": [
+        {
+          "name": "guard_managed_image",
+          "enabled": "O",
+          "definition_sha256": "7a3a9dc48eb2bf3d76849bb21dc3e4f6f05632ebc55d1519a1cbd0b698007e60"
+        },
+        {
+          "name": "guard_managed_image_truncate",
+          "enabled": "O",
+          "definition_sha256": "a0863dd2891cb26310b81576b4c8fa79529f8ac2f71fef3e4726bff61a5c7a99"
+        },
+        {
+          "name": "owner_legacy_listing_image_removed",
+          "enabled": "O",
+          "definition_sha256": "e108872ca430bf94841f54cd5441a4e33a115b15f44714efe2880b077146377a"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.listing_store_categories",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "listing_id",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "store_category_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.listings",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "image",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "price_kind",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "price_revision",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": false
+        }
+      ],
+      "triggers": [
+        {
+          "name": "guard_managed_listing",
+          "enabled": "O",
+          "definition_sha256": "4f0be9cfbe2c4944cfa535935a54c9e0ce788ac1dfa10997c08abb51e94a5f3c"
+        },
+        {
+          "name": "owner_legacy_listing_removed",
+          "enabled": "O",
+          "definition_sha256": "237d8d52e9fa89e56243400743c02a3f0b735a8bcbd919b9e27c2dc07a40ec70"
+        },
+        {
+          "name": "trg_listing_price_guard_v2",
+          "enabled": "O",
+          "definition_sha256": "30614238d4f28767a6ea906e9ac363f1c0af54178de655228ee83ef5113bde58"
+        },
+        {
+          "name": "trg_listing_price_truncate_guard_v2",
+          "enabled": "O",
+          "definition_sha256": "993d7b546523d63e365f5cd1b4b9c9f154d1258c1ca3a1945b95e693d6afa5e8"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.messages",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "listing_id",
+          "type": "bigint",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_image",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_price",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "name": "listing_title",
+          "type": "text",
+          "default": null,
+          "not_null": false
+        }
+      ],
+      "triggers": [
+        {
+          "name": "guard_listing_contact",
+          "enabled": "O",
+          "definition_sha256": "248f04499944e433065b7b92fe5cb1f9db047c34878672603aab0514c88a0576"
+        },
+        {
+          "name": "protect_attached_message_photo_v2",
+          "enabled": "O",
+          "definition_sha256": "3de3c39d7e123e2dad88a3b8cb09f2a3319a741c917e56e5558d4b859629c945"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.service_images",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "service_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_service_image_removed",
+          "enabled": "O",
+          "definition_sha256": "60d84322ee7a42300593f29528f75b558024085ea4f6094e40ec562a4334e66c"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.service_store_categories",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "service_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_service_category_removed",
+          "enabled": "O",
+          "definition_sha256": "1f51319a3748245605728b2f251eed42da24b67e23702264997c980d15a9cec4"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "public.services",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "edit_revision",
+          "type": "bigint",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_service_removed",
+          "enabled": "O",
+          "definition_sha256": "7cd8bf5765d7d66d97f6f986682d3b5a1234bef4d2f1f66e726ee08d4a29e54e"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "service_publication_private.activity",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "service_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_service_activity_removed",
+          "enabled": "O",
+          "definition_sha256": "14cbd68e81e2f97ff151016bf7b9acbfd0868f814ce59677e22c4a34d0767935"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    },
+    {
+      "acl": null,
+      "rls": null,
+      "kind": "r",
+      "name": "service_publication_private.commands",
+      "owner": null,
+      "exists": true,
+      "columns": [
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "attempt_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "identity_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "request_key",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "service_id",
+          "type": "uuid",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "default": null,
+          "not_null": true
+        }
+      ],
+      "triggers": [
+        {
+          "name": "owner_service_attempt_removed",
+          "enabled": "O",
+          "definition_sha256": "95863855e5092fc97c3741d7360408ee57078e195c52b8a76211e1e921b45034"
+        }
+      ],
+      "force_rls": null,
+      "removal_constraints": null,
+      "removal_policy_count": null
+    }
+  ],
+  "functions": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "horse_publication_private.cleanup_object_eligible(p_object uuid, p_offer uuid)",
+      "security_definer": true,
+      "definition_sha256": "a2d52a35b55b4d960b5f76edb0b26412bb8ab4a17d0cf7510661d75cc928a332"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "horse_publication_private.is_public(p_offer uuid)",
+      "security_definer": true,
+      "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "horse_publication_private.lock_cleanup_context(p_user uuid, p_identity uuid, p_attempt uuid, p_request uuid)",
+      "security_definer": true,
+      "definition_sha256": "a7b16fcb9fd742939433a02661564b4368759377a347869c9622a6a388d26c3e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "jobs_private.require_actor(p_user uuid, p_identity uuid)",
+      "security_definer": true,
+      "definition_sha256": "76156dc56ee8a090d440c4fd8ab467d8fe86bd0d5a5e93e9bfd0329545572546"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "jobs_private.require_available_accounts_v1(p_actor uuid, p_owner uuid)",
+      "security_definer": true,
+      "definition_sha256": "8798e3caf0e56ccf1abe917a8575a9a6793dea78cd8632c3d0ac234da86b7a41"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_contact_private.guard_conversation()",
+      "security_definer": false,
+      "definition_sha256": "90068b5d030229736cdbaa57895a88c4ec4a5862ae09333552c4341b2e8447d7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_contact_private.guard_message()",
+      "security_definer": false,
+      "definition_sha256": "a1dd9f6d8c78809f18e66fae5964a4fbf4812c47c4ea8f7b415a919b96380dc4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.close_locked_attempt(p_id uuid, p_reason text)",
+      "security_definer": false,
+      "definition_sha256": "6322ab8bca5e47ce8f55d057be022c67322b6576a7ef8f295f9a0b2ec20fa7a5"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.guard_managed_image()",
+      "security_definer": false,
+      "definition_sha256": "3aef4fde473fb48d4f86e2be826db145468c37f28b41221022d9aae604458a89"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.guard_managed_listing()",
+      "security_definer": false,
+      "definition_sha256": "3af900d432e3446638193ecb32bb58908defe1887b8263e5dfd8182d10de8eeb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.multipart_object_fully_deleted(p_id uuid)",
+      "security_definer": false,
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.object_cleanup_state(p_id uuid)",
+      "security_definer": false,
+      "definition_sha256": "8f8fd911a7a61f5eb16847f474cfa8e1f387518e9a099fe3dc61e0d4268fe6b1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.protect_attempt()",
+      "security_definer": false,
+      "definition_sha256": "2a789df9b88b4be09d7ae4ccc7aa044a18c7b74f8034e7a41888f3c27f8c5117"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.protect_cleanup()",
+      "security_definer": false,
+      "definition_sha256": "bf611bd093ca79367c2ba02c2e369a21236775e44326209f7c119e6f71387906"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "listing_publication_private.require_actor(p_expected_user_id uuid, p_expected_identity_id uuid)",
+      "security_definer": false,
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "messaging_private_v2.protect_attached_photo()",
+      "security_definer": true,
+      "definition_sha256": "2654e1b0bc75581f598d5a0c4e17e7d4160bd14f1ada07b28656fe54cad2ce6f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "selqiro_listing_final_writer_v1",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "selqiro_listing_final_writer_v1",
+      "signature": "owner_content_removal_private.apply_legacy_delete(p_user uuid, p_identity uuid, p_listing bigint)",
+      "security_definer": true,
+      "definition_sha256": "4d5c486c22d131a71d6f87024ca4e77c8d5fd16b0ef684e601323cf679aab506"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.files_remaining(p_type text, p_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "522c9c27e64940b35cdd5ef3bfbe2684bdddd53809f91c5f8d3518e720d9d42e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.guard_job()",
+      "security_definer": true,
+      "definition_sha256": "5d778df2e0f65ec4350a9760997df90361c603c9084fb66f6a9886cfbc12d880"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.guard_legacy_image()",
+      "security_definer": true,
+      "definition_sha256": "17e392b0f71799b8c552956ed6d995c23416030c3d4902904d35b0a3c59f087e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.guard_legacy_listing()",
+      "security_definer": true,
+      "definition_sha256": "66be6e1ac7c17523122743e9ceffea6267490e69960a8f56fd459c556e26f337"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.guard_service()",
+      "security_definer": true,
+      "definition_sha256": "de5c0f98b256c38b5250b9693339a70006da3b8dd1ec96d041092102f8349375"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.is_removed(p_type text, p_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "3e4ee49555dd591b21a66a0ad31f4fac6bc007ecf5e8fe283096a46aacbb7e6c"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.legacy_command(p_id text, p_revision text, p_request uuid)",
+      "security_definer": false,
+      "definition_sha256": "09d2532ac55a6acb5f4a2470231f378c685b46ee6d169c92762f39a95e61ba23"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.legacy_delete_authorized(p_listing bigint)",
+      "security_definer": true,
+      "definition_sha256": "e593dc5742ca2865b3b40e8be0dbe7dcb58d34a724d4de8054c94175e4e0c54b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.legacy_listing_id(p_id text)",
+      "security_definer": false,
+      "definition_sha256": "c2b44d63631d1e8af22fb84b4e2d03b5c41ad3cb38b2239f7f626b3e8fbdf731"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.legacy_receipt_json(r owner_content_removal_private.legacy_receipts)",
+      "security_definer": false,
+      "definition_sha256": "4d45a8902866c937b220e4473eeaa04178c855e218e7ecf891b4df3ac6d8b8a0"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.legacy_snapshot(p_identity uuid, p_listing bigint)",
+      "security_definer": true,
+      "definition_sha256": "ea91371e74aa251a9f6b22d80d38c65d9854db29103f89c2bc5158bed39a3df4"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.match_legacy_receipt(r owner_content_removal_private.legacy_receipts, p_user uuid, p_identity uuid, p_listing bigint, p_revision text, p_request uuid)",
+      "security_definer": false,
+      "definition_sha256": "36abb7ee6870981a4f457e8962daf701d740f3f59a7233e2f321a9f3f577c1e5"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.match_receipt(r owner_content_removal_private.receipts, p_identity uuid, p_type text, p_id uuid, p_revision bigint)",
+      "security_definer": false,
+      "definition_sha256": "e5a8ff2d0d7d25c092d5f1315ded7b32ad26fe99c1a0d9adbe840825cb140603"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.protect_receipt()",
+      "security_definer": false,
+      "definition_sha256": "68c1c56883f5904719fde801a2dd84297e073f0376b60ce10aabf009c3d7b923"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.receipt_json(r owner_content_removal_private.receipts)",
+      "security_definer": true,
+      "definition_sha256": "4bdbe18cae790f7ac179c5246b56f152fb7fc5538b488bd5af1019f43a2ae72e"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.reject_removed_write()",
+      "security_definer": true,
+      "definition_sha256": "b55f1f5119ba45efe7fc4d169ae93e8fecef494a155e053a715480d3f46da28f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.remove_horse(p_user uuid, p_identity uuid, p_id uuid, p_revision bigint)",
+      "security_definer": true,
+      "definition_sha256": "f707fb18f9f03a9a893e0d4d6a68b4203418bbed52179ff80afb5c6a003e834d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.remove_job(p_user uuid, p_identity uuid, p_id uuid, p_revision bigint)",
+      "security_definer": true,
+      "definition_sha256": "23a77599385dfe83b8bfd100a0a18934ea719773a53384d978f614747f9275eb"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.remove_service(p_user uuid, p_identity uuid, p_id uuid, p_revision bigint)",
+      "security_definer": true,
+      "definition_sha256": "83210db20e19edd8184f122da2e6709c5ed702c8f8bda857d1c541390f92e190"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.require_actor(p_user uuid, p_identity uuid)",
+      "security_definer": true,
+      "definition_sha256": "43debf31d8f19dd215ef8cd7dbdf0eb22fc44be5a7b780f283ba71fc0393bdf8"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "owner_content_removal_private.valid_command(p_user uuid, p_identity uuid, p_type text, p_id uuid, p_revision bigint, p_request uuid)",
+      "security_definer": false,
+      "definition_sha256": "6815b912f8d5e21200afe60553c16f17a8c64a3c9322c8b834b7dfcf4b9caa1f"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "profile_location_private.lock_owner(p_expected_user_id uuid, p_expected_identity_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "7d39a3c29df91691eaa90f4f47744176dc493c177988c4e77ad9256ddf695422"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "profile_location_private.require_account(p_user uuid)",
+      "security_definer": true,
+      "definition_sha256": "e95d649dadf3a73887108c9d5b9961be4eb02966ed29be2e9e6b40fe837e2dcf"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.current_user_has_identity_access(p_identity_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_horse_offer_lifecycle_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_offer_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "35d6dae9a75a0d5128b8c4c1f147f8d6795a83bc5322180f8bdc9f001336c326"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_horse_offer_v1(p_offer_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "c27ef3439febc220d8f47c9f00ed55229daf5a7ea4205629eb91d30c66c5df13"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_job_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_job_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "24b4d54ba2a59ef956729f1bf8048758bc54e1b889c6aac72364e076c8d8d6de"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_job_with_location_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_job_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "79b4d4f63b6101f364c9f76259caeb4218481f13dd7ffb10a9f01ef4b9c79ed8"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_jobs_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer, p_cursor jsonb)",
+      "security_definer": true,
+      "definition_sha256": "35ec99b0eacfdde1c3588f40882be272146065736d6498a7d874a471650d56d1"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_legacy_listing_removal_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_listing_id text, p_expected_revision text, p_request_key uuid)",
+      "security_definer": true,
+      "definition_sha256": "3061f5151edead3abb7d95ce7d56c3acad61bdb3abb68b7ce77eeae06a453df7"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_managed_listing_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_listing_id text)",
+      "security_definer": true,
+      "definition_sha256": "71f35db152dcdb9336886cb826311c805367a3a16f86767b70a731c6562d595d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_marketplace_items_v1(p_result_limit integer, p_result_offset integer, p_status_filter text, p_search_query text, p_store_category_filter uuid)",
+      "security_definer": true,
+      "definition_sha256": "9e0eb741b3644a3f68b326d5bc3a6abbc5845dbea780d2a477f4a46237730d7c"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_owner_content_removal_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_content_type text, p_content_id uuid, p_expected_revision bigint, p_request_key uuid)",
+      "security_definer": true,
+      "definition_sha256": "1b734a3cc5cecb87fce4a76ab75466bd2fbc0b0371bcddb853f33630a3c8554b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_removed_content_cleanup_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_content_type text, p_content_id uuid, p_expected_revision bigint, p_request_key uuid)",
+      "security_definer": true,
+      "definition_sha256": "836473209e22d75f6315b9650312b134f2512d1c46628805084e971ccb5aed6a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "d976e0e960170066f823cd884b67fd7e6d941a85cb2055021dfe0d01ea277e1a"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_service_publication_snapshot_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid)",
+      "security_definer": true,
+      "definition_sha256": "de572df18411442feb4d6c2245b3be61c576809403eddf7c4e5497a60749b954"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_service_publications_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer, p_result_offset integer)",
+      "security_definer": true,
+      "definition_sha256": "ce39787f16abf63873a59fad705b0f695a3f8dedcdbed16c613ae2bac0725619"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.get_my_service_publications_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer, p_result_offset integer)",
+      "security_definer": true,
+      "definition_sha256": "efe09fb66079a24755437bd48d8c92a0867c2334d850be0a881f36e14890b69d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.guard_listing_price_v2()",
+      "security_definer": false,
+      "definition_sha256": "85077b6448d15ff3364a59da4f8aeef862ff59be4bb7782feb89398be0691525"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "security_definer": true,
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.listing_contact_is_managed_v1(p_conversation bigint, p_listing bigint)",
+      "security_definer": true,
+      "definition_sha256": "594d5c9f7b1e9f347965ac62dbfc7c546b45f94a77493eff5c0643de54f31e1b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.listing_final_guard_state_v1(p_listing bigint)",
+      "security_definer": true,
+      "definition_sha256": "f324a8cd29f266101502e934decf8f84d93ddeef8a24bdc0f4b39187f36e59ad"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.prepare_my_legacy_listing_removal_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_listing_id text)",
+      "security_definer": true,
+      "definition_sha256": "bf6f24264089f4d20ab934262584574e9a89246b954f159ebf31c45dbe2da28b"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.remove_my_legacy_listing_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_listing_id text, p_expected_revision text, p_request_key uuid)",
+      "security_definer": true,
+      "definition_sha256": "d1e80021b1ba16b05ce3118682f76712da95a756305fb8f920d43a1bc506eeab"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.remove_my_owner_content_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_content_type text, p_content_id uuid, p_expected_revision bigint, p_request_key uuid)",
+      "security_definer": true,
+      "definition_sha256": "5ff118885562f46f1e4a67b40b7c76c9bbe62bf2fb381225eb8df4d1f3341332"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.renew_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid, p_expected_active_until timestamp with time zone)",
+      "security_definer": true,
+      "definition_sha256": "39d98d7e3cfb6814d17827419d7781deb50ae5ecf5a2a4d47df4e44f92131a9d"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "public.set_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid, p_expected_revision text, p_expected_status text, p_status text)",
+      "security_definer": true,
+      "definition_sha256": "125b322f62f03d2b796c8edc5c02ea25796db9777bc2cad0fe958408c5f21018"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "service_publication_private.cleanup_object_eligible(p_object uuid, p_service uuid)",
+      "security_definer": true,
+      "definition_sha256": "8f572d57199f7258afc1746843ec760fe78c07585684e64d7b27551e1ad3dfe6"
+    },
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "owner": "postgres",
+      "signature": "service_publication_private.lock_cleanup_context(p_user uuid, p_identity uuid, p_attempt uuid, p_request uuid)",
+      "security_definer": true,
+      "definition_sha256": "89a8780bd8d925a0cdc11806d235f73bb09252ecca5b797350f2b30af69e61eb"
+    }
+  ],
+  "new_schema": {
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "CREATE"
+      },
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "USAGE"
+      },
+      {
+        "grantee": "selqiro_listing_final_writer_v1",
+        "grantable": false,
+        "privilege": "USAGE"
+      }
+    ],
+    "owner": "postgres",
+    "functions": 22,
+    "relations": 6
+  },
+  "legacy_listing_references": [
+    {
+      "name": "listing_terms_listing_id_fkey",
+      "relation": "listing_terms_private.listing_terms",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "listing_locations_listing_id_fkey",
+      "relation": "offer_location_private.listing_locations",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "ai_category_corrections_listing_id_fkey",
+      "relation": "public.ai_category_corrections",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "conversations_listing_id_fkey",
+      "relation": "public.conversations",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE SET NULL",
+      "delete_action": "n",
+      "initially_deferred": false
+    },
+    {
+      "name": "listing_boosts_listing_id_fkey",
+      "relation": "public.listing_boosts",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "listing_images_listing_id_fkey",
+      "relation": "public.listing_images",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "listing_store_categories_listing_id_fkey",
+      "relation": "public.listing_store_categories",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "listing_translations_listing_id_fkey",
+      "relation": "public.listing_translations",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE CASCADE",
+      "delete_action": "c",
+      "initially_deferred": false
+    },
+    {
+      "name": "messages_listing_id_fkey",
+      "relation": "public.messages",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE SET NULL",
+      "delete_action": "n",
+      "initially_deferred": false
+    },
+    {
+      "name": "reports_listing_id_fkey",
+      "relation": "public.reports",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (listing_id) REFERENCES public.listings(id) ON DELETE SET NULL",
+      "delete_action": "n",
+      "initially_deferred": false
+    }
+  ]
+}

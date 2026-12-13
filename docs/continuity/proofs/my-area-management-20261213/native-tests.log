@@ -1,0 +1,39 @@
+Captured accepted native baseline: 43 functions
+PASS generated read-only preflight recognizes the accepted baseline without creating removal objects
+PASS generated installer refuses a non-installer role before any release write
+PASS generated installer rejects exact retained-function drift and rolls back before creating removal objects
+PASS generated installer rejects a changed required canonical column before release writes
+PASS generated installer refuses an occupied new namespace instead of adopting unknown objects
+PASS generated installer rejects an inbound listing reference whose delete action changed
+PASS generated installer commits the reviewed modules and separate read-only verification matches the exact installed catalog
+PASS a second write attempt is refused while the installed state remains recoverable through read-only verification
+Installed removal modules: 01-state.sql, 02-service.sql, 03-horse.sql, 04-job.sql, 05-rpc.sql, 06-legacy.sql
+PASS removal RPCs allow authenticated role only and private receipts/helpers have no API table access
+PASS read-before-write reports an exact owned not-found command and refuses unknown or foreign targets
+PASS forged account, active-profile switch, foreign content and non-user JWT cannot remove the target
+PASS banned and deleted accounts fail under the retained locked account authority before a deletion
+PASS stale revision refuses removal without a receipt or canonical row mutation
+PASS a lost removal reply is recovered by the exact durable read receipt; same-key replay changes nothing
+PASS native concurrent identical requests produce one receipt and an identical response
+PASS native competing request keys for one target have exactly one winner
+PASS a canonical edit whose statement starts before removal commits waits and then rejects the fresh tombstone
+PASS private removal receipts are immutable, including privileged attempted replacement
+PASS horse removal hides the exact item, preserves event lineage and retires gallery before cleanup
+PASS horse removal checks current identity and revision before touching gallery
+PASS horse removal closes a prepared edit and keeps both its exact cleanup paths and published history
+PASS a gallery insert started before removal commits waits, then rejects the fresh tombstone without adding a photo
+PASS an actual prepare RPC started during removal waits and cannot mint a new command after deletion commits
+PASS legacy removal exposes only authenticated RPCs and keeps retained URL references private
+PASS legacy preparation preserves bigint text precision and binds only the active authorized profile
+PASS legacy confirmation rejects changed canonical content and changed photo associations without a removal marker
+PASS legacy deletion removes public content, preserves messages and reports, and truthfully retains unknown image references
+PASS legacy lost replies reconcile from the exact immutable receipt without a second destructive operation
+PASS upgraded structured-price legacy listings delete only through the exact final-writer receipt authority
+PASS legacy preparation refuses managed-publication rows and the accepted managed deletion remains operational
+PASS legacy removal is atomic when an unexpected restrictive reference prevents canonical deletion
+PASS legacy numeric-ID reuse and fresh photo writes are fenced after the deletion receipt commits
+PASS concurrent legacy removal requests resolve to one exact receipt, with different commands conflicting
+PASS a legacy reuse statement started during removal waits and sees the committed receipt
+PASS a legacy image statement started during removal waits and sees the committed receipt
+{"proof":"/workspace/scratch/9822f7adfc46/selqiro/tests/my-area-management/sql/proof","passed":43}
+Fixture stopped: /tmp/selqiro-owner-removal-xec2fK

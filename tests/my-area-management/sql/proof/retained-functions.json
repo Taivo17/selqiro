@@ -1,0 +1,245 @@
+{
+  "accepted_source_commit": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+  "functions": [
+    {
+      "name": "auth.role",
+      "source": "tests/profile-following-v1/sql-fixture.sql",
+      "body_sha256": "925a4caecb62a7b1f09af87e75465847e16ea0c2c13207448c2c1c180ab2b215",
+      "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b"
+    },
+    {
+      "name": "auth.uid",
+      "source": "tests/profile-following-v1/sql-fixture.sql",
+      "body_sha256": "9ab5ea099e74ec09e83b1505c51a3647791195aed7c742dcc3f257dfc7d2f300",
+      "definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7"
+    },
+    {
+      "name": "horse_publication_private.cleanup_object_eligible",
+      "source": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+      "body_sha256": "4e7661b5d6b5368d1b78955c6394351cec803d50f1aa5b7e62a2f69bbb2098b4",
+      "definition_sha256": "a2d52a35b55b4d960b5f76edb0b26412bb8ab4a17d0cf7510661d75cc928a332"
+    },
+    {
+      "name": "horse_publication_private.is_public",
+      "source": "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql",
+      "body_sha256": "b8b05ff651e10027d069d4d4433dcac8f1482a9fd5ca5045e5b4d887fd717af6",
+      "definition_sha256": "fd61e3a546b22237ae582379e284d91e8e0cefb633a33add27db9f139c9f4976"
+    },
+    {
+      "name": "horse_publication_private.lock_cleanup_context",
+      "source": "supabase/repairs/20261108_horse_publication/04_media_bridge.sql",
+      "body_sha256": "8dc3ab7f5d631cb3b5365fea23787423bd6337d57f3741b95e8203d60f0253f2",
+      "definition_sha256": "a7b16fcb9fd742939433a02661564b4368759377a347869c9622a6a388d26c3e"
+    },
+    {
+      "name": "jobs_private.require_actor",
+      "source": "supabase/repairs/20261121_personal_jobs/01_authority.sql",
+      "body_sha256": "88114de75eaa42b8ef1d30fc90a3a0e6552941178cd39e462e12d40a8f1fc30b",
+      "definition_sha256": "76156dc56ee8a090d440c4fd8ab467d8fe86bd0d5a5e93e9bfd0329545572546"
+    },
+    {
+      "name": "jobs_private.require_available_accounts_v1",
+      "source": "supabase/releases/account-job-write-fence-v1/account-availability.sql",
+      "body_sha256": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+      "definition_sha256": "8798e3caf0e56ccf1abe917a8575a9a6793dea78cd8632c3d0ac234da86b7a41"
+    },
+    {
+      "name": "listing_contact_private.guard_conversation",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql",
+      "body_sha256": "7c86041baee326a66504c329d89be942cf5af0c62ca5f58b027b9b72bb349207",
+      "definition_sha256": "90068b5d030229736cdbaa57895a88c4ec4a5862ae09333552c4341b2e8447d7"
+    },
+    {
+      "name": "listing_contact_private.guard_message",
+      "source": "supabase/repairs/20261030_messaging_restore/changes.sql",
+      "body_sha256": "a2ac16ccb92fb05c5e1ddb2849fbf2c14e5ea00004916f60186f46733de63950",
+      "definition_sha256": "a1dd9f6d8c78809f18e66fae5964a4fbf4812c47c4ea8f7b415a919b96380dc4"
+    },
+    {
+      "name": "listing_publication_private.close_locked_attempt",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "e06999be7d92a591995fa3fe672efa58044478d4cc42c562dc78abd026e25b92",
+      "definition_sha256": "6322ab8bca5e47ce8f55d057be022c67322b6576a7ef8f295f9a0b2ec20fa7a5"
+    },
+    {
+      "name": "listing_publication_private.guard_managed_image",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "6c62e741b8a8e59ba4d3a38f0b7c202689a208e155949aeb28b1422c56e615ae",
+      "definition_sha256": "3aef4fde473fb48d4f86e2be826db145468c37f28b41221022d9aae604458a89"
+    },
+    {
+      "name": "listing_publication_private.guard_managed_listing",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "fc1ea92415f7840b06fb24c61b94d938a6546c8d2b6d80d703284b5026435bdf",
+      "definition_sha256": "3af900d432e3446638193ecb32bb58908defe1887b8263e5dfd8182d10de8eeb"
+    },
+    {
+      "name": "listing_publication_private.multipart_object_fully_deleted",
+      "source": "supabase/repairs/20261204_terminal_upload_cleanup/01_terminal_proof.sql",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "definition_sha256": "e2acc6227828ee2230ba7212cfec6c96a56869d4626b99162ccc7f41f224b0b0"
+    },
+    {
+      "name": "listing_publication_private.object_cleanup_state",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+      "body_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+      "definition_sha256": "8f8fd911a7a61f5eb16847f474cfa8e1f387518e9a099fe3dc61e0d4268fe6b1"
+    },
+    {
+      "name": "listing_publication_private.protect_attempt",
+      "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+      "body_sha256": "afa22939a483484282bf5a780da25f14b207d02e0fb57fce3d53d621645ceb93",
+      "definition_sha256": "2a789df9b88b4be09d7ae4ccc7aa044a18c7b74f8034e7a41888f3c27f8c5117"
+    },
+    {
+      "name": "listing_publication_private.protect_cleanup",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql",
+      "body_sha256": "956ba061c93b40777606ecf91f1f17ca5684428ffc7f8b02f8f6402ab4aa8276",
+      "definition_sha256": "bf611bd093ca79367c2ba02c2e369a21236775e44326209f7c119e6f71387906"
+    },
+    {
+      "name": "listing_publication_private.require_actor",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "definition_sha256": "6ef892a8a4bd1f80224bd61e40b61eaf3e4c014853a72703088922de8dd91a69"
+    },
+    {
+      "name": "messaging_private_v2.protect_attached_photo",
+      "source": "supabase/repairs/20261030_messaging_restore/changes.sql",
+      "body_sha256": "f5ff79e11810dc2fed2a039d1684f64cdfe055fa112fad91ef9f5e17ff670cc8",
+      "definition_sha256": "2654e1b0bc75581f598d5a0c4e17e7d4160bd14f1ada07b28656fe54cad2ce6f"
+    },
+    {
+      "name": "profile_location_private.lock_owner",
+      "source": "supabase/releases/profile-location-v1/changes.sql",
+      "body_sha256": "2c3d19e4d5ffdf5795f292e3dbd966eee70cde41608914a27541d0703e97d4c3",
+      "definition_sha256": "7d39a3c29df91691eaa90f4f47744176dc493c177988c4e77ad9256ddf695422"
+    },
+    {
+      "name": "profile_location_private.require_account",
+      "source": "supabase/releases/profile-location-v1/changes.sql",
+      "body_sha256": "03317fdf740621f3ffb917db41fbe60372c30e1cb41dae515db7dbd6f6f2855a",
+      "definition_sha256": "e95d649dadf3a73887108c9d5b9961be4eb02966ed29be2e9e6b40fe837e2dcf"
+    },
+    {
+      "name": "public.current_user_has_identity_access",
+      "source": "supabase/migrations/20260722173530_baseline_20260722.sql",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "definition_sha256": "7abc16984c11888b82a816d1de9a2fa83edd7e2516c4a906c98a61433777d68d"
+    },
+    {
+      "name": "public.get_my_horse_offer_lifecycle_v1",
+      "source": "supabase/repairs/20261108_horse_lifecycle/02_owner_actions.sql",
+      "body_sha256": "50e0a799d76513de1ee6a99c957577a855e525c44d940ec22c534006526000ab",
+      "definition_sha256": "b53dbd4511dc43f08b74e59b0eff0c795e7491bcf5f881a7f7ad00976991b832"
+    },
+    {
+      "name": "public.get_my_horse_offer_v1",
+      "source": "supabase/migrations/20260913113000_add_owner_horse_offer_detail_read.sql",
+      "body_sha256": "e4d2754f16c171374dbd6f1335c6df13bc83e08c6a72067e71fa7cde03e4ef1a",
+      "definition_sha256": "94b3d891e07e5135c212996eff751f718f067a7d21546670b99c9bf9ec75e6af"
+    },
+    {
+      "name": "public.get_my_job_v1",
+      "source": "supabase/repairs/20261116_jobs_public/04_reads.sql",
+      "body_sha256": "e7a4b6514a0257de75783cddb21b2cb8a2198f5f8faa9f276e798738828340ef",
+      "definition_sha256": "b3a8359c8fe8096fa4e36451ab83f5476ce205edd166800451d133ad384e8cff"
+    },
+    {
+      "name": "public.get_my_job_with_location_v2",
+      "source": "supabase/releases/offer-location-v1/04_job.sql",
+      "body_sha256": "6022053a987b19995c339ddbac70c5c6f8a45c6abc1739aa24838a18983b8adb",
+      "definition_sha256": "e60c97f54b92c302f11eb6249355010ac0804f358b03ebbd3d3ffe580180ee76"
+    },
+    {
+      "name": "public.get_my_jobs_v1",
+      "source": "supabase/repairs/20261122_job_owner_read_lock/01_owner_read.sql",
+      "body_sha256": "465771b4a363d023dcd96f175d9a7ef6f0b9196306b985277935a5c2e9746d88",
+      "definition_sha256": "788d61aee8a095c80fb3e6e1a6a56457f018dea8e294885e2e71a3ebcf47d928"
+    },
+    {
+      "name": "public.get_my_managed_listing_v2",
+      "source": "supabase/repairs/20261106_published_photo_addition/modules/08_media_reads.sql",
+      "body_sha256": "83cfa9189a19e3f9c1cd70503f31b5e67054aa19d50d6840cf1ff81d54e42de9",
+      "definition_sha256": "71f35db152dcdb9336886cb826311c805367a3a16f86767b70a731c6562d595d"
+    },
+    {
+      "name": "public.get_my_marketplace_items_v1",
+      "source": "supabase/migrations/20260911220000_add_owner_marketplace_item_read_rpc.sql",
+      "body_sha256": "7b7f27e1fcd0175f61d67d1c306425c4cce608c2a1b16a83c2f62344abcaab26",
+      "definition_sha256": "3112b9ceac3ad1710a5f063357f83f92a43f3a25547009663c92ae317c4bd294"
+    },
+    {
+      "name": "public.get_my_service_activity_v1",
+      "source": "supabase/repairs/20261111_service_activity/02_owner_reads.sql",
+      "body_sha256": "ef2fe1fb00b9a88311a9f6a0bbf7d3a7f8d3ef7c907ac872a4a9b97f1b75aecf",
+      "definition_sha256": "8ecee436b021013e3f21195c106826e49ced5416f0fd7686f967e6822322cc76"
+    },
+    {
+      "name": "public.get_my_service_publication_snapshot_v1",
+      "source": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "body_sha256": "9ccb8e48f87182b30f851f3510ad982e033eb58677800990f1b8fa529576e9fa",
+      "definition_sha256": "37b633ec459a23dc4e0b3c475deda4cc8d396431fad2d5e97476c9eb432e92ad"
+    },
+    {
+      "name": "public.get_my_service_publications_v1",
+      "source": "supabase/repairs/20261109_service_profile_polish/01_service_order.sql",
+      "body_sha256": "cd67174e3443bbb48c7f9ec5c9c752a5c10f163774e547eeb8ca19f4359ac0d7",
+      "definition_sha256": "f294408f8b6ed24b4af5aea919f7714e7271a632661291e3cbd23a4409ff771e"
+    },
+    {
+      "name": "public.get_my_service_publications_v2",
+      "source": "supabase/repairs/20261111_service_activity/02_owner_reads.sql",
+      "body_sha256": "196d63e339e482919c36e148a20589f6e790c059f84418025d2c016036bf6c47",
+      "definition_sha256": "97e14cfd6401500a6d2a2aff035e1b599ae43ddb18e0634ebcf899212765cdfd"
+    },
+    {
+      "name": "public.guard_listing_price_v2",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "1f6f264b0bab5da0467f6c2e4489ecd05f195b733bfe320aa67e770e5059bf88",
+      "definition_sha256": "8557a827c0212a2eae37849efb9aeeb54644ef92df97adda70c3a11050cbb515"
+    },
+    {
+      "name": "public.listing_actor_uid_hosted_v1",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "name": "public.listing_contact_is_managed_v1",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql",
+      "body_sha256": "438bea962cc7ddc548cf4f29b354b38d0d3208f0c5792acae2b606e4c79a0edd",
+      "definition_sha256": "594d5c9f7b1e9f347965ac62dbfc7c546b45f94a77493eff5c0643de54f31e1b"
+    },
+    {
+      "name": "public.listing_final_guard_state_v1",
+      "source": "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql",
+      "body_sha256": "4bb75c5cd185187f4dc1b364f277c1a15019a5a6e68c39ae1f51495a2301b96b",
+      "definition_sha256": "f324a8cd29f266101502e934decf8f84d93ddeef8a24bdc0f4b39187f36e59ad"
+    },
+    {
+      "name": "public.renew_my_service_activity_v1",
+      "source": "supabase/repairs/20261111_service_activity/03_renewal.sql",
+      "body_sha256": "6a51f592be0ae510514a3af09e20ea02940213be2320f0eb5b18934b99cd5445",
+      "definition_sha256": "52c2f7bedcdea2b208ae56cb79a5b0e4949cd23d9f32f7aaed69cdb288e303c3"
+    },
+    {
+      "name": "public.set_my_service_activity_v1",
+      "source": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "body_sha256": "4ac82eea277dbdbd8aff7f33292ef89fd3be0bf69b2cd2d981d7c36bf8222e29",
+      "definition_sha256": "8dc0391ad4e881b8a37d83856b609790e2eb9c6a383e3c9a2babbd4d2d753b76"
+    },
+    {
+      "name": "service_publication_private.cleanup_object_eligible",
+      "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+      "body_sha256": "14082d9d2d91146948a0fc2d24ba8a1a44c5ba3c3efb362958ed1e268e14cdbd",
+      "definition_sha256": "8f572d57199f7258afc1746843ec760fe78c07585684e64d7b27551e1ad3dfe6"
+    },
+    {
+      "name": "service_publication_private.lock_cleanup_context",
+      "source": "supabase/repairs/20261108_service_publication/05_media_bridge.sql",
+      "body_sha256": "68dbf50b683a989ec09370ac443a9e456eb22d0888386ff86ad49f230a352b6c",
+      "definition_sha256": "89a8780bd8d925a0cdc11806d235f73bb09252ecca5b797350f2b30af69e61eb"
+    }
+  ]
+}

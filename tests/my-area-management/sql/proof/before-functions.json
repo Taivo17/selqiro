@@ -1,0 +1,1855 @@
+{
+  "fixture_only": true,
+  "source_inputs_sha256": {
+    "supabase/migrations/20260722173530_baseline_20260722.sql": "7ca065f92f01c0f38ada5f5a50d2a0fc5b716f5291d1525d398023b7db59da3f",
+    "supabase/releases/listing-publication-hosted-preview-v1/00_preconditions.sql": "69c6005ed959afeb22bd1db3e597f23d17e7dfe86c968a35f512f94f34c995c8",
+    "supabase/releases/listing-publication-hosted-preview-v1/10_price_core.sql": "9f843033bed721ab73d8cb01d3750e4dacc417dc0ddf84b92c9845745bb75dad",
+    "supabase/releases/listing-publication-hosted-preview-v1/20_publication_core.sql": "f1c56c6ba381ceb5ab1d120092f676964762829ad63c5201a6c6b809c419f062",
+    "supabase/releases/listing-publication-hosted-preview-v1/30_multipart_and_journey.sql": "d0f8c44a557c1b03df8ceb23c5069cf94a8560a2e3faaa3b0a56d701d0858765",
+    "supabase/releases/listing-publication-hosted-preview-v1/60_preview_authority.sql": "bee78747b8932504c6960b9dba9b5b6673d06c5876dc76508b2322e48f6789bb",
+    "supabase/releases/listing-publication-hosted-preview-v1/release.sql": "974dd6acb246b275acb593688aa14449cd42e80939101086d742ee5c4c5a4c3e",
+    "supabase/repairs/20261101_listing_primary_image/tests/previous-preflight.sql": "e1f14709ebeee6c1513f4507937fc4418ae535a4ae465c6882a81bcdcf82a8fd",
+    "supabase/repairs/20261101_listing_primary_image/changes.sql": "6e131c70b2dc941b411588f2e6585c5bf3a85b23b50f2e2dc19d766ff1297714",
+    "supabase/repairs/20261101_listing_primary_image/tests/fixture.mjs": "b56ff4b3eea26e49a5370eb246440a37a8bbc553ed4cf8310187c8b6213fb210",
+    "supabase/repairs/20261101_listing_primary_image/preflight.sql": "1f07a7c17fa12737bc9a6242ce02baa62d3450148f4f94b5c1837da7f5a8b178",
+    "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql": "d19bf23e0746e8e6ba6750f4c235135fbaa9cff3b3f184e05a87433c10eaad78",
+    "supabase/repairs/20261104_hosted_completed_source_cleanup/changes.sql": "ba8a028c16453d0eb0007d565897f7e6af3c3cbe2b285932e060e29a4643961e",
+    "supabase/repairs/20261104_hosted_completed_source_cleanup/tests/fixture.mjs": "6dabfc2483f47ddf38af0a939147d5b2df830e60ca5eaa2614d109cf1be435e0",
+    "supabase/repairs/20261104_listing_photo_removal/tests/fixture.mjs": "887c567d14403a4f13442dac1ada8972b6620fecf16cf4cd87c4cf9581f5099b",
+    "supabase/repairs/20261104_listing_photo_removal/changes.sql": "87046f65b65122c3c794f10b6c174d456a2b80db9b34eb0a23bfd74fbf864706",
+    "supabase/migrations/20260822130000_add_publication_policy_acceptance_foundation.sql": "92197bafc2dc79494a9db48bdff072384680dc7c9fbbc91c507b9f3a02104431",
+    "supabase/repairs/20261106_retired_web_cleanup/tests/fixture.mjs": "1727e262fde32191f0b483b7acb5ebe868d84900ce05599c6ec0e1dc2d90e811",
+    "supabase/repairs/20261106_retired_web_cleanup/changes.sql": "6f55e6a3e390cc00838fb4a98b7c085d6d6e3170e4e935f75be747fcf5608cad",
+    "supabase/repairs/20261108_horse_publication/tests/fixture.mjs": "1c0941d4eefa06ad080002b8cc459f4b51509fe6eba29ecc54333e903a0873fa",
+    "supabase/repairs/20261108_horse_publication/tests/provider-pglite.mjs": "4034b554de08c8a2523ceda6f2f9b6df34f6a0196d067b3f633d1b3b80a91c1e",
+    "supabase/repairs/20261108_horse_publication/tests/public-contact-fixture.mjs": "e35ce8028b150413d8eb2ed4e4ed1efe08aa9f911956b0575ee600f0d534b622",
+    "supabase/repairs/20261106_published_photo_addition/changes.sql": "975c57a3bae9282a50d16cb06c94d674ce2286c9f772f09e6877fcf43794e04b",
+    "supabase/migrations/20260830170000_add_ee_horse_offer_foundation.sql": "7ed39b68732c27b5a21173b5ce01e8fa0264f57b6a72a079913539cb6a12fb67",
+    "supabase/migrations/20260913113000_add_owner_horse_offer_detail_read.sql": "2582ac149a756113cae100cf432b8e3bd34c42d1c0892c37a2c468eeda006887",
+    "supabase/migrations/20260913190000_add_owner_horse_offer_draft_update.sql": "689302ab8cb9524a17fe94c8887562b4b4f58f52aa0b5992779c8dd453d54712",
+    "supabase/repairs/20261029_listing_message_cards/tests/fixtures/accepted-contact-fix.sql": "aaed21297cb61c9e9d76d74e19b973bfd745d401ca431bfd31ec095c13d3bd7b",
+    "supabase/repairs/20261029_listing_message_cards/changes.sql": "264426d1b88199d2cf4ee3ccfd8edb058949e7fded70885952cdf29ee6003c2e",
+    "supabase/repairs/20261030_messaging_restore/changes.sql": "eaa813d5cee8ad9514f3e1de9bafb6a4c5f9cacebb1a96ef957fc08951dac883",
+    "supabase/migrations/20260926180000_add_public_listing_detail_keywords.sql": "b080a47eb2573a0f292316c10c00cd8dc10c0a5adff0e4c6b2bbc04b855cba8d",
+    "supabase/releases/listing-publication-hosted-preview-v1/50_storage_authority.sql": "7e92d34dc4979ce38c9328168ab527add01e4a23299f6cb0f1225eefb703b510",
+    "supabase/repairs/20261108_horse_publication/01_policy_schema.sql": "be0654b2469343f66a8003cccc3dc6ca5c6e737a643f75f02abb4ffc51b5f2f6",
+    "supabase/repairs/20261108_horse_publication/02_commands_prepare.sql": "0210ee7479acde04772c2b1639bd78a59393c97d0793f0b13264511222369cd6",
+    "supabase/repairs/20261108_horse_publication/03_finality.sql": "993481b227edddcb8994437b4c30adb47b9312591fa66fda8cc71a265750d33b",
+    "supabase/repairs/20261108_horse_publication/04_media_bridge.sql": "915c959aaec954f88852196e97c9b1c8cb400ebed500ec7f5e3096843994020d",
+    "supabase/repairs/20261108_horse_publication/05_authority.sql": "06c8478d107b7bae5f7d6697171862ed5ce255518a98824fd2e5ac341d97eab5",
+    "supabase/repairs/20261108_horse_publication/06_contact.sql": "8bf0dab59f31ccf1d876699278603f242eabedc8d39145e2e2d56240ebb40a95",
+    "supabase/repairs/20261108_horse_publication/07_public.sql": "a7561dfc90514af190ce3a246e690a165285fee284b3853efff08849168ac353",
+    "supabase/repairs/20261108_upload_capacity/01_capacity.sql": "fda68efa66d00eddb8cc3ec04d89267af67adc600ccbcfb9b808a7118a0b8fd9",
+    "supabase/repairs/20261108_upload_capacity/02_account_source_cleanup.sql": "b00bd4c785c5790cb9d0d5adb18a68a4664f64d09cfcca4881728e85bfc48019",
+    "supabase/repairs/20261108_upload_capacity/03_authority.sql": "e3db49a1b6b0b28c34a47b3b3c62a522c4f9c1995fe8264a4576d27d27e21621",
+    "supabase/repairs/20261108_upload_capacity/tests/fixture.mjs": "763413f89f8a29e508973f16bf09c5fd255bf0d18c0857c7b48e8c9a40979dee",
+    "supabase/repairs/20261108_upload_capacity/tests/retained-private-functions.mjs": "8355a7b14ba42dba78ef902ed73838c17429f1d1647f1913453c0135549d037d",
+    "supabase/repairs/20261108_upload_capacity/catalog-pins.json": "e39f290a23af6ef20165b2ae66807a3f2917efa5acbcd7590efde36a8c08016d",
+    "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql": "1fb33e3d2d5403ce599f43e96550c523d160e21b2fa2261f52979d971fc3d58b",
+    "supabase/repairs/20261108_horse_lifecycle/02_owner_actions.sql": "87a71ed84ee849e22df7c831d51cc3098dbb3bbf85b6c68dca6b06cb506ca1ef",
+    "supabase/repairs/20261108_horse_lifecycle/03_authority.sql": "821eaa104a0794d0ffaf64c061605feda840905f8229eecba8be83fcbefa7a72",
+    "supabase/repairs/20261108_horse_lifecycle/tests/fixture.mjs": "84b869cef5e5232cab3dc0dee92fb3371565c123153da0e9ba0d4627dba247e4",
+    "supabase/repairs/20261108_horse_lifecycle/catalog-pins.json": "ee5a1aafce11da470777d1815ecc96ad92e358100f3743126af63ba1d99f2687",
+    "supabase/repairs/20261108_horse_lifecycle/verify.sql": "24bfd91c1e7138649d85b81d7d035627d0bbf277ced10fbb014e67dac4481f02",
+    "supabase/repairs/20261108_horse_confirmation_reuse/verify.sql": "f02bb333e43ffb42ccd7de4b043ca96a2d82749911629effd687e18b0351b92e",
+    "supabase/migrations/20260802213000_add_service_category_foundation.sql": "cd080327dd45e9b5bd22d13d67b6d5774a52015493d50aa78c37c2fe3ee14d41",
+    "supabase/migrations/20260805123000_add_service_image_foundation.sql": "f50d58d913c9f4dd9ed8038bb051c15489099a39840236c7e5f2ed2e5cf52fa9",
+    "supabase/migrations/20260805150000_add_service_image_rpcs.sql": "164f687a7fc771e5aff513a60e4f2c16f83704f086051f4cd87c56b2eb9637a0",
+    "supabase/repairs/20261108_service_publication/01_state.sql": "b0a8a744befacab337eb81bb41c985387056c6aa9e1c577f4a2e7b6fb92e22d9",
+    "supabase/repairs/20261108_service_publication/02_content.sql": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de",
+    "supabase/repairs/20261108_service_publication/03_commands.sql": "ba40cd1edc847172c2f1ae65ba9b904eec1c0c5b75b05b1a4556f3cd1e16b550",
+    "supabase/repairs/20261108_service_publication/04_cancel.sql": "a3b4149ea64b3804e799bac0d346a09538a32deab28157cdd0e57be94d97bc65",
+    "supabase/repairs/20261108_service_publication/05_media_bridge.sql": "bd20070e61ebdfe5990e17213a21351e0fe369780634af0a6355620d263c6532",
+    "supabase/repairs/20261108_service_publication/06_reads_status.sql": "a41834df2927f690e193b546539390afb72100e292ab617ef8e47aa6a425e95d",
+    "supabase/repairs/20261108_service_publication/07_contact.sql": "dc13f1215ca767887fc6cd4abafaf21b54ca1a629319b96fc031dc5e64ccdd64",
+    "supabase/repairs/20261108_service_publication/08_authority.sql": "ef12f384aa3923a7bd9617c3e14a5fc6f78dcb5b4e778ac981ff4769962ebf96",
+    "supabase/repairs/20261108_service_publication/tests/fixture.mjs": "6e7875e5e4b3f41f149feab9fb9694c0a3399b61894c790a7947879459ee2e05",
+    "supabase/repairs/20261108_service_publication/catalog-pins.json": "8d534fa810e6addf6fe47a2ef544e858ab923f66e9c759e730d6eab514237b60",
+    "supabase/repairs/20261108_service_publication/verify.sql": "e289392d2bb6faecb7c7cac3f40bab2ade8632afc219dc234477dfe8debd80fb",
+    "docs/database/legacy-migrations-20260722/20260713152000_add_store_category_name_integrity.sql": "082ff73e6d12a87b24a1badbfbac003c7810ffd96aea9699dabe0ec154426000",
+    "supabase/repairs/20261109_service_profile_polish/01_service_order.sql": "ebe8faf10f65f3f218bcf86ee120c84253e9e335ba262b9e9ff25baec87c3491",
+    "supabase/repairs/20261109_service_profile_polish/02_profile_marketplace.sql": "3570059d7b57f8d67ed6bd17cad260ba491eb36e45804dc8774f03bb8c9ea612",
+    "supabase/repairs/20261109_service_profile_polish/tests/fixture.mjs": "4743438872df1a64c619cfa48b5fbe636a3fa185f6bca28d715cb1e672c62654",
+    "supabase/repairs/20261109_service_profile_polish/catalog-pins.json": "30afef15d41101c16f68342d5a2c0d02bc46654158cf0294e88c8724a1159103",
+    "supabase/repairs/20261109_service_profile_polish/verify.sql": "4f252244d88d328dea9940a420efe9a7d7dbc05ec171b3f613022aad98d6e757",
+    "supabase/repairs/20261109_service_profile_polish/apply.sql": "eb0b11c7cccebf0d6f453d316301d2b186280ec394c9dbc7a090456c0da38dd9",
+    "supabase/repairs/20261110_store_category_management/apply.sql": "d436b1a890ff6670d6c1a5385c17277b2a52bcf83efb5fda75e09a9966a3ab7b",
+    "supabase/repairs/20261110_store_category_management/verify.sql": "f108a621a892081818e084ed4625b2e686168aaf3b2d188afa30894d01a850d0",
+    "supabase/repairs/20261110_store_category_authority/apply.sql": "ebe7d6d65dafc498e9b9e97f7ad8b68857c43479c05293216c3ce8f12a0da055",
+    "supabase/repairs/20261110_store_category_authority/verify.sql": "823bebb5a0f414d4aa0f6a7bacebf28a89d993add74e31dfff6571cf93549199",
+    "supabase/repairs/20261110_horse_store_categories/apply.sql": "013695e272b380a2a510e27215e141bc1ced13f93aa723e941fbc7be1ef47add",
+    "supabase/repairs/20261110_horse_store_categories/verify.sql": "98a219e3362113573cdedb0bd9e86e225df8ca92d7313fb3036ef1039cb38bb2",
+    "supabase/repairs/20261111_service_store_categories/apply.sql": "39c6f60205c61b536812d93cf496db4843bf5c9c50f0b5c5e5c1200b0e275e2e",
+    "supabase/repairs/20261111_service_activity/apply.sql": "6edcafcfa20c7e00a1f1e5020f09f65fca3af27675e87c97f28211bdb238cf9c",
+    "supabase/repairs/20261114_block_removal_auth/apply.sql": "c006cb9c095dd2a02b58f93afae5ac42b27067d247796e307105b83348b918f5",
+    "supabase/repairs/20261116_jobs_public/apply.sql": "26dc4980f947d5efde6edcdd95fc74c757375537c099100a0b43e90b7d50aa42",
+    "supabase/repairs/20261121_personal_jobs/apply.sql": "8c0e9e1b4e68fe82abea763e55e618d071841f9210483e9fae88bfd4431b32e4",
+    "supabase/repairs/20261120_profile_media/apply.sql": "a2f8a16a07956e90c42260b0d40e1494f60d95ba689f7f453854b220b99bc940",
+    "supabase/repairs/20261120_profile_media_load/apply.sql": "6bda366d85f47f487f49e8629eb2e0b8d976298c01c5d4ea36d8ebb2bb3dbae9",
+    "tests/profile-following-v1/sql-fixture.sql": "ca45a0cdc559014eb4c0a1d9659b921bcf58d8bbb52b9a46e10890037bc206a1",
+    "supabase/releases/account-state-foundation-v1/foundation.sql": "3c548bc613ede47edc9c2e71bf16a5858d9c99374dc6b7ad59c1ab4d57706e6a",
+    "supabase/releases/account-state-foundation-v1/functions.sql": "5132f2744557dbf4c8aab9e73f3c692dd0fc36c3b30b767b5e0dd4444b419afc",
+    "supabase/releases/account-public-profile-fence-v1/account-availability.sql": "da26cf792b337adf41a77cc2144a4738d1a405dd122ff9e20c47dc1c82e72930",
+    "supabase/releases/account-job-write-fence-v1/account-availability.sql": "414146879ef910d1c59b1eac3e11d0ae95a59208d62ec6a1c6955de497d11f5d",
+    "supabase/releases/account-job-write-fence-v1/mutate.sql": "8ff15ac856b39f631efc1932360d3712f2642d73a58d945a9f13bd11300b3561",
+    "supabase/repairs/20261204_terminal_upload_cleanup/01_terminal_proof.sql": "99c96e792f80f4d5a8995037362a784c32f8a10d9fdd9214f7e0d2ea77313e88",
+    "supabase/repairs/20261204_terminal_upload_cleanup/02_terminal_worker.sql": "c4a889fdf9173e40f947068d76ed962ff65f07e988e7d197e0c1aa14adda2d71",
+    "supabase/repairs/20261204_terminal_upload_cleanup/03_authority.sql": "3d7ebd1592c6a54289d705cfd559b2ee7fa8b6658f3c8b18543125da6b150d5a",
+    "supabase/repairs/20261122_job_owner_read_lock/01_owner_read.sql": "015f4145826670c4cd36b54f3c382c77ccf647672530dcfff61694c1256de50e",
+    "supabase/repairs/20261207_job_policy_read_lock/01_policy_read.sql": "a4e2a6a674853151728dfaf26288d5b0bc77a9e6a62e314cf679ab1b5fd7a507",
+    "supabase/releases/account-service-read-fence-v1/visible-to-viewer.sql": "2dcc73d748dbdfe6bccfd55d02ce1038e2bd9b9d66cd5f3ecf364bd6f81b1527",
+    "supabase/releases/account-job-read-fence-v1/visible-to-viewer.sql": "cbf49ba81d4aeeea527c8e86b6c0111f3c33a668f7ec129d5f51d6021f7feb8a",
+    "supabase/releases/profile-location-v1/changes.sql": "efb63861ed24b046df17cfcf4d634e8fc292fac75514b920a99f4f1eb3b5369d",
+    "supabase/releases/offer-location-v1/01_common.sql": "d755470df4b5e871fcc1793b9545965099713340e4e61908562c1f1a3ade5f19",
+    "supabase/releases/offer-location-v1/03_service.sql": "1873ec3ca0f9e4d2025b2cfb84a5c7a3ab8af2f886f2ccab4ce606240a9e4723",
+    "supabase/releases/offer-location-v1/04_job.sql": "164a76fd780346154d6ab84d66b36dbc9fafd3265d749d9e009ef967e47f6ad7",
+    "supabase/releases/discovery-location-v1/02_horse_location.sql": "2ff809789ce362953504fde52d5aa17d9dca2c2c95e4b447d9e933de6faec876",
+    "supabase/migrations/20260911203000_add_marketplace_item_projection_foundation.sql": "1ad34e8590309148384ac957374a1450c106a31c2be3fcdd9f334893534e7f70",
+    "supabase/migrations/20260911220000_add_owner_marketplace_item_read_rpc.sql": "7f2ff8d957d4ac3c8ab61e056a47d93079cb0cbc7810fd9b95dc27363127d9e5",
+    "supabase/releases/offer-location-v1/02_listing.sql": "47ba3e224d910177b4e9cf61348100a80b5d72af5376ea8ddfea591e35b7a460",
+    "supabase/releases/listing-offer-terms-v1/01_terms.sql": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d",
+    "supabase/releases/owner-content-removal-v1/01-state.sql": "15558b883338fcaea4de8b76ca8c869402a236ed9e16d2d6d2afbb2b7ffa96e5",
+    "supabase/releases/owner-content-removal-v1/02-service.sql": "b0b570ee9270e6d547fed78fe470cc9dfbae0e8307449f71db4f5080c5cc9495",
+    "supabase/releases/owner-content-removal-v1/03-horse.sql": "4abc1df00f557bab64c481dfc5ff4911814ef9becfafa835023dd45e7e7e2000",
+    "supabase/releases/owner-content-removal-v1/04-job.sql": "d15fee5fb0fa585a4c790ae065b471bae6f09189dded30f7d456fdb4b20fd2ab",
+    "supabase/releases/owner-content-removal-v1/05-rpc.sql": "6e46e72ea136d60b73123bd225d405a9f41a7ce7a252fe28c173391c3495dde7",
+    "supabase/releases/owner-content-removal-v1/06-legacy.sql": "5e948ac679f32af19e8f1805c969ba4c852a5a3947d74fd0a6ebaf70037856d6",
+    "supabase/releases/owner-content-removal-v1/catalog-query.sql": "05cfbdc5ef8d3e33fbd6db926f07778c0374f7bead7bbb172fd8f442f442b149",
+    "supabase/releases/owner-content-removal-v1/catalog-functions.json": "ec823ff96bd65133fe4f241bd19891013bb84326a9e88827a20997a6ad824e78",
+    "tests/my-area-management/sql/accepted-sources.json": "31c4f94e757d5dcd1698d460a1bb622f8d8f35ed0b168683b3a063a72fa2ffab",
+    "supabase/repairs/20261106_published_photo_addition/modules/08_media_reads.sql": "4c70b03af65d678b9a630fd0bf70f65048de534424155b20859de63962813084",
+    "supabase/repairs/20261111_service_activity/02_owner_reads.sql": "9908335b76b448e8c83e160d2e8f3fe7096dc5911c25a579327e792888619f82",
+    "supabase/repairs/20261111_service_activity/03_renewal.sql": "822c9c9397c0d5c5268a2e0fbc340c80ab0c791f9c290b3762856bf60977e621",
+    "supabase/repairs/20261116_jobs_public/04_reads.sql": "81c46d94b4aaf85b3b951ff36165d79d367a5f95691222c5c0bc95fde68d64af",
+    "supabase/repairs/20261121_personal_jobs/01_authority.sql": "ab5d432d4516da69ba02c20af2dc83070792b1ec30fa064f8eb5a3a00fe43d9f"
+  },
+  "functions": [
+    {
+      "signature": "auth.role()",
+      "name": "auth.role",
+      "definition": "CREATE OR REPLACE FUNCTION auth.role()\n RETURNS text\n LANGUAGE sql\n STABLE\nAS $function$\n  select \n  coalesce(\n    nullif(current_setting('request.jwt.claim.role', true), ''),\n    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')\n  )::text\n$function$\n",
+      "body_sha256": "925a4caecb62a7b1f09af87e75465847e16ea0c2c13207448c2c1c180ab2b215",
+      "owner": "supabase_auth_admin",
+      "language": "sql",
+      "definer": false,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": null,
+      "result": "text",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "auth.uid()",
+      "name": "auth.uid",
+      "definition": "CREATE OR REPLACE FUNCTION auth.uid()\n RETURNS uuid\n LANGUAGE sql\n STABLE\nAS $function$\n  select \n  coalesce(\n    nullif(current_setting('request.jwt.claim.sub', true), ''),\n    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')\n  )::uuid\n$function$\n",
+      "body_sha256": "9ab5ea099e74ec09e83b1505c51a3647791195aed7c742dcc3f257dfc7d2f300",
+      "owner": "supabase_auth_admin",
+      "language": "sql",
+      "definer": false,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": null,
+      "result": "uuid",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "PUBLIC",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "supabase_auth_admin",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "dashboard_user",
+          "grantor": "supabase_auth_admin",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "horse_publication_private.cleanup_object_eligible(uuid,uuid)",
+      "name": "horse_publication_private.cleanup_object_eligible",
+      "definition": "CREATE OR REPLACE FUNCTION horse_publication_private.cleanup_object_eligible(p_object uuid, p_offer uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT coalesce((SELECT a.state='published' AND c.state='published' AND c.horse_offer_id=p_offer\n  AND a.identity_id=c.identity_id AND a.actor_user_id=c.actor_user_id AND a.request_key=c.request_key\n  AND e.horse_offer_id=p_offer AND e.identity_id=c.identity_id AND e.actor_user_id=c.actor_user_id\n  AND e.submission_key=a.id AND e.decision='published'\n  AND o.dispatch_key IS NULL AND o.bucket_id='listing-publication-private'\n  AND q.bucket_id=o.bucket_id AND q.object_path=o.object_path\n  AND o.object_path='v1/'||a.id::text||'/'||s.id::text||CASE WHEN o.kind='source' THEN '/source.upload' ELSE '/web-v1.webp' END\n  AND ((o.kind='source' AND q.reason='published_source') OR (o.kind='web' AND q.reason='published_image_removed'))\n  AND w.state='ready' AND w.ready_id IS NOT NULL AND w.ready_at IS NOT NULL\n  AND w.intent->>'source_sha256'=encode(s.expected_source_sha256,'hex') AND w.intent->>'source_bytes'=s.expected_source_bytes::text\n  AND m.provider_contract='supabase-s3-session-v1' AND m.state='completed' AND m.completed_at IS NOT NULL\n  AND m.verified_at IS NOT NULL AND m.problem IS NULL AND m.storage_object_id IS NOT NULL AND m.storage_version IS NOT NULL\n  AND m.observed_sha256=CASE WHEN o.kind='source' THEN encode(s.expected_source_sha256,'hex') ELSE w.intent->>'web_sha256' END\n  AND m.observed_bytes=CASE WHEN o.kind='source' THEN s.expected_source_bytes ELSE (w.intent->>'web_bytes')::integer END\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z\n   WHERE z.bucket_id=o.bucket_id AND z.name=o.object_path AND (z.id<>m.storage_object_id OR z.version IS DISTINCT FROM m.storage_version))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads u WHERE u.id=m.upload_id OR (u.bucket_id=o.bucket_id AND u.key=o.object_path))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads_parts part WHERE part.upload_id=m.upload_id OR (part.bucket_id=o.bucket_id AND part.key=o.object_path))\n  AND CASE WHEN o.kind='web' THEN NOT EXISTS(SELECT 1 FROM horse_publication_private.gallery g WHERE g.object_id=o.id)\n   ELSE EXISTS(SELECT 1 FROM listing_publication_private.objects web\n    JOIN listing_publication_private.multipart_sessions wm ON wm.object_id=web.id\n    WHERE web.slot_id=s.id AND web.attempt_id=a.id AND web.kind='web' AND web.dispatch_key IS NULL\n     AND wm.provider_contract='supabase-s3-session-v1' AND wm.state='completed' AND wm.completed_at IS NOT NULL\n     AND wm.verified_at IS NOT NULL AND wm.problem IS NULL AND wm.storage_object_id IS NOT NULL AND wm.storage_version IS NOT NULL\n     AND wm.observed_sha256=w.intent->>'web_sha256' AND wm.observed_bytes::text=w.intent->>'web_bytes'\n     AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads u WHERE u.id=wm.upload_id OR (u.bucket_id=web.bucket_id AND u.key=web.object_path))\n     AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads_parts part WHERE part.upload_id=wm.upload_id OR (part.bucket_id=web.bucket_id AND part.key=web.object_path))\n     AND ((EXISTS(SELECT 1 FROM horse_publication_private.gallery g WHERE g.object_id=web.id AND g.ready_id=w.ready_id)\n       AND NOT EXISTS(SELECT 1 FROM listing_publication_private.cleanup qc WHERE qc.object_id=web.id)\n       AND EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.id=wm.storage_object_id AND z.version=wm.storage_version AND z.bucket_id=web.bucket_id AND z.name=web.object_path)\n       AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.bucket_id=web.bucket_id AND z.name=web.object_path AND (z.id<>wm.storage_object_id OR z.version IS DISTINCT FROM wm.storage_version)))\n      OR (NOT EXISTS(SELECT 1 FROM horse_publication_private.gallery g WHERE g.object_id=web.id)\n       AND EXISTS(SELECT 1 FROM listing_publication_private.cleanup qc WHERE qc.object_id=web.id AND qc.reason='published_image_removed'\n        AND qc.bucket_id=web.bucket_id AND qc.object_path=web.object_path)))) END\n FROM listing_publication_private.objects o\n JOIN listing_publication_private.attempts a ON a.id=o.attempt_id\n JOIN horse_publication_private.commands c ON c.attempt_id=a.id\n JOIN public.horse_offer_publication_events e ON e.id=c.publication_event_id\n JOIN listing_publication_private.slots s ON s.id=o.slot_id AND s.attempt_id=a.id\n JOIN listing_publication_private.web_images w ON w.slot_id=s.id AND w.attempt_id=a.id\n JOIN listing_publication_private.multipart_sessions m ON m.object_id=o.id\n JOIN listing_publication_private.cleanup q ON q.object_id=o.id WHERE o.id=p_object),false);\n$function$\n",
+      "body_sha256": "4e7661b5d6b5368d1b78955c6394351cec803d50f1aa5b7e62a2f69bbb2098b4",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_object",
+        "p_offer"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "horse_publication_private.is_public(uuid)",
+      "name": "horse_publication_private.is_public",
+      "definition": "CREATE OR REPLACE FUNCTION horse_publication_private.is_public(p_offer uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM public.horse_offers h\n  WHERE h.id=p_offer AND h.status='published'\n   AND isfinite(horse_publication_private.effective_active_until(h))\n   AND horse_publication_private.effective_active_until(h)>statement_timestamp()\n   AND horse_publication_private.has_current_publication(h.id));\n$function$\n",
+      "body_sha256": "b8b05ff651e10027d069d4d4433dcac8f1482a9fd5ca5045e5b4d887fd717af6",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_offer"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "horse_publication_private.lock_cleanup_context(uuid,uuid,uuid,uuid)",
+      "name": "horse_publication_private.lock_cleanup_context",
+      "definition": "CREATE OR REPLACE FUNCTION horse_publication_private.lock_cleanup_context(p_user uuid, p_identity uuid, p_attempt uuid, p_request uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE offer_id uuid;\nBEGIN\n PERFORM listing_publication_private.lock_upload_service_actor(p_user,p_identity);\n IF current_setting('transaction_isolation')<>'read committed' THEN\n  RAISE EXCEPTION 'publication_read_committed_required' USING ERRCODE='25001'; END IF;\n SELECT c.horse_offer_id INTO offer_id FROM horse_publication_private.commands c\n JOIN listing_publication_private.attempts a ON a.id=c.attempt_id\n WHERE a.id=p_attempt AND a.identity_id=p_identity AND a.request_key=p_request\n  AND c.actor_user_id=a.actor_user_id AND c.identity_id=a.identity_id AND c.request_key=a.request_key\n  AND c.state='published' AND a.state='published' FOR UPDATE OF a;\n IF NOT FOUND THEN RAISE EXCEPTION 'horse_publication_cleanup_unavailable' USING ERRCODE='42501'; END IF;\n PERFORM 1 FROM public.horse_offers WHERE id=offer_id AND identity_id=p_identity FOR UPDATE;\n IF NOT FOUND THEN RAISE EXCEPTION 'horse_publication_cleanup_unavailable' USING ERRCODE='42501'; END IF;\n RETURN offer_id;\nEND $function$\n",
+      "body_sha256": "8dc3ab7f5d631cb3b5365fea23787423bd6337d57f3741b95e8203d60f0253f2",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "result": "uuid",
+      "arguments": [
+        "p_user",
+        "p_identity",
+        "p_attempt",
+        "p_request"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "jobs_private.mutate(uuid,uuid,uuid,text,jsonb)",
+      "name": "jobs_private.mutate",
+      "definition": "CREATE OR REPLACE FUNCTION jobs_private.mutate(p_user uuid, p_identity uuid, p_key uuid, p_operation text, p_request jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE j public.jobs%ROWTYPE;r jobs_private.requests%ROWTYPE;job_id uuid;revision bigint;normalized jsonb;\n fingerprint bytea;reply jsonb;changed boolean:=false;t timestamptz;target timestamptz;expected_deadline timestamptz;account_owner uuid;\nBEGIN\n PERFORM jobs_private.require_actor(p_user,p_identity);PERFORM jobs_private.require_key(p_key);\n IF p_operation IS NULL OR p_operation NOT IN('save','publish','status','renew') OR p_request IS NULL\n OR jsonb_typeof(p_request)<>'object' OR octet_length(p_request::text)>90000 THEN\n RAISE EXCEPTION 'job_command_invalid' USING ERRCODE='22023';END IF;\n fingerprint:=sha256(convert_to(jsonb_build_object('identity',p_identity,'operation',p_operation,'request',p_request)::text,'UTF8'));\n SELECT * INTO r FROM jobs_private.requests WHERE actor_user_id=p_user AND request_key=p_key;\n IF FOUND THEN\n  IF r.identity_id IS DISTINCT FROM p_identity OR r.operation IS DISTINCT FROM p_operation\n  OR r.request_hash IS DISTINCT FROM fingerprint OR r.request IS DISTINCT FROM p_request THEN\n   RAISE EXCEPTION 'job_request_conflict' USING ERRCODE='22023';END IF;\n  RETURN r.result;\n END IF;\n -- require_actor retains the identity and business-owner row locks. Resolve\n -- canonical ownership, never the creator or the currently active UI account.\n -- A completed identical request above only returns its existing receipt.\n SELECT CASE WHEN i.type='private' THEN i.user_id\n             WHEN i.type='business' THEN b.owner_user_id END\n INTO account_owner FROM public.identities i\n LEFT JOIN public.business_accounts b ON b.id=i.business_account_id\n WHERE i.id=p_identity;\n PERFORM jobs_private.require_available_accounts_v1(p_user,account_owner);\n job_id:=(p_request->>'job_id')::uuid;\n IF job_id IS NOT NULL THEN\n  revision:=jobs_private.require_revision(p_request->>'expected_revision');\n  SELECT * INTO j FROM public.jobs WHERE id=job_id AND identity_id=p_identity FOR UPDATE;\n  IF NOT FOUND THEN RAISE EXCEPTION 'job_unavailable' USING ERRCODE='42501';END IF;\n  IF j.edit_revision<>revision THEN RAISE EXCEPTION 'job_edit_conflict' USING ERRCODE='40001';END IF;\n ELSIF p_operation<>'save' OR p_request->>'expected_revision' IS NOT NULL THEN\n  RAISE EXCEPTION 'job_command_invalid' USING ERRCODE='22023';\n END IF;\n IF p_operation='save' THEN\n  normalized:=jobs_private.normalize_content(p_request->'content');\n  IF job_id IS NULL OR j.status='draft' THEN\n   IF p_request->'policy_snapshot' IS DISTINCT FROM '[]'::jsonb THEN\n    RAISE EXCEPTION 'job_draft_policy_invalid' USING ERRCODE='22023';END IF;\n  ELSE PERFORM jobs_private.accept_policies(p_user,p_identity,p_request->'policy_snapshot');END IF;\n  t:=clock_timestamp();\n  IF job_id IS NULL THEN\n   INSERT INTO public.jobs(identity_id,created_by_user_id,title,description,category,country_code,city,location_label,\n   workplace_type,employment_type,working_time,salary_min,salary_max,salary_currency,salary_period,created_at,updated_at)\n   VALUES(p_identity,p_user,normalized->>'title',normalized->>'description',normalized->>'category',normalized->>'countryCode',\n   normalized->>'city',normalized->>'locationLabel',normalized->>'workplaceType',normalized->>'employmentType',normalized->>'workingTime',\n   (normalized->>'salaryMin')::numeric,(normalized->>'salaryMax')::numeric,normalized->>'salaryCurrency',normalized->>'salaryPeriod',t,t)\n   RETURNING * INTO j;changed:=true;\n  ELSIF jobs_private.content(j) IS DISTINCT FROM normalized THEN\n   UPDATE public.jobs SET title=normalized->>'title',description=normalized->>'description',category=normalized->>'category',\n   country_code=normalized->>'countryCode',city=normalized->>'city',location_label=normalized->>'locationLabel',\n   workplace_type=normalized->>'workplaceType',employment_type=normalized->>'employmentType',working_time=normalized->>'workingTime',\n   salary_min=(normalized->>'salaryMin')::numeric,salary_max=(normalized->>'salaryMax')::numeric,\n   salary_currency=normalized->>'salaryCurrency',salary_period=normalized->>'salaryPeriod',edit_revision=edit_revision+1,updated_at=t\n   WHERE id=j.id RETURNING * INTO j;changed:=true;\n  END IF;\n ELSIF p_operation='publish' THEN\n  IF j.status<>'draft' THEN RAISE EXCEPTION 'job_first_publication_required' USING ERRCODE='22023';END IF;\n  PERFORM 1 FROM public.identity_profiles WHERE identity_id=p_identity AND nullif(btrim(slug),'') IS NOT NULL FOR SHARE;\n  IF NOT FOUND THEN RAISE EXCEPTION 'job_public_profile_required' USING ERRCODE='55000';END IF;\n  PERFORM jobs_private.accept_policies(p_user,p_identity,p_request->'policy_snapshot');\n  t:=clock_timestamp();\n  UPDATE public.jobs SET status='published',published_at=t,active_until=jobs_private.calendar_month_after(t),\n  updated_at=t,edit_revision=edit_revision+1 WHERE id=j.id RETURNING * INTO j;changed:=true;\n ELSIF p_operation='status' THEN\n  IF j.status='draft' OR p_request->>'expected_status' IS NULL OR p_request->>'expected_status' NOT IN('published','paused','closed')\n  OR p_request->>'status' IS NULL OR p_request->>'status' NOT IN('published','paused','closed') THEN\n   RAISE EXCEPTION 'job_status_invalid' USING ERRCODE='22023';END IF;\n  IF j.status IS DISTINCT FROM p_request->>'expected_status' THEN RAISE EXCEPTION 'job_status_conflict' USING ERRCODE='40001';END IF;\n  IF p_request->>'status'='published' AND j.active_until<=clock_timestamp() THEN\n   RAISE EXCEPTION 'job_renewal_required' USING ERRCODE='22023';END IF;\n  changed:=j.status IS DISTINCT FROM p_request->>'status';\n  IF changed THEN UPDATE public.jobs SET status=p_request->>'status',edit_revision=edit_revision+1,\n   updated_at=clock_timestamp() WHERE id=j.id RETURNING * INTO j;END IF;\n ELSE\n  expected_deadline:=(p_request->>'expected_active_until')::timestamptz;\n  IF j.status='draft' OR expected_deadline IS NULL OR NOT isfinite(expected_deadline) THEN\n   RAISE EXCEPTION 'job_activity_invalid' USING ERRCODE='22023';END IF;\n  IF j.active_until IS DISTINCT FROM expected_deadline THEN RAISE EXCEPTION 'job_activity_conflict' USING ERRCODE='40001';END IF;\n  t:=clock_timestamp();target:=greatest(j.active_until,jobs_private.calendar_month_after(t));\n  changed:=target>j.active_until;\n  IF changed THEN UPDATE public.jobs SET active_until=target,last_confirmed_at=t,edit_revision=edit_revision+1\n   WHERE id=j.id RETURNING * INTO j;END IF;\n END IF;\n reply:=jsonb_build_object('schema_version',1,'actor_user_id',p_user,'identity_id',p_identity,'request_key',p_key,\n 'operation',p_operation,'job',jobs_private.owner_fields(j,p_user),'changed',changed);\n INSERT INTO jobs_private.requests(actor_user_id,request_key,identity_id,operation,request,request_hash,result)\n VALUES(p_user,p_key,p_identity,p_operation,p_request,fingerprint,reply);\n RETURN reply;\nEND $function$\n",
+      "body_sha256": "326ee6f4270f0032ccc4e80a7e4e2a528b19262b5f04c25bbc8ec801bbb0f678",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_user",
+        "p_identity",
+        "p_key",
+        "p_operation",
+        "p_request"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "jobs_private.require_actor(uuid,uuid)",
+      "name": "jobs_private.require_actor",
+      "definition": "CREATE OR REPLACE FUNCTION jobs_private.require_actor(p_user uuid, p_identity uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\nAS $function$\nDECLARE i public.identities%ROWTYPE;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_user,p_identity);\n SELECT * INTO i FROM public.identities WHERE id=p_identity AND status='active' FOR SHARE;\n IF NOT FOUND THEN RAISE EXCEPTION 'job_identity_unavailable' USING ERRCODE='42501';END IF;\n IF i.type='private' THEN\n  IF i.user_id IS DISTINCT FROM p_user OR i.business_account_id IS NOT NULL THEN\n   RAISE EXCEPTION 'job_identity_forbidden' USING ERRCODE='42501';END IF;\n  PERFORM 1 FROM public.profiles WHERE id=p_user FOR SHARE;\n  IF NOT FOUND THEN RAISE EXCEPTION 'job_identity_unavailable' USING ERRCODE='42501';END IF;\n ELSIF i.type='business' THEN\n  PERFORM 1 FROM public.business_accounts WHERE id=i.business_account_id AND status='active' FOR SHARE;\n  IF NOT FOUND THEN RAISE EXCEPTION 'job_business_unavailable' USING ERRCODE='42501';END IF;\n  PERFORM 1 FROM public.business_members WHERE business_account_id=i.business_account_id\n   AND user_id=p_user AND status='active' FOR SHARE;\n  IF NOT FOUND THEN RAISE EXCEPTION 'job_business_forbidden' USING ERRCODE='42501';END IF;\n ELSE RAISE EXCEPTION 'job_identity_forbidden' USING ERRCODE='42501';\n END IF;\nEND $function$\n",
+      "body_sha256": "88114de75eaa42b8ef1d30fc90a3a0e6552941178cd39e462e12d40a8f1fc30b",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC"
+      ],
+      "result": "void",
+      "arguments": [
+        "p_user",
+        "p_identity"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "jobs_private.require_available_accounts_v1(uuid,uuid)",
+      "name": "jobs_private.require_available_accounts_v1",
+      "definition": "CREATE OR REPLACE FUNCTION jobs_private.require_available_accounts_v1(p_actor uuid, p_owner uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE account_key uuid;deleted_value timestamptz;banned_value timestamptz;\n created_value timestamptz;state_value text;revision_value bigint;\nBEGIN\n IF p_actor IS NULL OR p_owner IS NULL THEN\n  RAISE EXCEPTION 'job_account_unavailable' USING ERRCODE='42501';\n END IF;\n -- One canonical order, including the usual actor=owner case only once.\n -- This matches the accepted contact fence: UUID order, then Auth and state\n -- for each account. Locks remain until the surrounding mutation ends.\n -- A future closure must commit its Auth/state-only transition before any\n -- profile, identity, business, content or conversation work in a later tx.\n FOR account_key IN SELECT DISTINCT x.id FROM unnest(ARRAY[p_actor,p_owner]) x(id) ORDER BY x.id LOOP\n  SELECT u.deleted_at,u.banned_until,u.created_at\n   INTO deleted_value,banned_value,created_value\n   FROM auth.users u WHERE u.id=account_key FOR SHARE;\n  IF NOT FOUND OR deleted_value IS NOT NULL\n   OR (banned_value IS NOT NULL AND banned_value>statement_timestamp())\n   OR (created_value IS NOT NULL AND NOT isfinite(created_value)) THEN\n   RAISE EXCEPTION 'job_account_unavailable' USING ERRCODE='42501';\n  END IF;\n  SELECT s.state,s.revision INTO state_value,revision_value\n   FROM account_lifecycle_private.account_states s\n   WHERE s.account_user_id=account_key FOR SHARE;\n  IF NOT FOUND OR state_value IS DISTINCT FROM 'active'\n   OR revision_value IS NULL OR revision_value<=0 THEN\n   RAISE EXCEPTION 'job_account_unavailable' USING ERRCODE='42501';\n  END IF;\n END LOOP;\nEND $function$\n",
+      "body_sha256": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "result": "void",
+      "arguments": [
+        "p_actor",
+        "p_owner"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_contact_private.guard_conversation()",
+      "name": "listing_contact_private.guard_conversation",
+      "definition": "CREATE OR REPLACE FUNCTION listing_contact_private.guard_conversation()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public', 'auth', 'pg_temp'\nAS $function$\nDECLARE managed boolean;\nBEGIN\n IF TG_OP='TRUNCATE' THEN RAISE EXCEPTION 'listing_contact_direct_write' USING ERRCODE='42501'; END IF;\n managed:=public.listing_contact_is_managed_v1(CASE WHEN TG_OP<>'INSERT' THEN OLD.id END,CASE WHEN TG_OP<>'INSERT' THEN OLD.listing_id END)\n  OR public.listing_contact_is_managed_v1(CASE WHEN TG_OP<>'DELETE' THEN NEW.id END,CASE WHEN TG_OP<>'DELETE' THEN NEW.listing_id END);\n IF NOT managed THEN IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF; END IF;\n IF TG_OP='DELETE' THEN RAISE EXCEPTION 'listing_contact_conversation_retained' USING ERRCODE='42501'; END IF;\n IF current_user='selqiro_listing_contact_writer_v1' THEN\n  IF TG_OP='INSERT' OR (to_jsonb(NEW)-ARRAY['listing_id','listing_title_snapshot','listing_image_snapshot','listing_price_snapshot','updated_at','archived_at'])=\n   (to_jsonb(OLD)-ARRAY['listing_id','listing_title_snapshot','listing_image_snapshot','listing_price_snapshot','updated_at','archived_at']) THEN RETURN NEW; END IF;\n END IF;\n IF TG_OP='UPDATE' AND (current_user='selqiro_listing_final_writer_v1' OR pg_trigger_depth()>1)\n AND NEW.listing_title_snapshot IS NULL AND NEW.listing_image_snapshot IS NULL AND NEW.listing_price_snapshot IS NULL\n AND (NEW.listing_id IS NOT DISTINCT FROM OLD.listing_id OR (NEW.listing_id IS NULL AND NOT EXISTS(SELECT 1 FROM public.listings WHERE id=OLD.listing_id)))\n AND (to_jsonb(NEW)-ARRAY['listing_id','listing_title_snapshot','listing_image_snapshot','listing_price_snapshot'])=\n  (to_jsonb(OLD)-ARRAY['listing_id','listing_title_snapshot','listing_image_snapshot','listing_price_snapshot']) THEN RETURN NEW; END IF;\n RAISE EXCEPTION 'listing_contact_direct_write' USING ERRCODE='42501';\nEND $function$\n",
+      "body_sha256": "7c86041baee326a66504c329d89be942cf5af0c62ca5f58b027b9b72bb349207",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_contact_private.guard_message()",
+      "name": "listing_contact_private.guard_message",
+      "definition": "CREATE OR REPLACE FUNCTION listing_contact_private.guard_message()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public', 'auth', 'pg_temp'\nAS $function$\nDECLARE managed boolean;\nBEGIN\n IF TG_OP='TRUNCATE' THEN RAISE EXCEPTION 'listing_contact_direct_write' USING ERRCODE='42501'; END IF;\n managed:=public.listing_contact_is_managed_v1(CASE WHEN TG_OP<>'INSERT' THEN OLD.conversation_id END,CASE WHEN TG_OP<>'INSERT' THEN OLD.listing_id END)\n  OR public.listing_contact_is_managed_v1(CASE WHEN TG_OP<>'DELETE' THEN NEW.conversation_id END,CASE WHEN TG_OP<>'DELETE' THEN NEW.listing_id END);\n IF NOT managed THEN IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF; END IF;\n IF TG_OP='INSERT' AND current_user='selqiro_listing_contact_writer_v1' AND NEW.image_url IS NULL THEN\n  IF NEW.image_path IS NULL THEN RETURN NEW; END IF;\n  IF EXISTS(SELECT 1 FROM messaging_private_v2.photos p WHERE p.state='attached' AND p.message_id=NEW.id\n   AND p.conversation_id=NEW.conversation_id AND p.actor_user_id=NEW.sender_id AND p.identity_id=NEW.sender_identity_id\n   AND p.web_sha256 IS NOT NULL AND p.web_bytes IS NOT NULL AND p.width IS NOT NULL AND p.height IS NOT NULL\n   AND NEW.image_path=p.conversation_id::text||'/'||p.attachment_id::text||'.webp') THEN RETURN NEW; END IF;\n END IF;\n IF TG_OP='UPDATE' AND (current_user='selqiro_listing_final_writer_v1' OR pg_trigger_depth()>1)\n AND NEW.listing_title IS NULL AND NEW.listing_image IS NULL AND NEW.listing_price IS NULL\n AND (NEW.listing_id IS NOT DISTINCT FROM OLD.listing_id OR (NEW.listing_id IS NULL AND NOT EXISTS(SELECT 1 FROM public.listings WHERE id=OLD.listing_id)))\n AND (to_jsonb(NEW)-ARRAY['listing_id','listing_title','listing_image','listing_price'])=\n  (to_jsonb(OLD)-ARRAY['listing_id','listing_title','listing_image','listing_price']) THEN RETURN NEW; END IF;\n RAISE EXCEPTION 'listing_contact_direct_write' USING ERRCODE='42501';\nEND $function$\n",
+      "body_sha256": "a2ac16ccb92fb05c5e1ddb2849fbf2c14e5ea00004916f60186f46733de63950",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.close_locked_attempt(uuid,text)",
+      "name": "listing_publication_private.close_locked_attempt",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.close_locked_attempt(p_id uuid, p_reason text)\n RETURNS boolean\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE a listing_publication_private.attempts%ROWTYPE; at_time timestamptz;\nBEGIN\n IF p_reason IS NULL OR p_reason NOT IN('cancelled','expired') THEN\n  RAISE EXCEPTION 'publication_close_reason_invalid' USING ERRCODE='22023';\n END IF;\n SELECT x.* INTO a FROM listing_publication_private.attempts x WHERE x.id=p_id FOR UPDATE;\n IF NOT FOUND THEN RAISE EXCEPTION 'publication_attempt_unavailable' USING ERRCODE='P0002'; END IF;\n IF a.state<>'open' THEN RETURN false; END IF;\n at_time:=clock_timestamp();\n IF p_reason='expired' AND a.expires_at>at_time THEN RETURN false; END IF;\n INSERT INTO listing_publication_private.cleanup(object_id,bucket_id,object_path,reason,state,enqueued_at)\n SELECT o.id,o.bucket_id,o.object_path,p_reason,\n  listing_publication_private.object_cleanup_state(o.id),at_time\n FROM listing_publication_private.objects o WHERE o.attempt_id=a.id;\n -- Same transaction: any enqueue or update failure rolls back BOTH. No Storage call here.\n UPDATE listing_publication_private.attempts SET state=p_reason,payload=NULL,closed_at=at_time WHERE id=a.id;\n RETURN true;\nEND $function$\n",
+      "body_sha256": "e06999be7d92a591995fa3fe672efa58044478d4cc42c562dc78abd026e25b92",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_id",
+        "p_reason"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.guard_managed_image()",
+      "name": "listing_publication_private.guard_managed_image",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.guard_managed_image()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n IF TG_OP='TRUNCATE' THEN RAISE EXCEPTION 'publication_direct_truncate_forbidden' USING ERRCODE='42501'; END IF;\n IF current_user<>'selqiro_listing_final_writer_v1' AND (\n public.listing_final_guard_state_v1(CASE WHEN TG_OP<>'INSERT' THEN OLD.listing_id END) IS NOT NULL OR\n public.listing_final_guard_state_v1(CASE WHEN TG_OP<>'DELETE' THEN NEW.listing_id END) IS NOT NULL) THEN\n  RAISE EXCEPTION 'publication_managed_image_immutable' USING ERRCODE='42501'; END IF;\n IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;\nEND $function$\n",
+      "body_sha256": "6c62e741b8a8e59ba4d3a38f0b7c202689a208e155949aeb28b1422c56e615ae",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.guard_managed_listing()",
+      "name": "listing_publication_private.guard_managed_listing",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.guard_managed_listing()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE managed text;\nBEGIN\n IF TG_OP='TRUNCATE' THEN RAISE EXCEPTION 'publication_direct_truncate_forbidden' USING ERRCODE='42501'; END IF;\n managed:=public.listing_final_guard_state_v1(CASE WHEN TG_OP='INSERT' THEN NEW.id ELSE OLD.id END);\n IF managed IS NULL THEN IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF; END IF;\n IF TG_OP='INSERT' THEN RAISE EXCEPTION 'publication_tombstone_retained' USING ERRCODE='42501'; END IF;\n IF TG_OP='DELETE' THEN\n  IF current_user<>'selqiro_listing_final_writer_v1' OR managed<>'deleting' THEN\n   RAISE EXCEPTION 'publication_terminal_delete_required' USING ERRCODE='42501'; END IF;\n  RETURN OLD;\n END IF;\n IF ROW(NEW.id,NEW.identity_id,NEW.user_id,NEW.created_by_user_id) IS DISTINCT FROM ROW(OLD.id,OLD.identity_id,OLD.user_id,OLD.created_by_user_id)\n  OR (NEW.image IS DISTINCT FROM OLD.image AND current_user<>'selqiro_listing_final_writer_v1') THEN\n  RAISE EXCEPTION 'publication_managed_binding_immutable' USING ERRCODE='42501'; END IF;\n RETURN NEW;\nEND $function$\n",
+      "body_sha256": "fc1ea92415f7840b06fb24c61b94d938a6546c8d2b6d80d703284b5026435bdf",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.multipart_object_fully_deleted(uuid)",
+      "name": "listing_publication_private.multipart_object_fully_deleted",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.multipart_object_fully_deleted(p_id uuid)\n RETURNS boolean\n LANGUAGE sql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT listing_publication_private.hosted_terminal_web_deleted_v1(p_id) OR\n service_publication_private.retired_web_deleted(p_id) OR horse_publication_private.retired_web_deleted(p_id) OR\n listing_publication_private.hosted_retired_web_deleted_v1(p_id) OR\n listing_publication_private.hosted_completed_source_deleted_v1(p_id) OR\n (coalesce(c.state='deleted',false) AND (m.id IS NULL OR\n  (EXISTS(SELECT 1 FROM listing_publication_private.multipart_auxiliary_receipts r WHERE r.session_id=m.id)\n   AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.bucket_id=o.bucket_id AND z.name=o.object_path))))\n FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n LEFT JOIN listing_publication_private.multipart_sessions m ON m.object_id=o.id WHERE o.id=p_id;\n$function$\n",
+      "body_sha256": "1baa454f4ae7fab15390498173b9aeb7ca7474d88852b2a2a8d498b0861eee9d",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.object_cleanup_state(uuid)",
+      "name": "listing_publication_private.object_cleanup_state",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.object_cleanup_state(p_id uuid)\n RETURNS text\n LANGUAGE sql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT CASE WHEN m.id IS NOT NULL THEN\n  CASE WHEN NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.bucket_id=o.bucket_id AND z.name=o.object_path\n   AND (z.version IS DISTINCT FROM m.storage_version OR (m.storage_object_id IS NOT NULL AND z.id<>m.storage_object_id)))\n   AND (m.completed_at IS NOT NULL OR EXISTS(\n    SELECT 1 FROM listing_publication_private.multipart_abort_observations b\n    JOIN listing_publication_private.multipart_auxiliary_receipts r ON r.session_id=b.session_id\n    WHERE b.session_id=m.id AND b.observed_at IS NOT NULL AND b.observed_at<=r.process_exit_observed_at\n     AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads u WHERE u.id=m.upload_id)))\n   THEN 'pending' ELSE 'blocked_write_settlement' END\n  WHEN EXISTS(SELECT 1 FROM listing_publication_private.multipart_attempts a WHERE a.attempt_id=o.attempt_id) THEN 'pending'\n  ELSE listing_publication_private.legacy_cleanup_state_before_multipart_v2(o.id) END\n FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.multipart_sessions m ON m.object_id=o.id WHERE o.id=p_id;\n$function$\n",
+      "body_sha256": "a174df4495613b3745795b889b1173b504651c8c6d3ca1903bf03a1ab3712b9d",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "text",
+      "arguments": [
+        "p_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.protect_attempt()",
+      "name": "listing_publication_private.protect_attempt",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.protect_attempt()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n IF TG_OP='DELETE' THEN RAISE EXCEPTION 'publication_receipt_retained' USING ERRCODE='55000'; END IF;\n -- A canonical horse event is an explicit alternative, never a numeric listing.\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='open' AND NEW.state='published'\n  AND NEW.payload IS NULL AND NEW.closed_at IS NOT NULL\n  AND (to_jsonb(NEW)-ARRAY['state','payload','closed_at'])=(to_jsonb(OLD)-ARRAY['state','payload','closed_at'])\n  AND service_publication_private.attempt_publication_matches(OLD.id,OLD.actor_user_id,OLD.identity_id)\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND o.kind='source' AND (c.object_id IS NULL OR c.reason<>'published_source'\n    OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path)) THEN RETURN NEW; END IF;\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='open' AND NEW.state='published'\n  AND NEW.payload IS NULL AND NEW.closed_at IS NOT NULL\n  AND (to_jsonb(NEW)-ARRAY['state','payload','closed_at'])=(to_jsonb(OLD)-ARRAY['state','payload','closed_at'])\n  AND horse_publication_private.attempt_publication_matches(OLD.id,OLD.actor_user_id,OLD.identity_id)\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND o.kind='source' AND (c.object_id IS NULL OR c.reason<>'published_source'\n    OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path)) THEN RETURN NEW; END IF;\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='open' AND NEW.state='published'\n  AND NEW.payload IS NULL AND NEW.closed_at IS NOT NULL\n  AND (to_jsonb(NEW)-ARRAY['state','payload','closed_at'])=(to_jsonb(OLD)-ARRAY['state','payload','closed_at'])\n  AND EXISTS(SELECT 1 FROM listing_publication_private.managed_image_additions_v1 b\n   JOIN listing_publication_private.publications p ON p.attempt_id=b.parent_attempt_id\n   JOIN listing_publication_private.attempts parent ON parent.id=p.attempt_id\n   JOIN public.listings l ON l.id=p.listing_id\n   WHERE b.attempt_id=OLD.id AND b.attached_at IS NOT NULL AND p.state='published' AND parent.state='published'\n    AND parent.identity_id=OLD.identity_id AND l.identity_id=OLD.identity_id AND l.created_by_user_id=parent.actor_user_id)\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND o.kind='source' AND (c.object_id IS NULL OR c.reason<>'published_source'\n    OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path)) THEN RETURN NEW; END IF;\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='published' AND NEW.state='deleted'\n  AND (to_jsonb(NEW)-'state')=(to_jsonb(OLD)-'state')\n  AND EXISTS(SELECT 1 FROM listing_publication_private.managed_image_additions_v1 b\n   JOIN listing_publication_private.publications p ON p.attempt_id=b.parent_attempt_id\n   WHERE b.attempt_id=OLD.id AND b.attached_at IS NOT NULL AND p.state='deleting'\n    AND NOT EXISTS(SELECT 1 FROM public.listings l WHERE l.id=p.listing_id))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND (c.object_id IS NULL OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path)) THEN RETURN NEW; END IF;\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='open' AND NEW.state='published'\n  AND NEW.payload IS NULL AND NEW.closed_at IS NOT NULL\n  AND (to_jsonb(NEW)-ARRAY['state','payload','closed_at'])=(to_jsonb(OLD)-ARRAY['state','payload','closed_at'])\n  AND EXISTS(SELECT 1 FROM listing_publication_private.publications p JOIN public.listings l ON l.id=p.listing_id\n   WHERE p.attempt_id=OLD.id AND p.state='published' AND l.identity_id=OLD.identity_id AND l.created_by_user_id=OLD.actor_user_id)\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND o.kind='source' AND (c.object_id IS NULL OR c.reason<>'published_source' OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path))\n THEN RETURN NEW; END IF;\n IF current_user='selqiro_listing_final_writer_v1' AND OLD.state='published' AND NEW.state='deleted'\n  AND (to_jsonb(NEW)-'state')=(to_jsonb(OLD)-'state')\n  AND EXISTS(SELECT 1 FROM listing_publication_private.publications p WHERE p.attempt_id=OLD.id AND p.state='deleting'\n   AND NOT EXISTS(SELECT 1 FROM public.listings l WHERE l.id=p.listing_id))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n   WHERE o.attempt_id=OLD.id AND (c.object_id IS NULL OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path))\n THEN RETURN NEW; END IF;\n IF (to_jsonb(NEW)-ARRAY['state','payload','closed_at']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['state','payload','closed_at'])\n  OR OLD.state<>'open' OR NEW.state NOT IN('cancelled','expired') OR NEW.payload IS NOT NULL OR NEW.closed_at IS NULL THEN\n  RAISE EXCEPTION 'publication_attempt_immutable' USING ERRCODE='55000'; END IF;\n IF EXISTS(SELECT 1 FROM listing_publication_private.objects o LEFT JOIN listing_publication_private.cleanup c ON c.object_id=o.id\n  WHERE o.attempt_id=OLD.id AND (c.object_id IS NULL OR c.bucket_id<>o.bucket_id OR c.object_path<>o.object_path OR c.reason<>NEW.state\n   OR c.state<>listing_publication_private.object_cleanup_state(o.id))) THEN\n  RAISE EXCEPTION 'publication_cleanup_lineage_required' USING ERRCODE='55000'; END IF;\n RETURN NEW;\nEND $function$\n",
+      "body_sha256": "afa22939a483484282bf5a780da25f14b207d02e0fb57fce3d53d621645ceb93",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.protect_cleanup()",
+      "name": "listing_publication_private.protect_cleanup",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.protect_cleanup()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n IF TG_OP<>'UPDATE' OR current_user<>'selqiro_listing_final_writer_v1' THEN\n  RAISE EXCEPTION 'publication_cleanup_lineage_retained' USING ERRCODE='55000'; END IF;\n IF OLD.state='blocked_write_settlement' AND NEW.state='pending'\n  AND (to_jsonb(NEW)-'state')=(to_jsonb(OLD)-'state')\n  AND listing_publication_private.object_cleanup_state(NEW.object_id)='pending'\n  AND (EXISTS(SELECT 1 FROM listing_publication_private.web_write_completions r WHERE r.object_id=NEW.object_id)\n    OR EXISTS(SELECT 1 FROM listing_publication_private.write_settlements s WHERE s.object_id=NEW.object_id)\n    OR EXISTS(SELECT 1 FROM listing_publication_private.source_no_release n WHERE n.object_id=NEW.object_id)\n    OR EXISTS(SELECT 1 FROM listing_publication_private.source_recorded_no_release n WHERE n.object_id=NEW.object_id)\n    OR EXISTS(SELECT 1 FROM listing_publication_private.multipart_sessions m WHERE m.object_id=NEW.object_id\n      AND (m.completed_at IS NOT NULL OR EXISTS(SELECT 1 FROM listing_publication_private.multipart_abort_observations b\n       JOIN listing_publication_private.multipart_auxiliary_receipts r ON r.session_id=b.session_id\n       WHERE b.session_id=m.id AND b.observed_at<=r.process_exit_observed_at))))\n THEN RETURN NEW; END IF;\n IF (to_jsonb(NEW)-ARRAY['state','work_key','lease_until','try_count','not_before','last_error','deleted_at']) IS DISTINCT FROM\n    (to_jsonb(OLD)-ARRAY['state','work_key','lease_until','try_count','not_before','last_error','deleted_at'])\n OR OLD.state IN('deleted','blocked_write_settlement','needs_attention') THEN\n  RAISE EXCEPTION 'publication_cleanup_transition_forbidden' USING ERRCODE='55000'; END IF;\n IF NEW.state='in_flight' AND NEW.try_count=OLD.try_count+1 AND NEW.work_key IS NOT NULL\n  AND NEW.work_key IS DISTINCT FROM OLD.work_key AND NEW.lease_until>clock_timestamp()\n  AND ((OLD.state IN('pending','retry_wait') AND (OLD.not_before IS NULL OR OLD.not_before<=clock_timestamp()))\n   OR (OLD.state='in_flight' AND OLD.lease_until<=clock_timestamp())) THEN RETURN NEW; END IF;\n IF OLD.state='in_flight' AND NEW.state IN('deleted','retry_wait','needs_attention')\n  AND NEW.work_key=OLD.work_key AND NEW.lease_until=OLD.lease_until AND NEW.try_count=OLD.try_count THEN RETURN NEW; END IF;\n RAISE EXCEPTION 'publication_cleanup_transition_forbidden' USING ERRCODE='55000';\nEND $function$\n",
+      "body_sha256": "956ba061c93b40777606ecf91f1f17ca5684428ffc7f8b02f8f6402ab4aa8276",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "listing_publication_private.require_actor(uuid,uuid)",
+      "name": "listing_publication_private.require_actor",
+      "definition": "CREATE OR REPLACE FUNCTION listing_publication_private.require_actor(p_expected_user_id uuid, p_expected_identity_id uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public', 'auth', 'pg_temp'\nAS $function$\nBEGIN\n IF current_setting('transaction_isolation')<>'read committed' THEN\n  RAISE EXCEPTION 'publication_read_committed_required' USING ERRCODE='25001';\n END IF;\n IF public.listing_actor_uid_hosted_v1() IS NULL OR p_expected_user_id IS NULL OR public.listing_actor_uid_hosted_v1() IS DISTINCT FROM p_expected_user_id THEN\n  RAISE EXCEPTION 'publication_account_changed' USING ERRCODE='42501';\n END IF;\n RETURN public.lock_listing_creation_actor_v1(p_expected_identity_id);\nEND $function$\n",
+      "body_sha256": "9a86e4ca817793a77420dfc2e74d9e2df18298436638a7bf241428fca2c9a3f0",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "result": "uuid",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "messaging_private_v2.protect_attached_photo()",
+      "name": "messaging_private_v2.protect_attached_photo",
+      "definition": "CREATE OR REPLACE FUNCTION messaging_private_v2.protect_attached_photo()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n IF EXISTS(SELECT 1 FROM messaging_private_v2.photos WHERE message_id=OLD.id AND state='attached') THEN\n  IF TG_OP='DELETE' OR (to_jsonb(NEW)-ARRAY['listing_id','listing_title','listing_image','listing_price'])<>\n   (to_jsonb(OLD)-ARRAY['listing_id','listing_title','listing_image','listing_price']) THEN\n   RAISE EXCEPTION 'message_photo_binding_retained' USING ERRCODE='42501'; END IF;\n END IF;\n IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;\nEND $function$\n",
+      "body_sha256": "f5ff79e11810dc2fed2a039d1684f64cdfe055fa112fad91ef9f5e17ff670cc8",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "profile_location_private.lock_owner(uuid,uuid)",
+      "name": "profile_location_private.lock_owner",
+      "definition": "CREATE OR REPLACE FUNCTION profile_location_private.lock_owner(p_expected_user_id uuid, p_expected_identity_id uuid)\n RETURNS public.identities\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE v_active uuid; v_identity public.identities%ROWTYPE; v_business public.business_accounts%ROWTYPE; v_member public.business_members%ROWTYPE;\nBEGIN\n -- Trusted caller only. Browser entry points first bind auth.uid(); service-only\n -- preparation is called after server Auth.getUser and still rechecks DB ownership.\n PERFORM profile_location_private.require_account(p_expected_user_id);\n SELECT p.active_identity_id INTO v_active FROM public.profiles p WHERE p.id=p_expected_user_id FOR UPDATE;\n IF NOT FOUND OR p_expected_identity_id IS NULL OR v_active IS DISTINCT FROM p_expected_identity_id THEN\n  RAISE EXCEPTION 'PROFILE_EDITOR_ACTOR_CHANGED' USING ERRCODE='42501'; END IF;\n SELECT i.* INTO v_identity FROM public.identities i WHERE i.id=v_active FOR UPDATE;\n IF NOT FOUND OR v_identity.status IS DISTINCT FROM 'active' THEN\n  RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n IF v_identity.type='private' THEN\n  IF v_identity.user_id IS DISTINCT FROM p_expected_user_id OR v_identity.business_account_id IS NOT NULL THEN\n   RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n ELSIF v_identity.type='business' THEN\n  SELECT b.* INTO v_business FROM public.business_accounts b WHERE b.id=v_identity.business_account_id FOR UPDATE;\n  IF NOT FOUND OR v_business.owner_user_id IS DISTINCT FROM p_expected_user_id OR v_business.status IS DISTINCT FROM 'active' THEN\n   RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n  SELECT m.* INTO v_member FROM public.business_members m\n   WHERE m.business_account_id=v_business.id AND m.user_id=p_expected_user_id FOR UPDATE;\n  IF NOT FOUND OR v_member.status IS DISTINCT FROM 'active' THEN\n   RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n ELSE RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n RETURN v_identity;\nEND;\n$function$\n",
+      "body_sha256": "2c3d19e4d5ffdf5795f292e3dbd966eee70cde41608914a27541d0703e97d4c3",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "result": "public.identities",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "profile_location_private.require_account(uuid)",
+      "name": "profile_location_private.require_account",
+      "definition": "CREATE OR REPLACE FUNCTION profile_location_private.require_account(p_user uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE deleted_value timestamptz; banned_value timestamptz; created_value timestamptz; state_value text; revision_value bigint;\nBEGIN\n IF p_user IS NULL THEN RAISE EXCEPTION 'PROFILE_EDITOR_AUTH_CHANGED' USING ERRCODE='42501'; END IF;\n -- Lock account availability before the profile/identity/business locks. A\n -- future closure must finish its Auth/state-only transition before content work.\n SELECT u.deleted_at,u.banned_until,u.created_at INTO deleted_value,banned_value,created_value\n  FROM auth.users u WHERE u.id=p_user FOR SHARE;\n IF NOT FOUND OR deleted_value IS NOT NULL OR (banned_value IS NOT NULL AND banned_value>statement_timestamp())\n  OR (created_value IS NOT NULL AND NOT isfinite(created_value)) THEN\n  RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\n SELECT s.state,s.revision INTO state_value,revision_value FROM account_lifecycle_private.account_states s\n  WHERE s.account_user_id=p_user FOR SHARE;\n IF NOT FOUND OR state_value IS DISTINCT FROM 'active' OR revision_value IS NULL OR revision_value<=0 THEN\n  RAISE EXCEPTION 'PROFILE_EDITOR_FORBIDDEN' USING ERRCODE='42501'; END IF;\nEND;\n$function$\n",
+      "body_sha256": "03317fdf740621f3ffb917db41fbe60372c30e1cb41dae515db7dbd6f6f2855a",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "result": "void",
+      "arguments": [
+        "p_user"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.current_user_has_identity_access(uuid)",
+      "name": "public.current_user_has_identity_access",
+      "definition": "CREATE OR REPLACE FUNCTION public.current_user_has_identity_access(p_identity_id uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\n  select\n    auth.uid() is not null\n    and exists (\n      select 1\n      from public.identities identity\n      where identity.id = p_identity_id\n        and identity.status = 'active'\n        and (\n          (\n            identity.type = 'private'\n            and identity.user_id = auth.uid()\n          )\n          or\n          (\n            identity.type = 'business'\n            and exists (\n              select 1\n              from public.business_members member\n              where member.business_account_id =\n                identity.business_account_id\n                and member.user_id = auth.uid()\n                and member.status = 'active'\n            )\n          )\n        )\n    );\n$function$\n",
+      "body_sha256": "b708d7abdfac00c7341979f4ff6dfae2ab2bfb55d311f27c7cc2935167224027",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_identity_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_horse_offer_lifecycle_v1(uuid,uuid,uuid)",
+      "name": "public.get_my_horse_offer_lifecycle_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_horse_offer_lifecycle_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_offer_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF p_offer_id IS NULL THEN RAISE EXCEPTION 'horse_offer_activity_invalid' USING ERRCODE='22023'; END IF;\n RETURN horse_publication_private.lifecycle_snapshot(p_offer_id,p_expected_user_id,p_expected_identity_id,false);\nEND $function$\n",
+      "body_sha256": "50e0a799d76513de1ee6a99c957577a855e525c44d940ec22c534006526000ab",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_offer_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_horse_offer_v1(uuid)",
+      "name": "public.get_my_horse_offer_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_horse_offer_v1(p_offer_id uuid)\n RETURNS TABLE(content_type text, content_id text, offer_id uuid, identity_id uuid, offer_type text, status text, market_country_code text, horse_location_country_code text, title text, description text, price_amount numeric, price_type text, currency text, image_url text, horse_name text, birth_year integer, sex text, breed text, color text, height_cm numeric, discipline text, training_level text, suitability text, health_notes text, behavior_notes text, city text, region text, location_text text, horse_lat double precision, horse_lng double precision, details jsonb, published_at timestamp with time zone, held_at timestamp with time zone, paused_at timestamp with time zone, closed_at timestamp with time zone, rejected_at timestamp with time zone, archived_at timestamp with time zone, active_until timestamp with time zone, created_at timestamp with time zone, updated_at timestamp with time zone, images jsonb)\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\n  with request_context as materialized (\n    select\n      public.require_my_active_identity_v2()\n        as active_identity_id\n  )\n  select\n    'horse_offer'::text,\n    offer.id::text,\n    offer.id,\n    offer.identity_id,\n    offer.offer_type,\n    offer.status,\n    offer.market_country_code,\n    offer.horse_location_country_code,\n    offer.title,\n    offer.description,\n    offer.price_amount,\n    offer.price_type,\n    offer.currency,\n    offer.image_url,\n    offer.horse_name,\n    offer.birth_year,\n    offer.sex,\n    offer.breed,\n    offer.color,\n    offer.height_cm,\n    offer.discipline,\n    offer.training_level,\n    offer.suitability,\n    offer.health_notes,\n    offer.behavior_notes,\n    offer.city,\n    offer.region,\n    offer.location_text,\n    offer.horse_lat,\n    offer.horse_lng,\n    offer.details,\n    offer.published_at,\n    offer.held_at,\n    offer.paused_at,\n    offer.closed_at,\n    offer.rejected_at,\n    offer.archived_at,\n    offer.active_until,\n    offer.created_at,\n    offer.updated_at,\n    coalesce(\n      (\n        select jsonb_agg(\n          jsonb_build_object(\n            'id',\n            image.id,\n            'url',\n            coalesce(\n              image.medium_url,\n              image.original_url,\n              image.thumb_url\n            ),\n            'original_url',\n            image.original_url,\n            'medium_url',\n            image.medium_url,\n            'thumb_url',\n            image.thumb_url,\n            'is_primary',\n            image.is_primary,\n            'sort_order',\n            image.sort_order\n          )\n          order by\n            image.is_primary desc,\n            image.sort_order,\n            image.created_at,\n            image.id\n        )\n        from public.horse_offer_images image\n        where image.horse_offer_id =\n          offer.id\n          and image.identity_id =\n            offer.identity_id\n      ),\n      '[]'::jsonb\n    )\n  from request_context context\n  join public.horse_offers offer\n    on offer.identity_id =\n      context.active_identity_id\n  where offer.id =\n    p_offer_id\n  limit 1;\n$function$\n",
+      "body_sha256": "e4d2754f16c171374dbd6f1335c6df13bc83e08c6a72067e71fa7cde03e4ef1a",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "result": "TABLE(content_type text, content_id text, offer_id uuid, identity_id uuid, offer_type text, status text, market_country_code text, horse_location_country_code text, title text, description text, price_amount numeric, price_type text, currency text, image_url text, horse_name text, birth_year integer, sex text, breed text, color text, height_cm numeric, discipline text, training_level text, suitability text, health_notes text, behavior_notes text, city text, region text, location_text text, horse_lat double precision, horse_lng double precision, details jsonb, published_at timestamp with time zone, held_at timestamp with time zone, paused_at timestamp with time zone, closed_at timestamp with time zone, rejected_at timestamp with time zone, archived_at timestamp with time zone, active_until timestamp with time zone, created_at timestamp with time zone, updated_at timestamp with time zone, images jsonb)",
+      "arguments": [
+        "p_offer_id",
+        "content_type",
+        "content_id",
+        "offer_id",
+        "identity_id",
+        "offer_type",
+        "status",
+        "market_country_code",
+        "horse_location_country_code",
+        "title",
+        "description",
+        "price_amount",
+        "price_type",
+        "currency",
+        "image_url",
+        "horse_name",
+        "birth_year",
+        "sex",
+        "breed",
+        "color",
+        "height_cm",
+        "discipline",
+        "training_level",
+        "suitability",
+        "health_notes",
+        "behavior_notes",
+        "city",
+        "region",
+        "location_text",
+        "horse_lat",
+        "horse_lng",
+        "details",
+        "published_at",
+        "held_at",
+        "paused_at",
+        "closed_at",
+        "rejected_at",
+        "archived_at",
+        "active_until",
+        "created_at",
+        "updated_at",
+        "images"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_job_v1(uuid,uuid,uuid)",
+      "name": "public.get_my_job_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_job_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_job_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE j public.jobs%ROWTYPE;\nBEGIN\n PERFORM jobs_private.require_actor(p_expected_user_id,p_expected_identity_id);\n SELECT * INTO j FROM public.jobs WHERE id=p_job_id AND identity_id=p_expected_identity_id;\n IF NOT FOUND THEN RAISE EXCEPTION 'job_unavailable' USING ERRCODE='42501';END IF;\n RETURN jobs_private.owner_fields(j,p_expected_user_id);\nEND $function$\n",
+      "body_sha256": "e7a4b6514a0257de75783cddb21b2cb8a2198f5f8faa9f276e798738828340ef",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_job_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_job_with_location_v2(uuid,uuid,uuid)",
+      "name": "public.get_my_job_with_location_v2",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_job_with_location_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_job_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE reply jsonb;\nBEGIN\n PERFORM jobs_private.require_actor(p_expected_user_id,p_expected_identity_id);\n -- One statement snapshot keeps the old owner record and its point in the same revision.\n SELECT jsonb_build_object('job',jobs_private.owner_fields(j,p_expected_user_id),'location',b.location) INTO reply\n FROM public.jobs j LEFT JOIN offer_location_private.job_locations l ON l.job_id=j.id\n LEFT JOIN offer_location_private.command_locations b ON b.binding_id=l.binding_id\n  AND b.offer_kind='job' AND b.identity_id=j.identity_id\n WHERE j.id=p_job_id AND j.identity_id=p_expected_identity_id;\n IF NOT FOUND THEN RAISE EXCEPTION 'job_unavailable' USING ERRCODE='42501'; END IF;\n RETURN reply;\nEND;\n$function$\n",
+      "body_sha256": "6022053a987b19995c339ddbac70c5c6f8a45c6abc1739aa24838a18983b8adb",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_job_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_jobs_v1(uuid,uuid,integer,jsonb)",
+      "name": "public.get_my_jobs_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_jobs_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer DEFAULT 24, p_cursor jsonb DEFAULT NULL::jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE\n actor uuid;\n active_id uuid;\n identity_row public.identities%ROWTYPE;\n config listing_publication_private.hosted_preview_settings%ROWTYPE;\n cursor_value jsonb;items jsonb;more boolean;next_value jsonb;\n read_time timestamptz:=statement_timestamp();\nBEGIN\n -- Preserve the shared actor contract and its refusal order without taking row locks.\n IF current_setting('transaction_isolation')<>'read committed' THEN\n  RAISE EXCEPTION 'publication_read_committed_required' USING ERRCODE='25001';\n END IF;\n actor:=public.listing_actor_uid_hosted_v1();\n IF actor IS NULL OR p_expected_user_id IS NULL OR actor IS DISTINCT FROM p_expected_user_id THEN\n  RAISE EXCEPTION 'publication_account_changed' USING ERRCODE='42501';\n END IF;\n\n SELECT * INTO config FROM listing_publication_private.hosted_preview_settings WHERE singleton;\n IF NOT FOUND OR NOT config.enabled OR NOT config.release_ready\n  OR config.storage_authority_version IS DISTINCT FROM 'source-part-rfc3986-v1'\n  OR NOT listing_publication_private.hosted_storage_contract_ready() THEN\n  RAISE EXCEPTION 'publication_hosted_preview_disabled' USING ERRCODE='55000';\n END IF;\n PERFORM 1 FROM listing_publication_private.hosted_preview_actors WHERE actor_user_id=actor;\n IF NOT FOUND THEN\n  RAISE EXCEPTION 'publication_hosted_preview_actor_forbidden' USING ERRCODE='42501';\n END IF;\n IF p_expected_identity_id IS NULL THEN\n  RAISE EXCEPTION 'listing_price_identity_required' USING ERRCODE='42501';\n END IF;\n\n SELECT p.active_identity_id INTO active_id FROM public.profiles p WHERE p.id=actor;\n IF active_id IS NULL OR active_id IS DISTINCT FROM p_expected_identity_id THEN\n  RAISE EXCEPTION 'listing_price_identity_changed' USING ERRCODE='42501';\n END IF;\n SELECT i.* INTO identity_row FROM public.identities i WHERE i.id=active_id AND i.status='active';\n IF NOT FOUND THEN\n  RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n END IF;\n IF identity_row.type='business' THEN\n  PERFORM 1 FROM public.business_members m WHERE m.business_account_id=identity_row.business_account_id\n   AND m.user_id=actor AND m.status='active';\n  IF NOT FOUND THEN\n   RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n  END IF;\n END IF;\n IF public.current_user_has_identity_access(active_id) IS DISTINCT FROM true THEN\n  RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n END IF;\n\n -- Preserve the job-specific private/business rules after the shared checks.\n IF identity_row.type='private' THEN\n  IF identity_row.user_id IS DISTINCT FROM p_expected_user_id OR identity_row.business_account_id IS NOT NULL THEN\n   RAISE EXCEPTION 'job_identity_forbidden' USING ERRCODE='42501';\n  END IF;\n  PERFORM 1 FROM public.profiles WHERE id=p_expected_user_id;\n  IF NOT FOUND THEN\n   RAISE EXCEPTION 'job_identity_unavailable' USING ERRCODE='42501';\n  END IF;\n ELSIF identity_row.type='business' THEN\n  PERFORM 1 FROM public.business_accounts WHERE id=identity_row.business_account_id AND status='active';\n  IF NOT FOUND THEN\n   RAISE EXCEPTION 'job_business_unavailable' USING ERRCODE='42501';\n  END IF;\n  PERFORM 1 FROM public.business_members WHERE business_account_id=identity_row.business_account_id\n   AND user_id=p_expected_user_id AND status='active';\n  IF NOT FOUND THEN\n   RAISE EXCEPTION 'job_business_forbidden' USING ERRCODE='42501';\n  END IF;\n ELSE\n  RAISE EXCEPTION 'job_identity_forbidden' USING ERRCODE='42501';\n END IF;\n\n IF p_result_limit IS NULL OR p_result_limit NOT BETWEEN 1 AND 50 THEN\n  RAISE EXCEPTION 'job_page_invalid' USING ERRCODE='22023';\n END IF;\n cursor_value:=jobs_private.cursor(p_cursor,'created_at');\n WITH candidates AS MATERIALIZED(SELECT j.* FROM public.jobs j WHERE j.identity_id=p_expected_identity_id\n AND (cursor_value IS NULL OR (j.created_at,j.id)<((cursor_value->>'created_at')::timestamptz,(cursor_value->>'id')::uuid))\n ORDER BY j.created_at DESC,j.id DESC LIMIT p_result_limit+1), page AS MATERIALIZED(\n SELECT * FROM candidates ORDER BY created_at DESC,id DESC LIMIT p_result_limit)\n SELECT (SELECT count(*)>p_result_limit FROM candidates),\n coalesce((SELECT jsonb_agg(jobs_private.owner_fields(p,p_expected_user_id) ORDER BY p.created_at DESC,p.id DESC) FROM page p),'[]'::jsonb),\n (SELECT jsonb_build_object('created_at',created_at,'id',id) FROM page ORDER BY created_at,id LIMIT 1)\n INTO more,items,next_value;\n RETURN jsonb_build_object('schema_version',1,'actor_user_id',p_expected_user_id,'identity_id',p_expected_identity_id,\n 'items',items,'result_limit',p_result_limit,'has_more',more,'next_cursor',CASE WHEN more THEN next_value ELSE NULL END,'read_at',read_time);\nEND $function$\n",
+      "body_sha256": "465771b4a363d023dcd96f175d9a7ef6f0b9196306b985277935a5c2e9746d88",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_result_limit",
+        "p_cursor"
+      ],
+      "defaults": "24, NULL::jsonb",
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_managed_listing_v2(uuid,uuid,text)",
+      "name": "public.get_my_managed_listing_v2",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_managed_listing_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_listing_id text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE aid uuid; activity jsonb; images jsonb;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF p_listing_id IS NULL OR p_listing_id !~'^[1-9][0-9]{0,18}$' OR p_listing_id::numeric>9223372036854775807 THEN\n  RAISE EXCEPTION 'listing_id_invalid' USING ERRCODE='22023'; END IF;\n SELECT a.id INTO aid FROM listing_publication_private.attempts a\n JOIN listing_publication_private.publications p ON p.attempt_id=a.id\n WHERE p.listing_id=p_listing_id::bigint AND a.identity_id=p_expected_identity_id FOR SHARE OF a;\n IF aid IS NOT NULL THEN\n  SELECT jsonb_build_object('status',l.status,'active_until',l.active_until) INTO activity\n   FROM public.listings l WHERE l.id=p_listing_id::bigint AND l.identity_id=p_expected_identity_id;\n  -- Management status remains readable if a gallery is malformed. The separate\n  -- gallery RPC still validates every slot before any photo action. EXISTS\n  -- projects each immutable ordinal once, even if public rows are duplicated.\n  SELECT coalesce(jsonb_agg(g.canonical_url ORDER BY g.ordinal),'[]'::jsonb) INTO images\n  FROM listing_publication_private.managed_image_origins_v1(aid) g\n  JOIN listing_publication_private.attempts a ON a.id=aid\n  JOIN listing_publication_private.attempts origin ON origin.id=g.media_attempt_id AND origin.state='published' AND origin.identity_id=a.identity_id\n  JOIN listing_publication_private.objects o ON o.slot_id=g.slot_id AND o.attempt_id=g.media_attempt_id AND o.kind='web'\n  WHERE activity IS NOT NULL\n   AND EXISTS(SELECT 1 FROM public.listing_images li WHERE li.listing_id=p_listing_id::bigint\n    AND li.sort_order=g.ordinal AND li.user_id=a.actor_user_id\n    AND li.original_url=g.canonical_url AND li.medium_url=li.original_url AND li.thumb_url=li.original_url)\n   AND NOT EXISTS(SELECT 1 FROM listing_publication_private.cleanup c WHERE c.object_id=o.id);\n END IF;\n RETURN jsonb_build_object('receipt',listing_publication_private.final_receipt(aid),\n  'activity',activity,'images',coalesce(images,'[]'::jsonb));\nEND $function$\n",
+      "body_sha256": "83cfa9189a19e3f9c1cd70503f31b5e67054aa19d50d6840cf1ff81d54e42de9",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_listing_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_marketplace_items_v1(integer,integer,text,text,uuid)",
+      "name": "public.get_my_marketplace_items_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_marketplace_items_v1(p_result_limit integer DEFAULT 30, p_result_offset integer DEFAULT 0, p_status_filter text DEFAULT 'all'::text, p_search_query text DEFAULT ''::text, p_store_category_filter uuid DEFAULT NULL::uuid)\n RETURNS TABLE(content_type text, content_id text, identity_id uuid, owner_user_id uuid, source_status text, lifecycle_status text, content_variant text, title text, description text, price_text text, price_amount numeric, price_type text, currency text, image_url text, category text, subcategory text, condition text, city text, region text, location_label text, active_until timestamp with time zone, published_at timestamp with time zone, created_at timestamp with time zone, sort_at timestamp with time zone, search_text text)\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\n  with request_context as materialized (\n    select\n      public.require_my_active_identity_v2()\n        as active_identity_id,\n      least(\n        greatest(\n          coalesce(p_result_limit, 30),\n          1\n        ),\n        500\n      ) as bounded_limit,\n      least(\n        greatest(\n          coalesce(p_result_offset, 0),\n          0\n        ),\n        1000000\n      ) as bounded_offset,\n      coalesce(\n        nullif(\n          lower(\n            btrim(\n              coalesce(p_status_filter, '')\n            )\n          ),\n          ''\n        ),\n        'all'\n      ) as normalized_status,\n      btrim(\n        coalesce(p_search_query, '')\n      ) as normalized_search\n  ),\n  selected_category_scope as materialized (\n    select scope.category_id\n    from request_context context\n    cross join lateral\n      public.get_store_category_scope_ids(\n        context.active_identity_id,\n        p_store_category_filter\n      ) scope\n    where p_store_category_filter is not null\n  )\n  select\n    item.content_type,\n    item.content_id,\n    item.identity_id,\n    item.owner_user_id,\n    item.source_status,\n    item.lifecycle_status,\n    item.content_variant,\n    item.title,\n    item.description,\n    item.price_text,\n    item.price_amount,\n    item.price_type,\n    item.currency,\n    item.image_url,\n    item.category,\n    item.subcategory,\n    item.condition,\n    item.city,\n    item.region,\n    item.location_label,\n    item.active_until,\n    item.published_at,\n    item.created_at,\n    item.sort_at,\n    item.search_text\n  from request_context context\n  join public.marketplace_item_projection_v1 item\n    on item.identity_id =\n      context.active_identity_id\n  where (\n    context.normalized_status = 'all'\n    or item.source_status =\n      context.normalized_status\n    or item.lifecycle_status =\n      context.normalized_status\n    or (\n      context.normalized_status = 'sold'\n      and item.lifecycle_status = 'closed'\n    )\n  )\n  and (\n    context.normalized_search = ''\n    or concat_ws(\n      ' ',\n      item.title,\n      item.description,\n      item.search_text,\n      item.content_variant,\n      item.category,\n      item.subcategory,\n      item.condition,\n      item.city,\n      item.region,\n      item.location_label\n    ) ilike\n      '%' || context.normalized_search || '%'\n  )\n  and (\n    p_store_category_filter is null\n    or (\n      item.content_type = 'listing'\n      and exists (\n        select 1\n        from public.listing_store_categories\n          relation\n        join selected_category_scope scope\n          on scope.category_id =\n            relation.store_category_id\n        where relation.listing_id::text =\n          item.content_id\n      )\n    )\n  )\n  order by\n    item.sort_at desc nulls last,\n    item.created_at desc,\n    item.content_type,\n    item.content_id desc\n  limit (\n    select context.bounded_limit\n    from request_context context\n  )\n  offset (\n    select context.bounded_offset\n    from request_context context\n  );\n$function$\n",
+      "body_sha256": "7b7f27e1fcd0175f61d67d1c306425c4cce608c2a1b16a83c2f62344abcaab26",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "result": "TABLE(content_type text, content_id text, identity_id uuid, owner_user_id uuid, source_status text, lifecycle_status text, content_variant text, title text, description text, price_text text, price_amount numeric, price_type text, currency text, image_url text, category text, subcategory text, condition text, city text, region text, location_label text, active_until timestamp with time zone, published_at timestamp with time zone, created_at timestamp with time zone, sort_at timestamp with time zone, search_text text)",
+      "arguments": [
+        "p_result_limit",
+        "p_result_offset",
+        "p_status_filter",
+        "p_search_query",
+        "p_store_category_filter",
+        "content_type",
+        "content_id",
+        "identity_id",
+        "owner_user_id",
+        "source_status",
+        "lifecycle_status",
+        "content_variant",
+        "title",
+        "description",
+        "price_text",
+        "price_amount",
+        "price_type",
+        "currency",
+        "image_url",
+        "category",
+        "subcategory",
+        "condition",
+        "city",
+        "region",
+        "location_label",
+        "active_until",
+        "published_at",
+        "created_at",
+        "sort_at",
+        "search_text"
+      ],
+      "defaults": "30, 0, 'all'::text, ''::text, NULL::uuid",
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_service_activity_v1(uuid,uuid,uuid)",
+      "name": "public.get_my_service_activity_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE s public.services%ROWTYPE;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n SELECT * INTO s FROM public.services WHERE id=p_service_id AND identity_id=p_expected_identity_id FOR SHARE;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_unavailable' USING ERRCODE='42501';END IF;\n RETURN jsonb_build_object('schema_version',1,'content_type','service','actor_user_id',p_expected_user_id,\n 'identity_id',s.identity_id,'service_id',s.id,'status',s.status,\n 'activity',service_publication_private.activity_fields(s,clock_timestamp()));\nEND $function$\n",
+      "body_sha256": "ef2fe1fb00b9a88311a9f6a0bbf7d3a7f8d3ef7c907ac872a4a9b97f1b75aecf",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_service_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_service_publication_snapshot_v1(uuid,uuid,uuid)",
+      "name": "public.get_my_service_publication_snapshot_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_service_publication_snapshot_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE s public.services%ROWTYPE;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n SELECT * INTO s FROM public.services WHERE id=p_service_id AND identity_id=p_expected_identity_id FOR SHARE;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_unavailable' USING ERRCODE='42501';END IF;\n RETURN jsonb_build_object('schema_version',1,'content_type','service','actor_user_id',p_expected_user_id,'identity_id',s.identity_id,\n 'service_id',s.id,'edit_revision',s.edit_revision::text,'status',s.status,'content',service_publication_private.content(s),\n 'images',service_publication_private.image_projection(s.id,true),'policy_snapshot',service_publication_private.current_policies(),\n 'created_at',s.created_at,'updated_at',s.updated_at,'published_at',s.published_at,'sort_order',s.sort_order);\nEND $function$\n",
+      "body_sha256": "9ccb8e48f87182b30f851f3510ad982e033eb58677800990f1b8fa529576e9fa",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_service_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_service_publications_v1(uuid,uuid,integer,integer)",
+      "name": "public.get_my_service_publications_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_service_publications_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer DEFAULT 200, p_result_offset integer DEFAULT 0)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE items jsonb;total bigint;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF p_result_limit IS NULL OR p_result_limit NOT BETWEEN 1 AND 200 OR p_result_offset IS NULL OR p_result_offset<0 OR p_result_offset>1000000 THEN\n RAISE EXCEPTION 'service_page_invalid' USING ERRCODE='22023';END IF;\n SELECT count(*) INTO total FROM public.services WHERE identity_id=p_expected_identity_id;\n SELECT coalesce(jsonb_agg(public.get_my_service_publication_snapshot_v1(p_expected_user_id,p_expected_identity_id,s.id)\n ORDER BY s.created_at DESC,s.id ASC),'[]'::jsonb) INTO items FROM\n (SELECT * FROM public.services WHERE identity_id=p_expected_identity_id ORDER BY created_at DESC,id ASC LIMIT p_result_limit OFFSET p_result_offset) s;\n RETURN jsonb_build_object('schema_version',1,'actor_user_id',p_expected_user_id,'identity_id',p_expected_identity_id,'items',items,\n 'total_count',total::text,'result_limit',p_result_limit,'result_offset',p_result_offset,'has_more',p_result_offset+jsonb_array_length(items)<total,\n 'next_offset',CASE WHEN p_result_offset+jsonb_array_length(items)<total THEN p_result_offset+jsonb_array_length(items) ELSE NULL END);\nEND $function$\n",
+      "body_sha256": "cd67174e3443bbb48c7f9ec5c9c752a5c10f163774e547eeb8ca19f4359ac0d7",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_result_limit",
+        "p_result_offset"
+      ],
+      "defaults": "200, 0",
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.get_my_service_publications_v2(uuid,uuid,integer,integer)",
+      "name": "public.get_my_service_publications_v2",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_my_service_publications_v2(p_expected_user_id uuid, p_expected_identity_id uuid, p_result_limit integer DEFAULT 200, p_result_offset integer DEFAULT 0)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE items jsonb;total bigint;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF p_result_limit IS NULL OR p_result_limit NOT BETWEEN 1 AND 200 OR p_result_offset IS NULL\n OR p_result_offset<0 OR p_result_offset>1000000 THEN RAISE EXCEPTION 'service_page_invalid' USING ERRCODE='22023';END IF;\n SELECT count(*) INTO total FROM public.services WHERE identity_id=p_expected_identity_id;\n SELECT coalesce(jsonb_agg(public.get_my_service_publication_snapshot_v2(p_expected_user_id,p_expected_identity_id,s.id)\n ORDER BY s.created_at DESC,s.id ASC),'[]'::jsonb) INTO items FROM\n (SELECT * FROM public.services WHERE identity_id=p_expected_identity_id ORDER BY created_at DESC,id ASC\n LIMIT p_result_limit OFFSET p_result_offset) s;\n RETURN jsonb_build_object('schema_version',2,'actor_user_id',p_expected_user_id,'identity_id',p_expected_identity_id,\n 'items',items,'total_count',total::text,'result_limit',p_result_limit,'result_offset',p_result_offset,\n 'has_more',p_result_offset+jsonb_array_length(items)<total,\n 'next_offset',CASE WHEN p_result_offset+jsonb_array_length(items)<total THEN p_result_offset+jsonb_array_length(items) ELSE NULL END);\nEND $function$\n",
+      "body_sha256": "196d63e339e482919c36e148a20589f6e790c059f84418025d2c016036bf6c47",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_result_limit",
+        "p_result_offset"
+      ],
+      "defaults": "200, 0",
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.guard_listing_price_v2()",
+      "name": "public.guard_listing_price_v2",
+      "definition": "CREATE OR REPLACE FUNCTION public.guard_listing_price_v2()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public', 'pg_temp'\nAS $function$\nDECLARE normalized jsonb; changed boolean;\nBEGIN\n  IF TG_OP = 'TRUNCATE' THEN\n    RAISE EXCEPTION 'listing_price_direct_truncate_forbidden' USING ERRCODE='42501';\n  END IF;\n  IF TG_OP = 'DELETE' THEN\n    IF OLD.price_kind IS NOT NULL AND NOT (current_user='selqiro_listing_final_writer_v1'\n      AND public.listing_final_guard_state_v1(OLD.id)='deleting') THEN\n      RAISE EXCEPTION 'listing_price_direct_delete_forbidden' USING ERRCODE='42501';\n    END IF;\n    RETURN OLD;\n  END IF;\n  IF TG_OP = 'INSERT' THEN\n    IF NEW.price_revision IS DISTINCT FROM 0 THEN\n      RAISE EXCEPTION 'listing_price_revision_server_owned' USING ERRCODE='42501';\n    END IF;\n    -- Creation has not switched yet. Old raw-price creation remains possible;\n    -- no structured create endpoint is exposed by this existing-listing slice.\n    IF NEW.price_kind IS NULL THEN\n      IF NEW.currency IS NOT NULL THEN\n        RAISE EXCEPTION 'listing_price_shape_invalid' USING ERRCODE='22023';\n      END IF;\n      RETURN NEW;\n    END IF;\n    IF current_user<>'selqiro_listing_final_writer_v1' THEN\n      RAISE EXCEPTION 'listing_price_structured_create_not_enabled' USING ERRCODE='42501';\n    END IF;\n    normalized:=public.normalize_listing_price_v1(jsonb_build_object('kind',NEW.price_kind,\n      'amount',NEW.price_amount::text,'currency',NEW.currency));\n    NEW.price_amount:=(normalized->>'amount')::numeric;\n    NEW.currency:=normalized->>'currency'; NEW.price:=public.listing_price_legacy_label_v1(normalized);\n    NEW.price_revision:=1;\n    RETURN NEW;\n  END IF;\n  IF NEW.price_revision IS DISTINCT FROM OLD.price_revision THEN\n    RAISE EXCEPTION 'listing_price_revision_server_owned' USING ERRCODE='42501';\n  END IF;\n  IF OLD.price_kind IS NOT NULL AND NEW.price_kind IS NULL THEN\n    RAISE EXCEPTION 'listing_price_downgrade_forbidden' USING ERRCODE='42501';\n  END IF;\n  IF OLD.price_kind IS NOT NULL AND\n     ROW(NEW.id,NEW.identity_id,NEW.user_id,NEW.created_by_user_id)\n     IS DISTINCT FROM ROW(OLD.id,OLD.identity_id,OLD.user_id,OLD.created_by_user_id) THEN\n    RAISE EXCEPTION 'listing_price_owner_tuple_immutable' USING ERRCODE='42501';\n  END IF;\n  changed := ROW(NEW.price_kind,NEW.price_amount,NEW.currency,NEW.price)\n    IS DISTINCT FROM ROW(OLD.price_kind,OLD.price_amount,OLD.currency,OLD.price);\n  IF NOT changed THEN RETURN NEW; END IF;\n  IF (OLD.price_kind IS NOT NULL OR NEW.price_kind IS NOT NULL)\n      AND current_user <> 'selqiro_listing_price_writer_v1' THEN\n    RAISE EXCEPTION 'listing_price_direct_write_forbidden' USING ERRCODE='42501';\n  END IF;\n  IF OLD.price_revision = 9223372036854775807 THEN\n    RAISE EXCEPTION 'listing_price_revision_exhausted' USING ERRCODE='54000';\n  END IF;\n  IF NEW.price_kind IS NULL THEN\n    IF NEW.currency IS NOT NULL THEN\n      RAISE EXCEPTION 'listing_price_shape_invalid' USING ERRCODE='22023';\n    END IF;\n    NEW.price_revision := OLD.price_revision + 1;\n    RETURN NEW;\n  END IF;\n  normalized := public.normalize_listing_price_v1(jsonb_build_object(\n    'kind',NEW.price_kind,'amount',NEW.price_amount::text,'currency',NEW.currency));\n  NEW.price_amount := (normalized->>'amount')::numeric;\n  NEW.currency := normalized->>'currency';\n  NEW.price := public.listing_price_legacy_label_v1(normalized);\n  IF ROW(NEW.price_kind,NEW.price_amount,NEW.currency,NEW.price)\n     IS DISTINCT FROM ROW(OLD.price_kind,OLD.price_amount,OLD.currency,OLD.price) THEN\n    NEW.price_revision := OLD.price_revision + 1;\n  END IF;\n  RETURN NEW;\nEND $function$\n",
+      "body_sha256": "1f6f264b0bab5da0467f6c2e4489ecd05f195b733bfe320aa67e770e5059bf88",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, public, pg_temp"
+      ],
+      "result": "trigger",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "name": "public.listing_actor_uid_hosted_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.listing_actor_uid_hosted_v1()\n RETURNS uuid\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT auth.uid();\n$function$\n",
+      "body_sha256": "ff7f6ce615280095930c983468c5ce5a6c3982bc4f540e4929bb0baf904ce88d",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "uuid",
+      "arguments": null,
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.listing_contact_is_managed_v1(bigint,bigint)",
+      "name": "public.listing_contact_is_managed_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.listing_contact_is_managed_v1(p_conversation bigint, p_listing bigint DEFAULT NULL::bigint)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM listing_contact_private.channels WHERE conversation_id=p_conversation)\n  OR EXISTS(SELECT 1 FROM listing_publication_private.publications WHERE listing_id=p_listing);\n$function$\n",
+      "body_sha256": "438bea962cc7ddc548cf4f29b354b38d0d3208f0c5792acae2b606e4c79a0edd",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_conversation",
+        "p_listing"
+      ],
+      "defaults": "NULL::bigint",
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.listing_final_guard_state_v1(bigint)",
+      "name": "public.listing_final_guard_state_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.listing_final_guard_state_v1(p_listing bigint)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'auth', 'pg_temp'\nAS $function$\nDECLARE managed text;\nBEGIN\n SELECT state INTO managed FROM listing_publication_private.publications WHERE listing_id=p_listing;\n IF managed IS NOT NULL THEN\n  PERFORM listing_publication_private.assert_hosted_preview_actor(public.listing_actor_uid_hosted_v1());\n END IF;\n RETURN managed;\nEND $function$\n",
+      "body_sha256": "4bb75c5cd185187f4dc1b364f277c1a15019a5a6e68c39ae1f51495a2301b96b",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, auth, pg_temp"
+      ],
+      "result": "text",
+      "arguments": [
+        "p_listing"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "anon",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "service_role",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_price_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.lock_listing_creation_actor_v1(uuid)",
+      "name": "public.lock_listing_creation_actor_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.lock_listing_creation_actor_v1(p_expected_identity_id uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public', 'auth', 'pg_temp'\nAS $function$\nDECLARE actor uuid:=public.listing_actor_uid_hosted_v1(); active_id uuid; identity_row public.identities%ROWTYPE;\nBEGIN\n PERFORM listing_publication_private.assert_hosted_preview_actor(actor);\n IF actor IS NULL OR p_expected_identity_id IS NULL THEN\n  RAISE EXCEPTION 'listing_price_identity_required' USING ERRCODE='42501';\n END IF;\n SELECT p.active_identity_id INTO active_id FROM public.profiles p WHERE p.id=actor FOR UPDATE;\n IF active_id IS NULL OR active_id IS DISTINCT FROM p_expected_identity_id THEN\n  RAISE EXCEPTION 'listing_price_identity_changed' USING ERRCODE='42501';\n END IF;\n SELECT i.* INTO identity_row FROM public.identities i WHERE i.id=active_id AND i.status='active' FOR SHARE;\n IF NOT FOUND THEN\n  RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n END IF;\n IF identity_row.type='business' THEN\n  PERFORM 1 FROM public.business_members m WHERE m.business_account_id=identity_row.business_account_id\n    AND m.user_id=actor AND m.status='active' FOR SHARE;\n  IF NOT FOUND THEN\n   RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n  END IF;\n END IF;\n IF public.current_user_has_identity_access(active_id) IS DISTINCT FROM true THEN\n  RAISE EXCEPTION 'listing_price_identity_forbidden' USING ERRCODE='42501';\n END IF;\n RETURN active_id;\nEND $function$\n",
+      "body_sha256": "45c3cd15d8181606e839e83978b114bced5dd5480781a956ed40d96cd62802d8",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": false,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, public, auth, pg_temp"
+      ],
+      "result": "uuid",
+      "arguments": [
+        "p_expected_identity_id"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_contact_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.renew_my_service_activity_v1(uuid,uuid,uuid,timestamp with time zone)",
+      "name": "public.renew_my_service_activity_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.renew_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid, p_expected_active_until timestamp with time zone)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET \"TimeZone\" TO 'UTC'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE s public.services%ROWTYPE;a service_publication_private.activity%ROWTYPE;read_time timestamptz;target timestamptz;changed boolean:=false;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF current_setting('transaction_isolation')<>'read committed' OR p_expected_active_until IS NULL\n OR NOT isfinite(p_expected_active_until) THEN RAISE EXCEPTION 'service_activity_invalid_input' USING ERRCODE='22023';END IF;\n -- Actor/active identity before service before activity: same order as saves.\n SELECT * INTO s FROM public.services WHERE id=p_service_id AND identity_id=p_expected_identity_id FOR UPDATE;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_unavailable' USING ERRCODE='42501';END IF;\n SELECT * INTO a FROM service_publication_private.activity WHERE service_id=s.id FOR UPDATE;\n IF NOT FOUND OR s.status NOT IN('published','archived') THEN\n  RAISE EXCEPTION 'service_activity_not_published' USING ERRCODE='55000';END IF;\n IF a.active_until IS DISTINCT FROM p_expected_active_until THEN\n  RAISE EXCEPTION 'service_activity_conflict' USING ERRCODE='40001';END IF;\n read_time:=clock_timestamp();target:=read_time+interval '8760 hours';\n -- Do not shorten an existing longer period or accumulate future years.\n IF a.active_until<target THEN\n  UPDATE service_publication_private.activity SET active_until=target,last_confirmed_at=read_time\n   WHERE service_id=s.id AND active_until=p_expected_active_until;\n  IF NOT FOUND THEN RAISE EXCEPTION 'service_activity_conflict' USING ERRCODE='40001';END IF;\n  changed:=true;\n END IF;\n RETURN jsonb_build_object('schema_version',1,'content_type','service','actor_user_id',p_expected_user_id,\n 'identity_id',s.identity_id,'service_id',s.id,'status',s.status,\n 'activity',service_publication_private.activity_fields(s,read_time),'changed',changed);\nEND $function$\n",
+      "body_sha256": "6a51f592be0ae510514a3af09e20ea02940213be2320f0eb5b18934b99cd5445",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "TimeZone=UTC",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_service_id",
+        "p_expected_active_until"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "public.set_my_service_activity_v1(uuid,uuid,uuid,text,text,text)",
+      "name": "public.set_my_service_activity_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.set_my_service_activity_v1(p_expected_user_id uuid, p_expected_identity_id uuid, p_service_id uuid, p_expected_revision text, p_expected_status text, p_status text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE s public.services%ROWTYPE;changed boolean;\nBEGIN\n PERFORM listing_publication_private.require_actor(p_expected_user_id,p_expected_identity_id);\n IF p_expected_revision IS NULL OR p_expected_revision !~'^[1-9][0-9]{0,18}$' OR p_expected_revision::numeric>9223372036854775807\n OR p_expected_status IS NULL OR p_expected_status NOT IN('published','archived') OR p_status IS NULL OR p_status NOT IN('published','archived') THEN\n RAISE EXCEPTION 'service_status_invalid' USING ERRCODE='22023';END IF;\n SELECT * INTO s FROM public.services WHERE id=p_service_id AND identity_id=p_expected_identity_id FOR UPDATE;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_unavailable' USING ERRCODE='42501';END IF;\n IF s.edit_revision::numeric=p_expected_revision::numeric+1 AND s.status=p_status AND p_status<>p_expected_status THEN changed:=true;\n ELSE\n  IF s.edit_revision::text<>p_expected_revision OR s.status<>p_expected_status THEN RAISE EXCEPTION 'service_edit_conflict' USING ERRCODE='40001';END IF;\n  IF p_status='published' AND EXISTS(SELECT 1 FROM service_publication_private.heads WHERE service_id=s.id)\n  AND NOT service_publication_private.has_current_publication(s.id) THEN RAISE EXCEPTION 'service_finality_invalid' USING ERRCODE='55000';END IF;\n  changed:=s.status<>p_status;\n  IF changed THEN UPDATE public.services SET status=p_status WHERE id=s.id RETURNING * INTO s;END IF;\n END IF;\n RETURN jsonb_build_object('schema_version',1,'content_type','service','actor_user_id',p_expected_user_id,'identity_id',s.identity_id,\n 'service_id',s.id,'edit_revision',s.edit_revision::text,'status',s.status,'changed',changed);\nEND $function$\n",
+      "body_sha256": "4ac82eea277dbdbd8aff7f33292ef89fd3be0bf69b2cd2d981d7c36bf8222e29",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "result": "jsonb",
+      "arguments": [
+        "p_expected_user_id",
+        "p_expected_identity_id",
+        "p_service_id",
+        "p_expected_revision",
+        "p_expected_status",
+        "p_status"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "authenticated",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "service_publication_private.cleanup_object_eligible(uuid,uuid)",
+      "name": "service_publication_private.cleanup_object_eligible",
+      "definition": "CREATE OR REPLACE FUNCTION service_publication_private.cleanup_object_eligible(p_object uuid, p_service uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT coalesce((SELECT a.state='published' AND c.state='published' AND c.service_id=p_service\n  AND a.identity_id=c.identity_id AND a.actor_user_id=c.actor_user_id AND a.request_key=c.request_key\n  AND e.service_id=p_service AND e.identity_id=c.identity_id AND e.actor_user_id=c.actor_user_id\n  AND e.submission_key=a.id AND e.decision='published'\n  AND o.dispatch_key IS NULL AND o.bucket_id='listing-publication-private'\n  AND q.bucket_id=o.bucket_id AND q.object_path=o.object_path\n  AND o.object_path='v1/'||a.id::text||'/'||s.id::text||CASE WHEN o.kind='source' THEN '/source.upload' ELSE '/web-v1.webp' END\n  AND ((o.kind='source' AND q.reason='published_source') OR (o.kind='web' AND q.reason='published_image_removed'))\n  AND w.state='ready' AND w.ready_id IS NOT NULL AND w.ready_at IS NOT NULL\n  AND w.intent->>'source_sha256'=encode(s.expected_source_sha256,'hex') AND w.intent->>'source_bytes'=s.expected_source_bytes::text\n  AND m.provider_contract='supabase-s3-session-v1' AND m.state='completed' AND m.completed_at IS NOT NULL\n  AND m.verified_at IS NOT NULL AND m.problem IS NULL AND m.storage_object_id IS NOT NULL AND m.storage_version IS NOT NULL\n  AND m.observed_sha256=CASE WHEN o.kind='source' THEN encode(s.expected_source_sha256,'hex') ELSE w.intent->>'web_sha256' END\n  AND m.observed_bytes=CASE WHEN o.kind='source' THEN s.expected_source_bytes ELSE (w.intent->>'web_bytes')::integer END\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z\n   WHERE z.bucket_id=o.bucket_id AND z.name=o.object_path AND (z.id<>m.storage_object_id OR z.version IS DISTINCT FROM m.storage_version))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads u WHERE u.id=m.upload_id OR (u.bucket_id=o.bucket_id AND u.key=o.object_path))\n  AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads_parts part WHERE part.upload_id=m.upload_id OR (part.bucket_id=o.bucket_id AND part.key=o.object_path))\n  AND CASE WHEN o.kind='web' THEN NOT EXISTS(SELECT 1 FROM service_publication_private.gallery g WHERE g.object_id=o.id)\n   ELSE EXISTS(SELECT 1 FROM listing_publication_private.objects web\n    JOIN listing_publication_private.multipart_sessions wm ON wm.object_id=web.id\n    WHERE web.slot_id=s.id AND web.attempt_id=a.id AND web.kind='web' AND web.dispatch_key IS NULL\n     AND wm.provider_contract='supabase-s3-session-v1' AND wm.state='completed' AND wm.completed_at IS NOT NULL\n     AND wm.verified_at IS NOT NULL AND wm.problem IS NULL AND wm.storage_object_id IS NOT NULL AND wm.storage_version IS NOT NULL\n     AND wm.observed_sha256=w.intent->>'web_sha256' AND wm.observed_bytes::text=w.intent->>'web_bytes'\n     AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads u WHERE u.id=wm.upload_id OR (u.bucket_id=web.bucket_id AND u.key=web.object_path))\n     AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_s3_multipart_uploads_parts part WHERE part.upload_id=wm.upload_id OR (part.bucket_id=web.bucket_id AND part.key=web.object_path))\n     AND ((EXISTS(SELECT 1 FROM service_publication_private.gallery g WHERE g.object_id=web.id AND g.ready_id=w.ready_id)\n       AND NOT EXISTS(SELECT 1 FROM listing_publication_private.cleanup qc WHERE qc.object_id=web.id)\n       AND EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.id=wm.storage_object_id AND z.version=wm.storage_version AND z.bucket_id=web.bucket_id AND z.name=web.object_path)\n       AND NOT EXISTS(SELECT 1 FROM listing_publication_private.hosted_storage_objects z WHERE z.bucket_id=web.bucket_id AND z.name=web.object_path AND (z.id<>wm.storage_object_id OR z.version IS DISTINCT FROM wm.storage_version)))\n      OR (NOT EXISTS(SELECT 1 FROM service_publication_private.gallery g WHERE g.object_id=web.id)\n       AND EXISTS(SELECT 1 FROM listing_publication_private.cleanup qc WHERE qc.object_id=web.id AND qc.reason='published_image_removed'\n        AND qc.bucket_id=web.bucket_id AND qc.object_path=web.object_path)))) END\n FROM listing_publication_private.objects o\n JOIN listing_publication_private.attempts a ON a.id=o.attempt_id\n JOIN service_publication_private.commands c ON c.attempt_id=a.id\n JOIN service_publication_private.events e ON e.id=c.publication_event_id\n JOIN listing_publication_private.slots s ON s.id=o.slot_id AND s.attempt_id=a.id\n JOIN listing_publication_private.web_images w ON w.slot_id=s.id AND w.attempt_id=a.id\n JOIN listing_publication_private.multipart_sessions m ON m.object_id=o.id\n JOIN listing_publication_private.cleanup q ON q.object_id=o.id WHERE o.id=p_object),false);\n$function$\n",
+      "body_sha256": "14082d9d2d91146948a0fc2d24ba8a1a44c5ba3c3efb362958ed1e268e14cdbd",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_object",
+        "p_service"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "service_publication_private.is_public(uuid)",
+      "name": "service_publication_private.is_public",
+      "definition": "CREATE OR REPLACE FUNCTION service_publication_private.is_public(p_service uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\n SELECT EXISTS(SELECT 1 FROM public.services s\n JOIN public.identities i ON i.id=s.identity_id AND i.status='active'\n JOIN service_publication_private.activity a ON a.service_id=s.id\n WHERE s.id=p_service AND s.status='published' AND a.active_until>statement_timestamp()\n AND (NOT EXISTS(SELECT 1 FROM service_publication_private.heads h WHERE h.service_id=s.id)\n OR service_publication_private.has_current_publication(s.id)));\n$function$\n",
+      "body_sha256": "91de9608312b7f86448fe66b839bee2758a0dc9aef9b09596295f6d296c1fa91",
+      "owner": "postgres",
+      "language": "sql",
+      "definer": true,
+      "volatility": "s",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "result": "boolean",
+      "arguments": [
+        "p_service"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "signature": "service_publication_private.lock_cleanup_context(uuid,uuid,uuid,uuid)",
+      "name": "service_publication_private.lock_cleanup_context",
+      "definition": "CREATE OR REPLACE FUNCTION service_publication_private.lock_cleanup_context(p_user uuid, p_identity uuid, p_attempt uuid, p_request uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\n SET lock_timeout TO '2s'\nAS $function$\nDECLARE offer_id uuid;\nBEGIN\n PERFORM listing_publication_private.lock_upload_service_actor(p_user,p_identity);\n IF current_setting('transaction_isolation')<>'read committed' THEN\n  RAISE EXCEPTION 'publication_read_committed_required' USING ERRCODE='25001'; END IF;\n SELECT c.service_id INTO offer_id FROM service_publication_private.commands c\n JOIN listing_publication_private.attempts a ON a.id=c.attempt_id\n WHERE a.id=p_attempt AND a.identity_id=p_identity AND a.request_key=p_request\n  AND c.actor_user_id=a.actor_user_id AND c.identity_id=a.identity_id AND c.request_key=a.request_key\n  AND c.state='published' AND a.state='published' FOR UPDATE OF a;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_publication_cleanup_unavailable' USING ERRCODE='42501'; END IF;\n PERFORM 1 FROM public.services WHERE id=offer_id AND identity_id=p_identity FOR UPDATE;\n IF NOT FOUND THEN RAISE EXCEPTION 'service_publication_cleanup_unavailable' USING ERRCODE='42501'; END IF;\n RETURN offer_id;\nEND $function$\n",
+      "body_sha256": "68dbf50b683a989ec09370ac443a9e456eb22d0888386ff86ad49f230a352b6c",
+      "owner": "postgres",
+      "language": "plpgsql",
+      "definer": true,
+      "volatility": "v",
+      "strict": false,
+      "leakproof": false,
+      "parallel": "u",
+      "config": [
+        "search_path=pg_catalog, pg_temp",
+        "lock_timeout=2s"
+      ],
+      "result": "uuid",
+      "arguments": [
+        "p_user",
+        "p_identity",
+        "p_attempt",
+        "p_request"
+      ],
+      "defaults": null,
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "grantee": "selqiro_listing_final_writer_v1",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    }
+  ]
+}

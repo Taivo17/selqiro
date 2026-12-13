@@ -1,0 +1,58 @@
+{
+  "files_checked": 37,
+  "new_errors": 0,
+  "remaining_issues": [
+    {
+      "file": "src/features/my-area/components/MyAreaHorseOfferRow.tsx",
+      "messages": [
+        {
+          "line": 58,
+          "rule": "@next/next/no-img-element",
+          "severity": 1
+        }
+      ]
+    },
+    {
+      "file": "src/features/my-area/components/MyAreaListingRow.tsx",
+      "messages": [
+        {
+          "line": 41,
+          "rule": "@next/next/no-img-element",
+          "severity": 1
+        }
+      ]
+    },
+    {
+      "file": "src/features/my-area/components/MyAreaListingsSection.tsx",
+      "messages": [
+        {
+          "line": 53,
+          "rule": "react-hooks/set-state-in-effect",
+          "severity": 2
+        },
+        {
+          "line": 61,
+          "rule": "react-hooks/set-state-in-effect",
+          "severity": 2
+        }
+      ]
+    }
+  ],
+  "baseline_comparison": {
+    "file": "src/features/my-area/components/MyAreaListingsSection.tsx",
+    "baseline": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "baseline_messages": [
+      {
+        "line": 46,
+        "rule": "react-hooks/set-state-in-effect",
+        "severity": 2
+      },
+      {
+        "line": 54,
+        "rule": "react-hooks/set-state-in-effect",
+        "severity": 2
+      }
+    ]
+  },
+  "boundary": "Two unchanged category-reset effect errors and two existing img element warnings remain in modified listing files. All new code has no lint errors."
+}

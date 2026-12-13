@@ -1,0 +1,1438 @@
+TAP version 13
+# Subtest: legacy deadline is exactly ninety 24-hour days with original microseconds and timezone normalized
+ok 1 - legacy deadline is exactly ninety 24-hour days with original microseconds and timezone normalized
+  ---
+  duration_ms: 1.983204
+  type: 'test'
+  ...
+# Subtest: horse mapper keeps exact stored expiry and derives legacy expiry without data mutation
+ok 2 - horse mapper keeps exact stored expiry and derives legacy expiry without data mutation
+  ---
+  duration_ms: 5.425428
+  type: 'test'
+  ...
+# Subtest: horse public WEB references survive owner validation and map only to protected horse media
+ok 3 - horse public WEB references survive owner validation and map only to protected horse media
+  ---
+  duration_ms: 0.716351
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/0?token=secret
+ok 4 - invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/0?token=secret
+  ---
+  duration_ms: 0.117656
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/0\#x
+ok 5 - invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/0\#x
+  ---
+  duration_ms: 0.168822
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/10
+ok 6 - invalid private media reference is rejected: /api/v2/horse-media/44444444-4444-4444-8444-444444444444/10
+  ---
+  duration_ms: 0.097236
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-media/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA/0
+ok 7 - invalid private media reference is rejected: /api/v2/horse-media/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA/0
+  ---
+  duration_ms: 0.089744
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-media/00000000-0000-0000-0000-000000000000/0
+ok 8 - invalid private media reference is rejected: /api/v2/horse-media/00000000-0000-0000-0000-000000000000/0
+  ---
+  duration_ms: 0.126649
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: /api/v2/horse-source/44444444-4444-4444-8444-444444444444/0
+ok 9 - invalid private media reference is rejected: /api/v2/horse-source/44444444-4444-4444-8444-444444444444/0
+  ---
+  duration_ms: 0.121271
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: //evil.invalid/x
+ok 10 - invalid private media reference is rejected: //evil.invalid/x
+  ---
+  duration_ms: 0.213499
+  type: 'test'
+  ...
+# Subtest: invalid private media reference is rejected: javascript:alert(1)
+ok 11 - invalid private media reference is rejected: javascript:alert(1)
+  ---
+  duration_ms: 0.125408
+  type: 'test'
+  ...
+# Subtest: current owner page retains horse thumbnail route
+ok 12 - current owner page retains horse thumbnail route
+  ---
+  duration_ms: 120.638037
+  type: 'test'
+  ...
+# Subtest: activity snapshots bind exact actor, offer, mapped lifecycle and microsecond deadline
+ok 13 - activity snapshots bind exact actor, offer, mapped lifecycle and microsecond deadline
+  ---
+  duration_ms: 0.426106
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"actor_user_id":"44444444-4444-4444-8444-444444444444"}
+ok 14 - malformed activity acknowledgement is uncertain {"actor_user_id":"44444444-4444-4444-8444-444444444444"}
+  ---
+  duration_ms: 0.40101
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"identity_id":"44444444-4444-4444-8444-444444444444"}
+ok 15 - malformed activity acknowledgement is uncertain {"identity_id":"44444444-4444-4444-8444-444444444444"}
+  ---
+  duration_ms: 0.075403
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"content_id":"44444444-4444-4444-8444-444444444444"}
+ok 16 - malformed activity acknowledgement is uncertain {"content_id":"44444444-4444-4444-8444-444444444444"}
+  ---
+  duration_ms: 0.056575
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"source_status":"paused"}
+ok 17 - malformed activity acknowledgement is uncertain {"source_status":"paused"}
+  ---
+  duration_ms: 0.048692
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"status":"sold"}
+ok 18 - malformed activity acknowledgement is uncertain {"status":"sold"}
+  ---
+  duration_ms: 0.086429
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"active_until":null}
+ok 19 - malformed activity acknowledgement is uncertain {"active_until":null}
+  ---
+  duration_ms: 0.083705
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"active_until":"infinity"}
+ok 20 - malformed activity acknowledgement is uncertain {"active_until":"infinity"}
+  ---
+  duration_ms: 0.069413
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"edit_revision":"01"}
+ok 21 - malformed activity acknowledgement is uncertain {"edit_revision":"01"}
+  ---
+  duration_ms: 0.070515
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"changed":"true"}
+ok 22 - malformed activity acknowledgement is uncertain {"changed":"true"}
+  ---
+  duration_ms: 0.065708
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"extra":"secret"}
+ok 23 - malformed activity acknowledgement is uncertain {"extra":"secret"}
+  ---
+  duration_ms: 0.109884
+  type: 'test'
+  ...
+# Subtest: malformed activity acknowledgement is uncertain {"content_type":"listing"}
+ok 24 - malformed activity acknowledgement is uncertain {"content_type":"listing"}
+  ---
+  duration_ms: 0.055083
+  type: 'test'
+  ...
+# Subtest: draft read may have no deadline; draft never becomes an actionable mutation
+ok 25 - draft read may have no deadline; draft never becomes an actionable mutation
+  ---
+  duration_ms: 0.158447
+  type: 'test'
+  ...
+# Subtest: status reads revision once then writes exact actor/status/deadline without renewing
+ok 26 - status reads revision once then writes exact actor/status/deadline without renewing
+  ---
+  duration_ms: 123.524311
+  type: 'test'
+  ...
+# Subtest: renewal uses a distinct action and accepts only a forward finite deadline
+ok 27 - renewal uses a distinct action and accepts only a forward finite deadline
+  ---
+  duration_ms: 98.862339
+  type: 'test'
+  ...
+# Subtest: stale row source status blocks mutation before dispatch
+ok 28 - stale row source status blocks mutation before dispatch
+  ---
+  duration_ms: 182.725733
+  type: 'test'
+  ...
+# Subtest: stale row microsecond deadline blocks mutation before dispatch
+ok 29 - stale row microsecond deadline blocks mutation before dispatch
+  ---
+  duration_ms: 105.640339
+  type: 'test'
+  ...
+# Subtest: stale row changed read blocks mutation before dispatch
+ok 30 - stale row changed read blocks mutation before dispatch
+  ---
+  duration_ms: 157.486424
+  type: 'test'
+  ...
+# Subtest: unsafe status ACK status changed deadline remains uncertain without replay
+ok 31 - unsafe status ACK status changed deadline remains uncertain without replay
+  ---
+  duration_ms: 126.407969
+  type: 'test'
+  ...
+# Subtest: unsafe status ACK revision unchanged remains uncertain without replay
+ok 32 - unsafe status ACK revision unchanged remains uncertain without replay
+  ---
+  duration_ms: 107.29753
+  type: 'test'
+  ...
+# Subtest: unsafe status ACK wrong actor remains uncertain without replay
+ok 33 - unsafe status ACK wrong actor remains uncertain without replay
+  ---
+  duration_ms: 121.038175
+  type: 'test'
+  ...
+# Subtest: unknown write response never triggers automatic retry
+ok 34 - unknown write response never triggers automatic retry
+  ---
+  duration_ms: 145.090459
+  type: 'test'
+  ...
+# Subtest: shared owner session routes UUID horse actions separately and renewal requires confirmation
+ok 35 - shared owner session routes UUID horse actions separately and renewal requires confirmation
+  ---
+  duration_ms: 19.221686
+  type: 'test'
+  ...
+# Subtest: horse actor change invalidates confirmation and sends no write
+ok 36 - horse actor change invalidates confirmation and sends no write
+  ---
+  duration_ms: 3.919969
+  type: 'test'
+  ...
+# Subtest: horse duplicate confirmation/status clicks cannot dispatch concurrent writes
+ok 37 - horse duplicate confirmation/status clicks cannot dispatch concurrent writes
+  ---
+  duration_ms: 20.163754
+  type: 'test'
+  ...
+# Subtest: et: active horse photo and text open public detail, shared controls and no redundant public link
+ok 38 - et: active horse photo and text open public detail, shared controls and no redundant public link
+  ---
+  duration_ms: 226.202957
+  type: 'test'
+  ...
+# Subtest: en: active horse photo and text open public detail, shared controls and no redundant public link
+ok 39 - en: active horse photo and text open public detail, shared controls and no redundant public link
+  ---
+  duration_ms: 138.433531
+  type: 'test'
+  ...
+# Subtest: paused: horse photo/text route to owner editor and renewal stays hidden
+ok 40 - paused: horse photo/text route to owner editor and renewal stays hidden
+  ---
+  duration_ms: 133.830112
+  type: 'test'
+  ...
+# Subtest: closed: horse photo/text route to owner editor and renewal stays hidden
+ok 41 - closed: horse photo/text route to owner editor and renewal stays hidden
+  ---
+  duration_ms: 195.888676
+  type: 'test'
+  ...
+# Subtest: expired horse is visibly expired, opens editor and still offers explicit renewal
+ok 42 - expired horse is visibly expired, opens editor and still offers explicit renewal
+  ---
+  duration_ms: 138.299751
+  type: 'test'
+  ...
+# Subtest: ordinary thumbnail uses exactly the same active/inactive destination as its title
+ok 43 - ordinary thumbnail uses exactly the same active/inactive destination as its title
+  ---
+  duration_ms: 125.480944
+  type: 'test'
+  ...
+# Subtest: private owner preview sends bearer only to horse owner route, and account/identity change erases decoded URL
+ok 44 - private owner preview sends bearer only to horse owner route, and account/identity change erases decoded URL
+  ---
+  duration_ms: 55.842724
+  type: 'test'
+  ...
+# Subtest: auth logout erases an already-decoded photo before any reload
+ok 45 - auth logout erases an already-decoded photo before any reload
+  ---
+  duration_ms: 61.148102
+  type: 'test'
+  ...
+# Subtest: photo retry remains a sibling of its navigational anchor, never a nested interactive element
+ok 46 - photo retry remains a sibling of its navigational anchor, never a nested interactive element
+  ---
+  duration_ms: 70.442648
+  type: 'test'
+  ...
+# Subtest: services initially show five, expand only the loaded page and retain honest total and bounded load-more
+ok 47 - services initially show five, expand only the loaded page and retain honest total and bounded load-more
+  ---
+  duration_ms: 163.924386
+  type: 'test'
+  ...
+# Subtest: jobs use an uncounted view-all label, hide page controls until expanded and collapse later pages to the first page
+ok 48 - jobs use an uncounted view-all label, hide page controls until expanded and collapse later pages to the first page
+  ---
+  duration_ms: 395.815044
+  type: 'test'
+  ...
+# Subtest: a short job collection does not offer a redundant view-all toggle
+ok 49 - a short job collection does not offer a redundant view-all toggle
+  ---
+  duration_ms: 221.053131
+  type: 'test'
+  ...
+# Subtest: service: confirmation alone does not write; double confirmation emits one command and only verified receipt removes the row
+ok 50 - service: confirmation alone does not write; double confirmation emits one command and only verified receipt removes the row
+  ---
+  duration_ms: 304.552587
+  type: 'test'
+  ...
+# Subtest: service: a lost write reply retains the same key and explicit recovery only reads
+ok 51 - service: a lost write reply retains the same key and explicit recovery only reads
+  ---
+  duration_ms: 181.287715
+  type: 'test'
+  ...
+# Subtest: service: active profile change invalidates an already captured confirmation callback before any write
+ok 52 - service: active profile change invalidates an already captured confirmation callback before any write
+  ---
+  duration_ms: 157.730981
+  type: 'test'
+  ...
+# Subtest: job: confirmation alone does not write; double confirmation emits one command and only verified receipt removes the row
+ok 53 - job: confirmation alone does not write; double confirmation emits one command and only verified receipt removes the row
+  ---
+  duration_ms: 138.175556
+  type: 'test'
+  ...
+# Subtest: job: a lost write reply retains the same key and explicit recovery only reads
+ok 54 - job: a lost write reply retains the same key and explicit recovery only reads
+  ---
+  duration_ms: 90.417624
+  type: 'test'
+  ...
+# Subtest: job: active profile change invalidates an already captured confirmation callback before any write
+ok 55 - job: active profile change invalidates an already captured confirmation callback before any write
+  ---
+  duration_ms: 109.616385
+  type: 'test'
+  ...
+# Subtest: announcement row deletion needs a confirmation and captures revision, text and profile without separate photo deletes
+ok 56 - announcement row deletion needs a confirmation and captures revision, text and profile without separate photo deletes
+  ---
+  duration_ms: 7.051798
+  type: 'test'
+  ...
+# Subtest: cancelled, foreign-owner, removed and revoked confirmations cannot delete
+ok 57 - cancelled, foreign-owner, removed and revoked confirmations cannot delete
+  ---
+  duration_ms: 0.874937
+  type: 'test'
+  ...
+# Subtest: rapid double confirm performs one write and late results after a profile switch never refresh the new profile
+ok 58 - rapid double confirm performs one write and late results after a profile switch never refresh the new profile
+  ---
+  duration_ms: 1.018272
+  type: 'test'
+  ...
+# Subtest: unknown deletion stays locked when the dialog closes and read-only recovery confirms the exact receipt
+ok 59 - unknown deletion stays locked when the dialog closes and read-only recovery confirms the exact receipt
+  ---
+  duration_ms: 1.287123
+  type: 'test'
+  ...
+# Subtest: same-profile token refresh can reconcile a deletion, but never repeats its write automatically
+ok 60 - same-profile token refresh can reconcile a deletion, but never repeats its write automatically
+  ---
+  duration_ms: 0.875408
+  type: 'test'
+  ...
+# Subtest: a revision conflict requires closing and reviewing the new row before another deletion confirmation
+ok 61 - a revision conflict requires closing and reviewing the new row before another deletion confirmation
+  ---
+  duration_ms: 0.599506
+  type: 'test'
+  ...
+# Subtest: a stale or failed read does not claim deletion or repeat the pending mutation
+ok 62 - a stale or failed read does not claim deletion or repeat the pending mutation
+  ---
+  duration_ms: 0.991712
+  type: 'test'
+  ...
+# Subtest: announcement preview shows five, expands the current bounded page, preserves cursor pages and collapses back to page one
+ok 63 - announcement preview shows five, expands the current bounded page, preserves cursor pages and collapses back to page one
+  ---
+  duration_ms: 325.986784
+  type: 'test'
+  ...
+# Subtest: profile switching collapses the announcement preview and removes old confirmations before the next owner can write
+ok 64 - profile switching collapses the announcement preview and removes old confirmations before the next owner can write
+  ---
+  duration_ms: 183.898877
+  type: 'test'
+  ...
+# Subtest: a late old-profile announcement page is discarded and cannot leak its items into the current profile
+ok 65 - a late old-profile announcement page is discarded and cannot leak its items into the current profile
+  ---
+  duration_ms: 252.272107
+  type: 'test'
+  ...
+# Subtest: shared profile preview masks expansion on the render boundary and does not reopen it when returning to the earlier scope
+ok 66 - shared profile preview masks expansion on the render boundary and does not reopen it when returning to the earlier scope
+  ---
+  duration_ms: 3.185471
+  type: 'test'
+  ...
+# Subtest: shared delete confirmation escapes titles, labels its native dialog and keeps uncertain confirmation disabled in both languages
+ok 67 - shared delete confirmation escapes titles, labels its native dialog and keeps uncertain confirmation disabled in both languages
+  ---
+  duration_ms: 47.961526
+  type: 'test'
+  ...
+# Subtest: legacy contract preserves bigint text, canonical title, hash and immutable command
+ok 68 - legacy contract preserves bigint text, canonical title, hash and immutable command
+  ---
+  duration_ms: 4.182341
+  type: 'test'
+  ...
+# Subtest: legacy scope rejects arbitrary keys, numeric coercion and UUID or overflowing listing identifiers
+ok 69 - legacy scope rejects arbitrary keys, numeric coercion and UUID or overflowing listing identifiers
+  ---
+  duration_ms: 1.350809
+  type: 'test'
+  ...
+# Subtest: legacy snapshot and receipt reject mismatched lineage and invalid finality
+ok 70 - legacy snapshot and receipt reject mismatched lineage and invalid finality
+  ---
+  duration_ms: 1.888222
+  type: 'test'
+  ...
+# Subtest: prepare authenticates and reads only the pinned legacy snapshot RPC
+ok 71 - prepare authenticates and reads only the pinned legacy snapshot RPC
+  ---
+  duration_ms: 5.946997
+  type: 'test'
+  ...
+# Subtest: remove sends one exact snapshot CAS command with the user bearer and no guessed Storage paths
+ok 72 - remove sends one exact snapshot CAS command with the user bearer and no guessed Storage paths
+  ---
+  duration_ms: 2.171706
+  type: 'test'
+  ...
+# Subtest: invalid input or a different authenticated actor cannot dispatch a legacy deletion
+ok 73 - invalid input or a different authenticated actor cannot dispatch a legacy deletion
+  ---
+  duration_ms: 2.148511
+  type: 'test'
+  ...
+# Subtest: lost legacy write acknowledgement is unknown; explicit recovery uses only the exact receipt read
+ok 74 - lost legacy write acknowledgement is unknown; explicit recovery uses only the exact receipt read
+  ---
+  duration_ms: 5.37315
+  type: 'test'
+  ...
+# Subtest: a not_found receipt cannot be accepted as a successful legacy mutation
+ok 75 - a not_found receipt cannot be accepted as a successful legacy mutation
+  ---
+  duration_ms: 1.368094
+  type: 'test'
+  ...
+# Subtest: legacy SQL conflict and refusal remain bounded without leaked server text or retries
+ok 76 - legacy SQL conflict and refusal remain bounded without leaked server text or retries
+  ---
+  duration_ms: 2.077916
+  type: 'test'
+  ...
+# Subtest: legacy request cancellation prevents dispatch after a late authentication response
+ok 77 - legacy request cancellation prevents dispatch after a late authentication response
+  ---
+  duration_ms: 0.750221
+  type: 'test'
+  ...
+# Subtest: legacy HTTP handler enforces origin, host, action, method and body bounds before dispatch
+ok 78 - legacy HTTP handler enforces origin, host, action, method and body bounds before dispatch
+  ---
+  duration_ms: 3.325079
+  type: 'test'
+  ...
+# Subtest: legacy HTTP success returns exact raw receipt; ignored work remains subject to a whole-request deadline
+ok 79 - legacy HTTP success returns exact raw receipt; ignored work remains subject to a whole-request deadline
+  ---
+  duration_ms: 13.193847
+  type: 'test'
+  ...
+# Subtest: legacy browser adapters use their distinct route and preserve separate prepare and receipt commands
+ok 80 - legacy browser adapters use their distinct route and preserve separate prepare and receipt commands
+  ---
+  duration_ms: 91.952969
+  type: 'test'
+  ...
+# Subtest: one removal authenticates actor and binds the exact revision and request, without Storage in the foreground
+ok 81 - one removal authenticates actor and binds the exact revision and request, without Storage in the foreground
+  ---
+  duration_ms: 9.006159
+  type: 'test'
+  ...
+# Subtest: malformed targets and mismatched authenticated actors cannot dispatch removal
+ok 82 - malformed targets and mismatched authenticated actors cannot dispatch removal
+  ---
+  duration_ms: 2.258374
+  type: 'test'
+  ...
+# Subtest: a lost removal acknowledgement is unknown and a later check uses only the read RPC
+ok 83 - a lost removal acknowledgement is unknown and a later check uses only the read RPC
+  ---
+  duration_ms: 1.765027
+  type: 'test'
+  ...
+# Subtest: wrong actor, identity, target, request, revision or absent receipt never becomes successful removal
+ok 84 - wrong actor, identity, target, request, revision or absent receipt never becomes successful removal
+  ---
+  duration_ms: 5.351157
+  type: 'test'
+  ...
+# Subtest: known SQL refusal and conflict keep their meanings and never retry
+ok 85 - known SQL refusal and conflict keep their meanings and never retry
+  ---
+  duration_ms: 1.529866
+  type: 'test'
+  ...
+# Subtest: a cancelled request cannot dispatch or adopt a late mutation acknowledgement
+ok 86 - a cancelled request cannot dispatch or adopt a late mutation acknowledgement
+  ---
+  duration_ms: 1.09079
+  type: 'test'
+  ...
+# Subtest: HTTP origin, method, authentication and body bounds refuse before domain service dispatch
+ok 87 - HTTP origin, method, authentication and body bounds refuse before domain service dispatch
+  ---
+  duration_ms: 3.859909
+  type: 'test'
+  ...
+# Subtest: read-only recovery schedules no cleanup and confirmed removal scheduling failure preserves receipt
+ok 88 - read-only recovery schedules no cleanup and confirmed removal scheduling failure preserves receipt
+  ---
+  duration_ms: 2.475039
+  type: 'test'
+  ...
+# Subtest: whole request deadline settles an ignored dependency and exposes no raw failure details
+ok 89 - whole request deadline settles an ignored dependency and exposes no raw failure details
+  ---
+  duration_ms: 11.091095
+  type: 'test'
+  ...
+# Subtest: preparing and cancelling a single immutable confirmation sends no mutation
+ok 90 - preparing and cancelling a single immutable confirmation sends no mutation
+  ---
+  duration_ms: 2.418415
+  type: 'test'
+  ...
+# Subtest: double confirmation dispatches one write and one authoritative read before removing the row
+ok 91 - double confirmation dispatches one write and one authoritative read before removing the row
+  ---
+  duration_ms: 22.026197
+  type: 'test'
+  ...
+# Subtest: lost write response retains exact target through reload and recovery never repeats the write
+ok 92 - lost write response retains exact target through reload and recovery never repeats the write
+  ---
+  duration_ms: 1.077721
+  type: 'test'
+  ...
+# Subtest: acknowledged write with unavailable read remains uncertain until explicit recovery
+ok 93 - acknowledged write with unavailable read remains uncertain until explicit recovery
+  ---
+  duration_ms: 0.658875
+  type: 'test'
+  ...
+# Subtest: present result refreshes the list and requires a new confirmation before another write
+ok 94 - present result refreshes the list and requires a new confirmation before another write
+  ---
+  duration_ms: 0.654117
+  type: 'test'
+  ...
+# Subtest: identity change while preparing cannot restore an old confirmation
+ok 95 - identity change while preparing cannot restore an old confirmation
+  ---
+  duration_ms: 9.343384
+  type: 'test'
+  ...
+# Subtest: A-B-A during awaited dispatch precheck cannot revive a previous confirmation
+ok 96 - A-B-A during awaited dispatch precheck cannot revive a previous confirmation
+  ---
+  duration_ms: 0.585054
+  type: 'test'
+  ...
+# Subtest: A-B-A during final actor read cannot remove a new context row or show stale success
+ok 97 - A-B-A during final actor read cannot remove a new context row or show stale success
+  ---
+  duration_ms: 31.642808
+  type: 'test'
+  ...
+# Subtest: unknown operation stays scoped when changing to another identity and back
+ok 98 - unknown operation stays scoped when changing to another identity and back
+  ---
+  duration_ms: 0.644293
+  type: 'test'
+  ...
+# Subtest: wrong fresh actor clears confirmation and triggers owner refresh before any write
+ok 99 - wrong fresh actor clears confirmation and triggers owner refresh before any write
+  ---
+  duration_ms: 0.300179
+  type: 'test'
+  ...
+# Subtest: unsafe acknowledgement never removes row {"deleted":false,"filesRemaining":0}
+ok 100 - unsafe acknowledgement never removes row {"deleted":false,"filesRemaining":0}
+  ---
+  duration_ms: 0.193919
+  type: 'test'
+  ...
+# Subtest: unsafe acknowledgement never removes row {"deleted":true,"filesRemaining":-1}
+ok 101 - unsafe acknowledgement never removes row {"deleted":true,"filesRemaining":-1}
+  ---
+  duration_ms: 0.072218
+  type: 'test'
+  ...
+# Subtest: unsafe acknowledgement never removes row {"deleted":"yes","filesRemaining":0}
+ok 102 - unsafe acknowledgement never removes row {"deleted":"yes","filesRemaining":0}
+  ---
+  duration_ms: 0.045277
+  type: 'test'
+  ...
+# Subtest: receipt preserves bigint revision and immutable exact actor/content/request lineage
+ok 103 - receipt preserves bigint revision and immutable exact actor/content/request lineage
+  ---
+  duration_ms: 1.719479
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality actor_user_id
+ok 104 - receipt rejects wrong lineage or malformed finality actor_user_id
+  ---
+  duration_ms: 4.796839
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality identity_id
+ok 105 - receipt rejects wrong lineage or malformed finality identity_id
+  ---
+  duration_ms: 0.116093
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality content_id
+ok 106 - receipt rejects wrong lineage or malformed finality content_id
+  ---
+  duration_ms: 0.052248
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality content_type
+ok 107 - receipt rejects wrong lineage or malformed finality content_type
+  ---
+  duration_ms: 0.046239
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality request_key
+ok 108 - receipt rejects wrong lineage or malformed finality request_key
+  ---
+  duration_ms: 0.039389
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality expected_revision
+ok 109 - receipt rejects wrong lineage or malformed finality expected_revision
+  ---
+  duration_ms: 0.066018
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality expected_revision
+ok 110 - receipt rejects wrong lineage or malformed finality expected_revision
+  ---
+  duration_ms: 0.059329
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality state
+ok 111 - receipt rejects wrong lineage or malformed finality state
+  ---
+  duration_ms: 0.04703
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality files_remaining
+ok 112 - receipt rejects wrong lineage or malformed finality files_remaining
+  ---
+  duration_ms: 0.041673
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality files_remaining
+ok 113 - receipt rejects wrong lineage or malformed finality files_remaining
+  ---
+  duration_ms: 0.039689
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality removed_at
+ok 114 - receipt rejects wrong lineage or malformed finality removed_at
+  ---
+  duration_ms: 0.035333
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality removed_at
+ok 115 - receipt rejects wrong lineage or malformed finality removed_at
+  ---
+  duration_ms: 0.188031
+  type: 'test'
+  ...
+# Subtest: receipt rejects wrong lineage or malformed finality extra
+ok 116 - receipt rejects wrong lineage or malformed finality extra
+  ---
+  duration_ms: 0.111787
+  type: 'test'
+  ...
+# Subtest: not_found is a read of an owned object, never a successful deletion
+ok 117 - not_found is a read of an owned object, never a successful deletion
+  ---
+  duration_ms: 0.106689
+  type: 'test'
+  ...
+# Subtest: ordinary adapter keeps numeric IDs as text and uses existing final removal plus separate outcome read
+ok 118 - ordinary adapter keeps numeric IDs as text and uses existing final removal plus separate outcome read
+  ---
+  duration_ms: 491.573955
+  type: 'test'
+  ...
+# Subtest: unmanaged ordinary listing prepares the canonical title and snapshot before a separate legacy confirmation
+ok 119 - unmanaged ordinary listing prepares the canonical title and snapshot before a separate legacy confirmation
+  ---
+  duration_ms: 221.282795
+  type: 'test'
+  ...
+# Subtest: legacy preparation failure has no confirmation, direct write or deletion
+ok 120 - legacy preparation failure has no confirmation, direct write or deletion
+  ---
+  duration_ms: 138.136147
+  type: 'test'
+  ...
+# Subtest: failed managed deletion never falls back to the legacy write path
+ok 121 - failed managed deletion never falls back to the legacy write path
+  ---
+  duration_ms: 118.617498
+  type: 'test'
+  ...
+# Subtest: unknown legacy deletion recovers only with its original hash and request key read
+ok 122 - unknown legacy deletion recovers only with its original hash and request key read
+  ---
+  duration_ms: 87.081579
+  type: 'test'
+  ...
+# Subtest: horse deletion prepares exact current revision and uses separate UUID removal endpoint
+ok 123 - horse deletion prepares exact current revision and uses separate UUID removal endpoint
+  ---
+  duration_ms: 121.864675
+  type: 'test'
+  ...
+# Subtest: stale horse row fails before a command or confirmation is made
+ok 124 - stale horse row fails before a command or confirmation is made
+  ---
+  duration_ms: 201.750154
+  type: 'test'
+  ...
+# Subtest: same status select exposes Delete as a distinct action without dispatching a status mutation
+ok 125 - same status select exposes Delete as a distinct action without dispatching a status mutation
+  ---
+  duration_ms: 37.666721
+  type: 'test'
+  ...
+# Subtest: impossible removal calendar dates are rejected rather than normalized
+ok 126 - impossible removal calendar dates are rejected rather than normalized
+  ---
+  duration_ms: 0.270144
+  type: 'test'
+  ...
+# Subtest: browser removal uses one authenticated same-origin v2 request with a closed immutable command
+ok 127 - browser removal uses one authenticated same-origin v2 request with a closed immutable command
+  ---
+  duration_ms: 27.999364
+  type: 'test'
+  ...
+# Subtest: browser outcome check uses only the read endpoint and unknown results do not retry
+ok 128 - browser outcome check uses only the read endpoint and unknown results do not retry
+  ---
+  duration_ms: 31.576169
+  type: 'test'
+  ...
+# Subtest: aborted authentication cannot dispatch late deletion after the caller has invalidated
+ok 129 - aborted authentication cannot dispatch late deletion after the caller has invalidated
+  ---
+  duration_ms: 36.291065
+  type: 'test'
+  ...
+# Subtest: a late transport result after abort cannot become successful removal
+ok 130 - a late transport result after abort cannot become successful removal
+  ---
+  duration_ms: 43.455642
+  type: 'test'
+  ...
+# Subtest: an identity switch during transport prevents adopting the previous actor result
+ok 131 - an identity switch during transport prevents adopting the previous actor result
+  ---
+  duration_ms: 53.198568
+  type: 'test'
+  ...
+# Subtest: exact timestamp offsets agree: 2026-09-29T09:00:00.123456Z
+ok 132 - exact timestamp offsets agree: 2026-09-29T09:00:00.123456Z
+  ---
+  duration_ms: 3.063548
+  type: 'test'
+  ...
+# Subtest: exact timestamp offsets agree: 2026-09-29 09:00:00.1+00
+ok 133 - exact timestamp offsets agree: 2026-09-29 09:00:00.1+00
+  ---
+  duration_ms: 0.22728
+  type: 'test'
+  ...
+# Subtest: exact timestamp offsets agree: 0001-01-01T00:00:00Z
+ok 134 - exact timestamp offsets agree: 0001-01-01T00:00:00Z
+  ---
+  duration_ms: 0.2144
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed null
+ok 135 - malformed/nonfinite deadline fails closed null
+  ---
+  duration_ms: 0.144106
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed undefined
+ok 136 - malformed/nonfinite deadline fails closed undefined
+  ---
+  duration_ms: 0.781668
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 1
+ok 137 - malformed/nonfinite deadline fails closed 1
+  ---
+  duration_ms: 0.113659
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 
+ok 138 - malformed/nonfinite deadline fails closed 
+  ---
+  duration_ms: 0.084316
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed Infinity
+ok 139 - malformed/nonfinite deadline fails closed Infinity
+  ---
+  duration_ms: 0.339066
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed infinity
+ok 140 - malformed/nonfinite deadline fails closed infinity
+  ---
+  duration_ms: 0.167621
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed -infinity
+ok 141 - malformed/nonfinite deadline fails closed -infinity
+  ---
+  duration_ms: 0.186639
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-02-29T09:00:00Z
+ok 142 - malformed/nonfinite deadline fails closed 2026-02-29T09:00:00Z
+  ---
+  duration_ms: 0.107571
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-13-01T00:00:00Z
+ok 143 - malformed/nonfinite deadline fails closed 2026-13-01T00:00:00Z
+  ---
+  duration_ms: 0.096995
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-31T00:00:00Z
+ok 144 - malformed/nonfinite deadline fails closed 2026-09-31T00:00:00Z
+  ---
+  duration_ms: 0.092538
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29
+ok 145 - malformed/nonfinite deadline fails closed 2026-09-29
+  ---
+  duration_ms: 0.063024
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T09:00:00
+ok 146 - malformed/nonfinite deadline fails closed 2026-09-29T09:00:00
+  ---
+  duration_ms: 0.043986
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T24:00:00Z
+ok 147 - malformed/nonfinite deadline fails closed 2026-09-29T24:00:00Z
+  ---
+  duration_ms: 0.042203
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T09:00:60Z
+ok 148 - malformed/nonfinite deadline fails closed 2026-09-29T09:00:60Z
+  ---
+  duration_ms: 0.065438
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T09:00:00.1234567Z
+ok 149 - malformed/nonfinite deadline fails closed 2026-09-29T09:00:00.1234567Z
+  ---
+  duration_ms: 0.046359
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T09:00:00+16:00
+ok 150 - malformed/nonfinite deadline fails closed 2026-09-29T09:00:00+16:00
+  ---
+  duration_ms: 0.057005
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 2026-09-29T09:00:00+01:60
+ok 151 - malformed/nonfinite deadline fails closed 2026-09-29T09:00:00+01:60
+  ---
+  duration_ms: 0.047742
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed  2026-09-29T09:00:00Z
+ok 152 - malformed/nonfinite deadline fails closed  2026-09-29T09:00:00Z
+  ---
+  duration_ms: 0.042874
+  type: 'test'
+  ...
+# Subtest: malformed/nonfinite deadline fails closed 0000-01-01T00:00:00Z
+ok 153 - malformed/nonfinite deadline fails closed 0000-01-01T00:00:00Z
+  ---
+  duration_ms: 0.056685
+  type: 'test'
+  ...
+# Subtest: microsecond after boundary stays active, exact equality is expired
+ok 154 - microsecond after boundary stays active, exact equality is expired
+  ---
+  duration_ms: 6.325633
+  type: 'test'
+  ...
+# Subtest: status precedes deadline: paused
+ok 155 - status precedes deadline: paused
+  ---
+  duration_ms: 0.124226
+  type: 'test'
+  ...
+# Subtest: status precedes deadline: sold
+ok 156 - status precedes deadline: sold
+  ---
+  duration_ms: 0.068212
+  type: 'test'
+  ...
+# Subtest: status precedes deadline: draft
+ok 157 - status precedes deadline: draft
+  ---
+  duration_ms: 0.069274
+  type: 'test'
+  ...
+# Subtest: status precedes deadline: unknown
+ok 158 - status precedes deadline: unknown
+  ---
+  duration_ms: 0.062634
+  type: 'test'
+  ...
+# Subtest: NULL deadline is not inferred expired or silently renewed
+ok 159 - NULL deadline is not inferred expired or silently renewed
+  ---
+  duration_ms: 0.231146
+  type: 'test'
+  ...
+# Subtest: invalid deadline is never green active
+ok 160 - invalid deadline is never green active
+  ---
+  duration_ms: 0.112298
+  type: 'test'
+  ...
+# Subtest: 90-day and longer periods do not offer shortening
+ok 161 - 90-day and longer periods do not offer shortening
+  ---
+  duration_ms: 0.838283
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 0
+ok 162 - invalid renewal bigint ID 0
+  ---
+  duration_ms: 0.188742
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 01
+ok 163 - invalid renewal bigint ID 01
+  ---
+  duration_ms: 0.088071
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID -1
+ok 164 - invalid renewal bigint ID -1
+  ---
+  duration_ms: 0.068843
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 1.2
+ok 165 - invalid renewal bigint ID 1.2
+  ---
+  duration_ms: 0.046229
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 1e3
+ok 166 - invalid renewal bigint ID 1e3
+  ---
+  duration_ms: 0.06012
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 9223372036854775808
+ok 167 - invalid renewal bigint ID 9223372036854775808
+  ---
+  duration_ms: 0.804111
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID 9007199254740992
+ok 168 - invalid renewal bigint ID 9007199254740992
+  ---
+  duration_ms: 0.058318
+  type: 'test'
+  ...
+# Subtest: invalid renewal bigint ID  1
+ok 169 - invalid renewal bigint ID  1
+  ---
+  duration_ms: 0.047951
+  type: 'test'
+  ...
+# Subtest: large bigint identifier stays exact text
+ok 170 - large bigint identifier stays exact text
+  ---
+  duration_ms: 0.098267
+  type: 'test'
+  ...
+# Subtest: response validates one changed row and preserves original fractional seconds
+ok 171 - response validates one changed row and preserves original fractional seconds
+  ---
+  duration_ms: 0.297335
+  type: 'test'
+  ...
+# Subtest: no-op handles equivalent differently formatted timestamps and NULL
+ok 172 - no-op handles equivalent differently formatted timestamps and NULL
+  ---
+  duration_ms: 0.161972
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: wrong ID
+ok 173 - invalid acknowledgement remains uncertain: wrong ID
+  ---
+  duration_ms: 0.490633
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: numeric ID
+ok 174 - invalid acknowledgement remains uncertain: numeric ID
+  ---
+  duration_ms: 0.123945
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: wrong status
+ok 175 - invalid acknowledgement remains uncertain: wrong status
+  ---
+  duration_ms: 0.130074
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: string changed
+ok 176 - invalid acknowledgement remains uncertain: string changed
+  ---
+  duration_ms: 0.106919
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: false changed deadline
+ok 177 - invalid acknowledgement remains uncertain: false changed deadline
+  ---
+  duration_ms: 0.134491
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: old deadline
+ok 178 - invalid acknowledgement remains uncertain: old deadline
+  ---
+  duration_ms: 0.124896
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: shortened deadline
+ok 179 - invalid acknowledgement remains uncertain: shortened deadline
+  ---
+  duration_ms: 0.122182
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: null changed
+ok 180 - invalid acknowledgement remains uncertain: null changed
+  ---
+  duration_ms: 0.111266
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: bad deadline
+ok 181 - invalid acknowledgement remains uncertain: bad deadline
+  ---
+  duration_ms: 3.237208
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: extra payload
+ok 182 - invalid acknowledgement remains uncertain: extra payload
+  ---
+  duration_ms: 0.140079
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: empty
+ok 183 - invalid acknowledgement remains uncertain: empty
+  ---
+  duration_ms: 0.280299
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: multiple rows
+ok 184 - invalid acknowledgement remains uncertain: multiple rows
+  ---
+  duration_ms: 0.105628
+  type: 'test'
+  ...
+# Subtest: invalid acknowledgement remains uncertain: missing key
+ok 185 - invalid acknowledgement remains uncertain: missing key
+  ---
+  duration_ms: 0.106299
+  type: 'test'
+  ...
+# Subtest: owner mapper refuses to turn missing/wrong deadline into NULL: undefined
+ok 186 - owner mapper refuses to turn missing/wrong deadline into NULL: undefined
+  ---
+  duration_ms: 0.446497
+  type: 'test'
+  ...
+# Subtest: owner mapper refuses to turn missing/wrong deadline into NULL: 0
+ok 187 - owner mapper refuses to turn missing/wrong deadline into NULL: 0
+  ---
+  duration_ms: 0.110275
+  type: 'test'
+  ...
+# Subtest: owner mapper refuses to turn missing/wrong deadline into NULL: [object Object]
+ok 188 - owner mapper refuses to turn missing/wrong deadline into NULL: [object Object]
+  ---
+  duration_ms: 0.091397
+  type: 'test'
+  ...
+# Subtest: owner mapper refuses to turn missing/wrong deadline into NULL: 
+ok 189 - owner mapper refuses to turn missing/wrong deadline into NULL: 
+  ---
+  duration_ms: 0.074642
+  type: 'test'
+  ...
+# Subtest: owner mapper keeps exact deadline bytes; horse NULL remains valid
+ok 190 - owner mapper keeps exact deadline bytes; horse NULL remains valid
+  ---
+  duration_ms: 1.037491
+  type: 'test'
+  ...
+# Subtest: safe error mapping listing_activity_conflict
+ok 191 - safe error mapping listing_activity_conflict
+  ---
+  duration_ms: 0.168922
+  type: 'test'
+  ...
+# Subtest: safe error mapping listing_activity_active_status_required
+ok 192 - safe error mapping listing_activity_active_status_required
+  ---
+  duration_ms: 0.063645
+  type: 'test'
+  ...
+# Subtest: safe error mapping listing_activity_identity_required
+ok 193 - safe error mapping listing_activity_identity_required
+  ---
+  duration_ms: 0.058578
+  type: 'test'
+  ...
+# Subtest: safe error mapping listing_activity_deadline_invalid
+ok 194 - safe error mapping listing_activity_deadline_invalid
+  ---
+  duration_ms: 0.071927
+  type: 'test'
+  ...
+# Subtest: safe error mapping Failed to fetch
+ok 195 - safe error mapping Failed to fetch
+  ---
+  duration_ms: 0.05368
+  type: 'test'
+  ...
+# Subtest: safe error mapping unrecognized diagnostic
+ok 196 - safe error mapping unrecognized diagnostic
+  ---
+  duration_ms: 0.048382
+  type: 'test'
+  ...
+# Subtest: RPC sends only exact ID and ORIGINAL deadline once, with abort signal
+ok 197 - RPC sends only exact ID and ORIGINAL deadline once, with abort signal
+  ---
+  duration_ms: 608.729808
+  type: 'test'
+  ...
+# Subtest: malformed input never dispatches RPC
+ok 198 - malformed input never dispatches RPC
+  ---
+  duration_ms: 334.135877
+  type: 'test'
+  ...
+# Subtest: client timeout abort is uncertain, never retries
+ok 199 - client timeout abort is uncertain, never retries
+  ---
+  duration_ms: 271.179412
+  type: 'test'
+  ...
+# Subtest: actor read uses authenticated user and one exact profile field, no fallback
+ok 200 - actor read uses authenticated user and one exact profile field, no fallback
+  ---
+  duration_ms: 76.016082
+  type: 'test'
+  ...
+# Subtest: explicit open/cancel does not perform a write
+ok 201 - explicit open/cancel does not perform a write
+  ---
+  duration_ms: 1.404239
+  type: 'test'
+  ...
+# Subtest: single confirmation has synchronous double-submit protection and canonical refresh
+ok 202 - single confirmation has synchronous double-submit protection and canonical refresh
+  ---
+  duration_ms: 18.245417
+  type: 'test'
+  ...
+# Subtest: no hidden write on loading, focus-like invalidation or reload
+ok 203 - no hidden write on loading, focus-like invalidation or reload
+  ---
+  duration_ms: 1.165402
+  type: 'test'
+  ...
+# Subtest: no renewal action for paused
+ok 204 - no renewal action for paused
+  ---
+  duration_ms: 0.682861
+  type: 'test'
+  ...
+# Subtest: no renewal action for sold
+ok 205 - no renewal action for sold
+  ---
+  duration_ms: 0.300339
+  type: 'test'
+  ...
+# Subtest: no renewal action for NULL
+ok 206 - no renewal action for NULL
+  ---
+  duration_ms: 0.308321
+  type: 'test'
+  ...
+# Subtest: no renewal action for invalid
+ok 207 - no renewal action for invalid
+  ---
+  duration_ms: 0.276293
+  type: 'test'
+  ...
+# Subtest: no renewal action for long
+ok 208 - no renewal action for long
+  ---
+  duration_ms: 0.705775
+  type: 'test'
+  ...
+# Subtest: no renewal action for legacy
+ok 209 - no renewal action for legacy
+  ---
+  duration_ms: 0.309974
+  type: 'test'
+  ...
+# Subtest: no renewal action for horse
+ok 210 - no renewal action for horse
+  ---
+  duration_ms: 0.338255
+  type: 'test'
+  ...
+# Subtest: changed actor before dispatch blocks write and hides old rows
+ok 211 - changed actor before dispatch blocks write and hides old rows
+  ---
+  duration_ms: 3.052762
+  type: 'test'
+  ...
+# Subtest: A-B-A invalidation during precheck cannot revive an old confirmation
+ok 212 - A-B-A invalidation during precheck cannot revive an old confirmation
+  ---
+  duration_ms: 0.596191
+  type: 'test'
+  ...
+# Subtest: identity change after dispatch never displays stale success or row
+ok 213 - identity change after dispatch never displays stale success or row
+  ---
+  duration_ms: 2.473858
+  type: 'test'
+  ...
+# Subtest: logout invalidates synchronously; same-user token event does not erase context
+ok 214 - logout invalidates synchronously; same-user token event does not erase context
+  ---
+  duration_ms: 5.132691
+  type: 'test'
+  ...
+# Subtest: deactivate/reactivate rejects pre-StrictMode-cleanup read
+ok 215 - deactivate/reactivate rejects pre-StrictMode-cleanup read
+  ---
+  duration_ms: 1.039664
+  type: 'test'
+  ...
+# Subtest: filter change ignores stale read even when the old request rejects
+ok 216 - filter change ignores stale read even when the old request rejects
+  ---
+  duration_ms: 0.814347
+  type: 'test'
+  ...
+# Subtest: mixed rows from wrong identity fail closed rather than showing other owner data
+ok 217 - mixed rows from wrong identity fail closed rather than showing other owner data
+  ---
+  duration_ms: 0.386478
+  type: 'test'
+  ...
+# Subtest: failure conflict blocks replay until fresh read and fresh confirmation
+ok 218 - failure conflict blocks replay until fresh read and fresh confirmation
+  ---
+  duration_ms: 0.832033
+  type: 'test'
+  ...
+# Subtest: failure uncertain blocks replay until fresh read and fresh confirmation
+ok 219 - failure uncertain blocks replay until fresh read and fresh confirmation
+  ---
+  duration_ms: 2.330032
+  type: 'test'
+  ...
+# Subtest: failure forbidden blocks replay until fresh read and fresh confirmation
+ok 220 - failure forbidden blocks replay until fresh read and fresh confirmation
+  ---
+  duration_ms: 0.564624
+  type: 'test'
+  ...
+# Subtest: failure status blocks replay until fresh read and fresh confirmation
+ok 221 - failure status blocks replay until fresh read and fresh confirmation
+  ---
+  duration_ms: 0.540658
+  type: 'test'
+  ...
+# Subtest: failure invalid blocks replay until fresh read and fresh confirmation
+ok 222 - failure invalid blocks replay until fresh read and fresh confirmation
+  ---
+  duration_ms: 0.52838
+  type: 'test'
+  ...
+# Subtest: server acknowledgement and failed refresh are not reported as a failed mutation
+ok 223 - server acknowledgement and failed refresh are not reported as a failed mutation
+  ---
+  duration_ms: 0.767928
+  type: 'test'
+  ...
+# Subtest: status and renewal cannot run concurrently or silently reactivate
+ok 224 - status and renewal cannot run concurrently or silently reactivate
+  ---
+  duration_ms: 1.710597
+  type: 'test'
+  ...
+# Subtest: status remains separate and uses fresh read without client expiry write
+ok 225 - status remains separate and uses fresh read without client expiry write
+  ---
+  duration_ms: 0.745183
+  type: 'test'
+  ...
+# Subtest: all/active filters keep expired rows: no false complete page filtering
+ok 226 - all/active filters keep expired rows: no false complete page filtering
+  ---
+  duration_ms: 0.238667
+  type: 'test'
+  ...
+# Subtest: expired row is labelled Aegunud, not green active, with explicit button
+ok 227 - expired row is labelled Aegunud, not green active, with explicit button
+  ---
+  duration_ms: 108.135769
+  type: 'test'
+  ...
+# Subtest: UI hides renewal for paused
+ok 228 - UI hides renewal for paused
+  ---
+  duration_ms: 0.316813
+  type: 'test'
+  ...
+# Subtest: UI hides renewal for sold
+ok 229 - UI hides renewal for sold
+  ---
+  duration_ms: 0.274821
+  type: 'test'
+  ...
+# Subtest: UI blocks action controls while operation pending
+ok 230 - UI blocks action controls while operation pending
+  ---
+  duration_ms: 0.427549
+  type: 'test'
+  ...
+# Subtest: confirmation names ONE listing, cost and duration; cancel is separate
+ok 231 - confirmation names ONE listing, cost and duration; cancel is separate
+  ---
+  duration_ms: 5.163647
+  type: 'test'
+  ...
+# Subtest: hook subscribes, invalidates auth synchronously and defers network out of callback; cleanup pairs
+ok 232 - hook subscribes, invalidates auth synchronously and defers network out of callback; cleanup pairs
+  ---
+  duration_ms: 142.631335
+  type: 'test'
+  ...
+# Subtest: pure models and session pass strict TypeScript with only existing API transport stubbed
+ok 233 - pure models and session pass strict TypeScript with only existing API transport stubbed
+  ---
+  duration_ms: 1437.192939
+  type: 'test'
+  ...
+# Subtest: captured obsolete confirmation cannot submit a different later dialog
+ok 234 - captured obsolete confirmation cannot submit a different later dialog
+  ---
+  duration_ms: 0.780937
+  type: 'test'
+  ...
+# Subtest: cached snapshots and subscriber cleanup are stable
+ok 235 - cached snapshots and subscriber cleanup are stable
+  ---
+  duration_ms: 0.266669
+  type: 'test'
+  ...
+# Subtest: no-op acknowledgement is not reported as a new 90-day extension
+ok 236 - no-op acknowledgement is not reported as a new 90-day extension
+  ---
+  duration_ms: 0.460118
+  type: 'test'
+  ...
+# Subtest: new-filter read queued behind writer waits for settlement and rejects old success
+ok 237 - new-filter read queued behind writer waits for settlement and rejects old success
+  ---
+  duration_ms: 1.802314
+  type: 'test'
+  ...
+# Subtest: actual section renders mixed wanted/ordinary rows and no invented total at cap
+ok 238 - actual section renders mixed wanted/ordinary rows and no invented total at cap
+  ---
+  duration_ms: 1421.503844
+  type: 'test'
+  ...
+1..238
+# tests 238
+# suites 0
+# pass 238
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6128.524039

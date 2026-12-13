@@ -36,7 +36,7 @@ function realm(overrides = {}) {
     const requireLocal = name => {
       if (name==='react/jsx-runtime') return {jsx:(type,props,key)=>({type,props:props||{},key}),jsxs:(type,props,key)=>({type,props:props||{},key})};
       if (name==='next/link') return {__esModule:true,default:props=>({type:'a',props})};
-      if (name==='react') return overrides.react || {useState:x=>[typeof x==='function'?x():x,()=>{}],useRef:x=>({current:x}),useEffect:()=>{},useMemo:f=>f(),useCallback:f=>f};
+      if (name==='react') return overrides.react || {useState:x=>[typeof x==='function'?x():x,()=>{}],useRef:x=>({current:x}),useEffect:()=>{},useMemo:f=>f(),useCallback:f=>f,useSyncExternalStore:(_subscribe,snapshot)=>snapshot()};
       assert.ok(name.startsWith('.')||name.startsWith('@/'),'Forbidden external dependency '+name);
       const target=name.startsWith('@/')?path.resolve(root,name.slice(2)):path.resolve(path.dirname(file),name);
       return load(fs.existsSync(target+'.ts')?target+'.ts':target+'.tsx');
@@ -259,7 +259,7 @@ test('hook subscribes, invalidates auth synchronously and defers network out of 
  cleanup();assert.equal(unsubscribed,1);assert.equal(deactivated,1);assert.equal(events.size,0);
 });
 test('pure models and session pass strict TypeScript with only existing API transport stubbed',()=>{
- const opts={strict:true,noEmit:true,skipLibCheck:true,target:ts.ScriptTarget.ES2017,module:ts.ModuleKind.CommonJS,moduleResolution:ts.ModuleResolutionKind.Node10,types:['node'],lib:['lib.esnext.d.ts','lib.dom.d.ts']};
+ const opts={strict:true,noEmit:true,skipLibCheck:true,resolveJsonModule:true,esModuleInterop:true,target:ts.ScriptTarget.ES2017,module:ts.ModuleKind.CommonJS,moduleResolution:ts.ModuleResolutionKind.Node10,types:['node'],lib:['lib.esnext.d.ts','lib.dom.d.ts']};
  const host=ts.createCompilerHost(opts),read=host.readFile;
  host.readFile=f=>path.resolve(f)===path.join(root,'src/shared/supabase/browserClient.ts')?'export declare const supabaseBrowserClient: any;':read(f);
  const files=[E+'model/listingActivity.ts',E+'model/listingRenewal.ts',E+'api/getListingActivityActor.ts',E+'api/renewMyListingActivity.ts',F+'model/ownerListingActivitySession.ts'];
