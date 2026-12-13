@@ -1,0 +1,25 @@
+{
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "command": "python3 -I -B tests/announcement-readability-continuation-package.test.py -v",
+  "test_groups": 11,
+  "passed": 11,
+  "elapsed_seconds": 1.009,
+  "actual_test_result": "OK",
+  "original_zip_reproduced_bytes": 19345,
+  "original_zip_reproduced_sha256": "1f02f260845176acbdbd6b07133eba931658e8bb3b1724807d8ac2272369e964",
+  "fixture": "Real isolated temporary Git descendant of a95 and newly sealed actual runtime modules; bootstrap load only, no workflow execution",
+  "mac_execution": "not_performed",
+  "application_tests_repeated": 0,
+  "builds_executed": 0,
+  "source_sha256": {
+    "scripts/releases/announcement_readability_continue/bootstrap.py": "fbdd8df902b58a29d350a391f5957e69d55dab849d9e0806b7ff9f8383c678b3",
+    "scripts/releases/announcement_readability_continue/package.py": "1d756ce46b5a7bcf7cdf43bb738b7ae5c2d901138141352a9f1788ae3569c3d9",
+    "scripts/releases/announcement_readability_continue/prior.py": "d67f0515dfb9adbd2956a7feb777d1babe9c011acb511e23058cb5d014679d35",
+    "scripts/releases/announcement_readability_continue/supervision.py": "4358a343390c1134cf8fbc652b80381fbba1125ec1fd8ab51921f2c1976b93c4",
+    "scripts/releases/announcement_readability_continue/supervisor_support.py": "9a416560114bbbe399c63ad2f0d5bdf4c54c18c64bb1dd82e0d59f8b68ed0ba9",
+    "scripts/releases/announcement_readability_continue/verification.py": "396c3093813db9d703fb64eb94d485bcc08037970cfcbc0c73d9bf976371e74d",
+    "scripts/releases/announcement_readability_continue/workflow.py": "dd1cd6185bd334086988a4bccb7d1ffe4caac31ce20bff11db2943b566e671c2",
+    "scripts/releases/announcement_readability_continue/README.txt": "65df7e3f89e4731034363ea7cecbff0029211e311f6cf268553af7dc6ea8719d",
+    "tests/announcement-readability-continuation-package.test.py": "030b47c813d2781a1b00787e6ee6bc170e0e0ad5168eb5a63ea70ceea4cbd051"
+  }
+}

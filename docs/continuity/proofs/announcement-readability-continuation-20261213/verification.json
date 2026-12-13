@@ -1,0 +1,55 @@
+{
+  "format": "selqiro-announcement-readability-continuation-verification-v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "application_candidate": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+  "candidate_tree": "e9e4869da5e82a6723400ffb87ecec2645ca2e77",
+  "application_source_changed": false,
+  "test_groups": {
+    "supervision": 18,
+    "workflow": 15,
+    "package": 11,
+    "total": 44,
+    "passed": 44
+  },
+  "python_3_9_syntax": "passed",
+  "proofs": [
+    "supervision-tests.json",
+    "supervision-tests.log",
+    "workflow-tests.json",
+    "workflow-tests.log",
+    "package-tests.json"
+  ],
+  "independent_review": {
+    "actual_uploaded_report_bytes": 69006,
+    "report_sha256": "75f5bec991c528fd68676ec02d296b0d01cbd201267c28cc31a99912da15d175",
+    "validate_prior": "passed",
+    "old_pending_command_preserved": true,
+    "blocking_defects_found": false
+  },
+  "original_package_sha256": "1f02f260845176acbdbd6b07133eba931658e8bb3b1724807d8ac2272369e964",
+  "original_package_reproduced_byte_for_byte": true,
+  "mature_runtime_modules_changed": false,
+  "mac_78_tests_and_handoff_reused_only_for_identical_inputs": true,
+  "application_tests_repeated": 0,
+  "next_builds_run_in_this_continuation_development": 0,
+  "live_database_or_storage_operations": 0,
+  "live_main_push_by_development_tools": false,
+  "limits": [
+    "Real bounded child and Git tests ran on Linux using a test-only bounded ps -e group-metadata adapter; mature packaged Darwin modules are unchanged.",
+    "Darwin current-runtime/cwd observations use controlled metadata fixtures in tests; no live Mac observation is claimed.",
+    "Next build commands were simulated in workflow tests. The new actual Mac build is required before publication.",
+    "Original build outcome and cleanup remain unknown; new observations do not reconstruct historical cleanup.",
+    "Transport preserves complete-stream hashes, exit/process evidence, and OSError/SubprocessError class+errno. Generic unexpected transport errors retain a fixed code; arbitrary raw Next.js error text is not exported.",
+    "Production Ready and real application behavior need separate confirmation after the Mac publishes the exact app commit."
+  ],
+  "files_sha256": {
+    "scripts/releases/announcement_readability_continue/README.txt": "65df7e3f89e4731034363ea7cecbff0029211e311f6cf268553af7dc6ea8719d",
+    "scripts/releases/announcement_readability_continue/bootstrap.py": "fbdd8df902b58a29d350a391f5957e69d55dab849d9e0806b7ff9f8383c678b3",
+    "scripts/releases/announcement_readability_continue/package.py": "1d756ce46b5a7bcf7cdf43bb738b7ae5c2d901138141352a9f1788ae3569c3d9",
+    "scripts/releases/announcement_readability_continue/prior.py": "d67f0515dfb9adbd2956a7feb777d1babe9c011acb511e23058cb5d014679d35",
+    "scripts/releases/announcement_readability_continue/supervision.py": "4358a343390c1134cf8fbc652b80381fbba1125ec1fd8ab51921f2c1976b93c4",
+    "scripts/releases/announcement_readability_continue/supervisor_support.py": "9a416560114bbbe399c63ad2f0d5bdf4c54c18c64bb1dd82e0d59f8b68ed0ba9",
+    "scripts/releases/announcement_readability_continue/verification.py": "396c3093813db9d703fb64eb94d485bcc08037970cfcbc0c73d9bf976371e74d",
+    "scripts/releases/announcement_readability_continue/workflow.py": "dd1cd6185bd334086988a4bccb7d1ffe4caac31ce20bff11db2943b566e671c2"
+  }
+}

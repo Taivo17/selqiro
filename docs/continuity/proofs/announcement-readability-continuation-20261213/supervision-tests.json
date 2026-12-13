@@ -1,0 +1,39 @@
+{
+  "format": "selqiro-readability-continuation-supervision-proof-v1",
+  "created_at_utc": "2026-12-13T11:13:02+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "tests/announcement-readability-continuation-supervision.test.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests": 18,
+  "test_output_sha256": "6b689cc858c3c7247bb57d45532596dbdda2292bca95ee5156804f7fd0bb0724",
+  "scope": [
+    "Real bounded Python/Git child success and nonzero exit",
+    "Real child timeout and stderr output bound",
+    "Safe spawn errno and cleanup failure evidence",
+    "Historical pending evidence unchanged",
+    "No signal to reaped historical PID/PGID",
+    "Current-runtime present and ambiguous cases stop"
+  ],
+  "platform_note": "Linux real-child tests use a test-only bounded ps -e metadata adapter plus the unchanged strict parser and exact PGID filtering. Darwin ps/lsof runtime semantics use metadata fixtures; a real Mac observation is not claimed.",
+  "mature_runtime_modules_changed": false,
+  "application_tests_or_build_repeated": false,
+  "files_sha256": {
+    "scripts/releases/announcement_readability_continue/supervisor_support.py": "9a416560114bbbe399c63ad2f0d5bdf4c54c18c64bb1dd82e0d59f8b68ed0ba9",
+    "scripts/releases/announcement_readability_continue/supervision.py": "4358a343390c1134cf8fbc652b80381fbba1125ec1fd8ab51921f2c1976b93c4",
+    "tests/announcement-readability-continuation-supervision.test.py": "42a40f855d2b5dd0ad7e4129074ff3253e0528cfae3bafefdd0932c78e4d895d",
+    "scripts/releases/profile_announcements/transport.py": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "scripts/releases/profile_announcements/process_cleanup.py": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "scripts/releases/profile_announcements/process_snapshot.py": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "scripts/releases/profile_announcements/runtime_check.py": "7433c89838cf638122a12f6bd6ee655b01f89698eed28b22d5c4caf8d60a88a8",
+    "scripts/releases/profile_announcements/error_summary.py": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+    "scripts/releases/announcement_readability/support.py": "7b97858a3fb056171f7c9d411ecfd942d69596f75b27a4e736909c6ac9ea2080",
+    "scripts/releases/announcement_readability/git_guard.py": "dfabcb9a4ca5f9ff5994bfb94068f1a8d92f93b392f5ab234bd48f185df89c10",
+    "scripts/releases/announcement_readability/verification.py": "db809513dff7b5532e77a9da8f78495a969a0ecf592728b0ef1c38b1510de967",
+    "scripts/releases/announcement_readability/build_outputs.py": "f9d68b22d74b95f9fa253b7701e47e7848742befcbcf54ba1ebfc3d001f54bdb"
+  }
+}

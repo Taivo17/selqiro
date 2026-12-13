@@ -4448,3 +4448,14 @@ Production/main on seni 3c92d96. Uudiste töö järgneb selle kujunduse vastuvõ
 - 78/78 sihitud rakenduse kontrolli, kümne faili ESLint, TypeScript ja värske Next.js 16.4.6 build läbisid; 980 rakendussisendi räsi säilisid. Uue paigaldaja 23/23 kontrollrühma ja päris build’i lubatud sõltuvuslinkide järelkontroll läbisid.
 - Brauserikatse ei käivitunud puuduva binaari tõttu; allalaadimine tagastas HTTP 403. Uut Safari/telefoni/Productioni kasutust ei väideta. Täpsed tõendid: `docs/continuity/proofs/announcement-readability-20261213/verification.json`.
 - Uus iseseisev `selqiro-teadete-loetavus-20261213` paigaldaja kasutab eraldi päevikut ning seob kandidaadi otse paigaldatud `3b8b444` alusega. Varasema jätkamise `cc7780b` lähtekood tuuakse sellesse lähtepuusse säilitatud kujul; varasemaid ZIP-e ega päevikuid ei muudeta. SQL-i/Storage’i kirjutusi pole. Uue kandidaadi Maci paigaldus ning Ready / Production jäävad järgmisteks tõenditeks.
+
+
+## 2026-12-13 — loetavuse Maci build’i kinnitamata tulemuse jätk
+
+Maci 10:58 UTC raporti SHA-256 `75f5bec991c528fd68676ec02d296b0d01cbd201267c28cc31a99912da15d175` kinnitab kohaliku main a95f83b, 78 läbitud testi ja genereeritud handoff’i. Build’i käivituse kirje jäi running / cleanup pending olekusse; puuduvad exit-kood, väljundiräsid ja lõpetamistõend. `LOCAL_ERROR` ei anna algset erindit. Push ei alanud ning GitHubi main on eraldi lugemise järgi 3b8b444.
+
+Uus eraldi jätk säilitab algse ZIP-i ja päeviku, loeb täpselt seotud checkpoint’i ning kasutab põhjalikumat olemasolevat protsessijälgijat. 136 lõpetatud käsku ja mõlemad läbitud kontrollid säilivad; vana teadmata build’i kirjet ei muudeta lõpetatuks. Praeguste seotud runtime’ide kontroll ei saada vana PID-i järgi signaale. Identsete sisendite ja praeguse seotud runtime’i puudumise korral tehakse üks uus build, mille lõpetamine ja väljundid peavad olema kinnitatud enne sama a95f83b push’i. Rakenduse koodi ei muudeta.
+
+Jätku allikad on eraldi `work/teadete-loetavuse-jatk-20261213` harus; rakenduse PR #14 jääb a95f83b peale. Täpne käsk on HOSTED_PORTAL.md-s, tõendipiirid announcement-readability-stopped-20261213.json-is ning jätku kontrollid proofs/announcement-readability-continuation-20261213/verification.json-is. Uus Maci raport, Ready / Production ja päris kasutus on järgmised tõendid.
+
+Jätku kontrollid: 44/44 rühma (18 protsessijälgimine, 15 töövoog, 11 pakend) ja Python 3.9 süntaks läbisid. Tegelik saadetud raport valideeriti eraldi. Päris alamprotsessi- ning Git-katsed jooksid Linuxis koos testipõhise ps-adapteriga; Maci cwd-vaatlused ja Next build olid katses simuleeritud. Vana ZIP taastati bait-baidilt ning viis mature runtime-faili säilisid. Uut rakenduse build’i ega teste arenduskeskkonnas ei korratud.
