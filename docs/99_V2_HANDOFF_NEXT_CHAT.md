@@ -1,46 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 13.12.2026 Europe/Tallinn — galerii vastu võetud; teadete loetavuse parandus
+Seisukirje: 13.12.2026 Europe/Tallinn — loetavuse Maci build’i tulemus kinnitamata; eraldi jätk
 
 ## Praegune checkpoint
 
-Teadete pisipildid ja galerii 3b8b444 on Maci lõpetatud raporti, GitHubi main-puu, sama commit’i Ready / Production kuvatõmmise ning kasutaja kinnituse järgi vastu võetud. Uus eraldi parandus eristab teadete roosaka tausta töö sinisest, lisab pika teksti avamise ja näitab poolelioleva foto üleslaadimise juures edenemist. Uue muudatuse kohalikud testid ja build on läbitud; järgmine samm on uue paki käivitamine Macis. Production on veel 3b8b444.
+Loetavuse parandus a95f83b on Maci main-harus rakendatud ning 78 testi ja tööüleandmise kontroll läbisid. 10:58 UTC käivitus peatus LOCAL_ERROR-ga build’i protsessi käsitlemisel; build’i lõpptulemust ega cleanup’i ei salvestatud. Push ei alanud; GitHubi main ja viimane vastu võetud Production on 3b8b444. Eraldi jätk säilitab varasemad tõendid ning kontrollib ühe uue build’i enne sama a95f83b avaldamist.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud Production:** main 3b8b44432ec798912f04593b110615999787e270; puu da0885d4392232bcf37561a7ec690b79952e5980. Maci push ja GitHubi main kattuvad; kasutaja kuvatõmmisel Ready 33s / Production.
-- **Maci lõpetatud jätk:** 13.12 09:29:41 UTC raport: complete, push verified, 43 varasemat testi ja handoff säilisid, üks värske build läbis koos kahe sama projekti sõltuvuslingiga. Algne päevik säilis; SQL/Storage/sõltuvuste kirjutusi ei tehtud.
-- **Uus lähtekood:** work/teadete-loetavus-20261213 algab otse paigaldatud 3b8b444 commit’ist. Sisaldab kolme kasutaja palutud esitlusparandust, uut paigaldajat ning varasema eduka jätkamise lähtekoodi cc7780b baitide säilitamist. Uue kandidaadi täpne räsi seotakse väljastatava ZIP-i manifestis ja PR-is.
-- **Kasutaja tähelepanek:** Teated ja pisipildist galerii avanevad, pildid salvestuvad. Töö/teadete toonid olid liiga lähedased, pikk tekst liiga kõrge ning pooleliolev pilt näitas enneaegset kinnitamata tulemuse hoiatust.
-- **Järgmine tooteetapp:** Pärast selle paranduse paigaldust ja lühikest kasutuskatset jätkub aktiivse profiili enda ning tema jälgitavate profiilide avalik Uudiste voog.
+- **Paigaldatud Production:** Vastu võetud 3b8b44432ec798912f04593b110615999787e270; puu da0885d4392232bcf37561a7ec690b79952e5980. GitHubi main on 13.12 eraldi lugemise järgi endiselt sama.
+- **Maci peatunud loetavus:** 13.12 10:58 UTC raport 75f5bec991c528fd68676ec02d296b0d01cbd201267c28cc31a99912da15d175: main a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26, 78 testi ning handoff läbitud; build’i lõpptulemus teadmata, push not_run.
+- **Rakenduse kandidaat:** a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26; puu e9e4869da5e82a6723400ffb87ecec2645ca2e77. PR #14 jääb selle commit’i ülevaateks. Jätk ei paigalda uut rakenduse koodi ega muuda selle puu dokumente.
+- **Jätkamise lähtekood:** Eraldi work/teadete-loetavuse-jatk-20261213: muutumatu vana runtime, olemasoleva põhjalikuma protsessijälgimise kasutus, täpse vana raporti lugemine, praeguste seotud protsesside kontroll ja üks uus build. Jätku runtime-puu seotakse ZIP-i manifestis.
+- **Järgmine tooteetapp:** Pärast sama a95f83b Ready / Production kinnitust ja lühikest kasutuskatset jätkub aktiivse profiili enda ning tema jälgitavate profiilide avalik Uudiste voog.
 
 ## Tegelik kohalik katse
 
-- Uue paranduse 78/78 sihitud rakenduse kontrolli läbisid: teksti avamine, avalik kaart, fotode pooleliolev päring ja tegelik tõrge, omaniku seos, avalik lugemine, transport ning galerii/pildilaadimine.
-- Värske Next.js 16.4.6 build ja TypeScript läbisid; 980 rakenduse sisendi räsi säilisid. Kümne muudetud TS/TSX faili sihitud ESLint läbis. Koostamisel kasutati sünteetilisi build-only Supabase väärtusi, pilve kirjutusi ei tehtud.
-- Uue paigaldaja 23/23 kontrollrühma läbisid päris ajutiste Git-hoidlate, lukkude, päevikute ja raportitega. Rakenduse käsud olid runner’i kontrollides simuleeritud; see pole Maci käivituse tõend.
-- Brauserikatse ei käivitunud: kohalik Chromiumi binaar puudub ja selle allalaadimine tagastas HTTP 403. Uue versiooni arvuti/telefoni kasutus on järgmine eraldi tõend. Täpsed kontrollid ja piirid: docs/continuity/proofs/announcement-readability-20261213/verification.json.
+- Macis läbisid 78/78 rakenduse testi ja genereeritud handoff’i kontroll. Tõend seob sama lähtepuu, Node’i binaari, sõltuvused ja keskkonnafailide metaandmed. Jätk taaskasutab neid ainult sisendite täpse võrdsuse korral.
+- Algne build’i kirje jäi running / cleanup pending olekusse. Sellel puudub exit-kood, väljundi räsi ja build-väljundite tõend. Kaks eraldi veasüstimise katset kordasid sellist raportikuju; need ei tuvasta Maci algset erindit.
+- Rakenduse varasem arenduskeskkonna Next.js 16.4.6 build, TypeScript ja sihitud lint läbisid a95f83b jaoks. Rakenduse lähtekoodi selle jätku tõttu ei muudeta ega rakenduse teste arenduskeskkonnas uuesti korrata.
+- Jätku 44/44 sihitud kontrollrühma läbisid: 18 protsessi/runtime’i, 15 töövoo/Giti/päeviku ja 11 pakendi kontrolli. Päris Linuxi alamprotsessid/Git kasutavad testis Linuxi ps-adapterit; Next build ja Darwin cwd-vaatlused on fixture’id. Python 3.9 süntaks ja tegeliku saadetud raporti valideerimine läbisid. Täpne ulatus: docs/continuity/proofs/announcement-readability-continuation-20261213/verification.json. Uus päris Maci build ja avaldamine on veel kinnitamata.
 
 ## Production / kasutajaliides
 
 - Production/main 3b8b444 on vastu võetud. Teate lisamine ning pisipildist fotogalerii avamine on kasutaja sõnaselgelt kinnitatud.
-- Uue roosaka tooni, teksti avamise ja foto edenemisteate paigaldust ega kasutamist ei ole veel kinnitatud. Käesolev lähtekood ja kohalik kontroll ei tõenda uut Productioni avaldamist.
+- a95f83b värvi, teksti avamise ja foto edenemisteate rakenduse lähtekood on Macis olemas, kuid build’i lõpetamine, main push ja uus Production ei ole kinnitatud. PR #14 Verceli eelvaate success ei tõenda Productioni avaldamist.
 - Foto üleslaadimise unknown olek enne vastust takistab korduskirjutust; uus esitlus eristab selles olekus käimasolevat upload/check faasi tegelikust uncertain tulemusest. Serveri salvestus, õigused, pildid ja taastamine säilivad.
 - Uut mustandi taasavamise, profiilivahetuse või telefoni avaldamise katset ei järeldata ainult olemasoleva galerii ja salvestumise kinnitusest.
 
 ## Üks järgmine töö
 
-Paki uus selqiro-teadete-loetavus-20261213.zip Downloads-kausta ja käivita tavapärases Selqiro terminalis python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavus-20261213/uuenda.py" --publish. Saada selle käivituse SAADA SEE FAIL real nimetatud JSON. Seejärel sama commit’i Ready / Production ja lühike kontroll: eristuv taust, kogu teksti avamine/sulgemine ning piltide lisamine edenemisteatega.
+Paki uus selqiro-teadete-loetavuse-jatk-20261213.zip Downloads-kausta ja käivita tavapärases Selqiro terminalis python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavuse-jatk-20261213/jatka.py" --publish. Saada selle käivituse SAADA SEE FAIL real nimetatud JSON. Vana uuenda.py käsku ei korrata. Seejärel sama a95f83b Ready / Production ja tooni, teksti avamise ning piltide edenemise kontroll.
 
-**Peatumisel:** Säilita varasemad pakid, päevikud ja kasutaja muudatused. Uus paigaldaja nõuab main-haru täpset paigaldatud lähteversiooni või sama kandidaati, puhast tööpuud/indexit ja kinnitatud remote’i. Build’i suhtelised sõltuvuslingid on lubatud ainult sama kontrollitud node_modules sisse. Ebaselget build’i või push’i ei korrata pimesi. Lahknevus peatab ilma reset’i, force-push’i, kustutuse või SQL-ita.
+**Peatumisel:** Säilita vanad ZIP-id, päevikud ja kasutaja muudatused. Ajaloolise build’i PID-i ei kasutata signaali sihtmärgina ega märgita tagantjärele lõpetatuks. Jätk nõuab praegust seotud runtime’i puudumise vaatlust, täpset a95f83b lähtepuud/indexit ja varasemaid sisendeid. Pooleli või ebaselge praegune protsess, muutunud sisend, uus kinnitamata build/push või kirjutusviga peatab. Teadmata build’i korduskäivitamine vajab uut eraldi otsust; vana runner’it ei korrata.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/announcement-presentation-accepted-20261213.json — lõpetatud jätkamise ning galerii vastuvõtt.
-- docs/architecture/announcement-readability-20261213.md — värv, teksti avamine ja foto edenemisteade.
-- scripts/releases/announcement_readability/README.txt — uus üks käivituskäsk.
-- docs/continuity/proofs/announcement-readability-20261213/verification.json — kontrollide täpne ulatus.
+- docs/continuity/announcement-readability-stopped-20261213.json — täpne peatunud raport ja tõendipiirid.
+- scripts/releases/announcement_readability_continue/README.txt — üks uus jätkamiskäsk.
+- docs/architecture/announcement-readability-continuation-20261213.md — ajaloolise teadmata tulemuse ja praeguste protsessivaatluste eristus.
+- docs/continuity/proofs/announcement-readability-continuation-20261213/verification.json — jätkamise kontrollide ulatus.
+- docs/architecture/announcement-readability-20261213.md — muutumatu rakenduse parandus.
 - docs/architecture/profile-announcements-and-own-news-20261212.md — järgnev Uudiste etapp.
 
 ## Säilivad piirid
@@ -75,9 +76,9 @@ Paki uus selqiro-teadete-loetavus-20261213.zip Downloads-kausta ja käivita tava
 
 ## Keskkond
 
-- Kasutaja Mac: olemasolev ~/selqiro, lõpetatud raportis main 3b8b444; järgmine käsk kontrollib värsket tegelikku seisu enne kirjutusi.
-- GitHubi main ja kasutaja Ready / Production kuvatõmmis kattuvad 3b8b444 commit’iga. Uus tööharu on work/teadete-loetavus-20261213.
-- Uue paranduse paigaldaja kasutab eraldi päevikut. Varem väljastatud ZIP-e ja päevikuid ei muudeta. Andmebaasi, Storage’i, sõltuvuste ega keskkonnaseadete muudatusi pole.
+- Kasutaja Mac: olemasolev ~/selqiro; peatunud raportis main a95f83b, puu e9e4869da5e82a6723400ffb87ecec2645ca2e77, 3943 lähtefaili. Uus jätk kontrollib värsket tegelikku seisu ja sisendeid.
+- GitHubi main on eraldi lugemise järgi 3b8b444. Rakenduse PR #14 ja work/teadete-loetavus-20261213 jäävad a95f83b peale. Jätkamise lähtekood on eraldi work/teadete-loetavuse-jatk-20261213 harus.
+- Algne loetavuse ZIP ja selle päevik jäävad muutmata. Uus iseseisev pakk kasutab uut päevikut; vanu allalaaditud pakikaustu pole vaja. SQL-i, Storage’i, sõltuvusi ega keskkonnaseadeid ei muudeta.
 
 ## Ajalugu (mitte praegused käsud)
 

@@ -218,3 +218,8 @@ Rakenduse commit säilib; uus jätk kontrollib Next.js-i sõltuvuslinke ja teeb
 ## 13.12 teadete galerii vastuvõtt ja loetavus
 
 Lõpetatud jätkamisraport kinnitab 43 testi tõendite säilimist, uut edukat build’i koos sõltuvuslinkide kontrolliga ja main push’i. Sama `3b8b444` on GitHubis ning kasutaja Ready / Production kuvatõmmisel. Kasutaja kinnitas teadete ja pisipildist galerii avamist. Vastuvõtt: `announcement-presentation-accepted-20261213.json`. Uus loetavuse täpsustus on kirjeldatud `docs/architecture/announcement-readability-20261213.md`; selle järel jätkub Uudiste vaade.
+
+
+## 13.12 loetavuse paigalduse jätk — praegune järgmine tegevus
+
+78 testi ja handoff läbisid Macis a95f83b peal, kuid build’i lõpptulemus jäi `LOCAL_ERROR` järel salvestamata. Push ei alanud; main/viimane kinnitatud Production on 3b8b444. Kasuta ainult uut `selqiro-teadete-loetavuse-jatk-20261213/jatka.py --publish` käsku HOSTED_PORTAL.md järgi. See säilitab lõpetatud kontrollid ja teeb praeguse protsessiseisu kontrolli järel ühe uue build’i. Vana paigaldajat ei korrata. Seejärel sama a95f83b Ready / Production, lühike kasutuskatse ja kokkulepitud Uudiste etapp.

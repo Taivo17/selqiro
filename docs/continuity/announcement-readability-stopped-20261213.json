@@ -1,0 +1,88 @@
+{
+  "format": "selqiro-announcement-readability-stop-acceptance-v1",
+  "recorded_on": "2026-12-13 Europe/Tallinn",
+  "report": {
+    "filename": "selqiro-teadete-loetavus-20261213-raport-20261213-105839Z-da8162ac1d85.json",
+    "sha256": "75f5bec991c528fd68676ec02d296b0d01cbd201267c28cc31a99912da15d175",
+    "bytes": 69006,
+    "original_manifest_sha256": "0e35b46a016b39618d047054b2f23fd4d82bbaf7c97a920109f6741b6f7231dd"
+  },
+  "local_source": {
+    "head": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "tree": "e9e4869da5e82a6723400ffb87ecec2645ca2e77",
+    "files": 3943,
+    "source_sha256": "23f0b53aee5a3c10a7d7fc03fc5d8a0e619a6ffca100ad759748c39de39251af",
+    "index_sha256": "2c52fa98469ec9c7443cc81c5aed323b2a408a733e10f412e7cad55ee12bacc0"
+  },
+  "inputs_sha256": "af5e79d4be174539c2abe0220dd4a8c10e95fe8719cded29f36f292bd1311be6",
+  "checks": {
+    "tests": {
+      "status": "passed",
+      "inputs_sha256": "af5e79d4be174539c2abe0220dd4a8c10e95fe8719cded29f36f292bd1311be6",
+      "command_index": 82,
+      "stdout_sha256": "2daebb0c3f172a87b95ebdefc8925cf322192acfd80570099ba703105496ad63",
+      "result": {
+        "tests": 78,
+        "suites": 0,
+        "pass": 78,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "handoff": {
+      "status": "passed",
+      "inputs_sha256": "af5e79d4be174539c2abe0220dd4a8c10e95fe8719cded29f36f292bd1311be6",
+      "command_index": 109,
+      "stdout_sha256": "d6e06f4b82d6b50ed1d919cda820af7486d94566627ee033a98b42e023d62583",
+      "result": {
+        "generated_handoff": "matches_current_state"
+      }
+    }
+  },
+  "stop": {
+    "code": "LOCAL_ERROR",
+    "stage": "build",
+    "command_count": 137,
+    "completed_prior_commands": 136,
+    "last_command": {
+      "stage": "build",
+      "status": "running",
+      "started_at": "2026-12-13T10:58:35.593+00:00",
+      "cleanup": "pending",
+      "pid": 64605
+    },
+    "exit_code_recorded": false,
+    "output_hashes_recorded": false,
+    "build_outputs_recorded": false,
+    "build_success_inferred": false,
+    "historical_cleanup_reconstructed": false,
+    "underlying_exception_identified": false
+  },
+  "publication": {
+    "push_attempted": false,
+    "push": "not_run",
+    "database": "not_performed",
+    "storage": "not_performed",
+    "dependency_install": "not_performed",
+    "github_main_independent_read": "3b8b44432ec798912f04593b110615999787e270",
+    "production_latest_accepted": "3b8b44432ec798912f04593b110615999787e270",
+    "new_production_verified": false
+  },
+  "continuation": {
+    "candidate_unchanged": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "new_package": "selqiro-teadete-loetavuse-jatk-20261213.zip",
+    "original_journal_read_only": true,
+    "reuse": [
+      "tests",
+      "handoff"
+    ],
+    "historical_pending_command_preserved_separately": true,
+    "current_runtime_absence_required": true,
+    "signals_to_historical_pid": false,
+    "new_build_attempts_per_journal": 1,
+    "app_source_changes": false
+  },
+  "evidence_limit": "The report proves passed tests and handoff, not the original build result. Fault injection reproduced the incomplete row via different exceptions; no injected cause is attributed to the Mac. New runtime observations describe the current process state only."
+}

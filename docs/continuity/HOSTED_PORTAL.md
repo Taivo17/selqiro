@@ -1,62 +1,63 @@
-# Selqiro — teadete loetavuse parandus
+# Selqiro — teadete loetavuse paigalduse jätk
 
-13.12.2026 Europe/Tallinn. Paigaldatud ja vastu võetud alus:
-`main 3b8b44432ec798912f04593b110615999787e270`,
-puu `da0885d4392232bcf37561a7ec690b79952e5980`.
-Portaal: <https://selqiro.vercel.app>.
+13.12.2026 Europe/Tallinn. Productioni viimane vastu võetud versioon on
+`3b8b44432ec798912f04593b110615999787e270`; GitHubi main on eraldi lugemise
+järgi sama. Portaal: <https://selqiro.vercel.app>.
 
-## Lõpetatud eelmine paigaldus
+## Peatunud käivituse tulemus
 
-13.12 jätkamisraport lõppes `complete`, push on eraldi kinnitatud ja
-GitHubi main kattub. 43 varasemat testi ning tööüleandmise kontroll
-säilisid; üks uus build lõpetas koos sõltuvuslinkide järelkontrolliga.
-Kasutaja Verceli pildil on sama commit **Ready 33s / Production**.
-Kasutaja kinnitas teate avamist, pisipildist galerii avamist ja fotode
-salvestumist. Täpne tõendiulatus:
-`announcement-presentation-accepted-20261213.json`.
-Eelmisi paigaldus- ega jätkamiskäske ei korrata.
+Uus loetavuse kandidaat `a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26` on
+Maci main-harus rakendatud. **78 testi ja genereeritud üleandmise kontroll
+läbisid.** Build käivitati, kuid selle lõpptulemust ega protsessi lõpetamise
+tõendit raportisse ei salvestatud. Käivitus peatus `LOCAL_ERROR` juures;
+push ei alanud. Täpne tõend:
+`announcement-readability-stopped-20261213.json`.
 
-## Uus muudatus
+Raport ei tõenda build’i õnnestumist ega selle konkreetset viga. Vana
+build’i PID jääb ajalooliseks märkeks; jätk ei saada sellele signaale ega
+kirjuta vana kirjet lõpetatuks. Vana `uuenda.py` käsku ei korrata.
 
-Teated saavad töö sinisest eristuva sooja roosaka tunnusvärvi. Pikk teade
-avaneb samas kaardis „Näita kogu teksti” nupust ning sulgub „Näita vähem”
-nupust. Foto poolelioleva üleslaadimise juures näidatakse edenemist;
-tegelik kinnitamata tulemus jätab senise kontrollinõude alles.
+## Üks uus jätkamiskäsk
 
-## Üks käsk
-
-Paki `selqiro-teadete-loetavus-20261213.zip` Downloads-kausta. Tavapärases
-Selqiro projekti terminalis käivita:
+Paki **selqiro-teadete-loetavuse-jatk-20261213.zip** Downloads-kausta.
+Tavapärases Selqiro projekti terminalis käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavus-20261213/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-teadete-loetavuse-jatk-20261213/jatka.py" --publish
 ```
 
-See iseseisev pakk ei vaja vanade ZIP-ide kaustu. Paigaldaja kontrollib
-tegelikku main-haru, HEAD-i, tööpuud/indexit ja kinnitatud remote'i enne
-kirjutusi. Räsiga seotud kandidaat peab olema üks otsene `3b8b444` laps.
-Järgnevad täpsed sihitud testid, genereeritud tööüleandmise kontroll,
-värske build ja selle väljundite kontroll. Alles seejärel toimub sama
-commit'i push ning eraldi remote'i lugemine.
+See iseseisev pakk sisaldab vajalikke kontrollitud käivitusfaile; vanu
+allalaaditud pakikaustu pole vaja. Algne paigalduspäevik peab alles olema
+oma tavapärases privaatses asukohas. Jätk loeb seda muutmata kujul ning
+salvestab enda tulemused eraldi päevikusse.
 
-Andmebaasi, Storage'i, sõltuvusi ega keskkonnaseadeid ei muudeta.
-Juba kinnitatud samme taaskasutatakse ainult identsete sisendite ja
-build'i väljundite korral. Ebaselget build'i ega push'i ei korrata pimesi.
-Varem väljastatud pakid, päevikud ja kasutaja muudatused säilivad.
+Jätk kontrollib praeguseid projektiga seotud protsesse, täpset kohalikku
+main-haru ja lähtepuud/indexit, kinnitatud remote’i ning varasemaid
+Node’i, sõltuvuste ja keskkonnafailide metaandmeid. Läbitud 78 testi ja
+handoff’i tõendid säilivad ainult samade sisendite korral. Seejärel teeb
+ta **ühe uue build’i**, salvestab selle lõpetamise ning väljundite tõendi
+ja saadab sama `a95f83b` commit’i GitHubi main-harusse.
 
-Lõpus prinditakse `SAADA SEE FAIL: <täpne tee>` ja Finder valib sama
+Kui praegu töötab projektis arendusserver või muu seotud runtime, peatub
+käsk enne build’i. See ei sulge kasutaja protsesse. Käimasoleva protsessi
+puudumise värske vaatlus ei tõenda vana build’i ajaloolist lõpetamist.
+Uut ebaselget build’i ega push’i ei korrata automaatselt.
+
+Rakenduse lähtekoodi, andmebaasi, Storage’i, sõltuvusi ega keskkonnaseadeid
+selles jätkus ei muudeta. Rakenduse PR #14 jääb `a95f83b` peale; jätku
+lähtekoodi eraldi haru/PR ei ühendata selle paigalduse käivitamiseks.
+
+Lõpus prinditakse **SAADA SEE FAIL: <täpne tee>** ja Finder valib sama
 uue JSON-faili. Saada see raport. Kui raportit ei teki, saada STOP-rida.
-Selle väljalaske draft-PR on ülevaatamiseks; seda ei ühendata enne
-paigaldaja lõpetamist eraldi.
 
-## Pärast sama commit'i Ready / Production kinnitust
+## Pärast sama a95f83b Ready / Production kinnitust
 
-1. Võrdle Värske info roosakat ja Töö sinist tausta.
-2. Ava pikk teade „Näita kogu teksti” nupust ning sulge „Näita vähem” nupust.
-   Lühikesel teatel avamisnuppu pole. Proovi sama telefonis.
+1. Võrdle Värske info sooja roosakat ja Töö sinist tausta.
+2. Ava pikk teade „Näita kogu teksti” nupust ning sulge „Näita vähem”
+   nupust. Lühikesel teatel avamisnuppu pole. Proovi sama telefonis.
 3. Lisa kaks fotot ja avalda teade. Üleslaadimise ajal peab olema
-   „Laadin pilti üles…”, pärast valmimist „Pilt on valmis”. Veateadet
-   näidatakse ainult tegeliku kinnitamata tulemuse puhul.
+   „Laadin pilti üles…”, pärast valmimist „Pilt on valmis”. Tegelik
+   kinnitamata tulemus peab endiselt nõudma kontrollimist.
 4. Ava avaliku teate teisest pisipildist galerii ja kontrolli sulgemist.
 
 Seejärel jätkub kokkulepitud Uudiste vaade: aktiivse profiili enda ja
