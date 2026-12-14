@@ -1,0 +1,152 @@
+{
+  "format": "selqiro-photo-maintenance-diagnostic-verification-v1",
+  "prepared_on": "2026-12-14",
+  "timezone": "Europe/Tallinn",
+  "accepted_production_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+  "package": {
+    "name": "selqiro-pildihoolduse-kontroll-20261214.zip",
+    "bytes": 40750,
+    "sha256": "451b3ce703ac584d5745c400b6a7c3a390a83b276338a9763b90fcb3a72baf8c",
+    "manifest_sha256": "81dfeaf94d97333de8edf77c3eb42637889691712ab62e26ac8537796f58fb08",
+    "archive_files": 17,
+    "sealed_payload_files": 15
+  },
+  "query": {
+    "sha256": "d95c8fd546d08c50e3dec47a415fd3ef174b2fad44dcbe6375eb19de6ed3cffd",
+    "bytes": 24576,
+    "requests_maximum": 1,
+    "replay_starts_no_request": true,
+    "transaction_read_only": true,
+    "ends_in_rollback": true,
+    "metadata_timeout_seconds": 5,
+    "observation_limit": 3,
+    "observation_timeout_seconds": 7,
+    "lock_timeout_seconds": 1,
+    "reader_timeout_seconds": 50,
+    "maximum_response_bytes": 65536
+  },
+  "checks": {
+    "reader": {
+      "passed": 29,
+      "failed": 0,
+      "command": "python3 -I -B tests/photo-maintenance-diagnostic/test_reader.py",
+      "output": "tests/photo-maintenance-diagnostic/reader-test-output.txt"
+    },
+    "native_postgres": {
+      "version": "17.6",
+      "passed": 38,
+      "proof": "supabase/diagnostics/photo-maintenance-20261214/proof/native-report.json"
+    },
+    "native_missing_function": {
+      "passed": 8,
+      "proof": "supabase/diagnostics/photo-maintenance-20261214/proof/native-missing-function-report.json"
+    },
+    "independent_review": {
+      "outcome": "ready",
+      "sql_read_scope_reviewed": true,
+      "parser_semantics_reviewed": true,
+      "zip_all_entries_and_hashes_verified": true,
+      "reviewed_sources_match_packaged_bytes": true,
+      "seven_runtime_helpers_and_cli_pin_match_accepted_git_objects": true,
+      "bootstrap_matches_source_plus_manifest_digest_only": true,
+      "review_did_not_execute_package_or_service_request": true
+    }
+  },
+  "source_files": {
+    "scripts/diagnostics/photo_maintenance/README.txt": {
+      "bytes": 1434,
+      "sha256": "157a3ab0f0c2d7d939aa051688518de55f846a63ee43a640e779696900eaba36"
+    },
+    "scripts/diagnostics/photo_maintenance/bootstrap.py": {
+      "bytes": 3499,
+      "sha256": "0a69cde18bb7570c6f6bf90d3551f6845735428a8b9d96de88c89c0f4adccfbe"
+    },
+    "scripts/diagnostics/photo_maintenance/journal.py": {
+      "bytes": 4118,
+      "sha256": "ec5ba120a0d78385433f4b355889396dc99a21140cd7ead72fab432c345f3356"
+    },
+    "scripts/diagnostics/photo_maintenance/package.py": {
+      "bytes": 4128,
+      "sha256": "9f04cb77a8b0f14043f95f09866dce56abea9272a2ecf036cbe013c4b551c851"
+    },
+    "scripts/diagnostics/photo_maintenance/parser.py": {
+      "bytes": 6438,
+      "sha256": "c30e99007414dc2ec78a2ade944e26908391e43fac5121608748e41e01e1329f"
+    },
+    "scripts/diagnostics/photo_maintenance/workflow.py": {
+      "bytes": 8469,
+      "sha256": "347f688c98252a296137d7900829a495c61f560d21b2be04cb8d342ba1ee9c29"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/README.md": {
+      "bytes": 6004,
+      "sha256": "02c499de9f55a12f2bbc6c72edaec3a8ac48c5584c2a9b18a5f4c3aba398efdc"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/build.py": {
+      "bytes": 9959,
+      "sha256": "d11b5ab7ac273887bd96bf0b684559a9dc1f1346edd29f7f01fbc02d71adfff0"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/diagnostic.sql": {
+      "bytes": 24576,
+      "sha256": "d95c8fd546d08c50e3dec47a415fd3ef174b2fad44dcbe6375eb19de6ed3cffd"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/expected-contract.json": {
+      "bytes": 28067,
+      "sha256": "89a140a67d8b6c5370d6df978c9acdf492ac5a839ebb31c1908b0e76b64092d7"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/metadata.sql": {
+      "bytes": 10850,
+      "sha256": "0fca7b388ddd8bb824e4a03132d60fbe75223b3e09dee16c152d5e40fe1809aa"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/observe.sql": {
+      "bytes": 2327,
+      "sha256": "a4222224638bd5dfd991fea75bbf147fec0eeb69f0a0aba7637ee97e09b2469e"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/proof/native-missing-function-report.json": {
+      "bytes": 1885,
+      "sha256": "d58a1b845587de45aa2aa4c5a973347c84a7c1811fa0825d21673889d8a1916b"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/proof/native-missing-function-result.json": {
+      "bytes": 18010,
+      "sha256": "0bde0e613c0e70c966eb06a510a74a889e2a6cb73aa233ea70d89a27d22bb762"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/proof/native-report.json": {
+      "bytes": 6258,
+      "sha256": "d45cfd5bf3d60053a56f1d0e31dd14a6b266bd294a7cce621bd2fae59a8566a5"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/proof/native-result.json": {
+      "bytes": 18937,
+      "sha256": "979835b2b5b0619335123fc66ea037a7257fac244cc41d6a02aeecddca0e0a36"
+    },
+    "supabase/diagnostics/photo-maintenance-20261214/tests/run_fixture.py": {
+      "bytes": 11705,
+      "sha256": "5c125188d79607d8462a2221b8dab7cb5e1503bb8cc81f12abde6f606791bd26"
+    },
+    "tests/photo-maintenance-diagnostic/reader-test-output.txt": {
+      "bytes": 3549,
+      "sha256": "65d6f24c45dc5a9660a6094021b107006f2cc90731ea075e88b3705e5508c0b7"
+    },
+    "tests/photo-maintenance-diagnostic/test_reader.py": {
+      "bytes": 13653,
+      "sha256": "91d0dd1b0d838a5e94b47a1703837cb927180021c4fea1838fd8a97041741a49"
+    }
+  },
+  "execution_boundaries": {
+    "application_sources_changed": false,
+    "accepted_installation_repeated": false,
+    "application_tests_or_build_repeated": false,
+    "hosted_diagnostic_executed": false,
+    "mac_reader_executed": false,
+    "database_writes": 0,
+    "storage_api_actions": 0,
+    "actual_browser_or_vercel_path_tested": false,
+    "root_cause_confirmed": false,
+    "physical_photo_cleanup_confirmed": false
+  },
+  "interpretation": [
+    "The screenshot establishes a separate initial owner-cleanup-status HTTP 503; successful content deletion remains accepted.",
+    "Native PostgreSQL tests use disposable local synthetic fixtures. They do not prove hosted behavior.",
+    "The diagnostic reads the retained inner aggregate after exact catalog gating. Full actor locking, browser authentication and Vercel transport remain outside this query.",
+    "Only the new exact Mac report can establish which diagnostic observations succeed on the hosted service.",
+    "The previously issued installer, package and user journals are not modified."
+  ]
+}

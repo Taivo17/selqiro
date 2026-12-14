@@ -1,58 +1,79 @@
-# Selqiro — Minu ala halduse paigaldus
+# Selqiro — Minu ala haldus vastu võetud
 
-Seis: 13.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
-Teadete loetavuse parandus `a95f83b` on Maci raporti ja sama commit’i
-Ready / Production kuvatõmmise järgi paigaldatud. Selle vana jätkamiskäsku
-uuesti ei käivitata.
+Seis: 14.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
+Minu ala lühivaated ja kustutamine on commit’il `6f10bd2` paigaldatud ning
+kasutaja poolt töölaual kinnitatud. Selle etapi paigalduskäsk on lõpetatud.
 
-## Üks praegune käsk
+## Kinnitatud tulemus
 
-Laadi uus `selqiro-minu-ala-haldus-20261213.zip` alla ja paki lahti Downloads-kausta.
-Tekkiva kausta nimi on `selqiro-minu-ala-haldus-20261213`.
-Tavapärases Selqiro terminalis käivita:
+Maci 14.12 kell 10:08:32 Tallinn lõpetatud raport kinnitab 238 läbitud testi,
+üleandmise kontrolli ja värsket build’i. Andmebaasi eelkontrollile järgnes üks
+kirjutus ning eraldi ainult lugemise kinnitus. Sama commit saadeti seejärel
+main-harusse; raporti lõpuhetkel oli tööpuu ja index puhas.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-minu-ala-haldus-20261213/uuenda.py" --publish
+GitHubi main on `6f10bd2e1a4e6058451f693d84cb0c373069a8fb`, PR #16 on
+ühendatud. Kasutaja kuvatõmmisel on sama commit **Ready 56s / Production / main**.
+Kasutaja kinnitas: **„Vaata kõiki, vaata vähem töötab, kustutamine toimib”.**
+Kuvatõmmised näitavad kuulutuse, teenuse, töö ja teate kustutamise kinnitust
+ning vastava kirje eemaldamist. Täpne vastuvõtt:
+`my-area-management-accepted-20261214.json`.
+
+Telefon, profiilivahetuse eraldatus, kinnituse „Loobu”, vana muutmisvormi tõke
+ja füüsiline Storage’i lõppkoristus ei saanud selles kasutuskinnituses eraldi
+uut kontrolli. Varem läbitud kontrollide ulatust ei laiendata.
+
+## Üks praegune järgmine tegevus
+
+Uuri eraldi teadet **„Piltide töötlemise seisu ei saanud praegu kontrollida”**.
+14.12 kuvatõmmisel on selle tõrkeinfo:
+
+```json
+{
+  "format": "selqiro-photo-maintenance-v1",
+  "phase": "error",
+  "failure": {
+    "code": "service_unavailable",
+    "stage": "unknown",
+    "httpStatus": 503
+  }
+}
 ```
 
-Varasemaid pakikaustu pole selle käsu jaoks vaja. Paigaldaja kontrollib
-olemasoleva `~/selqiro` projekti main-haru, tööpuud/indexit ja kinnitatud
-remote’i. Lähteversioon on täpne `a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26`.
-Kasutaja muudatusi ei kirjutata üle.
+Banner oli nähtav juba enne kustutamise kinnitamist. Selle põhjus tuleb
+kindlaks teha pildihoolduse algseisulugemise kaudu; edukas sisu kustutamine
+ja pildifailide lõppkoristus on eraldi tulemused.
 
-Järjekord: kontrollitud kandidaat → sihitud testid → üleandmise kooskõla →
-värske build → olemasoleva andmebaasi eelkontroll → üks kaitstud SQL-tehing →
-eraldi ainult lugemise kinnitus → sama commit’i main push.
+## Käivita ainult lugemise kontroll
 
-Paigaldus ise ei kustuta ühtegi kuulutust, teenust, tööpakkumist ega teadet.
-Selle järel saab kasutaja portaalis valida konkreetse kirje ja kinnitada
-kustutamise. Uut Supabase’i projekti, kontosüsteemi ega teenuseühendust ei looda.
+Valmis pakett: **selqiro-pildihoolduse-kontroll-20261214.zip** (40 750 baiti).
+Paki see Downloads-kausta ja käivita Terminalis:
 
-## Raport ja peatumine
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-pildihoolduse-kontroll-20261214/loe_seis.py"
+```
 
-Lõpus näitab terminal `SAADA SEE FAIL: <täpne fail>` ja Finder valib sama
-unikaalse JSON-i. Saada see fail ning sama commit’i Ready / Production kinnitus.
-Kui raportit ei teki, saada kuvatud STOP-rida. Varasemaid raporteid säilitatakse.
+Kontroll teeb ühe ajaliselt piiratud ainult lugemise päringu olemasolevale
+teenusele. See loeb seotud funktsioonide õigusi, seadistust ning kuni kolme
+olemasoleva testkonto aktiivse profiili seisu arvutamise tulemuse. Raportisse
+lähevad kontrolltunnused, kogused, kestused ja piiratud veakoodid; kontode
+tunnuseid, sisu, pilditeid, võtmeid ega toorveatekste sinna ei kirjutata.
+Päring lõpeb ROLLBACK-iga ega käivita koristust. See ei jäljenda brauseri
+autentimist ega Verceli ühendust; tegelik 503 põhjus on veel kinnitamata.
 
-Kui SQL-i vastus jääb ebaselgeks, kontrollitakse tulemust ainult lugemisega.
-Kui kontroll ei kinnita uut seisundit, main push ei alga. Ebaselget kirjutust
-või push’i automaatselt uuesti ei saadeta. Juba läbitud kontrolle kasutatakse
-uuesti ainult täpse lähtekoodi, sõltuvuste ja tõendite vastavuse korral.
+Saada lõpus reale **SAADA SEE FAIL:** märgitud uus JSON-fail. Finder valib
+sama faili. Kui raportit ei teki, saada kuvatud STOP-rida. Käsu kordamisel
+antakse tagasi sama jooksu raport; andmebaasipäringut uuesti ei tehta.
+Vanu Downloads-pakke pole selle kontrolli jaoks vaja.
 
-Draft-PR on muudatuse ülevaatamiseks. Ära ühenda seda enne paigaldaja käivitamist:
-paigaldaja seob andmebaasi tulemuse ja täpse kandidaat-commit’i avaldamise.
+ZIP SHA-256: `451b3ce703ac584d5745c400b6a7c3a390a83b276338a9763b90fcb3a72baf8c`.
+Manifest: `81dfeaf94d97333de8edf77c3eb42637889691712ab62e26ac8537796f58fb08`.
+Ettevalmistuse tõend: `proofs/photo-maintenance-diagnostic-20261214/verification.json`.
+Kontrollpaki tegelik Maci ja hosted-päringu tulemus on veel ootel.
 
-## Pärast sama commit’i Ready / Productionit
+**Ära korda lõpetatud `selqiro-minu-ala-haldus-20261213` paigaldajat ega
+varasemaid teadete jätke.** Vana pakett, manifest ja päevikud säilivad.
+Selle vastuvõtu tõttu pole vaja teste, build’i ega SQL-kirjutust korrata.
 
-1. Ava Minu ala: teenused, tööpakkumised ja teated on alguses kuni viis kirjet.
-   Rohkema sisu puhul ava „Vaata kõiki” ja seejärel „Näita vähem”.
-2. Vali kuulutuse või teenuse haldusmenüüs „Kustuta”; tööl ja teatel on see
-   otse rea juures. Esmalt vali kinnituses „Loobu” ja veendu, et sisu jääb alles.
-3. Kustuta üks enda valitud testkirje iga sisuliigi juures. Veendu, et just
-   see kirje kaob ja järgmine kirje jääb alles. Kui piltide lõppkoristus on
-   ootel, eristab kasutajaliides seda juba kustutatud sisust.
-4. Vaheta Taivo Garaazi ja Milline Vedu profiili. Haldus ja kinnitused peavad
-   jääma aktiivse profiili piiresse. Telefonis kontrolli samade nuppude kasutust.
-
-Pärast selle etapi vastuvõttu järgneb aktiivse profiili enda ja tema jälgitavate
-profiilide avaldatud sisu ühine Uudiste vaade.
+Pärast eraldi 503 põhjuse lahendamist jätkub kokkulepitud **Uudiste vaade**:
+aktiivse profiili enda avaldatud avalik sisu koos tema jälgitavate profiilide
+sisuga, piiratud serveripõhiste lehekülgedena ja duplikaatideta.

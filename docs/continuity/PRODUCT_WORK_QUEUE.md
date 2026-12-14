@@ -1,7 +1,7 @@
 # Selqiro — kokkulepitud tööjärjekord
 
-Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 11.12 sisude otsuse ning
-12.12 profiili, V2 jälgimise ning piltidega teadete Production-vastuvõtuga.
+Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 14.12 Minu ala halduse
+Production-vastuvõtu ning eraldi pildihoolduse 503 tõrke uurimisega.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -9,7 +9,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0` ja tootenäidiste avaliku ploki eemaldamine `1dacd60` on vastu võetud oma tõendiulatuses. V2 jälgimine `22a9e04` on samuti vastu võetud: Maci raport, SQL-järelkontroll, main-puu ja Ready / Production kattuvad; arvuti, profiilivahetuse ning telefoni põhivoo kinnitas kasutaja. Neli vana RPC-d ja vana tabeli/veeru API õigused on suletud. **Piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on paigaldatud oma tõendiulatuses. 13.12 uus Maci raport ning sama commit’i Ready / Production kinnitavad loetavuse jätku lõpetamist. Kasutaja uus vahetu soov: Minu ala teenuste, tööde ja teadete lühivaated ning kõigi sisuliikide lihtne kustutamine haldusreast**, seejärel aktiivse profiili enda ja tema jälgitavate profiilide Uudised serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Praegu uuritakse eraldi juba enne kustutamist nähtud pildihoolduse algseisulugemise HTTP 503 tõrget. Järgmine tooteetapp on aktiivse profiili enda ja tema jälgitavate profiilide avaldatud sisu ühine Uudiste vaade, serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -25,6 +25,11 @@ eraldi arendusteks. Ajutine teenusekoht oli varasemas asukoha nelja etapi
 plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
 
 ## Viimased kasutajakinnitused
+
+- 14.12: „Vaata kõiki, vaata vähem töötab, kustutamine toimib”. Sama `6f10bd2`
+  on Ready / Productionis ning nelja sisuliigi kustutamine on töölaua
+  kuvatõmmistel nähtav. Eraldi pildihoolduse 503, telefon, profiilivahetus ja
+  pildifailide lõppkoristus ei ole selle kinnitusega suletud.
 
 - Fotodega uus kuulutus ning kahe fotoga olemasolevast mustandist avaldamine
   õnnestusid nii arvutis kui ka telefonis.
@@ -51,7 +56,8 @@ Vastuvõtud: `draft-photos-accepted-20261210.json`,
 `clear-location-accepted-20261210.json` ning
 `profile-introduction-accepted-20261210.json` ning
 `profile-simplification-accepted-20261212.json` ja
-`profile-following-accepted-20261212.json` samas kaustas.
+`profile-following-accepted-20261212.json` ning
+`my-area-management-accepted-20261214.json` samas kaustas.
 
 ## Profiili sisu ning jälgimise varasemad etapid (ajalugu)
 
@@ -192,7 +198,7 @@ kohalikku katset sellest ei järeldata. Järgmine samm on eraldi seotud jätk
 Jälgimise paigaldust ega õnnestunud rakenduse teste/buildi ei korrata.
 Teadete kasutuskinnitus ja oma + jälgitavate sisu Uudised jäävad järjekorda.
 
-## 12.12 kell 14.00 järel: teated paigaldatud; praegu kujunduse viimistlus
+## 12.12 kell 14.00 järel: teadete paigaldus ja kujunduse viimistlus (ajalugu)
 
 `3c92d96` paigaldusraport, sõltumatu SQL-järelkontroll, GitHubi main ja
 Ready 56s / Production kattuvad. Kasutaja kinnitas teate lisamist ning
@@ -206,7 +212,7 @@ aktiivse profiili enda avaldatud avalik sisu koos jälgitavate profiilide
 sisuga, piiratud serveripõhiste lehekülgedena ja duplikaatideta.
 
 
-## Kujunduse paigalduse jätk — 12.12.2026 17:01 Europe/Tallinn
+## Kujunduse paigalduse jätk — 12.12.2026 17:01 Europe/Tallinn (ajalugu)
 
 Uus raport kinnitab kohalikku main 3b8b444 ning 43 läbitud testi. Build
 lõpetas exit 0, kuid väljundiräside kontroll peatus enne push’i. Järgmine
@@ -215,16 +221,16 @@ täpne käsk on HOSTED_PORTAL.md-s. Algset kujunduse paigaldajat ei korrata.
 Rakenduse commit säilib; uus jätk kontrollib Next.js-i sõltuvuslinke ja teeb
 ühe build’i enne avaldamist. Uudiste teostus järgneb kujunduse vastuvõtule.
 
-## 13.12 teadete galerii vastuvõtt ja loetavus
+## 13.12 teadete galerii vastuvõtt ja loetavus (ajalugu)
 
 Lõpetatud jätkamisraport kinnitab 43 testi tõendite säilimist, uut edukat build’i koos sõltuvuslinkide kontrolliga ja main push’i. Sama `3b8b444` on GitHubis ning kasutaja Ready / Production kuvatõmmisel. Kasutaja kinnitas teadete ja pisipildist galerii avamist. Vastuvõtt: `announcement-presentation-accepted-20261213.json`. Uus loetavuse täpsustus on kirjeldatud `docs/architecture/announcement-readability-20261213.md`; selle järel jätkub Uudiste vaade.
 
 
-## 13.12 loetavuse paigalduse jätk — praegune järgmine tegevus
+## 13.12 loetavuse paigalduse jätk (ajalugu)
 
 78 testi ja handoff läbisid Macis a95f83b peal, kuid build’i lõpptulemus jäi `LOCAL_ERROR` järel salvestamata. Push ei alanud; main/viimane kinnitatud Production on 3b8b444. Kasuta ainult uut `selqiro-teadete-loetavuse-jatk-20261213/jatka.py --publish` käsku HOSTED_PORTAL.md järgi. See säilitab lõpetatud kontrollid ja teeb praeguse protsessiseisu kontrolli järel ühe uue build’i. Vana paigaldajat ei korrata. Seejärel sama a95f83b Ready / Production, lühike kasutuskatse ja kokkulepitud Uudiste etapp.
 
-## 13.12.2026 — Minu ala haldus enne Uudiseid
+## 13.12.2026 — Minu ala haldus enne Uudiseid (ettevalmistuse ajalugu)
 
 Loetavuse jätk on vastu võetud failis `announcement-readability-accepted-20261213.json`.
 Kasutaja soovib kuulutuste olemasoleva „Vaata kõiki” eeskujul lühivaadet ka
@@ -235,3 +241,30 @@ Praegune teostus: kuni viis kirjet, „Vaata kõiki / Näita vähem”, üks nim
 kustutamise kinnitus ning serveri omandi- ja versioonikontroll. Paigaldus ja
 tegelik kustutamise kasutustee kinnitatakse eraldi. Uudiste etapp järgneb sellele.
 Arhitektuur: `../architecture/my-area-management-20261213.md`.
+
+## 14.12.2026 — Minu ala haldus vastu võetud; eraldi pildihoolduse 503
+
+`6f10bd2` paigaldus on lõpetatud. Raport kinnitab 238/238 testi, handoff’i,
+värsket build’i, üht andmebaasikirjutust ja sõltumatut ainult lugemise
+järelkontrolli enne main push’i. GitHubi main, ühendatud PR #16 ning kasutaja
+Ready 56s / Production kuvatõmmis on sama commit’i kohta.
+
+Kasutaja kinnitas: „Vaata kõiki, vaata vähem töötab, kustutamine toimib”.
+Kuulutuse, teenuse, töö ja teate kustutamise nimeline kinnitus ning kirje
+kadumine on töölaua kuvatõmmistel nähtav. Täpne vastuvõtt ja tõendipiirid:
+`my-area-management-accepted-20261214.json`. Lõpetatud paigaldajat ei korrata.
+
+**Üks järgmine tegevus on pildihoolduse algseisulugemise HTTP 503 põhjuse
+selgitamine.** Banner oli nähtav juba enne kustutamist; tõrkeinfo ütleb
+`service_unavailable`, `stage=unknown`, `httpStatus=503`. See jääb eraldi
+kinnitatud sisu kustutamisest. Piiratud ainult lugemise diagnostika peab andma
+paranduseks täpse tõendi; füüsilist Storage’i lõppkoristust sellest veel ei
+järeldata. Telefoni ja profiilivahetuse uut kontrolli pole kasutaja teatanud.
+Valmis on `selqiro-pildihoolduse-kontroll-20261214.zip`; praegune järgmine samm
+on selle ühe lugemispäringu käivitamine Macis ja uue raporti kontroll.
+Täpne käsk ja tõendipiirid on `HOSTED_PORTAL.md`-s. Hosted-diagnostika tulemus
+on ootel; ettevalmistatud pakk ei tõenda 503 põhjuse leidmist ega parandust.
+
+Pärast selle tõrke lahendamist jätkub **päris Uudiste** tooteetapp: aktiivse
+profiili enda ja tema jälgitavate profiilide avaldatud avalik sisu, serveris
+piiratud lehekülgedena, mustandeid ja duplikaate lisamata.
