@@ -1,6 +1,6 @@
 # Selqiro — kokkulepitud tööjärjekord
 
-Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 15.12 pildihoolduse SQL-paranduse vastuvõtu ja Uudiste teostusega.
+Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 15.12 Uudiste paigalduse ja kahe aktiivse profiili töölauavaate vastuvõtuga.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -8,7 +8,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Pildihoolduse koondpäringu SQL-parandus on lõpetatud raporti ja eraldi readback’iga vastu võetud. Alles oleva järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks. Uudiste esimene kandidaat on 15.12 kontrollitud: aktiivse profiili enda ja tema jälgitavate avalikud tavakuulutused, hobusepakkumised ja teated, neli eelvaadet ning eraldi teade avaldaja kohta; fikseeritud periood ja serveris piiratud leheküljed. Uus Maci SQL-paigaldus ning sama commit’i Ready / Production ja päris kasutus on ootel. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Pildihoolduse koondpäringu SQL-parandus on lõpetatud raporti ja eraldi readback’iga vastu võetud. Alles oleva järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks. **Uudised cbf82d4 on 15.12 paigaldatud:** Maci 50 testi/build, üks SQL-paigaldus, sõltumatu readback, main-push ning Ready 57s / Production kattuvad. Kahe aktiivse profiili töölauavaates on oma märgistus, avaldajaplokid, kuulutuse pildid ja teate tekst/pisipildid nähtavad. Telefoni ning perioodi/teksti/galerii/detaili avamise-tagasi liikumise kontroll on veel ootel. Uut paigaldust ei korrata. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -24,6 +24,13 @@ eraldi arendusteks. Ajutine teenusekoht oli varasemas asukoha nelja etapi
 plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
 
 ## Viimased kasutajakinnitused
+
+- 15.12: lõpetatud Uudiste raport ja sama `cbf82d4` Ready / Production.
+  Viis kuvatõmmist kinnitavad töölaual Uudiste kuvamist kahe aktiivse
+  profiiliga. Oma profiili märgistus, kuulutuse pildid, teate tekst/pisipildid
+  ning teine avaldaja on nähtavad. Telefoni ja nuppude tegelik kasutus
+  jäävad lühikeseks järelkontrolliks. Täpne vastuvõtt:
+  `profile-news-accepted-20261215.json`.
 
 - 14.12: „Vaata kõiki, vaata vähem töötab, kustutamine toimib”. Sama `6f10bd2`
   on Ready / Productionis ning nelja sisuliigi kustutamine on töölaua
@@ -285,3 +292,17 @@ commit’ide/testifailide asemel on uus aus taastamistõend; vanu teste ei korra
 Praegune järgmine toode on Uudised: oma + jälgitavad profiilid, kuulutuste
 (tava/hobune) eelvaated ja teade eraldi, sama perioodi laiendus ja tagasitee.
 Teenuse/töö lisamine Uudistesse jääb eraldi sündmuslepinguga laienduseks.
+
+
+## 15.12.2026 — Uudiste paigaldus ja töölauavaade vastu võetud
+
+`cbf82d4` on raporti, GitHubi main’i ja kasutaja kuvatõmmise järgi
+Ready / Production. Paigaldus läbis ühe korraga 50 testi, handoff’i,
+värske build’i ning ühe SQL-paigalduse koos sõltumatu järelpäringuga.
+PR #18 on sama commit’iga ühendatud; lõpetatud paigaldajat ei korrata.
+
+Kahe aktiivse profiili lõppvaated on piltidega kinnitatud. Telefoni,
+perioodi/avaldaja laienduse, teksti/galerii avamise ja detailist tagasitee
+kontroll sulgeb järgmise väikese sammu. Seejärel jätkub punkt 4,
+pakkumiste esiletõstmine. Jälgimise muudatuse ja uue postituse märguande
+käitumist ei tuletata staatilistest piltidest.

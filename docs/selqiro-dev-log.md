@@ -4602,3 +4602,33 @@ muutumatut protsessijälgija moodulit. Puhas main 6f10bd2, täpne kandidaat,
 lugemisega kinnitatud andmebaas eelneb sama commit'i main-push'ile.
 Production/main on kuni kasutaja uue paigalduse lõpuni 6f10bd2.
 Kasutajale antav üks käsk ja järgnevad kasutusteed on HOSTED_PORTAL.md-s.
+
+
+## 15.12.2026 — Uudiste paigaldus ja kahe profiili töölauavaade vastu võetud
+
+Maci raport `fa375264…` seob väljastatud ZIP-i, manifesti ja 4184 lähtefaili
+commit’iga `cbf82d43a378e29ca8c94cd5f431bb838b2d01e6`, puuga
+`9b8dcf42549e39c0cce4057de6f464665b3ed268` ning ainsa parent’iga `6f10bd2`.
+15.12 kell 10:43 Tallinn lõpetatud jooksus läbisid 50 testi, handoff ja
+üks värske Next.js 16.4.6 build. Kõik 333 käsu lõpetamised/vood on
+kinnitatud; 28 lubatud tühja git_config lugemist lõppesid exit 1.
+
+Ühele SQL-eelkontrollile järgnes üks paigaldus ning eraldi ainult lugemise
+järelpäring. Kõigil on eri nonce ja täpne SQL-räsi. Paigaldatud kataloog
+`3010f8e4…` kinnitati enne üht push’i. Raporti lõpus on puhas main cbf82d4.
+Eraldi GitHubi lugemine kinnitab sama main’i, PR #18 closed/merged ja
+Verceli success’i; kasutaja pilt näitab Ready 57s / Production.
+
+Viis pilti kinnitavad Uudiste töölauavaadet Taivo Garaazi ja Milline Vedu
+aktiivse profiiliga: oma märgistus, eraldi avaldajaplokid, kuulutuse pildid
+ja hinnad ning teate lühendatud tekst/pisipildid. Staatilised pildid ei
+tõenda veel avamise/tagasitee, vanema perioodi, värskendamise, jälgimise
+muudatuse ega telefoni kasutust. Taivo autoripildi tähekujutis on kirjas
+visuaalse tähelepanekuna; selle põhjust või andmeviga pole tõendatud.
+
+Vastuvõtt: `docs/continuity/profile-news-accepted-20261215.json`. Toorraportit,
+kuvatõmmiseid, kontoteid ega sisu-ID-sid avalikku hoidlasse ei lisata.
+Vana paigaldajat, teste, build’i ega SQL-i ei korratud. Vastuvõtu tööharu
+muudab ainult dokumente; väljastatud ZIP ja Productioni kood säilivad.
+Järgmine on lühike telefoni ja Uudiste avamise/tagasitee kasutuskontroll,
+seejärel kokkulepitud esiletõstmine.
