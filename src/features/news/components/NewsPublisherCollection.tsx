@@ -2,12 +2,14 @@
 import Link from "next/link";
 import type { NewsPublisherPage } from "../../../entities/news/model/protocol";
 import type { PublicSearchCard } from "../../../entities/listing/model/publicSearchResponse";
+import type { PublicServiceOffer } from "../../../entities/service/model/publicService";
 import type { PublicAnnouncement } from "../../../entities/profile-announcement/model/protocol";
 import PublicAnnouncementCard from "../../profile-announcements/components/PublicAnnouncementCard";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { newsMessages } from "../model/newsMessages";
 import { getNewsContentStyles, newsButton, newsLink } from "./newsStyles";
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
+import NewsServicePreview, {newsServiceHref} from "./NewsServicePreview";
 import type { NewsRemember } from "./NewsPublisherGroup";
 
 export default function NewsPublisherCollection({page, disabled, remember, close}: {
@@ -27,6 +29,8 @@ export default function NewsPublisherCollection({page, disabled, remember, close
     {page.items.length === 0 ? <p className="py-8 text-neutral-600">{t("collectionEmpty")}</p> : page.kind === "listings" ?
       <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4">
         {(page.items as readonly PublicSearchCard[]).map(item => <NewsListingPreview key={`${item.contentType}:${item.id}`} item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />)}
+      </div> : page.kind === "services" ? <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4">
+        {(page.items as readonly PublicServiceOffer[]).map(item => <NewsServicePreview key={item.id} item={item} onOpen={(event, card) => remember(event, newsServiceHref(card))} />)}
       </div> : <div className="space-y-5">
         {(page.items as readonly PublicAnnouncement[]).map(item => <div data-news-anchor={`announcement:${item.id}`} key={item.id}>
           <PublicAnnouncementCard announcement={item} author={page.publisher} onAuthorOpen={remember} />

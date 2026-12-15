@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {fixture,parseNewsResponse,groups,group,collection,check,listing,NewsError,deferred,P,S,OTHER,load}=require('./client-fixtures.cjs');
+const {fixture,parseNewsResponse,groups,group,collection,check,listing,service,serviceId,NewsError,deferred,P,S,OTHER,load}=require('./client-fixtures.cjs');
 const {newsResume}=load('src/features/news/model/newsState.ts');
 
 test('publisher expansion uses exact frozen snapshot, period and publisher; notices remain separate from four previews',async()=>{
@@ -10,6 +10,23 @@ test('publisher expansion uses exact frozen snapshot, period and publisher; noti
   assert.deepEqual(f.calls[1].query,{mode:'publisher',snapshot:S,periodOffset:0,publisherIdentityId:P,kind:'listings',cursor:null});
   await f.session.closeCollection();assert.equal(f.calls[2].query.snapshot,S,'return rechecks current visibility in original snapshot');
   assert.equal(f.session.getSnapshot().collection,null);f.session.retire();
+});
+test('service-only publisher loads and paginates a service collection in the same frozen period',async()=>{
+  const ownGroup=group({previews:[],hasMoreListings:false,announcement:null,services:[1,2,3,4].map(n=>service(n)),hasMoreServices:true});
+  const f=fixture(query=>parseNewsResponse(query.mode==='publisher'?collection({kind:'services',items:Array.from({length:query.cursor?2:24},(_,n)=>service(n+(query.cursor?25:1))),nextCursor:query.cursor?null:'s24'}):groups({groups:[ownGroup]})));
+  await f.session.start();assert.equal(f.session.getSnapshot().page.groups[0].services.length,4);
+  await f.session.openCollection(P,'services');assert.deepEqual(f.calls[1].query,{mode:'publisher',snapshot:S,periodOffset:0,publisherIdentityId:P,kind:'services',cursor:null});
+  await f.session.loadMore();assert.equal(f.session.getSnapshot().collection.items[0].id,serviceId(25));
+  const saved=newsResume(f.session.getSnapshot());assert.equal(saved.collection.kind,'services');assert.equal(saved.collection.cursor,'s24');
+  await f.session.previous();assert.equal(f.session.getSnapshot().collection.items[0].id,serviceId(1));
+  await f.session.closeCollection();assert.equal(f.session.getSnapshot().page.groups[0].services.length,4);f.session.retire();
+});
+test('service collection resume rereads exact metadata and rejects a response for another content type',async()=>{
+  const saved={snapshot:S,periodOffset:0,groupCursor:null,previousGroupCursors:[],collection:{publisherIdentityId:P,kind:'services',cursor:'s24',previousCursors:[null]}};
+  const f=fixture(query=>parseNewsResponse(query.mode==='publisher'?collection({kind:'services',items:[service(25)]}):groups()));
+  await f.session.start(saved);assert.deepEqual(newsResume(f.session.getSnapshot()),saved);assert.equal(f.calls[1].query.kind,'services');f.session.retire();
+  const wrong=fixture();await wrong.session.start();await wrong.session.openCollection(P,'services');
+  assert.equal(wrong.session.getSnapshot().collection,null);assert.equal(wrong.session.getSnapshot().error,true);wrong.session.retire();
 });
 test('new-post check only shows explicit refresh signal and never inserts unseen content',async()=>{
   const f=fixture(query=>parseNewsResponse(query.mode==='refresh-check'?check({hasNew:true}):groups()));

@@ -1,73 +1,52 @@
-# Selqiro — Uudiste värvide paigaldamine
+# Selqiro — teenused Uudistesse
 
-Seis: 15.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
+Seis: 15.12.2026. Kasutaja uus tööjuhis on, et lisatud tooted ja teenused
+peavad olema Uudistes nähtavad. See samm eelneb pakkumiste esiletõstmisele.
 
-## Paigaldatud ja kasutaja kinnitatud alus
+## Viimane vastu võetud paigaldus
 
-**475cc07** on paigaldatud ning **Ready 27s / Production**. Lõpetatud Maci
-raport, eraldi loetud GitHubi main ja ühendatud PR #21 kattuvad. Macis
-läbisid 28 testi, üleandmise kontroll ning üks build; üks push ja selle
-järelkontroll on kinnitatud. Kasutaja kinnitas telefonis vasakule-paremale
-kerimise. Seda paigaldust ega sama telefoni kinnitust ei korrata.
+**c6655fe** on vastu võetud Uudiste värvide versioon. Kasutaja kinnitas
+värvide olemasolu arvutis ja telefonis ning kuvatõmmis näitas sama versiooni
+Ready / Production / main. Paigaldusraporti 28/28 testi, ehitus ja täpse
+versiooni avaldamine on kontrollitud. Minimeeritud vastuvõtt on failis
+`news-colors-accepted-20261215.json`. Telefoni külgkerimise vastuvõtt säilib.
 
-Täpne vastuvõtt: `news-mobile-strip-accepted-20261215.json`.
+## Käesolev töö
 
-## Mis muutub
+Tööharu: `work/uudiste-teenused-20261215`, lähteversioon
+`c6655fe4ccf96cac27112f325fb371d27a79e22d`.
 
-Uudistes eristuvad sisuliigid Selqiro olemasolevate toonidega:
-kuulutuste osa ja laiendatud kogu on heledal kollasel taustal, teated
-roosal. Värviline ülaserv ja selge tüübinimetus aitavad sisu eristada.
-Ühe avaldaja ühine raam jääb neutraalseks ning kuulutuse sisukaardid valgeks.
+Kuulutused ja teated olid juba Uudiste andmevoos. Uus versioon lisab teenused
+aktiivse profiili ja jälgitavate profiilide avaldatud sisu hulka. Ühe avaldaja
+tooted jäävad kollasesse ning teenused tulevad türkiissinisesse ossa.
+Telefonis kasutavad mõlemad sama külgkeritavat, mittekahanevate kaartidega
+rida. Teenuste täielik nimekiri avaneb samas ajavahemikus ja teenuse lehelt
+saab tagasi samasse Uudiste vaatesse.
 
-Telefonis säilib üks küljele keritav kuulutusterida, loetavad kaardid ja
-järgmise kaardi serv. Teadete nelja rea eelvaade ning ühine mobiilipäis
-säilivad. Praegune Uudiste voog sisaldab kuulutusi ja teateid. Teenuste
-ning töö ühised toonid on juba olemas, nende lisamine voogu on eraldi töö.
+Teenuse sündmuse aeg on algne salvestatud avaldamisaeg. Juba avaldatud
+teenused lisatakse oma õigesse ajavahemikku; neid ei esitata paigaldamise
+päeval uute teenustena. Muutmine, pikendamine ja taasaktiveerimine ei loo
+uut avaldamissündmust. Avalikud lugejad kontrollivad teenuse hetkeolekut.
 
-## Üks uus paigalduskäsk
+Tehniline kirjeldus: `../architecture/news-services-20261215.md`.
+Uus andmebaasiosa: `supabase/releases/profile-news-services-v1/`.
+Paigalduspaki koostaja: `scripts/releases/news_services/package.py`.
 
-Laadi **selqiro-uudiste-varvid-20261215.zip** alla ja paki Downloads-kausta.
-Tavapärases Terminalis käivita:
+Kohalikud kontrollid läbisid: 92 rakendustesti, 17 brauseristsenaariumi,
+telefonirea tegelik ehitatud CSS, ehitus ja tüübikontroll, 14 andmebaasi
+käitumiskontrolli, 6 andmebaasiväljalaske kontrolli ning 9 paigaldaja testi.
+Koondtõend: `tests/news/services-integration-proof.json`. Need kasutavad
+sünteetilisi andmeid; tegelik portaal kinnitatakse alltoodud paigalduspiiril.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-uudiste-varvid-20261215/uuenda.py" --publish
-```
+## Avaldamise piir
 
-Pakett seob ühe uue commit’i täpse puu ja ainsa parent’iga `475cc07`.
-Paigaldaja nõuab puhast canonical `~/selqiro` main-haru ja senist kontrollitud
-GitHubi origin’i. Ta paigaldab täpse kandidaadi, käivitab **28 sihitud testi**,
-genereeritud üleandmise kontrolli ning ühe värske build’i. Alles kinnitatud
-sisendite ja väljundite järel saadetakse sama commit main’i. Eelvaate PR-i
-enne selle jooksu lõppu ei ühendata. SQL-i ega sõltuvuste paigaldamist ei ole.
+See töö vajab uut andmebaasiosa ja rakenduse versiooni. GitHubi tööharu või
+eelvaate valmimine ei kinnita veel hosted-paigaldust. Ühe käsuga Maci
+paigaldaja kontrollib täpset lähteversiooni, rakenduse teste ja ehitust,
+paigaldab andmebaasiosa ühe katsega ning kinnitab selle eraldi lugemisega.
+Alles seejärel saadab ta kontrollitud versiooni main'i.
 
-Saada lõpus `SAADA SEE FAIL:` real nimetatud JSON-fail, mille Finder valib.
-Kui raportit ei teki, saada kuvatud `STOP:` rida. Raporti üleandmise tõrge
-võib tekkida juba lõpetatud paigalduse järel; päevik säilib. Lõpetatud jooksu
-kordamine ei korda installi, build’i ega push’i. Ebaselget push’i kontrollitakse
-ainult remote’i lugemisega. Vanu raporteid ja väljastatud pakke ei kirjutata üle.
-
-## Kontrollitud enne väljastamist
-
-28 olemasolevat rakenduse testi, nelja muudetud TS/TSX faili ESLint ning
-värske Next.js 16.4.6 build koos tüübikontrolliga läbisid. Build kasutas
-ainult sünteetilisi avalikke Supabase’i seadeid; hosted-päringuid sellest ei
-järeldata. Tegelik React/CSS brauserikomplekt läbis 13 kasutusjuhtu, sealhulgas
-külgkerimise, klaviatuurifookuse, detailist tagasitee, päise/menüüd, teate
-avamine/sulgemine ja vestlusala. Kasutusandmed olid kohalikud sünteetilised.
-
-Õhukese paketisidumise viis kontrolli läbisid. Vastu võetud pakendaja ja
-15 varasemat käitusfaili on muutmata; vana ZIP ja tõendid säilivad. Värvide
-ning värske tootmis-CSS-iga paigutuse tõend on
-`proofs/news-colors-20261215/verification.json` failis.
-
-## Pärast sama commit’i Ready / Production seisundit
-
-Vaata Uudistes kollast kuulutuste osa ja roosat teadet. Ka „Vaata kõiki”
-vaade kasutab sama tüübi tooni. Telefonis jäävad kuulutused üheks
-küljele keritavaks reaks. Piisab selle uue kujunduse tavapärasest ülevaatusest;
-varasemaid edukaid paigaldusi ei korrata.
-
-Minu ala ja pildihoolduse SQL-koondparanduse varasemad vastuvõtud säilivad.
-`pending=3 / blocked=1 / no_work` järjekorra klassifikatsioon ning päris
-telefoni sõnumivälja/klaviatuuri ülejäänud kontrollid on eraldi piiratud tööd.
-Edasi jätkub kokkulepitud esiletõstmise etapp.
+Kuni selle sammu raport ja sama versiooni Production pole kinnitatud,
+jääb viimane vastu võetud paigaldus c6655fe-ks. Värvide sammu korduspaigaldust
+ei ole vaja. Varasem genereeritud tööüleandmine kirjeldab värvide sammu;
+käesolev dokument annab selle järel tulnud kasutajajuhise ja töö ulatuse.

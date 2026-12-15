@@ -1,0 +1,122 @@
+{
+  "format": "selqiro-news-services-integration-proof-v1",
+  "date": "2026-12-15",
+  "passed": true,
+  "base_commit": "c6655fe4ccf96cac27112f325fb371d27a79e22d",
+  "branch": "work/uudiste-teenused-20261215",
+  "boundary": "Local synthetic-data checks. No hosted database, storage or account operations; Production acceptance requires the guarded Mac installer report and same-commit deployment.",
+  "application_tests": {
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Fixed 10-file package scope in scripts/releases/news_services/settings.py"
+  },
+  "browser": {
+    "passed": 17,
+    "errors": 0,
+    "blocked_requests": 0,
+    "boundary": "Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text, listing and service return controls; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.",
+    "cases": [
+      "Desktop shows ten author groups with four offer previews and a separately reserved announcement.",
+      "The existing public notice text expansion and thumbnail gallery work inside News.",
+      "Publisher collection uses exact snapshot and ordinary 24-item pages.",
+      "Listing detail return rereads the same author page and snapshot without storing content.",
+      "New content produces an explicit refresh action while the current collection remains stable.",
+      "390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.",
+      "Returning from a mobile offer reveals its card in the horizontal row, keeps the saved vertical anchor and rereads the same News snapshot without storing content.",
+      "Services render beside listings in their teal section with managed images and fixed, from, hourly and contact prices; publishers with only one or two services remain visible.",
+      "The service collection paginates 24 then six cards; service detail back restores the exact service collection, cursor and frozen News snapshot.",
+      "At 390px, service cards keep the same non-shrinking width for one, two and four previews, scroll horizontally without moving the page and restore their horizontal/vertical position after detail return.",
+      "Direct service entry keeps the existing services return destination and does not invent a News return context.",
+      "Identity switching aborts an in-flight collection and rejects its late response.",
+      "The 390px shared header is one compact row, hides down and returns up without changing document height; options/focus pin it visible, language changes and Escape work.",
+      "320px width keeps the active identity and both options/identity menus inside the viewport without horizontal page overflow.",
+      "Rendered announcement previews clamp to four lines, preserve full saved text, expand/collapse from the keyboard, omit short/four-line toggles and remeasure on resize, including hard breaks and long words.",
+      "The actual conversation viewport hook follows nested history scrolling and the released header space; its composer remains visible and textarea scrolling does not hide the header. Native phone keyboards require user verification.",
+      "Reduced-motion preference disables the mobile header animation; desktop retains the visible shared navigation after scrolling."
+    ]
+  },
+  "production_css": {
+    "passed": true,
+    "css_sha256": {
+      ".next/static/chunks/0sq8_cy59bcmx.css": "d91b4633ca783c33f4d83c47514c778f41d9121b53fba49cc0378099bbf42af9",
+      ".next/static/chunks/1jpt9vivit0_r.css": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854",
+      ".next/static/chunks/27z0onabpmn-b.css": "bc5c51e15ae07ec526b8c9c4cbd235529c288c3db4babe47493d93c875eee6e0"
+    },
+    "identical_after_final_transport_fix_build": true,
+    "mobile": {
+      "viewport_px": 390,
+      "card_counts": [
+        1,
+        2,
+        4
+      ],
+      "card_width_px": 237.796875,
+      "row_width_px": 298,
+      "scroll_widths_px": [
+        298,
+        496,
+        995
+      ],
+      "flex_shrink": 0,
+      "native_horizontal_input_advanced_row": true,
+      "document_horizontal_overflow": false
+    },
+    "desktop": {
+      "viewport_px": 1280,
+      "columns": 4,
+      "card_width_px": 248,
+      "document_horizontal_overflow": false
+    },
+    "service_theme": {
+      "surface": "#f0fdfa",
+      "accent": "#00bba7",
+      "accent_height_px": 6
+    },
+    "boundary": "Actual current News publisher/service/listing/announcement SSR markup with every emitted CSS chunk from the current production Next build. Observed emitted CSS module names bind the real strip classes. Synthetic public records and intercepted SVG photos; local Chromium geometry, theme, native horizontal wheel only. Hydration and interaction flows were separately exercised with synthetic data in the browser fixture; hosted data was not read."
+  },
+  "build": {
+    "passed": true,
+    "typescript": true,
+    "routes": [
+      "/api/v2/news",
+      "/v2/news",
+      "/v2/service/[id]"
+    ],
+    "supabase_environment": "synthetic, non-routable"
+  },
+  "lint": {
+    "passed": true,
+    "scope": [
+      "src/entities/news/model/protocol.ts",
+      "src/server/profile-news",
+      "src/features/news",
+      "src/features/service-navigation/components/ServiceReturnBackLink.tsx"
+    ]
+  },
+  "continuity_check": "PASS",
+  "native_sql": {
+    "proof": "tests/profile-news-services-v1/native-proof.json",
+    "passed_checks": 14,
+    "postgres": "17.6",
+    "hosted_requests": 0
+  },
+  "native_release": {
+    "proof": "tests/profile-news-services-v1/release-proof.json",
+    "passed_checks": 6,
+    "installed_catalog_sha256": "69c6553088ea418a2b2b0f946f440867082727604c35aba456eee18791865583"
+  },
+  "installer_adapter": {
+    "passed_tests": 9,
+    "scope": "tests/news-services-release/package.test.py",
+    "accepted_runtime_files_unchanged": 18,
+    "sealed_candidate_audit": "Performed after GitHub candidate creation, outside this immutable source proof."
+  },
+  "review": {
+    "unresolved_findings": 0,
+    "resolved": [
+      "Authorized business member actor is separate from canonical identity owner.",
+      "Shared 1 MiB transport bound accepts a valid 612468-byte mixed page; larger bodies remain refused."
+    ]
+  }
+}

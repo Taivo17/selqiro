@@ -9,6 +9,7 @@ import { NewsSession } from "./newsSession";
 import { EMPTY_NEWS_VIEW, newsResume, type NewsResume, type NewsView } from "./newsState";
 import { clearNewsReturn, readNewsSourceReturn, restoreNewsAnchor, saveNewsReturn, type NewsReturnContext } from "./newsReturnContext";
 import type { NewsActor } from "./types";
+import type { NewsCollectionKind } from "../../../entities/news/model/protocol";
 
 type Held = {userId: string; identityId: string; resume: NewsResume; anchor?: Pick<NewsReturnContext, "anchor" | "anchorTop" | "scrollY">};
 export function useNews() {
@@ -99,7 +100,7 @@ export function useNews() {
       anchor: anchor?.dataset.newsAnchor ?? null, anchorTop: anchor?.getBoundingClientRect().top ?? 0});
   }
   return {account, view, remember,
-    async openCollection(identityId: string, kind: "listings" | "announcements", element: HTMLElement) {
+    async openCollection(identityId: string, kind: NewsCollectionKind, element: HTMLElement) {
       groupOrigin.current = {anchor: `publisher:${identityId}`, anchorTop: element.getBoundingClientRect().top, scrollY: window.scrollY};
       await get()?.openCollection(identityId, kind);
     },

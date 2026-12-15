@@ -12,12 +12,17 @@ const listing=(id='1',extra={})=>({content_type:'listing',content_id:String(id),
   terms:{version:1,transaction_kind:'sale',rental_period:null},category:'vehicles',subcategory:null,detail_category:null,
   condition:null,country:'EE',city:'Türi',image_url:null,seller_name:'Public publisher',seller_slug:'public-publisher',seller_avatar_url:null,
   seller_type:'private',created_at:'2026-12-15T10:00:00Z',...extra});
+const serviceId=(n=1)=>String(n).padStart(8,'0')+'-7777-4777-8777-777777777777';
+const service=(n=1,extra={})=>({schema_version:1,content_type:'service',content_id:serviceId(n),identity_id:P,title:'Service '+n,
+  description:'Public service description',category:null,subcategory:null,price_type:'fixed',price_amount:'45',currency:'EUR',
+  country:'EE',city:'Türi',location_label:null,images:[{id:serviceId(n+1000),url:'/api/v2/service-media/'+serviceId(n)+'/0'}],
+  seller_name:'Public publisher',seller_slug:'public-publisher',seller_type:'business',published_at:'2026-12-15T10:00:00Z',updated_at:'2026-12-15T10:00:00Z',...extra});
 const announcement=(extra={})=>({id:A,identityId:P,text:'A separate public announcement.',firstPublishedAt:'2026-12-15T09:00:00Z',updatedAt:'2026-12-15T10:30:00Z',photos:[],...extra});
-const group=(extra={})=>({publisher:publisher(),anchor:'2026-12-15T10:00:00Z',previews:[1,2,3,4].map(id=>listing(id)),announcement:announcement(),hasMoreListings:true,hasMoreAnnouncements:false,...extra});
-const common=(extra={})=>({contract:'profile-news-v1',actorUserId:U,actorIdentityId:I,snapshot:S,windowStart:'2026-12-08T11:00:00Z',windowEnd:'2026-12-15T11:00:00Z',periodOffset:0,expiresAt:'2026-12-15T13:00:00Z',...extra});
+const group=(extra={})=>({publisher:publisher(),anchor:'2026-12-15T10:00:00Z',previews:[1,2,3,4].map(id=>listing(id)),services:[],announcement:announcement(),hasMoreListings:true,hasMoreServices:false,hasMoreAnnouncements:false,...extra});
+const common=(extra={})=>({contract:'profile-news-v2',actorUserId:U,actorIdentityId:I,snapshot:S,windowStart:'2026-12-08T11:00:00Z',windowEnd:'2026-12-15T11:00:00Z',periodOffset:0,expiresAt:'2026-12-15T13:00:00Z',...extra});
 const groups=(extra={})=>({...common(),mode:'groups',groups:[group()],nextCursor:null,hasOlder:true,hasFollowedProfiles:true,...extra});
 const collection=(extra={})=>({...common(),mode:'publisher',publisher:publisher(),kind:'listings',items:[listing('1')],nextCursor:null,...extra});
-const check=(extra={})=>({contract:'profile-news-v1',mode:'refresh-check',actorUserId:U,actorIdentityId:I,snapshot:S,hasNew:false,...extra});
+const check=(extra={})=>({contract:'profile-news-v2',mode:'refresh-check',actorUserId:U,actorIdentityId:I,snapshot:S,hasNew:false,...extra});
 const actor=(extra={})=>({expectedUserId:U,expectedIdentityId:I,accessToken:'synthetic.captured.bearer',generation:1,signal:new AbortController().signal,...extra});
 function fixture(handler) {
   const abort=new AbortController(), who=actor({signal:abort.signal}), calls=[];let current=true;
@@ -26,4 +31,4 @@ function fixture(handler) {
   }}});
   return {session,calls,actor:who,abort,invalidate(){current=false;abort.abort();session.retire();}};
 }
-module.exports={loader,load,jsonResponse,deferred,parseNewsResponse,NewsSession,NewsError,U,I,P,S,A,OTHER,publisher,listing,announcement,group,common,groups,collection,check,actor,fixture};
+module.exports={loader,load,jsonResponse,deferred,parseNewsResponse,NewsSession,NewsError,U,I,P,S,A,OTHER,publisher,listing,service,serviceId,announcement,group,common,groups,collection,check,actor,fixture};

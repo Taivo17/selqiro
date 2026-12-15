@@ -1,12 +1,16 @@
 import type {PublicSearchCard} from "../../listing/model/publicSearchResponse";
 import {parsePublicMarketplaceCard} from "../../listing/model/publicRead/publicMarketplace";
+import {parsePublicService, type PublicServiceOffer} from "../../service/model/publicService";
 import type {PublicAnnouncement} from "../../profile-announcement/model/protocol";
 import {announcementUuid} from "../../profile-announcement/model/protocol";
 import {parsePublicAnnouncement} from "../../profile-announcement/model/readParsers";
 
-export const NEWS_CONTRACT = "profile-news-v1" as const;
-export const NEWS_LIMITS = Object.freeze({groups: 10, previews: 4, items: 24, periodOffset: 5200, cursor: 2048});
-export type NewsCollectionKind = "listings" | "announcements";
+export const NEWS_CONTRACT = "profile-news-v2" as const;
+// Mixed publisher pages include independent listing and service previews.
+// Keep the same bounded UTF-8 envelope on both sides of the HTTP endpoint.
+export const NEWS_LIMITS = Object.freeze({groups: 10, previews: 4, items: 24, periodOffset: 5200, cursor: 2048,
+  responseBytes: 1024 * 1024});
+export type NewsCollectionKind = "listings" | "services" | "announcements";
 export type NewsActor = Readonly<{expectedUserId: string; expectedIdentityId: string}>;
 export type NewsRequest = NewsActor & Readonly<{
   mode: "groups" | "publisher" | "refresh-check";
@@ -15,13 +19,14 @@ export type NewsRequest = NewsActor & Readonly<{
 }>;
 export type NewsPublisher = Readonly<{identityId: string; slug: string; displayName: string; avatarUrl: string | null}>;
 export type NewsGroup = Readonly<{publisher: NewsPublisher; anchor: string; previews: readonly PublicSearchCard[];
-  announcement: PublicAnnouncement | null; hasMoreListings: boolean; hasMoreAnnouncements: boolean}>;
+  services: readonly PublicServiceOffer[]; announcement: PublicAnnouncement | null;
+  hasMoreListings: boolean; hasMoreServices: boolean; hasMoreAnnouncements: boolean}>;
 type NewsCommon = Readonly<{contract: typeof NEWS_CONTRACT; actorUserId: string; actorIdentityId: string;
   snapshot: string; windowStart: string; windowEnd: string; periodOffset: number; expiresAt: string}>;
 export type NewsGroupsPage = NewsCommon & Readonly<{mode: "groups"; groups: readonly NewsGroup[];
   nextCursor: string | null; hasOlder: boolean; hasFollowedProfiles: boolean}>;
 export type NewsPublisherPage = NewsCommon & Readonly<{mode: "publisher"; publisher: NewsPublisher;
-  kind: NewsCollectionKind; items: readonly PublicSearchCard[] | readonly PublicAnnouncement[]; nextCursor: string | null}>;
+  kind: NewsCollectionKind; items: readonly PublicSearchCard[] | readonly PublicServiceOffer[] | readonly PublicAnnouncement[]; nextCursor: string | null}>;
 export type NewsRefreshResult = Readonly<{contract: typeof NEWS_CONTRACT; mode: "refresh-check";
   actorUserId: string; actorIdentityId: string; snapshot: string; hasNew: boolean}>;
 export type NewsResponse = NewsGroupsPage | NewsPublisherPage | NewsRefreshResult;
@@ -62,7 +67,7 @@ export function parseNewsRequest(value: unknown): NewsRequest {
     || (r.periodOffset !== undefined && (!Number.isSafeInteger(r.periodOffset)
       || Number(r.periodOffset) < 0 || Number(r.periodOffset) > NEWS_LIMITS.periodOffset))
     || (r.mode === "publisher" && (!announcementUuid(r.publisherIdentityId)
-      || (r.kind !== "listings" && r.kind !== "announcements")))) return newsFail("input");
+      || (r.kind !== "listings" && r.kind !== "services" && r.kind !== "announcements")))) return newsFail("input");
   return Object.freeze({...r}) as NewsRequest;
 }
 function publisher(value: unknown): NewsPublisher {
@@ -79,16 +84,30 @@ function cards(value: unknown, limit: number): readonly PublicSearchCard[] {
   check(new Set(items.map(i => `${i.contentType}:${i.id}`)).size === items.length);
   return Object.freeze(items);
 }
+function services(value: unknown, limit: number, identityId: string): readonly PublicServiceOffer[] {
+  check(Array.isArray(value) && value.length <= limit);
+  const items = value.map(value => {
+    const item = parsePublicService(value);
+    check(item !== null && item.identityId === identityId && item.images.length <= 1
+      && [...item.description].length <= 280); return item;
+  });
+  check(new Set(items.map(item => item.id)).size === items.length);
+  return Object.freeze(items);
+}
 function group(value: unknown): NewsGroup {
-  const r = record(value, ["publisher", "anchor", "previews", "announcement", "hasMoreListings", "hasMoreAnnouncements"]);
+  const r = record(value, ["publisher", "anchor", "previews", "services", "announcement",
+    "hasMoreListings", "hasMoreServices", "hasMoreAnnouncements"]);
   const author = publisher(r.publisher), previews = cards(r.previews, NEWS_LIMITS.previews);
-  check(timestamp(r.anchor) && typeof r.hasMoreListings === "boolean" && typeof r.hasMoreAnnouncements === "boolean");
+  const serviceItems = services(r.services, NEWS_LIMITS.previews, author.identityId);
+  check(timestamp(r.anchor) && typeof r.hasMoreListings === "boolean" && typeof r.hasMoreServices === "boolean"
+    && typeof r.hasMoreAnnouncements === "boolean");
   const announcement = r.announcement === null ? null : parsePublicAnnouncement(r.announcement, author.identityId);
-  check(previews.length > 0 || announcement !== null);
+  check(previews.length > 0 || serviceItems.length > 0 || announcement !== null);
   check(!r.hasMoreListings || previews.length === NEWS_LIMITS.previews);
+  check(!r.hasMoreServices || serviceItems.length === NEWS_LIMITS.previews);
   check(!r.hasMoreAnnouncements || announcement !== null);
-  return Object.freeze({publisher: author, anchor: r.anchor, previews, announcement,
-    hasMoreListings: r.hasMoreListings, hasMoreAnnouncements: r.hasMoreAnnouncements});
+  return Object.freeze({publisher: author, anchor: r.anchor, previews, services: serviceItems, announcement,
+    hasMoreListings: r.hasMoreListings, hasMoreServices: r.hasMoreServices, hasMoreAnnouncements: r.hasMoreAnnouncements});
 }
 const COMMON = ["contract", "mode", "actorUserId", "actorIdentityId", "snapshot", "windowStart", "windowEnd", "periodOffset", "expiresAt"];
 function common(r: Record<string, unknown>): NewsCommon {
@@ -120,9 +139,10 @@ export function parseNewsResponse(value: unknown): NewsResponse {
   }
   if (mode === "publisher") {
     const r = record(value, [...COMMON, "publisher", "kind", "items", "nextCursor"]), c = common(r), author = publisher(r.publisher);
-    check(r.kind === "listings" || r.kind === "announcements");
+    check(r.kind === "listings" || r.kind === "services" || r.kind === "announcements");
     check(Array.isArray(r.items) && r.items.length <= NEWS_LIMITS.items);
     const items = r.kind === "listings" ? cards(r.items, NEWS_LIMITS.items)
+      : r.kind === "services" ? services(r.items, NEWS_LIMITS.items, author.identityId)
       : Object.freeze(r.items.map(item => parsePublicAnnouncement(item, author.identityId)));
     check(new Set(items.map(i => i.id)).size === items.length || r.kind === "listings");
     const nextCursor = cursor(r.nextCursor); check(nextCursor === null || items.length === NEWS_LIMITS.items);

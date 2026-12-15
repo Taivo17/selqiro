@@ -7,13 +7,13 @@ import { localeForLanguage } from "../../../../lib/i18n/useTranslation";
 import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import PublicAnnouncementCard from "../../profile-announcements/components/PublicAnnouncementCard";
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
+import NewsServicePreview, {newsServiceHref} from "./NewsServicePreview";
+import NewsOfferSection from "./NewsOfferSection";
 import { newsMessages } from "../model/newsMessages";
-import { revealNewsOfferInStrip } from "../model/newsOfferStrip";
-import { getNewsContentStyles, newsButton, newsLink } from "./newsStyles";
+import { newsButton, newsLink } from "./newsStyles";
 import styles from "./newsPublisherGroup.module.css";
 
 export type NewsRemember = (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
-const listingStyles = getNewsContentStyles("listings");
 export default function NewsPublisherGroup({group, ownIdentityId, disabled, remember, open}: {
   group: NewsGroup; ownIdentityId: string; disabled: boolean; remember: NewsRemember;
   open: (identityId: string, kind: NewsCollectionKind, element: HTMLElement) => void;
@@ -35,21 +35,17 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
         <time dateTime={group.anchor} className="mt-1 block text-xs text-neutral-500">{date}</time>
       </div>
     </header>
-    {group.previews.length ? <div data-news-content="listings" className={`${listingStyles.section} p-3 pt-4 sm:p-4`}>
-      <h2 className={`mb-3 inline-flex rounded-full px-3 py-1 text-sm font-bold ${listingStyles.theme.badge}`}>{t("listings")}</h2>
-      <ul data-news-offer-strip aria-label={`${author.displayName} · ${t("listings")}`} tabIndex={0}
-        onFocusCapture={event => {
-          if (event.target.matches(":focus-visible")) revealNewsOfferInStrip(event.target.closest<HTMLElement>("[data-news-anchor]"));
-        }}
-        className={`${styles.offerStrip} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700`}>
-        {group.previews.map(item => <li key={`${item.contentType}:${item.id}`} className={styles.offerItem}>
-          <NewsListingPreview item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />
-        </li>)}
-      </ul>
-      {group.hasMoreListings ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
-        onClick={event => open(author.identityId, "listings", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allListings")}</button> : null}
-    </div> : null}
-    {group.announcement ? <div data-news-content="announcements" className={group.previews.length ? "mt-4" : ""}>
+    {group.previews.length ? <NewsOfferSection kind="listings" author={author} hasMore={group.hasMoreListings} disabled={disabled} open={open}>
+      {group.previews.map(item => <li key={`${item.contentType}:${item.id}`} className={styles.offerItem}>
+        <NewsListingPreview item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />
+      </li>)}
+    </NewsOfferSection> : null}
+    {group.services.length ? <NewsOfferSection kind="services" author={author} hasMore={group.hasMoreServices} disabled={disabled} open={open} className={group.previews.length ? "mt-4" : ""}>
+      {group.services.map(item => <li key={item.id} className={styles.offerItem}>
+        <NewsServicePreview item={item} onOpen={(event, card) => remember(event, newsServiceHref(card))} />
+      </li>)}
+    </NewsOfferSection> : null}
+    {group.announcement ? <div data-news-content="announcements" className={group.previews.length || group.services.length ? "mt-4" : ""}>
       <PublicAnnouncementCard variant="section" announcement={group.announcement} author={author} onAuthorOpen={remember} />
       {group.hasMoreAnnouncements ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
         onClick={event => open(author.identityId, "announcements", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allAnnouncements")}</button> : null}

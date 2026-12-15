@@ -1,5 +1,5 @@
 import { serviceOwnerPageHttp } from "../../../entities/service/api/serviceOwnerPageHttp";
-import { parseNewsResponse } from "../../../entities/news/model/protocol";
+import { NEWS_LIMITS, parseNewsResponse } from "../../../entities/news/model/protocol";
 import type { UploadFetch } from "../../../entities/listing/api/privateUploadHttp";
 import { NewsError, newsUuid, type NewsActor, type NewsClient, type NewsQuery } from "../model/types";
 
@@ -17,7 +17,7 @@ function queryCopy(value: NewsQuery): NewsQuery {
     || value.periodOffset !== undefined && (!Number.isInteger(value.periodOffset) || value.periodOffset < 0 || value.periodOffset > 5200)
     || value.cursor !== undefined && value.cursor !== null && (typeof value.cursor !== "string" || !value.cursor.length || value.cursor.length > 2048)
     || value.mode !== "groups" && !value.snapshot
-    || value.mode === "publisher" && (!newsUuid(value.publisherIdentityId) || !["listings", "announcements"].includes(value.kind ?? "")))
+    || value.mode === "publisher" && (!newsUuid(value.publisherIdentityId) || !["listings", "services", "announcements"].includes(value.kind ?? "")))
     throw new NewsError("input");
   return Object.freeze({...value});
 }
@@ -33,7 +33,7 @@ export function createNewsClient(options: {fetcher?: UploadFetch; timeoutMs?: nu
       const result = await serviceOwnerPageHttp(options.fetcher ?? fetch, "/api/v2/news", {method: "POST",
         headers: {authorization: "Bearer " + actor.accessToken, "content-type": "application/json"},
         body: JSON.stringify({expectedUserId: actor.expectedUserId, expectedIdentityId: actor.expectedIdentityId, ...query})},
-      {signal: controller.signal, timeoutMs: options.timeoutMs ?? 15000, responseBytes: 512 * 1024,
+      {signal: controller.signal, timeoutMs: options.timeoutMs ?? 15000, responseBytes: NEWS_LIMITS.responseBytes,
         readErrorStatuses: [400, 401, 403, 404, 409, 422, 500, 503]});
       if (result.status !== 200) {
         const code = result.json && typeof result.json === "object" && !Array.isArray(result.json)

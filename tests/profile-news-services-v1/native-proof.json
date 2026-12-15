@@ -1,0 +1,191 @@
+{
+  "format": "selqiro-profile-news-services-native-proof-v1",
+  "passed": true,
+  "postgres": "17.6",
+  "hosted_requests": 0,
+  "fixture_only": true,
+  "non_superuser_install": true,
+  "checks": [
+    "managed published/archived backfill preserves saved 2001 publication time and xid on replay; drafts, legacy receiptless rows, missing timestamps, nonfinal edits, removed content and unfinished commands omitted; member-written historical service binds the installation-time canonical owner and later backfill replay cannot adopt a changed owner",
+    "own service-only group without self-follow; other own identities and unfollowed profiles excluded; role/context fences retained; v1 shape and separate snapshot isolation preserved",
+    "four service previews independent of listing slots; exact 24+6 service pagination and typed v2 cursor; cross-kind/v1/malformed cursor and unrequested jobs group refused",
+    "products and services coexist with independent four-card limits and announcement slot; old v1 still emits only its supported content",
+    "only final command completion captures first publication; nonfinal edits disappear live; final edit, pause/resume and renewal preserve event/xid/order and do not signal a new publication",
+    "live service visibility rechecks both block directions, provider hiding, unavailable/deleted account, expiry, deletion marker and source identity ownership",
+    "service UUID acceptance matches canonical service contract without imposing stricter publication or cursor rules",
+    "canonical service price/identity/media preserved; News description bounded to 280 Unicode characters and first image without source mutation; reserved/cleanup-bound managed images suppress service live",
+    "native concurrent final publication inside subtransaction committed after view stays outside captured snapshot; refresh admits it",
+    "authorized non-owner member publications bind the canonical owner; member edits preserve owner publications and ledger; member removal or account inactivity does not retract business-owned services",
+    "canonical owner transfer cannot adopt existing News events even after re-follow; a new member publication after transfer captures the new canonical owner",
+    "service history follows original 168-hour periods and snapshot expiry; active-profile/follow changes invalidate; foreign/expired views and all private storage denied",
+    "25 mixed and service-only authors paginate 10/10/5 with deterministic equal-time ordering, no duplicates and bounded latency",
+    "all successful v2 SQL replies accepted by actual shared TypeScript News and canonical service parsers"
+  ],
+  "performance": {
+    "first_page_ms": 533.042413,
+    "author_seek_plan": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.3,
+          "Total Cost": 1.26,
+          "Plan Rows": 1,
+          "Plan Width": 45,
+          "Actual Startup Time": 0.052,
+          "Actual Total Time": 0.053,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Merge Append",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.3,
+              "Total Cost": 24.34,
+              "Plan Rows": 25,
+              "Plan Width": 45,
+              "Actual Startup Time": 0.051,
+              "Actual Total Time": 0.051,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "events.first_published_at DESC",
+                "events.kind COLLATE \"C\"",
+                "events.content_id COLLATE \"C\""
+              ],
+              "Subplans Removed": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Member",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "profile_news_author_events",
+                  "Relation Name": "events",
+                  "Alias": "events",
+                  "Startup Cost": 0.14,
+                  "Total Cost": 12.32,
+                  "Plan Rows": 7,
+                  "Plan Width": 23,
+                  "Actual Startup Time": 0.034,
+                  "Actual Total Time": 0.034,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Index Cond": "((identity_id = '60000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '60000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 1
+                },
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Member",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "profile_news_author_services",
+                  "Relation Name": "service_events",
+                  "Alias": "service_events",
+                  "Startup Cost": 0.15,
+                  "Total Cost": 11.76,
+                  "Plan Rows": 18,
+                  "Plan Width": 53,
+                  "Actual Startup Time": 0.016,
+                  "Actual Total Time": 0.016,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Index Cond": "((identity_id = '60000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '60000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 1
+                }
+              ]
+            }
+          ]
+        },
+        "Planning Time": 3.18,
+        "Triggers": [],
+        "Execution Time": 0.088
+      }
+    ]
+  },
+  "modules_sha256": {
+    "01-state.sql": "0fbe2d2f1b0154366062f861772b9537cc4776993eb29e956aad0641fc558569",
+    "02-visibility.sql": "b3dd695fc2f40f80f724708b3fd9fcd80f7f53f87d312a028ce4ede40b04dcdd",
+    "03-readers.sql": "b8d37051e75c99e772d4a22e32ea6f92ce15526a9955fd9712ad3254658eb77d",
+    "04-backfill.sql": "025cdf5b28555a45551a066b4216cbd4157502b3b7d2854caaa728d34045c98b"
+  },
+  "source_provenance": [
+    {
+      "file": "supabase/releases/listing-offer-terms-v1/01_terms.sql",
+      "sha256": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d"
+    },
+    {
+      "file": "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql",
+      "sha256": "d19bf23e0746e8e6ba6750f4c235135fbaa9cff3b3f184e05a87433c10eaad78"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql",
+      "sha256": "1fb33e3d2d5403ce599f43e96550c523d160e21b2fa2261f52979d971fc3d58b"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/03-horse.sql",
+      "sha256": "4abc1df00f557bab64c481dfc5ff4911814ef9becfafa835023dd45e7e7e2000"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_publication/07_public.sql",
+      "sha256": "a7561dfc90514af190ce3a246e690a165285fee284b3853efff08849168ac353"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/03_commands.sql",
+      "sha256": "ba40cd1edc847172c2f1ae65ba9b904eec1c0c5b75b05b1a4556f3cd1e16b550"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/01_state.sql",
+      "sha256": "b0a8a744befacab337eb81bb41c985387056c6aa9e1c577f4a2e7b6fb92e22d9"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "sha256": "a41834df2927f690e193b546539390afb72100e292ab617ef8e47aa6a425e95d"
+    },
+    {
+      "file": "supabase/releases/account-service-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "2dcc73d748dbdfe6bccfd55d02ce1038e2bd9b9d66cd5f3ecf364bd6f81b1527"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/01-state.sql",
+      "sha256": "15558b883338fcaea4de8b76ca8c869402a236ed9e16d2d6d2afbb2b7ffa96e5"
+    }
+  ],
+  "retained_subsystem_witnesses": [
+    "listing_price_tuple_valid_v1",
+    "horse_publication_private.has_current_publication",
+    "public_listing_search_document_v1",
+    "service publication writer transaction and Storage (actual finality/card predicates executed)"
+  ]
+}

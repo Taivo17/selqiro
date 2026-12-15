@@ -5,6 +5,7 @@ import { announcementSectionClass, announcementTheme } from "../../../shared/mar
 // News uses the marketplace palette. Publisher identity keeps its own neutral frame.
 const contentStyles = {
   listings: { section: getOfferSectionClass("listing"), theme: getOfferTheme("listing") },
+  services: { section: getOfferSectionClass("service"), theme: getOfferTheme("service") },
   announcements: { section: announcementSectionClass, theme: announcementTheme },
 } as const;
 

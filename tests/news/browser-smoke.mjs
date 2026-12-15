@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {checkMobileLayout} from './mobile-browser-checks.mjs';
+import {checkNewsServices} from './service-browser-checks.mjs';
 const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const out=path.resolve(process.env.SELQIRO_NEWS_BROWSER_OUTPUT||path.join(root,'../checks/news-browser'));
 await mkdir(out,{recursive:true});
@@ -47,12 +48,12 @@ const js=await readFile(path.join(out,'app.js'));
 const server=createServer((request,response)=>{
   if(request.url==='/app.js'){response.setHeader('content-type','application/javascript; charset=utf-8');response.end(js);}
   else if(request.url==='/app.css'){response.setHeader('content-type','text/css; charset=utf-8');response.end(css);}
-  else if(request.url.startsWith('/api/v2/announcements/media/')){response.setHeader('content-type','image/svg+xml');response.end('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#8ac4bc"/></svg>');}
+  else if(request.url.startsWith('/api/v2/announcements/media/')||request.url.startsWith('/api/v2/service-media/')){response.setHeader('content-type','image/svg+xml');response.end('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#8ac4bc"/></svg>');}
   else{response.setHeader('content-type','text/html; charset=utf-8');response.end('<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script src="/app.js"></script></body></html>');}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
 const {chromium}=require('playwright');let browser;
-const proof={format:'selqiro-news-browser-v1',boundary:'Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text and listing return button; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.',cases:[],errors:[],blockedRequests:[]};
+const proof={format:'selqiro-news-browser-v2',boundary:'Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text, listing and service return controls; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.',cases:[],errors:[],blockedRequests:[]};
 try{
   browser=await chromium.launch({headless:true,...(process.env.SELQIRO_NEWS_CHROMIUM?{executablePath:process.env.SELQIRO_NEWS_CHROMIUM}:{}),args:['--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1280,height:1000}});page.setDefaultTimeout(15000);
   page.on('pageerror',error=>proof.errors.push(error.message));await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():(proof.blockedRequests.push(route.request().url()),route.abort()));
@@ -73,7 +74,7 @@ try{
   await page.evaluate(()=>{window.__news.hasNew=true;});await page.getByRole('button',{name:'Kontrolli uusi postitusi'}).click();await page.getByRole('button',{name:'Näita uusi',exact:true}).waitFor();assert.equal(await page.getByText('News listing 25',{exact:true}).count(),1);proof.cases.push('New content produces an explicit refresh action while the current collection remains stable.');
   await page.getByRole('button',{name:'Näita uusi',exact:true}).click();await page.getByText('Own profile',{exact:true}).first().waitFor();
   await page.setViewportSize({width:390,height:844});
-  const strip=first.locator('[data-news-offer-strip]'),offers=strip.locator('[data-news-anchor^="listing:"]');
+  const strip=first.locator('[data-news-content="listings"] [data-news-offer-strip]'),offers=strip.locator('[data-news-anchor^="listing:"]');
   await strip.scrollIntoViewIfNeeded();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
   assert.equal(await offers.evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().top))).size),1);
@@ -92,7 +93,7 @@ try{
   await page.waitForFunction(()=>{const row=document.querySelector('[data-news-offer-strip]'),card=document.activeElement.getBoundingClientRect(),bounds=row.getBoundingClientRect();return card.left>=bounds.left-1&&card.right<=bounds.right+1;});
   proof.cases.push('390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.');
   await page.keyboard.press('Enter');await page.getByRole('button',{name:'Tagasi uudistesse'}).waitFor();
-  const mobileReturn=await page.evaluate(()=>({anchorTop:history.state.__selqiroNewsReturnV1.context.anchorTop,snapshot:history.state.__selqiroNewsReturnV1.context.resume.snapshot}));
+  const mobileReturn=await page.evaluate(()=>({anchorTop:history.state.__selqiroNewsReturnV2.context.anchorTop,snapshot:history.state.__selqiroNewsReturnV2.context.resume.snapshot}));
   await page.getByRole('button',{name:'Tagasi uudistesse'}).click();await page.getByText('News listing 4',{exact:true}).waitFor();
   await page.waitForFunction(expectedTop=>{const card=document.querySelector('[data-news-anchor="listing:4"]'),row=card?.closest('[data-news-offer-strip]');if(!row)return false;const bounds=row.getBoundingClientRect(),offer=card.getBoundingClientRect();return offer.left>=bounds.left-1&&offer.right<=bounds.right+1&&Math.abs(offer.top-expectedTop)<2;},mobileReturn.anchorTop);
   assert.equal(await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='groups').at(-1).snapshot),mobileReturn.snapshot);
@@ -101,6 +102,7 @@ try{
   assert.equal(await strip.evaluate(element=>element.scrollWidth>element.clientWidth),false);
   assert.equal(await offers.evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().top))).size),1);
   await page.screenshot({path:path.join(out,'news-desktop.png'),fullPage:false});
+  await checkNewsServices(page,origin,out,proof);
   await page.evaluate(()=>{window.__news.pending=true;});await first.getByRole('button',{name:'Vaata kõiki selle perioodi kuulutusi'}).click();
   await page.waitForFunction(()=>!!window.__news.release);await page.evaluate(()=>window.__news.changeIdentity());await page.getByText('Switched profile',{exact:true}).first().waitFor();
   await page.evaluate(()=>window.__news.release());assert.equal(await page.getByText('Own profile',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Tagasi profiilide juurde'}).count(),0);proof.cases.push('Identity switching aborts an in-flight collection and rejects its late response.');

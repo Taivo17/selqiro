@@ -1,4 +1,4 @@
-import type { NewsResponse } from "../../../entities/news/model/protocol";
+import type { NewsCollectionKind, NewsResponse } from "../../../entities/news/model/protocol";
 import type { ConversationActorContext } from "../../listing-conversation/model/useConversationActor";
 
 export type NewsActor = ConversationActorContext;
@@ -9,7 +9,7 @@ export type NewsQuery = Readonly<{
   periodOffset?: number;
   cursor?: string | null;
   publisherIdentityId?: string;
-  kind?: "listings" | "announcements";
+  kind?: NewsCollectionKind;
 }>;
 export type NewsClient = Readonly<{read(actor: NewsActor, query: NewsQuery, signal?: AbortSignal): Promise<NewsResponse>}>;
 export type NewsErrorCode = "input" | "unauthorized" | "context_changed" | "view_expired" | "unavailable" | "response" | "aborted";

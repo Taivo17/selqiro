@@ -1,0 +1,69 @@
+{
+  "format": "selqiro-profile-news-services-release-native-proof-v1",
+  "passed": true,
+  "postgres": "17.6",
+  "fixture_only": true,
+  "hosted_requests": 0,
+  "baseline_sha256": "77efd7daede77f1b88c3f38c6603d94e8660cd3676c1a81395f72fcdfa3d1891",
+  "installed_sha256": "69c6553088ea418a2b2b0f946f440867082727604c35aba456eee18791865583",
+  "checks": [
+    "20 accepted dependency function hashes and 103 required column types plus three accepted publication/activity triggers match native fixture; accepted v1 News surface exact; additive v2 surface absent",
+    "injected final-catalog mismatch rolls back the entire additive release; before state remains exact",
+    "actual guarded preflight, one additive transaction, committed ACK and separate read-only verification under non-superuser postgres",
+    "second apply refuses installed catalog before any repeated module write",
+    "unexpected execute/table grants, changed union view, disabled capture or retained publication guard/RLS and API overload each invalidate installed catalog",
+    "all sealed SQL hashes, one nonce, size bounds and read-only transaction endings match contract"
+  ],
+  "receipts": [
+    {
+      "stage": "preflight",
+      "state": "before",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": true,
+      "recognized": true,
+      "news_verified": false,
+      "baseline_sha256": "77efd7daede77f1b88c3f38c6603d94e8660cd3676c1a81395f72fcdfa3d1891",
+      "installed_sha256": null,
+      "authority_verified": false
+    },
+    {
+      "stage": "apply",
+      "state": "after",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": false,
+      "recognized": true,
+      "news_verified": true,
+      "baseline_sha256": "77efd7daede77f1b88c3f38c6603d94e8660cd3676c1a81395f72fcdfa3d1891",
+      "installed_sha256": "69c6553088ea418a2b2b0f946f440867082727604c35aba456eee18791865583",
+      "authority_verified": true
+    },
+    {
+      "stage": "verify",
+      "state": "after",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": true,
+      "recognized": true,
+      "news_verified": true,
+      "baseline_sha256": "77efd7daede77f1b88c3f38c6603d94e8660cd3676c1a81395f72fcdfa3d1891",
+      "installed_sha256": "69c6553088ea418a2b2b0f946f440867082727604c35aba456eee18791865583",
+      "authority_verified": true
+    }
+  ],
+  "sql_sha256": {
+    "preflight.sql": "62317c9c39ed0687ef7160795edfb25e65c6b811529a1eeb3ddd4b8e80575f94",
+    "apply.sql": "3529ac99317b5a242a99bff43d6f2d18b3b6814bd7927e6f97227929cdc36f3c",
+    "verify.sql": "6d45d6687527280037f900322f6b1856c3313053c88ed96692bac4436fca14b8"
+  },
+  "source_sha256": {
+    "01-state.sql": "0fbe2d2f1b0154366062f861772b9537cc4776993eb29e956aad0641fc558569",
+    "02-visibility.sql": "b3dd695fc2f40f80f724708b3fd9fcd80f7f53f87d312a028ce4ede40b04dcdd",
+    "03-readers.sql": "b8d37051e75c99e772d4a22e32ea6f92ce15526a9955fd9712ad3254658eb77d",
+    "04-backfill.sql": "025cdf5b28555a45551a066b4216cbd4157502b3b7d2854caaa728d34045c98b",
+    "dependency-contract.json": "6b97aab485265e1bbfbe39e6d3ef7f7b3c6796e92e456575155b30a3e6cd3368",
+    "dependency-query.sql": "ac60bcb31a1635aff5a752fc85e20093b671e9c1b3060929f3570a573669ee04",
+    "new-catalog-query.sql": "ea9739c28365705ede473d65afa8b049653a14d182193fc81b44d7dd7d948a98",
+    "catalog-query.sql": "d1280b30df3b27b8f652a665170fe98ee4791f4e62056f2b20e462b140e7ad3b",
+    "execution-prerequisite.sql": "c702510b823a3b8a79c1eb42db50bbf25f68da388db202b988b424e9743d84da",
+    "changes.sql": "b01e9c2c1ef3a63cde9198cd865ef5291f5b5e95e923e0be4215354a4da14d05"
+  }
+}

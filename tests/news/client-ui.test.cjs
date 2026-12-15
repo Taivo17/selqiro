@@ -2,13 +2,13 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {transform}=require('lightningcss');
 const {React,renderToStaticMarkup}=require('../publication-followup-v1/client-render-runtime.cjs');
-const {loader,actor,parseNewsResponse,groups,collection,group,publisher,announcement,listing,I}=require('./client-fixtures.cjs');
+const {loader,actor,parseNewsResponse,groups,collection,group,publisher,announcement,service,serviceId,I}=require('./client-fixtures.cjs');
 const t=catalog=>({language:'et',t:(key,params={})=>Object.entries(params).reduce((text,[name,value])=>text.replaceAll('{'+name+'}',String(value)),catalog.et[key]??catalog.en[key])});
 function setup(state){
   return loader({
     'src/shared/i18n/V2LanguageProvider.tsx':{useV2Translation:t,useV2Language:()=>({language:'et'})},
     'src/shared/profile-media/ProfileAvatar.tsx':{__esModule:true,default:()=>React.createElement('span',{'data-test-avatar':true})},
-    'src/shared/media/usePublicImage.ts':{usePublicImage:()=>({key:'image',src:null,failed:false,loading:false})},
+    'src/shared/media/usePublicImage.ts':{usePublicImage:src=>({key:'image',src,failed:false,loading:false})},
     'src/shared/discovery/DiscoveryNavigationLink.tsx':{__esModule:true,default:({children,...props})=>React.createElement('a',props,children)},
     'src/shared/i18n/V2LanguageSelect.tsx':{__esModule:true,default:()=>null},
     'src/features/v2-shell/components/V2AccountActions.tsx':{__esModule:true,default:()=>null},
@@ -28,6 +28,32 @@ test('own published group uses public content with a quiet own-profile label',()
   const g=parseNewsResponse(groups({groups:[group({publisher:publisher({identityId:I}),announcement:announcement({identityId:I})})]})).groups[0];
   const html=renderToStaticMarkup(React.createElement(Component,{group:g,ownIdentityId:I,disabled:false,remember(){},open(){}}));
   assert.match(html,/Sinu profiil/);assert.doesNotMatch(html,/mustand|Muuda|Kustuta/);
+});
+test('a publisher with services alone appears with correct public prices, photos and service detail links',()=>{
+  const load=setup(),Component=load('src/features/news/components/NewsPublisherGroup.tsx').default;
+  const services=[service(1),service(2,{price_type:'from',price_amount:'70'}),service(3,{price_type:'hourly',price_amount:'20'}),service(4,{price_type:'contact',price_amount:null,images:[]})];
+  const g=parseNewsResponse(groups({groups:[group({previews:[],hasMoreListings:false,announcement:null,services,hasMoreServices:true})]})).groups[0];
+  const html=renderToStaticMarkup(React.createElement(Component,{group:g,ownIdentityId:I,disabled:false,remember(){},open(){}})).replaceAll('\u00a0',' ');
+  assert.equal((html.match(/data-news-anchor="service:/g)||[]).length,4);
+  assert.match(html,/data-news-content="services"[^>]*bg-teal-50/);assert.match(html,/Vaata kõiki selle perioodi teenuseid/);
+  assert.match(html,/45 €/);assert.match(html,/Alates 70 €/);assert.match(html,/20 € \/ h/);assert.match(html,/Hind kokkuleppel/);
+  assert.match(html,new RegExp('href="/v2/service/'+serviceId(1)+'"'));assert.match(html,new RegExp('src="/api/v2/service-media/'+serviceId(1)+'/0\\?variant=card"'));
+  assert.match(html,/Pildita/);assert.doesNotMatch(html,/data-news-content="listings"|data-news-content="announcements"|Muuda|Kustuta/);
+});
+test('mixed publisher keeps four listings, four services and its announcement as separate content types',()=>{
+  const load=setup(),Component=load('src/features/news/components/NewsPublisherGroup.tsx').default;
+  const g=parseNewsResponse(groups({groups:[group({services:[1,2,3,4].map(n=>service(n)),hasMoreServices:true})]})).groups[0];
+  const html=renderToStaticMarkup(React.createElement(Component,{group:g,ownIdentityId:I,disabled:false,remember(){},open(){}}));
+  assert.equal((html.match(/data-news-anchor="listing:/g)||[]).length,4);assert.equal((html.match(/data-news-anchor="service:/g)||[]).length,4);
+  assert.equal((html.match(/data-news-offer-strip/g)||[]).length,2);assert.match(html,/A separate public announcement/);
+  assert.match(html,/bg-amber-50/);assert.match(html,/bg-teal-50/);assert.match(html,/bg-rose-50/);
+});
+test('publisher service collection shows its service cards and type label instead of treating them as announcements',()=>{
+  const load=setup(),Component=load('src/features/news/components/NewsPublisherCollection.tsx').default;
+  const page=parseNewsResponse(collection({kind:'services',items:[service(5),service(6,{price_type:'contact',price_amount:null})]}));
+  const html=renderToStaticMarkup(React.createElement(Component,{page,disabled:false,remember(){},close(){}}));
+  assert.match(html,/data-news-collection="services"/);assert.match(html,/>Teenused</);assert.match(html,/Tagasi profiilide juurde/);
+  assert.equal((html.match(/data-news-anchor="service:/g)||[]).length,2);assert.doesNotMatch(html,/announcement-/);
 });
 test('anonymous page offers sign-in return to News without rendering an actor feed',()=>{
   const load=setup({account:{actor:null,anonymous:true,loading:false,error:null}}),Component=load('src/features/news/components/NewsPage.tsx').default;

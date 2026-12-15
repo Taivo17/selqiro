@@ -1,11 +1,12 @@
 import "server-only";
+import {NEWS_LIMITS} from "../../entities/news/model/protocol";
 import {ListingContactError} from "../../entities/conversation/model/listingContact";
 import {boundedMediaFetch, checkedMediaOrigin, type MessageMediaConfig,
   type MessageMediaFetch} from "../messaging-media/transport";
 import {NewsReadError, newsReadFail} from "./errors";
 
-const RPCS = new Set(["start_my_profile_news_v1", "get_my_profile_news_v1",
-  "get_my_profile_news_author_v1", "check_my_profile_news_v1"]);
+const RPCS = new Set(["start_my_profile_news_v2", "get_my_profile_news_v2",
+  "get_my_profile_news_author_v2", "check_my_profile_news_v2"]);
 const ERRORS = Object.freeze({news_context_changed: {code: "context_changed", states: ["42501", "40001"]},
   news_auth_changed: {code: "context_changed", states: ["42501"]},
   news_forbidden: {code: "context_changed", states: ["42501"]},
@@ -54,7 +55,7 @@ export function createNewsTransport(config: Pick<MessageMediaConfig, "projectOri
       if (!RPCS.has(name)) return newsReadFail("unavailable");
       const result = await boundedMediaFetch(fetcher, origin + "/rest/v1/rpc/" + name,
         {method: "POST", headers: {...headers(token), "content-type": "application/json"}, body: JSON.stringify(args)},
-        524288, signal, 10000);
+        NEWS_LIMITS.responseBytes, signal, 10000);
       active(signal);
       if (result.status !== 200) {
         if (result.status === 401) return newsReadFail("unauthorized");
