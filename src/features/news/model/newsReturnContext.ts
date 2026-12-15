@@ -93,5 +93,12 @@ export function clearNewsReturn() {
 export function restoreNewsAnchor(context: Pick<NewsReturnContext, "anchor" | "anchorTop" | "scrollY">) {
   if (!browser()) return;
   const anchor = [...document.querySelectorAll<HTMLElement>("[data-news-anchor]")].find(element => element.dataset.newsAnchor === context.anchor);
+  const strip = anchor?.closest<HTMLElement>("[data-news-offer-strip]");
+  if (anchor && strip && strip.scrollWidth > strip.clientWidth) {
+    const card = anchor.getBoundingClientRect(), viewport = strip.getBoundingClientRect();
+    const left = card.left < viewport.left ? card.left - viewport.left : card.right > viewport.right ? card.right - viewport.right : 0;
+    // Reveal the selected offer without scrollIntoView moving the page or changing focus.
+    if (left) strip.scrollBy({left, behavior: "auto"});
+  }
   window.scrollTo({top: anchor ? Math.max(0, window.scrollY + anchor.getBoundingClientRect().top - context.anchorTop) : context.scrollY, behavior: "auto"});
 }

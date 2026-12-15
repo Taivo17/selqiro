@@ -13,6 +13,7 @@ import { useAuth } from "../../../../lib/useAuth";
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
 import { publicV2Href, v2ReturnHref } from "../model/navigationContext";
 import V2IdentityBadge from "./V2IdentityBadge";
+import V2MobileOptions from "./V2MobileOptions";
 
 function subscribeToHashChange(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -21,30 +22,11 @@ function subscribeToHashChange(onChange: () => void) {
 
 function accountLoading() {
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <div className="h-10 w-32 max-w-[42vw] rounded-full bg-neutral-100 sm:w-44" />
-      <div className="h-10 w-10 shrink-0 rounded-full bg-neutral-100 md:w-24" />
+    <div className="flex min-w-0 items-center justify-end gap-2">
+      <div className="h-11 w-28 min-w-0 rounded-full bg-neutral-100 md:w-44" />
+      <div className="hidden h-10 w-24 shrink-0 rounded-full bg-neutral-100 md:block" />
+      <V2MobileOptions />
     </div>
-  );
-}
-
-function LogoutIcon() {
-  return (
-    <svg
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v9A2.5 2.5 0 0 0 6.5 19H10" />
-      <path d="m14 8 4 4-4 4" />
-      <path d="M18 12H9" />
-    </svg>
   );
 }
 
@@ -93,30 +75,34 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
 
   if (error) {
     return (
+      <div className="flex min-w-0 items-center justify-end gap-2">
       <button type="button" onClick={retry}
         title={t("we_could_not_verify_your_sign_in_please_try_again")}
-        className="rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 sm:px-4 sm:text-sm">
+        className="min-h-11 min-w-0 rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 sm:px-4 sm:text-sm">
         {t("check_account")} </button>
+        <V2MobileOptions />
+      </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="flex items-center">
+      <div className="flex min-w-0 items-center justify-end gap-2">
         <Link
           href={authHref}
-          className="rounded-full bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:px-4 sm:text-sm"
+          className="flex min-h-11 items-center rounded-full bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:px-4 sm:text-sm"
         >
           {t("sign_in")} <span className="hidden sm:inline">
             {" "}
             {t("create_account")} </span>
         </Link>
+        <V2MobileOptions />
       </div>
     );
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="flex min-w-0 items-center justify-end gap-2">
       <Link
         href="/v2/messages"
         className="hidden rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-neutral-300 md:inline-flex"
@@ -134,13 +120,7 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
         userEmail={user.email}
       />
 
-      {/*
-       * Bottom sheet lisab järgmises etapis
-       * väljalogimise identiteedimenüü lõppu.
-       *
-       * Seni jääb mobiilis alles kompaktne
-       * ikoonnupp, et funktsioon ei kaoks.
-       */}
+      <V2MobileOptions onLogout={() => { void handleLogout(); }} loggingOut={loggingOut} />
       <button
         type="button"
         onClick={handleLogout}
@@ -151,13 +131,9 @@ function AccountActions({ authReturnHref }: { authReturnHref?: string }) {
             : t("sign_out")
         }
         title={t("sign_out")}
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-500 shadow-sm transition hover:border-neutral-300 hover:text-black disabled:cursor-wait disabled:opacity-60 md:h-auto md:w-auto md:border-transparent md:bg-emerald-600 md:px-4 md:py-2 md:text-sm md:font-bold md:text-white md:hover:bg-emerald-700 md:hover:text-white"
+        className="hidden shrink-0 items-center justify-center rounded-full border border-transparent bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-60 md:inline-flex"
       >
-        <span className="md:hidden">
-          <LogoutIcon />
-        </span>
-
-        <span className="hidden md:inline">
+        <span>
           {loggingOut
             ? t("signing_out_2")
             : t("sign_out")}

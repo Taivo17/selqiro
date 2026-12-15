@@ -21,6 +21,7 @@ function hookHarness(overrides={},surface={}){
  const document={querySelectorAll:()=>[],getElementById:()=>null,...surface.document};
  function load(name){const file=path.resolve(root,name),relative=path.relative(root,file).split(path.sep).join('/');
   if(Object.hasOwn(overrides,relative))return overrides[relative];if(cache.has(file))return cache.get(file).exports;
+  if(relative.endsWith('.css'))return {__esModule:true,default:new Proxy({},{get:(_target,key)=>String(key)})};
   const module={exports:{}};cache.set(file,module);
   const compiled=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}});
   const local=request=>{if(request==='react')return React;if(request==='react/jsx-runtime')return{jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key}),Fragment:Symbol.for('fragment')};if(Object.hasOwn(overrides,request))return overrides[request];if(!request.startsWith('.')&&!request.startsWith('@/'))return require(request);

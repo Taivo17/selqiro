@@ -3,6 +3,8 @@ import type { MessageCatalog } from "../useTranslation";
 /** Interface copy only. User-authored content never goes through this catalog. */
 export const shellUiMessages= {
   "en": {
+    "header_options": "Header options",
+    "close_options": "Close options",
     "home": "Home",
     "listings": "Listings",
     "services": "Services",
@@ -45,6 +47,8 @@ export const shellUiMessages= {
     "identity": "Identity"
   },
   "et": {
+    "header_options": "Päise valikud",
+    "close_options": "Sulge valikud",
     "home": "Avaleht",
     "listings": "Kuulutused",
     "services": "Teenused",

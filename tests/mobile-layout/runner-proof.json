@@ -1,0 +1,72 @@
+{
+  "format": "selqiro-mobile-layout-runner-offline-proof-v1",
+  "date": "2026-12-15",
+  "execution_platform": "linux",
+  "tests": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "elapsed_seconds": 0.58,
+  "source_sha256": {
+    "scripts/releases/mobile_layout/README.md": "81b0b26e3f8bc09a646433fd568c0a1c42a4b9de10d4d876e84301a7a3d54958",
+    "scripts/releases/mobile_layout/README.txt": "196bf26f520b4ec73bc33415dd2940a54466ca3186eb0a08e61978c34c683136",
+    "scripts/releases/mobile_layout/bootstrap.py": "13d09a46a2dc5e43a085b0751e8be20439124f86d1dec603fbee0837b54650ad",
+    "scripts/releases/mobile_layout/journal.py": "c696d3f2c7140170e9489f36cb153e420f5b0dde90421374688cc89f4d206203",
+    "scripts/releases/mobile_layout/package.py": "a686e9fdf8db5159363854acb06d5681cb5c4e1ad2cd923b34aa031259ccffa0",
+    "scripts/releases/mobile_layout/settings.py": "8160e0c385e29c647740a6390279a24a66dc29b184d0450b920512b8134d73a5",
+    "scripts/releases/mobile_layout/verification.py": "f448697b545f8080250904509f5220a71383886ae702cb190b9d80fc451f6822",
+    "scripts/releases/mobile_layout/workflow.py": "3929ecafe8ab0ecf695ccb4cb5b36f674e675fcd14000d034db5e74d9b9f0894",
+    "tests/mobile-layout/runner.test.py": "fa24ad9beb45ed97fca361b6ff439972ae95bac68ac875fcc94449c4aacc6685",
+    "tests/mobile-layout/runner_helpers.py": "cbdd625551de70f804624a4ab2e645e0748dab9c7a8cd88dd07c3457c28b45e6"
+  },
+  "accepted_runtime_base_commit": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+  "accepted_runtime_source_sha256": {
+    "scripts/releases/my_area_management/support.py": "7687ee4e9e1434ce74067cc40c2667a2795926bc9f7f0dc824af91192f7c8791",
+    "scripts/releases/my_area_management/supervision.py": "66bb62c7cc65b84b09ba9ac4f536d6bf4271e3ec6ba315abb57ca8cffc07419e",
+    "scripts/releases/my_area_management/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "scripts/releases/my_area_management/git_guard.py": "dd788d65cf9f72e5d7e06980b9b4430d8bdb27a7b76b860ac850af07091cf7c4",
+    "scripts/releases/my_area_management/build_outputs.py": "3aab81f714bbdf91d7e0c8a492de9782624f9d48f9641919999221e5ba9dd8a3",
+    "scripts/releases/my_area_management/verification.py": "13a2fc3fc0310f9408c36cc43d62b49a8148c0d14d36e27abc604dea3f7d5feb",
+    "scripts/releases/profile_announcements/process_snapshot.py": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "scripts/releases/profile_announcements/process_cleanup.py": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "scripts/releases/profile_announcements/error_summary.py": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+    "scripts/releases/profile_announcements/transport.py": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "scripts/releases/profile_announcements/runtime_check.py": "7433c89838cf638122a12f6bd6ee655b01f89698eed28b22d5c4caf8d60a88a8"
+  },
+  "fixed_application_test_files": [
+    "tests/mobile-layout/header-scroll.test.cjs",
+    "tests/news/client-return.test.cjs",
+    "tests/news/client-ui.test.cjs",
+    "tests/profile-announcements-v1/ui-text-disclosure.test.cjs"
+  ],
+  "required_build_routes": [
+    "/v2/news/page",
+    "/v2/page",
+    "/v2/products/page",
+    "/v2/services/page",
+    "/v2/jobs/page",
+    "/v2/messages/page",
+    "/v2/messages/[conversationId]/page",
+    "/v2/my-area/page",
+    "/v2/profile/[slug]/page"
+  ],
+  "evidence": {
+    "synthetic_committed_tree_package": true,
+    "actual_private_report_files": true,
+    "actual_append_only_journal_files": true,
+    "synthetic_application_commands": true,
+    "synthetic_runtime_observation": true,
+    "mocked_exact_git_push_and_remote_readback": true,
+    "actual_git_mutations": false,
+    "hosted_operations": false,
+    "user_mac_execution": false,
+    "production_build": false,
+    "deliverable_release_archive_built": false
+  },
+  "limits": [
+    "Darwin runtime observations and the user Mac installation are not exercised by these offline fixtures.",
+    "The final exact single-parent candidate and observed focused application test count must be supplied to the packager.",
+    "Fixture package archives validate sealing and byte-for-byte runtime reuse; the final deliverable is packaged separately from its committed tree."
+  ]
+}

@@ -65,7 +65,9 @@ export function useConversationViewport() {
     if (notices) observer.observe(notices);
     const conversationHeader = element.querySelector("header");
     if (conversationHeader) observer.observe(conversationHeader);
-    const header = document.querySelector("header");
+    // Observe the shell slot: on mobile it gives its space back to the history
+    // while hidden. The independently scrolling composer is never a trigger.
+    const header = document.querySelector("[data-v2-header]");
     if (header && header !== conversationHeader) observer.observe(header);
     return () => {
       cancelAnimationFrame(frame); observer.disconnect();

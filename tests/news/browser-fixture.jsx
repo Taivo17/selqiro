@@ -1,8 +1,9 @@
 import React, {StrictMode, useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import NewsPage from '../../src/features/news/components/NewsPage';
-import V2MobileNavigation from '../../src/features/v2-shell/components/V2MobileNavigation';
+import V2Shell from '../../components/v2/layout/V2Shell';
 import ListingReturnBackButton from '../../src/features/listing-navigation/components/ListingReturnBackButton';
+import {ConversationViewportSample,DisclosureSamples} from './mobile-browser-samples';
 const U='11111111-1111-4111-8111-111111111111', I='22222222-2222-4222-8222-222222222222', OTHER='66666666-6666-4666-8666-666666666666';
 const uuid=n=>String(n).padStart(8,'0')+'-3333-4333-8333-333333333333';
 let controller=new AbortController(),actor={expectedUserId:U,expectedIdentityId:I,accessToken:'synthetic.news.bearer',generation:1,signal:controller.signal};
@@ -13,6 +14,12 @@ export const fixture={requests:[],hasNew:false,pending:false,release:null,actor:
   changeIdentity(){controller.abort();controller=new AbortController();actor={...actor,expectedIdentityId:OTHER,generation:actor.generation+1,signal:controller.signal};for(const fn of listeners)fn();},
 };
 export function useActor(){const value=useSyncExternalStore(subscribe,()=>actor,()=>null);return {actor:value,loading:false,anonymous:!value,error:null,isCurrent,refresh:fixture.refresh};}
+export function useIdentitySwitcher(){
+  const {actor:current}=useActor();
+  const identities=[{id:I,displayName:'Fixture profile with a long name',type:'private',avatarUrl:null},{id:OTHER,displayName:'Other fixture profile',type:'business',avatarUrl:null}];
+  return {identities,activeIdentity:identities.find(item=>item.id===current.expectedIdentityId),loading:false,switchingIdentityId:null,error:null,errorKind:null,
+    retryIdentityCheck:()=>{},switchIdentity:async()=>{fixture.changeIdentity();return {changed:true};}};
+}
 const publisher=(i=0)=>({identityId:i?uuid(30+i):actor.expectedIdentityId,slug:'profile-'+i,displayName:i?'Profile '+i:actor.expectedIdentityId===I?'Own profile':'Switched profile',avatarUrl:null});
 const card=(n,p)=>({content_type:'listing',content_id:String(n),offer_type:null,title:'News listing '+n,description_preview:null,
   price:{version:1,kind:'fixed',amount:'25',currency:'EUR',legacy_text:null,legacy_amount:null},terms:{version:1,transaction_kind:'sale',rental_period:null},
@@ -40,6 +47,6 @@ window.fetch=async(url,init)=>{
 };
 window.__news=fixture;
 const id=window.location.pathname.match(/^\/v2\/listing\/(\d+)$/)?.[1];
-createRoot(document.getElementById('root')).render(<StrictMode><div className="min-h-screen bg-[#f7f8f6] px-4 py-6 pb-32 text-neutral-950">
-  {id?<main><h1>Public listing detail {id}</h1><ListingReturnBackButton listingId={id} className="rounded-full border bg-white p-4"/></main>:<><NewsPage/><V2MobileNavigation pathname="/v2/news"/></>}
-</div></StrictMode>);
+createRoot(document.getElementById('root')).render(<StrictMode><V2Shell>
+  {window.location.pathname==='/v2/messages/7'?<ConversationViewportSample/>:window.location.pathname==='/v2/layout-checks'?<DisclosureSamples/>:id?<div><h1>Public listing detail {id}</h1><ListingReturnBackButton listingId={id} className="rounded-full border bg-white p-4"/></div>:<NewsPage/>}
+</V2Shell></StrictMode>);

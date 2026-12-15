@@ -1,23 +1,37 @@
-const PREVIEW_CHARACTERS = 350;
-const PREVIEW_LINES = 5;
+export const ANNOUNCEMENT_PREVIEW_LINES = 4;
 
-/** A deterministic prefix keeps server/client renders equal and preserves line
- * breaks. This is presentation only: the complete saved text remains unchanged. */
-export function announcementTextPreview(text: string): string {
-  const characters = Array.from(text);
-  let end = Math.min(characters.length, PREVIEW_CHARACTERS);
-  let lines = 1;
-  for (let index = 0; index < end; index++) {
-    if (characters[index] === "\n" && ++lines > PREVIEW_LINES) {end = index; break;}
-  }
-  if (!characters.slice(end).join("").trim()) return text;
+/** Measure the complete paragraph, including when its visible box is clamped.
+ * A character count cannot predict how many lines fit on a narrow phone. */
+export function observeAnnouncementTextOverflow(element: HTMLParagraphElement, onChange: (overflowing: boolean) => void): () => void {
+  const document = element.ownerDocument;
+  const view = document.defaultView;
+  if (!view) return () => {};
 
-  // Prefer a complete word near the limit; scripts without spaces remain valid.
-  if (end === PREVIEW_CHARACTERS && !/\s/u.test(characters[end] ?? "")) {
-    const earliest = Math.floor(end * 0.75);
-    for (let index = end - 1; index >= earliest; index--) {
-      if (/\s/u.test(characters[index])) {end = index; break;}
-    }
-  }
-  return characters.slice(0, end).join("").trimEnd() + "…";
+  let active = true;
+  let frame: number | null = null;
+  const measure = () => {
+    frame = null;
+    if (!active || element.clientWidth === 0) return;
+    const lineHeight = Number.parseFloat(view.getComputedStyle(element).lineHeight);
+    if (!Number.isFinite(lineHeight) || lineHeight <= 0) return;
+    // scrollHeight is rounded to whole CSS pixels; tolerate that rounding.
+    onChange(element.scrollHeight > lineHeight * ANNOUNCEMENT_PREVIEW_LINES + 1);
+  };
+  const schedule = () => {
+    if (active && frame === null) frame = view.requestAnimationFrame(measure);
+  };
+  const observer = typeof view.ResizeObserver === "undefined" ? null : new view.ResizeObserver(schedule);
+  observer?.observe(element);
+  view.addEventListener("resize", schedule);
+  document.fonts?.addEventListener("loadingdone", schedule);
+  void document.fonts?.ready.then(schedule);
+  schedule();
+
+  return () => {
+    active = false;
+    if (frame !== null) view.cancelAnimationFrame(frame);
+    observer?.disconnect();
+    view.removeEventListener("resize", schedule);
+    document.fonts?.removeEventListener("loadingdone", schedule);
+  };
 }

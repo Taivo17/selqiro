@@ -1,0 +1,248 @@
+{
+  "format": "selqiro-profile-news-acceptance-v1",
+  "accepted_on": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "status": "production_installed_desktop_display_accepted_interactions_pending",
+  "source_report": {
+    "file_name": "selqiro-uudised-20261215-raport-20261215-084323Z-50f45b9228ea.json",
+    "bytes": 620717,
+    "sha256": "fa37526415966d84b85d3f59e86abba76aaa947030cdad6fac41640e7a6d14a1"
+  },
+  "release": {
+    "base_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "candidate_commit": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+    "candidate_tree": "9b8dcf42549e39c0cce4057de6f464665b3ed268",
+    "package_name": "selqiro-uudised-20261215.zip",
+    "package_sha256": "7830987242d077fe7eb9cb855a28f23324ab33f0041b7beed9d5b6672b238714",
+    "manifest_sha256": "b7aa24ff2bc3db78ca4a74c49ca89c44b8186bb540f42dd217447ac5f7666106",
+    "package_files": 26,
+    "issued_package_modified": false,
+    "manifest_independently_recomputed": true,
+    "git_source_files_independently_rehashed": 4184,
+    "source_sha256": "f05062bde8efda151b14745a9edcfa4af287dc1ba99536c908b67afeb9099abe"
+  },
+  "mac_at_report_completion": {
+    "started_at_utc": "2026-12-15T08:41:15.833+00:00",
+    "finished_at_utc": "2026-12-15T08:43:23.766+00:00",
+    "display_time": "2026-12-15 10:41:15–10:43:23 Europe/Tallinn",
+    "duration_seconds": 127.933,
+    "stage": "complete",
+    "last_stop": null,
+    "local_branch": "main",
+    "local_head": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+    "local_tree": "9b8dcf42549e39c0cce4057de6f464665b3ed268",
+    "worktree_clean": true,
+    "index_clean": true,
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "current_mac_state_reread": false
+  },
+  "verification": {
+    "application_tests": {
+      "tests": 50,
+      "suites": 0,
+      "pass": 50,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "matches_current_state",
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "inputs_sha256": "674e02c2b9e63f9fde6a14a8efd7be787718cebbc29decfe4c5706a2b64e288e",
+    "check_command_indices": {
+      "tests": 82,
+      "handoff": 109,
+      "build": 136
+    },
+    "build_output_sha256": "6bf50badaea2a10122a285641c4d886e8cdc5f68a94e92db5864e60d426e93a0",
+    "build_output_files": 3781,
+    "build_output_entries": 4144,
+    "dependencies_unchanged": true
+  },
+  "database": {
+    "state": "verified",
+    "write_count": 1,
+    "requests": [
+      {
+        "stage": "preflight",
+        "read_only": true,
+        "status": "response_confirmed",
+        "template_sha256": "c68150d7ede2903c4ef8e14ab6744798c435e41b6de24d3e1577d16a0e9b1d78",
+        "executed_sql_sha256": "d09a45dda70aef8f92b89db65dd0111d4f4e663f745ffeeef2242f98482159cf",
+        "executed_sql_bytes": 12308,
+        "started_at_utc": "2026-12-15T08:42:03.674+00:00",
+        "finished_at_utc": "2026-12-15T08:42:16.709+00:00",
+        "state": "before",
+        "recognized": true,
+        "authority_verified": false,
+        "news_verified": false
+      },
+      {
+        "stage": "apply",
+        "read_only": false,
+        "status": "response_confirmed",
+        "template_sha256": "9b1fe9bcc77d48e879a311f3d37d4a915f50d6b27ab3bb0a69762f391ff14779",
+        "executed_sql_sha256": "0d5136e36a1ae167a63dccc923f89637048298b00e42e5a4897c4958b0c83bd2",
+        "executed_sql_bytes": 75751,
+        "started_at_utc": "2026-12-15T08:42:27.004+00:00",
+        "finished_at_utc": "2026-12-15T08:42:40.985+00:00",
+        "state": "after",
+        "recognized": true,
+        "authority_verified": true,
+        "news_verified": true
+      },
+      {
+        "stage": "verify",
+        "read_only": true,
+        "status": "response_confirmed",
+        "template_sha256": "51f91a182d96816d99fcff45dcc1ad01e15f11db01075bd256987ec9eb81e43b",
+        "executed_sql_sha256": "79d5a1662f17af6a2ec4ed829cd27d7cf030f058fbdfb6ea0b892d7f29cea063",
+        "executed_sql_bytes": 12305,
+        "started_at_utc": "2026-12-15T08:42:46.290+00:00",
+        "finished_at_utc": "2026-12-15T08:42:57.878+00:00",
+        "state": "after",
+        "recognized": true,
+        "authority_verified": true,
+        "news_verified": true
+      }
+    ],
+    "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+    "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac",
+    "distinct_nonce_bindings": true,
+    "same_existing_project": true,
+    "separate_read_only_confirmation": true,
+    "verified_at_utc": "2026-12-15T08:42:57.886+00:00",
+    "verified_before_main_push": true
+  },
+  "git": {
+    "branch": "main",
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "final_head": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+    "final_tree": "9b8dcf42549e39c0cce4057de6f464665b3ed268",
+    "single_parent": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "push_count": 1,
+    "push_command_index": 314,
+    "push_status": "verified",
+    "before_push_remote_base_command_index": 300,
+    "after_push_remote_candidate_command_index": 319,
+    "final_clean_status_command_index": 326,
+    "all_status_checks_clean": 23,
+    "after_push_remote_stdout_sha256": "7343f0d2d3dc9d7e39314d2bb996d1e04fbc178ee40362a8b3df5034dff0a950"
+  },
+  "process_completion": {
+    "commands": 333,
+    "all_status_ok": true,
+    "all_cleanup_confirmed": true,
+    "all_children_reaped": true,
+    "complete_stdout_and_stderr": true,
+    "signals_sent": 0,
+    "runtime_observations": 4,
+    "runtime_signals_sent": 0,
+    "expected_nonzero_git_config_empty_lookups": 28,
+    "other_nonzero_command_exits": 0,
+    "final_live_group_members_observed": 0,
+    "final_zombie_group_members_observed": 0,
+    "scope": "Final process-group observations after each command, not an assertion that no child existed during normal completion grace."
+  },
+  "offline_audit": {
+    "passed": true,
+    "inconsistencies_found": [],
+    "method": "Supplied report bytes, sealed ZIP/manifest, candidate Git file hashes, SQL nonce/template bindings, parsed results, observed process completion and known Git output digests were checked without rerunning the installer, tests, build or database queries.",
+    "raw_command_output_available": false
+  },
+  "cloud": {
+    "github_main": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+    "github_main_read_date": "2026-12-15",
+    "pull_request": 18,
+    "pull_request_url": "https://github.com/Taivo17/selqiro/pull/18",
+    "pull_request_state": "closed",
+    "pull_request_merged": true,
+    "github_vercel_check": "success",
+    "github_vercel_status_target_url": "https://vercel.com/taivos-projects/selqiro/6qdFgBL8yT5gVvLoVdCw3yMoC5Q4",
+    "source": "Independent GitHub reads in this session; the Production label is separately evidenced by the supplied Vercel screenshot."
+  },
+  "screenshots": [
+    {
+      "file_name": "Screenshot 2026-12-15 at 10.44.51.webp",
+      "bytes": 132316,
+      "sha256": "b23daf52b7cb987c2244ef2d1447bd36583a8924c419b042f74154d98a82afe4",
+      "observed": [
+        "Vercel shows candidate cbf82d4 on main, Ready, Production, 57 s."
+      ]
+    },
+    {
+      "file_name": "Screenshot 2026-12-15 at 10.47.59.webp",
+      "bytes": 66648,
+      "sha256": "b416907d67edfd344cff79f7207b29df8686697a698bd9b15e46a9c0fa2b7038",
+      "observed": [
+        "Active personal identity News view is visible for the 8–15 December period.",
+        "Own publisher group has the own-profile badge and three offer previews with loaded images."
+      ]
+    },
+    {
+      "file_name": "Screenshot 2026-12-15 at 10.48.17.webp",
+      "bytes": 63056,
+      "sha256": "49ead0972593f7db5ee18e29b222a1bd618b3a255512067169e098ab9a3fd869",
+      "observed": [
+        "Own announcement shows abbreviated text, the expand-text action and two loaded thumbnails.",
+        "A second publisher appears as a separate group with two offer previews; the announcement-period collection action is visible."
+      ]
+    },
+    {
+      "file_name": "Screenshot 2026-12-15 at 10.50.02.webp",
+      "bytes": 48844,
+      "sha256": "36cd7d563ed8c1e6d4fa2aeba5662b4e9fc20f88a55546912bcc138a07b2df80",
+      "observed": [
+        "Active business identity News view is visible for the same date period.",
+        "The second publisher is visible and the active business own group begins below it."
+      ]
+    },
+    {
+      "file_name": "Screenshot 2026-12-15 at 10.50.15.webp",
+      "bytes": 71236,
+      "sha256": "ff2f76b03d92d44311bec938624696479dc0acd5467b2be8cdf78d26145e12ea",
+      "observed": [
+        "The active business own group has the own-profile badge, avatar and three offer previews.",
+        "Free, ask-price and fixed-price-with-rental-period presentations are visible."
+      ]
+    }
+  ],
+  "desktop_acceptance": {
+    "basis": "Supplied screenshots, not a narrated interaction transcript or browser automation.",
+    "active_identity_contexts_observed": 2,
+    "own_profile_label_tracks_visible_active_identity": true,
+    "second_publisher_visible_in_both_contexts": true,
+    "loaded_offer_images": true,
+    "announcement_abbreviated_text_and_loaded_thumbnails": true,
+    "following_state_or_transition_verified": false,
+    "private_content_titles_or_record_ids_published": false
+  },
+  "visual_observation": {
+    "observation": "The personal identity uses an initial fallback in News although the account selector displays a photo; the business publisher avatar is visible.",
+    "interpretation": "Cause and public avatar source are unverified. This is recorded as a visual observation, not an established data or permission failure."
+  },
+  "remaining_usage_checks": [
+    "Phone layout and basic touch interactions.",
+    "Open an offer and return to the same News period, page and scroll position.",
+    "Open a publisher period collection, page it when available, and return.",
+    "Open the previous seven-day period and return to the current period.",
+    "Expand/collapse announcement text and open the thumbnail gallery within News.",
+    "Observe explicit new-post notification and refresh; verify following change/context retirement when exercised."
+  ],
+  "evidence_boundaries": [
+    "Installer fields remain vercel=READY_NOT_CHECKED and browser=NOT_CHECKED. Later GitHub and screenshot evidence is recorded separately without changing the original report.",
+    "Two distinct active-identity final displays are observed. Screenshots do not prove transition behavior, complete follow membership, unseen group absence or phone use.",
+    "Source/build fingerprints describe the completed Mac run; current Mac state is not independently reread here.",
+    "The report stores parsed results and output digests, not full raw command streams. SQL/catalog bindings and known Git outputs were independently recomputed.",
+    "The three SQL commands each have 252 stderr bytes with the same digest and exit 0. The raw stderr text is unavailable; valid bounded results and successful completion are recorded.",
+    "No hosted SQL, Storage or content writes were performed by this acceptance audit. The original installer reports no Storage operation or dependency installation.",
+    "Prior local native PostgreSQL, runner and application tests were not repeated. The original browser automation limitation remains historical.",
+    "Remaining photo-maintenance queue classification is a separate prelaunch task; News installation does not claim queue removal or physical file deletion."
+  ],
+  "preserved_preparation_evidence": "docs/continuity/proofs/profile-news-20261215/verification.json",
+  "next_action": "Complete the short remaining News interaction check on desktop/phone. Then continue the agreed highlighting stage. Do not rerun the completed installer.",
+  "raw_evidence_published": false
+}

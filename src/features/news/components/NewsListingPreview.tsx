@@ -22,7 +22,7 @@ export default function NewsListingPreview({item, onOpen}: {
   const {language, t} = useV2Translation(newsMessages);
   const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading,
     onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(publicMediaVariant(item.imageUrl, "card"), true);
-  return <article data-news-anchor={`${item.contentType ?? "listing"}:${item.id}`} className="relative min-w-0 overflow-hidden rounded-2xl border border-amber-200 bg-white">
+  return <article data-news-anchor={`${item.contentType ?? "listing"}:${item.id}`} className="relative h-full min-w-0 overflow-hidden rounded-2xl border border-amber-200 bg-white">
     <Link href={newsListingHref(item)} prefetch={false} onClick={event => onOpen(event, item)}
       className="flex h-full flex-col p-2.5 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-amber-700">
       <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">

@@ -30,7 +30,29 @@ test('stored return payload whitelists metadata and excludes content, bearer, ar
     {resume:{...input.resume,previousGroupCursors:Array(21).fill(null)}},{anchor:'[data-secret]'}])assert.equal(api.normalizeNewsReturn({...context,...patch}),null);
 }));
 test('restore aligns a surviving anchor and falls back to saved scroll when content has disappeared',()=>fixture(({api,browser})=>{
-  globalThis.document.querySelectorAll=()=>[{dataset:{newsAnchor:'listing:8'},getBoundingClientRect:()=>({top:200})}];
+  globalThis.document.querySelectorAll=()=>[{dataset:{newsAnchor:'listing:8'},closest:()=>null,getBoundingClientRect:()=>({top:200})}];
   api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});assert.equal(browser.scrollY,380);
   api.restoreNewsAnchor({anchor:'listing:missing',anchorTop:140,scrollY:1000});assert.equal(browser.scrollY,1000);
+}));
+test('return reveals a mobile strip offer on either side while restoring the saved vertical anchor',()=>fixture(({api,browser})=>{
+  const moves=[],strip={clientWidth:300,scrollWidth:900,scrollLeft:0,getBoundingClientRect:()=>({left:40,right:340}),
+    scrollBy({left}){moves.push(left);this.scrollLeft+=left;}};
+  const card={dataset:{newsAnchor:'listing:8'},closest:()=>strip,
+    getBoundingClientRect:()=>({top:200,left:540-strip.scrollLeft,right:740-strip.scrollLeft})};
+  globalThis.document.querySelectorAll=()=>[card];
+  api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});
+  assert.equal(strip.scrollLeft,400);assert.equal(browser.scrollY,380);
+  assert.deepEqual(moves,[400]);
+  strip.scrollLeft=600;browser.scrollY=320;
+  api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});
+  assert.equal(strip.scrollLeft,500);assert.equal(browser.scrollY,380);
+  assert.deepEqual(moves,[400,-100]);
+}));
+test('return leaves a visible offer and a desktop grid horizontal position alone',()=>fixture(({api})=>{
+  const strip={clientWidth:300,scrollWidth:900,getBoundingClientRect:()=>({left:40,right:340}),scrollBy(){assert.fail('horizontal movement is unnecessary');}};
+  const card={dataset:{newsAnchor:'listing:8'},closest:()=>strip,getBoundingClientRect:()=>({top:200,left:50,right:250})};
+  globalThis.document.querySelectorAll=()=>[card];
+  api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});
+  strip.scrollWidth=300;card.getBoundingClientRect=()=>({top:200,left:400,right:600});
+  api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});
 }));

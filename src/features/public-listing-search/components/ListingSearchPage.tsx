@@ -42,7 +42,7 @@ export default function ListingSearchPage() {
   return <div className="min-w-0 space-y-5">
     <V2DiscoveryTypeSwitcher active="products" search={url.serialized} />
     <header><h1 className="text-3xl font-black sm:text-4xl">{t("listings")}</h1><p className="mt-2 text-sm text-neutral-600">{t("search_by_keywords_and_refine_the_results_with_filters")}</p></header>
-    <div className="sticky z-30 -mx-1 rounded-2xl border border-amber-200 bg-white p-2 shadow-sm" style={{top: headerHeight + 8}}>
+    <div className="sticky z-30 -mx-1 rounded-2xl border border-amber-200 bg-white p-2 shadow-sm transition-[top] duration-200 motion-reduce:transition-none" style={{top: `calc(var(--v2-header-visible-height, ${headerHeight}px) + 8px)`}}>
       <form role="search" className="flex min-w-0 items-center gap-2" onSubmit={event => event.preventDefault()}>
         <label className="min-w-0 flex-1"><span className="sr-only">{t("search_listings")}</span>
           <input type="search" value={input.query} maxLength={160} placeholder={t("search_listings_2")} aria-describedby="public-search-help"
@@ -62,7 +62,7 @@ export default function ListingSearchPage() {
         aria-label={getCatalogTranslation(uiLanguage, listingOfferMessages, "remove_transaction_kind")} onClick={() => change({transactionKind: ""})}>{listingTransactionKindLabel(input.transactionKind, uiLanguage)} ×</button> : null}
       {condition ? <button type="button" className="min-h-10 rounded-full border border-neutral-300 bg-white px-3 py-2" aria-label={t("remove_condition") + condition} onClick={() => change({condition: ""})}>{condition} ×</button> : null}
     </div>
-    <div ref={resultsRef} style={{scrollMarginTop: headerHeight + 88}}>
+    <div ref={resultsRef} style={{scrollMarginTop: `calc(var(--v2-header-visible-height, ${headerHeight}px) + 88px)`}}>
       <LocationResults kind="listing" countryCode={url.location.value.countryCode} nearest={!!url.location.value.centerId}
         page={result.page} loading={result.loading} loadingMore={result.loadingMore} error={!!audience.error || result.error} invalidFilters={filters.error}
         id={card => `${card.contentType}:${card.id}`} render={(card, distance) => <SearchResultCard item={card} distance={distance} onRemember={result.remember} />}

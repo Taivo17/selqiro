@@ -34,9 +34,12 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
     </header>
     {group.previews.length ? <div>
       <h2 className="mb-3 text-sm font-bold text-amber-900">{t("listings")}</h2>
-      <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4">
-        {group.previews.map(item => <NewsListingPreview key={`${item.contentType}:${item.id}`} item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />)}
-      </div>
+      <ul data-news-offer-strip aria-label={`${author.displayName} · ${t("listings")}`} tabIndex={0}
+        className="grid min-w-0 max-w-full auto-cols-[minmax(0,min(82%,18rem))] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-px-1 px-1 pb-2 pt-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:overflow-visible lg:grid-cols-4">
+        {group.previews.map(item => <li key={`${item.contentType}:${item.id}`} className="min-w-0 snap-start">
+          <NewsListingPreview item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />
+        </li>)}
+      </ul>
       {group.hasMoreListings ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
         onClick={event => open(author.identityId, "listings", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allListings")}</button> : null}
     </div> : null}

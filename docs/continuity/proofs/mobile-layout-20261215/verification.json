@@ -1,0 +1,176 @@
+{
+  "format": "selqiro-mobile-layout-verification-v1",
+  "recorded_date": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "release_base_commit": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+  "work_branch": "work/telefoni-vaade-20261215",
+  "scope": [
+    "shared compact mobile header with direction reveal and language/logout options",
+    "native single-row mobile publisher listing previews with anchored detail return",
+    "shared four-rendered-line announcement disclosure",
+    "UI-only exact-parent Mac release adapter"
+  ],
+  "source_sha256_at_recording": {
+    "components/v2/layout/V2Header.tsx": "a65c45a0d9a2079b323688177727a9bddb6a98bd8515ed2831647143be685cea",
+    "lib/i18n/catalogs/shellUi.ts": "fdbfa2b78ee3a059fca2198b146202f30918156bf1d135443a76a18b5afeb8f4",
+    "scripts/releases/mobile_layout/README.md": "81b0b26e3f8bc09a646433fd568c0a1c42a4b9de10d4d876e84301a7a3d54958",
+    "scripts/releases/mobile_layout/README.txt": "196bf26f520b4ec73bc33415dd2940a54466ca3186eb0a08e61978c34c683136",
+    "scripts/releases/mobile_layout/bootstrap.py": "13d09a46a2dc5e43a085b0751e8be20439124f86d1dec603fbee0837b54650ad",
+    "scripts/releases/mobile_layout/journal.py": "c696d3f2c7140170e9489f36cb153e420f5b0dde90421374688cc89f4d206203",
+    "scripts/releases/mobile_layout/package.py": "a686e9fdf8db5159363854acb06d5681cb5c4e1ad2cd923b34aa031259ccffa0",
+    "scripts/releases/mobile_layout/settings.py": "8160e0c385e29c647740a6390279a24a66dc29b184d0450b920512b8134d73a5",
+    "scripts/releases/mobile_layout/verification.py": "f448697b545f8080250904509f5220a71383886ae702cb190b9d80fc451f6822",
+    "scripts/releases/mobile_layout/workflow.py": "3929ecafe8ab0ecf695ccb4cb5b36f674e675fcd14000d034db5e74d9b9f0894",
+    "src/features/listing-conversation/model/useConversationViewport.ts": "e6a835e32311837926198fdc0d9dd10c4e965a2ea997dd02f31ec11b61dd2fb1",
+    "src/features/news/components/NewsListingPreview.tsx": "cc439cf0228052da4e2cb372437be6dc3181a0bae7a6536735117bd05b3e47b8",
+    "src/features/news/components/NewsPublisherGroup.tsx": "9ee166ea89625fea8242aca410eceba6a16943eea4f91ceddcc319bb85f17d14",
+    "src/features/news/model/newsReturnContext.ts": "608c6f1c9dd93424a9e9dc352d42f67ee5cc1f5829ad10d3d98538cac3e06ffd",
+    "src/features/profile-announcements/components/AnnouncementText.tsx": "c1f65ebf71d94de384eba458707b81de90f141e107ebb67101ff3c4839f8910a",
+    "src/features/profile-announcements/model/announcementTextPreview.ts": "595498bd0f7c04d5e708bc8267b78762f33df784b43e833531a6d621569da649",
+    "src/features/profile-announcements/model/useAnnouncementText.ts": "45b3b8b5d0e259c372411f587a07b8bb9c7c0316ecad6a1d263adb0d6f57e831",
+    "src/features/public-listing-search/components/ListingSearchPage.tsx": "ad7804837a8d2bb0e2545ba6c52e7c3f9f88f2d0604a258a64001b5629a33f35",
+    "src/features/v2-shell/components/V2AccountActions.tsx": "a8943fa1d9abe0ec55f98a01b384810f91961c73be58898b3cde1c873ced4b85",
+    "src/features/v2-shell/components/V2IdentityBadge.tsx": "6f872c38154cbe0a1e4723537181b15f2856faf544448f82668084b20cd46786",
+    "src/features/v2-shell/components/V2MobileOptions.tsx": "5069c3c37ba53d1159c3ce7c6cd3494ad1950a8fb74670c07097736a813dd5e2",
+    "src/features/v2-shell/components/header.module.css": "b1143864aa0c6cd9f6155fab0494bea278b691c07ce8e6eead35ba4d15d54032",
+    "src/features/v2-shell/model/mobileHeaderScroll.ts": "e1f339653ed9c7e60a7ad8de3a1fdef2b8c9b303536c9cc29559adbb7a58e761",
+    "src/features/v2-shell/model/useMobileHeader.ts": "899d8dee45d71465e7cf6321b21e60e3c542e5ea3fc7c9ca7c9547512c629f26",
+    "src/shared/i18n/V2LanguageSelect.tsx": "cef51d50c73b7077fdbd35fc173abcb5b3be2468b4b9f60b1b2ed81a93318cf6",
+    "tests/discovery-location-v1/frontend-hook-harness.cjs": "655598ad939b23dc9c502795f058943d4dc0be9e90226d94128dc57ad5ab71df",
+    "tests/mobile-layout/header-scroll.test.cjs": "160b41aceeccd39e599ac083dcc8f15c0339c77b8f58e6615ce44b6a95b6be54",
+    "tests/mobile-layout/runner.test.py": "fa24ad9beb45ed97fca361b6ff439972ae95bac68ac875fcc94449c4aacc6685",
+    "tests/mobile-layout/runner_helpers.py": "cbdd625551de70f804624a4ab2e645e0748dab9c7a8cd88dd07c3457c28b45e6",
+    "tests/news/browser-fixture.jsx": "e9991526eba607d05bf17070f70264c2563661b50d32ab653cf4fd2d5da9bdcc",
+    "tests/news/browser-smoke.mjs": "9d6a7c5fe549e9e32167b29850edd3799c8aecfdbcff542223d71ea119a614a6",
+    "tests/news/client-return.test.cjs": "3be51194dad3f1d7f31ebb5c528c53e1d95011409908253b5f5f5c4d06d3cb80",
+    "tests/news/mobile-browser-checks.mjs": "5afb9b9cde9985c12b529674003bb646246e0acb8ce8c4dd61fdf01bb0892154",
+    "tests/news/mobile-browser-samples.jsx": "de3e3c2e139240b2dce1cfd64d3afecdd156d22928810d2269cad1bb2ef4e808",
+    "tests/profile-announcements-v1/ui-text-disclosure.test.cjs": "5887cbc70fbf1c2dd78d50afc3cd776b3d9af4888912048c85b26cfe234547eb"
+  },
+  "application_tests": {
+    "command": "node --test --test-reporter=tap tests/mobile-layout/header-scroll.test.cjs tests/news/client-return.test.cjs tests/news/client-ui.test.cjs tests/profile-announcements-v1/ui-text-disclosure.test.cjs",
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "log_sha256": "de19f723b42f3b840545a601da40a79e249bfe6d448c9a710da7ac05320a4fdb"
+  },
+  "eslint": {
+    "changed_ts_tsx_files": 16,
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "production_build": {
+    "command": "node node_modules/next/dist/bin/next build",
+    "next_version": "16.4.6",
+    "exit_code": 0,
+    "typescript_passed": true,
+    "static_pages_generated": 35,
+    "app_paths_manifest_entries": 76,
+    "required_routes": {
+      "/v2/news/page": true,
+      "/v2/page": true,
+      "/v2/products/page": true,
+      "/v2/services/page": true,
+      "/v2/jobs/page": true,
+      "/v2/messages/page": true,
+      "/v2/messages/[conversationId]/page": true,
+      "/v2/my-area/page": true,
+      "/v2/profile/[slug]/page": true
+    },
+    "log_sha256": "0d93ae5cfdf9c97e780c4dc97e500f24101e67a104821595c3d32102730caa60",
+    "environment": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://example.invalid",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "synthetic-build-key"
+    },
+    "uses_real_credentials": false,
+    "hosted_functional_test": false,
+    "application_source_sha256_at_recording": {
+      "components/v2/layout/V2Header.tsx": "a65c45a0d9a2079b323688177727a9bddb6a98bd8515ed2831647143be685cea",
+      "lib/i18n/catalogs/shellUi.ts": "fdbfa2b78ee3a059fca2198b146202f30918156bf1d135443a76a18b5afeb8f4",
+      "src/features/listing-conversation/model/useConversationViewport.ts": "e6a835e32311837926198fdc0d9dd10c4e965a2ea997dd02f31ec11b61dd2fb1",
+      "src/features/news/components/NewsListingPreview.tsx": "cc439cf0228052da4e2cb372437be6dc3181a0bae7a6536735117bd05b3e47b8",
+      "src/features/news/components/NewsPublisherGroup.tsx": "9ee166ea89625fea8242aca410eceba6a16943eea4f91ceddcc319bb85f17d14",
+      "src/features/news/model/newsReturnContext.ts": "608c6f1c9dd93424a9e9dc352d42f67ee5cc1f5829ad10d3d98538cac3e06ffd",
+      "src/features/profile-announcements/components/AnnouncementText.tsx": "c1f65ebf71d94de384eba458707b81de90f141e107ebb67101ff3c4839f8910a",
+      "src/features/profile-announcements/model/announcementTextPreview.ts": "595498bd0f7c04d5e708bc8267b78762f33df784b43e833531a6d621569da649",
+      "src/features/profile-announcements/model/useAnnouncementText.ts": "45b3b8b5d0e259c372411f587a07b8bb9c7c0316ecad6a1d263adb0d6f57e831",
+      "src/features/public-listing-search/components/ListingSearchPage.tsx": "ad7804837a8d2bb0e2545ba6c52e7c3f9f88f2d0604a258a64001b5629a33f35",
+      "src/features/v2-shell/components/V2AccountActions.tsx": "a8943fa1d9abe0ec55f98a01b384810f91961c73be58898b3cde1c873ced4b85",
+      "src/features/v2-shell/components/V2IdentityBadge.tsx": "6f872c38154cbe0a1e4723537181b15f2856faf544448f82668084b20cd46786",
+      "src/features/v2-shell/components/V2MobileOptions.tsx": "5069c3c37ba53d1159c3ce7c6cd3494ad1950a8fb74670c07097736a813dd5e2",
+      "src/features/v2-shell/components/header.module.css": "b1143864aa0c6cd9f6155fab0494bea278b691c07ce8e6eead35ba4d15d54032",
+      "src/features/v2-shell/model/mobileHeaderScroll.ts": "e1f339653ed9c7e60a7ad8de3a1fdef2b8c9b303536c9cc29559adbb7a58e761",
+      "src/features/v2-shell/model/useMobileHeader.ts": "899d8dee45d71465e7cf6321b21e60e3c542e5ea3fc7c9ca7c9547512c629f26",
+      "src/shared/i18n/V2LanguageSelect.tsx": "cef51d50c73b7077fdbd35fc173abcb5b3be2468b4b9f60b1b2ed81a93318cf6"
+    },
+    "initial_attempt": {
+      "exit_code": 1,
+      "stage": "prerender",
+      "reason": "Required Supabase URL missing; compilation and type check had succeeded. Repeated with explicit synthetic build configuration.",
+      "log_sha256": "5094e0907d734c3738d128754e7ad8ac8dabd42a8bb77665ab85f6905f2faa5e"
+    }
+  },
+  "related_regression_checks": {
+    "existing_discovery_frontend_hook_tests": 10,
+    "passed": true,
+    "evidence": "Delegated check and review of CSS-module harness adaptation; no production search contract change."
+  },
+  "release_adapter": {
+    "tests": 20,
+    "passed": true,
+    "proof_path": "tests/mobile-layout/runner-proof.json",
+    "proof_sha256": "d8907187091d1a4d777d84308c755a62c4c6354da56e82b785320daddfaa4e94",
+    "independent_review_passed": true,
+    "mature_runtime_sources_unchanged": 11,
+    "single_parent_required": true,
+    "database_operations": false,
+    "user_mac_execution": false
+  },
+  "browser": {
+    "status": "NOT_RUN_RUNTIME_UNAVAILABLE",
+    "fixture_compilation": "PASS",
+    "executed_behavior_cases": 0,
+    "reason": "The chromium launcher exists but its actual browser executable is missing; launch exited 127.",
+    "fixture_boundary": "Real V2 React shell/header/account/identity/language, News, text disclosure and conversation viewport with synthetic identity/auth/data/navigation.",
+    "failure_record_sha256": "887604b5cff29381fd6d09facc9aa41014dd0493f176d325ce4451aa2999991e",
+    "final_harness_syntax_checks": "PASS",
+    "final_helper_checks_executed": false,
+    "native_device_checks": false
+  },
+  "user_screenshot_evidence": [
+    {
+      "sha256": "33c57c0db2ca1956e18b6a581531207267e0032a37e904e3e95f25d2a25527fe",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    },
+    {
+      "sha256": "4721895f0c856e26bde33d055f8c59d931cc70cb9bc8eecdfe47bceadcaeb35d",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    },
+    {
+      "sha256": "89697c97271cbc23433e5fb669818a96a1f5c4059a6067b889799e0f539e71c1",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    },
+    {
+      "sha256": "2885f97d19d25fba5534cef07de995220824932e872c0fbe36e8c8fdf6cc2824",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    },
+    {
+      "sha256": "9cf732ce1ff21edccd1150612e5b07915b27d0b9ddcca3581a538ad53e77b5c8",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    },
+    {
+      "sha256": "da9222ec759a88feaa8ef06d2964f2ad6c49e446f5ed41e0c1409f375ee4bc40",
+      "scope": "Existing mobile UI display and requested refinement; not acceptance of these new source changes."
+    }
+  ],
+  "limits": [
+    "No browser behavior case ran. Native phone swiping, scroll direction and keyboard/composer acceptance remain pending.",
+    "No hosted DB/Storage/content/dependency change was executed.",
+    "A work-branch or preview build is not installed Production acceptance. Exact candidate Mac report and later matching deployment are separate.",
+    "Old successful release commands were not replayed; initial missing build environment was addressed with explicit synthetic values."
+  ]
+}

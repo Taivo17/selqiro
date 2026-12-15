@@ -1,0 +1,25 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.surface {
+  border-bottom: 1px solid rgb(0 0 0 / 5%);
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(20px);
+}
+@media (max-width: 767px) {
+  .surface { transition: transform 180ms ease-out; }
+  .header[data-header-hidden="true"] { pointer-events: none; }
+  .header[data-header-hidden="true"] .surface { transform: translateY(-100%); }
+  /* The document's flow slot stays stable. A chat has its own scrolling history
+     and instead reclaims this slot so no empty strip remains above the thread. */
+  .header[data-header-thread="true"] {
+    height: var(--v2-header-height, 65px);
+    transition: height 180ms ease-out;
+  }
+  .header[data-header-thread="true"][data-header-hidden="true"] { height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface, .header[data-header-thread="true"] { transition: none; }
+}

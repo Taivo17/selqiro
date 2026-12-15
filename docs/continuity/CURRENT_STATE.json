@@ -27,48 +27,46 @@
     "Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.",
     "V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.",
     "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.",
-    "11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavus a95f83b on 13.12 paigaldatud; Minu ala haldus 6f10bd2 on 14.12 oma tõendiulatuses vastu võetud; pildihoolduse koondpäringu SQL-parandus on 14.12 raporti järgi vastu võetud; järgneb Uudiste teostus.",
+    "11.12.2026 kasutaja otsus: püsiv tutvustus on tekstipõhine; värske info tuleb piltidega teadetesse; tootenäidiste avalikust plokist loobuti. Teated on uusim ees ja vanemad piiratud lehekülgedena. Vanu näiteid automaatselt teadeteks ei teisendata. Jälgimise, teadete, galerii, loetavuse, Minu ala ja Uudiste vastuvõtud säilivad oma tõendifailides. 15.12 telefoni viimistlus jätkab sama kasutusvoogu.",
     "Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.",
     "Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.",
     "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
     "Kinnitatud tootejärjekord: päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine, sealhulgas eraldi pildihoolduse järjekorra klassifikatsioon. Täpne järjekord on PRODUCT_WORK_QUEUE.md-s.",
-    "13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta."
+    "13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta.",
+    "15.12 telefoni valik: üks madal ühine päis, keelevalik/väljalogimine menüüs; alla kerides peitu, üles tagasi. Aktiivne profiil jääb nähtavasse päisesse. Uudistes üks avaldaja kuulutusterida küljele; teatel kuni neli tegelikku rida ja avamine. Andmepäringute, õiguste, sisu, SQL-i ja Storage’i lepingud säilivad."
   ],
-  "checkpoint": "Uudiste esimene päris vaade on ette valmistatud: aktiivse profiili enda ja tema jälgitavate avalikud tavakuulutused, hobusepakkumised ning teated avaldaja kaupa. Lähtekood ja uus paigaldaja on kontrollitud; Maci SQL-paigaldus, main-push ning Ready / Production ja päris kasutus on järgmised tõendid. Pildihoolduse juba paigaldatud paranduse taastatud allikas/vastuvõtt on GitHubis e02cd3c / PR #17. Praegune rakenduse Production on endiselt 6f10bd2.",
+  "checkpoint": "Uudiste cbf82d4 paigaldus ja töölauavaade on vastu võetud. Kasutaja telefonipildid kinnitavad kuvamist ning näitavad kõrget päist, kahte kuulutusterida ja pikka teate eelvaadet. Valmis on ühine madal peituv/naasev päis, Uudiste küljele keritav kuulutusterida ja nelja tegeliku rea teate eelvaade. Läbisid 26 rakenduse testi, lint, värske build ning 20 uue paigaldaja kontrolli. Brauser ei käivitunud puuduva binaari tõttu; uus Maci paigaldus ja päris telefonikontroll on ootel.",
   "environment": [
-    "Kasutaja Maci olemasoleva Selqiro projekti viimases lõpetatud raportis oli puhas main 6f10bd2 ning kontrollitud remote https://github.com/Taivo17/selqiro.git. Uue Maci kirjutuse eel tuleb tegelik seis uuesti lugeda; vastuvõtt seda ei asenda.",
-    "Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Salajasi keskkonnafaile ei kopeerita raportisse; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.",
-    "Privaatne lõpetatud SQL-paranduse raport ja ZIP taastati Library-st eraldatud töökoopiasse. Need ei ole Maci praeguse tööpuu uus kontroll; enne tulevast Maci kirjutust tuleb haru/HEAD/tööpuu/index/remote uuesti kontrollida."
+    "Uudiste lõpetatud Maci raportis oli puhas main cbf82d4 ning kontrollitud remote https://github.com/Taivo17/selqiro.git. Vastuvõtt ei ole praeguse Maci tööpuu uus lugemine; tulevase kirjutuse eel tuleb tegelik seis uuesti kontrollida.",
+    "Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Raportisse ei kopeerita salajaste keskkonnafailide sisu; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.",
+    "Toorraport ja kasutaja kuvatõmmised jäävad privaatseteks tõenditeks. Avalikus vastuvõtus on räsid, minimeeritud tulemused ja piirid; kontoteid, sisu-ID-sid ega autentimist ei lisata."
   ],
   "format": "selqiro_repo_handoff_v1",
   "local_test": [
-    "Uudiste 50/50 rakenduse sihitud kontrolli läbisid täpsetel seitsmel paigaldaja testiteel; tüübikontroll ja värske Next.js 16.4.6 build läbisid. Build sisaldab 76 rakendusteed, sealhulgas /v2/news ja /api/v2/news.",
-    "Native PostgreSQL 17.6: 14 käitumisrühma, sealhulgas tegelik hiline COMMIT, algne backfill, märgiga bigint-ID lehekülg ning päris SQL-vastuste TypeScript-parsimine. 1200 jälgitava profiili sünteetilise katse täpne aeg on tõendifailis; see pole Productioni võimekuse tõend.",
-    "Viis native väljalaskerühma kontrollivad ühe kirjutuse tehingut, eraldi järelpäringut ja täpset kataloogi. Uue paigaldaja 29 offline-kontrolli läbisid; Maci ega päris pilvepaigaldust need ei asenda.",
-    "Brauseri kontrollrakendus kompileerus, kuid Chromiumi binaar puudub ja tavaline allalaadimine peatus puhverserveri HTTP 403-ga. Päris brauseri/telefoni News-katset ei väideta; selle kontroll on pärast paigaldust.",
-    "Varasema Minu ala ja lõpetatud SQL-koondparanduse vastuvõtud säilivad. Vana paigaldajat, vana rakenduse teste ega vanu SQL-kirjutusi ei korratud."
+    "26/26 sihitud rakenduse testi, 16 muudetud TS/TSX faili ESLint ning värske Next.js 16.4.6 build läbisid. Build kontrollis tüüpe, genereeris 35 staatilist lehte ning 76 app-teed; kõik üheksa nõutud V2 teed on olemas. Build kasutas selgelt sünteetilisi Supabase’i avalikke seadeid; hosted-päringuid sellest ei järeldata.",
+    "Päise kõrvalmuudatuse 10 olemasolevat asukohaotsingu frontend-testi läbisid. Uue paigaldaja 20/20 kontrolli ja sõltumatu ülevaatus läbisid; 11 vana runtime-mooduli baidid säilivad. Paigaldaja testid kasutavad sünteetilisi käske/remote-readback’i, mitte päris Maci või deployment’i.",
+    "Päris React/CSS brauserifixture kompileerus, kuid Chromiumi käivitus lõppes exit 127: käivitusümbris olemas, tegelik binaar puudub. Ühtegi brauseri käitumiskontrolli ei käivitatud. Hilisem abistaja süntaksikontroll läbis; telefoni puutežestid ja klaviatuur jäävad päris seadmesse."
   ],
-  "next_action": "Käivita väljastatud uus selqiro-uudised-20261215 pakk Downloads-kaustast: python3 -I -B \"$HOME/Downloads/selqiro-uudised-20261215/uuenda.py\" --publish. Saada SAADA SEE FAIL real nimetatud JSON. See kontrollib tegelikku Maci lähteversiooni/tööpuud, teeb uue kandidaadi testid/build’i, ühe kontrollitud SQL-paigalduse ja eraldi readback’i enne sama commit’i main-push’i. Seejärel kinnita sama Ready / Production ning oma/jälgitavate sisu, profiilivahetus, periood/laiendus/tagasitee ja telefon.",
+  "next_action": "Käivita ainult uus selqiro-telefoni-vaade-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Kontrolli selle raportit ja täpse commit’i Ready / Production seisundit; siis telefonis ühe rea külgkerimine ning detailist tagasitulek, päise peitumine/naasmine ja keelemenüü, nelja rea teksti avamine/sulgemine ning sõnumivälja nähtavus avatud klaviatuuriga. Säilivad Uudiste perioodi/galerii/värskendamise kasutuskontrollid. Vana Uudiste paigaldajat ega SQL-i ei korrata. Seejärel jätkub esiletõstmine.",
   "production": [
-    "15.12 eraldi GitHubi lugemisel on main 6f10bd2. Uudiste tööharu, lokaalsed kontrollid ja eelvaate build ei tähenda uut Productioni ega hosted SQL-paigaldust.",
-    "Minu ala Vaata kõiki / Vaata vähem ja nelja sisuliigi kustutamine on kasutaja töölaual kinnitatud. Telefoni ja füüsilise Storage-koristuse tulemust sellest ei tuletata.",
-    "Pildihoolduse SQL-koondparandus on 14.12 lõpetatud raporti ja sõltumatu järelpäringu järgi vastu võetud; rakendus jäi samaks. pending=3 / blocked=1 / no_work on eraldi koristusjärjekorra seis.",
-    "Kasutaja kustutab vana testisisu ise. Selle migratsiooni ega masskustutust ei tehta. Järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks."
+    "Viimane kinnitatud Production ja eraldi loetud GitHubi main on cbf82d4. Uut telefoni muudatust ei loeta paigaldatuks tööharu või Preview build’i põhjal.",
+    "15.12 kasutaja uued telefonipildid näitavad Uudiseid, aktiivset profiili, avaldajate kuulutusi ning teate teksti/pisipilte. Need kinnitavad vana mobiilivaate kuvamist, mitte uue päise, keritava rea või nelja rea toimimist.",
+    "Minu ala lühivaadete ja nelja sisuliigi kustutamise vastuvõtt säilib. Pildihoolduse SQL-koondparandus on varem vastu võetud; pending=3 / blocked=1 / no_work järjekorra klassifikatsioon jääb avamiseelseks eraldi tööks."
   ],
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — Uudiste uue pakendi üks käsk ja kasutuskontroll.",
-    "docs/continuity/proofs/profile-news-20261215/verification.json — täpsed kontrollid ja tõendipiirid.",
-    "docs/architecture/profile-news-20261215.md — Uudiste sisu, õigused, järjestus, fikseeritud periood ja jõudluse piir.",
-    "docs/continuity/photo-cleanup-summary-accepted-20261214.json ja proofs/photo-cleanup-summary-20261214/recovery-20261215.json — varasema paigalduse vastuvõtt ja taastamine.",
-    "docs/architecture/photo-maintenance-backlog-20261214.md — eraldi pending/blocked järjekorra töö."
+    "docs/continuity/HOSTED_PORTAL.md — üks uus telefoni paigalduskäsk ja järelkontroll.",
+    "docs/architecture/mobile-layout-20261215.md — ühise päise, keritava rea ja nelja rea käitumine.",
+    "docs/continuity/proofs/mobile-layout-20261215/verification.json — kontrollid ja nende tegelik piir.",
+    "docs/continuity/profile-news-accepted-20261215.json — aluspaigalduse vastuvõtt; vana käsku ei korrata.",
+    "docs/continuity/PRODUCT_WORK_QUEUE.md — telefoni viimistluse järel esiletõstmine; fotohoolduse järjekord on eraldi."
   ],
-  "recorded_on": "15.12.2026 Europe/Tallinn — Uudiste kontrollitud kandidaat, Maci paigaldus ja tegelik kasutus ootel",
+  "recorded_on": "15.12.2026 Europe/Tallinn — telefoni vaade ette valmistatud; Production on cbf82d4",
   "source": {
-    "Paigaldatud alus": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb; puu d2469e758f14ca37bb2cfdd7d27e1461291f172f. Maci raport, GitHubi main ja kasutaja Ready / Production ning Minu ala kinnitus kattuvad.",
-    "Taastatud parandus": "e02cd3cc95cc022d9d52bcf90db3eaccbe5a2ca6, puu a7d3020d7e2e87c0538449e0c0ff61ae76b5b50d; work/minu-ala-vastuvott-20261214 ja draft-PR #17. Released-failid säilitavad Library ZIP-i baidid; kadunud varasemaid kohalikke teste ei väideta taastatuks.",
-    "Uudiste kandidaat": "work/uudised-20261215; üks otsene parent on paigaldatud 6f10bd2. Pakendi manifest seob täpse commit’i, puu, 50 testi ja kontrollitud SQL-i. Varasem paranduse/vastuvõtu allikas on kandidaadi puus kaasas; sama vana SQL-i ei käivitata.",
-    "Uudiste tõend": "docs/continuity/proofs/profile-news-20261215/verification.json; rakenduse, native SQL-i, väljalaske ja runneri piirid on eraldi. Uued SQL-kataloogi räsid on supabase/releases/profile-news-v1/expected-contract.json-is.",
-    "GitHubi luba": "Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba ei küsita uuesti. Tööharu avaldamine ei tõenda Productioni."
+    "Paigaldatud alus": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6, puu 9b8dcf42549e39c0cce4057de6f464665b3ed268; PR #18 ja Ready 57s / Production. Vastuvõtt: docs/continuity/profile-news-accepted-20261215.json.",
+    "Telefoni tööharu": "work/telefoni-vaade-20261215. Väljastatav kandidaat on cbf82d4 ainus laps; selle täpne SHA/puu on paketis. See sisaldab ka varasema vastuvõtuharu 21ebdf1 dokumente; algne haru ja tõendid säilivad.",
+    "Uus kasutajaliidese pakk": "scripts/releases/mobile_layout/package.py koostab selqiro-telefoni-vaade-20261215.zip täpsest committed puust. Kuus varasemat release-moodulit ja viis protsessijälgija moodulit on aluscommit’iga bait-baidilt samad. SQL-i ega sõltuvuste paigaldamist pole.",
+    "Kontrollid": "docs/continuity/proofs/mobile-layout-20261215/verification.json ja tests/mobile-layout/runner-proof.json. Päris Maci raport ning Verceli sama commit’i Production on eraldi kinnitatavad.",
+    "GitHubi luba": "Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba ei küsita uuesti."
   },
   "stop_rule": "Säilita valmis ZIP-id, kasutaja muudatused ja päevikud. Ebaselget SQL-kirjutust ega push’i ei korrata; uus käsk kasutab kinnitamiseks eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Uus kandidaat, Maci paigaldus ning tegelik deployment/kasutus on eraldi tõendid. Vanade testide või paigaldajate kordamine vajab uut konkreetset põhjust."
 }

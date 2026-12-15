@@ -82,6 +82,7 @@ export default function V2IdentityBadge({
 
   const rootRef =
     useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -107,6 +108,7 @@ export default function V2IdentityBadge({
     ) {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        triggerRef.current?.focus();
       }
     }
 
@@ -177,9 +179,13 @@ export default function V2IdentityBadge({
   return (
     <div
       ref={rootRef}
-      className="relative"
+      className="relative min-w-0 max-w-[240px] md:max-w-none"
+      onBlur={event => {
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
     >
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
@@ -192,18 +198,18 @@ export default function V2IdentityBadge({
             (current) => !current
           )
         }
-        className="flex max-w-[145px] items-center gap-2 rounded-full border border-neutral-200 bg-white px-2.5 py-2 text-left text-sm shadow-sm transition hover:border-neutral-300 disabled:cursor-wait disabled:opacity-70 sm:max-w-[250px] sm:gap-3 sm:px-3"
+        className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-full border border-neutral-200 bg-white px-2 py-1.5 text-left text-sm shadow-sm transition hover:border-neutral-300 disabled:cursor-wait disabled:opacity-70 md:w-auto md:max-w-[250px] md:gap-3 md:px-3 md:py-2"
       >
         <IdentityAvatar
           identity={activeIdentity}
-          className="h-8 w-8 sm:h-9 sm:w-9"
+          className="h-7 w-7 md:h-9 md:w-9"
         />
 
         <span className="min-w-0 flex-1">
-          <span className="hidden text-[10px] uppercase tracking-[0.18em] text-neutral-400 sm:block">
+          <span className="hidden text-[10px] uppercase tracking-[0.18em] text-neutral-400 md:block">
             {t("acting_as")} </span>
 
-          <span className="block max-w-[64px] truncate font-semibold sm:max-w-[160px]">
+          <span className="block truncate font-semibold md:max-w-[160px]">
             {label}
           </span>
         </span>
@@ -225,7 +231,7 @@ export default function V2IdentityBadge({
         <div
           role="menu"
           aria-label={menuLabel}
-          className="absolute right-0 top-[calc(100%+10px)] z-50 w-[320px] max-w-[calc(100vw-2rem)] rounded-[24px] border border-black/10 bg-white p-3 shadow-2xl"
+          className="absolute -right-[52px] top-[calc(100%+10px)] z-50 max-h-[70dvh] w-[320px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[24px] border border-black/10 bg-white p-3 shadow-2xl md:right-0"
         >
           <div className="px-2 pb-3 pt-1">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-neutral-400">

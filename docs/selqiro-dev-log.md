@@ -4602,3 +4602,71 @@ muutumatut protsessijälgija moodulit. Puhas main 6f10bd2, täpne kandidaat,
 lugemisega kinnitatud andmebaas eelneb sama commit'i main-push'ile.
 Production/main on kuni kasutaja uue paigalduse lõpuni 6f10bd2.
 Kasutajale antav üks käsk ja järgnevad kasutusteed on HOSTED_PORTAL.md-s.
+
+
+## 15.12.2026 — Uudiste paigaldus ja kahe profiili töölauavaade vastu võetud
+
+Maci raport `fa375264…` seob väljastatud ZIP-i, manifesti ja 4184 lähtefaili
+commit’iga `cbf82d43a378e29ca8c94cd5f431bb838b2d01e6`, puuga
+`9b8dcf42549e39c0cce4057de6f464665b3ed268` ning ainsa parent’iga `6f10bd2`.
+15.12 kell 10:43 Tallinn lõpetatud jooksus läbisid 50 testi, handoff ja
+üks värske Next.js 16.4.6 build. Kõik 333 käsu lõpetamised/vood on
+kinnitatud; 28 lubatud tühja git_config lugemist lõppesid exit 1.
+
+Ühele SQL-eelkontrollile järgnes üks paigaldus ning eraldi ainult lugemise
+järelpäring. Kõigil on eri nonce ja täpne SQL-räsi. Paigaldatud kataloog
+`3010f8e4…` kinnitati enne üht push’i. Raporti lõpus on puhas main cbf82d4.
+Eraldi GitHubi lugemine kinnitab sama main’i, PR #18 closed/merged ja
+Verceli success’i; kasutaja pilt näitab Ready 57s / Production.
+
+Viis pilti kinnitavad Uudiste töölauavaadet Taivo Garaazi ja Milline Vedu
+aktiivse profiiliga: oma märgistus, eraldi avaldajaplokid, kuulutuse pildid
+ja hinnad ning teate lühendatud tekst/pisipildid. Staatilised pildid ei
+tõenda veel avamise/tagasitee, vanema perioodi, värskendamise, jälgimise
+muudatuse ega telefoni kasutust. Taivo autoripildi tähekujutis on kirjas
+visuaalse tähelepanekuna; selle põhjust või andmeviga pole tõendatud.
+
+Vastuvõtt: `docs/continuity/profile-news-accepted-20261215.json`. Toorraportit,
+kuvatõmmiseid, kontoteid ega sisu-ID-sid avalikku hoidlasse ei lisata.
+Vana paigaldajat, teste, build’i ega SQL-i ei korratud. Vastuvõtu tööharu
+muudab ainult dokumente; väljastatud ZIP ja Productioni kood säilivad.
+Järgmine on lühike telefoni ja Uudiste avamise/tagasitee kasutuskontroll,
+seejärel kokkulepitud esiletõstmine.
+
+
+## 15.12.2026 — ühine mobiilipäis, Uudiste kuulutusterida ja nelja rea teade
+
+Kasutaja telefonipildid näitavad kahe rea kõrgust päist, mitmesse ritta
+mähkuvaid ühe avaldaja kuulutusi ja pikka teate eelvaadet. Uus ühine päis
+hoiab logo, aktiivse profiili ja valikute nupu ühel real, viib keele ning
+väljalogimise menüüsse ja peitub/naaseb kerimissuunaga. Fookus ja menüüd
+hoiavad juhtnupud nähtaval; sõnumiajalugu annab peidetud päise ruumi vestlusele.
+Peidetud päis ei püüa sisule suunatud puudutusi ning lühike ajalugu ei tekita
+kõrguse muutumisest korduvat peitumist/avanemist.
+
+Uudiste ühe avaldaja kuni neli eelvaadet on telefonis brauseri enda
+küljele keritavas reas, järgmise kaardi serv nähtav. Detailist tagasi tulles
+muudetakse valitud kaart reas nähtavaks ja taastatakse senine püstiankur.
+Ühine teatekomponent piirab eelvaate nelja tegeliku tekstireaga, säilitab
+kogu teksti ja reavahetused ning mõõdab laiuse/fondi muutusi.
+
+Läbisid 26/26 sihitud rakenduse testi, 16 muudetud TS/TSX faili ESLint ja
+värske Next.js 16.4.6 build koos tüübikontrolliga. Sünteetiline ehituskeskkond
+genereeris 35 staatilist lehte ja 76 app-teed; kõik üheksa vajalikku teed on
+olemas. Esimene build peatus puuduva Supabase’i URL-i tõttu prerenderis;
+selgelt sünteetiliste seadistustega uus build läbis. 10 olemasolevat
+asukohaotsingu frontend-kontrolli läbisid. Brauserifixture kompileerus,
+kuid tegelik Chromiumi binaar puudub ja käivitumine lõppes exit 127;
+brauseri käitumiskatseid ega päris telefonikatset sellest ei väideta.
+
+Uus UI-only Maci adapter nõuab cbf82d4 täpset ainust lapscommit’i ja
+kasutab 11 muutumatut varasemat runtime-moodulit. Testid/handoff/üks värske
+build eelnevad exact-commit main-push’ile. Ebaselget push’i ei korrata;
+raporti üleandmise tõrge annab eraldi STOP-koodi ja säilitab lõpetatud
+paigalduse. Adapteri 20/20 kontrolli ning sõltumatu ülevaatus läbisid.
+SQL-i, Storage’i, sõltuvusi ega kasutaja sisu see väljalase ei muuda.
+
+Vastuvõtuharu 21ebdf1 dokumendid liidetakse uue kandidaadi puusse;
+algne haru ja ajalooline vastuvõtt säilivad. Production on kuni uue Maci
+raporti ja matching-deployment’i kinnituseni cbf82d4. Täpne proof:
+`docs/continuity/proofs/mobile-layout-20261215/verification.json`.
