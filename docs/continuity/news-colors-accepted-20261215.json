@@ -1,0 +1,38 @@
+{
+  "format": "selqiro-news-colors-acceptance-v1",
+  "accepted_on": "2026-12-15",
+  "release": {
+    "commit": "c6655fe4ccf96cac27112f325fb371d27a79e22d",
+    "tree": "17e9d658af5b5792dcd4614c27a464d85c118e16",
+    "parent": "475cc07ece438b898906c345f690c6868db8f40d",
+    "pull_request": 22
+  },
+  "acceptance": {
+    "installation": "accepted",
+    "production": "ready_in_user_screenshot",
+    "desktop_colors": "accepted_by_user_and_visible_in_screenshots",
+    "phone_colors": "accepted_by_user",
+    "phone_screenshot_supplied_for_this_acceptance": false
+  },
+  "checks": {
+    "report_complete": true,
+    "exact_release_and_archive_binding_verified": true,
+    "application_tests_passed": 28,
+    "application_tests_failed": 0,
+    "generated_handoff": "passed",
+    "build": "passed",
+    "push": "verified",
+    "independent_remote_main_matches_release": true,
+    "pull_request_merged": true,
+    "vercel_commit_status": "success"
+  },
+  "presentation": {
+    "listings": "shared_amber_theme",
+    "announcements": "shared_rose_theme",
+    "publisher_frame": "neutral",
+    "prior_mobile_scrolling_acceptance": "preserved"
+  },
+  "next_step": "Offer highlighting is the next agreed product stage. This acceptance requires no installation rerun.",
+  "scope": "The current News feed includes listings and announcements. Shared service/job colors do not establish service/job feed events. User confirmation accepts colors; it does not establish additional keyboard or interaction checks.",
+  "privacy": "Public receipt only. Raw reports, screenshots, account data, local paths and environment metadata are excluded."
+}
