@@ -1,0 +1,95 @@
+{
+  "format": "selqiro-photo-cleanup-summary-offline-recovery-v1",
+  "recovery_date": "2026-12-15",
+  "archive_sha256": "0a6b6e0a69de541369cfc23c14a83c7e1dda6465fc57a7a25ed5fc332ccdbc1c",
+  "installed_report_sha256": "f30c1147a3e2d849bf7922a021ee0fb43d554b81fa40eae7aa1afb39249ad3ee",
+  "diagnostic_report_sha256": "66b995178c9a19f4346b305ecdc937829ab0f6c72591bc95edb6739bad9aaf46",
+  "manifest_sha256": "7ec7040856bcb53bb5e3d5c7d8cbcbff2e7de43f9178ad0e89a541618b8c2b60",
+  "sealed_files": 21,
+  "manifest_payload_files": 19,
+  "reused_files_verified_at_base": 8,
+  "extracted_module_sha256": "d96a1c9d741345c8db82841770bdb68b624aaf12c9b1ad93b8aebd1f75bb3add",
+  "baseline_diagnostic": {
+    "parsed_receipts": 1,
+    "sql_requests": 1,
+    "read_only": true,
+    "observations": [
+      {
+        "slot": 1,
+        "status": "query_canceled",
+        "sqlstate": "57014",
+        "elapsed_ms": 7000
+      },
+      {
+        "slot": 2,
+        "status": "ok",
+        "sqlstate": null,
+        "elapsed_ms": 1281
+      },
+      {
+        "slot": 3,
+        "status": "query_canceled",
+        "sqlstate": "57014",
+        "elapsed_ms": 6999
+      }
+    ]
+  },
+  "installed_report": {
+    "database_requests": 3,
+    "apply_requests": 1,
+    "parsed_receipts": 3,
+    "completed_commands": 43,
+    "unchanged_git_inspections": 8,
+    "sql_cli_stderr": {
+      "bytes_per_command": 252,
+      "same_digest": true,
+      "raw_content_recovered": false
+    },
+    "unchanged_application_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "observations": [
+      {
+        "slot": 1,
+        "status": "ok",
+        "elapsed_ms": 4347,
+        "pending": 0,
+        "blocked": 0,
+        "needs_attention": 0
+      },
+      {
+        "slot": 2,
+        "status": "ok",
+        "elapsed_ms": 121,
+        "pending": 3,
+        "blocked": 1,
+        "needs_attention": 0
+      },
+      {
+        "slot": 3,
+        "status": "ok",
+        "elapsed_ms": 1996,
+        "pending": 3,
+        "blocked": 1,
+        "needs_attention": 0
+      }
+    ]
+  },
+  "live_operations_performed": false,
+  "installer_executed": false,
+  "new_recovery_tests": {
+    "run": 13,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "limits": [
+    "Historical native 77 / runner 33 / acceptance-audit 81 results were reported previously; their sources and proof files were not recovered or rerun.",
+    "The old local-only preparation and acceptance Git objects are unavailable; this is recovered release-source parity, not commit reconstruction.",
+    "Parsed receipts were re-encoded for the sealed parsers. Raw CLI stdout and stderr were not recovered; recorded stream digests were not independently reproduced. The three SQL commands each recorded 252 stderr bytes with the same digest, complete streams and exit zero; their stderr content is unknown.",
+    "These are offline checks of the recovered ZIP, reports and repository sources. No database, Storage, credential, app, build or deployment operation was run.",
+    "Stored query receipts establish the bounded 14 December observation, not current live state, load performance, gateway authorization or physical Storage deletion."
+  ],
+  "recovery_source_sha256": {
+    "recovery.py": "5cc42967777d36c52c92cf2a40edabfd97d06442d0f28ddffc12fc6315aa448f",
+    "test_recovery.py": "7a80f2e183996810f54d72d01543d823144a3092244cc935f4b0befe43ec74d2"
+  }
+}

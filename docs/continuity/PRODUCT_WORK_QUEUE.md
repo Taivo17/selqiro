@@ -1,7 +1,6 @@
 # Selqiro — kokkulepitud tööjärjekord
 
-Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 14.12 Minu ala halduse
-Production-vastuvõtu ning eraldi pildihoolduse 503 tõrke uurimisega.
+Taastatud 09.12.2026 kasutaja otsustest; täpsustatud 15.12 pildihoolduse SQL-paranduse vastuvõtu ja Uudiste teostusega.
 See on praegune tootejärjekord; ajalooliste pakettide NEXT-pealkirjad seda ei
 asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 
@@ -9,7 +8,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Praegu uuritakse eraldi juba enne kustutamist nähtud pildihoolduse algseisulugemise HTTP 503 tõrget. Järgmine tooteetapp on aktiivse profiili enda ja tema jälgitavate profiilide avaldatud sisu ühine Uudiste vaade, serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Pildihoolduse koondpäringu SQL-parandus on lõpetatud raporti ja eraldi readback’iga vastu võetud. Alles oleva järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks. Käimasolev tooteetapp on aktiivse profiili enda ja tema jälgitavate profiilide avaldatud sisu ühine Uudiste vaade, serveris piiratud lehekülgedena. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -268,3 +267,21 @@ on ootel; ettevalmistatud pakk ei tõenda 503 põhjuse leidmist ega parandust.
 Pärast selle tõrke lahendamist jätkub **päris Uudiste** tooteetapp: aktiivse
 profiili enda ja tema jälgitavate profiilide avaldatud avalik sisu, serveris
 piiratud lehekülgedena, mustandeid ja duplikaate lisamata.
+
+
+## 15.12.2026 — SQL-parandus vastu võetud; Uudiste teostus
+
+14.12 lõpetatud paranduse raport ja hilisem kasutaja kuvatõmmis eristavad
+edukat koondpäringu lugemist alles olevast pending/blocked järjekorrast.
+Üks SQL-parandus ja sõltumatu kinnitus ei muutnud rakenduse main’i `6f10bd2`.
+Vana testisisu ei migreerita; kasutaja kustutab selle ise. Järjekorra täpne
+klassifikatsioon jääb enne avamist eraldi tööks.
+
+Kasutaja 15.12 luba „jätkame tööd. Luban githubi salvestada” lubab taastatud
+paranduse lähtekoodi ja minimeeritud vastuvõtu PR #17 tööharule salvestada.
+Väljastatud ZIP taastati Library-st bait-baidilt. Kadunud ajutiste kohalike
+commit’ide/testifailide asemel on uus aus taastamistõend; vanu teste ei korrata.
+
+Praegune järgmine toode on Uudised: oma + jälgitavad profiilid, kuulutuste
+(tava/hobune) eelvaated ja teade eraldi, sama perioodi laiendus ja tagasitee.
+Teenuse/töö lisamine Uudistesse jääb eraldi sündmuslepinguga laienduseks.

@@ -1,0 +1,25 @@
+{
+  "files": {
+    "README.txt": "6071aeb404f576b4ef040197fc0e14efe390a5e88387651753b049c72066e3e4",
+    "apply.sql": "9444fe0cabdfe85d9ee3dab658747afe632fe85a7bbdbc8c9423e3999dbaa097",
+    "cli-pin.json": "9b4e2d9968d49ec10338d13d6009840d2bf6d4c4028985704e0f4c076639e7bf",
+    "context.py": "083e9a45b0520c280af370dedea2deb2d71f041f42fd9f89d943877314dc5943",
+    "database.py": "e8d4480250aae265740ce422a07d4f466935c0c2428cb36c32ec1d917797bf5b",
+    "expected-contract.json": "447ab0e8c445241597ba5226eb5aa019a2a1def6d9374686c8089a883c6ae08a",
+    "journal.py": "9ffd2ec7eff0385dcf00aba9d91bc11ed785fd29b55936547724019dfea50363",
+    "parser.py": "19d0f51fe7c4a3c7ff9267d4f8b67c913baebfc8444db217a601a41e472bffc9",
+    "preflight.sql": "5a96f0a9c00e2409678d84f6ff444e51152c66989fd4247de49710f40152d0f3",
+    "reused-helpers.json": "7709c71042889e1c6db54e293db6fd15aa17058000ce029226e7d848e3ce75e4",
+    "runtime/cli.py": "c55b85a480f0d49f3fd8e052da0772a9618fdb57e75ee882022f0af7bc0e36f2",
+    "runtime/error_summary.py": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+    "runtime/process_cleanup.py": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "runtime/process_snapshot.py": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "runtime/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "runtime/support.py": "7687ee4e9e1434ce74067cc40c2667a2795926bc9f7f0dc824af91192f7c8791",
+    "runtime/transport.py": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "verify.sql": "14ab0f7260b3295d15d775fb9d3660dbbf99236e5eaf5f05ebd3587c64659124",
+    "workflow.py": "39630dde70364fb8ec9747da4bbb3e9a6ca39c9efe3ea8d83f8a982c447e38bf"
+  },
+  "format": "selqiro-photo-cleanup-summary-package-v1",
+  "production_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb"
+}

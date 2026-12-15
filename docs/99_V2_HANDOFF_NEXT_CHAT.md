@@ -1,50 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 14.12.2026 Europe/Tallinn — Minu ala haldus 6f10bd2 Productionis vastu võetud; eraldi pildihoolduse 503 uurimine
+Seisukirje: 15.12.2026 Europe/Tallinn — pildihoolduse koondpäring vastu võetud; taastatud lähtekoodi GitHubi salvestamine ja Uudiste teostus
 
 ## Praegune checkpoint
 
-Minu ala lühivaated ja kuulutuste, teenuste, tööde ning teadete kustutamine on commit’il 6f10bd2 vastu võetud. Lõpetatud Maci raport, sõltumatu SQL-järelkontroll, GitHubi main ja kasutaja Ready / Production kuvatõmmis kattuvad. Kasutaja kinnitas Vaata kõiki / Vaata vähem ning kustutamise toimimist. Kuulutuste all juba enne kustutamist nähtav pildihoolduse HTTP 503 on eraldi uuritav tõrge.
+Minu ala lühivaated ja kustutamine 6f10bd2 on vastu võetud. Pildihoolduse koondpäringu eraldi SQL-parandus lõpetati Maci raporti järgi 14.12 kell 23:51 Tallinn: üks paigaldus, sõltumatu järelkontroll ja kolme aktiivse profiili edukas sisemine koondarvutus. Rakenduse main/Production jäi 6f10bd2 peale. 15.12 kasutaja lubas lähtekoodi GitHubi salvestada; ajutise töökausta kadumise järel taastati väljastatud paranduspakk Library ZIP-ist. Jätkub aktiivse profiili enda ja jälgitavate avaliku sisu Uudiste teostus.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud Production:** 6f10bd2e1a4e6058451f693d84cb0c373069a8fb; puu d2469e758f14ca37bb2cfdd7d27e1461291f172f; ainus vanem a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26. GitHubi main ja kasutaja Ready 56s / Production / main kuvatõmmis kattuvad; PR #16 on ühendatud.
-- **Lõpetatud Maci paigaldus:** 14.12 kell 10:08:32 Tallinn lõpetatud raport, SHA-256 8d5a0336e362b8d5a47cdf4ffd39a54c3e3a8bd41a322471d8abf13f1f7ec021. stage=complete, last_stop=null, push=verified; lõpuhetkel puhas main. See ei ole Maci praeguse seisu uus lugemine.
-- **Väljastuse seos:** Väljastatud selqiro-minu-ala-haldus-20261213 manifesti SHA-256 a5e3fe2c78113a50f56888a521554375da7ce2b29cd7b3522cb1fd6065e55f5b on raporti täielikust manifestist uuesti arvutatud. Väljastatud pakki ega päevikut ei muudeta.
-- **Kasutustee vastuvõtt:** Kasutaja 14.12 kinnitus: „Vaata kõiki, vaata vähem töötab, kustutamine toimib”. Töölaua kuvatõmmised näitavad nelja sisuliigi nimelist kinnitust ja eemaldatud kirje järelvaadet. Täpne ulatus on my-area-management-accepted-20261214.json failis.
-- **Eraldi avatud tõrge:** Pildihoolduse algseisulugemine kuvab service_unavailable / stage=unknown / HTTP 503. Banner on kuvatõmmisel enne kustutamise kinnitamist; see ei ole tõend kustutamise nurjumisest ega pildifailide lõppkoristuse õnnestumisest.
-- **Valmis diagnostika:** selqiro-pildihoolduse-kontroll-20261214.zip; SHA-256 451b3ce703ac584d5745c400b6a7c3a390a83b276338a9763b90fcb3a72baf8c. Uus eraldi pakk, vana väljastust ei muudeta. Üks piiratud READ ONLY päring; tegelik raport ootel.
+- **Vastu võetud Production:** 6f10bd2e1a4e6058451f693d84cb0c373069a8fb; puu d2469e758f14ca37bb2cfdd7d27e1461291f172f. Varasem Maci paigaldus, GitHubi main ja kasutaja Ready / Production ning Minu ala kasutuskinnitus kattuvad.
+- **SQL-paranduse lõpetatud raport:** SHA-256 f30c1147a3e2d849bf7922a021ee0fb43d554b81fa40eae7aa1afb39249ad3ee; database_installed_and_observed; 1 apply ja eraldi readback. Enne/pärast puhas sama main 6f10bd2; rakendust, Git-i ega Storage-baiti see jooks ei muutnud.
+- **Taastatud väljastus:** selqiro-pildihoolduse-parandus-20261214.zip; SHA-256 0a6b6e0a69de541369cfc23c14a83c7e1dda6465fc57a7a25ed5fc332ccdbc1c. Released-failid säilivad bait-baidilt scripts/repairs/photo_cleanup_summary/released/ all; vana ZIP-i ega päevikut ei muudeta.
+- **Tõendi piir:** Varasema ajutise töökausta kohalikud commit’id e53fedc/9f071f3 ja eraldi testifailid ei säilinud. Uus taastamiskontroll ei esine nende algsete native/runner-testidena. Privaatseid toorraporteid avalikku hoidlasse ei lisata; minimeeritud vastuvõtt ja uue taastamise tõend on eraldi failides.
+- **GitHubi luba:** Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. See lubab varasema paranduse lähtekoodi ja minimeeritud vastuvõtudokumendid olemasolevale arendusharule / PR #17 ning jätkata Uudiste ettevalmistusega. Maini uut paigaldust ei tuletata tööharu push’ist.
 
 ## Tegelik kohalik katse
 
-- Maci lõpetatud jooksus läbisid 238/238 rakenduse testi, handoff ja värske Next.js 16.4.6 build. Testid/build/üleandmine on seotud sama lähte- ja sõltuvusräsiga; 3715 build-faili väljundiräsid on kontrollitud.
-- Üks SQL-kirjutuskatse järgnes eelkontrollile; eraldi ainult lugemise järelpäring kinnitas paigaldatud kataloogi enne üht main push’i. Kolm päringut on eraldi nonce’idega seotud sama olemasoleva teenusega.
-- Raporti 333 juhitud käsku lõpetasid kinnitatud protsesside ja väljundvoogude sulgemisega; signaale ei saadetud. 28 exit 1 vastust on tühjad git_config otsingud, mitte paigalduse vead. Offline-vastuvõtuauditi 44 kontrolli läbisid.
-- Ettevalmistuse 26 paigaldaja/pakendi, 43 native PostgreSQL 17.6 kontrollrühma ning kuue kohaliku HTTP kontrolli tõend säilib proofs/my-area-management-20261213/verification.json all. Neid ega lõpetatud Maci teste/build’i/SQL-i vastuvõtu dokumenteerimisel ei korratud.
-- Uus ainult lugemise diagnostika läbis 38 native PostgreSQL 17.6 kontrolli, 8 sihitud puuduva funktsiooni kontrolli ja 29 Python-lugeja kontrolli. Väljastatav ZIP on 40 750 baiti; Macis/hosted-teenuses pole seda veel käivitatud. Tõend: proofs/photo-maintenance-diagnostic-20261214/verification.json.
+- Minu ala 6f10bd2 lõpetatud Maci raporti 238 testi, handoff, värske build ning eraldi SQL-järelkontroll jäävad ajalooliselt vastu võetuks; neid ei korratud.
+- SQL-paranduse raporti 43 juhitud käsku lõpetasid; signaale ei saadetud. Üks eelkontroll, üks apply ja üks järelkontroll on eraldi kviitungitega; eduka sisemise koondarvutuse kestused olid 4347, 121 ja 1996 ms.
+- 15.12 taastamine kontrollib väljastatud pakendi räsid ja lõpetatud raporti rangeid kviitungeid ainult kohalikult. Täpne uus kontroll ning ajalooliste testide piir: proofs/photo-cleanup-summary-20261214/recovery-20261215.json.
+- News sõltuvused on olemasoleva package-lock.json järgi paigaldatud eraldatud Linuxi töökoopias. Uudiste funktsiooni teostus, sihitud katsed ja build on järgmine töö; News ei ole praegu paigaldatud.
 
 ## Production / kasutajaliides
 
-- 6f10bd2 on 14.12 kasutaja kuvatõmmisel Ready 56s / Production / main. GitHubi main ja ühendatud PR #16 kinnitati eraldi; ainult eelvaate tulemusest Productionit ei tuletata.
-- Vaata kõiki / Vaata vähem ja nelja sisuliigi kustutamine on kasutaja poolt töölaual kinnitatud. Kuulutusel ja teenusel avaneb kustutamine haldusmenüüst, tööl ja teatel otse haldusreast.
-- Telefon, profiilivahetuse eraldatus, Loobu, vana muutmisvormi tõke ning füüsiline Storage’i lõppkoristus ei ole selle uue kasutuskinnitusega eraldi kontrollitud. Paigaldusraporti enda browser/Vercel väljad jäävad ajalooliselt NOT_CHECKED/READY_NOT_CHECKED.
-- Eraldi pildihoolduse seisukontrolli 503 põhjus vajab täpset diagnostikat. Tegelik sisu kustutamine ja pildifailide hilisem lõppkoristus jäävad eri tulemusteks.
+- 6f10bd2 on viimane kasutaja ja GitHubi järgi kinnitatud main / Ready / Production. SQL-koondparandus ei vaja uut rakenduse deployment’i.
+- Vaata kõiki / Vaata vähem ja nelja sisuliigi kustutamine on kasutaja töölaua katses kinnitatud. Selle vastuvõtu piire ei laiendata telefoni ega füüsilise Storage-koristuse kontrolliks.
+- Pildihoolduse uuem kuvatõmmis näitab edukat HTTP 200 autentimist ning SOURCE/terminal claim’i no_work tulemust. Attention-banneri pending=3 ja blocked=1 on eraldi koristusjärjekorra seis; see ei tõenda kolme aegunud kuulutuse ega vana pildi põhjust.
+- Kasutaja kustutab vana testisisu ise. Vana sisu migratsiooni ega automaatset masskustutust ei tehta. Järjekorra täpne klassifikatsioon jääb avamiseelseks piiratud tööks; Uudiste ehitamist see ei peata.
 
 ## Üks järgmine töö
 
-Käivita Macis valmis selqiro-pildihoolduse-kontroll-20261214.zip üks ainult lugemise kontroll HOSTED_PORTAL.md käsuga ja saada selle uus JSON-raport. Päring kontrollib kataloogi, õigusi ning piiratud sisemist koondarvutust; brauseri/Verceli teed see ei jäljenda. 503 põhjus on veel kinnitamata. Lõpetatud Minu ala paigaldajat, rakendusteste, build’i ega andmebaasikirjutust ei korrata. Pärast tõrke lahendamist jätkub kokkulepitud Uudiste vaade.
+Salvesta taastatud SQL-parandus ja vastuvõtt olemasolevale tööharule ning uuenda PR #17. Seejärel ehita esimene päris Uudiste vaade: aktiivne profiil + tema jälgitavad, tavakuulutused/hobusepakkumised ja teated avaldaja kaupa, neli kuulutuse eelvaadet ning eraldi teade. Sama perioodi laiendus ja tagasitee seotakse serveri fikseeritud avaldamispiiriga; uue paigalduse käsk väljastatakse alles valmis kontrollitud paketiga. Kasutajal pole praegu vana käsku vaja korrata.
 
-**Peatumisel:** Säilita kasutaja muudatused ja lõpetatud paigalduse päevikud. Kustutamise kasutuskinnitust ei tühistata eraldi algseisulugemise 503 tõttu. Teadmata põhjust ei asendata oletusega ega parandata pimesi SQL-i või Storage’i kirjutusega. Vana paigaldajat ei korrata; uus diagnostika jääb täpselt piiratud lugemiseks. Pärast iga sisulist tõendit uuenda seisukirjet ja sellest genereeritud üleandmist.
+**Peatumisel:** Säilita valmis ZIP-id, kasutaja muudatused ja lõpetatud päevikud. Ära korda vastu võetud SQL-parandust, rakenduse teste ega build’i ilma uue konkreetse põhjuseta. Ära nimeta kadunud kohalikke teste taastatuks ega tööharu push’i Productioniks. Uudiste uus lähtekood, native/HTTP/kasutuskatse, Maci paigaldus ja tegelik deployment on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/my-area-management-accepted-20261214.json — paigalduse, Productioni ja kasutuskinnituse tõendid ning eraldi 503 piir.
-- docs/continuity/HOSTED_PORTAL.md — käesolev jätk; vana paigaldus on lõpetatud.
-- docs/continuity/proofs/photo-maintenance-diagnostic-20261214/verification.json — uue lugemispaki kontrollid ja räside seos.
-- docs/architecture/my-area-management-20261213.md — kustutamise, piltide ja taastumise leping.
-- docs/continuity/proofs/my-area-management-20261213/verification.json — säilivad ettevalmistuse kontrollid.
-- docs/architecture/profile-announcements-and-own-news-20261212.md — järgnev Uudiste tooteetapp.
+- docs/continuity/photo-cleanup-summary-accepted-20261214.json — lõpetatud SQL-paranduse minimeeritud vastuvõtt.
+- docs/continuity/proofs/photo-cleanup-summary-20261214/recovery-20261215.json — uue taastamise kontroll ja tõendipiirid.
+- docs/continuity/HOSTED_PORTAL.md — käesolev jätk; vana paranduskäsku ei korrata.
+- docs/architecture/photo-maintenance-backlog-20261214.md — pending/blocked ja vana testisisu erinevus.
+- docs/architecture/profile-announcements-and-own-news-20261212.md ning followed-news-grouping-20261124.md — Uudiste ulatus ja koondamine.
 
 ## Säilivad piirid
 
@@ -70,18 +67,18 @@ Käivita Macis valmis selqiro-pildihoolduse-kontroll-20261214.zip üks ainult lu
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
-- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavus a95f83b on 13.12 paigaldatud; Minu ala haldus 6f10bd2 on 14.12 oma tõendiulatuses vastu võetud; enne Uudiseid uuritakse eraldi pildihoolduse 503 tõrget.
+- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavus a95f83b on 13.12 paigaldatud; Minu ala haldus 6f10bd2 on 14.12 oma tõendiulatuses vastu võetud; pildihoolduse koondpäringu SQL-parandus on 14.12 raporti järgi vastu võetud; järgneb Uudiste teostus.
 - Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Minu ala lühivaade ja kustutamine 6f10bd2 on vastu võetud. Edasi pildihoolduse 503 lahendamine → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine.
+- Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Minu ala lühivaade ja kustutamine 6f10bd2 on vastu võetud. Edasi päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine, sealhulgas eraldi pildihoolduse järjekorra klassifikatsioon.
 - 13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta.
 
 ## Keskkond
 
 - Kasutaja Maci olemasoleva Selqiro projekti viimases lõpetatud raportis oli puhas main 6f10bd2 ning kontrollitud remote https://github.com/Taivo17/selqiro.git. Uue Maci kirjutuse eel tuleb tegelik seis uuesti lugeda; vastuvõtt seda ei asenda.
 - Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Salajasi keskkonnafaile ei kopeerita raportisse; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.
-- Algne lõpetatud paigaldusraport ja kõik varasemad päevikud säilivad. Uus diagnostika peab väljastama oma täpse privaatse Downloads-raporti ja valima Finderis selle faili; vana raportit ei nimetata uueks jooksuks.
+- Privaatne lõpetatud SQL-paranduse raport ja ZIP taastati Library-st eraldatud töökoopiasse. Need ei ole Maci praeguse tööpuu uus kontroll; enne tulevast Maci kirjutust tuleb haru/HEAD/tööpuu/index/remote uuesti kontrollida.
 
 ## Ajalugu (mitte praegused käsud)
 

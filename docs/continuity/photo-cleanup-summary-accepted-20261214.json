@@ -1,0 +1,164 @@
+{
+  "format": "selqiro-photo-cleanup-summary-acceptance-v1",
+  "accepted_observation_date": "2026-12-14",
+  "record_recovered_and_reaudited_date": "2026-12-15",
+  "record_status": "recovered_original_release_and_completed_report",
+  "application_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+  "public_branch_recovery_base": "74803668b2d766b7d9ccb43500ec6b6a42791b45",
+  "inputs": {
+    "archive_sha256": "0a6b6e0a69de541369cfc23c14a83c7e1dda6465fc57a7a25ed5fc332ccdbc1c",
+    "installed_report_sha256": "f30c1147a3e2d849bf7922a021ee0fb43d554b81fa40eae7aa1afb39249ad3ee",
+    "diagnostic_report_sha256": "66b995178c9a19f4346b305ecdc937829ab0f6c72591bc95edb6739bad9aaf46",
+    "manifest_sha256": "7ec7040856bcb53bb5e3d5c7d8cbcbff2e7de43f9178ad0e89a541618b8c2b60"
+  },
+  "release_source": {
+    "directory": "scripts/repairs/photo_cleanup_summary/released",
+    "file_count": 21,
+    "manifest_payload_count": 19,
+    "original_bytes_preserved": true,
+    "sql_module": "supabase/releases/photo-cleanup-summary-v1/changes.sql",
+    "sql_module_bytes": 1807,
+    "sql_module_sha256": "d96a1c9d741345c8db82841770bdb68b624aaf12c9b1ad93b8aebd1f75bb3add",
+    "sql_origin": "Decoded exact single module embedded in the sealed apply.sql envelope."
+  },
+  "completed_installation": {
+    "status": "database_installed_and_observed",
+    "started_at_utc": "2026-12-14T21:50:38.107+00:00",
+    "finished_at_utc": "2026-12-14T21:51:06.143+00:00",
+    "query_sequence": [
+      "preflight_read_only",
+      "apply_once",
+      "verify_read_only"
+    ],
+    "durable_intent_preceded_apply": true,
+    "function_oid_owner_acl_preserved": true,
+    "retained_catalog_matches": true,
+    "sql_cli_version": "2.117.0",
+    "recorded_cli_pin_files": 5,
+    "git_before_after_equal": true,
+    "application_write": false,
+    "git_write": false,
+    "storage_action": false,
+    "database_requests": 3,
+    "apply_requests": 1,
+    "parsed_receipts": 3,
+    "completed_commands": 43,
+    "unchanged_git_inspections": 8,
+    "sql_cli_stderr": {
+      "bytes_per_command": 252,
+      "same_digest": true,
+      "raw_content_recovered": false
+    },
+    "unchanged_application_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "observations": [
+      {
+        "slot": 1,
+        "status": "ok",
+        "elapsed_ms": 4347,
+        "pending": 0,
+        "blocked": 0,
+        "needs_attention": 0
+      },
+      {
+        "slot": 2,
+        "status": "ok",
+        "elapsed_ms": 121,
+        "pending": 3,
+        "blocked": 1,
+        "needs_attention": 0
+      },
+      {
+        "slot": 3,
+        "status": "ok",
+        "elapsed_ms": 1996,
+        "pending": 3,
+        "blocked": 1,
+        "needs_attention": 0
+      }
+    ]
+  },
+  "post_repair_user_observation": {
+    "source": "User-provided screenshots from 14 December, interpreted in the conversation; no fresh browser visit or screenshot-byte revalidation in this recovery.",
+    "photo_maintenance_phase": "attention",
+    "summary": {
+      "pending": 3,
+      "blocked": 1,
+      "needs_attention": 0
+    },
+    "worker_started_at_utc": "2026-12-14T21:51:28.594Z",
+    "worker_finished_at_utc": "2026-12-14T21:51:28.880Z",
+    "pass_elapsed_ms": 286,
+    "authentication": {
+      "outcome": "accepted",
+      "http_status": 200,
+      "elapsed_ms": 36
+    },
+    "claim_observations": [
+      {
+        "scope": "source",
+        "outcome": "no_work",
+        "http_status": 200,
+        "elapsed_ms": 130
+      },
+      {
+        "scope": "terminal",
+        "outcome": "no_work",
+        "http_status": 200,
+        "elapsed_ms": 118
+      }
+    ],
+    "stop": {
+      "scope": "account",
+      "stage": "pass",
+      "outcome": "complete"
+    },
+    "confirmed_cleanup_total": 0,
+    "former_503_absent_in_observed_pass": true,
+    "all_profiles_devices_or_load_proven": false,
+    "remaining_cleanup_or_physical_deletion_proven": false
+  },
+  "recovery_verification": {
+    "proof": "docs/continuity/proofs/photo-cleanup-summary-20261214/recovery-20261215.json",
+    "new_offline_tests": {
+      "run": 13,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    },
+    "baseline_diagnostic_reparsed": true,
+    "completed_receipts_reparsed": 3,
+    "exact_nonce_sql_hashes_verified": 3,
+    "live_queries": 0,
+    "installers_run": 0,
+    "application_tests_run": 0,
+    "builds_run": 0,
+    "historical_test_source_or_proof_recovered": false,
+    "historical_reported_counts": {
+      "native": 77,
+      "runner": 33,
+      "acceptance_audit": 81
+    },
+    "historical_counts_rerun_or_recreated": false,
+    "prior_unpushed_git_objects_recovered": false
+  },
+  "remaining_work": {
+    "backlog": "docs/architecture/photo-maintenance-backlog-20261214.md",
+    "old_test_listing_migration_requested": false,
+    "automatic_legacy_content_deletion_authorized_by_this_record": false,
+    "queue_counters_cleared": false
+  },
+  "public_data_boundary": {
+    "raw_reports_or_zip_committed": false,
+    "account_or_profile_identifiers_exported": false,
+    "process_identifiers_or_run_nonces_exported": false,
+    "new_private_catalog_rows_exported": false,
+    "sealed_release_retains_previously_public_target_and_mac_guard_literals": true
+  },
+  "limits": [
+    "Historical native 77 / runner 33 / acceptance-audit 81 results were reported previously; their sources and proof files were not recovered or rerun.",
+    "The old local-only preparation and acceptance Git objects are unavailable; this is recovered release-source parity, not commit reconstruction.",
+    "Parsed receipts were re-encoded for the sealed parsers. Raw CLI stdout and stderr were not recovered; recorded stream digests were not independently reproduced. The three SQL commands each recorded 252 stderr bytes with the same digest, complete streams and exit zero; their stderr content is unknown.",
+    "These are offline checks of the recovered ZIP, reports and repository sources. No database, Storage, credential, app, build or deployment operation was run.",
+    "Stored query receipts establish the bounded 14 December observation, not current live state, load performance, gateway authorization or physical Storage deletion."
+  ]
+}

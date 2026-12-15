@@ -4546,3 +4546,23 @@ Uus eraldi jätk säilitab algse ZIP-i ja päeviku, loeb täpselt seotud checkpo
 Jätku allikad on eraldi `work/teadete-loetavuse-jatk-20261213` harus; rakenduse PR #14 jääb a95f83b peale. Täpne käsk on HOSTED_PORTAL.md-s, tõendipiirid announcement-readability-stopped-20261213.json-is ning jätku kontrollid proofs/announcement-readability-continuation-20261213/verification.json-is. Uus Maci raport, Ready / Production ja päris kasutus on järgmised tõendid.
 
 Jätku kontrollid: 44/44 rühma (18 protsessijälgimine, 15 töövoog, 11 pakend) ja Python 3.9 süntaks läbisid. Tegelik saadetud raport valideeriti eraldi. Päris alamprotsessi- ning Git-katsed jooksid Linuxis koos testipõhise ps-adapteriga; Maci cwd-vaatlused ja Next build olid katses simuleeritud. Vana ZIP taastati bait-baidilt ning viis mature runtime-faili säilisid. Uut rakenduse build’i ega teste arenduskeskkonnas ei korratud.
+
+
+## 15.12.2026 — pildihoolduse paranduse taastamine ja GitHubi luba
+
+- Kasutaja kinnitas GitHubi salvestamise ja töö jätkamise. Varasemast
+  ajutisest töökaustast puudusid viimased kohalikud commit’id ja testifailid.
+  Hoidla taastati GitHubi PR #17 head’ist `7480366`; väljastatud SQL-paranduse
+  ZIP ja lõpetatud raport taastati Library-st eraldi privaatsesse töökausta.
+- ZIP-i avaldamata muutmise asemel säilitatakse released-failid täpselt samade
+  baitidega. Uus offline-taastamiskontroll seob manifesti, range päringukviitungi
+  ning ühe apply/järelkontrolli; kadunud algseid testiallikaid ei fabritseerita.
+- Raport kinnitab 14.12 kell 23:51 Tallinn lõpetatud SQL-koondparanduse,
+  kolme profiili edukad sisemised koondpäringud ning puhta muutumatu main’i
+  `6f10bd2`. Rakenduse/Storage kirjutusi ega uut deployment’i ei olnud.
+- Uuem pending=3 / blocked=1 / no_work seis on eraldi järjekorra klassifikatsioon,
+  mitte automaatne tõend vanade aegunud kuulutuste põhjustatud veast.
+  Vana testisisu migratsiooni ega automaatset kustutamist ei tehta.
+- Uudiste allika- ja kasutajaliidese audit jätkab tegelikku teostust:
+  aktiivse profiili oma + jälgitavate sisu, avaldaja plokid ja sama perioodi
+  avamine. Esimene ulatus on tavakuulutused, hobusepakkumised ja teated.
