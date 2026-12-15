@@ -1,0 +1,458 @@
+{
+  "format": "selqiro-news-mobile-strip-verification-v1",
+  "recorded_date": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "release_base_commit": "e5c45c870483dd6808df5437da87c56cdcce1d7c",
+  "work_branch": "work/uudiste-kerimine-20261215",
+  "scope": [
+    "non-shrinking mobile News publisher offer row",
+    "horizontal keyboard focus and existing detail-return reveal",
+    "UTF-8 and equivalent scroll-gesture corrections to the local browser fixture",
+    "thin UI-only follow-up package binding to the accepted installation"
+  ],
+  "source_sha256_at_recording": {
+    "src/features/news/components/NewsPublisherGroup.tsx": "9e9aa0c0367f4d4851e536a03905e9aa79f86b36b2ffa8e80c1e2e07dba63a47",
+    "src/features/news/components/newsPublisherGroup.module.css": "4bf6f05e2d7f5181817c6fcdbe053d6ffc243eccbdb295cebebb3bd61e296032",
+    "src/features/news/model/newsOfferStrip.ts": "e40a8ef8361c2703e4137cca7e931148b2d785ab4cc3e2bd6bb991bcc033e393",
+    "src/features/news/model/newsReturnContext.ts": "e038754048820d9a7e3843783ab4c24e51afc03b448370492b39744847f1a2cf",
+    "tests/news/client-ui.test.cjs": "1d88afaefc5c3b5ba76ea474adb76e8c00cf977c95aecab49bb323e501504cff",
+    "tests/news/browser-smoke.mjs": "144c6a8a232a3ac89ed784f4aca72e0e025623ce986b0b3f3fb9b694a2e21ab9",
+    "tests/news/mobile-browser-checks.mjs": "43fd9ad84693f8b58b4fa710a81a999472cbd1ab709d9d2e8762553816b9943f",
+    "scripts/releases/news_mobile_strip/package.py": "b48f130833c88d0be0cc2f76714b9ef33813111d8981c7aa51c7410b417f80de",
+    "scripts/releases/news_mobile_strip/settings.py": "cbac3556dd339c707a8bf5a371fdb4424f49abf9d33d81355faec1ed02613ddf",
+    "scripts/releases/news_mobile_strip/README.txt": "25a66193aefe12959c2a808ac87922e542bc152fe5ecf37333b6971e4f855f38",
+    "tests/news-mobile-strip/package.test.py": "a47c92488150a382430834538814bebc3860df70d2e4e69b7d78855ff244a7e8"
+  },
+  "application_tests": {
+    "command": "node --test --test-reporter=tap tests/mobile-layout/header-scroll.test.cjs tests/news/client-return.test.cjs tests/news/client-ui.test.cjs tests/profile-announcements-v1/ui-text-disclosure.test.cjs",
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "log_sha256": "d289748720cd8f51c2a9305d8ea1bb6ed0c2e351c0c9daed22615603b11dabe7"
+  },
+  "eslint": {
+    "files": [
+      "src/features/news/components/NewsPublisherGroup.tsx",
+      "src/features/news/model/newsOfferStrip.ts",
+      "src/features/news/model/newsReturnContext.ts"
+    ],
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "production_build": {
+    "command": "node node_modules/next/dist/bin/next build",
+    "next_version": "16.4.6",
+    "exit_code": 0,
+    "typescript_passed": true,
+    "static_pages_generated": 35,
+    "app_paths_manifest_entries": 76,
+    "required_routes": {
+      "/v2/news/page": true,
+      "/v2/page": true,
+      "/v2/products/page": true,
+      "/v2/services/page": true,
+      "/v2/jobs/page": true,
+      "/v2/messages/page": true,
+      "/v2/messages/[conversationId]/page": true,
+      "/v2/my-area/page": true,
+      "/v2/profile/[slug]/page": true
+    },
+    "log_sha256": "2d94c5b1e0e157714a573f3b74ee804c6ec0d884c2d0364ab684528e0d019fbe",
+    "build_id": "9fFqgjnhCquXTu7qHm9gS",
+    "environment": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://example.invalid",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "synthetic-build-key"
+    },
+    "uses_real_credentials": false,
+    "hosted_functional_test": false,
+    "application_source_sha256": {
+      "src/features/news/components/NewsPublisherGroup.tsx": "9e9aa0c0367f4d4851e536a03905e9aa79f86b36b2ffa8e80c1e2e07dba63a47",
+      "src/features/news/components/newsPublisherGroup.module.css": "4bf6f05e2d7f5181817c6fcdbe053d6ffc243eccbdb295cebebb3bd61e296032",
+      "src/features/news/model/newsOfferStrip.ts": "e40a8ef8361c2703e4137cca7e931148b2d785ab4cc3e2bd6bb991bcc033e393",
+      "src/features/news/model/newsReturnContext.ts": "e038754048820d9a7e3843783ab4c24e51afc03b448370492b39744847f1a2cf"
+    },
+    "preceding_build": {
+      "exit_code": 0,
+      "log_sha256": "a942a82b8d435a4275330e55fd5b16d0e9e428cf716a2e38def03cd68fb63124",
+      "reason_for_final_build": "The keyboard-focus correction changed application source after the initial CSS build; the final build binds that source."
+    }
+  },
+  "production_css_geometry": {
+    "status": "PASS",
+    "browser": "158.0.8127.0",
+    "comparisons": 15,
+    "viewports_px": [
+      320,
+      390,
+      430,
+      768,
+      1280
+    ],
+    "card_counts": [
+      2,
+      3,
+      4
+    ],
+    "method": "Local Chromium uses actual baseline/new NewsPublisherGroup and NewsListingPreview SSR component DOM, captured original production-build CSS for baseline and all CSS chunks from the fresh production Next build for the fix; production module class names observed in these chunks and mapped into actual SSR DOM. Synthetic public content with 2/3/4 cards, avatar and image-loading hooks stubbed; no hosted DB/storage/account operations. Main/News outer layout classes match actual components.",
+    "measured_build_id": "8QSrAyNgBtGdi_DGwpoE3",
+    "final_build_css_matches_measured_bytes": true,
+    "production_css_files": [
+      {
+        "path": ".next/static/chunks/0sq8_cy59bcmx.css",
+        "sha256": "d91b4633ca783c33f4d83c47514c778f41d9121b53fba49cc0378099bbf42af9"
+      },
+      {
+        "path": ".next/static/chunks/1jpt9vivit0_r.css",
+        "sha256": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+      },
+      {
+        "path": ".next/static/chunks/27z0onabpmn-b.css",
+        "sha256": "bc5c51e15ae07ec526b8c9c4cbd235529c288c3db4babe47493d93c875eee6e0"
+      }
+    ],
+    "observed_module_classes": {
+      "offerStrip": "YK6hrq_offerStrip",
+      "offerItem": "YK6hrq_offerItem"
+    },
+    "source_hashes_at_geometry_measurement": {
+      "beforeComponent": "9ee166ea89625fea8242aca410eceba6a16943eea4f91ceddcc319bb85f17d14",
+      "beforeBuiltCSS": "f57b98b420e241332bb15cb4f18b3c9371b6f6cd49ddf25bbeeaddb365d71826",
+      "afterModuleSource": "4bf6f05e2d7f5181817c6fcdbe053d6ffc243eccbdb295cebebb3bd61e296032",
+      "afterProductionCSS": "22c1654dcd7dcc383622b6ee4a5da14d165660f1d5dea46d36b53b51c8814817",
+      "afterComponent": "8f886a3c1e832b50ee25772daf079ff2f05adf38ce872498cd1b342a09f6929f"
+    },
+    "raw_evidence_sha256": "a3b1d7baf425793ac826212985d9c5e6f43056b6c52c4cb628999de56499edc7",
+    "baseline_reproduced": true,
+    "cases": [
+      {
+        "viewport_px": 320,
+        "cards": 2,
+        "before_card_width_px": 117,
+        "after_card_widths_px": [
+          201.71875,
+          201.71875
+        ],
+        "container_width_px": 254,
+        "content_width_px": 423,
+        "horizontal_scroll_after_wheel_px": 169,
+        "document_width_px": 320,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 320,
+        "cards": 3,
+        "before_card_width_px": 74,
+        "after_card_widths_px": [
+          201.71875,
+          201.71875,
+          201.71875
+        ],
+        "container_width_px": 254,
+        "content_width_px": 637,
+        "horizontal_scroll_after_wheel_px": 383,
+        "document_width_px": 320,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 320,
+        "cards": 4,
+        "before_card_width_px": 52.5,
+        "after_card_widths_px": [
+          201.71875,
+          201.71875,
+          201.71875,
+          201.71875
+        ],
+        "container_width_px": 254,
+        "content_width_px": 851,
+        "horizontal_scroll_after_wheel_px": 597,
+        "document_width_px": 320,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 390,
+        "cards": 2,
+        "before_card_width_px": 152,
+        "after_card_widths_px": [
+          259.109375,
+          259.109375
+        ],
+        "container_width_px": 324,
+        "content_width_px": 538,
+        "horizontal_scroll_after_wheel_px": 214,
+        "document_width_px": 390,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 390,
+        "cards": 3,
+        "before_card_width_px": 97.328125,
+        "after_card_widths_px": [
+          259.109375,
+          259.109375,
+          259.109375
+        ],
+        "container_width_px": 324,
+        "content_width_px": 809,
+        "horizontal_scroll_after_wheel_px": 485,
+        "document_width_px": 390,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 390,
+        "cards": 4,
+        "before_card_width_px": 70,
+        "after_card_widths_px": [
+          259.109375,
+          259.109375,
+          259.109375,
+          259.109375
+        ],
+        "container_width_px": 324,
+        "content_width_px": 1080,
+        "horizontal_scroll_after_wheel_px": 650,
+        "document_width_px": 390,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 430,
+        "cards": 2,
+        "before_card_width_px": 172,
+        "after_card_widths_px": [
+          288,
+          288
+        ],
+        "container_width_px": 364,
+        "content_width_px": 596,
+        "horizontal_scroll_after_wheel_px": 232,
+        "document_width_px": 430,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 430,
+        "cards": 3,
+        "before_card_width_px": 110.65625,
+        "after_card_widths_px": [
+          288,
+          288,
+          288
+        ],
+        "container_width_px": 364,
+        "content_width_px": 896,
+        "horizontal_scroll_after_wheel_px": 532,
+        "document_width_px": 430,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 430,
+        "cards": 4,
+        "before_card_width_px": 80,
+        "after_card_widths_px": [
+          288,
+          288,
+          288,
+          288
+        ],
+        "container_width_px": 364,
+        "content_width_px": 1196,
+        "horizontal_scroll_after_wheel_px": 600,
+        "document_width_px": 430,
+        "window_scroll_unchanged": true,
+        "layout": "flex"
+      },
+      {
+        "viewport_px": 768,
+        "cards": 2,
+        "before_card_width_px": 329,
+        "after_card_widths_px": [
+          329,
+          329
+        ],
+        "container_width_px": 678,
+        "content_width_px": 678,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 768,
+        "window_scroll_unchanged": true,
+        "layout": "grid"
+      },
+      {
+        "viewport_px": 768,
+        "cards": 3,
+        "before_card_width_px": 329,
+        "after_card_widths_px": [
+          329,
+          329,
+          329
+        ],
+        "container_width_px": 678,
+        "content_width_px": 678,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 768,
+        "window_scroll_unchanged": false,
+        "layout": "grid"
+      },
+      {
+        "viewport_px": 768,
+        "cards": 4,
+        "before_card_width_px": 329,
+        "after_card_widths_px": [
+          329,
+          329,
+          329,
+          329
+        ],
+        "container_width_px": 678,
+        "content_width_px": 678,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 768,
+        "window_scroll_unchanged": false,
+        "layout": "grid"
+      },
+      {
+        "viewport_px": 1280,
+        "cards": 2,
+        "before_card_width_px": 256.5,
+        "after_card_widths_px": [
+          256.5,
+          256.5
+        ],
+        "container_width_px": 1070,
+        "content_width_px": 1070,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 1280,
+        "window_scroll_unchanged": true,
+        "layout": "grid"
+      },
+      {
+        "viewport_px": 1280,
+        "cards": 3,
+        "before_card_width_px": 256.5,
+        "after_card_widths_px": [
+          256.5,
+          256.5,
+          256.5
+        ],
+        "container_width_px": 1070,
+        "content_width_px": 1070,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 1280,
+        "window_scroll_unchanged": true,
+        "layout": "grid"
+      },
+      {
+        "viewport_px": 1280,
+        "cards": 4,
+        "before_card_width_px": 256.5,
+        "after_card_widths_px": [
+          256.5,
+          256.5,
+          256.5,
+          256.5
+        ],
+        "container_width_px": 1070,
+        "content_width_px": 1070,
+        "horizontal_scroll_after_wheel_px": 0,
+        "document_width_px": 1280,
+        "window_scroll_unchanged": true,
+        "layout": "grid"
+      }
+    ],
+    "errors": [],
+    "interpretation": "All mobile widths are independent of card count; actual horizontal wheel input moves the strip, not the document. Final build CSS is byte-identical to the measured production CSS. The later keyboard helper does not change DOM layout and is exercised by the full browser suite."
+  },
+  "browser_integration": {
+    "status": "PASS",
+    "executed_cases": 13,
+    "browser": "158.0.8127.0",
+    "boundary": "Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text and listing return button; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.",
+    "cases": [
+      "Desktop shows ten author groups with four offer previews and a separately reserved announcement.",
+      "The existing public notice text expansion and thumbnail gallery work inside News.",
+      "Publisher collection uses exact snapshot and ordinary 24-item pages.",
+      "Listing detail return rereads the same author page and snapshot without storing content.",
+      "New content produces an explicit refresh action while the current collection remains stable.",
+      "390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.",
+      "Returning from a mobile offer reveals its card in the horizontal row, keeps the saved vertical anchor and rereads the same News snapshot without storing content.",
+      "Identity switching aborts an in-flight collection and rejects its late response.",
+      "The 390px shared header is one compact row, hides down and returns up without changing document height; options/focus pin it visible, language changes and Escape work.",
+      "320px width keeps the active identity and both options/identity menus inside the viewport without horizontal page overflow.",
+      "Rendered announcement previews clamp to four lines, preserve full saved text, expand/collapse from the keyboard, omit short/four-line toggles and remeasure on resize, including hard breaks and long words.",
+      "The actual conversation viewport hook follows nested history scrolling and the released header space; its composer remains visible and textarea scrolling does not hide the header. Native phone keyboards require user verification.",
+      "Reduced-motion preference disables the mobile header animation; desktop retains the visible shared navigation after scrolling."
+    ],
+    "errors": [],
+    "blocked_requests": [],
+    "proof_sha256": "5ca4af8a4d570a0682e61f7eec07e5ce66aa01d6eacc5b3f14f475480ba3f296",
+    "log_sha256": "12ca7023dba69c86c6885631841417d75ee4404aea6eec210d700cfe056573f1",
+    "native_phone_keyboard_test": false,
+    "runtime": "Scratch-only Chromium runtime; repository dependency files are unchanged."
+  },
+  "diagnostic_runs_preserved": [
+    {
+      "status": "FAIL",
+      "proof_sha256": "6a94b77ee9ea2990249cc9884823c38d9c94474acc62860f897203cd852f1ede",
+      "cause": "Synthetic HTTP/HTML fixture omitted UTF-8; the Estonian disclosure label was decoded incorrectly. Corrected fixture encoding only."
+    },
+    {
+      "status": "FAIL",
+      "proof_sha256": "adafd488588694d35556dcf8cca1e1d07df859f35f7b9a0b4094740c32af3c04",
+      "cause": "Native keyboard focus left a partially visible card clipped. Added shared horizontal reveal only for focus-visible; preserved pointer/touch behavior."
+    },
+    {
+      "status": "FAIL",
+      "proof_sha256": "c2a89f30c152fa9f1d94aa6d8670eaa304d5d10f489c670a85d53ebdb2caf35b",
+      "cause": "Chat fixture sent one upward wheel sample after a scroll-range change. Kept the same 90px travel as two 45px samples, matching existing gesture/rebase semantics; no header source change."
+    }
+  ],
+  "release_adapter": {
+    "new_binding_tests": 5,
+    "new_binding_tests_passed": true,
+    "command": "python3 -I -B tests/news-mobile-strip/package.test.py",
+    "exit_code": 0,
+    "log_sha256": "daefdddcdb11e1b59d39c022503d946dea8e50ff5f04fc0f96ef98ba5a5ce1c6",
+    "inherited_runtime_tests": 20,
+    "inherited_runtime_tests_passed": true,
+    "inherited_observation": "Delegated fresh execution of unchanged tests/mobile-layout/runner.test.py; historical runner proof remains unchanged.",
+    "unchanged_runtime_sources": {
+      "scripts/releases/mobile_layout/bootstrap.py": "13d09a46a2dc5e43a085b0751e8be20439124f86d1dec603fbee0837b54650ad",
+      "scripts/releases/mobile_layout/journal.py": "c696d3f2c7140170e9489f36cb153e420f5b0dde90421374688cc89f4d206203",
+      "scripts/releases/mobile_layout/verification.py": "f448697b545f8080250904509f5220a71383886ae702cb190b9d80fc451f6822",
+      "scripts/releases/mobile_layout/workflow.py": "3929ecafe8ab0ecf695ccb4cb5b36f674e675fcd14000d034db5e74d9b9f0894",
+      "scripts/releases/my_area_management/support.py": "7687ee4e9e1434ce74067cc40c2667a2795926bc9f7f0dc824af91192f7c8791",
+      "scripts/releases/my_area_management/supervision.py": "66bb62c7cc65b84b09ba9ac4f536d6bf4271e3ec6ba315abb57ca8cffc07419e",
+      "scripts/releases/my_area_management/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+      "scripts/releases/my_area_management/git_guard.py": "dd788d65cf9f72e5d7e06980b9b4430d8bdb27a7b76b860ac850af07091cf7c4",
+      "scripts/releases/my_area_management/build_outputs.py": "3aab81f714bbdf91d7e0c8a492de9782624f9d48f9641919999221e5ba9dd8a3",
+      "scripts/releases/my_area_management/verification.py": "13a2fc3fc0310f9408c36cc43d62b49a8148c0d14d36e27abc604dea3f7d5feb",
+      "scripts/releases/profile_announcements/process_snapshot.py": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+      "scripts/releases/profile_announcements/process_cleanup.py": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+      "scripts/releases/profile_announcements/error_summary.py": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+      "scripts/releases/profile_announcements/transport.py": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+      "scripts/releases/profile_announcements/runtime_check.py": "7433c89838cf638122a12f6bd6ee655b01f89698eed28b22d5c4caf8d60a88a8"
+    },
+    "accepted_packager_sha256": "a686e9fdf8db5159363854acb06d5681cb5c4e1ad2cd923b34aa031259ccffa0",
+    "issued_archive_unchanged": true,
+    "single_parent_required": true,
+    "database_operations": false,
+    "user_mac_execution": false,
+    "boundary": "Package tests use synthetic committed blobs and mocked read-only Git boundaries, real temporary ZIP creation and unchanged bootstrap imports. The issued archive is independently verified after the exact Git commit is created."
+  },
+  "limits": [
+    "Synthetic local browser fixtures do not access hosted DB, Storage or real accounts.",
+    "Real phone swiping, native keyboard behavior and the new Production install still require user confirmation.",
+    "No database, Storage, dependency or user-content operation is part of this fix.",
+    "Prior failed browser diagnostics and the issued original ZIP are preserved; their historical results are not overwritten."
+  ]
+}

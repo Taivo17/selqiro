@@ -88,7 +88,10 @@ export async function checkMobileLayout(page,origin,out,proof){
   const hiddenHeight=await thread.evaluate(element=>element.clientHeight);
   assert.ok(hiddenHeight>=840);
   assert.ok(await page.getByRole('button',{name:'Fixture send'}).evaluate(element=>element.getBoundingClientRect().bottom<=innerHeight+1));
-  await pane.hover();await page.mouse.wheel(0,-90);await hidden(page,false);
+  // Reclaimed header space changes the pane's scroll range; the first sample
+  // rebases that geometry before the continuing upward gesture reveals it.
+  await pane.hover();await page.mouse.wheel(0,-45);await frames(page);
+  await page.mouse.wheel(0,-45);await frames(page);await hidden(page,false);
   await page.waitForFunction(()=>document.querySelector('[data-conversation-fixture]').clientHeight<800);
   const textarea=page.getByRole('textbox',{name:'Fixture message'});await textarea.focus();
   await textarea.evaluate(element=>{element.scrollTop=element.scrollHeight;});await frames(page);

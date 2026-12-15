@@ -8,7 +8,9 @@ import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import PublicAnnouncementCard from "../../profile-announcements/components/PublicAnnouncementCard";
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
 import { newsMessages } from "../model/newsMessages";
+import { revealNewsOfferInStrip } from "../model/newsOfferStrip";
 import { newsButton, newsLink } from "./newsStyles";
+import styles from "./newsPublisherGroup.module.css";
 
 export type NewsRemember = (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 export default function NewsPublisherGroup({group, ownIdentityId, disabled, remember, open}: {
@@ -35,8 +37,11 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
     {group.previews.length ? <div>
       <h2 className="mb-3 text-sm font-bold text-amber-900">{t("listings")}</h2>
       <ul data-news-offer-strip aria-label={`${author.displayName} · ${t("listings")}`} tabIndex={0}
-        className="grid min-w-0 max-w-full auto-cols-[minmax(0,min(82%,18rem))] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-px-1 px-1 pb-2 pt-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 md:auto-cols-auto md:grid-flow-row md:grid-cols-2 md:overflow-visible lg:grid-cols-4">
-        {group.previews.map(item => <li key={`${item.contentType}:${item.id}`} className="min-w-0 snap-start">
+        onFocusCapture={event => {
+          if (event.target.matches(":focus-visible")) revealNewsOfferInStrip(event.target.closest<HTMLElement>("[data-news-anchor]"));
+        }}
+        className={`${styles.offerStrip} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700`}>
+        {group.previews.map(item => <li key={`${item.contentType}:${item.id}`} className={styles.offerItem}>
           <NewsListingPreview item={item} onOpen={(event, card) => remember(event, newsListingHref(card))} />
         </li>)}
       </ul>

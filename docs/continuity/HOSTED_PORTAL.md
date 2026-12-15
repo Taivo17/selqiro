@@ -1,87 +1,83 @@
-# Selqiro — telefoni vaate paigaldamine
+# Selqiro — Uudiste telefonirea paranduse paigaldamine
 
 Seis: 15.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
 
-## Paigaldatud alus ja uus töö
+## Paigaldatud alus ja leitud puudus
 
-Viimane kinnitatud main ja **Ready 57s / Production** on Uudiste
-`cbf82d43a378e29ca8c94cd5f431bb838b2d01e6`. Selle Maci paigalduse 50 testi,
-build, SQL-järelkontroll ja kahe profiili töölauavaade on vastu võetud failis
-`profile-news-accepted-20261215.json`. Lõpetatud Uudiste paigaldajat ega SQL-i
-uuesti ei käivitata.
+Telefoni väljalase **e5c45c8** on paigaldatud: Maci lõpetatud raport, puhas
+main, üks kontrollitud push, ühendatud PR #20 ning **Ready 27s / Production**
+kattuvad. Selle 26 testi, handoff ja build on vastu võetud failis
+`mobile-layout-installed-strip-regression-20261215.json`.
 
-Kasutaja hilisemad telefonipildid kinnitavad Uudiste kuvamist ning näitavad
-kõrget päist, kaheks reaks jagunevaid kuulutusi ja pikka teate eelvaadet.
-Uus tööharu `work/telefoni-vaade-20261215` muudab neid kolme kasutuskohta:
+Kasutaja telefonikontroll leidis, et Uudiste ühe avaldaja kaardid tõmbuvad
+arvu kasvades kokku. Küljele kerimise asemel mahuvad kõik kaardid kitsalt
+samasse ritta. Vana paigaldus on lõpetatud; järgmine on eraldi väike parandus.
 
-- Üks madal ühine päis: logo, aktiivne profiil ja valikute nupp. Keel ning
-  väljalogimine on menüüs; alla kerides päis peitub, üles kerides naaseb.
-- Ühe avaldaja kuni neli kuulutuse eelvaadet on telefonis üks küljele keritav
-  rida. Detailist naastes tuuakse valitud kaart rea sees nähtavale.
-- Teate eelvaade näitab kuni nelja tegelikku tekstirida; pikem tekst avaneb
-  samas kaardis. Sama komponent on Uudistes ja avalikul profiilil.
-
-Ühine päis katab ka kuulutused, teenused, töö, sõnumid ja Minu ala.
-Andmebaasi, Storage’i, sõltuvusi ega kasutaja sisu see väljalase ei muuda.
+Uus CSS-reegel hoiab kaardid telefonis sama laiad sõltumata sellest, kas
+reas on kaks, kolm või neli kuulutust. Ülejäänud kaartideni saab küljele
+kerides; järgmise kaardi serv jääb nähtavale. Töölaua veerud säilivad.
+Päise, teate teksti, päringute ja sisu lepinguid selles paranduses ei muudeta.
 
 ## Üks uus paigalduskäsk
 
-Laadi uus `selqiro-telefoni-vaade-20261215.zip` alla ja paki Downloads-kausta.
+Laadi **selqiro-uudiste-kerimine-20261215.zip** alla ja paki Downloads-kausta.
 Tavapärases Terminalis käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-telefoni-vaade-20261215/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-uudiste-kerimine-20261215/uuenda.py" --publish
 ```
 
-Pakett seob ühe uue commit’i täpse puu ja ainsa parent’iga `cbf82d4`.
+Uus pakett seob ühe uue commit’i täpse puu ja ainsa parent’iga `e5c45c8`.
 Paigaldaja nõuab puhast canonical `~/selqiro` main-haru ja senist kontrollitud
-GitHubi origin’i. Ta kontrollib ja paigaldab täpse kandidaadi, käivitab
-26 sihitud testi, genereeritud üleandmise kontrolli ning ühe värske build’i.
-Alles kinnitatud sisendite/väljundite järel saadetakse sama commit main’i.
-Eelvaate PR-i enne selle jooksu lõppu ei ühendata.
+GitHubi origin’i. Ta paigaldab täpse kandidaadi, käivitab **28 sihitud testi**,
+genereeritud üleandmise kontrolli ning ühe värske build’i. Alles kinnitatud
+sisendite ja väljundite järel saadetakse sama commit main’i. Eelvaate PR-i
+enne selle jooksu lõppu ei ühendata. SQL-i ega sõltuvuste paigaldamist ei ole.
 
 Saada lõpus `SAADA SEE FAIL:` real nimetatud JSON-fail, mille Finder valib.
 Kui raportit ei teki, saada kuvatud `STOP:` rida. Raporti üleandmise tõrge
-võib tekkida juba lõpetatud paigalduse järel; päevik säilib ning uus käivitus
-ei korda lõpetatud installi, build’i ega push’i. Ebaselget push’i kontrollitakse
+võib tekkida juba lõpetatud paigalduse järel; päevik säilib. Lõpetatud jooksu
+kordamine ei korda installi, build’i ega push’i. Ebaselget push’i kontrollitakse
 ainult remote’i lugemisega. Vanu raporteid ja väljastatud pakke ei kirjutata üle.
 
-## Kontrollitud ja veel kinnitatav
+## Kontrollitud tulemus
 
-26 rakenduse testi, 16 muudetud TS/TSX faili ESLint ning värske Next.js 16.4.6
-build läbisid. Build kasutas ainult sünteetilisi avalikke Supabase’i seadeid,
-kontrollis tüüpe, genereeris 35 staatilist lehte ja 76 app-teed; kõik üheksa
-nõutud V2 teed on olemas. Uue paigaldaja 20 kontrolli ja sõltumatu ülevaatus
-läbisid; 11 vana runtime-mooduli baidid säilivad. Täpne tõend:
-`proofs/mobile-layout-20261215/verification.json`.
+28 rakenduse testi, kolme muudetud TS/TSX faili ESLint ning värske Next.js 16.4.6
+build koos tüübikontrolliga läbisid. Build kasutas ainult sünteetilisi avalikke
+Supabase’i seadeid; hosted-päringuid sellest ei järeldata.
 
-Päris React/CSS brauserifixture kompileerus, kuid Chromiumi tegelik binaar
-puudub. Ühtegi brauseri käitumiskontrolli ei käivitatud. Maci paigaldust,
-Productionit ega päris telefoni selle kohaliku build’i põhjal ei kinnitata.
+Päris Chromium 158.0.8127.0 kordas vana kokkuvajumise ning kinnitas paranduse
+15 võrdluses: kaks, kolm ja neli kaarti laiustel 320, 390, 430, 768 ja 1280 px.
+Kontroll läbis ka värske build’i tegelike tootmisstiilidega. 390 px vaates on
+uus kaart kõigi kolme arvu korral umbes 259 px lai; rea tegelik külgkerimine
+liigutab kaarte ning kogu leht jääb oma laiusesse. Arvuti 2/4 veergu säilivad.
 
-Pärast raportit ja sama commit’i **Ready / Production** seisundit kontrolli
-telefonis kolme rühma:
+Tegelik React/CSS brauserikomplekt läbis ka 13 kasutusjuhtu, sealhulgas
+klaviatuuriga viimase kaardini liikumise, detailist tagasitee, päise/menüüd,
+teate avamise ja vestlusala. Need on kohalikud sünteetilised kasutusteed.
 
-1. Uudistes külgkerimine, viimase kaardi avamine ja tagasi tulles sama kaardi
-   nähtavus. Teate neli esimest rida, „Näita kogu teksti” ja „Näita vähem”.
-2. Alla kerides päis kaob, üles liikudes naaseb; aktiivne profiil ja
-   keelemenüü on kasutatavad. Vaata sama käitumist ka teistes V2 vaadetes.
-3. Vestluse ajalugu kerib; avatud klaviatuuriga jääb kirjutusväli nähtavale.
-   Menüüd ja klaviatuurifookus ei tohi jääda peidetud päise taha.
+Õhukese paketisidumise viis kontrolli ja muutmata runtime’i 20 kontrolli
+läbisid; 15 varasemat runtime-allikat ning vana pakk säilivad. Täpne tõend:
+`proofs/news-mobile-strip-20261215/verification.json`.
 
-Säilivad Uudiste galerii, perioodi avamise/tagasitee, vanemate 7 päeva ning
-järgmise päris postituse teadliku värskendamise kasutuskontrollid. Staatilised
-pildid ei kinnita nende nuppude klõpsamist. Seejärel jätkub kokkulepitud
-esiletõstmise etapp.
+## Pärast sama commit’i Ready / Production seisundit
+
+1. Ava telefonis Uudised. Kahe, kolme ja nelja kuulutusega profiilidel peavad
+   kaardid olema loetava laiusega ühes küljele keritavas reas.
+2. Keri viimase kuulutuseni, ava see ja mine tagasi Uudistesse. Sama kaart
+   peab olema jälle nähtaval ning leht ei tohi hakata küljele liikuma.
+
+Varasemad telefoni järelkontrollid säilivad: päise peitumine/naasmine ja
+keelemenüü, teate kogu teksti avamine/sulgemine ning sõnumivälja nähtavus
+päris telefoni klaviatuuriga. Staatilised pildid ei kinnita kõiki tegevusi.
+Seejärel jätkub kokkulepitud esiletõstmise etapp.
 
 ## Säilivad piirid
 
-Uudistes on aktiivse profiili enda ja praeguste jälgitavate avalikud
-tavakuulutused, hobusepakkumised ning teated. Teenused ja töö lisanduvad
-hiljem eraldi sündmuslepinguga. Nelja eelvaate piir, eraldi teade ja
-serveris piiratud leheküljed säilivad.
+Uudistes on aktiivse profiili enda ja jälgitavate avalikud tavakuulutused,
+hobusepakkumised ning teated. Nelja eelvaate piir, eraldi teade ja serveris
+piiratud leheküljed säilivad. Teenused ja töö lisanduvad hiljem eraldi lepinguga.
 
-Varem paigaldatud pildihoolduse SQL-koondparanduse vastuvõtt säilib.
-`pending=3 / blocked=1 / no_work` on eraldi järjekorra seis; vana testisisu
-kustutab kasutaja ise. Selle klassifikatsioon jääb avamiseelseks tööks:
-`../architecture/photo-maintenance-backlog-20261214.md`.
+Minu ala kustutamise ning pildihoolduse SQL-koondparanduse vastuvõtud säilivad.
+`pending=3 / blocked=1 / no_work` järjekorra klassifikatsioon jääb avamiseelseks
+eraldi tööks. Vana testisisu kustutab kasutaja ise.

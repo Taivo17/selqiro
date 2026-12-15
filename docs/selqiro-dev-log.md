@@ -4670,3 +4670,39 @@ Vastuvõtuharu 21ebdf1 dokumendid liidetakse uue kandidaadi puusse;
 algne haru ja ajalooline vastuvõtt säilivad. Production on kuni uue Maci
 raporti ja matching-deployment’i kinnituseni cbf82d4. Täpne proof:
 `docs/continuity/proofs/mobile-layout-20261215/verification.json`.
+
+
+## 15.12.2026 — telefoni paigaldus vastu võetud; Uudiste rea kokkuvajumise parandus
+
+Maci lõpetatud raport, väljastatud ZIP, manifest, 4205 lähtefaili ja puu
+kinnitavad e5c45c8 paigaldust. Üks fetch/fast-forward, 26 testi, handoff,
+üks build ja üks kontrollitud push läbisid; lõppseis oli puhas main.
+Sama commit on ühendatud PR #20-s ja Ready 27s / Productionis.
+Minimeeritud vastuvõtt on mobile-layout-installed-strip-regression-20261215.json.
+
+Kasutaja leidis siiski telefonis paigutusvea: suurem kaartide arv surus
+kõik kaardid järjest kitsamaks ning külgkerimist ei tekkinud. Väljastatud
+minmax(0, min(82%,18rem)) grid-reegel lubas rajad kokku tõmmata. Uus scoped
+CSS kasutab mittekahanevaid 82% kaarte ülempiiriga 18rem ning loomulikku
+horisontaalset flex-rida; töölaua kaks/neli veergu säilivad. Jagatud väike
+abifunktsioon toob kaardi nähtavale klaviatuurifookusega ja detailist tagasi
+naastes, kogu lehe horisontaalset asukohta või fookust muutmata.
+
+28/28 sihitud testi, kolme TS/TSX-faili lint ja lõplik värske Next.js 16.4.6
+build koos tüübikontrolliga läbisid. Chromium 158 kordas vana vea ning
+kinnitas paranduse 15 võrdluses: 2/3/4 kaarti laiustel 320/390/430/768/1280 px.
+Värske build’i tegelike CSS-failide mõõtmised läbisid; lõpliku build’i CSS
+on nende baitidega sama. Päris React/CSS brauserikomplekt läbis 13 kasutusjuhtu
+ilma JS-vigade või väliste päringuteta, sealhulgas külgkerimine, fookus,
+detailist ankrusse tagasitulek, päis, tekst ja vestlusala. Puuduvad fixture’i
+UTF-8 päised ning ühe sündmusega üleskerimise katse korrastati; tegelikku
+päise ega teate lähtekoodi ei muudetud. Varasemad ebaõnnestunud katsed säilivad.
+
+Uus õhuke package.py seob täpse e5c45c8 lapscommit’i ja kasutab muutmata
+varasemat pakendajat ning 15 runtime-allikat. Viis uut paketisidumise kontrolli
+ja 20 varasemat runtime-kontrolli läbisid. Vana ZIP, runtime ja tõendid säilivad.
+Uus käsk on HOSTED_PORTAL.md-s; Maci raport, sama commit’i Production ja
+päris telefoni kasutus on järgmised eraldi kinnitused. SQL-i, sõltuvusi ega
+kasutaja sisu ei muudeta. Seejärel jätkub kokkulepitud esiletõstmine.
+
+Täpne tõend: docs/continuity/proofs/news-mobile-strip-20261215/verification.json.

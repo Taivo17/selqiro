@@ -1,0 +1,84 @@
+{
+  "format": "selqiro-mobile-layout-installed-strip-regression-v1",
+  "recorded_on": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "decision": {
+    "installation": "accepted",
+    "production_deployment": "observed_ready",
+    "mobile_news_strip": "acceptance_failed",
+    "next_step": "correct_news_card_width_and_horizontal_overflow_in_a_new_ui_only_release",
+    "repeat_completed_installation": false
+  },
+  "release": {
+    "base_commit": "cbf82d43a378e29ca8c94cd5f431bb838b2d01e6",
+    "candidate_commit": "e5c45c870483dd6808df5437da87c56cdcce1d7c",
+    "candidate_tree": "0da0aa2564da9bf28b2cc139e0bcee3f1b395cfa",
+    "exact_single_parent_verified": true,
+    "archive_sha256": "a6ad31acb95b6955eb22de2c2cdd6994825e6f65ab3f9c91872c3e4b69378d57",
+    "archive_bytes": 36870,
+    "manifest_sha256": "cbf0ce63807ed39794b7fe6f6f721bd4dc842c80a480438c90921db2463cb617",
+    "archive_files": 18,
+    "payload_hashes_and_committed_bytes_verified": true,
+    "sealed_entry_matches_committed_template": true
+  },
+  "report": {
+    "sha256": "ec2ff9be9d7bb5668e3c77a9a7eeed6d702cc85bb2ba0c458e79653f7cbb0491",
+    "bytes": 419208,
+    "manifest_matches_issued_archive": true,
+    "stage": "complete",
+    "push": "verified",
+    "last_stop": null,
+    "started_at_utc": "2026-12-15T10:01:25.463+00:00",
+    "finished_at_utc": "2026-12-15T10:02:24.309+00:00",
+    "dependency_install": "not_performed",
+    "database_operations": "not_in_release_scope"
+  },
+  "source_and_execution_audit": {
+    "committed_files": 4205,
+    "source_sha256": "fdc7e7b315f851955dd35de7717c71f52c6131519553181368cb49f60fc032cf",
+    "source_digest_recomputed_from_immutable_git_blobs": true,
+    "inputs_sha256": "8b8e42e77515b16c12674f8e7ba6685d820d6ab5d31335a4606296d41ab6bc6b",
+    "inputs_digest_recomputed": true,
+    "build_proof_sha256": "aa5d588e0f1cc5620902062e1e438693dd00341085e521d2ecf0c07826d20105",
+    "build_proof_digest_recomputed": true,
+    "build_artifacts_sha256": "b3f9556d32f3a2225ac139f81e36cf92ceddadf805ad89630500de92a8882d77",
+    "dependency_fingerprint_sha256": "c02d83bf3d3f30f77070cc5c24ec31ef09a25c29566f2f0b463fe0c9be0594f1",
+    "command_count": 226,
+    "all_recorded_processes_completed_and_cleanup_confirmed": true,
+    "tests": { "passed": 26, "failed": 0, "skipped": 0, "cancelled": 0, "todo": 0 },
+    "generated_handoff": "passed",
+    "next_build": { "version": "16.4.6", "compiled_successfully": true, "attempts": 1 },
+    "fetch_attempts": 1,
+    "fast_forward_attempts": 1,
+    "push_attempts": 1,
+    "tests_handoff_build_preceded_push": true,
+    "runtime_observation_phases": [ "before_source_install", "before_local_checks", "before_publish" ],
+    "all_runtime_observations": "no_related_runtime_observed",
+    "final_reported_local_main": "e5c45c870483dd6808df5437da87c56cdcce1d7c",
+    "final_reported_worktree_clean": true,
+    "post_push_remote_main_readback_sha256": "36b4db02c64ff479ca1eca78130e06d27ace044a98bd50075353271c5119d28e",
+    "remote_readback_matches_candidate": true
+  },
+  "independent_hosted_observation": {
+    "source": "independent_github_connector_read",
+    "main_commit": "e5c45c870483dd6808df5437da87c56cdcce1d7c",
+    "pull_request": { "number": 20, "state": "closed", "merged": true, "merge_commit": "e5c45c870483dd6808df5437da87c56cdcce1d7c" },
+    "vercel_check": "success"
+  },
+  "user_visual_observations": {
+    "source": "user_supplied_screenshots",
+    "deployment": { "commit": "e5c45c8", "environment": "Production", "status": "Ready", "build_seconds": 27 },
+    "announcement_preview": "four_lines_visible_before_expansion",
+    "mobile_header": "hidden_state_visible_in_screenshots",
+    "news_listing_strip": "cards_squeezed_together_instead_of_readable_horizontal_scrolling",
+    "overall_mobile_acceptance": "failed_news_strip_requires_follow_up"
+  },
+  "evidence_limits": [
+    "The installation audit verifies the uploaded report against the sealed archive and immutable Git tree; it is not a new read of the current Mac filesystem.",
+    "The runner records Vercel and browser checks as not checked; deployment and visual findings above are separate observations.",
+    "Production readiness does not establish correct mobile layout.",
+    "Static screenshots confirm the visible header and text states, not every scroll direction, keyboard interaction or view.",
+    "The prior browser fixture was compiled but not executed because an actual Chromium binary was unavailable."
+  ],
+  "privacy": "Raw report contents, local paths, account names, process identifiers and environment metadata are omitted."
+}

@@ -45,10 +45,10 @@ const postcss=require('postcss'),tailwind=require('@tailwindcss/postcss');
 const css=(await postcss([tailwind({base:root})]).process(await readFile(path.join(root,'app/globals.css'),'utf8'),{from:path.join(root,'app/globals.css')})).css;
 const js=await readFile(path.join(out,'app.js'));
 const server=createServer((request,response)=>{
-  if(request.url==='/app.js'){response.setHeader('content-type','application/javascript');response.end(js);}
-  else if(request.url==='/app.css'){response.setHeader('content-type','text/css');response.end(css);}
+  if(request.url==='/app.js'){response.setHeader('content-type','application/javascript; charset=utf-8');response.end(js);}
+  else if(request.url==='/app.css'){response.setHeader('content-type','text/css; charset=utf-8');response.end(css);}
   else if(request.url.startsWith('/api/v2/announcements/media/')){response.setHeader('content-type','image/svg+xml');response.end('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#8ac4bc"/></svg>');}
-  else{response.setHeader('content-type','text/html');response.end('<!doctype html><html lang="et"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script src="/app.js"></script></body></html>');}
+  else{response.setHeader('content-type','text/html; charset=utf-8');response.end('<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script src="/app.js"></script></body></html>');}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
 const {chromium}=require('playwright');let browser;

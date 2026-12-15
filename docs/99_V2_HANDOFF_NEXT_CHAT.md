@@ -1,45 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 15.12.2026 Europe/Tallinn — telefoni vaade ette valmistatud; Production on cbf82d4
+Seisukirje: 15.12.2026 Europe/Tallinn — e5c45c8 paigaldatud; Uudiste telefonirea laiuse parandus ette valmistatud
 
 ## Praegune checkpoint
 
-Uudiste cbf82d4 paigaldus ja töölauavaade on vastu võetud. Kasutaja telefonipildid kinnitavad kuvamist ning näitavad kõrget päist, kahte kuulutusterida ja pikka teate eelvaadet. Valmis on ühine madal peituv/naasev päis, Uudiste küljele keritav kuulutusterida ja nelja tegeliku rea teate eelvaade. Läbisid 26 rakenduse testi, lint, värske build ning 20 uue paigaldaja kontrolli. Brauser ei käivitunud puuduva binaari tõttu; uus Maci paigaldus ja päris telefonikontroll on ootel.
+Telefoni väljalase e5c45c8 on lõpetatud Maci raporti ning sama commit’i Ready / Production kuvatõmmise järgi paigaldatud. Kasutaja leidis Uudiste rea puuduse: kaardid tõmbuvad kokku ja külgkerimist ei teki. Parandus hoiab kaardi laiuse arvust sõltumatuna. 28 testi, lint, värske build ning 15 päris Chromiumi võrdlust värske tootmis-CSS-iga läbisid; uue paranduse Maci paigaldus ja telefonikinnitus on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus:** cbf82d43a378e29ca8c94cd5f431bb838b2d01e6, puu 9b8dcf42549e39c0cce4057de6f464665b3ed268; PR #18 ja Ready 57s / Production. Vastuvõtt: docs/continuity/profile-news-accepted-20261215.json.
-- **Telefoni tööharu:** work/telefoni-vaade-20261215. Väljastatav kandidaat on cbf82d4 ainus laps; selle täpne SHA/puu on paketis. See sisaldab ka varasema vastuvõtuharu 21ebdf1 dokumente; algne haru ja tõendid säilivad.
-- **Uus kasutajaliidese pakk:** scripts/releases/mobile_layout/package.py koostab selqiro-telefoni-vaade-20261215.zip täpsest committed puust. Kuus varasemat release-moodulit ja viis protsessijälgija moodulit on aluscommit’iga bait-baidilt samad. SQL-i ega sõltuvuste paigaldamist pole.
-- **Kontrollid:** docs/continuity/proofs/mobile-layout-20261215/verification.json ja tests/mobile-layout/runner-proof.json. Päris Maci raport ning Verceli sama commit’i Production on eraldi kinnitatavad.
+- **Paigaldatud alus:** e5c45c870483dd6808df5437da87c56cdcce1d7c, puu 0da0aa2564da9bf28b2cc139e0bcee3f1b395cfa. PR #20 ja Ready 27s / Production. Vastuvõtt: docs/continuity/mobile-layout-installed-strip-regression-20261215.json.
+- **Paranduse tööharu:** work/uudiste-kerimine-20261215. Väljastatav kandidaat on e5c45c8 ainus laps; selle täpne SHA ja puu on uue paki manifestis. Vana tööharu, runtime, ZIP ning ajaloolised tõendid säilivad.
+- **Uus paranduspakk:** scripts/releases/news_mobile_strip/package.py koostab selqiro-uudiste-kerimine-20261215.zip täpsest committed puust. Kasutusel on muutmata vastu võetud pakendaja ja 15 varasemat runtime-allikat; uut täitmisloogikat ei lisata. SQL-i ega sõltuvuste paigaldamist pole.
+- **Kontrollid:** docs/continuity/proofs/news-mobile-strip-20261215/verification.json. Uue Maci raport ning Verceli sama commit’i Production ja telefoni kasutustulemus kinnitatakse eraldi.
 - **GitHubi luba:** Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba ei küsita uuesti.
 
 ## Tegelik kohalik katse
 
-- 26/26 sihitud rakenduse testi, 16 muudetud TS/TSX faili ESLint ning värske Next.js 16.4.6 build läbisid. Build kontrollis tüüpe, genereeris 35 staatilist lehte ning 76 app-teed; kõik üheksa nõutud V2 teed on olemas. Build kasutas selgelt sünteetilisi Supabase’i avalikke seadeid; hosted-päringuid sellest ei järeldata.
-- Päise kõrvalmuudatuse 10 olemasolevat asukohaotsingu frontend-testi läbisid. Uue paigaldaja 20/20 kontrolli ja sõltumatu ülevaatus läbisid; 11 vana runtime-mooduli baidid säilivad. Paigaldaja testid kasutavad sünteetilisi käske/remote-readback’i, mitte päris Maci või deployment’i.
-- Päris React/CSS brauserifixture kompileerus, kuid Chromiumi käivitus lõppes exit 127: käivitusümbris olemas, tegelik binaar puudub. Ühtegi brauseri käitumiskontrolli ei käivitatud. Hilisem abistaja süntaksikontroll läbis; telefoni puutežestid ja klaviatuur jäävad päris seadmesse.
+- 28/28 sihitud rakenduse testi ja kolme muudetud TS/TSX faili ESLint läbisid. Kaks uut regressioonikontrolli parsivad kompileeritud CSS-i ning kontrollivad kaardi laiust, kahanemise keeldu ja töölaua veerge.
+- Värske Next.js 16.4.6 build koos tüübikontrolliga läbis; 35 staatilist lehte, 76 app-teed ning kõik üheksa nõutud V2 teed on olemas. Kasutusel olid ainult sünteetilised avalikud Supabase’i seaded; hosted-funktsioone see ei katseta.
+- Chromium 158.0.8127.0 kordas vana vea ning kinnitas paranduse 15 võrdluses: 2/3/4 kaarti ja 320/390/430/768/1280 px. Värske tootmis-CSS-iga säilib mobiilikaardi laius, rida kerib küljele ja leht ei lähe laiemaks; töölaua 2/4 veergu säilivad. Päris telefoni puutežestid vajavad kasutajakinnitust.
+- Tegelik React/CSS brauserikomplekt läbis 13/13 kasutusjuhtu: külgkerimine, klaviatuurifookus, detailist ankrusse tagasitee, perioodid, profiilivahetus, päis/menüüd, teksti avamine ja vestlusala. Sünteetiline kohalik katse ei kinnita päris telefoni klaviatuuri ega hosted-andmeid.
+- Uue õhukese paketisidumise viis kontrolli ning muutmata runtime’i 20 kontrolli läbisid. 15 varasemat runtime-allikat ja vana väljastatud pakk säilivad; uue Maci jooksu edukust sellest ei järeldata.
 
 ## Production / kasutajaliides
 
-- Viimane kinnitatud Production ja eraldi loetud GitHubi main on cbf82d4. Uut telefoni muudatust ei loeta paigaldatuks tööharu või Preview build’i põhjal.
-- 15.12 kasutaja uued telefonipildid näitavad Uudiseid, aktiivset profiili, avaldajate kuulutusi ning teate teksti/pisipilte. Need kinnitavad vana mobiilivaate kuvamist, mitte uue päise, keritava rea või nelja rea toimimist.
+- Viimane kinnitatud Production ja eraldi loetud GitHubi main on e5c45c870483dd6808df5437da87c56cdcce1d7c, Ready 27s. Macis läbisid 26 testi, handoff ja üks build; üks push ning selle readback on kinnitatud. PR #20 on sama commit’iga ühendatud.
+- Kasutaja uued telefonipildid ja selge tagasiside kinnitavad Uudiste rea viga: rohkem kaarte teeb iga kaardi kitsamaks. Nelja rea teate eelvaade ja peidetud päise seis on nähtavad; kõiki kerimise/klaviatuuri tegevusi neist ei järeldata. Uus parandus vajab eraldi paigaldust.
 - Minu ala lühivaadete ja nelja sisuliigi kustutamise vastuvõtt säilib. Pildihoolduse SQL-koondparandus on varem vastu võetud; pending=3 / blocked=1 / no_work järjekorra klassifikatsioon jääb avamiseelseks eraldi tööks.
 
 ## Üks järgmine töö
 
-Käivita ainult uus selqiro-telefoni-vaade-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Kontrolli selle raportit ja täpse commit’i Ready / Production seisundit; siis telefonis ühe rea külgkerimine ning detailist tagasitulek, päise peitumine/naasmine ja keelemenüü, nelja rea teksti avamine/sulgemine ning sõnumivälja nähtavus avatud klaviatuuriga. Säilivad Uudiste perioodi/galerii/värskendamise kasutuskontrollid. Vana Uudiste paigaldajat ega SQL-i ei korrata. Seejärel jätkub esiletõstmine.
+Käivita ainult uus selqiro-uudiste-kerimine-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Kontrolli raportit ja sama commit’i Ready / Production seisundit; siis telefonis 2/3/4 kaardiga avaldajate loetavat külgkerimist ning viimase kaardi avamist ja tagasitulekut. e5c45c8 lõpetatud paigaldust ega SQL-i ei korrata. Säilivad päise suuna/menüü, teate teksti ja sõnumivälja telefoni järelkontrollid. Seejärel jätkub esiletõstmine.
 
 **Peatumisel:** Säilita valmis ZIP-id, kasutaja muudatused ja päevikud. Ebaselget SQL-kirjutust ega push’i ei korrata; uus käsk kasutab kinnitamiseks eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Uus kandidaat, Maci paigaldus ning tegelik deployment/kasutus on eraldi tõendid. Vanade testide või paigaldajate kordamine vajab uut konkreetset põhjust.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks uus telefoni paigalduskäsk ja järelkontroll.
-- docs/architecture/mobile-layout-20261215.md — ühise päise, keritava rea ja nelja rea käitumine.
-- docs/continuity/proofs/mobile-layout-20261215/verification.json — kontrollid ja nende tegelik piir.
-- docs/continuity/profile-news-accepted-20261215.json — aluspaigalduse vastuvõtt; vana käsku ei korrata.
-- docs/continuity/PRODUCT_WORK_QUEUE.md — telefoni viimistluse järel esiletõstmine; fotohoolduse järjekord on eraldi.
+- docs/continuity/HOSTED_PORTAL.md — üks uus Uudiste telefonirea paranduse paigalduskäsk.
+- docs/continuity/mobile-layout-installed-strip-regression-20261215.json — e5c45c8 paigaldus vastu võetud, rea kasutustulemus ebaõnnestus.
+- docs/architecture/news-mobile-strip-20261215.md — laiuse vea põhjus ja piiratud parandus.
+- docs/continuity/proofs/news-mobile-strip-20261215/verification.json — rakenduse, tegeliku tootmis-CSS-i brauseri ning paketi kontrollid ja piirid.
+- docs/continuity/PRODUCT_WORK_QUEUE.md — telefonirea paranduse järel esiletõstmine; fotohoolduse järjekord on eraldi.
 
 ## Säilivad piirid
 
@@ -75,7 +77,7 @@ Käivita ainult uus selqiro-telefoni-vaade-20261215/uuenda.py --publish HOSTED_P
 
 ## Keskkond
 
-- Uudiste lõpetatud Maci raportis oli puhas main cbf82d4 ning kontrollitud remote https://github.com/Taivo17/selqiro.git. Vastuvõtt ei ole praeguse Maci tööpuu uus lugemine; tulevase kirjutuse eel tuleb tegelik seis uuesti kontrollida.
+- Telefoni lõpetatud Maci raport kinnitab puhast main e5c45c8 ning kontrollitud GitHubi origin’i. PR #20 on sama commit’iga ühendatud; eraldi GitHubi lugemine ja kasutaja Ready 27s / Production kattuvad. See ei ole praeguse Maci tööpuu uus lugemine; uue kirjutuse eel kontrollib paigaldaja tegelikku seisu.
 - Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Raportisse ei kopeerita salajaste keskkonnafailide sisu; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.
 - Toorraport ja kasutaja kuvatõmmised jäävad privaatseteks tõenditeks. Avalikus vastuvõtus on räsid, minimeeritud tulemused ja piirid; kontoteid, sisu-ID-sid ega autentimist ei lisata.
 
