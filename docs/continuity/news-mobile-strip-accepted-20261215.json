@@ -1,0 +1,191 @@
+{
+  "format": "selqiro-news-mobile-strip-acceptance-v1",
+  "accepted_on": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "decision": {
+    "installation": "accepted",
+    "production_deployment": "observed_ready",
+    "mobile_horizontal_scrolling": "accepted_by_user",
+    "desktop_group_and_collection_display": "observed",
+    "repeat_completed_installation": false,
+    "next_step": "add_existing_content_type_colors_to_news"
+  },
+  "release": {
+    "base_commit": "e5c45c870483dd6808df5437da87c56cdcce1d7c",
+    "candidate_commit": "475cc07ece438b898906c345f690c6868db8f40d",
+    "candidate_tree": "bb18aac5316f3f19b01d8209d5bb670bf93115fe",
+    "archive_sha256": "3c3428939b5949a165aea3e57bc95bd4a2e15b6d0cac25ec714569cccf96e910",
+    "archive_bytes": 37035,
+    "archive_files": 18,
+    "manifest_sha256": "bd9fb105d983e2ff7cd2c137572de2b78763f9f8eb4797748dacc3042a85d1e1",
+    "single_parent_and_tree_verified": true,
+    "payload_matches_committed_sources": true,
+    "sealed_entry_matches_template": true,
+    "unchanged_runtime_sources": 15
+  },
+  "report": {
+    "sha256": "5b4df53676e343474da5a44e1791390179f7b6a1e95641de88cc820a9a1ab069",
+    "bytes": 419208,
+    "manifest_matches_issued_archive": true,
+    "stage": "complete",
+    "push": "verified",
+    "last_stop": null,
+    "started_at_utc": "2026-12-15T10:38:33.091+00:00",
+    "finished_at_utc": "2026-12-15T10:39:29.591+00:00",
+    "display_time": "2026-12-15 12:38:33–12:39:29 Europe/Tallinn",
+    "dependency_install": "not_performed",
+    "database_operations": "not_in_release_scope"
+  },
+  "source_and_execution_audit": {
+    "committed_files": 4214,
+    "source_sha256": "4162dbaca93ab1ab24f1c5a6f8cddb3cb8e709663aedec050273b11196cfa3e5",
+    "source_digest_recomputed_from_immutable_git_blobs": true,
+    "inputs_sha256": "12c0acd78ee2f94f91c6451f4cb9ea6c79f042587bc7b4a90d3e8aa6217b0bc5",
+    "inputs_digest_recomputed": true,
+    "build_proof_sha256": "0975c06a82380d51523c1d3a104536881b6183bb9db041be1d4fa7e605c18be0",
+    "build_proof_digest_recomputed": true,
+    "build_artifacts_sha256": "807d3b42edc29ec11e8f54b097c0bee262a24b37be8412097ab81a69d5158ae7",
+    "build_output_files": 3782,
+    "build_output_entries": 4145,
+    "mac_build_id": "not_stored_in_supplied_report",
+    "dependency_fingerprint_sha256": "c02d83bf3d3f30f77070cc5c24ec31ef09a25c29566f2f0b463fe0c9be0594f1",
+    "command_count": 226,
+    "all_recorded_processes_completed_and_cleanup_confirmed": true,
+    "tests": {
+      "tests": 28,
+      "suites": 0,
+      "pass": 28,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "generated_handoff": "passed",
+    "next_build": {
+      "version": "16.4.6",
+      "compiled_successfully": true,
+      "attempts": 1
+    },
+    "check_command_indices": {
+      "tests": 82,
+      "handoff": 109,
+      "build": 136
+    },
+    "fetch_attempts": 1,
+    "fast_forward_attempts": 1,
+    "push_attempts": 1,
+    "push_command_index": 207,
+    "tests_handoff_build_preceded_push": true,
+    "expected_nonzero_empty_git_config_count": 20,
+    "other_nonzero_command_exits": 0,
+    "runtime_observations": [
+      {
+        "phase": "before_source_install",
+        "status": "no_related_runtime_observed"
+      },
+      {
+        "phase": "before_local_checks",
+        "status": "no_related_runtime_observed"
+      },
+      {
+        "phase": "before_publish",
+        "status": "no_related_runtime_observed"
+      }
+    ],
+    "runtime_or_command_cleanup_signals_sent": 0,
+    "final_reported_local_main": "475cc07ece438b898906c345f690c6868db8f40d",
+    "final_reported_worktree_clean": true,
+    "post_push_remote_main_command_index": 212,
+    "post_push_remote_main_readback_sha256": "af601d89808e3d730e33e826135ec65e6aa7b776d3ab573398178ac54d4a28f7",
+    "remote_readback_matches_candidate": true
+  },
+  "independent_hosted_observation": {
+    "source": "independent_git_remote_and_github_connector_reads_in_this_session",
+    "observed_on": "2026-12-15",
+    "main_commit": "475cc07ece438b898906c345f690c6868db8f40d",
+    "feature_branch_commit": "475cc07ece438b898906c345f690c6868db8f40d",
+    "pull_request": {
+      "number": 21,
+      "url": "https://github.com/Taivo17/selqiro/pull/21",
+      "state": "closed",
+      "merged": true,
+      "merge_commit": "475cc07ece438b898906c345f690c6868db8f40d",
+      "merged_at_utc": "2026-12-15T10:39:24Z"
+    },
+    "production_environment_label_source": "separate_user_supplied_vercel_screenshot"
+  },
+  "user_acceptance": {
+    "statement": "nüüd on telefonis scrollitav vasakule paremale",
+    "accepted_behavior": "readable_listing_cards_scroll_horizontally_on_phone",
+    "new_requested_work": "make_news_content_types_easier_to_distinguish_with_existing_type_colors",
+    "visible_screenshot_states": [
+      {
+        "role": "deployment",
+        "bytes": 133880,
+        "sha256": "e49dc7bf11345b82b1223bad91c40a172efa6e669110a26bbe58cd4114b85458",
+        "observed": [
+          "Vercel shows candidate 475cc07 on main, Ready, Production, 27 s."
+        ]
+      },
+      {
+        "role": "mobile_listing_strip",
+        "bytes": 53978,
+        "sha256": "b5b74baaef22c36b06591146e851dc12e27746c240bb39b1cadf7333022df40c",
+        "observed": [
+          "A readable wide listing card is visible with part of the next card at the right edge."
+        ]
+      },
+      {
+        "role": "mobile_announcement",
+        "bytes": 52560,
+        "sha256": "e68d3a28b7cb4c8d106f8921136ed9e01779e4426831f12abc3518aa167ba2e0",
+        "observed": [
+          "An announcement shows a short four-line text preview, expand action and two image thumbnails.",
+          "The next publisher begins below the preceding publisher group."
+        ]
+      },
+      {
+        "role": "mobile_shifted_strip",
+        "bytes": 69300,
+        "sha256": "0d23a333e9901db73ca4a731cbf59dbbe928054f29862c53c7f5895af6031ead",
+        "observed": [
+          "Listing strips are visibly shifted horizontally; a horizontal scrollbar is visible.",
+          "The compact mobile header with identity and options is visible."
+        ]
+      },
+      {
+        "role": "desktop_publisher_group",
+        "bytes": 78152,
+        "sha256": "47c9bb9eb3d4d6918e2fdb85b1033d22c3672c1acb402ad6109677b9ae62f4e2",
+        "observed": [
+          "Four listing preview cards occupy one row, with the publisher period collection action beneath.",
+          "The publisher announcement starts below the listing section."
+        ]
+      },
+      {
+        "role": "desktop_expanded_collection",
+        "bytes": 77664,
+        "sha256": "2cd7dab045569999085d2bccddec83b01ed42d3be52aca13246b59b8334064c9",
+        "observed": [
+          "The expanded publisher listing collection displays five cards and a return-to-publishers action."
+        ]
+      }
+    ],
+    "interaction_scope": "The explicit user statement accepts phone horizontal scrolling. Static images separately establish the displayed strip, header, announcement and desktop collection states."
+  },
+  "evidence_limits": [
+    "The audit checks the supplied report against the sealed archive and immutable Git blobs; it does not reread the current Mac filesystem.",
+    "The report contains parsed results and output digests, not full raw command streams or individual Mac build artifact rows. Its build-proof envelope was recomputed; the actual Mac build artifacts were not reread.",
+    "The runner still records vercel=READY_NOT_CHECKED and browser=NOT_CHECKED. Later hosted and user observations are separate evidence and do not rewrite the report.",
+    "Phone horizontal scrolling is explicitly accepted. Screenshots do not establish every scroll direction, keyboard behavior, gallery interaction, profile transition or detail-return interaction.",
+    "The expanded desktop collection is visible; a complete click-and-return sequence is not independently observed here.",
+    "No installer, build, database, Storage or production content actions were rerun by this acceptance audit."
+  ],
+  "preserved_history": [
+    "docs/continuity/mobile-layout-installed-strip-regression-20261215.json",
+    "docs/continuity/proofs/news-mobile-strip-20261215/verification.json",
+    "docs/architecture/news-mobile-strip-20261215.md"
+  ],
+  "privacy": "Raw reports, local paths, account names, content titles, record IDs, process IDs, environment metadata and screenshot image files are omitted.",
+  "raw_evidence_published": false
+}

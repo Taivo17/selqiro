@@ -9,10 +9,11 @@ import PublicAnnouncementCard from "../../profile-announcements/components/Publi
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
 import { newsMessages } from "../model/newsMessages";
 import { revealNewsOfferInStrip } from "../model/newsOfferStrip";
-import { newsButton, newsLink } from "./newsStyles";
+import { getNewsContentStyles, newsButton, newsLink } from "./newsStyles";
 import styles from "./newsPublisherGroup.module.css";
 
 export type NewsRemember = (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
+const listingStyles = getNewsContentStyles("listings");
 export default function NewsPublisherGroup({group, ownIdentityId, disabled, remember, open}: {
   group: NewsGroup; ownIdentityId: string; disabled: boolean; remember: NewsRemember;
   open: (identityId: string, kind: NewsCollectionKind, element: HTMLElement) => void;
@@ -34,8 +35,8 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
         <time dateTime={group.anchor} className="mt-1 block text-xs text-neutral-500">{date}</time>
       </div>
     </header>
-    {group.previews.length ? <div>
-      <h2 className="mb-3 text-sm font-bold text-amber-900">{t("listings")}</h2>
+    {group.previews.length ? <div data-news-content="listings" className={`${listingStyles.section} p-3 pt-4 sm:p-4`}>
+      <h2 className={`mb-3 inline-flex rounded-full px-3 py-1 text-sm font-bold ${listingStyles.theme.badge}`}>{t("listings")}</h2>
       <ul data-news-offer-strip aria-label={`${author.displayName} · ${t("listings")}`} tabIndex={0}
         onFocusCapture={event => {
           if (event.target.matches(":focus-visible")) revealNewsOfferInStrip(event.target.closest<HTMLElement>("[data-news-anchor]"));
@@ -48,8 +49,8 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
       {group.hasMoreListings ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
         onClick={event => open(author.identityId, "listings", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allListings")}</button> : null}
     </div> : null}
-    {group.announcement ? <div className={group.previews.length ? "mt-6 border-t border-neutral-100 pt-5" : ""}>
-      <PublicAnnouncementCard announcement={group.announcement} author={author} onAuthorOpen={remember} />
+    {group.announcement ? <div data-news-content="announcements" className={group.previews.length ? "mt-4" : ""}>
+      <PublicAnnouncementCard variant="section" announcement={group.announcement} author={author} onAuthorOpen={remember} />
       {group.hasMoreAnnouncements ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
         onClick={event => open(author.identityId, "announcements", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allAnnouncements")}</button> : null}
     </div> : null}

@@ -8,7 +8,7 @@ asenda. Täpne käimasoleva väljalaske seis on `CURRENT_STATE.json` failis.
 | --- | --- | --- |
 | 1 | Töökindlus ja riigisisene asukohaotsing | Vastu võetud oma tõendiulatuses. Fotodega lisamine ja mustandist avaldamine arvutis/telefonis, avaldamisaja järjestus ning telefonis asukohaotsing ja profiili koha säilimine on kasutaja kinnitatud. |
 | 2 | Kohe kuulutustesse avanev portaal | **Vastu võetud.** Kohe kuulutustesse avanemine: `00bdfb9`. Asukohavälja tühjendamise jätkuparandus: `972c021`, Ready / Production; kasutaja kinnitas, et kustutamisel tulevad viimati lisatud kuulutused. Ühise komponendi märksõna/filtrite ning Teenuste/Töö käitumine on kaetud kohalike kontrollidega. |
-| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Pildihoolduse koondpäringu SQL-parandus on lõpetatud raporti ja eraldi readback’iga vastu võetud. Alles oleva järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks. **Uudised cbf82d4 on 15.12 paigaldatud:** Maci 50 testi/build, üks SQL-paigaldus, sõltumatu readback, main-push ning Ready 57s / Production kattuvad. Kahe aktiivse profiili töölauavaates on oma märgistus, avaldajaplokid, kuulutuse pildid ja teate tekst/pisipildid nähtavad. Hilisemad telefonipildid kinnitavad kuvamist. Telefoni väljalase e5c45c8 on paigaldatud ja Ready / Production. Kasutaja leidis rea laiuse puuduse: rohkem kaarte surutakse väiksemaks. Käsil on kitsas parandus, mis hoiab kaardi laiuse arvust sõltumatuna ning on kontrollitud päris brauseris värske tootmis-CSS-iga. Järgmine on uus paranduspakk ja telefonis külgkerimise/tagasitee kinnitus; lõpetatud paigaldust ei korrata. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
+| 3 | Profiili tutvustus, jälgimine, piltidega teated ja Uudised | **Käimas.** Tutvustus `9d893f0`, tootenäidiste avaliku ploki eemaldamine `1dacd60`, V2 jälgimine `22a9e04`, piltidega teated `3c92d96`, pisipiltide galerii `3b8b444` ja loetavus `a95f83b` on vastu võetud oma tõendiulatuses. **Minu ala lühivaated ning kõigi nelja sisuliigi kustutamine `6f10bd2` on 14.12 vastu võetud:** lõpetatud Maci raport, eraldi SQL-järelkontroll, GitHubi main, Ready / Production ja kasutaja töölaua kinnitus kattuvad. Pildihoolduse koondpäringu SQL-parandus on lõpetatud raporti ja eraldi readback’iga vastu võetud. Alles oleva järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks. **Uudised cbf82d4 on 15.12 paigaldatud:** Maci 50 testi/build, üks SQL-paigaldus, sõltumatu readback, main-push ning Ready 57s / Production kattuvad. Kahe aktiivse profiili töölauavaates on oma märgistus, avaldajaplokid, kuulutuse pildid ja teate tekst/pisipildid nähtavad. Hilisemad telefonipildid kinnitavad kuvamist. Telefoni väljalaske e5c45c8 rea laiuse puudus parandati väljalaskes **475cc07**. Selle Maci raport, Ready / Production ja GitHubi main kattuvad; kasutaja kinnitas telefonis vasakule-paremale kerimise. Järgmine soov on Uudiste tüüpide selgemad värvid: praegused kuulutused kollasel ja teated roosal taustal, ühise värviallika järgi. Teenuste/töö voogu lisamine vajab eraldi lepingut. Lõpetatud 475cc07 paigaldust ei korrata. Eraisiku ja ettevõtte tavapärane osalemine säilib. |
 | 4 | Pakkumiste esiletõstmine | Eraldi esiletõstetud ala; pakkumine jääb tavapärasesse otsingusse oma filtrite/järjestuse järgi ühe korra, eristuva märgise ja taustaga. Ostutee ja aktiveerimine vajavad konkreetset teostust. |
 | 5 | Reklaamid | Kujundus, haldus ja ostutee, selgelt eristatuna tavalisest sisust. |
 | 6 | Avamiseelne lõpetamine | Konto sulgemine/taastamine, autentimise ja halduse lõppkontroll, päris maksed; domeen ja e-post. E-post, kinnitamine ja parooli taastamine tuleb kontrollida enne väliseid testijaid või avalikku registreerimist. |
@@ -25,10 +25,18 @@ plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
 
 ## Viimased kasutajakinnitused
 
+- 15.12: „nüüd on telefonis scrollitav vasakule paremale”. **475cc07** on
+  lõpetatud Maci raporti, GitHubi main / PR #21 ning Ready 27s / Production
+  järgi vastu võetud. Telefonis on loetavad küljele keritavad kaardid;
+  töölaual on näha nelja kaardi rida ja viie kaardiga laiendatud kogu.
+  Vastuvõtt: `news-mobile-strip-accepted-20261215.json`. Kasutaja järgmine
+  soov on sisuliikide selgemad värvid; teostus: `../architecture/news-colors-20261215.md`.
+
 - 15.12: telefoni paigalduse e5c45c8 raport ja Ready 27s / Production on
   vastu võetud. Kasutaja: „ei läinud vasakule paremale scrollitavaks,
-  rohkemate kuulutustega läks väiksemaks”. Järgmine on
-  `selqiro-uudiste-kerimine-20261215` uus paranduspakk. Vastuvõtt ja piirid:
+  rohkemate kuulutustega läks väiksemaks”. Sellele järgnes
+  `selqiro-uudiste-kerimine-20261215` paranduspakk, mille 475cc07 tulemus on
+  hilisema kinnitusega eespool vastu võetud. Vastuvõtt ja piirid:
   `mobile-layout-installed-strip-regression-20261215.json`.
 
 - 15.12 telefoni kuvatõmmised kinnitavad Uudiste kuvamist. Kasutaja palus

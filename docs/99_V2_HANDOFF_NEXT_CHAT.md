@@ -1,47 +1,47 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 15.12.2026 Europe/Tallinn — e5c45c8 paigaldatud; Uudiste telefonirea laiuse parandus ette valmistatud
+Seisukirje: 15.12.2026 Europe/Tallinn — 475cc07 külgkerimine vastu võetud; Uudiste värvimuudatus kontrollitud
 
 ## Praegune checkpoint
 
-Telefoni väljalase e5c45c8 on lõpetatud Maci raporti ning sama commit’i Ready / Production kuvatõmmise järgi paigaldatud. Kasutaja leidis Uudiste rea puuduse: kaardid tõmbuvad kokku ja külgkerimist ei teki. Parandus hoiab kaardi laiuse arvust sõltumatuna. 28 testi, lint, värske build ning 15 päris Chromiumi võrdlust värske tootmis-CSS-iga läbisid; uue paranduse Maci paigaldus ja telefonikinnitus on ootel.
+Uudiste külgkerimise parandus 475cc07 on paigaldatud ja vastu võetud: Maci raport, Ready / Production, GitHubi main ja kasutaja telefoni kinnitus kattuvad. Kasutaja järgmise soovi järgi eristuvad kuulutused kollase ning teated roosa tausta ja ülaservaga; avaldaja ühine raam jääb neutraalseks. Uus värvimuudatus läbis testid, build’i ning tegeliku brauseri kontrollid ja on uue paigalduspaki jaoks valmis.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus:** e5c45c870483dd6808df5437da87c56cdcce1d7c, puu 0da0aa2564da9bf28b2cc139e0bcee3f1b395cfa. PR #20 ja Ready 27s / Production. Vastuvõtt: docs/continuity/mobile-layout-installed-strip-regression-20261215.json.
-- **Paranduse tööharu:** work/uudiste-kerimine-20261215. Väljastatav kandidaat on e5c45c8 ainus laps; selle täpne SHA ja puu on uue paki manifestis. Vana tööharu, runtime, ZIP ning ajaloolised tõendid säilivad.
-- **Uus paranduspakk:** scripts/releases/news_mobile_strip/package.py koostab selqiro-uudiste-kerimine-20261215.zip täpsest committed puust. Kasutusel on muutmata vastu võetud pakendaja ja 15 varasemat runtime-allikat; uut täitmisloogikat ei lisata. SQL-i ega sõltuvuste paigaldamist pole.
-- **Kontrollid:** docs/continuity/proofs/news-mobile-strip-20261215/verification.json. Uue Maci raport ning Verceli sama commit’i Production ja telefoni kasutustulemus kinnitatakse eraldi.
-- **GitHubi luba:** Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba ei küsita uuesti.
+- **Paigaldatud alus:** 475cc07ece438b898906c345f690c6868db8f40d, puu bb18aac5316f3f19b01d8209d5bb670bf93115fe. PR #21 ja Ready 27s / Production. Vastuvõtt: docs/continuity/news-mobile-strip-accepted-20261215.json.
+- **Värvide tööharu:** work/uudiste-varvid-20261215. Väljastatav kandidaat on 475cc07 ainus laps; täpne SHA ja puu on uue paki manifestis. Varasemad tööharud, runtime, ZIP-id ja tõendid säilivad.
+- **Uus värvipakk:** scripts/releases/news_colors/package.py koostab selqiro-uudiste-varvid-20261215.zip täpsest committed puust. Kasutusel on muutmata vastu võetud pakendaja ja 15 käitusfaili. SQL-i ega sõltuvuste paigaldamist pole.
+- **Sisuliigid:** Ühised toonid: kuulutused kollane, teenused türkiissinine, töö sinine, teated roosa. Praegune Uudiste voog sisaldab kuulutusi ja teateid; nende esitust muudame. Teenuste/töö sündmusi selles sammus ei lisata.
+- **Kontrollid:** docs/continuity/proofs/news-colors-20261215/verification.json. Uus Maci raport ning sama commit’i Productioni kujundus kinnitatakse eraldi.
+- **GitHubi luba:** Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba kehtib.
 
 ## Tegelik kohalik katse
 
-- 28/28 sihitud rakenduse testi ja kolme muudetud TS/TSX faili ESLint läbisid. Kaks uut regressioonikontrolli parsivad kompileeritud CSS-i ning kontrollivad kaardi laiust, kahanemise keeldu ja töölaua veerge.
-- Värske Next.js 16.4.6 build koos tüübikontrolliga läbis; 35 staatilist lehte, 76 app-teed ning kõik üheksa nõutud V2 teed on olemas. Kasutusel olid ainult sünteetilised avalikud Supabase’i seaded; hosted-funktsioone see ei katseta.
-- Chromium 158.0.8127.0 kordas vana vea ning kinnitas paranduse 15 võrdluses: 2/3/4 kaarti ja 320/390/430/768/1280 px. Värske tootmis-CSS-iga säilib mobiilikaardi laius, rida kerib küljele ja leht ei lähe laiemaks; töölaua 2/4 veergu säilivad. Päris telefoni puutežestid vajavad kasutajakinnitust.
-- Tegelik React/CSS brauserikomplekt läbis 13/13 kasutusjuhtu: külgkerimine, klaviatuurifookus, detailist ankrusse tagasitee, perioodid, profiilivahetus, päis/menüüd, teksti avamine ja vestlusala. Sünteetiline kohalik katse ei kinnita päris telefoni klaviatuuri ega hosted-andmeid.
-- Uue õhukese paketisidumise viis kontrolli ning muutmata runtime’i 20 kontrolli läbisid. 15 varasemat runtime-allikat ja vana väljastatud pakk säilivad; uue Maci jooksu edukust sellest ei järeldata.
+- Uue värvimuudatuse 28/28 olemasolevat sihitud rakenduse testi ja nelja muudetud TS/TSX faili ESLint läbisid. Külgkerimise CSS-moodul ja selle kompileeritud deklaratsioonide kontrollid säilivad.
+- Värske Next.js 16.4.6 build koos tüübikontrolliga läbis; 35 staatilist lehte, 76 app-teed ning üheksa nõutud V2 teed on olemas. Ehitamisel kasutati ainult sünteetilisi avalikke Supabase’i seadeid.
+- Tegelik React/CSS brauserikomplekt läbis 13/13 kasutusjuhtu. Värske tootmis-CSS-iga kuus piiratud paigutuse/värvide kontrolli läbisid: 320/390/1280 px, 390 px kahe/nelja kaardi sama laius ning mõlemad laiendatud kogud. Külgkerimine, järgmise kaardi serv, lehe laius, tüübisildid ja teemad säilivad. Andmed olid sünteetilised.
+- Õhukese paketisidumise viis kontrolli läbisid; vastu võetud pakendaja ja 15 varasemat käitusfaili on muutmata. Uut Maci jooksu ei ole tehtud.
 
 ## Production / kasutajaliides
 
-- Viimane kinnitatud Production ja eraldi loetud GitHubi main on e5c45c870483dd6808df5437da87c56cdcce1d7c, Ready 27s. Macis läbisid 26 testi, handoff ja üks build; üks push ning selle readback on kinnitatud. PR #20 on sama commit’iga ühendatud.
-- Kasutaja uued telefonipildid ja selge tagasiside kinnitavad Uudiste rea viga: rohkem kaarte teeb iga kaardi kitsamaks. Nelja rea teate eelvaade ja peidetud päise seis on nähtavad; kõiki kerimise/klaviatuuri tegevusi neist ei järeldata. Uus parandus vajab eraldi paigaldust.
-- Minu ala lühivaadete ja nelja sisuliigi kustutamise vastuvõtt säilib. Pildihoolduse SQL-koondparandus on varem vastu võetud; pending=3 / blocked=1 / no_work järjekorra klassifikatsioon jääb avamiseelseks eraldi tööks.
+- Viimane kinnitatud Production ja eraldi loetud GitHubi main on 475cc07ece438b898906c345f690c6868db8f40d, Ready 27s. Macis läbisid 28 testi, handoff ja üks build; üks push ning selle readback on kinnitatud. PR #21 on sama commit’iga ühendatud.
+- Kasutaja kinnitas: „nüüd on telefonis scrollitav vasakule paremale”. Telefonipildid näitavad loetavat ühe rea kaarti, järgmise kaardi serva ja nihutatud rida. Töölaual on näha neli eelvaadet ning viie kaardiga laiendatud kogu. Üksikute nuppude ja päris klaviatuuri kõiki tegevusi neist ei järeldata.
+- Minu ala ning pildihoolduse SQL-koondparanduse varasemad vastuvõtud säilivad. pending=3 / blocked=1 / no_work järjekorra klassifikatsioon on avamiseelne eraldi töö. Uus värvimuudatus ei ole veel Productioni paigaldatud.
 
 ## Üks järgmine töö
 
-Käivita ainult uus selqiro-uudiste-kerimine-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Kontrolli raportit ja sama commit’i Ready / Production seisundit; siis telefonis 2/3/4 kaardiga avaldajate loetavat külgkerimist ning viimase kaardi avamist ja tagasitulekut. e5c45c8 lõpetatud paigaldust ega SQL-i ei korrata. Säilivad päise suuna/menüü, teate teksti ja sõnumivälja telefoni järelkontrollid. Seejärel jätkub esiletõstmine.
+Käivita ainult uus selqiro-uudiste-varvid-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Seejärel kontrolli raportit ja sama commit’i Ready / Production kujundust. 475cc07 paigaldust ja telefoni külgkerimise kinnitust ei korrata. Edasi jätkub esiletõstmine; teenuste/töö Uudistesse lisamine ja pildihoolduse järjekorra klassifikatsioon jäävad eraldi töödeks.
 
 **Peatumisel:** Säilita valmis ZIP-id, kasutaja muudatused ja päevikud. Ebaselget SQL-kirjutust ega push’i ei korrata; uus käsk kasutab kinnitamiseks eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Uus kandidaat, Maci paigaldus ning tegelik deployment/kasutus on eraldi tõendid. Vanade testide või paigaldajate kordamine vajab uut konkreetset põhjust.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — üks uus Uudiste telefonirea paranduse paigalduskäsk.
-- docs/continuity/mobile-layout-installed-strip-regression-20261215.json — e5c45c8 paigaldus vastu võetud, rea kasutustulemus ebaõnnestus.
-- docs/architecture/news-mobile-strip-20261215.md — laiuse vea põhjus ja piiratud parandus.
-- docs/continuity/proofs/news-mobile-strip-20261215/verification.json — rakenduse, tegeliku tootmis-CSS-i brauseri ning paketi kontrollid ja piirid.
-- docs/continuity/PRODUCT_WORK_QUEUE.md — telefonirea paranduse järel esiletõstmine; fotohoolduse järjekord on eraldi.
+- docs/continuity/HOSTED_PORTAL.md — Uudiste värvide üks uus paigalduskäsk.
+- docs/continuity/news-mobile-strip-accepted-20261215.json — 475cc07 paigaldus ja telefoni külgkerimine vastu võetud.
+- docs/architecture/news-colors-20261215.md — ühised värvid, praegused Uudiste sisuliigid ja säiliv käitumine.
+- docs/continuity/proofs/news-colors-20261215/verification.json — uue kujunduse kontrollid ning piirid.
+- docs/continuity/PRODUCT_WORK_QUEUE.md — värvide järel esiletõstmine; muud eraldi etapid säilivad.
 
 ## Säilivad piirid
 
@@ -74,10 +74,11 @@ Käivita ainult uus selqiro-uudiste-kerimine-20261215/uuenda.py --publish HOSTED
 - Kinnitatud tootejärjekord: päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine, sealhulgas eraldi pildihoolduse järjekorra klassifikatsioon. Täpne järjekord on PRODUCT_WORK_QUEUE.md-s.
 - 13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta.
 - 15.12 telefoni valik: üks madal ühine päis, keelevalik/väljalogimine menüüs; alla kerides peitu, üles tagasi. Aktiivne profiil jääb nähtavasse päisesse. Uudistes üks avaldaja kuulutusterida küljele; teatel kuni neli tegelikku rida ja avamine. Andmepäringute, õiguste, sisu, SQL-i ja Storage’i lepingud säilivad.
+- 15.12 Uudiste värvid: kasutatakse sama kuulutuste kollast, teenuste türkiissinist, töö sinist ja teadete roosat teemat. Avaldaja raam on neutraalne, sisuliik nimetatud. Praegune voog toetab kuulutusi ja teateid; teenuste/töö lisamine on eraldi andmeleping, mitte värvimuudatuse kõrvalmõju.
 
 ## Keskkond
 
-- Telefoni lõpetatud Maci raport kinnitab puhast main e5c45c8 ning kontrollitud GitHubi origin’i. PR #20 on sama commit’iga ühendatud; eraldi GitHubi lugemine ja kasutaja Ready 27s / Production kattuvad. See ei ole praeguse Maci tööpuu uus lugemine; uue kirjutuse eel kontrollib paigaldaja tegelikku seisu.
+- Lõpetatud Maci raport kinnitab puhast main 475cc07 ning kontrollitud origin’i. PR #21 on sama commit’iga ühendatud; eraldi GitHubi main-lugemine ja kasutaja Ready 27s / Production kattuvad. See ei ole Maci praeguse tööpuu uus lugemine; uus paigaldaja kontrollib tegelikku seisu enne kirjutust.
 - Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Raportisse ei kopeerita salajaste keskkonnafailide sisu; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.
 - Toorraport ja kasutaja kuvatõmmised jäävad privaatseteks tõenditeks. Avalikus vastuvõtus on räsid, minimeeritud tulemused ja piirid; kontoteid, sisu-ID-sid ega autentimist ei lisata.
 

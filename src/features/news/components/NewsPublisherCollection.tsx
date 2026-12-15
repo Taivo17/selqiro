@@ -6,7 +6,7 @@ import type { PublicAnnouncement } from "../../../entities/profile-announcement/
 import PublicAnnouncementCard from "../../profile-announcements/components/PublicAnnouncementCard";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { newsMessages } from "../model/newsMessages";
-import { newsButton, newsLink } from "./newsStyles";
+import { getNewsContentStyles, newsButton, newsLink } from "./newsStyles";
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
 import type { NewsRemember } from "./NewsPublisherGroup";
 
@@ -14,9 +14,13 @@ export default function NewsPublisherCollection({page, disabled, remember, close
   page: NewsPublisherPage; disabled: boolean; remember: NewsRemember; close: () => void;
 }) {
   const {t} = useV2Translation(newsMessages), href = "/v2/profile/" + encodeURIComponent(page.publisher.slug);
-  return <section className="min-w-0 rounded-[26px] border border-neutral-200 bg-white p-4 shadow-sm sm:p-6">
+  const contentStyles = getNewsContentStyles(page.kind);
+  return <section data-news-collection={page.kind} className={`${contentStyles.section} p-4 sm:p-6`}>
     <header className="mb-5 flex flex-wrap items-center justify-between gap-4">
-      <div className="min-w-0"><h2 className="text-xl font-black [overflow-wrap:anywhere]">{page.publisher.displayName} · {t(page.kind)}</h2>
+      <div className="min-w-0"><h2 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-black [overflow-wrap:anywhere]">
+        <span>{page.publisher.displayName}</span>
+        <span className={`rounded-full px-3 py-1 text-sm font-bold ${contentStyles.theme.badge}`}>{t(page.kind)}</span>
+      </h2>
         <Link href={href} prefetch={false} onClick={event => remember(event, href)} className={`${newsLink} mt-2 inline-flex min-h-11 items-center text-sm`}>{t("openProfile")}</Link></div>
       <button type="button" disabled={disabled} onClick={close} className={newsButton}>{t("backToGroups")}</button>
     </header>

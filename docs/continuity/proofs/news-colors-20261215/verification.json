@@ -1,0 +1,252 @@
+{
+  "format": "selqiro-news-colors-verification-v1",
+  "recorded_date": "2026-12-15",
+  "timezone": "Europe/Tallinn",
+  "release_base_commit": "475cc07ece438b898906c345f690c6868db8f40d",
+  "work_branch": "work/uudiste-varvid-20261215",
+  "scope": [
+    "Canonical amber listing section and collection presentation",
+    "Opt-in rose News announcement section and rose announcement collection",
+    "Accept installed 475cc07 and explicit phone horizontal-scrolling confirmation",
+    "Thin color-release binding using unchanged accepted runtime"
+  ],
+  "source_sha256_at_recording": {
+    "src/features/news/components/newsStyles.ts": "8bf4aa27e05275628aa64d961706af9221e068a293eb70061d5855a13535ca52",
+    "src/features/news/components/NewsPublisherGroup.tsx": "0f1e9e936ff7e9b0886cc22deabef470a6501f4a1fe79c5d7d17241e60cc3149",
+    "src/features/news/components/NewsPublisherCollection.tsx": "e8e13452e0b295c4e7e77de356645cdcca561dde3ce0b913bcf484d096dad729",
+    "src/features/profile-announcements/components/PublicAnnouncementCard.tsx": "e3b191a476de668c636bb93af27e8581194d3524b91f857cd0896cc0b9089058",
+    "src/features/news/components/newsPublisherGroup.module.css": "4bf6f05e2d7f5181817c6fcdbe053d6ffc243eccbdb295cebebb3bd61e296032",
+    "scripts/releases/news_colors/package.py": "c61f6f62fe6cdc8beadea665888046ea520e034a4b29874c3734c3b1876b9b14",
+    "scripts/releases/news_colors/settings.py": "7fd48063ba7db74cc83f8f06ee4adc44d626682a1edf70418a32c899227e4cc5",
+    "scripts/releases/news_colors/README.txt": "5ef7fb26b38dffdee7d537ee002ce307d30755ccb662e1e1353d377186233efd",
+    "tests/news-colors/package.test.py": "e59c72d02d1cd734a2f358617edaf74c2663dea5dcffcc6ae06700166972f344"
+  },
+  "application_tests": {
+    "command": "node --test --test-reporter=tap tests/mobile-layout/header-scroll.test.cjs tests/news/client-return.test.cjs tests/news/client-ui.test.cjs tests/profile-announcements-v1/ui-text-disclosure.test.cjs",
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "exit_code": 0,
+    "log_sha256": "2ccb0e1db88cdb1c421c07d742290d623f6fb9e970dfc183e645a43314f779d0"
+  },
+  "eslint": {
+    "files": [
+      "src/features/news/components/newsStyles.ts",
+      "src/features/news/components/NewsPublisherGroup.tsx",
+      "src/features/news/components/NewsPublisherCollection.tsx",
+      "src/features/profile-announcements/components/PublicAnnouncementCard.tsx"
+    ],
+    "exit_code": 0,
+    "output": "empty",
+    "method": "Direct command run by implementation agent; output was not redirected to a file."
+  },
+  "production_build": {
+    "command": "node node_modules/next/dist/bin/next build",
+    "next_version": "16.4.6",
+    "exit_code": 0,
+    "typescript_passed": true,
+    "build_id": "IKUEizty1zymA0gEhqHpK",
+    "static_pages_generated": 35,
+    "app_paths_manifest_entries": 76,
+    "required_routes": {
+      "/v2/news/page": true,
+      "/v2/page": true,
+      "/v2/products/page": true,
+      "/v2/services/page": true,
+      "/v2/jobs/page": true,
+      "/v2/messages/page": true,
+      "/v2/messages/[conversationId]/page": true,
+      "/v2/my-area/page": true,
+      "/v2/profile/[slug]/page": true
+    },
+    "log_sha256": "3198586763ce7b358479457930ea94eaa781ef4daa6bbffd05422bb5bde95482",
+    "configuration": "Synthetic public Supabase URL https://example.invalid and synthetic-build-key; no real credentials.",
+    "hosted_functional_test": false
+  },
+  "react_browser": {
+    "status": "PASS",
+    "cases": 13,
+    "checks": [
+      "Desktop shows ten author groups with four offer previews and a separately reserved announcement.",
+      "The existing public notice text expansion and thumbnail gallery work inside News.",
+      "Publisher collection uses exact snapshot and ordinary 24-item pages.",
+      "Listing detail return rereads the same author page and snapshot without storing content.",
+      "New content produces an explicit refresh action while the current collection remains stable.",
+      "390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.",
+      "Returning from a mobile offer reveals its card in the horizontal row, keeps the saved vertical anchor and rereads the same News snapshot without storing content.",
+      "Identity switching aborts an in-flight collection and rejects its late response.",
+      "The 390px shared header is one compact row, hides down and returns up without changing document height; options/focus pin it visible, language changes and Escape work.",
+      "320px width keeps the active identity and both options/identity menus inside the viewport without horizontal page overflow.",
+      "Rendered announcement previews clamp to four lines, preserve full saved text, expand/collapse from the keyboard, omit short/four-line toggles and remeasure on resize, including hard breaks and long words.",
+      "The actual conversation viewport hook follows nested history scrolling and the released header space; its composer remains visible and textarea scrolling does not hide the header. Native phone keyboards require user verification.",
+      "Reduced-motion preference disables the mobile header animation; desktop retains the visible shared navigation after scrolling."
+    ],
+    "errors": [],
+    "blocked_requests": [],
+    "boundary": "Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text and listing return button; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.",
+    "raw_evidence_sha256": "5ca4af8a4d570a0682e61f7eec07e5ce66aa01d6eacc5b3f14f475480ba3f296"
+  },
+  "production_css_visual": {
+    "status": "PASS",
+    "cases_count": 6,
+    "browser": "158.0.8127.0",
+    "build_id": "IKUEizty1zymA0gEhqHpK",
+    "production_css_files": [
+      {
+        "path": ".next/static/chunks/0sq8_cy59bcmx.css",
+        "sha256": "d91b4633ca783c33f4d83c47514c778f41d9121b53fba49cc0378099bbf42af9"
+      },
+      {
+        "path": ".next/static/chunks/1jpt9vivit0_r.css",
+        "sha256": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+      },
+      {
+        "path": ".next/static/chunks/27z0onabpmn-b.css",
+        "sha256": "bc5c51e15ae07ec526b8c9c4cbd235529c288c3db4babe47493d93c875eee6e0"
+      }
+    ],
+    "boundary": "Local Chromium uses actual current News publisher group/collection, listing preview, default/section announcement and avatar SSR DOM with all CSS chunks from the fresh production Next build. Observed production CSS-module class names are bound to SSR markup. Synthetic public content and intercepted synthetic SVG media; language/image-loading hooks stubbed. Native horizontal wheel and rendered geometry/colours checked; hydration, hosted reads, real phone touch and full interaction flow are outside this check.",
+    "cases": [
+      {
+        "mode": "groups",
+        "width": 320,
+        "count": 4,
+        "card_widths_px": [
+          180.390625,
+          180.390625,
+          180.390625,
+          180.390625
+        ],
+        "strip_client_width_px": 228,
+        "strip_scroll_width_px": 766,
+        "after_horizontal_input_px": 538,
+        "layout": "flex",
+        "publisher_white": true,
+        "inner_cards_white": true,
+        "listing_label_contrast_ratio": 14.47,
+        "announcement_label_contrast_ratio": 14.29
+      },
+      {
+        "mode": "groups",
+        "width": 390,
+        "count": 4,
+        "card_widths_px": [
+          237.796875,
+          237.796875,
+          237.796875,
+          237.796875
+        ],
+        "strip_client_width_px": 298,
+        "strip_scroll_width_px": 995,
+        "after_horizontal_input_px": 656,
+        "layout": "flex",
+        "publisher_white": true,
+        "inner_cards_white": true,
+        "listing_label_contrast_ratio": 14.47,
+        "announcement_label_contrast_ratio": 14.29
+      },
+      {
+        "mode": "groups",
+        "width": 1280,
+        "count": 4,
+        "card_widths_px": [
+          248,
+          248,
+          248,
+          248
+        ],
+        "strip_client_width_px": 1036,
+        "strip_scroll_width_px": 1036,
+        "after_horizontal_input_px": null,
+        "layout": "grid",
+        "publisher_white": true,
+        "inner_cards_white": true,
+        "listing_label_contrast_ratio": 14.47,
+        "announcement_label_contrast_ratio": 14.29
+      },
+      {
+        "mode": "groups",
+        "width": 390,
+        "count": 2,
+        "card_widths_px": [
+          237.796875,
+          237.796875
+        ],
+        "strip_client_width_px": 298,
+        "strip_scroll_width_px": 496,
+        "after_horizontal_input_px": 198,
+        "layout": "flex",
+        "publisher_white": true,
+        "inner_cards_white": true,
+        "listing_label_contrast_ratio": 14.47,
+        "announcement_label_contrast_ratio": 14.29
+      },
+      {
+        "mode": "listings",
+        "width": 390,
+        "inner_cards_white": true,
+        "page_contained": true,
+        "label_contrast_ratio": 14.47
+      },
+      {
+        "mode": "announcements",
+        "width": 390,
+        "inner_cards_white": true,
+        "page_contained": true,
+        "label_contrast_ratio": 14.29
+      }
+    ],
+    "listing_surface_rgb": [
+      255,
+      251,
+      235
+    ],
+    "announcement_surface_rgb": [
+      255,
+      241,
+      242
+    ],
+    "accent_height_px": 6,
+    "visual_inspection": [
+      "320px group: title and price readable; author name wraps at a word boundary",
+      "390px group: readable same-width strip with next-card hint",
+      "1280px group: four white cards and separate rose announcement",
+      "390px listing and announcement collections use the matching theme"
+    ],
+    "errors": [],
+    "raw_evidence_sha256": "1a65206ea2eaf7ad719dae20ca8cdf1cd8bdd821b5e77f726b735044569954f1"
+  },
+  "package_binding": {
+    "test_command": "python3 -I -B tests/news-colors/package.test.py",
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "exit_code": 0,
+    "log_sha256": "52cbff31f463341d68d2a2836a7e038f843f622945b2e5f7cf8b306e1ed49cb2",
+    "unchanged_runtime_sources": 15,
+    "accepted_packager_unchanged": true,
+    "python_syntax_compatibility": "3.9",
+    "issued_archives_unchanged": true,
+    "old_runtime_tests_rerun": false,
+    "candidate_archive_audit": "After exact commit is known, independently verify sealed entries, manifest, candidate/tree/parent and runtime hashes."
+  },
+  "handoff": {
+    "command": "python3 -I -B scripts/continuity/render_current_handoff.py --check",
+    "exit_code": 0,
+    "result": "HANDOFF_CHECK=PASS"
+  },
+  "independent_source_review": {
+    "blocking_findings": 0,
+    "scope": "Four UI diffs, unchanged strip/focus/return behavior and default announcement presentation."
+  },
+  "limits": [
+    "Current News types remain public listing/horse offers and announcements; service/job feed expansion is separate.",
+    "Local synthetic browser data is not a hosted database or account test.",
+    "Actual new Mac installation and matching Production color presentation are pending.",
+    "The already accepted 475cc07 installation and real-phone horizontal scrolling are not repeated.",
+    "No SQL, Storage, dependency installation, user-content mutation or new feed event contract."
+  ]
+}

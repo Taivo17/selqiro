@@ -4706,3 +4706,38 @@ päris telefoni kasutus on järgmised eraldi kinnitused. SQL-i, sõltuvusi ega
 kasutaja sisu ei muudeta. Seejärel jätkub kokkulepitud esiletõstmine.
 
 Täpne tõend: docs/continuity/proofs/news-mobile-strip-20261215/verification.json.
+
+
+## 15.12.2026 — külgkerimine vastu võetud; Uudiste sisuliikide värvid
+
+475cc07 lõpetatud Maci raport kattub väljastatud ZIP-i, manifesti ja 4214
+muutumatu Git-faili uuesti arvutatud lähtekooditõendiga. Macis läbisid 28
+testi, handoff ja üks build; üks push ning selle readback on kinnitatud.
+Eraldi loetud GitHubi main, ühendatud PR #21 ja Ready 27s / Production
+kattuvad. Kasutaja kinnitas telefonis vasakule-paremale kerimise. Täpne
+vastuvõtt: docs/continuity/news-mobile-strip-accepted-20261215.json.
+
+Kasutaja järgmine soov on eristada Uudiste sisuliike tuttavate toonidega.
+Kuulutuste rida ja laiendatud kogu kasutavad jagatud kollast sektsiooniteemat;
+teade roosat. Avaldaja raam jääb neutraalseks ja tüübil on tekstisilt.
+PublicAnnouncementCard sai valikulise sektsiooni esituse, mille valib ainult
+Uudiste rühmavaade; tavapärane valge kaart säilib mujal. Teenuste türkiissinine
+ja töö sinine on ühises paletis juba olemas, kuid neid sündmusi praegusesse
+Uudiste andmelepingusse selle kujundusmuudatusega ei lisata.
+
+28 olemasolevat rakenduse testi, nelja TS/TSX faili ESLint ning värske
+Next.js 16.4.6 build koos tüübikontrolliga läbisid. Tegelik React/CSS
+brauserikomplekt läbis 13 kasutusjuhtu. Värske tootmis-CSS-iga kuus
+piiratud kontrolli kinnitasid kollase/roosa teema, nimetused, neutraalse
+avaldaja ja valged sisukaardid; 320/390 px külgkerimine ning töölaua neli
+veergu säilivad. 390 px kaardi laius on nii kahe kui nelja kirje puhul
+umbes 238 px. Kohalik sünteetiline brauserikatse ei asenda uue väljalaske
+Productioni kujunduse ülevaatust.
+
+Õhuke news_colors pakendussidumine kasutab muutmata vastu võetud pakendajat
+ja 15 käitusfaili; viis sidumise kontrolli läbisid. Uus kandidaat on 475cc07
+üks laps. SQL-i, sõltuvusi ega kasutaja sisu ei muudeta, vanad ZIP-id ja
+tõendid säilivad. Uue paki käsk on HOSTED_PORTAL.md-s; Maci paigaldus ja
+Productioni värvimuudatus kinnitatakse eraldi. Edasi jätkub esiletõstmine.
+
+Täpne tõend: docs/continuity/proofs/news-colors-20261215/verification.json.

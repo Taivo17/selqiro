@@ -9,18 +9,21 @@ import AnnouncementText from "./AnnouncementText";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { localeForLanguage } from "../../../../lib/i18n/useTranslation";
 import { announcementMessages } from "../model/messages";
-import { announcementLinkClass, announcementTheme } from "../../../shared/marketplace/announcementTheme";
+import { announcementLinkClass, announcementSectionClass, announcementTheme } from "../../../shared/marketplace/announcementTheme";
 
 export type AnnouncementAuthor = Readonly<{displayName: string; slug: string; avatarUrl: string | null}>;
 
-/** The profile and future News render the same public projection. Owner-only
+/** The profile and News render the same public projection. Owner-only
  * controls and drafts do not enter this card. */
-export default function PublicAnnouncementCard({announcement, author, onAuthorOpen}: {announcement: PublicAnnouncement; author: AnnouncementAuthor;
+export default function PublicAnnouncementCard({announcement, author, onAuthorOpen, variant = "card"}: {announcement: PublicAnnouncement; author: AnnouncementAuthor;
+  variant?: "card" | "section";
   onAuthorOpen?: (event: MouseEvent<HTMLAnchorElement>, href: string) => void}) {
   const {language, t} = useV2Translation(announcementMessages);
   const href = "/v2/profile/" + encodeURIComponent(author.slug);
   const date = new Intl.DateTimeFormat(localeForLanguage(language), {dateStyle: "medium", timeStyle: "short"}).format(new Date(announcement.firstPublishedAt));
-  return <article id={"announcement-" + announcement.id} className={`min-w-0 overflow-hidden rounded-[26px] border ${announcementTheme.border} bg-white p-5 shadow-sm sm:p-6`}>
+  const frame = variant === "section" ? announcementSectionClass
+    : `min-w-0 overflow-hidden rounded-[26px] border ${announcementTheme.border} bg-white shadow-sm`;
+  return <article id={"announcement-" + announcement.id} className={`${frame} p-5 sm:p-6`}>
     <header className="mb-4 flex min-w-0 items-center gap-3">
       <Link href={href} onClick={event => onAuthorOpen?.(event, href)} className={`h-11 w-11 shrink-0 rounded-full ${announcementLinkClass}`} aria-label={author.displayName}>
         <ProfileAvatar url={author.avatarUrl} name={author.displayName} className="h-full w-full text-sm" />
