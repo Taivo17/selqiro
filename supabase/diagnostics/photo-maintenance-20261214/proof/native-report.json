@@ -1,0 +1,178 @@
+{
+  "format": "selqiro-photo-diagnostic-native-proof-v1",
+  "passed": true,
+  "checks": [
+    "baseline_readonly",
+    "baseline_no_identifiers",
+    "baseline_no_content",
+    "complete_metadata",
+    "exact_retained_catalog",
+    "bounded_three_profiles",
+    "every_profile_observed",
+    "exact_scoped_counts",
+    "no_foreign_bytes",
+    "role_timeout_evidence",
+    "over_limit_readonly",
+    "over_limit_no_identifiers",
+    "over_limit_no_content",
+    "over_limit_skips",
+    "definition_drift_readonly",
+    "definition_drift_no_identifiers",
+    "definition_drift_no_content",
+    "drift_skips",
+    "disabled_readonly",
+    "disabled_no_identifiers",
+    "disabled_no_content",
+    "disabled_observed",
+    "query_canceled_readonly",
+    "query_canceled_no_identifiers",
+    "query_canceled_no_content",
+    "timeout_caught",
+    "timeout_preserves_metadata_and_later",
+    "sql_error_readonly",
+    "sql_error_no_identifiers",
+    "sql_error_no_content",
+    "sqlstate_only",
+    "write_denied_readonly",
+    "write_denied_no_identifiers",
+    "write_denied_no_content",
+    "readonly_stops_injected_write",
+    "whole_rpc_not_readonly",
+    "source_rows_preserved",
+    "internal_guc_not_persistent"
+  ],
+  "check_count": 38,
+  "postgres_version": "17.6",
+  "query_sha256": "d95c8fd546d08c50e3dec47a415fd3ef174b2fad44dcbe6375eb19de6ed3cffd",
+  "synthetic_faults": [
+    "cancel_first_aggregate",
+    "raise_private_error",
+    "attempt_write"
+  ],
+  "real_retained_sql_bodies": true,
+  "single_user_only": true,
+  "application_gateway_tested": false,
+  "production_access": false,
+  "network_requests": 0,
+  "commands": [
+    {
+      "stage": "init",
+      "exit_code": 0,
+      "elapsed_ms": 906,
+      "stdout_sha256": "6c0f0c33cf5f0c4645d336676ba0461b29599155dc5dee8e4f6bf0b33df1c4fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "fixture",
+      "exit_code": 0,
+      "elapsed_ms": 303,
+      "stdout_sha256": "643a3de85847107cda63cc94035189753d9e86c369c36ad4055e8121ca4ab80e",
+      "stderr_sha256": "397eb15fa26b0e5b8dd67692adb88e66264d75a381ee9963ce1efaaa78d7e098"
+    },
+    {
+      "stage": "baseline",
+      "exit_code": 0,
+      "elapsed_ms": 358,
+      "stdout_sha256": "cccb2b1bcfdfc6e23e0759ebc86adc48c8c89582bb4a696db9bd368c9ca41d4b",
+      "stderr_sha256": "0f6e21d10e29ca92c392f5bc70104454abdd04273a038bf178872bbce7bde2ba"
+    },
+    {
+      "stage": "over_limit_setup",
+      "exit_code": 0,
+      "elapsed_ms": 25,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "b081552de750a667b206042bf82b1d91f7df48868e795ee9ea87804b706b5fc0"
+    },
+    {
+      "stage": "over_limit",
+      "exit_code": 0,
+      "elapsed_ms": 89,
+      "stdout_sha256": "163ce7f732761051b658757289e51b26526207ef71e6b482c1c5e57f09cb9a39",
+      "stderr_sha256": "f06f72ae6eafe4722a3316abfdce42c3c12e9de182013032149a001f5621389a"
+    },
+    {
+      "stage": "over_limit_restore",
+      "exit_code": 0,
+      "elapsed_ms": 26,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "df9ab774fc5295609ec52f1877746bea150c75d16a81ebe3f4893458b83d9c4a"
+    },
+    {
+      "stage": "drift_setup",
+      "exit_code": 0,
+      "elapsed_ms": 54,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "fbcb6141879e8c11abacb75988d875d57b6f10259fb30e8f6053ef95a5bdfee8"
+    },
+    {
+      "stage": "definition_drift",
+      "exit_code": 0,
+      "elapsed_ms": 50,
+      "stdout_sha256": "9993c01e2f8543a2274cec625156d17e0bb1b7a78755570544401de3c37f3830",
+      "stderr_sha256": "4cf223d7c4c9e6d2e8e350978cbfa1e55409c4319c74246c624f979d25ec9d86"
+    },
+    {
+      "stage": "drift_restore",
+      "exit_code": 0,
+      "elapsed_ms": 28,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "9d3f8171c7f3ceb9fe6f9a8393e7bde6e72b400b777c649c565b0672193ad5c1"
+    },
+    {
+      "stage": "disabled_setup",
+      "exit_code": 0,
+      "elapsed_ms": 28,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "99a695feed1f79e1c5aab406b89596b5128035d676a20f40d5189e489e3e4115"
+    },
+    {
+      "stage": "disabled",
+      "exit_code": 0,
+      "elapsed_ms": 106,
+      "stdout_sha256": "a8cbd23c166cd074b4eaa9d6fd919e7cc1d0c5074e8521504057fbd1301ef2cf",
+      "stderr_sha256": "596ad861f5fe4a5420d25dde008530fbf33108db68680e523e891c8814a7d599"
+    },
+    {
+      "stage": "disabled_restore",
+      "exit_code": 0,
+      "elapsed_ms": 28,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "a9aea1708b0c142e2f09b886aac17f276a14b5f886bb8744a872ee9433c787cb"
+    },
+    {
+      "stage": "query_canceled",
+      "exit_code": 0,
+      "elapsed_ms": 224,
+      "stdout_sha256": "6cdc41e5dda565bf567f34d7d80664a67af7d3790cd8facd8c21df096cda031c",
+      "stderr_sha256": "5044a238e62f1cfe9d8829402cad262da25ec7245d377eba89cd597526c34978"
+    },
+    {
+      "stage": "sql_error",
+      "exit_code": 0,
+      "elapsed_ms": 179,
+      "stdout_sha256": "7f6caf44dcbeb511df1ec51bc36a3c8e9636ee470cfa73f6c3e499b688a94d38",
+      "stderr_sha256": "d88625d4f54b608187ba3813d1a179d06fd560fdef7a1be97d30ca0611d31e06"
+    },
+    {
+      "stage": "write_denied",
+      "exit_code": 0,
+      "elapsed_ms": 177,
+      "stdout_sha256": "fbc3c77469f14afbeffd3c6be59affe65beb3c3ffe03626eb51903f5836aef0f",
+      "stderr_sha256": "4b391d8f71a5a09e40568b02b152eea824f5c62048e5b5f8b42d4224361efb05"
+    },
+    {
+      "stage": "direct_rpc_readonly",
+      "exit_code": 0,
+      "elapsed_ms": 26,
+      "stdout_sha256": "1e623dafd008511c733374d4da00b9d09e42c33a9c651e68ff80bdc87851ea8e",
+      "stderr_sha256": "b022175bf0c8705a0b0b5e6f586dc0414f077701582d353436654916e03a936e"
+    },
+    {
+      "stage": "preservation",
+      "exit_code": 0,
+      "elapsed_ms": 24,
+      "stdout_sha256": "e64b06f41b8739c5c7c20a6ccd2e28c2181aa8b16f71219c718ac28753decd7b",
+      "stderr_sha256": "ee2552c21982cebbe8d1ae3465fe95a8fe144fd8f5f2a7b6672859b8fd9e69e9"
+    }
+  ]
+}

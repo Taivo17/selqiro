@@ -1,58 +1,46 @@
-# Selqiro — Minu ala halduse paigaldus
+# Selqiro — pildihoolduse parandus vastu võetud, Uudised järgmine
 
-Seis: 13.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
-Teadete loetavuse parandus `a95f83b` on Maci raporti ja sama commit’i
-Ready / Production kuvatõmmise järgi paigaldatud. Selle vana jätkamiskäsku
-uuesti ei käivitata.
+Seis: 15.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
 
-## Üks praegune käsk
+## Kinnitatud tulemus
 
-Laadi uus `selqiro-minu-ala-haldus-20261213.zip` alla ja paki lahti Downloads-kausta.
-Tekkiva kausta nimi on `selqiro-minu-ala-haldus-20261213`.
-Tavapärases Selqiro terminalis käivita:
+Minu ala lühivaated ja kustutamine `6f10bd2` on paigaldatud ning kasutaja
+poolt töölaual kinnitatud. Verceli sama commit on Ready / Production.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-minu-ala-haldus-20261213/uuenda.py" --publish
-```
+Pildihoolduse koondpäringu eraldi SQL-parandus lõpetati 14.12 kell 23:51
+Tallinna aja järgi. Raport kinnitab ühe kirjutuse, sõltumatu järelkontrolli
+ja kolme aktiivse profiili eduka koondarvutuse. Rakenduse lähtekood ning
+main/Production jäid `6f10bd2` peale; uut deployment’i sellest ei järeldata.
 
-Varasemaid pakikaustu pole selle käsu jaoks vaja. Paigaldaja kontrollib
-olemasoleva `~/selqiro` projekti main-haru, tööpuud/indexit ja kinnitatud
-remote’i. Lähteversioon on täpne `a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26`.
-Kasutaja muudatusi ei kirjutata üle.
+Täpsed tõendid: `photo-cleanup-summary-accepted-20261214.json`.
 
-Järjekord: kontrollitud kandidaat → sihitud testid → üleandmise kooskõla →
-värske build → olemasoleva andmebaasi eelkontroll → üks kaitstud SQL-tehing →
-eraldi ainult lugemise kinnitus → sama commit’i main push.
+## Praegu pole uut Terminali käsku
 
-Paigaldus ise ei kustuta ühtegi kuulutust, teenust, tööpakkumist ega teadet.
-Selle järel saab kasutaja portaalis valida konkreetse kirje ja kinnitada
-kustutamise. Uut Supabase’i projekti, kontosüsteemi ega teenuseühendust ei looda.
+Lõpetatud parandust ega Minu ala ja teadete paigaldajaid ei korrata.
+Väljastatud ZIP-id ja algsed päevikud säilivad. 15.12 kasutaja lubas paranduse
+lähtekoodi ning minimeeritud vastuvõtu GitHubi salvestada. Ajutise töökausta
+kadumise tõttu taastati sama väljastatud ZIP Library-st ning kontrolliti
+selle räsid ja raporti seos uuesti kohalikult. Kadunud algseid testifaile
+ei esitata taastatuna: uus taastamistõend on eraldi
+`proofs/photo-cleanup-summary-20261214/recovery-20261215.json`.
 
-## Raport ja peatumine
+## Alles olev koristusjärjekorra banner
 
-Lõpus näitab terminal `SAADA SEE FAIL: <täpne fail>` ja Finder valib sama
-unikaalse JSON-i. Saada see fail ning sama commit’i Ready / Production kinnitus.
-Kui raportit ei teki, saada kuvatud STOP-rida. Varasemaid raporteid säilitatakse.
+Uuem HTTP 200 / no_work kuvatõmmis ja pending=3 / blocked=1 banner on eraldi
+koondpäringu ajapiirist. Need on hallatud pildiobjektide/järjekorra arvud,
+mitte tõend kolme vana aegunud kuulutuse kohta. Kasutaja kustutab vana
+testisisu ise; vana sisu migratsiooni ega masskustutust ei tehta.
+Piiratud järjekorra klassifikatsioon jääb avamiseelseks tööks:
+`../architecture/photo-maintenance-backlog-20261214.md`.
 
-Kui SQL-i vastus jääb ebaselgeks, kontrollitakse tulemust ainult lugemisega.
-Kui kontroll ei kinnita uut seisundit, main push ei alga. Ebaselget kirjutust
-või push’i automaatselt uuesti ei saadeta. Juba läbitud kontrolle kasutatakse
-uuesti ainult täpse lähtekoodi, sõltuvuste ja tõendite vastavuse korral.
+## Järgmine tooteetapp
 
-Draft-PR on muudatuse ülevaatamiseks. Ära ühenda seda enne paigaldaja käivitamist:
-paigaldaja seob andmebaasi tulemuse ja täpse kandidaat-commit’i avaldamise.
+Päris **Uudised** ühendab aktiivse profiili enda avalikud kuulutused ja teated
+ning tema jälgitavate profiilide avaliku sisu. Tavakuulutused ja hobusepakkumised
+on esimeses ulatuses; teenuste ja töö sündmusleping lisandub eraldi.
 
-## Pärast sama commit’i Ready / Productionit
-
-1. Ava Minu ala: teenused, tööpakkumised ja teated on alguses kuni viis kirjet.
-   Rohkema sisu puhul ava „Vaata kõiki” ja seejärel „Näita vähem”.
-2. Vali kuulutuse või teenuse haldusmenüüs „Kustuta”; tööl ja teatel on see
-   otse rea juures. Esmalt vali kinnituses „Loobu” ja veendu, et sisu jääb alles.
-3. Kustuta üks enda valitud testkirje iga sisuliigi juures. Veendu, et just
-   see kirje kaob ja järgmine kirje jääb alles. Kui piltide lõppkoristus on
-   ootel, eristab kasutajaliides seda juba kustutatud sisust.
-4. Vaheta Taivo Garaazi ja Milline Vedu profiili. Haldus ja kinnitused peavad
-   jääma aktiivse profiili piiresse. Telefonis kontrolli samade nuppude kasutust.
-
-Pärast selle etapi vastuvõttu järgneb aktiivse profiili enda ja tema jälgitavate
-profiilide avaldatud sisu ühine Uudiste vaade.
+Üks avaldaja saab ühe ploki, kuni neli kuulutuse eelvaadet ja eraldi teate.
+„Vaata kõiki” peab avama sama perioodi ja avaldamispiiri sisu; detailist
+naasmisel säilib koht. Mustandid, blokeeritud või peidetud sisu ei ilmu.
+Uue koodi paigaldamiseks koostatakse uus kontrollitud pakk; enne seda
+pole kasutajal vajalik ühtegi vana käsku uuesti käivitada.

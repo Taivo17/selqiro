@@ -1,0 +1,200 @@
+{
+  "format": "selqiro-my-area-management-acceptance-v1",
+  "accepted_on": "2026-12-14",
+  "timezone": "Europe/Tallinn",
+  "source_report": {
+    "file_name": "selqiro-minu-ala-haldus-20261213-raport-20261214-080832Z-33696a671330.json",
+    "bytes": 620421,
+    "sha256": "8d5a0336e362b8d5a47cdf4ffd39a54c3e3a8bd41a322471d8abf13f1f7ec021"
+  },
+  "release": {
+    "base_commit": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "candidate_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "candidate_tree": "d2469e758f14ca37bb2cfdd7d27e1461291f172f",
+    "manifest_sha256": "a5e3fe2c78113a50f56888a521554375da7ce2b29cd7b3522cb1fd6065e55f5b",
+    "package_name": "selqiro-minu-ala-haldus-20261213.zip",
+    "issued_package_modified": false,
+    "manifest_independently_recomputed": true
+  },
+  "mac_at_report_completion": {
+    "started_at_utc": "2026-12-14T08:06:17.780+00:00",
+    "finished_at_utc": "2026-12-14T08:08:32.297+00:00",
+    "duration_seconds": 134.517,
+    "stage": "complete",
+    "last_stop": null,
+    "local_branch": "main",
+    "local_head": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "local_tree": "d2469e758f14ca37bb2cfdd7d27e1461291f172f",
+    "worktree_clean": true,
+    "index_clean": true,
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "current_mac_state_reread": false
+  },
+  "verification": {
+    "application_tests": {
+      "tests": 238,
+      "suites": 0,
+      "pass": 238,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "matches_current_state",
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "inputs_sha256": "cbb5371a00f57c2b1be2efaa2ff30adb2eed398f5b31a600fa73f6775d3ab31a",
+    "check_command_indices": {
+      "tests": 82,
+      "handoff": 109,
+      "build": 136
+    },
+    "build_output_sha256": "36613639e9089dc67212996f4a3e6b08bd6b3c419c45480dbf7280552725cf10",
+    "build_output_files": 3715,
+    "build_output_entries": 4071,
+    "dependencies_unchanged": true
+  },
+  "database": {
+    "state": "verified",
+    "write_count": 1,
+    "requests": [
+      {
+        "stage": "preflight",
+        "read_only": true,
+        "state": "before",
+        "template_sha256": "992f7c12a7e98f1627199116740448ec8c55b068416761edfb2f77a4044326da",
+        "executed_sql_sha256": "da231a373d3ff4865a1de0f1bf14001df4d6cf0e7986a4336677521b9c63724d",
+        "started_at_utc": "2026-12-14T08:07:06.311+00:00",
+        "finished_at_utc": "2026-12-14T08:07:21.712+00:00"
+      },
+      {
+        "stage": "apply",
+        "read_only": false,
+        "state": "after",
+        "template_sha256": "99ec4aaa7b7690269447670f9d4b89b98baea01e4cb8a683a770f0c524da4686",
+        "executed_sql_sha256": "8db0f006f3196798ca3532b85cac40e4817ff9cd26b4368ad3c118f2557c3b57",
+        "started_at_utc": "2026-12-14T08:07:31.994+00:00",
+        "finished_at_utc": "2026-12-14T08:07:46.640+00:00"
+      },
+      {
+        "stage": "verify",
+        "read_only": true,
+        "state": "after",
+        "template_sha256": "5ec62d99a5fa6ce9b4710b00380ce3c1064f3505a8ace31cf8f9e1394eb5394b",
+        "executed_sql_sha256": "dcff09a3afd97f9dc33f6bfa8407c5695cb6eae399c0aa218fb608371bcad096",
+        "started_at_utc": "2026-12-14T08:07:51.832+00:00",
+        "finished_at_utc": "2026-12-14T08:08:05.839+00:00"
+      }
+    ],
+    "baseline_sha256": "24e92a0c543bd5ee7f7e4e6784375358c54b859a887cbfddda369afedb6d00ce",
+    "installed_sha256": "b912f29733823148fedb684c39fa66a1d7640552d513fd7242d3275a44e1cc3d",
+    "distinct_nonce_bindings": true,
+    "same_existing_project": true,
+    "separate_read_only_confirmation": true,
+    "verified_at_utc": "2026-12-14T08:08:05.846+00:00"
+  },
+  "git": {
+    "branch": "main",
+    "remote": "https://github.com/Taivo17/selqiro.git",
+    "final_head": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "final_tree": "d2469e758f14ca37bb2cfdd7d27e1461291f172f",
+    "single_parent": "a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26",
+    "push_count": 1,
+    "push_command_index": 314,
+    "push_status": "verified",
+    "before_push_remote_base_command_index": 300,
+    "after_push_remote_candidate_command_index": 319,
+    "final_clean_status_command_index": 326,
+    "all_status_checks_clean": 23,
+    "after_push_remote_stdout_sha256": "1678f83ca5bfed51016ed21a190285d35829c90d585b7be4632c9cb8d4733917"
+  },
+  "process_completion": {
+    "commands": 333,
+    "all_status_ok": true,
+    "all_cleanup_confirmed": true,
+    "all_children_reaped": true,
+    "complete_stdout_and_stderr": true,
+    "live_group_members_observed": 0,
+    "zombie_group_members_observed": 0,
+    "signals_sent": 0,
+    "runtime_observations": 4,
+    "runtime_signals_sent": 0,
+    "expected_nonzero_git_config_empty_lookups": 28,
+    "other_nonzero_command_exits": 0
+  },
+  "offline_audit": {
+    "passed": true,
+    "check_count": 44,
+    "inconsistencies_found": [],
+    "method": "Supplied report bytes, canonical hashes, nonce bindings, command/result associations and known Git output digests were checked without rerunning the installer, tests, build or database queries.",
+    "raw_command_output_available": false
+  },
+  "cloud": {
+    "github_main": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "github_main_read_date": "2026-12-14",
+    "pull_request": 16,
+    "pull_request_url": "https://github.com/Taivo17/selqiro/pull/16",
+    "pull_request_state": "closed",
+    "pull_request_merged": true,
+    "github_vercel_check": "success",
+    "source": "Independent GitHub reads in this session; Production environment is additionally evidenced by the user screenshot."
+  },
+  "production_screenshot": {
+    "file_name": "Screenshot 2026-12-14 at 10.10.06.webp",
+    "commit": "6f10bd2",
+    "branch": "main",
+    "status": "Ready",
+    "environment": "Production",
+    "displayed_build_duration": "56s",
+    "bytes": 133398,
+    "sha256": "577573faf150d6413435b868222aef364271a28041a059b38d1cdf24dc44d00d"
+  },
+  "user_acceptance": {
+    "quote": "Vaata kõiki, vaata vähem töötab, kustutamine toimib",
+    "platform": "desktop",
+    "compact_lists": "accepted within user-confirmed scope",
+    "deletion_content_types": [
+      "listing",
+      "service",
+      "job",
+      "announcement"
+    ],
+    "observed": [
+      "View all and view less were explicitly confirmed by the user.",
+      "Screenshots show named confirmation dialogs for each of the four content types.",
+      "Subsequent screenshots show the selected entries absent and other entries retained.",
+      "Announcement screenshot explicitly shows the deletion success message."
+    ],
+    "private_content_titles_or_record_ids_published": false
+  },
+  "open_photo_maintenance_issue": {
+    "format": "selqiro-photo-maintenance-v1",
+    "phase": "error",
+    "failure": {
+      "code": "service_unavailable",
+      "stage": "unknown",
+      "httpStatus": 503
+    },
+    "error_detail_screenshot_file": "Screenshot 2026-12-14 at 10.16.39.webp",
+    "banner_visible_before_deletion_confirmation": true,
+    "interpretation": "The existing owner photo-maintenance status read failed. This separate failure does not invalidate the accepted content deletion and does not prove physical Storage cleanup. Its root cause is not established by the screenshot.",
+    "next_activity": "Run the prepared selqiro-pildihoolduse-kontroll-20261214.zip once on the existing Mac and review its new bounded read-only diagnostic report. No hosted diagnostic request has yet been performed; the 503 root cause remains unconfirmed.",
+    "diagnostic_preparation_evidence": "docs/continuity/proofs/photo-maintenance-diagnostic-20261214/verification.json"
+  },
+  "evidence_boundaries": [
+    "The supplied installation report was audited offline without a new installer, test run or database request. Independent GitHub reads and later user screenshots are separate evidence recorded below.",
+    "The report records parsed local test/build results and SHA-256 digests, not full raw command output; bindings and known Git outputs were independently recomputed.",
+    "Report source/build fingerprints describe the completed Mac run. No current Mac state is independently read by this audit.",
+    "Installer Vercel and browser fields remain READY_NOT_CHECKED and NOT_CHECKED. Production screenshot and user acceptance must be recorded as separate evidence.",
+    "The report does not verify physical Storage cleanup, mobile use, profile-switch acceptance or absence of the separately observed photo-maintenance HTTP 503.",
+    "No user content, credentials, local account paths or raw process/environment data are included in this derived audit.",
+    "Production and desktop user acceptance are separate later evidence from the report, whose Vercel/browser fields remain READY_NOT_CHECKED and NOT_CHECKED.",
+    "This acceptance does not newly verify mobile interaction, active-profile switching, cancellation, stale edit forms or physical Storage deletion.",
+    "Historical preparation results of 26 runner/package tests, 43 native PostgreSQL groups and six local HTTP checks were not repeated as part of this acceptance."
+  ],
+  "preserved_preparation_evidence": "docs/continuity/proofs/my-area-management-20261213/verification.json",
+  "next_product_feature": "News combines the active profile’s own published public content and followed profiles’ published public content using bounded server pages; drafts and duplicate cards are excluded.",
+  "raw_evidence_published": false
+}

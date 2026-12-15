@@ -1,3 +1,54 @@
+## 14.12.2026 — Minu ala lühivaated ja kustutamine Productionis vastu võetud
+
+Maci 14.12 kell 10:08:32 Tallinn lõpetatud raport (SHA-256
+8d5a0336e362b8d5a47cdf4ffd39a54c3e3a8bd41a322471d8abf13f1f7ec021)
+kinnitab `6f10bd2e1a4e6058451f693d84cb0c373069a8fb` paigalduse. Puu on
+`d2469e758f14ca37bb2cfdd7d27e1461291f172f`, ainus vanem vastu võetud
+a95f83b. Manifesti täielikust sisust arvutatud räsi kattub väljastatud
+`a5e3fe2c78113a50f56888a521554375da7ce2b29cd7b3522cb1fd6065e55f5b`-ga.
+Algset pakki, raportit ega varasemaid päevikuid ei muudeta.
+
+Raportis läbisid 238/238 rakenduse testi, üleandmise kooskõla ja värske
+Next.js 16.4.6 build. Ühele SQL-kirjutusele järgnes sõltumatu ainult lugemise
+kinnitus ning alles seejärel üks kontrollitud main push. Kõik 333 juhitud
+käsku lõpetasid kinnitatud protsesside ja väljundvoogude sulgemisega; signaale
+ei saadetud. Offline-auditi 44 kontrolli läbisid. Raporti lõpuhetkel oli
+Maci main tööpuu/index puhas; selle põhjal praegust Maci seisu ei oletata.
+
+GitHubi main ja ühendatud PR #16 kinnitati eraldi. Kasutaja kuvatõmmisel on
+sama commit Ready 56s / Production / main. Kasutaja kinnitas:
+„Vaata kõiki, vaata vähem töötab, kustutamine toimib”. Nelja sisuliigi nimeline
+kinnitus ja eemaldatud kirje järelvaade on töölaua kuvatõmmistel nähtavad.
+Vastuvõtt: `continuity/my-area-management-accepted-20261214.json`.
+
+Kuulutuste all oli juba enne kustutamist pildihoolduse algseisulugemise viga:
+`service_unavailable`, `stage=unknown`, HTTP 503. See on eraldi uuritav tõrge;
+kustutamise õnnestumine ei tõenda pildifailide füüsilist lõppkoristust.
+Järgmine tegevus on selle põhjuse täpne ainult lugemise diagnostika.
+Telefon, profiilivahetus, Loobu ja vana muutmisvormi tõke ei saanud selles
+kasutuskinnituses eraldi uut kontrolli. Pärast 503 lahendamist jätkub
+aktiivse profiili enda ning jälgitavate profiilide sisu ühine Uudiste vaade.
+
+Vastuvõtt uuendab seisukirjet, sellest genereeritud üleandmist, kasutusjuhist
+ja tööjärjekorda. Rakendusteste, build’i, paigaldajat ega andmebaasikirjutust
+selle dokumenteerimisel ei korrata; kontrollitakse dokumentatsiooni kooskõla.
+
+Eraldi diagnostikapakk `selqiro-pildihoolduse-kontroll-20261214.zip` on valmis.
+See kasutab 6f10bd2 olemasolevat CLI-pinni ja protsessijärelevalvet muutmata
+kujul. Üks READ ONLY päring kontrollib 16 funktsiooni ja kolme Storage’i
+metadatavaate täpseid definitsioone ning loeb kuni kolme olemasoleva testkonto
+aktiivse profiili piiratud sisemise koondpäringu tulemust. Täielikku actor’i
+lukuga RPC-d, brauseri autentimist ega Verceli ühendust see ei jäljenda.
+Kirjutusi, Storage’i toiminguid, koristust ega automaatset päringu kordust pole.
+Privaatne päevik säilib; lõpus antakse täpne uus Downloads-raport.
+
+Diagnostika läbis 38 native PostgreSQL 17.6 kontrolli ja kaheksa sihitud puuduva
+funktsiooni kontrolli; Python-lugeja 29 kontrolli läbisid. Testid on lokaalsed
+ning hosted-teenuse päringut selles tööetapis ei tehtud. ZIP on 40 750 baiti,
+SHA-256 `451b3ce703ac584d5745c400b6a7c3a390a83b276338a9763b90fcb3a72baf8c`.
+Tõend: `continuity/proofs/photo-maintenance-diagnostic-20261214/verification.json`.
+Järgmine tegevus on valmis kontrolli Macis käivitamine ja selle raporti lugemine.
+
 ## 13.12.2026 — Minu ala lühivaated ja üksikkirje kustutamine ette valmistatud
 
 Kasutaja kinnitas a95f83b loetavuse paranduse Ready / Production kuvatõmmisega
@@ -4495,3 +4546,23 @@ Uus eraldi jätk säilitab algse ZIP-i ja päeviku, loeb täpselt seotud checkpo
 Jätku allikad on eraldi `work/teadete-loetavuse-jatk-20261213` harus; rakenduse PR #14 jääb a95f83b peale. Täpne käsk on HOSTED_PORTAL.md-s, tõendipiirid announcement-readability-stopped-20261213.json-is ning jätku kontrollid proofs/announcement-readability-continuation-20261213/verification.json-is. Uus Maci raport, Ready / Production ja päris kasutus on järgmised tõendid.
 
 Jätku kontrollid: 44/44 rühma (18 protsessijälgimine, 15 töövoog, 11 pakend) ja Python 3.9 süntaks läbisid. Tegelik saadetud raport valideeriti eraldi. Päris alamprotsessi- ning Git-katsed jooksid Linuxis koos testipõhise ps-adapteriga; Maci cwd-vaatlused ja Next build olid katses simuleeritud. Vana ZIP taastati bait-baidilt ning viis mature runtime-faili säilisid. Uut rakenduse build’i ega teste arenduskeskkonnas ei korratud.
+
+
+## 15.12.2026 — pildihoolduse paranduse taastamine ja GitHubi luba
+
+- Kasutaja kinnitas GitHubi salvestamise ja töö jätkamise. Varasemast
+  ajutisest töökaustast puudusid viimased kohalikud commit’id ja testifailid.
+  Hoidla taastati GitHubi PR #17 head’ist `7480366`; väljastatud SQL-paranduse
+  ZIP ja lõpetatud raport taastati Library-st eraldi privaatsesse töökausta.
+- ZIP-i avaldamata muutmise asemel säilitatakse released-failid täpselt samade
+  baitidega. Uus offline-taastamiskontroll seob manifesti, range päringukviitungi
+  ning ühe apply/järelkontrolli; kadunud algseid testiallikaid ei fabritseerita.
+- Raport kinnitab 14.12 kell 23:51 Tallinn lõpetatud SQL-koondparanduse,
+  kolme profiili edukad sisemised koondpäringud ning puhta muutumatu main’i
+  `6f10bd2`. Rakenduse/Storage kirjutusi ega uut deployment’i ei olnud.
+- Uuem pending=3 / blocked=1 / no_work seis on eraldi järjekorra klassifikatsioon,
+  mitte automaatne tõend vanade aegunud kuulutuste põhjustatud veast.
+  Vana testisisu migratsiooni ega automaatset kustutamist ei tehta.
+- Uudiste allika- ja kasutajaliidese audit jätkab tegelikku teostust:
+  aktiivse profiili oma + jälgitavate sisu, avaldaja plokid ja sama perioodi
+  avamine. Esimene ulatus on tavakuulutused, hobusepakkumised ja teated.
