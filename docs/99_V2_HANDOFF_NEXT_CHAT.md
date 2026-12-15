@@ -1,47 +1,48 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 13.12.2026 Europe/Tallinn — a95f83b Production vastu võetud; Minu ala halduse täiendus
+Seisukirje: 15.12.2026 Europe/Tallinn — Uudiste kontrollitud kandidaat, Maci paigaldus ja tegelik kasutus ootel
 
 ## Praegune checkpoint
 
-Teadete loetavuse jätk a95f83b on raporti ja Ready / Productioni järgi vastu võetud. Minu ala lühivaated ning kuulutuste, teenuste, tööde ja teadete kustutamine on uue eraldi väljalaskena ette valmistatud ja kontrollitud. Arvesse on võetud ka vanema avaldamisviisiga arvulisi kuulutusi. Uue paketi tegelik Maci käivitus, andmebaasiosa ja Production on veel kinnitamata.
+Uudiste esimene päris vaade on ette valmistatud: aktiivse profiili enda ja tema jälgitavate avalikud tavakuulutused, hobusepakkumised ning teated avaldaja kaupa. Lähtekood ja uus paigaldaja on kontrollitud; Maci SQL-paigaldus, main-push ning Ready / Production ja päris kasutus on järgmised tõendid. Pildihoolduse juba paigaldatud paranduse taastatud allikas/vastuvõtt on GitHubis e02cd3c / PR #17. Praegune rakenduse Production on endiselt 6f10bd2.
 
 ## Lähtekood ja tõendi piir
 
-- **Vastu võetud Production:** a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26; puu e9e4869da5e82a6723400ffb87ecec2645ca2e77. 13.12 uus lõpetatud raport ning sama commit’i Ready 31s / Production kattuvad.
-- **Lõpetatud jätk:** Raport 90a006a930c09a56c7adf997edbde3cba700ae225e1c512190bcd2ccc9a7b329: 78 varasemat testi ja handoff säilisid, üks uus build läbis, push verified. Vana LOCAL_ERROR jooksu ei korrata.
-- **Praegune arendusharu:** work/minu-ala-haldus-20261213 lähtub täpsest a95f83b commit’ist. Kaasa tulevad varem avaldatud 660e6bb jätkamise runtime’i ja tõendite 24 lähtefaili; vana pakki ei muudeta.
-- **Uus kasutajasoov:** Minu ala teenused, tööd ja teated alguses kuni viis kirjet; Vaata kõiki / Näita vähem. Kustuta samas haldusreas, üks nimeline kinnitus, aktiivne profiil ja serveri omanikukontroll.
-- **Väljastuse seos:** Uue ZIP-i manifest seob täpse ühe vanemaga kandidaat-commit’i, lähtepuu, sihitud testide arvu, küpsed protsessijälgimise moodulid ning SQL-i räsid. Paigaldaja ei kustuta kasutaja sisu.
+- **Paigaldatud alus:** 6f10bd2e1a4e6058451f693d84cb0c373069a8fb; puu d2469e758f14ca37bb2cfdd7d27e1461291f172f. Maci raport, GitHubi main ja kasutaja Ready / Production ning Minu ala kinnitus kattuvad.
+- **Taastatud parandus:** e02cd3cc95cc022d9d52bcf90db3eaccbe5a2ca6, puu a7d3020d7e2e87c0538449e0c0ff61ae76b5b50d; work/minu-ala-vastuvott-20261214 ja draft-PR #17. Released-failid säilitavad Library ZIP-i baidid; kadunud varasemaid kohalikke teste ei väideta taastatuks.
+- **Uudiste kandidaat:** work/uudised-20261215; üks otsene parent on paigaldatud 6f10bd2. Pakendi manifest seob täpse commit’i, puu, 50 testi ja kontrollitud SQL-i. Varasem paranduse/vastuvõtu allikas on kandidaadi puus kaasas; sama vana SQL-i ei käivitata.
+- **Uudiste tõend:** docs/continuity/proofs/profile-news-20261215/verification.json; rakenduse, native SQL-i, väljalaske ja runneri piirid on eraldi. Uued SQL-kataloogi räsid on supabase/releases/profile-news-v1/expected-contract.json-is.
+- **GitHubi luba:** Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba ei küsita uuesti. Tööharu avaldamine ei tõenda Productioni.
 
 ## Tegelik kohalik katse
 
-- Uue muudatuse 238/238 sihitud rakenduse testi, 26/26 paigaldaja/pakendi kontrolli ja 43/43 native PostgreSQL 17.6 kontrollrühma läbisid. Täpne ulatus ning lähteräsid on docs/continuity/proofs/my-area-management-20261213/verification.json ja tests/my-area-management/sql/proof/native-proof.json failides.
-- Värske Next.js 16.4.6 build koos TypeScriptiga läbis. Arenduskeskkonna build kasutas eraldi mittesalajast .invalid teenuseaadressi; päris teenusesse sisenemist sellega ei tõendata. Kuus tegeliku kohaliku HTTP serveri lehe-/marsruudikontrolli läbisid. Chromiumi binaari puudumisel sisselogitud brauserikatset ei tehtud.
-- SQL-katsed kasutavad tegelikke säilitatud rakendusfunktsioone ja eraldatud PostgreSQL-i; Auth-kontod ning teenuse metaandmed on kohalikud fixture’id. Kontrollitud on õigused, CAS, kviitungi taastamine, üheaegsed päringud, vana pildikirjutus ja ID korduskasutus, FK-dega seotud vestluste säilimine ning täpne paigaldamise eel-/järelkontroll.
-- Muutunud 37 TS/TSX faili lint ei leidnud uusi vigu; kuulutuste jaotise kaks varasemat kategooria-efekti viga ja kaks varasemat img-hoiatust on eraldi dokumenteeritud. Uus pakk kasutab varasemas Maci jätkus kinnitatud viit protsessijälgimise moodulit muutmata kujul.
+- Uudiste 50/50 rakenduse sihitud kontrolli läbisid täpsetel seitsmel paigaldaja testiteel; tüübikontroll ja värske Next.js 16.4.6 build läbisid. Build sisaldab 76 rakendusteed, sealhulgas /v2/news ja /api/v2/news.
+- Native PostgreSQL 17.6: 14 käitumisrühma, sealhulgas tegelik hiline COMMIT, algne backfill, märgiga bigint-ID lehekülg ning päris SQL-vastuste TypeScript-parsimine. 1200 jälgitava profiili sünteetilise katse täpne aeg on tõendifailis; see pole Productioni võimekuse tõend.
+- Viis native väljalaskerühma kontrollivad ühe kirjutuse tehingut, eraldi järelpäringut ja täpset kataloogi. Uue paigaldaja 29 offline-kontrolli läbisid; Maci ega päris pilvepaigaldust need ei asenda.
+- Brauseri kontrollrakendus kompileerus, kuid Chromiumi binaar puudub ja tavaline allalaadimine peatus puhverserveri HTTP 403-ga. Päris brauseri/telefoni News-katset ei väideta; selle kontroll on pärast paigaldust.
+- Varasema Minu ala ja lõpetatud SQL-koondparanduse vastuvõtud säilivad. Vana paigaldajat, vana rakenduse teste ega vanu SQL-kirjutusi ei korratud.
 
 ## Production / kasutajaliides
 
-- a95f83b on kasutaja kuvatõmmisel Ready / Production. Roosakas Värske info, Näita kogu teksti ja pisipildid on nähtavad. Pisipildist galerii avamine oli juba 3b8b444 juures kasutaja kinnitatud.
-- Uue Minu ala lühivaate ja kustutamise kasutusteed ei ole veel Productionis kinnitatud. Verceli eelvaate build üksi ei kinnita andmebaasiosa valmisolekut.
-- Paigaldaja teeb vajalikud testid ja build’i, ühe piiratud andmebaasimuudatuse ning eraldi ainult lugemise järelkontrolli; main push järgneb kinnitatud SQL-tulemusele.
-- Pärast uut Ready / Productionit kontrollib kasutaja Vaata kõiki / Näita vähem, Loobu, ühe enda testkirje kustutamise iga sisuliigi juures ning profiilivahetuse eraldatuse.
+- 15.12 eraldi GitHubi lugemisel on main 6f10bd2. Uudiste tööharu, lokaalsed kontrollid ja eelvaate build ei tähenda uut Productioni ega hosted SQL-paigaldust.
+- Minu ala Vaata kõiki / Vaata vähem ja nelja sisuliigi kustutamine on kasutaja töölaual kinnitatud. Telefoni ja füüsilise Storage-koristuse tulemust sellest ei tuletata.
+- Pildihoolduse SQL-koondparandus on 14.12 lõpetatud raporti ja sõltumatu järelpäringu järgi vastu võetud; rakendus jäi samaks. pending=3 / blocked=1 / no_work on eraldi koristusjärjekorra seis.
+- Kasutaja kustutab vana testisisu ise. Selle migratsiooni ega masskustutust ei tehta. Järjekorra klassifikatsioon jääb avamiseelseks piiratud tööks.
 
 ## Üks järgmine töö
 
-Kasuta uut selqiro-minu-ala-haldus-20261213.zip pakki ja üht HOSTED_PORTAL.md käsku: python3 -I -B "$HOME/Downloads/selqiro-minu-ala-haldus-20261213/uuenda.py" --publish. Saada selle käivituse SAADA SEE FAIL real nimetatud JSON ning sama commit’i Ready / Production kinnitus. Varasemaid teadete paigaldajaid ei korrata.
+Käivita väljastatud uus selqiro-uudised-20261215 pakk Downloads-kaustast: python3 -I -B "$HOME/Downloads/selqiro-uudised-20261215/uuenda.py" --publish. Saada SAADA SEE FAIL real nimetatud JSON. See kontrollib tegelikku Maci lähteversiooni/tööpuud, teeb uue kandidaadi testid/build’i, ühe kontrollitud SQL-paigalduse ja eraldi readback’i enne sama commit’i main-push’i. Seejärel kinnita sama Ready / Production ning oma/jälgitavate sisu, profiilivahetus, periood/laiendus/tagasitee ja telefon.
 
-**Peatumisel:** Säilita kasutaja muudatused ja vanad päevikud. Uus paigaldus nõuab puhast kinnitatud main-haru, täpset a95f83b lähteversiooni või sama paketi juba kontrollitud kandidaati ja kinnitatud remote’i. Andmebaasi tundmatu lähteseis peatab enne kirjutust. Ebaselget SQL-kirjutust ega push’i ei korrata automaatselt; lubatud on ainult eraldi tulemuse lugemine. Värske tõendita build’i, faili või protsessi tulemust ei oletata.
+**Peatumisel:** Säilita valmis ZIP-id, kasutaja muudatused ja päevikud. Ebaselget SQL-kirjutust ega push’i ei korrata; uus käsk kasutab kinnitamiseks eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Uus kandidaat, Maci paigaldus ning tegelik deployment/kasutus on eraldi tõendid. Vanade testide või paigaldajate kordamine vajab uut konkreetset põhjust.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/announcement-readability-accepted-20261213.json — lõpetatud Maci raporti ja Productioni vastuvõtt.
-- docs/architecture/my-area-management-20261213.md — lühivaate, kustutamise, piltide ja taastumise leping.
-- scripts/releases/my_area_management/README.txt — üks praegune paigalduskäsk.
-- docs/continuity/proofs/my-area-management-20261213/verification.json — uue lähtekoodi kontrollide täpne ulatus.
-- docs/architecture/profile-announcements-and-own-news-20261212.md — järgnev Uudiste etapp.
+- docs/continuity/HOSTED_PORTAL.md — Uudiste uue pakendi üks käsk ja kasutuskontroll.
+- docs/continuity/proofs/profile-news-20261215/verification.json — täpsed kontrollid ja tõendipiirid.
+- docs/architecture/profile-news-20261215.md — Uudiste sisu, õigused, järjestus, fikseeritud periood ja jõudluse piir.
+- docs/continuity/photo-cleanup-summary-accepted-20261214.json ja proofs/photo-cleanup-summary-20261214/recovery-20261215.json — varasema paigalduse vastuvõtt ja taastamine.
+- docs/architecture/photo-maintenance-backlog-20261214.md — eraldi pending/blocked järjekorra töö.
 
 ## Säilivad piirid
 
@@ -50,10 +51,10 @@ Kasuta uut selqiro-minu-ala-haldus-20261213.zip pakki ja üht HOSTED_PORTAL.md k
 - E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.
 - Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.
 - AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.
-- Galerii, avatari, kerimise, CDN 3631bab, konto-pildi e8235d6, tehinguliigi 8cdde3f ja asukoha cc245b6 on oma tõendiulatuses vastu võetud. Valuuta/seisukorra 9f6733a paigaldus on raporti ja matching Ready / Production tõendiga vastu võetud. Testisisu säilitamise osas kehtib 09.12.2026 uus kasutaja otsus.
+- Varasemad galerii, konto-pildi, asukoha, valuuta/seisukorra ning avaldamise tööd jäävad oma vastuvõtufailide tõendiulatuses kinnitatuks. Vana testisisu säilitamise osas kehtib 09.12.2026 kasutaja otsus.
 - 12.12.2026 kasutaja täpsustus: Uudised koondab aktiivse profiili enda avaldatud avaliku sisu ja tema jälgitavate profiilide sisu. Teisi sama konto profiile vaikimisi ei liideta, enda jälgimist ei looda ning sama kaart esineb ühe korra. Mustandid jäävad Minu alasse. Uus kuulutus, muutmine/pikendamine ja eraldi teade ei ole automaatselt sama uus sündmus.
 - Uudiste lahendus peab olema serveris piiratud ja indekseeritud lehekülgedega. Kogu jälgimisnimekirja või kogu voo brauserisse laadimine ei ole uue V2 lahenduse alus. Suurt samaaegsust ei loeta tõendatuks väikese kasutustee ega ühe kliendi sünteetilise katse põhjal.
-- Uudiste 4 eelvaadet ja pakutud 7 päeva algvaade on teostusettepanekud. Vanemad perioodid jäävad kättesaadavaks. Nelja eelvaate nägemine ei märgi kõiki teisi kuulutusi loetuks; suur lisamiskogus ei tõrju poe eraldi teadet välja. Näidiskujunduses olevad poed, hinnad ja kogused on kujuteldavad.
+- 15.12 Uudiste teostusvalik: neli kuulutuse eelvaadet ja eraldi teade avaldaja kohta; alguses fikseeritud 168 tundi, vanemad perioodid sama alguspiiri järgi. See ei lisa loetuks märkimist ega lase suurel kuulutuste hulgal teadet välja tõrjuda.
 - Fotobaitide välissalvestus ja andmebaasi tehing ei ole ühine tehing. Olemasolev koristustee nõuab täpset sihti, kehtivat tööõigust ja värsket puudumise tõendit; ebaselget tulemust ei kinnitata lõplikuks. Uus jätkamistee kasutab sama kaitstud worker’it, ei laienda kustutusõigust ega luba vana avaliku URL-i kohest kadumist. Konto lõppkustutus jääb eraldi.
 - Pakkumislink lisatakse ühe teadliku kontaktiavamise kohta järgmisele sõnumile, mitte ainult üks kord kogu vestluse ajal. Sama pakkumise hilisem uus avamine võib selle uuesti lisada. Kaardi automaatne lisamine igale sõnumile ja eraldi Lisa link uuesti tegevus ei kuulu kokkulepitud lahendusse. Kasutaja võib enne saatmist ootel kaardi eemaldada. Vestluse päises on viimati tegelikult jagatud pakkumise nimi ja klõpsatav link; saatmata või eemaldatud kaart päist ei muuda. Sama käitumine kehtib tavakuulutusele, hobusekuulutusele, teenusele ja tööle.
 - Töökuulutuse konto kontroll ei aktiveeri sulgemist. Tulevane sulgemine teeb Auth/konto-oleku ülemineku ja COMMIT enne profiili/sisu lukkude võtmist eraldi tehingus; vastupidist lukujärjekorda ei lisata.
@@ -67,18 +68,18 @@ Kasuta uut selqiro-minu-ala-haldus-20261213.zip pakki ja üht HOSTED_PORTAL.md k
 - Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.
 - V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.
 - V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.
-- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavus a95f83b on 13.12 paigaldatud; Minu ala halduse täiendus eelneb koondatud Uudistele.
+- 11.12.2026 kasutaja otsus: püsiv tutvustus jääb tekstipõhiseks; värske info tuleb piltidega teadetesse; eraldi tootenäidiste avalikust plokist loobutakse. Teated on uusim ees ning vanemad piiratud lehekülgedena. Olemasolevaid näiteid automaatselt teadeteks ei teisendata. Jälgimine 22a9e04 ja teadete paigaldus 3c92d96 on vastu võetud oma tõendiulatuses; pisipildigalerii 3b8b444 on 13.12 vastu võetud; loetavus a95f83b on 13.12 paigaldatud; Minu ala haldus 6f10bd2 on 14.12 oma tõendiulatuses vastu võetud; pildihoolduse koondpäringu SQL-parandus on 14.12 raporti järgi vastu võetud; järgneb Uudiste teostus.
 - Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.
 - Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.
 - Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.
-- Kohe kuulutustesse avanemine 00bdfb9, asukohavälja tühjendamine 972c021, tutvustus 9d893f0, tootenäidiste ploki eemaldamine 1dacd60 ning aktiivse profiili jälgimine 22a9e04 on vastu võetud. Piltidega teated 3c92d96 on paigaldatud. Edasi Minu ala lühivaade ja kustutamine → päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine.
+- Kinnitatud tootejärjekord: päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine, sealhulgas eraldi pildihoolduse järjekorra klassifikatsioon. Täpne järjekord on PRODUCT_WORK_QUEUE.md-s.
 - 13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta.
 
 ## Keskkond
 
-- Kasutaja Mac: olemasolev ~/selqiro; lõpetatud raportis puhas main a95f83b. Uus paigaldaja kontrollib tegelikku haru, HEAD-i, tööpuud/indexit ja remote’i enne lähtekoodi kirjutamist.
+- Kasutaja Maci olemasoleva Selqiro projekti viimases lõpetatud raportis oli puhas main 6f10bd2 ning kontrollitud remote https://github.com/Taivo17/selqiro.git. Uue Maci kirjutuse eel tuleb tegelik seis uuesti lugeda; vastuvõtt seda ei asenda.
 - Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Salajasi keskkonnafaile ei kopeerita raportisse; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.
-- Uus paketipäevik ja raport on eraldi; vanu allalaaditud pakikaustu pole vaja. Lõpus luuakse unikaalne privaatne Downloads-koopia ja Finder valib just selle faili.
+- Privaatne lõpetatud SQL-paranduse raport ja ZIP taastati Library-st eraldatud töökoopiasse. Need ei ole Maci praeguse tööpuu uus kontroll; enne tulevast Maci kirjutust tuleb haru/HEAD/tööpuu/index/remote uuesti kontrollida.
 
 ## Ajalugu (mitte praegused käsud)
 

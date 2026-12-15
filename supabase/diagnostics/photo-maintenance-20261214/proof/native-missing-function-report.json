@@ -1,0 +1,55 @@
+{
+  "format": "selqiro-photo-diagnostic-native-proof-v1",
+  "passed": true,
+  "checks": [
+    "missing_function_readonly",
+    "missing_function_no_identifiers",
+    "missing_function_no_content",
+    "missing_function_metadata_complete",
+    "missing_function_catalog_nullable",
+    "missing_function_effective_privileges_unknown",
+    "missing_function_skips_aggregate",
+    "nullable_enums_accept_missing_metadata"
+  ],
+  "check_count": 8,
+  "postgres_version": "17.6",
+  "query_sha256": "d95c8fd546d08c50e3dec47a415fd3ef174b2fad44dcbe6375eb19de6ed3cffd",
+  "synthetic_faults": [
+    "missing_summary_function"
+  ],
+  "real_retained_sql_bodies": true,
+  "single_user_only": true,
+  "application_gateway_tested": false,
+  "production_access": false,
+  "network_requests": 0,
+  "commands": [
+    {
+      "stage": "init",
+      "exit_code": 0,
+      "elapsed_ms": 882,
+      "stdout_sha256": "4f58ce9e8f4af7978336a1dd462ea9c0cd58e2b475d00b1f36d5d762fd800cde",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "fixture",
+      "exit_code": 0,
+      "elapsed_ms": 242,
+      "stdout_sha256": "643a3de85847107cda63cc94035189753d9e86c369c36ad4055e8121ca4ab80e",
+      "stderr_sha256": "a9b63d1ccbf5b522b225ee29581bf8d7c17b464bce8d6c8c55db38b0dd231c8c"
+    },
+    {
+      "stage": "missing_function_setup",
+      "exit_code": 0,
+      "elapsed_ms": 22,
+      "stdout_sha256": "188b072eeaacd555bf69f8ff299fcc25a67a64a6795bcb405e26855a2132092d",
+      "stderr_sha256": "b084df62c4f710039d2f5acae69feb4f6e40afa19b164cb2535fe74a60dc28d3"
+    },
+    {
+      "stage": "missing_function",
+      "exit_code": 0,
+      "elapsed_ms": 70,
+      "stdout_sha256": "6ef6fff6f3686853bbac01137af56c0f39e45b1b3a8aec59cab88082e908ef75",
+      "stderr_sha256": "62d19e77554a9fbd30636c0317d002cae72379b426f7619e58602ba756c666e0"
+    }
+  ]
+}

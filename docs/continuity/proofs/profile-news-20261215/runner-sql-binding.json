@@ -1,0 +1,21 @@
+{
+  "format": "selqiro-news-runner-real-sql-binding-v1",
+  "passed": true,
+  "exact_database_files": [
+    "preflight.sql",
+    "apply.sql",
+    "verify.sql",
+    "expected-contract.json",
+    "cli-pin.json"
+  ],
+  "contract": {
+    "format": "selqiro-profile-news-release-contract-v1",
+    "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+    "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac"
+  },
+  "checks": [
+    "Actual generated database files pass unchanged runner release_binding",
+    "All three actual native receipt shapes pass unchanged runner parser"
+  ],
+  "hosted_operations": 0
+}

@@ -1,0 +1,145 @@
+{
+  "format": "selqiro-profile-news-native-proof-v1",
+  "passed": true,
+  "postgres": "17.6",
+  "hosted_requests": 0,
+  "fixture_only": true,
+  "non_superuser_install": true,
+  "checks": [
+    "before-install backfill keeps original publication times for published/paused/closed/removed history; never-published drafts and identityless legacy excluded; replay changes neither event nor xid",
+    "authenticated active identity only; own public content without self-follow; other own identities excluded; anon/service refused",
+    "one prolific-author group; independent announcement slot; exact typed keyset; cross-kind cursor rejected; draft omitted",
+    "removed newest event keeps author anchor; current title updates; edit/renew/reactivation do not create or move event",
+    "both block directions, provider hiding, unavailable account and expired listings rechecked live before page limits",
+    "active identity changes reject saved views; follow revision invalidates; changed canonical business owner cannot adopt old follow/events",
+    "publication inside subtransaction begun before view but committed after view excluded from old snapshot; refresh admits it",
+    "new events cannot enter old scope; anchored adjacent periods share exact frontier and expiry; expired/foreign views and private tables refused",
+    "horse source first-publication time; draft/unconfirmed/removed/paused horses omitted; reactivation keeps event; canonical insertion before final receipt in same transaction respects snapshot",
+    "announcement remains wholly absent for missing/reserved/wrong-owner assets; only ready exact lineage appears; private asset paths never returned",
+    "set-wise author gate matches retained canonical account-deletion, account-state and identity-status fences",
+    "canonical signed-bigint listing IDs can be emitted at page boundary and continued without rejected cursor or duplicates",
+    "1200-follow synthetic fan-in returns10groups; subsequent keyset has no duplicates; author event seek uses expected index",
+    "every successful native RPC reply accepted by actual shared TypeScript protocol/card/announcement parsers"
+  ],
+  "performance": {
+    "authors": 1200,
+    "first_page_ms": 356.585295,
+    "author_seek_plan": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.29,
+          "Total Cost": 8.31,
+          "Plan Rows": 1,
+          "Plan Width": 22,
+          "Actual Startup Time": 0.032,
+          "Actual Total Time": 0.033,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 3,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "profile_news_author_events",
+              "Relation Name": "events",
+              "Alias": "events",
+              "Startup Cost": 0.29,
+              "Total Cost": 8.31,
+              "Plan Rows": 1,
+              "Plan Width": 22,
+              "Actual Startup Time": 0.031,
+              "Actual Total Time": 0.031,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Index Cond": "((identity_id = '00000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '00000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 1,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 54,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.664,
+        "Triggers": [],
+        "Execution Time": 0.049
+      }
+    ]
+  },
+  "modules_sha256": {
+    "01-state.sql": "2d925bb4071ab60f761e3df5dde46f2736004d2c06faf5b94377d94d849fa5cc",
+    "02-visibility.sql": "0bfc49cc2c2f7fd910c84c8c161f301c43abd18be7549cf99e3ab15dfa6d7546",
+    "03-readers.sql": "27af892edd7a4d16313d9cac293992a3188064cd3e418b26dac28255b80926b0",
+    "04-backfill.sql": "52b180164175533ac53581c4cdbfa6f8fa2d04d560ca90ee58de8c93f428129a"
+  },
+  "source_provenance": [
+    {
+      "file": "supabase/releases/listing-offer-terms-v1/01_terms.sql",
+      "sha256": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d"
+    },
+    {
+      "file": "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql",
+      "sha256": "d19bf23e0746e8e6ba6750f4c235135fbaa9cff3b3f184e05a87433c10eaad78"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql",
+      "sha256": "1fb33e3d2d5403ce599f43e96550c523d160e21b2fa2261f52979d971fc3d58b"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/03-horse.sql",
+      "sha256": "4abc1df00f557bab64c481dfc5ff4911814ef9becfafa835023dd45e7e7e2000"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_publication/07_public.sql",
+      "sha256": "a7561dfc90514af190ce3a246e690a165285fee284b3853efff08849168ac353"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    }
+  ],
+  "retained_subsystem_witnesses": [
+    "listing_price_tuple_valid_v1",
+    "horse_publication_private.has_current_publication",
+    "public_listing_search_document_v1",
+    "owner_content_removal_private.is_removed"
+  ]
+}

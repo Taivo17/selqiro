@@ -1,0 +1,68 @@
+{
+  "format": "selqiro-profile-news-release-native-proof-v1",
+  "passed": true,
+  "postgres": "17.6",
+  "fixture_only": true,
+  "hosted_requests": 0,
+  "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+  "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac",
+  "checks": [
+    "9 accepted dependency function hashes and 79 required column types match native fixture; new surface absent",
+    "actual guarded preflight, one additive transaction, committed ACK and separate read-only verification under non-superuser postgres",
+    "second apply refuses installed catalog before any repeated module write",
+    "unexpected execute grant, table grant, disabled trigger/RLS and API overload each invalidate installed catalog",
+    "all sealed SQL hashes, one nonce, size bounds and read-only transaction endings match contract"
+  ],
+  "receipts": [
+    {
+      "stage": "preflight",
+      "state": "before",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": true,
+      "recognized": true,
+      "news_verified": false,
+      "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+      "installed_sha256": null,
+      "authority_verified": false
+    },
+    {
+      "stage": "apply",
+      "state": "after",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": false,
+      "recognized": true,
+      "news_verified": true,
+      "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+      "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac",
+      "authority_verified": true
+    },
+    {
+      "stage": "verify",
+      "state": "after",
+      "format": "selqiro-profile-news-release-v1",
+      "read_only": true,
+      "recognized": true,
+      "news_verified": true,
+      "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+      "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac",
+      "authority_verified": true
+    }
+  ],
+  "sql_sha256": {
+    "preflight.sql": "c68150d7ede2903c4ef8e14ab6744798c435e41b6de24d3e1577d16a0e9b1d78",
+    "apply.sql": "9b1fe9bcc77d48e879a311f3d37d4a915f50d6b27ab3bb0a69762f391ff14779",
+    "verify.sql": "51f91a182d96816d99fcff45dcc1ad01e15f11db01075bd256987ec9eb81e43b"
+  },
+  "source_sha256": {
+    "01-state.sql": "2d925bb4071ab60f761e3df5dde46f2736004d2c06faf5b94377d94d849fa5cc",
+    "02-visibility.sql": "0bfc49cc2c2f7fd910c84c8c161f301c43abd18be7549cf99e3ab15dfa6d7546",
+    "03-readers.sql": "27af892edd7a4d16313d9cac293992a3188064cd3e418b26dac28255b80926b0",
+    "04-backfill.sql": "52b180164175533ac53581c4cdbfa6f8fa2d04d560ca90ee58de8c93f428129a",
+    "dependency-contract.json": "979bf6434897a3f9db85a720896a75e77342df36055d1af4cfbd154bbfe24f7f",
+    "dependency-query.sql": "209c01f62685068220e4e111b2a9f2b4e8cda5fe0f63a5dbf76c92f76f8f5e6b",
+    "new-catalog-query.sql": "bda28c940d34910bb88bf8add0e23bda6631fe5ba537a45282de4dba1579de51",
+    "catalog-query.sql": "73631de70e9756b165cd5c9cff5689ad4eac98c84f8fd4f875196e0d30f9b871",
+    "execution-prerequisite.sql": "c702510b823a3b8a79c1eb42db50bbf25f68da388db202b988b424e9743d84da",
+    "changes.sql": "e192f02b60cc27df8ccececc719cbec02077da4abcbb38ab5dae86aa132468c3"
+  }
+}

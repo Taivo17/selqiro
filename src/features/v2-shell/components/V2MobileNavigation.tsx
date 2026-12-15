@@ -14,6 +14,7 @@ import DiscoveryNavigationLink from "../../../shared/discovery/DiscoveryNavigati
 
 export type V2MobileNavigationItemId =
   | "find"
+  | "news"
   | "sell"
   | "messages"
   | "my-area";
@@ -31,6 +32,11 @@ const navigationItems = (uiLanguage: Language): V2MobileNavigationItem[] => { co
     id: "find",
     label: t("find"),
     href: "/v2/products",
+  },
+  {
+    id: "news",
+    label: t("news"),
+    href: "/v2/news",
   },
   {
     id: "sell",
@@ -93,6 +99,8 @@ function navigationItemIsActive(
     return pathname.startsWith("/v2/sell");
   }
 
+  if (itemId === "news") return pathname === "/v2/news" || pathname.startsWith("/v2/news/");
+
   if (itemId === "messages") {
     return pathname.startsWith("/v2/messages");
   }
@@ -137,6 +145,11 @@ function NavigationIcon({
       </svg>
     );
   }
+
+  if (itemId === "news") return <svg {...commonProps}>
+    <path d="M5 4h15v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h2" />
+    <path d="M5 4v14M9 8h7M9 12h7M9 16h4" />
+  </svg>;
 
   if (itemId === "messages") {
     return (
@@ -247,7 +260,7 @@ export default function V2MobileNavigation({
           "max(env(safe-area-inset-bottom), 8px)",
       }}
     >
-      <div className="mx-auto grid max-w-lg grid-cols-4 items-end gap-0.5 px-2 pt-2">
+      <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-0.5 px-2 pt-2">
         {items.map((item) => {
           if (item.emphasized) {
             return (

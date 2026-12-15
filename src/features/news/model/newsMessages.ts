@@ -1,0 +1,36 @@
+import type { MessageCatalog } from "../../../../lib/i18n/useTranslation";
+
+export const newsMessages = {
+  en: {
+    news: "News", intro: "Published listings and announcements from your active profile and the profiles you follow.",
+    signIn: "Sign in to see your news", signInIntro: "Each profile has its own follows and news.",
+    loading: "Loading news…", retry: "Try again", error: "News could not be loaded. Please try again.",
+    stale: "This view has changed. Load your current news to continue.", refresh: "Show current news",
+    empty: "There are no published listings or announcements in this period.",
+    noFollows: "You are not following any profiles yet. Your own published content appears here too.",
+    discover: "Find profiles through listings", own: "Your profile", openProfile: "View public profile",
+    moreGroups: "Show more profiles", older: "Previous 7 days", newer: "Next 7 days", latest: "Latest news",
+    newAvailable: "New posts are available.", showNew: "Show new posts", checkNew: "Check for new posts",
+    checking: "Checking…", checkError: "Could not check for new posts. Your current view remains open.",
+    period: "Published {start} – {end}", listings: "Listings", announcements: "Announcements",
+    allListings: "View all listings from this period", allAnnouncements: "View announcements from this period",
+    moreItems: "Show more", previous: "Previous", next: "Next", firstPage: "First page", back: "Back to news", backToGroups: "Back to profiles", collectionEmpty: "This content is no longer available.",
+    noImage: "No image", untitled: "Untitled listing", loadingMore: "Loading more…", newAnnouncement: "Add announcement",
+  },
+  et: {
+    news: "Uudised", intro: "Sinu aktiivse profiili ja jälgitavate profiilide avaldatud kuulutused ning teated.",
+    signIn: "Logi sisse, et näha oma uudiseid", signInIntro: "Igal profiilil on oma jälgitavad ja uudised.",
+    loading: "Laadin uudiseid…", retry: "Proovi uuesti", error: "Uudiseid ei õnnestunud laadida. Proovi uuesti.",
+    stale: "Selle vaate sisu on muutunud. Jätkamiseks ava oma praegused uudised.", refresh: "Näita praeguseid uudiseid",
+    empty: "Selles perioodis pole avaldatud kuulutusi ega teateid.",
+    noFollows: "Sa ei jälgi veel ühtegi profiili. Siin kuvatakse ka sinu enda avaldatud sisu.",
+    discover: "Leia profiile kuulutuste kaudu", own: "Sinu profiil", openProfile: "Vaata avalikku profiili",
+    moreGroups: "Näita rohkem profiile", older: "Eelmised 7 päeva", newer: "Järgmised 7 päeva", latest: "Värsked uudised",
+    newAvailable: "Uusi postitusi on lisandunud.", showNew: "Näita uusi", checkNew: "Kontrolli uusi postitusi",
+    checking: "Kontrollin…", checkError: "Uusi postitusi ei õnnestunud kontrollida. Praegune vaade jääb avatuks.",
+    period: "Avaldatud {start} – {end}", listings: "Kuulutused", announcements: "Teated",
+    allListings: "Vaata kõiki selle perioodi kuulutusi", allAnnouncements: "Vaata selle perioodi teateid",
+    moreItems: "Näita rohkem", previous: "Tagasi", next: "Edasi", firstPage: "Esimene lehekülg", back: "Tagasi uudistesse", backToGroups: "Tagasi profiilide juurde", collectionEmpty: "See sisu ei ole enam kättesaadav.",
+    noImage: "Pildita", untitled: "Pealkirjata kuulutus", loadingMore: "Laadin juurde…", newAnnouncement: "Lisa teade",
+  },
+} as const satisfies MessageCatalog;

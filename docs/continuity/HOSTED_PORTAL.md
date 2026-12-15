@@ -1,58 +1,83 @@
-# Selqiro — Minu ala halduse paigaldus
+# Selqiro — Uudiste paigaldus ja tegelik kasutuskontroll
 
-Seis: 13.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
-Teadete loetavuse parandus `a95f83b` on Maci raporti ja sama commit’i
-Ready / Production kuvatõmmise järgi paigaldatud. Selle vana jätkamiskäsku
-uuesti ei käivitata.
+Seis: 15.12.2026 Europe/Tallinn. Autoriteetne seis on `CURRENT_STATE.json`.
 
-## Üks praegune käsk
+## Kinnitatud alus
 
-Laadi uus `selqiro-minu-ala-haldus-20261213.zip` alla ja paki lahti Downloads-kausta.
-Tekkiva kausta nimi on `selqiro-minu-ala-haldus-20261213`.
-Tavapärases Selqiro terminalis käivita:
+Minu ala lühivaated ja kustutamine `6f10bd2` on paigaldatud ning kasutaja
+poolt töölaual kinnitatud. Verceli sama commit on Ready / Production.
+Pildihoolduse koondpäringu eraldi SQL-parandus lõpetati 14.12 kell 23:51
+Tallinna aja järgi. Selle raport, sõltumatu järelkontroll ja kolme aktiivse
+profiili edukas sisemine koondarvutus on vastu võetud; rakendus jäi samaks.
+
+Taastatud paranduse lähtekood ja minimeeritud vastuvõtt on salvestatud
+`e02cd3c` / [PR #17](https://github.com/Taivo17/selqiro/pull/17).
+Sama paranduskäsku ega varasemaid Minu ala ja teadete paigaldajaid ei korrata.
+Taastamise täpne piir on `proofs/photo-cleanup-summary-20261214/recovery-20261215.json`.
+
+## Uus Uudiste kandidaat
+
+`work/uudised-20261215` ühendab aktiivse profiili enda ja tema jälgitavate
+profiilide avalikud tavakuulutused, hobusepakkumised ja teated. Üks avaldaja
+saab ühe ploki, kuni neli kuulutuse eelvaadet ja eraldi teate. Teised sama
+konto profiilid ei lisandu vaikimisi. Teenuste ja töö sündmusleping lisandub
+hiljem; nende olemasolevad vaated ja haldus säilivad.
+
+Algvaade katab fikseeritud seitset päeva. Vanemad perioodid ja ühe avaldaja
+kogu selle perioodi sisu avanevad piiratud lehekülgedena. Uus postitus
+lisandub teadliku värskendamisega. Muudetud või ligipääsmatu sisu kontrollitakse
+iga lugemise ajal uuesti; mustandid ei ilmu. Detailist naasmine loeb uuesti
+sama vaate ja lehekülje, salvestamata sisu või autentimist brauserimällu.
+
+Tõendid: `proofs/profile-news-20261215/verification.json`. Kohalik build ja
+native PostgreSQL-katsed ei tõenda hosted SQL-paigaldust ega uut Productioni.
+
+## Üks uus paigalduskäsk
+
+Laadi vestluses antud `selqiro-uudised-20261215.zip` alla ja paki lahti
+Downloads-kausta. Tavapärases Selqiro projekti Terminalis käivita:
 
 ```bash
-python3 -I -B "$HOME/Downloads/selqiro-minu-ala-haldus-20261213/uuenda.py" --publish
+python3 -I -B "$HOME/Downloads/selqiro-uudised-20261215/uuenda.py" --publish
 ```
 
-Varasemaid pakikaustu pole selle käsu jaoks vaja. Paigaldaja kontrollib
-olemasoleva `~/selqiro` projekti main-haru, tööpuud/indexit ja kinnitatud
-remote’i. Lähteversioon on täpne `a95f83b1c5ec3c902c53212fd9023d1c9dd6fb26`.
-Kasutaja muudatusi ei kirjutata üle.
+Pakett seob täpse GitHubi kandidaadi commit'i ja lähtepuu. Paigaldaja loeb
+enne kirjutamist tegeliku main-haru, HEAD-i, tööpuu/indexi ja kinnitatud
+remote'i; lähtealus peab olema puhas `6f10bd2`. Ta toob selle sama kandidaadi,
+käivitab 50 sihitud rakenduse testi, handoff-kontrolli ja värske build'i.
 
-Järjekord: kontrollitud kandidaat → sihitud testid → üleandmise kooskõla →
-värske build → olemasoleva andmebaasi eelkontroll → üks kaitstud SQL-tehing →
-eraldi ainult lugemise kinnitus → sama commit’i main push.
+Seejärel kontrollib ta olemasolevate sõltuvuste ning uue andmebaasiosa
+täpset kataloogi, teeb kõige rohkem ühe paigalduspäringu ja kinnitab tulemuse
+eraldi ainult lugemise päringuga. Alles siis saadetakse sama commit main'i.
+Uus SQL lisab avaldamisviited, ajutised isiklikud vaated ning lugejad;
+olemasolevaid kuulutusi, pilte ega nende avaldamispäevikuid ümber ei kirjutata.
 
-Paigaldus ise ei kustuta ühtegi kuulutust, teenust, tööpakkumist ega teadet.
-Selle järel saab kasutaja portaalis valida konkreetse kirje ja kinnitada
-kustutamise. Uut Supabase’i projekti, kontosüsteemi ega teenuseühendust ei looda.
+Uudiste draft-PR on ülevaatamiseks. Selle ühendamine enne paigaldajat muudaks
+paigaldaja nõutavat lähteversiooni. Varasemad ZIP-id ja päevikud jäävad alles.
+Ebaselget SQL-kirjutust, build'i ega push'i automaatselt ei korrata.
 
-## Raport ja peatumine
+## Saada täpne tulemus
 
-Lõpus näitab terminal `SAADA SEE FAIL: <täpne fail>` ja Finder valib sama
-unikaalse JSON-i. Saada see fail ning sama commit’i Ready / Production kinnitus.
-Kui raportit ei teki, saada kuvatud STOP-rida. Varasemaid raporteid säilitatakse.
+Käsu lõpus näidatakse `SAADA SEE FAIL: <täpne JSON-fail>` ja valitakse sama
+fail Finderis. Saada see raport vestlusse. Kui raportit ei teki, saada
+kuvatud STOP-rida. Sama lõpetatud käsu kordamine tagastab varasema raporti,
+käivitamata uut paigaldust ega teste.
 
-Kui SQL-i vastus jääb ebaselgeks, kontrollitakse tulemust ainult lugemisega.
-Kui kontroll ei kinnita uut seisundit, main push ei alga. Ebaselget kirjutust
-või push’i automaatselt uuesti ei saadeta. Juba läbitud kontrolle kasutatakse
-uuesti ainult täpse lähtekoodi, sõltuvuste ja tõendite vastavuse korral.
+Pärast sama commit'i Ready / Production kinnitust kontrolli:
 
-Draft-PR on muudatuse ülevaatamiseks. Ära ühenda seda enne paigaldaja käivitamist:
-paigaldaja seob andmebaasi tulemuse ja täpse kandidaat-commit’i avaldamise.
+1. Uudised näitab aktiivse profiili enda ning tema jälgitavate avalikku sisu.
+2. Taivo Garaazi ja Milline Vedu vahel vahetades vahetub oma/jälgitavate sisu ulatus.
+3. „Vaata kõiki selle perioodi kuulutusi”, vanem periood ja detailist tagasitee hoiavad õiget vaadet.
+4. Teate pikem tekst ning pisipildist galerii avanevad ka Uudistes.
+5. Uus postitus tuleb „Näita uusi” kaudu ning sama põhitee töötab telefonis.
 
-## Pärast sama commit’i Ready / Productionit
+Brauseri automaatkatse jäi arenduskeskkonna puuduva Chromiumi ja allalaadimise
+HTTP 403 tõttu käivitamata. Siin kirjeldatud päris kasutus on järgmine tõend.
 
-1. Ava Minu ala: teenused, tööpakkumised ja teated on alguses kuni viis kirjet.
-   Rohkema sisu puhul ava „Vaata kõiki” ja seejärel „Näita vähem”.
-2. Vali kuulutuse või teenuse haldusmenüüs „Kustuta”; tööl ja teatel on see
-   otse rea juures. Esmalt vali kinnituses „Loobu” ja veendu, et sisu jääb alles.
-3. Kustuta üks enda valitud testkirje iga sisuliigi juures. Veendu, et just
-   see kirje kaob ja järgmine kirje jääb alles. Kui piltide lõppkoristus on
-   ootel, eristab kasutajaliides seda juba kustutatud sisust.
-4. Vaheta Taivo Garaazi ja Milline Vedu profiili. Haldus ja kinnitused peavad
-   jääma aktiivse profiili piiresse. Telefonis kontrolli samade nuppude kasutust.
+## Alles olev pildihoolduse järjekord
 
-Pärast selle etapi vastuvõttu järgneb aktiivse profiili enda ja tema jälgitavate
-profiilide avaldatud sisu ühine Uudiste vaade.
+`pending=3 / blocked=1` koos eduka `HTTP 200 / no_work` tulemusega on eraldi
+järjekorra seis. Need pole tõend kolme vana aegunud kuulutuse kohta.
+Kasutaja kustutab vana testisisu ise; vana sisu migratsiooni ega masskustutust
+ei tehta. Täpne klassifikatsioon jääb avamiseelseks piiratud tööks:
+`../architecture/photo-maintenance-backlog-20261214.md`.

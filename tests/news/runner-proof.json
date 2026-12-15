@@ -1,0 +1,71 @@
+{
+  "format": "selqiro-profile-news-runner-offline-proof-v1",
+  "date": "2026-12-15",
+  "execution_platform": "linux",
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "elapsed_seconds": 60.944,
+  "source_sha256": {
+    "scripts/releases/profile_news/README.md": "c03a0a1e9bfbc4e4f6ef12f3cf8fb217bdf7199ab16d83f4cd088fdf3646b6d5",
+    "scripts/releases/profile_news/README.txt": "84d59001e5ec8d423beb8e8a6f7ccbdfeb9bda832a00bc47799d109003e34aa6",
+    "scripts/releases/profile_news/bootstrap.py": "3d6fcf14d277eb11a2db2d5f2017b37b64632c2ad6bac524f335b90ce58cceea",
+    "scripts/releases/profile_news/database.py": "d25dcd72c24bec557d1799e2ac46500c2a6c579d9b60cbbcaf868e86ccaf1a51",
+    "scripts/releases/profile_news/database_protocol.py": "016f9a408bc220fa1575b548020dccff8681803a2686f614ef3cc0d7d8ec485b",
+    "scripts/releases/profile_news/journal.py": "4fb35a46337fec099ba410343d75c611d4c88d46c2e3608d36bc1fbb04775afd",
+    "scripts/releases/profile_news/package.py": "99d0e4fbd9744835a67f6f0fe08a5b08482bf0960d09a4e104b31ef344556514",
+    "scripts/releases/profile_news/settings.py": "8c5a63d8a83a78517fd2aca8811a7f21f3c46843c74930e3d5f146c5df4a608e",
+    "scripts/releases/profile_news/verification.py": "7e3778129236f99b3f9d2537a88b3c4675105ae73755d37e37636ed518039cde",
+    "scripts/releases/profile_news/workflow.py": "7109fbe0d79565bc260c4a1e3d974eba0c818da12da6aaae66b2ab08829dcf9a",
+    "tests/news/runner.test.py": "b0d076826a5ec4cfcd9d93f244062e4c1c4537955b7e4d3058150783c0e9ff75",
+    "tests/news/runner_helpers.py": "f1b46b60a2c65e1a43adba5dd5afafe0f93f001db0af0bff5fdd20bd4f21f7e2"
+  },
+  "evidence": {
+    "actual_temporary_git_repositories": true,
+    "actual_local_git_fetch_fast_forward_push": true,
+    "actual_private_report_files": true,
+    "actual_supervised_process": true,
+    "synthetic_application_build": true,
+    "synthetic_database_transport": true,
+    "user_mac_execution": false,
+    "live_database_queries": false,
+    "live_github_writes": false,
+    "production_build": false,
+    "real_release_archive_built": false
+  },
+  "limits": [
+    "Runtime-specific Darwin process metadata is not proven on the user Mac by these Linux fixtures.",
+    "The final candidate commit and exact application test count must be supplied to the packager after application and SQL verification.",
+    "Temporary fixture packages exercise sealing and runtime reuse; they are not the deliverable production package."
+  ],
+  "accepted_runtime_base_commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+  "accepted_runtime_source_sha256": {
+    "scripts/releases/my_area_management/support.py": "7687ee4e9e1434ce74067cc40c2667a2795926bc9f7f0dc824af91192f7c8791",
+    "scripts/releases/my_area_management/supervision.py": "66bb62c7cc65b84b09ba9ac4f536d6bf4271e3ec6ba315abb57ca8cffc07419e",
+    "scripts/releases/my_area_management/reporting.py": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "scripts/releases/my_area_management/git_guard.py": "dd788d65cf9f72e5d7e06980b9b4430d8bdb27a7b76b860ac850af07091cf7c4",
+    "scripts/releases/my_area_management/build_outputs.py": "3aab81f714bbdf91d7e0c8a492de9782624f9d48f9641919999221e5ba9dd8a3",
+    "scripts/releases/my_area_management/verification.py": "13a2fc3fc0310f9408c36cc43d62b49a8148c0d14d36e27abc604dea3f7d5feb",
+    "scripts/releases/my_area_management/cli.py": "c55b85a480f0d49f3fd8e052da0772a9618fdb57e75ee882022f0af7bc0e36f2",
+    "scripts/releases/profile_announcements/process_snapshot.py": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "scripts/releases/profile_announcements/process_cleanup.py": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "scripts/releases/profile_announcements/error_summary.py": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+    "scripts/releases/profile_announcements/transport.py": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "scripts/releases/profile_announcements/runtime_check.py": "7433c89838cf638122a12f6bd6ee655b01f89698eed28b22d5c4caf8d60a88a8"
+  },
+  "fixed_application_test_files": [
+    "tests/news/server.test.cjs",
+    "tests/news/client-follow-events.test.cjs",
+    "tests/news/client-transport.test.cjs",
+    "tests/news/client-session.test.cjs",
+    "tests/news/client-return.test.cjs",
+    "tests/news/client-ui.test.cjs",
+    "tests/news/client-hook.test.cjs"
+  ],
+  "required_build_routes": [
+    "/v2/news/page",
+    "/api/v2/news/route"
+  ]
+}

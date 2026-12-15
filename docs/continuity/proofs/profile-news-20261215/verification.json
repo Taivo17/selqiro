@@ -1,0 +1,130 @@
+{
+  "format": "selqiro-profile-news-preparation-v1",
+  "recorded_on": "2026-12-15 Europe/Tallinn",
+  "source_base": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+  "restored_repair_commit": "e02cd3cc95cc022d9d52bcf90db3eaccbe5a2ca6",
+  "candidate_branch": "work/uudised-20261215",
+  "application": {
+    "passed": true,
+    "tests": 50,
+    "server_tests": 19,
+    "client_tests": 31,
+    "output": "application.tap",
+    "output_sha256": "f4ddd55d0c98645d6d6bc7c370188cb9b204b20ad224b361e51a34159726e785"
+  },
+  "build": {
+    "passed": true,
+    "exit_code": 0,
+    "next_version": "16.4.6",
+    "includes_typescript": true,
+    "routes": 76,
+    "news_routes": [
+      "/v2/news",
+      "/api/v2/news"
+    ],
+    "output": "build.txt",
+    "output_sha256": "7d4c479a4eb07e7dd1786d5551ab4dbd564c74bef67a635992f34a880f6b3744",
+    "environment": "isolated Linux checkout; explicit synthetic https://example.invalid Supabase URL and non-secret synthetic API key for compilation; no user credentials or hosted data used",
+    "input_files": 1035,
+    "input_map_sha256": "dea8f3a3af39843a2820aacb90ea11ec6b49b56213a8d2bd9b47b4cc68d85d5c"
+  },
+  "lint": {
+    "passed": true,
+    "exit_code": 0,
+    "scope": "New News code and five touched shared integration files",
+    "output": "lint.txt",
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native_sql": {
+    "passed": true,
+    "postgres": "17.6",
+    "behavior_groups": 14,
+    "all_successful_rpc_replies_parsed_by_real_typescript": true,
+    "release_envelope_groups": 5,
+    "fixture_only": true,
+    "hosted_requests": 0,
+    "synthetic_followed_authors": 1200,
+    "synthetic_first_page_ms": 356.585295,
+    "capacity_claim": "No hosted or concurrent capacity claim"
+  },
+  "runner": {
+    "passed": true,
+    "offline_tests": 29,
+    "unchanged_runtime_sources": 12,
+    "one_apply_limit": true,
+    "separate_readback_required": true,
+    "real_generated_sql_binding_verified": true,
+    "real_mac_run": false
+  },
+  "independent_review": {
+    "server_sql_and_release_review": true,
+    "resolved_findings": [
+      "Three execution envelopes separated from source hashes in installer contract",
+      "Signed-bigint publisher cursor admits its own emitted negative ID, with actual 27-item continuation test"
+    ],
+    "no_hosted_calls": true
+  },
+  "browser": {
+    "status": "not_run_environment_blocked",
+    "harness_prepared": true,
+    "harness_compile_observed": true,
+    "browser_executable_missing": true,
+    "normal_download_http_status": 403,
+    "screenshots": 0,
+    "actual_user_browser_or_phone_verified": false
+  },
+  "release_contract": {
+    "baseline_sha256": "ac2f5f55e30826b3e3f4f23623efa2a52a596b67daff3b2584c97e72ed3edcc8",
+    "installed_sha256": "3010f8e438aa98fa2088de085e3563b4c67efe145a89a8b54663a53e9e3cb9ac",
+    "sql_sha256": {
+      "preflight.sql": "c68150d7ede2903c4ef8e14ab6744798c435e41b6de24d3e1577d16a0e9b1d78",
+      "apply.sql": "9b1fe9bcc77d48e879a311f3d37d4a915f50d6b27ab3bb0a69762f391ff14779",
+      "verify.sql": "51f91a182d96816d99fcff45dcc1ad01e15f11db01075bd256987ec9eb81e43b"
+    }
+  },
+  "proofs_sha256": {
+    "tests/profile-news-v1/native-proof.json": "5a95b6bb6ea64b91bea971bd6bfd78e8eaf4ada814a4195a7c29a397c8822d4c",
+    "tests/profile-news-v1/release-proof.json": "8fd9a2adcdfba3cbb1c9679024d317de559614e23d5c4f43ca507b986a804dad",
+    "tests/news/runner-proof.json": "b138eeca9a5488569d290d8afa8e8183689cca247ee83c899f547180a12653f5",
+    "docs/continuity/proofs/profile-news-20261215/runner-sql-binding.json": "8d271893d067d64d51a8b239bdd02a526211a44c28943b6b131945faff918e63"
+  },
+  "changed_application_inputs_sha256": {
+    "app/api/v2/news/route.ts": "740009812fac2c11b50124426901907c8b4450cb6897b0189204205c55c9470d",
+    "app/v2/news/page.tsx": "2986b6adf4891ed92a5c4c99e69f4870b8acedb96bca8b2386a39def05691ffc",
+    "components/v2/layout/V2Header.tsx": "eec24f0bdcfffb601bd3ef90e89d151b987d385c9e156cecde6932c45f49c6a9",
+    "src/entities/news/model/protocol.ts": "f355a61d2f65bfb58a871d1ed96523048e90a1d99b8cd33e55774b4014d4b5ce",
+    "src/features/listing-navigation/components/ListingReturnBackButton.tsx": "1d35db63860477d4cd82f23766510917051c6a0a9ea2e01ed3dbcdd70ac0c6e8",
+    "src/features/news/api/newsClient.ts": "6a931b6e3f1d22d7b14cac124ed5c18570ca0fc849fcb4d97a9c8b43b17c804b",
+    "src/features/news/components/NewsListingPreview.tsx": "dba179cb7b3a04b618d7a49fc32e1dcf39fad0cb63545415afec0484bb24bba6",
+    "src/features/news/components/NewsPage.tsx": "179498bdaa8a1b5e27f8b6055f18899be95f09f46bc86e760f73664763ba3ca9",
+    "src/features/news/components/NewsPublisherCollection.tsx": "48cdc7468722ee3299d9e470c4256aa69e084831456331057c6d7a4d35545492",
+    "src/features/news/components/NewsPublisherGroup.tsx": "e8ae0d60ead90a6878452c190498d05166a9a1810da21ae4a343c01789e851d6",
+    "src/features/news/components/newsStyles.ts": "bb2ff1cb6dc7be5ed28455d7fab0cf01c2ec5b88484d1fcc684e3882f0aa712f",
+    "src/features/news/model/newsMessages.ts": "04a5c50015111064e7f11eae18b2444420756ad10ad55b46c2061ea9261461fa",
+    "src/features/news/model/newsReturnContext.ts": "f66367d48ef6a0f235a3a1090a086d4c35720916e69cd57a893f9e09d67fc6ce",
+    "src/features/news/model/newsSession.ts": "9585aa0392b7d7e741a36d07fdc52566d9a5e76c1cf78663361102a3d9a07040",
+    "src/features/news/model/newsState.ts": "3aa4adea1b206b0e74e3f9243b549e4e9a19ca904b47500188a63da399c7f096",
+    "src/features/news/model/types.ts": "0a7ff231636da39dac4d82d51628b0b1d574c6e7bc598f5d3ec22fbd39010904",
+    "src/features/news/model/useNews.ts": "303ac6a3a632c1ffbad919b1a59f0bfac5a193675d47b6e284efe322b0046cfd",
+    "src/features/profile-announcements/components/PublicAnnouncementCard.tsx": "afddfa935e5bccd4a2440358b6d78beb88a87404cbfda3a6899d6eff10df18cd",
+    "src/features/profile-following/model/profileFollowingEvents.ts": "2cda65c1275c078f0b4dcbbaed0ffd29869856612709412b1181ca90002df029",
+    "src/features/profile-following/model/profileFollowingSession.ts": "2cc20e3749720937506b6f09b034f847a57f302533dc41dced16f01bd0d42e0b",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "d7e1b401f30719479b88a6cc61b397ccc42908186eae4c25d3485b0481d88394",
+    "src/server/profile-news/errors.ts": "3eee99e15814573600a467cb59880c79cdbcb047abd5e3e996e0c7d3e001c042",
+    "src/server/profile-news/handler.ts": "44a817417563fbab2cd097ee7e6847f8b59e6161417fd8d0b82bc6ca32d9586a",
+    "src/server/profile-news/http.ts": "d324bfa7cb40979af5aaf63639541b383d66dc51d00b1e23fb163d27cbab5228",
+    "src/server/profile-news/service.ts": "92f391bccacb6d23ab7b9285a725df8d7f55677401f35bbc2237c7c06a1bd3a5",
+    "src/server/profile-news/transport.ts": "6fe18a05fd9141c4ab91ab6868bbc95d8179b59ce3a8f1735f6cc6b192c040cb"
+  },
+  "boundaries": [
+    "No user Mac operation was executed during preparation.",
+    "No hosted SQL, user content, Storage object or production deployment was changed by these checks.",
+    "GitHub branch publication and package commit/tree sealing are separate completion evidence.",
+    "The user-run installer performs the fresh local checks, guarded additive SQL and independent readback before publishing the candidate to main.",
+    "Previously accepted repair, tests and installers were not replayed."
+  ],
+  "whitespace_check": {
+    "status": "warnings_only_retained",
+    "details": "Raw build log retains carriage-return progress and trailing newline; six tested server/fixture source files retain one extra EOF blank line. No source was changed after the final build solely for whitespace."
+  }
+}

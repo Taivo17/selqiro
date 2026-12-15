@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: only a confirmed follow change invalidates News readers; starting a pending write does not
+ok 1 - only a confirmed follow change invalidates News readers; starting a pending write does not
+  ---
+  duration_ms: 36.149426
+  type: 'test'
+  ...
+# Subtest: uncertain or retired follow writes cannot announce a new News scope
+ok 2 - uncertain or retired follow writes cannot announce a new News scope
+  ---
+  duration_ms: 1.642913
+  type: 'test'
+  ...
+# Subtest: read reconciliation announces a previously uncertain follow only when the exact revision is confirmed
+ok 3 - read reconciliation announces a previously uncertain follow only when the exact revision is confirmed
+  ---
+  duration_ms: 1.258444
+  type: 'test'
+  ...
+# Subtest: new identity render cannot display previous identity content before effect cleanup
+ok 4 - new identity render cannot display previous identity content before effect cleanup
+  ---
+  duration_ms: 718.409175
+  type: 'test'
+  ...
+# Subtest: late publisher response after identity switch never enters the next identity view
+ok 5 - late publisher response after identity switch never enters the next identity view
+  ---
+  duration_ms: 311.465272
+  type: 'test'
+  ...
+# Subtest: provider change clears old content and rereads same snapshot; follow changes create a fresh author scope
+ok 6 - provider change clears old content and rereads same snapshot; follow changes create a fresh author scope
+  ---
+  duration_ms: 360.185247
+  type: 'test'
+  ...
+# Subtest: hidden document retires current view and visible reentry rechecks under fresh actor lifetime
+ok 7 - hidden document retires current view and visible reentry rechecks under fresh actor lifetime
+  ---
+  duration_ms: 492.517027
+  type: 'test'
+  ...
+# Subtest: detail return is tied to this history entry and ID; next internals and same snapshot are preserved
+ok 8 - detail return is tied to this history entry and ID; next internals and same snapshot are preserved
+  ---
+  duration_ms: 356.737525
+  type: 'test'
+  ...
+# Subtest: direct detail entry has no invented News return and unrelated route cannot adopt a pending context
+ok 9 - direct detail entry has no invented News return and unrelated route cannot adopt a pending context
+  ---
+  duration_ms: 124.732948
+  type: 'test'
+  ...
+# Subtest: stored return payload whitelists metadata and excludes content, bearer, arbitrary URLs and excessive history
+ok 10 - stored return payload whitelists metadata and excludes content, bearer, arbitrary URLs and excessive history
+  ---
+  duration_ms: 153.233181
+  type: 'test'
+  ...
+# Subtest: restore aligns a surviving anchor and falls back to saved scroll when content has disappeared
+ok 11 - restore aligns a surviving anchor and falls back to saved scroll when content has disappeared
+  ---
+  duration_ms: 174.025214
+  type: 'test'
+  ...
+# Subtest: publisher expansion uses exact frozen snapshot, period and publisher; notices remain separate from four previews
+ok 12 - publisher expansion uses exact frozen snapshot, period and publisher; notices remain separate from four previews
+  ---
+  duration_ms: 49.1358
+  type: 'test'
+  ...
+# Subtest: new-post check only shows explicit refresh signal and never inserts unseen content
+ok 13 - new-post check only shows explicit refresh signal and never inserts unseen content
+  ---
+  duration_ms: 9.565674
+  type: 'test'
+  ...
+# Subtest: late response after identity retirement is ignored and request aborts
+ok 14 - late response after identity retirement is ignored and request aborts
+  ---
+  duration_ms: 3.762016
+  type: 'test'
+  ...
+# Subtest: context changes and expired views discard all former content instead of presenting it as fresh
+ok 15 - context changes and expired views discard all former content instead of presenting it as fresh
+  ---
+  duration_ms: 32.102197
+  type: 'test'
+  ...
+# Subtest: page navigation has bounded current content and unlimited forward reachability beyond 20pages
+ok 16 - page navigation has bounded current content and unlimited forward reachability beyond 20pages
+  ---
+  duration_ms: 196.243821
+  type: 'test'
+  ...
+# Subtest: navigation metadata restores only the selected pages, using two reads and no content cache
+ok 17 - navigation metadata restores only the selected pages, using two reads and no content cache
+  ---
+  duration_ms: 2.380705
+  type: 'test'
+  ...
+# Subtest: failed publisher load can retry the same requested collection while the existing group remains usable
+ok 18 - failed publisher load can retry the same requested collection while the existing group remains usable
+  ---
+  duration_ms: 21.556138
+  type: 'test'
+  ...
+# Subtest: foreign author collection and changed snapshot cannot replace the original public group
+ok 19 - foreign author collection and changed snapshot cannot replace the original public group
+  ---
+  duration_ms: 1.100157
+  type: 'test'
+  ...
+# Subtest: previous period starts its own snapshot and returning uses the saved period scope
+ok 20 - previous period starts its own snapshot and returning uses the saved period scope
+  ---
+  duration_ms: 1.116341
+  type: 'test'
+  ...
+# Subtest: transport captures actor and query, uses same-origin bounded no-store read and normalises real public cards
+ok 21 - transport captures actor and query, uses same-origin bounded no-store read and normalises real public cards
+  ---
+  duration_ms: 97.263513
+  type: 'test'
+  ...
+# Subtest: actor, snapshot, publisher, kind and period are bound to each accepted response
+ok 22 - actor, snapshot, publisher, kind and period are bound to each accepted response
+  ---
+  duration_ms: 14.28624
+  type: 'test'
+  ...
+# Subtest: parser rejects private fields, mixed owner announcements and oversized groups/previews
+ok 23 - parser rejects private fields, mixed owner announcements and oversized groups/previews
+  ---
+  duration_ms: 2.345121
+  type: 'test'
+  ...
+# Subtest: 401/409 failures expose safe local error codes, never remote error text
+ok 24 - 401/409 failures expose safe local error codes, never remote error text
+  ---
+  duration_ms: 6.194356
+  type: 'test'
+  ...
+# Subtest: timeouts, oversized replies and aborted actor issue one request with no hidden retry
+ok 25 - timeouts, oversized replies and aborted actor issue one request with no hidden retry
+  ---
+  duration_ms: 43.484043
+  type: 'test'
+  ...
+# Subtest: invalid inputs never request the backend
+ok 26 - invalid inputs never request the backend
+  ---
+  duration_ms: 37.774668
+  type: 'test'
+  ...
+# Subtest: group renders four compact offers plus separate announcement and exact-period expansion
+ok 27 - group renders four compact offers plus separate announcement and exact-period expansion
+  ---
+  duration_ms: 1483.657137
+  type: 'test'
+  ...
+# Subtest: own published group uses public content with a quiet own-profile label
+ok 28 - own published group uses public content with a quiet own-profile label
+  ---
+  duration_ms: 419.857324
+  type: 'test'
+  ...
+# Subtest: anonymous page offers sign-in return to News without rendering an actor feed
+ok 29 - anonymous page offers sign-in return to News without rendering an actor feed
+  ---
+  duration_ms: 664.794026
+  type: 'test'
+  ...
+# Subtest: new posts are an explicit action and no-follows can still show own published content
+ok 30 - new posts are an explicit action and no-follows can still show own published content
+  ---
+  duration_ms: 487.537844
+  type: 'test'
+  ...
+# Subtest: desktop and five-item mobile navigation have a real News destination
+ok 31 - desktop and five-item mobile navigation have a real News destination
+  ---
+  duration_ms: 422.255539
+  type: 'test'
+  ...
+# Subtest: one authenticated RPC opens a view and binds expected user and active identity
+ok 32 - one authenticated RPC opens a view and binds expected user and active identity
+  ---
+  duration_ms: 4.41666
+  type: 'test'
+  ...
+# Subtest: older periods carry the validated original view instead of creating sliding time windows
+ok 33 - older periods carry the validated original view instead of creating sliding time windows
+  ---
+  duration_ms: 1.260388
+  type: 'test'
+  ...
+# Subtest: existing view page, exact publisher collection and refresh use only their declared RPC
+ok 34 - existing view page, exact publisher collection and refresh use only their declared RPC
+  ---
+  duration_ms: 1.568291
+  type: 'test'
+  ...
+# Subtest: unexpected body authority, arbitrary limits, malformed cursor and invalid period fail before auth
+ok 35 - unexpected body authority, arbitrary limits, malformed cursor and invalid period fail before auth
+  ---
+  duration_ms: 1.351796
+  type: 'test'
+  ...
+# Subtest: authentication failure never calls a personal RPC
+ok 36 - authentication failure never calls a personal RPC
+  ---
+  duration_ms: 0.569968
+  type: 'test'
+  ...
+# Subtest: late response after cancellation cannot become a News page
+ok 37 - late response after cancellation cannot become a News page
+  ---
+  duration_ms: 0.340233
+  type: 'test'
+  ...
+# Subtest: server rejects actor, requested snapshot, period, mode and publisher substitution
+ok 38 - server rejects actor, requested snapshot, period, mode and publisher substitution
+  ---
+  duration_ms: 0.892484
+  type: 'test'
+  ...
+# Subtest: private or unknown response fields are rejected, not forwarded
+ok 39 - private or unknown response fields are rejected, not forwarded
+  ---
+  duration_ms: 0.675447
+  type: 'test'
+  ...
+# Subtest: transport binds both auth and RPC to public API key and captured viewer token
+ok 40 - transport binds both auth and RPC to public API key and captured viewer token
+  ---
+  duration_ms: 7.9696
+  type: 'test'
+  ...
+# Subtest: unknown RPC names and token header injection never reach network
+ok 41 - unknown RPC names and token header injection never reach network
+  ---
+  duration_ms: 1.066045
+  type: 'test'
+  ...
+# Subtest: auth actor mismatch and provider outage remain distinct
+ok 42 - auth actor mismatch and provider outage remain distinct
+  ---
+  duration_ms: 1.83286
+  type: 'test'
+  ...
+# Subtest: only exact SQL error message and SQLSTATE pairs cross the HTTP boundary
+ok 43 - only exact SQL error message and SQLSTATE pairs cross the HTTP boundary
+  ---
+  duration_ms: 3.448422
+  type: 'test'
+  ...
+# Subtest: oversized, invalid UTF-8 and redirect RPC responses are refused
+ok 44 - oversized, invalid UTF-8 and redirect RPC responses are refused
+  ---
+  duration_ms: 1.848393
+  type: 'test'
+  ...
+# Subtest: POST same-origin plus exact bearer are required before environment or service work
+ok 45 - POST same-origin plus exact bearer are required before environment or service work
+  ---
+  duration_ms: 3.176694
+  type: 'test'
+  ...
+# Subtest: well-formed read is private no-store with no provider data in response headers
+ok 46 - well-formed read is private no-store with no provider data in response headers
+  ---
+  duration_ms: 2.208105
+  type: 'test'
+  ...
+# Subtest: input body has a true byte limit even without content-length
+ok 47 - input body has a true byte limit even without content-length
+  ---
+  duration_ms: 1.624505
+  type: 'test'
+  ...
+# Subtest: stalled request-body read is bounded and cannot start auth
+ok 48 - stalled request-body read is bounded and cannot start auth
+  ---
+  duration_ms: 17.217504
+  type: 'test'
+  ...
+# Subtest: noncooperative dependency is bounded; late fulfillment never replaces returned error
+ok 49 - noncooperative dependency is bounded; late fulfillment never replaces returned error
+  ---
+  duration_ms: 16.424039
+  type: 'test'
+  ...
+# Subtest: expired view and lost actor return refreshable errors without leaking exception messages
+ok 50 - expired view and lost actor return refreshable errors without leaking exception messages
+  ---
+  duration_ms: 3.484707
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8918.533769

@@ -1,6 +1,7 @@
 import { followsScope, isProfileFollowUuid, ProfileFollowingError, type ProfileFollowActor,
   type ProfileFollowingClient, type ProfileFollowState } from "./types";
 import type { ProfileFollowingMessage } from "./messages";
+import { notifyProfileFollowingChanged } from "./profileFollowingEvents";
 
 export type ProfileFollowingView = Readonly<{
   phase: "idle" | "loading" | "ready" | "writing" | "uncertain" | "error" | "unavailable";
@@ -65,6 +66,7 @@ export class ProfileFollowingSession {
       if (!this.accepts(state)) throw new ProfileFollowingError("invalid_response");
       const confirmed = attempt && state.available && state.revision === attempt.revision && state.following === attempt.desired;
       this.accept(state, confirmed ? (attempt.desired ? "followed" : "unfollowed") : attempt ? "checked" : null);
+      if (confirmed) notifyProfileFollowingChanged();
     } catch (error) {
       if (!this.current(ticket)) return;
       const unavailable = error instanceof ProfileFollowingError
@@ -91,6 +93,7 @@ export class ProfileFollowingSession {
       if (state.following !== desired || state.revision !== revision
         || !["applied", "unchanged", "replayed"].includes(state.outcome)) throw new ProfileFollowingError("outcome_unknown");
       this.accept(state, desired ? "followed" : "unfollowed");
+      notifyProfileFollowingChanged();
     } catch (error) {
       if (!this.current(ticket)) return;
       const code = error instanceof ProfileFollowingError ? error.code : "outcome_unknown";

@@ -1,0 +1,36 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {loader,U,I,P,S,OTHER}=require('./client-fixtures.cjs');
+function fixture(run){
+  const previousWindow=Object.getOwnPropertyDescriptor(globalThis,'window'),previousDocument=Object.getOwnPropertyDescriptor(globalThis,'document');
+  const storage=new Map(), browser={scrollY:320,location:{pathname:'/v2/news',search:'',hash:'',href:'https://test.invalid/v2/news'},
+    history:{state:{nextInternal:true},replaceState(state){this.state=state;}},sessionStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},scrollTo({top}){this.scrollY=top;}};
+  Object.defineProperty(globalThis,'window',{configurable:true,value:browser});Object.defineProperty(globalThis,'document',{configurable:true,value:{querySelectorAll:()=>[]}});
+  const load=loader(), api=load('src/features/news/model/newsReturnContext.ts');
+  const resume={snapshot:S,periodOffset:0,groupCursor:'g1',previousGroupCursors:[null],collection:{publisherIdentityId:P,kind:'listings',cursor:'c2',previousCursors:[null,'c1']}};
+  const input={userId:U,identityId:I,resume,anchor:'listing:8',anchorTop:140,targetHref:'/v2/listing/8'};
+  function navigate(path){browser.location.pathname=path;browser.location.href='https://test.invalid'+path;browser.history.state={nextInternal:true};}
+  try{return run({api,browser,storage,resume,input,navigate});}finally{if(previousWindow)Object.defineProperty(globalThis,'window',previousWindow);else delete globalThis.window;if(previousDocument)Object.defineProperty(globalThis,'document',previousDocument);else delete globalThis.document;}
+}
+test('detail return is tied to this history entry and ID; next internals and same snapshot are preserved',()=>fixture(({api,browser,input,navigate})=>{
+  api.saveNewsReturn(input);assert.equal(browser.history.state.nextInternal,true);
+  navigate('/v2/listing/8');assert.equal(api.readNewsDetailReturn('9'),null);
+  const detail=api.readNewsDetailReturn('8');assert.equal(detail.resume.snapshot,S);
+  api.prepareNewsReturn(detail);navigate('/v2/news');
+  assert.deepEqual(api.readNewsSourceReturn(U,I).resume,input.resume);assert.equal(api.readNewsSourceReturn(U,OTHER),null);assert.equal(api.readNewsSourceReturn(OTHER,I),null);
+}));
+test('direct detail entry has no invented News return and unrelated route cannot adopt a pending context',()=>fixture(({api,input,navigate})=>{
+  navigate('/v2/listing/8');assert.equal(api.readNewsDetailReturn('8'),null);
+  navigate('/v2/news');api.saveNewsReturn(input);navigate('/v2/listing/99');assert.equal(api.readNewsDetailReturn('99'),null);
+}));
+test('stored return payload whitelists metadata and excludes content, bearer, arbitrary URLs and excessive history',()=>fixture(({api,input,storage,browser})=>{
+  api.saveNewsReturn({...input,title:'Private title',accessToken:'secret',resume:{...input.resume,content:['private']}});
+  const serialized=JSON.stringify(browser.history.state)+[...storage.values()].join('');assert.doesNotMatch(serialized,/Private title|secret|private/);
+  const context=api.readNewsSourceReturn(U,I);
+  for(const patch of [{targetHref:'https://evil.invalid/'},{targetHref:'//evil.invalid/'},{createdAt:Date.now()-3*60*60*1000},
+    {resume:{...input.resume,previousGroupCursors:Array(21).fill(null)}},{anchor:'[data-secret]'}])assert.equal(api.normalizeNewsReturn({...context,...patch}),null);
+}));
+test('restore aligns a surviving anchor and falls back to saved scroll when content has disappeared',()=>fixture(({api,browser})=>{
+  globalThis.document.querySelectorAll=()=>[{dataset:{newsAnchor:'listing:8'},getBoundingClientRect:()=>({top:200})}];
+  api.restoreNewsAnchor({anchor:'listing:8',anchorTop:140,scrollY:1000});assert.equal(browser.scrollY,380);
+  api.restoreNewsAnchor({anchor:'listing:missing',anchorTop:140,scrollY:1000});assert.equal(browser.scrollY,1000);
+}));

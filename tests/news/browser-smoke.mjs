@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const out=path.resolve(process.env.SELQIRO_NEWS_BROWSER_OUTPUT||path.join(root,'../checks/news-browser'));
+await mkdir(out,{recursive:true});
+const fixture=path.join(root,'tests/news/browser-fixture.jsx'),loader=path.join(out,'loader.cjs');
+await writeFile(loader,`const ts=require(${JSON.stringify(require.resolve('typescript'))});module.exports=function(source){return ts.transpileModule(source,{fileName:this.resourcePath,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;};`);
+const mocks={
+  'src/shared/i18n/V2LanguageProvider.tsx':`export const useV2Language=()=>({language:'et'});export const useV2Translation=catalog=>({language:'et',t:(key,params={})=>Object.entries(params).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',String(v)),catalog.et[key]??catalog.en[key])});`,
+  'src/features/listing-conversation/model/useConversationActor.ts':`export {useActor as useConversationActor} from ${JSON.stringify(fixture)};`,
+  'src/shared/provider-controls/useViewerReadScope.ts':`import {useSyncExternalStore} from 'react';import {providerControlRevision,subscribeProviderControlChanges} from ${JSON.stringify(path.join(root,'src/shared/provider-controls/providerControlEvents.ts'))};export const useProviderControlRevision=(scope)=>useSyncExternalStore(fn=>subscribeProviderControlChanges(fn,scope),()=>providerControlRevision(scope),()=>0);`,
+};
+const replacements=new Map();let n=0;
+for(const[name,code]of Object.entries(mocks)){const file=path.join(out,`mock-${n++}.jsx`);await writeFile(file,code);replacements.set(name,file);}
+const link=path.join(out,'next-link.jsx'),nav=path.join(out,'next-navigation.jsx');
+await writeFile(link,`import React from 'react';export default function Link({children,prefetch,...props}){return <a {...props}>{children}</a>}`);
+await writeFile(nav,`export const usePathname=()=>location.pathname;export const useSearchParams=()=>new URLSearchParams(location.search);export const useRouter=()=>({push:href=>location.assign(href),back:()=>history.back()});`);
+const webpack=require('next/dist/compiled/webpack/webpack').webpack;
+const compiler=webpack({mode:'development',devtool:false,target:'web',context:root,entry:fixture,output:{path:out,filename:'app.js'},optimization:{minimize:false},
+  resolve:{extensions:['.tsx','.ts','.jsx','.js'],modules:[path.join(root,'node_modules'),'node_modules'],alias:{'@':root,'next/link':link,'next/navigation':nav}},
+  module:{rules:[{test:/\.(?:tsx?|jsx)$/,exclude:/node_modules/,use:[{loader}]}]},
+  plugins:[new webpack.NormalModuleReplacementPlugin(/.*/,resource=>{
+    const candidate=resource.request.startsWith('.')?path.resolve(resource.context,resource.request):resource.request.startsWith('@/')?path.resolve(root,resource.request.slice(2)):resource.request;
+    for(const suffix of['','.ts','.tsx']){const relative=path.relative(root,candidate+suffix).split(path.sep).join('/');if(replacements.has(relative)){resource.request=replacements.get(relative);return;}}
+  })]});
+const stats=await new Promise((resolve,reject)=>compiler.run((error,result)=>error?reject(error):resolve(result)));await new Promise(resolve=>compiler.close(resolve));
+if(stats.hasErrors())throw Error(stats.toString({all:false,errors:true}));
+const postcss=require('postcss'),tailwind=require('@tailwindcss/postcss');
+const css=(await postcss([tailwind({base:root})]).process(await readFile(path.join(root,'app/globals.css'),'utf8'),{from:path.join(root,'app/globals.css')})).css;
+const js=await readFile(path.join(out,'app.js'));
+const server=createServer((request,response)=>{
+  if(request.url==='/app.js'){response.setHeader('content-type','application/javascript');response.end(js);}
+  else if(request.url==='/app.css'){response.setHeader('content-type','text/css');response.end(css);}
+  else if(request.url.startsWith('/api/v2/announcements/media/')){response.setHeader('content-type','image/svg+xml');response.end('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="640" height="480" fill="#8ac4bc"/></svg>');}
+  else{response.setHeader('content-type','text/html');response.end('<!doctype html><html lang="et"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script src="/app.js"></script></body></html>');}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
+const {chromium}=require('playwright');let browser;
+const proof={format:'selqiro-news-browser-v1',boundary:'Actual React StrictMode News hook/session/transport/parser/components, shared photo gallery/text and listing return button; synthetic actor and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.',cases:[],errors:[],blockedRequests:[]};
+try{
+  browser=await chromium.launch({headless:true,...(process.env.SELQIRO_NEWS_CHROMIUM?{executablePath:process.env.SELQIRO_NEWS_CHROMIUM}:{}),args:['--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1280,height:1000}});page.setDefaultTimeout(15000);
+  page.on('pageerror',error=>proof.errors.push(error.message));await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():(proof.blockedRequests.push(route.request().url()),route.abort()));
+  await page.goto(origin+'/v2/news');await page.getByText('Own profile',{exact:true}).first().waitFor();
+  assert.equal(await page.locator('section[data-news-anchor^="publisher:"]').count(),10);
+  const first=page.locator('section[data-news-anchor^="publisher:"]').first();assert.equal(await first.locator('[data-news-anchor^="listing:"]').count(),4);
+  assert.equal(await first.locator('article[id^="announcement-"]').count(),1);proof.cases.push('Desktop shows ten author groups with four offer previews and a separately reserved announcement.');
+  await page.getByRole('button',{name:'Näita kogu teksti',exact:true}).click();await page.getByRole('button',{name:'Näita vähem',exact:true}).waitFor();
+  const thumbnails=first.locator('button[aria-label]').filter({has:page.locator('img')});
+  await thumbnails.first().click();await page.locator('dialog[open]').waitFor();await page.keyboard.press('Escape');await page.locator('dialog[open]').waitFor({state:'detached'});proof.cases.push('The existing public notice text expansion and thumbnail gallery work inside News.');
+  await first.getByRole('button',{name:'Vaata kõiki selle perioodi kuulutusi'}).click();await page.getByRole('button',{name:'Tagasi profiilide juurde'}).waitFor();
+  assert.equal(await page.locator('[data-news-anchor^="listing:"]').count(),24);
+  await page.getByRole('button',{name:'Edasi',exact:true}).click();await page.getByText('News listing 25',{exact:true}).waitFor();assert.equal(await page.locator('[data-news-anchor^="listing:"]').count(),6);
+  const scoped=await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='publisher'));assert.equal(scoped.at(-1).snapshot,scoped.at(-2).snapshot);assert.equal(scoped.at(-1).cursor,'c24');proof.cases.push('Publisher collection uses exact snapshot and ordinary 24-item pages.');
+  const expected=await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='publisher').at(-1).snapshot);
+  await page.getByText('News listing 25',{exact:true}).click();await page.getByRole('button',{name:'Tagasi uudistesse'}).waitFor();await page.getByRole('button',{name:'Tagasi uudistesse'}).click();
+  await page.getByText('News listing 25',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='publisher').at(-1).snapshot),expected);proof.cases.push('Listing detail return rereads the same author page and snapshot without storing content.');
+  await page.evaluate(()=>{window.__news.hasNew=true;});await page.getByRole('button',{name:'Kontrolli uusi postitusi'}).click();await page.getByRole('button',{name:'Näita uusi',exact:true}).waitFor();assert.equal(await page.getByText('News listing 25',{exact:true}).count(),1);proof.cases.push('New content produces an explicit refresh action while the current collection remains stable.');
+  await page.getByRole('button',{name:'Näita uusi',exact:true}).click();await page.getByText('Own profile',{exact:true}).first().waitFor();
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(out,'news-mobile.png'),fullPage:false});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
+  assert.equal(await first.locator('[data-news-anchor^="listing:"]').evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().left))).size),2);
+  await page.getByRole('link',{name:'Uudised',exact:true}).waitFor();proof.cases.push('390px mobile layout has two preview columns, News navigation and no horizontal page overflow.');
+  await page.setViewportSize({width:1280,height:1000});await page.screenshot({path:path.join(out,'news-desktop.png'),fullPage:false});
+  await page.evaluate(()=>{window.__news.pending=true;});await first.getByRole('button',{name:'Vaata kõiki selle perioodi kuulutusi'}).click();
+  await page.waitForFunction(()=>!!window.__news.release);await page.evaluate(()=>window.__news.changeIdentity());await page.getByText('Switched profile',{exact:true}).first().waitFor();
+  await page.evaluate(()=>window.__news.release());assert.equal(await page.getByText('Own profile',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Tagasi profiilide juurde'}).count(),0);proof.cases.push('Identity switching aborts an in-flight collection and rejects its late response.');
+  assert.deepEqual(proof.errors,[]);assert.deepEqual(proof.blockedRequests,[]);proof.status='PASS';
+}catch(error){proof.status='FAIL';proof.failure=String(error);throw error;}finally{await writeFile(path.join(out,'browser-proof.json'),JSON.stringify(proof,null,2));await browser?.close();await new Promise(resolve=>server.close(resolve));console.log(JSON.stringify(proof));}

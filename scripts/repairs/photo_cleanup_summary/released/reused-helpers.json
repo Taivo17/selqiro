@@ -1,0 +1,42 @@
+{
+  "cli-pin.json": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "9b4e2d9968d49ec10338d13d6009840d2bf6d4c4028985704e0f4c076639e7bf",
+    "source": "supabase/releases/owner-content-removal-v1/cli-pin.json"
+  },
+  "runtime/cli.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "c55b85a480f0d49f3fd8e052da0772a9618fdb57e75ee882022f0af7bc0e36f2",
+    "source": "scripts/releases/my_area_management/cli.py"
+  },
+  "runtime/error_summary.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "119e93e9bb8702df1b04d1b3356ce16d529952a1fbe248e14a83f2603a76954c",
+    "source": "scripts/releases/profile_announcements/error_summary.py"
+  },
+  "runtime/process_cleanup.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "a526340ffc9180ea0bcddfa0f5718d632d33931c75681f071ce8a758757d531a",
+    "source": "scripts/releases/profile_announcements/process_cleanup.py"
+  },
+  "runtime/process_snapshot.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "18d0678f2c1d6310343ee964160de8bfa0a06b386f4d4e3723e111565a2b848a",
+    "source": "scripts/releases/profile_announcements/process_snapshot.py"
+  },
+  "runtime/reporting.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "4db38f83309b9b57cc8e736e379945702c95f5dd93c832aa11d9e517b26ddbb5",
+    "source": "scripts/releases/my_area_management/reporting.py"
+  },
+  "runtime/support.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "7687ee4e9e1434ce74067cc40c2667a2795926bc9f7f0dc824af91192f7c8791",
+    "source": "scripts/releases/my_area_management/support.py"
+  },
+  "runtime/transport.py": {
+    "commit": "6f10bd2e1a4e6058451f693d84cb0c373069a8fb",
+    "sha256": "abe87b76f1cfba8f5172ab072237c548fc4d72158c34f8856e28f3fb12396145",
+    "source": "scripts/releases/profile_announcements/transport.py"
+  }
+}

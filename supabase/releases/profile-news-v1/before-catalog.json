@@ -1,0 +1,476 @@
+{
+  "news": {
+    "schema": null,
+    "functions": [],
+    "relations": [],
+    "extra_types": 0,
+    "api_permissions": [
+      {
+        "role": "anon",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      },
+      {
+        "role": "authenticated",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      },
+      {
+        "role": "service_role",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      }
+    ],
+    "capture_triggers": []
+  },
+  "dependencies": {
+    "columns": [
+      {
+        "name": "account_user_id",
+        "type": "uuid",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "revision",
+        "type": "bigint",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "banned_until",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "auth.users"
+      },
+      {
+        "name": "announcement_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "attached_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "bytes",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "cleanup_claim_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "cleanup_claimed_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "detached_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "height",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "object_path",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "ready_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "sha256",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "source_bytes",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "source_sha256",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "width",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_deadline",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_started_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_token",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "asset_ids",
+        "type": "uuid[]",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "first_published_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "revision",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "text",
+        "type": "text",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "follower_identity_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "follower_user_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "is_following",
+        "type": "boolean",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "revision",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "target_identity_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "target_user_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "hidden_until",
+        "type": "timestamp with time zone",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "provider_identity_id",
+        "type": "uuid",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "viewer_user_id",
+        "type": "uuid",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "owner_user_id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "created_by_user_id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "avatar_url",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "public.listings"
+      },
+      {
+        "name": "id",
+        "type": "bigint",
+        "relation": "public.listings"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.listings"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.listings"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.listings"
+      },
+      {
+        "name": "active_identity_id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "blocked_id",
+        "type": "uuid",
+        "relation": "public.user_blocks"
+      },
+      {
+        "name": "blocker_id",
+        "type": "uuid",
+        "relation": "public.user_blocks"
+      }
+    ],
+    "functions": [
+      {
+        "owner": "postgres",
+        "signature": "account_lifecycle_private.account_is_available(uuid)",
+        "definition_sha256": "35b2f752b263935eb8f9b9c9ee5ab4aa20d65cbf3fece7f929eca0faf6c145b1"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "signature": "auth.role()",
+        "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "signature": "auth.uid()",
+        "definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7"
+      },
+      {
+        "owner": "postgres",
+        "signature": "discovery_private.card(text,text)",
+        "definition_sha256": "e80ff5cbb33153830a685b2fbee842d8b8ac37c1175ec173a68abd9e04f4ff7c"
+      },
+      {
+        "owner": "postgres",
+        "signature": "discovery_private.eligible(text,text,jsonb,uuid)",
+        "definition_sha256": "3a865a04f58aadd2f3e57216f01b0a7a533fab24215aa15d2f39d0ff99d617fb"
+      },
+      {
+        "owner": "postgres",
+        "signature": "horse_publication_private.is_public(uuid)",
+        "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)",
+        "definition_sha256": "0a2bcafca2cb1dcdac74f88e2d8d25c1dcba8a959bac729724b7fa38299c8e8d"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.public_owner(uuid,uuid)",
+        "definition_sha256": "e7ca924bd50c557d9f686b9dbfb72a733404774746e174115fece423e816cee3"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.valid_id(uuid)",
+        "definition_sha256": "b0188819781eae8a3d35919c0e47ace2ac0ecb3bce721ddcd262feade09d0ea0"
+      }
+    ],
+    "unexpected_overloads": []
+  }
+}
