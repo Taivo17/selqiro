@@ -20,13 +20,13 @@ function handler(options={}) {return createNewsHandler(config,{environmentGuard:
 test('one authenticated RPC opens a view and binds expected user and active identity',async()=>{
  const x=serviceFixture(),raw=await x.service.read(token,command(),signal());
  assert.deepEqual(raw,page());
- assert.deepEqual(x.calls,[['auth',token,U],['start_my_profile_news_v2',{
+ assert.deepEqual(x.calls,[['auth',token,U],['start_my_profile_news_v3',{
    p_expected_user_id:U,p_expected_identity_id:I,p_period_offset:0,p_anchor_view_id:null},token]]);
 });
 test('older periods carry the validated original view instead of creating sliding time windows',async()=>{
  const x=serviceFixture(page({periodOffset:1}));
  await x.service.read(token,command({periodOffset:1,anchorSnapshot:V}),signal());
- assert.deepEqual(x.calls[1],['start_my_profile_news_v2',{
+ assert.deepEqual(x.calls[1],['start_my_profile_news_v3',{
   p_expected_user_id:U,p_expected_identity_id:I,p_period_offset:1,p_anchor_view_id:V},token]);
  for(const bad of [{anchorSnapshot:'invalid'},{anchorSnapshot:V,snapshot:V},
   {anchorSnapshot:V,cursor:'Y3Vyc29y'}]) {
@@ -35,10 +35,10 @@ test('older periods carry the validated original view instead of creating slidin
 });
 test('existing view page, exact publisher collection and refresh use only their declared RPC',async()=>{
  for(const [input,output,name,args] of [
-  [command({snapshot:V,cursor:'Y3Vyc29y'}),page(),'get_my_profile_news_v2',{p_view_id:V,p_cursor:'Y3Vyc29y'}],
+  [command({snapshot:V,cursor:'Y3Vyc29y'}),page(),'get_my_profile_news_v3',{p_view_id:V,p_cursor:'Y3Vyc29y'}],
   [{...actor,mode:'publisher',snapshot:V,publisherIdentityId:A,kind:'listings'},collection(),
-    'get_my_profile_news_author_v2',{p_view_id:V,p_author_id:A,p_content_group:'listings',p_cursor:null}],
-  [{...actor,mode:'refresh-check',snapshot:V},refresh(),'check_my_profile_news_v2',{p_view_id:V}],
+    'get_my_profile_news_author_v3',{p_view_id:V,p_author_id:A,p_content_group:'listings',p_cursor:null}],
+  [{...actor,mode:'refresh-check',snapshot:V},refresh(),'check_my_profile_news_v3',{p_view_id:V}],
  ]) {
   const x=serviceFixture(output);await x.service.read(token,input,signal());
   assert.deepEqual(x.calls[1],[name,{p_expected_user_id:U,p_expected_identity_id:I,...args},token]);
@@ -46,7 +46,7 @@ test('existing view page, exact publisher collection and refresh use only their 
 });
 test('unexpected body authority, arbitrary limits, malformed cursor and invalid period fail before auth',async()=>{
  for(const bad of [{expectedIdentityId:'wrong'},{followedIds:[A]},{limit:999},{periodOffset:-1},
-  {periodOffset:5201},{cursor:'abc'},{cursor:'https://elsewhere/'},{mode:'publisher',snapshot:V,kind:'jobs',publisherIdentityId:A}]) {
+  {periodOffset:5201},{cursor:'abc'},{cursor:'https://elsewhere/'},{mode:'publisher',snapshot:V,kind:'unknown',publisherIdentityId:A}]) {
   const x=serviceFixture();await assert.rejects(x.service.read(token,command(bad),signal()));assert.deepEqual(x.calls,[]);
  }
 });
@@ -104,7 +104,7 @@ test('only exact SQL error message and SQLSTATE pairs cross the HTTP boundary',a
   [{message:'function not available',code:'PGRST202'},404,'release_unavailable'],
  ]) {
   const t=createNewsTransport(config,async()=>response(body,status));
-  await assert.rejects(t.rpc('get_my_profile_news_v2',{},token,signal()),e=>e.code===code);
+  await assert.rejects(t.rpc('get_my_profile_news_v3',{},token,signal()),e=>e.code===code);
  }
 });
 test('oversized, invalid UTF-8 and redirect RPC responses are refused',async()=>{
@@ -113,7 +113,7 @@ test('oversized, invalid UTF-8 and redirect RPC responses are refused',async()=>
   Object.assign(new Response('{}'),{})];
  Object.defineProperty(outputs[3],'redirected',{value:true});
  for(const out of outputs){const t=createNewsTransport(config,async()=>out);
-  await assert.rejects(t.rpc('get_my_profile_news_v2',{},token,signal()));}
+  await assert.rejects(t.rpc('get_my_profile_news_v3',{},token,signal()));}
 });
 test('valid mixed multilingual News with legacy public photos fits the shared bounded response',async()=>{
  const previous=process.env.NEXT_PUBLIC_SUPABASE_URL;process.env.NEXT_PUBLIC_SUPABASE_URL=config.projectOrigin;
@@ -169,7 +169,7 @@ test('expired view and lost actor return refreshable errors without leaking exce
 test('service-only publisher remains public wire through one authenticated v2 RPC',async()=>{
  const raw=page({groups:[f.serviceGroup()]});const x=serviceFixture(raw);
  assert.equal(await x.service.read(token,command(),signal()),raw);
- assert.equal(x.calls[1][0],'start_my_profile_news_v2');
+ assert.equal(x.calls[1][0],'start_my_profile_news_v3');
  assert.equal(x.calls.length,2);
  assert.equal(raw.groups[0].services[0].content_type,'service');
  assert.ok(!Object.hasOwn(raw.groups[0].services[0],'identityId'),'service must not be normalized twice');
@@ -177,7 +177,7 @@ test('service-only publisher remains public wire through one authenticated v2 RP
 test('service collection uses exact publisher and services group, never general service search',async()=>{
  const raw=collection({kind:'services',items:[f.service()]});const x=serviceFixture(raw);
  assert.equal(await x.service.read(token,{...actor,mode:'publisher',snapshot:V,publisherIdentityId:A,kind:'services'},signal()),raw);
- assert.deepEqual(x.calls[1],['get_my_profile_news_author_v2',{
+ assert.deepEqual(x.calls[1],['get_my_profile_news_author_v3',{
   p_expected_user_id:U,p_expected_identity_id:I,p_view_id:V,p_author_id:A,p_content_group:'services',p_cursor:null},token]);
  for(const row of [f.service({identity_id:I}),f.service({owner_token:'secret'}),f.service({content_type:'listing'})])
   await assert.rejects(serviceFixture(collection({kind:'services',items:[row]})).service.read(token,

@@ -4,11 +4,11 @@ import { revealNewsOfferInStrip } from "./newsOfferStrip";
 import type { NewsCollectionKind } from "../../../entities/news/model/protocol";
 
 export type NewsReturnContext = Readonly<{
-  version: 2; token: string; userId: string; identityId: string; createdAt: number;
+  version: 3; token: string; userId: string; identityId: string; createdAt: number;
   resume: NewsResume; anchor: string | null; anchorTop: number; scrollY: number; targetHref: string;
 }>;
 type Entry = Readonly<{role: "source" | "detail"; context: NewsReturnContext}>;
-const KEY = "__selqiroNewsReturnV2", PENDING = "selqiro:news-return-pending:v2", MAX_AGE = 2 * 60 * 60 * 1000;
+const KEY = "__selqiroNewsReturnV3", PENDING = "selqiro:news-return-pending:v3", MAX_AGE = 2 * 60 * 60 * 1000;
 let pendingMemory: {entry: Entry; target: string; at: number} | null = null;
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= 10_000_000;
@@ -22,7 +22,7 @@ function resume(value: unknown): NewsResume | null {
   let collection: NewsResume["collection"] = null;
   if (value.collection !== null) {
     const c = value.collection;
-    if (!record(c) || !newsUuid(c.publisherIdentityId) || !["listings", "services", "announcements"].includes(String(c.kind))
+    if (!record(c) || !newsUuid(c.publisherIdentityId) || !["listings", "services", "jobs", "announcements"].includes(String(c.kind))
       || !cursor(c.cursor) || !cursors(c.previousCursors)) return null;
     collection = {publisherIdentityId: c.publisherIdentityId, kind: c.kind as NewsCollectionKind, cursor: c.cursor, previousCursors: [...c.previousCursors]};
   }
@@ -31,16 +31,16 @@ function resume(value: unknown): NewsResume | null {
 }
 /** Whitelist UI metadata only; unknown fields are discarded, not persisted. */
 export function normalizeNewsReturn(value: unknown): NewsReturnContext | null {
-  if (!record(value) || value.version !== 2 || typeof value.token !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(value.token)
+  if (!record(value) || value.version !== 3 || typeof value.token !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(value.token)
     || !newsUuid(value.userId) || !newsUuid(value.identityId) || !finite(value.anchorTop) || !finite(value.scrollY) || value.scrollY < 0
     || typeof value.createdAt !== "number" || !Number.isFinite(value.createdAt) || value.createdAt > Date.now() + 1000
     || Date.now() - value.createdAt > MAX_AGE || typeof value.targetHref !== "string"
-    || !/^\/v2\/(?:listing\/-?[0-9]{1,19}|(?:horse-offer|service)\/[0-9a-f-]{36}|profile\/[^/?#\\]{1,480})$/.test(value.targetHref)
-    || value.targetHref.startsWith("/v2/service/") && !newsUuid(value.targetHref.slice("/v2/service/".length))
-    || value.anchor !== null && (typeof value.anchor !== "string" || !/^(?:publisher|listing|horse_offer|service|announcement):[0-9a-f-]{1,40}$/.test(value.anchor))) return null;
+    || !/^\/v2\/(?:listing\/-?[0-9]{1,19}|(?:horse-offer|service|job)\/[0-9a-f-]{36}|profile\/[^/?#\\]{1,480})$/.test(value.targetHref)
+    || /^\/v2\/(?:service|job)\//.test(value.targetHref) && !newsUuid(value.targetHref.split("/").at(-1))
+    || value.anchor !== null && (typeof value.anchor !== "string" || !/^(?:publisher|listing|horse_offer|service|job|announcement):[0-9a-f-]{1,40}$/.test(value.anchor))) return null;
   const saved = resume(value.resume);
   if (!saved) return null;
-  return {version: 2, token: value.token, userId: value.userId, identityId: value.identityId, createdAt: value.createdAt,
+  return {version: 3, token: value.token, userId: value.userId, identityId: value.identityId, createdAt: value.createdAt,
     resume: saved, anchor: value.anchor as string | null, anchorTop: value.anchorTop, scrollY: value.scrollY, targetHref: value.targetHref};
 }
 function writeEntry(entry: Entry) {
@@ -71,7 +71,7 @@ function take(role: Entry["role"]) {
 }
 export function saveNewsReturn(input: Omit<NewsReturnContext, "version" | "token" | "createdAt" | "scrollY">) {
   if (!browser() || path() !== "/v2/news") return;
-  const context = normalizeNewsReturn({...input, version: 2, token: crypto.randomUUID(), createdAt: Date.now(), scrollY: Math.max(0, window.scrollY)});
+  const context = normalizeNewsReturn({...input, version: 3, token: crypto.randomUUID(), createdAt: Date.now(), scrollY: Math.max(0, window.scrollY)});
   if (!context) return;
   writeEntry({role: "source", context}); pending({role: "detail", context}, context.targetHref);
 }
@@ -82,7 +82,7 @@ export function readNewsSourceReturn(userId: string, identityId: string): NewsRe
   return entry.context;
 }
 export function readNewsDetailReturn(contentId: string): NewsReturnContext | null {
-  if (!/^\/v2\/(?:listing|horse-offer|service)\//.test(path())) return null;
+  if (!/^\/v2\/(?:listing|horse-offer|service|job)\//.test(path())) return null;
   take("detail"); const entry = readEntry();
   return entry?.role === "detail" && entry.context.targetHref === path()
     && path().split("/").at(-1) === contentId ? entry.context : null;

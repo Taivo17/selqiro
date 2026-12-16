@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {loader,U,I,P,S,OTHER,serviceId}=require('./client-fixtures.cjs');
+const {loader,U,I,P,S,OTHER,serviceId,jobId}=require('./client-fixtures.cjs');
 function fixture(run){
   const previousWindow=Object.getOwnPropertyDescriptor(globalThis,'window'),previousDocument=Object.getOwnPropertyDescriptor(globalThis,'document');
   const storage=new Map(), browser={scrollY:320,location:{pathname:'/v2/news',search:'',hash:'',href:'https://test.invalid/v2/news'},
@@ -26,15 +26,26 @@ test('service detail return restores the selected service collection, snapshot a
   const id=serviceId(8),serviceInput={...input,anchor:'service:'+id,targetHref:'/v2/service/'+id,resume:{...input.resume,collection:{...input.resume.collection,kind:'services'}}};
   navigate('/v2/service/'+id);assert.equal(api.readNewsDetailReturn(id),null);
   navigate('/v2/news');api.saveNewsReturn(serviceInput);navigate('/v2/horse-offer/'+id);assert.equal(api.readNewsDetailReturn(id),null);
-  navigate('/v2/service/'+id);const detail=api.readNewsDetailReturn(id);assert.equal(detail.version,2);assert.equal(detail.anchor,serviceInput.anchor);
+  navigate('/v2/service/'+id);const detail=api.readNewsDetailReturn(id);assert.equal(detail.version,3);assert.equal(detail.anchor,serviceInput.anchor);
   assert.equal(detail.resume.collection.kind,'services');assert.equal(detail.resume.snapshot,S);
   api.prepareNewsReturn(detail);navigate('/v2/news');assert.deepEqual(api.readNewsSourceReturn(U,I).resume,serviceInput.resume);
 }));
 test('old News metadata, invalid service IDs and service URLs with query or external targets are rejected',()=>fixture(({api,input})=>{
   api.saveNewsReturn(input);const context=api.readNewsSourceReturn(U,I);
-  for(const patch of [{version:1},{targetHref:'/v2/service/not-a-service'},{targetHref:'/v2/service/'+'0'.repeat(36)},
+  for(const patch of [{version:1},{version:2},{targetHref:'/v2/service/not-a-service'},{targetHref:'/v2/service/'+'0'.repeat(36)},
     {targetHref:'/v2/service/00000000-0000-0000-0000-000000000000'},{targetHref:'/v2/service/'+serviceId(1)+'?redirect=//evil.invalid'},
     {targetHref:'https://evil.invalid/v2/service/'+serviceId(1)}])assert.equal(api.normalizeNewsReturn({...context,...patch}),null);
+}));
+test('job detail returns to its job collection and captured actor, never another offer type with the same id',()=>fixture(({api,input,navigate})=>{
+  const id=jobId(8),jobInput={...input,anchor:'job:'+id,targetHref:'/v2/job/'+id,resume:{...input.resume,collection:{...input.resume.collection,kind:'jobs'}}};
+  navigate('/v2/job/'+id);assert.equal(api.readNewsDetailReturn(id),null);
+  navigate('/v2/news');api.saveNewsReturn(jobInput);navigate('/v2/service/'+id);assert.equal(api.readNewsDetailReturn(id),null);
+  navigate('/v2/job/'+id);const detail=api.readNewsDetailReturn(id);assert.equal(detail.version,3);assert.equal(detail.anchor,jobInput.anchor);
+  assert.equal(detail.resume.collection.kind,'jobs');assert.equal(detail.resume.snapshot,S);
+  api.prepareNewsReturn(detail);navigate('/v2/news');assert.equal(api.readNewsSourceReturn(U,OTHER),null);
+  assert.deepEqual(api.readNewsSourceReturn(U,I).resume,jobInput.resume);
+  for(const targetHref of ['/v2/job/not-a-job','/v2/job/00000000-0000-0000-0000-000000000000','/v2/job/'+id+'?return=elsewhere'])
+    assert.equal(api.normalizeNewsReturn({...detail,targetHref}),null);
 }));
 test('stored return payload whitelists metadata and excludes content, bearer, arbitrary URLs and excessive history',()=>fixture(({api,input,storage,browser})=>{
   api.saveNewsReturn({...input,title:'Private title',accessToken:'secret',resume:{...input.resume,content:['private']}});

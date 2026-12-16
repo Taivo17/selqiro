@@ -5,8 +5,8 @@ import {boundedMediaFetch, checkedMediaOrigin, type MessageMediaConfig,
   type MessageMediaFetch} from "../messaging-media/transport";
 import {NewsReadError, newsReadFail} from "./errors";
 
-const RPCS = new Set(["start_my_profile_news_v2", "get_my_profile_news_v2",
-  "get_my_profile_news_author_v2", "check_my_profile_news_v2"]);
+const RPCS = new Set(["start_my_profile_news_v3", "get_my_profile_news_v3",
+  "get_my_profile_news_author_v3", "check_my_profile_news_v3"]);
 const ERRORS = Object.freeze({news_context_changed: {code: "context_changed", states: ["42501", "40001"]},
   news_auth_changed: {code: "context_changed", states: ["42501"]},
   news_forbidden: {code: "context_changed", states: ["42501"]},

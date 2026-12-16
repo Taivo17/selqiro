@@ -8,6 +8,7 @@ import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import PublicAnnouncementCard from "../../profile-announcements/components/PublicAnnouncementCard";
 import NewsListingPreview, {newsListingHref} from "./NewsListingPreview";
 import NewsServicePreview, {newsServiceHref} from "./NewsServicePreview";
+import NewsJobPreview, {newsJobHref} from "./NewsJobPreview";
 import NewsOfferSection from "./NewsOfferSection";
 import { newsMessages } from "../model/newsMessages";
 import { newsButton, newsLink } from "./newsStyles";
@@ -45,7 +46,12 @@ export default function NewsPublisherGroup({group, ownIdentityId, disabled, reme
         <NewsServicePreview item={item} onOpen={(event, card) => remember(event, newsServiceHref(card))} />
       </li>)}
     </NewsOfferSection> : null}
-    {group.announcement ? <div data-news-content="announcements" className={group.previews.length || group.services.length ? "mt-4" : ""}>
+    {group.jobs.length ? <NewsOfferSection kind="jobs" author={author} hasMore={group.hasMoreJobs} disabled={disabled} open={open} className={group.previews.length || group.services.length ? "mt-4" : ""}>
+      {group.jobs.map(item => <li key={item.content_id} className={styles.offerItem}>
+        <NewsJobPreview item={item} onOpen={(event, card) => remember(event, newsJobHref(card))} />
+      </li>)}
+    </NewsOfferSection> : null}
+    {group.announcement ? <div data-news-content="announcements" className={group.previews.length || group.services.length || group.jobs.length ? "mt-4" : ""}>
       <PublicAnnouncementCard variant="section" announcement={group.announcement} author={author} onAuthorOpen={remember} />
       {group.hasMoreAnnouncements ? <button type="button" disabled={disabled} className={`${newsButton} mt-4`}
         onClick={event => open(author.identityId, "announcements", event.currentTarget.closest<HTMLElement>("section[data-news-anchor]")!)}>{t("allAnnouncements")}</button> : null}

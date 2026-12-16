@@ -1,0 +1,74 @@
+{
+  "audit_date": "2026-12-16",
+  "completed_at_tallinn": "2026-12-16T10:50:11.833000+02:00",
+  "database": {
+    "apply_count": 1,
+    "authority_verified": true,
+    "baseline_sha256": "77efd7daede77f1b88c3f38c6603d94e8660cd3676c1a81395f72fcdfa3d1891",
+    "installed_sha256": "69c6553088ea418a2b2b0f946f440867082727604c35aba456eee18791865583",
+    "news_verified": true,
+    "request_stages": [
+      "preflight",
+      "apply",
+      "verify"
+    ],
+    "separate_read_only_commit_verification": true
+  },
+  "format": "selqiro-news-services-accepted-v1",
+  "limits": {
+    "dependency_install": "not_performed",
+    "hosted_operations_by_auditor": "none",
+    "production_and_services_evidence": "User-provided screenshot and confirmation, separate from installer checks",
+    "report_browser_status": "NOT_CHECKED",
+    "report_vercel_status": "READY_NOT_CHECKED",
+    "storage": "not_performed"
+  },
+  "publication": {
+    "installer_last_stop": null,
+    "installer_stage": "complete",
+    "post_push_readback_stdout_sha256": "792a0f56deb1dcf02fe9d6451db7c77a8713ee37acd347006820dc736b968d7b",
+    "push": "verified",
+    "remote_main_equals_candidate": true
+  },
+  "result": "PASS",
+  "source": {
+    "base_commit": "c6655fe4ccf96cac27112f325fb371d27a79e22d",
+    "candidate_commit": "6fa50f80dd0f6ecb6221c08d3cc081eca3c189fc",
+    "candidate_tree": "da275445bdd4448fece23b79f7ed912a5447ccbf",
+    "inputs_and_checks_bind_same_source": true,
+    "manifest_sha256": "0d21a8512543836180354b148728e8147ed025dc4cab976454d82202cad6f665",
+    "packaged_file_hashes_verified": 24,
+    "report_sha256": "b1b8cc44484b7c8920437b43db8eaf83678caa316637431144bf3c67f703f79a",
+    "single_parent_verified": true
+  },
+  "user_evidence": {
+    "production_screenshot": {
+      "branch": "main",
+      "commit_short": "6fa50f8",
+      "environment": "Production",
+      "status": "Ready"
+    },
+    "services_in_news_confirmed": true
+  },
+  "verification": {
+    "build": {
+      "compiled_successfully": true,
+      "version": "16.4.6"
+    },
+    "handoff": {
+      "generated_handoff": "matches_current_state"
+    },
+    "installer_command_statuses_all_ok": true,
+    "installer_commands_recorded": 333,
+    "tests": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 92,
+      "skipped": 0,
+      "suites": 0,
+      "tests": 92,
+      "todo": 0
+    }
+  },
+  "evidence_boundary": "Installer report audited locally; user separately confirmed services and supplied same-commit Ready / Production / main screenshot. No hosted operations by this auditor."
+}

@@ -11,6 +11,7 @@ import { jobMessages } from "../model/jobMessages";
 import { jobDate,jobLocation,jobSalary } from "../model/jobForm";
 import { useJobCategories } from "../model/useJobCategories";
 import JobContactButton from "./JobContactButton";
+import JobReturnBackLink from "./JobReturnBackLink";
 import { jobPanel,jobSecondary } from "./jobStyles";
 export default function JobDetailPage({jobId}: {jobId: string}) {
   const {language,t} = useV2Translation(jobMessages), viewer = useViewerReadScope("visibility"), categories = useJobCategories();
@@ -31,13 +32,13 @@ export default function JobDetailPage({jobId}: {jobId: string}) {
     <p className="mt-3 text-neutral-600">{t("unavailableHelp")}</p>
     <div className="mt-5 flex flex-wrap gap-3">
       <Link href="/v2/messages" className={jobSecondary}>{t("backToConversations")}</Link>
-      <Link href="/v2/jobs" className={jobSecondary}>{t("viewAll")}</Link>
+      <JobReturnBackLink jobId={jobId}/>
     </div>
   </section>;
   const content = job.content, theme = getOfferTheme("job"), location = jobLocation(content,language), salary = jobSalary(content,t);
   const category = categories.items.find(item => item.code === content.category), categoryName = category ? language === "et" ? category.labels.et : category.labels.en : null;
   return <div className="mx-auto min-w-0 max-w-5xl space-y-6">
-    <Link href="/v2/jobs" className="inline-flex min-h-11 items-center text-sm font-bold text-blue-800 underline">{t("viewAll")}</Link>
+    <JobReturnBackLink jobId={jobId}/>
     <header className={`${jobPanel} ${theme.border}`}>
       <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${theme.badge}`}>{t(content.employmentType === "task" ? "task" : "employmentOffer")}</span>
       <h1 className="mt-4 break-words text-3xl font-black leading-tight sm:text-4xl">{content.title}</h1>

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {fixture,parseNewsResponse,groups,group,collection,check,listing,service,serviceId,NewsError,deferred,P,S,OTHER,load}=require('./client-fixtures.cjs');
+const {fixture,parseNewsResponse,groups,group,collection,check,listing,service,serviceId,job,jobId,NewsError,deferred,P,S,OTHER,load}=require('./client-fixtures.cjs');
 const {newsResume}=load('src/features/news/model/newsState.ts');
 
 test('publisher expansion uses exact frozen snapshot, period and publisher; notices remain separate from four previews',async()=>{
@@ -27,6 +27,17 @@ test('service collection resume rereads exact metadata and rejects a response fo
   await f.session.start(saved);assert.deepEqual(newsResume(f.session.getSnapshot()),saved);assert.equal(f.calls[1].query.kind,'services');f.session.retire();
   const wrong=fixture();await wrong.session.start();await wrong.session.openCollection(P,'services');
   assert.equal(wrong.session.getSnapshot().collection,null);assert.equal(wrong.session.getSnapshot().error,true);wrong.session.retire();
+});
+test('job-only publisher pages use jobs cursor, preserve their period and restore without caching job content',async()=>{
+  const ownGroup=group({previews:[],hasMoreListings:false,announcement:null,jobs:[1,2,3,4].map(n=>job(n)),hasMoreJobs:true});
+  const f=fixture(query=>parseNewsResponse(query.mode==='publisher'?collection({kind:'jobs',items:Array.from({length:query.cursor?2:24},(_,n)=>job(n+(query.cursor?25:1))),nextCursor:query.cursor?null:'j24'}):groups({groups:[ownGroup]})));
+  await f.session.start();await f.session.openCollection(P,'jobs');
+  assert.deepEqual(f.calls[1].query,{mode:'publisher',snapshot:S,periodOffset:0,publisherIdentityId:P,kind:'jobs',cursor:null});
+  await f.session.loadMore();assert.equal(f.session.getSnapshot().collection.items[0].content_id,jobId(25));
+  const saved=newsResume(f.session.getSnapshot());assert.equal(saved.collection.kind,'jobs');assert.equal(saved.collection.cursor,'j24');
+  assert.doesNotMatch(JSON.stringify(saved),/description|employer|salary|accessToken/);
+  await f.session.previous();assert.equal(f.session.getSnapshot().collection.items[0].content_id,jobId(1));
+  await f.session.closeCollection();assert.equal(f.session.getSnapshot().page.groups[0].jobs.length,4);f.session.retire();
 });
 test('new-post check only shows explicit refresh signal and never inserts unseen content',async()=>{
   const f=fixture(query=>parseNewsResponse(query.mode==='refresh-check'?check({hasNew:true}):groups()));

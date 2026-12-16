@@ -6,6 +6,8 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {checkMobileLayout} from './mobile-browser-checks.mjs';
 import {checkNewsServices} from './service-browser-checks.mjs';
+import {checkNewsJobs} from './job-browser-checks.mjs';
+import {checkNewsAvatars} from './avatar-browser-checks.mjs';
 const require=createRequire(import.meta.url),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const out=path.resolve(process.env.SELQIRO_NEWS_BROWSER_OUTPUT||path.join(root,'../checks/news-browser'));
 await mkdir(out,{recursive:true});
@@ -32,7 +34,7 @@ const compiler=webpack({mode:'development',devtool:false,target:'web',context:ro
   module:{rules:[{test:/\.(?:tsx?|jsx)$/,exclude:/node_modules/,use:[{loader}]},
     {test:/\.module\.css$/,use:[{loader:cssInjector},
       {loader:require.resolve('next/dist/build/webpack/loaders/css-loader/src/index'),options:{esModule:false,postcss:async()=>({postcss:require('postcss')}),modules:{mode:'pure',getLocalIdent:require('next/dist/build/webpack/config/blocks/css/loaders/getCssModuleLocalIdent').getCssModuleLocalIdent}}}]}]},
-  plugins:[{apply(compiler){compiler.hooks.compilation.tap('FixtureNextTrace',compilation=>{
+  plugins:[new webpack.DefinePlugin({'process.env.NEXT_PUBLIC_SUPABASE_URL':JSON.stringify('https://profile-media.example.invalid')}),{apply(compiler){compiler.hooks.compilation.tap('FixtureNextTrace',compilation=>{
     webpack.NormalModule.getCompilationHooks(compilation).loader.tap('FixtureNextTrace',context=>{
       context.currentTraceSpan=require('next/dist/trace').trace('browser-fixture-loader');
     });
@@ -53,10 +55,16 @@ const server=createServer((request,response)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
 const {chromium}=require('playwright');let browser;
-const proof={format:'selqiro-news-browser-v2',boundary:'Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, shared photo gallery/text, listing and service return controls; synthetic auth, identity, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.',cases:[],errors:[],blockedRequests:[]};
+const proof={format:'selqiro-news-browser-v3',boundary:'Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, current publisher avatar rendering, shared photo gallery/text, listing/service/job return controls; synthetic auth, identity, profile-image responses, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.',cases:[],errors:[],blockedRequests:[]};
 try{
   browser=await chromium.launch({headless:true,...(process.env.SELQIRO_NEWS_CHROMIUM?{executablePath:process.env.SELQIRO_NEWS_CHROMIUM}:{}),args:['--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1280,height:1000}});page.setDefaultTimeout(15000);
-  page.on('pageerror',error=>proof.errors.push(error.message));await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():(proof.blockedRequests.push(route.request().url()),route.abort()));
+  page.on('pageerror',error=>proof.errors.push(error.message));await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin===origin)return route.continue();
+    if(url.origin==='https://profile-media.example.invalid'&&url.pathname.startsWith('/storage/v1/object/public/profile-media/'))
+      return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="29" fill="'+(url.pathname.endsWith('managed-b.webp')?'#c40016':'#285c80')+'"/></svg>'});
+    proof.blockedRequests.push(route.request().url());return route.abort();
+  });
   await page.goto(origin+'/v2/news');await page.getByText('Own profile',{exact:true}).first().waitFor();
   assert.equal(await page.locator('section[data-news-anchor^="publisher:"]').count(),10);
   const first=page.locator('section[data-news-anchor^="publisher:"]').first();assert.equal(await first.locator('[data-news-anchor^="listing:"]').count(),4);
@@ -93,7 +101,7 @@ try{
   await page.waitForFunction(()=>{const row=document.querySelector('[data-news-offer-strip]'),card=document.activeElement.getBoundingClientRect(),bounds=row.getBoundingClientRect();return card.left>=bounds.left-1&&card.right<=bounds.right+1;});
   proof.cases.push('390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.');
   await page.keyboard.press('Enter');await page.getByRole('button',{name:'Tagasi uudistesse'}).waitFor();
-  const mobileReturn=await page.evaluate(()=>({anchorTop:history.state.__selqiroNewsReturnV2.context.anchorTop,snapshot:history.state.__selqiroNewsReturnV2.context.resume.snapshot}));
+  const mobileReturn=await page.evaluate(()=>({anchorTop:history.state.__selqiroNewsReturnV3.context.anchorTop,snapshot:history.state.__selqiroNewsReturnV3.context.resume.snapshot}));
   await page.getByRole('button',{name:'Tagasi uudistesse'}).click();await page.getByText('News listing 4',{exact:true}).waitFor();
   await page.waitForFunction(expectedTop=>{const card=document.querySelector('[data-news-anchor="listing:4"]'),row=card?.closest('[data-news-offer-strip]');if(!row)return false;const bounds=row.getBoundingClientRect(),offer=card.getBoundingClientRect();return offer.left>=bounds.left-1&&offer.right<=bounds.right+1&&Math.abs(offer.top-expectedTop)<2;},mobileReturn.anchorTop);
   assert.equal(await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='groups').at(-1).snapshot),mobileReturn.snapshot);
@@ -103,6 +111,8 @@ try{
   assert.equal(await offers.evaluateAll(nodes=>new Set(nodes.map(n=>Math.round(n.getBoundingClientRect().top))).size),1);
   await page.screenshot({path:path.join(out,'news-desktop.png'),fullPage:false});
   await checkNewsServices(page,origin,out,proof);
+  await checkNewsJobs(page,origin,out,proof);
+  await checkNewsAvatars(page,origin,out,proof);
   await page.evaluate(()=>{window.__news.pending=true;});await first.getByRole('button',{name:'Vaata kõiki selle perioodi kuulutusi'}).click();
   await page.waitForFunction(()=>!!window.__news.release);await page.evaluate(()=>window.__news.changeIdentity());await page.getByText('Switched profile',{exact:true}).first().waitFor();
   await page.evaluate(()=>window.__news.release());assert.equal(await page.getByText('Own profile',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Tagasi profiilide juurde'}).count(),0);proof.cases.push('Identity switching aborts an in-flight collection and rejects its late response.');

@@ -8,7 +8,7 @@ const id=n=>`77777777-7777-4777-8777-${String(n).padStart(12,'0')}`;
 
 test('published products and services coexist in one publisher group without suppressing either',()=>{
  const parsed=parseNewsResponse(page({groups:[f.serviceGroup({previews:[listing('42')]})]}));
- assert.equal(parsed.contract,'profile-news-v2');
+ assert.equal(parsed.contract,'profile-news-v3');
  assert.equal(parsed.groups[0].previews[0].contentType,'listing');
  assert.equal(parsed.groups[0].previews[0].id,'42');
  assert.equal(parsed.groups[0].services[0].id,f.service().content_id);
@@ -66,13 +66,13 @@ test('service collection permits at most 24 unique services owned by its publish
 });
 test('collection kinds cannot substitute product cards for service cards or the reverse',()=>{
  for(const value of [f.collection({kind:'services',items:[listing('1')]}),f.collection({kind:'listings',items:[f.service()]}),
-  f.collection({kind:'announcements',items:[f.service()]}),f.collection({kind:'jobs',items:[]})])
+  f.collection({kind:'announcements',items:[f.service()]}),f.collection({kind:'unknown',items:[]})])
   assert.throws(()=>parseNewsResponse(value));
 });
 test('only publisher requests may select the services collection and all authority stays captured',()=>{
  const valid={...f.actor,mode:'publisher',snapshot:f.V,publisherIdentityId:f.A,kind:'services'};
  assert.equal(parseNewsRequest(valid).kind,'services');
- for(const value of [{...valid,kind:'jobs'},{...valid,limit:999},{...valid,following:[f.A]},
+ for(const value of [{...valid,kind:'unknown'},{...valid,limit:999},{...valid,following:[f.A]},
   {...f.command(),kind:'services'},{...valid,expectedIdentityId:'invalid'}])assert.throws(()=>parseNewsRequest(value));
 });
 test('old response contract is not silently interpreted as the service-enabled contract',()=>{

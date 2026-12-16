@@ -1,0 +1,149 @@
+{
+  "format": "selqiro-news-job-accepted-dependency-basis-v1",
+  "functions": [
+    {
+      "source": "supabase/releases/account-job-read-fence-v1/expected-contract.json",
+      "function": {
+        "body": "05ab495ee689757b17eaf995f30b615efa201c3f0a40e78d6be279b7fa79a2de",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC"
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": false,
+        "defaults": null,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": [
+          "j"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.content(public.jobs)",
+        "volatility": "i"
+      }
+    },
+    {
+      "source": "supabase/releases/account-job-read-fence-v1/expected-contract.json",
+      "function": {
+        "body": "6b53b819b6a822df916d8fd0f00abde773a66e63d3d71020a37991efcb70f109",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC"
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": false,
+        "defaults": null,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": [
+          "j",
+          "p_user"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.owner_fields(public.jobs,uuid)",
+        "volatility": "i"
+      }
+    },
+    {
+      "source": "supabase/releases/account-job-read-fence-v1/expected-contract.json",
+      "function": {
+        "body": "78295a2c9e4ffc9c5b837b17c4ad5d577a5e2564285342b8242df175e286a3c1",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC"
+        ],
+        "result": "boolean",
+        "strict": false,
+        "definer": true,
+        "defaults": null,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": [
+          "j"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.is_public(public.jobs)",
+        "volatility": "s"
+      }
+    },
+    {
+      "source": "supabase/repairs/20261121_job_image_read/catalog-pins.json",
+      "function": {
+        "body": "5ad00d7c27ae5499447c0a94087ddd719e2b1c4a3e3f2b91dbac04adfba8b377",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC"
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "defaults": null,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": [
+          "j"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.public_fields(public.jobs)",
+        "volatility": "s"
+      }
+    },
+    {
+      "source": "supabase/releases/account-job-read-fence-v1/expected-contract.json",
+      "function": {
+        "body": "a4835de45c9ded23d2714f62641f04e3acb1b572346732c26ad00be5c97b4e5c",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC"
+        ],
+        "result": "boolean",
+        "strict": false,
+        "definer": true,
+        "defaults": null,
+        "language": "sql",
+        "parallel": "u",
+        "arguments": [
+          "p_identity"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.visible_to_viewer(uuid)",
+        "volatility": "s"
+      }
+    },
+    {
+      "source": "supabase/releases/account-job-write-fence-v1/expected-contract.json",
+      "function": {
+        "body": "326ee6f4270f0032ccc4e80a7e4e2a528b19262b5f04c25bbc8ec801bbb0f678",
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, pg_temp",
+          "TimeZone=UTC",
+          "lock_timeout=2s"
+        ],
+        "result": "jsonb",
+        "strict": false,
+        "definer": true,
+        "defaults": null,
+        "language": "plpgsql",
+        "parallel": "u",
+        "arguments": [
+          "p_user",
+          "p_identity",
+          "p_key",
+          "p_operation",
+          "p_request"
+        ],
+        "leakproof": false,
+        "signature": "jobs_private.mutate(uuid,uuid,uuid,text,jsonb)",
+        "volatility": "v"
+      }
+    }
+  ]
+}

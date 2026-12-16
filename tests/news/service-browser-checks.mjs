@@ -44,7 +44,7 @@ export async function checkNewsServices(page,origin,out,proof){
   await page.waitForFunction(()=>{const row=document.querySelector('[data-news-content="services"] [data-news-offer-strip]'),card=row.querySelector('li:last-child article').getBoundingClientRect(),bounds=row.getBoundingClientRect();return card.left>=bounds.left-1&&card.right<=bounds.right+1;});
   assert.equal(await page.evaluate(()=>window.scrollY),scrollY);
   await cards.last().getByRole('link').click();await page.getByRole('link',{name:'Tagasi uudistesse',exact:true}).waitFor();
-  const saved=await page.evaluate(()=>history.state.__selqiroNewsReturnV2.context);
+  const saved=await page.evaluate(()=>history.state.__selqiroNewsReturnV3.context);
   await page.getByRole('link',{name:'Tagasi uudistesse',exact:true}).click();await cards.last().waitFor();
   await page.waitForFunction(context=>{const card=document.querySelector(`[data-news-anchor="${context.anchor}"]`),row=card?.closest('[data-news-offer-strip]');if(!row)return false;const bounds=row.getBoundingClientRect(),rect=card.getBoundingClientRect();return rect.left>=bounds.left-1&&rect.right<=bounds.right+1&&Math.abs(rect.top-context.anchorTop)<2;},saved);
   assert.equal(await page.evaluate(()=>window.__news.requests.filter(q=>q.mode==='groups').at(-1).snapshot),saved.resume.snapshot);

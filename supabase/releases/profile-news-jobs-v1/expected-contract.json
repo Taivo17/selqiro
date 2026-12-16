@@ -1,0 +1,41 @@
+{
+  "format": "selqiro-profile-news-release-contract-v1",
+  "baseline_sha256": "41b0e8c52264309d12f6bd71ecdd82f283fab8114ee351b336d9ff5975ad975e",
+  "installed_sha256": "2586765eed875e9b332ce539620abe3aa071f44a776176d7bb1275483174fb2b",
+  "source_base_commit": "6fa50f80dd0f6ecb6221c08d3cc081eca3c189fc",
+  "sql_sha256": {
+    "preflight.sql": "8ca25839fcda2370c132817999971d0078168491704e3b0b5d194959038ee89d",
+    "apply.sql": "65cdcc07de559e975380f9c226d32316a1971ef9d39a428053a8dc8b90aefd05",
+    "verify.sql": "3463acc5f092278058e89b597e9a421d648f31fb5c0c25ddfc6550bcc2377e22"
+  },
+  "source_sha256": {
+    "01-state.sql": "b687216d5d7eeb405f1a1588940d5727211d38dcd7ce9e098b05feaef90cc09f",
+    "02-visibility.sql": "0da6a82346b0340eedd38bcbb41b8b6637e2a51f90b8e48c672197308cc3d3c5",
+    "03-readers.sql": "2c87aa9c0d15209d6ee99e9646a7a681ca0051e3d1d5d9eb5b060b0dc9f7acc0",
+    "04-backfill.sql": "861cd71dbee125c78d0ced8e69e7d9d9c4633ece8270683bc19e223de5aad6ec",
+    "05-publisher.sql": "4469465baa673cf1208d97b11c9b745bb03df0fb2db16e5f2859d0b350041644",
+    "dependency-contract.json": "ca71284faed7f99e52e81097a2ae4d274f309d687b32b5dc7bbab7730e268512",
+    "job-dependency-basis.json": "c424d1abb762a144617a386ab3928d64838003fca69ee14f21435bf8e6061914",
+    "dependency-query.sql": "0e0c57fa68b9195f786541df979a105211e2f0adfcef352d5dec1867b09752cb",
+    "new-catalog-query.sql": "ea9739c28365705ede473d65afa8b049653a14d182193fc81b44d7dd7d948a98",
+    "catalog-query.sql": "1e98f3c637c14208d072aa8d1e07c566e1374bedde881085b702c5cf5e40af45",
+    "execution-prerequisite.sql": "c702510b823a3b8a79c1eb42db50bbf25f68da388db202b988b424e9743d84da",
+    "changes.sql": "6b590cf577613e89188e208aefa3b40a3bde848a18ccd0b1bff959e9b05455c8"
+  },
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "news_verified",
+    "authority_verified",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ],
+  "new_provider_resources": false,
+  "installer_deletes_user_content": false,
+  "catalog_source": "Retained accepted dependency catalogs, accepted job function bodies/callable metadata and declared source column requirements, independently matched in isolated PostgreSQL 17.6; accepted v1/v2 readers preserved with one intentional publisher helper correction; additive job News metadata captured natively. Hosted metadata is checked before any write.",
+  "application_reads_use": "captured viewer JWT and public API key; no service-role News path"
+}

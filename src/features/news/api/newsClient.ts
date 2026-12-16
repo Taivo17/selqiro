@@ -17,7 +17,7 @@ function queryCopy(value: NewsQuery): NewsQuery {
     || value.periodOffset !== undefined && (!Number.isInteger(value.periodOffset) || value.periodOffset < 0 || value.periodOffset > 5200)
     || value.cursor !== undefined && value.cursor !== null && (typeof value.cursor !== "string" || !value.cursor.length || value.cursor.length > 2048)
     || value.mode !== "groups" && !value.snapshot
-    || value.mode === "publisher" && (!newsUuid(value.publisherIdentityId) || !["listings", "services", "announcements"].includes(value.kind ?? "")))
+    || value.mode === "publisher" && (!newsUuid(value.publisherIdentityId) || !["listings", "services", "jobs", "announcements"].includes(value.kind ?? "")))
     throw new NewsError("input");
   return Object.freeze({...value});
 }

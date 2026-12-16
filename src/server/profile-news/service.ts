@@ -6,12 +6,12 @@ import type {NewsTransport} from "./transport";
 function rpcFor(c: NewsRequest): [string, object] {
   const actor = {p_expected_user_id: c.expectedUserId, p_expected_identity_id: c.expectedIdentityId};
   if (c.mode === "groups" && !c.snapshot)
-    return ["start_my_profile_news_v2", {...actor, p_period_offset: c.periodOffset ?? 0,
+    return ["start_my_profile_news_v3", {...actor, p_period_offset: c.periodOffset ?? 0,
       p_anchor_view_id: c.anchorSnapshot ?? null}];
   const view = {...actor, p_view_id: c.snapshot};
-  if (c.mode === "groups") return ["get_my_profile_news_v2", {...view, p_cursor: c.cursor ?? null}];
-  if (c.mode === "refresh-check") return ["check_my_profile_news_v2", view];
-  return ["get_my_profile_news_author_v2", {...view, p_author_id: c.publisherIdentityId,
+  if (c.mode === "groups") return ["get_my_profile_news_v3", {...view, p_cursor: c.cursor ?? null}];
+  if (c.mode === "refresh-check") return ["check_my_profile_news_v3", view];
+  return ["get_my_profile_news_author_v3", {...view, p_author_id: c.publisherIdentityId,
     p_content_group: c.kind, p_cursor: c.cursor ?? null}];
 }
 

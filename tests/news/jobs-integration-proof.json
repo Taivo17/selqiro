@@ -1,0 +1,174 @@
+{
+  "format": "selqiro-news-jobs-integration-proof-v1",
+  "date": "2026-12-16",
+  "passed": true,
+  "base_commit": "6fa50f80dd0f6ecb6221c08d3cc081eca3c189fc",
+  "branch": "work/uudiste-logod-too-20261216",
+  "boundary": "Local synthetic-data checks. No hosted database, storage or account operations. Production acceptance requires the guarded Mac installer report and same-commit deployment.",
+  "application_tests": {
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Fixed 11-file package scope in scripts/releases/news_jobs/settings.py",
+    "log_sha256": "88acd6275c1da0036e7a01a934a802556e3cfc1270d70c1899544e0ded475a75"
+  },
+  "browser": {
+    "passed": 23,
+    "errors": 0,
+    "blocked_requests": 0,
+    "browser": "Chromium 131.0.6778.0",
+    "boundary": "Actual React StrictMode V2 shell/header/account/identity/language UI, News hook/session/transport/parser/components, current publisher avatar rendering, shared photo gallery/text, listing/service/job return controls; synthetic auth, identity, profile-image responses, language persistence and bounded HTTP responses, navigation adapter, no hosted DB/storage/account operations.",
+    "cases": [
+      "Desktop shows ten author groups with four offer previews and a separately reserved announcement.",
+      "The existing public notice text expansion and thumbnail gallery work inside News.",
+      "Publisher collection uses exact snapshot and ordinary 24-item pages.",
+      "Listing detail return rereads the same author page and snapshot without storing content.",
+      "New content produces an explicit refresh action while the current collection remains stable.",
+      "390px mobile previews use one contained horizontal row with a next-card hint; horizontal input and keyboard focus reach the last offer without moving the page sideways.",
+      "Returning from a mobile offer reveals its card in the horizontal row, keeps the saved vertical anchor and rereads the same News snapshot without storing content.",
+      "Services render beside listings in their teal section with managed images and fixed, from, hourly and contact prices; publishers with only one or two services remain visible.",
+      "The service collection paginates 24 then six cards; service detail back restores the exact service collection, cursor and frozen News snapshot.",
+      "At 390px, service cards keep the same non-shrinking width for one, two and four previews, scroll horizontally without moving the page and restore their horizontal/vertical position after detail return.",
+      "Direct service entry keeps the existing services return destination and does not invent a News return context.",
+      "Desktop News renders jobs in a blue section beside listings, services and announcements; job-only publishers remain visible and exact salary ranges, task pay and remote/on-site labels are preserved.",
+      "The jobs collection paginates 24 then six cards; the actual job detail back link restores the exact jobs collection, author, cursor, viewer identity and frozen News snapshot.",
+      "At 390px, one, two and four job previews keep a stable width in one horizontal row; horizontal input leaves the page position unchanged and job detail return restores both the visible card and vertical anchor.",
+      "Direct job detail entry returns to the existing jobs page and does not invent a News return context.",
+      "The current publisher logo appears in both group and announcement headers; replacing the canonical URL updates both on identity refresh while an unchanged legacy logo remains visible and the feed order stays stable.",
+      "Authoritative avatar removal returns both News headers to initials without reviving an old URL; a subsequent new URL renders again through the shared ProfileAvatar.",
+      "Identity switching aborts an in-flight collection and rejects its late response.",
+      "The 390px shared header is one compact row, hides down and returns up without changing document height; options/focus pin it visible, language changes and Escape work.",
+      "320px width keeps the active identity and both options/identity menus inside the viewport without horizontal page overflow.",
+      "Rendered announcement previews clamp to four lines, preserve full saved text, expand/collapse from the keyboard, omit short/four-line toggles and remeasure on resize, including hard breaks and long words.",
+      "The actual conversation viewport hook follows nested history scrolling and the released header space; its composer remains visible and textarea scrolling does not hide the header. Native phone keyboards require user verification.",
+      "Reduced-motion preference disables the mobile header animation; desktop retains the visible shared navigation after scrolling."
+    ],
+    "proof_sha256": "edea1384acbbd51ccc411cb001e1f17deb4f2f80d6fe2bc8ae5c1e3e2d316bf6"
+  },
+  "production_css": {
+    "passed": true,
+    "script": "tests/news/production-css.mjs",
+    "script_sha256": "30f7fc6024d883f1005ca50cab117a1950ca90ff52ce4a23ac5069cfd08e868a",
+    "build_id": "Ql26oRtKZtTLWldGs1sM-",
+    "css_sha256": {
+      ".next/static/chunks/27z0onabpmn-b.css": "bc5c51e15ae07ec526b8c9c4cbd235529c288c3db4babe47493d93c875eee6e0",
+      ".next/static/chunks/0sq8_cy59bcmx.css": "d91b4633ca783c33f4d83c47514c778f41d9121b53fba49cc0378099bbf42af9",
+      ".next/static/chunks/1jpt9vivit0_r.css": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+    },
+    "css_module_names": {
+      "offerStrip": "YK6hrq_offerStrip",
+      "offerItem": "YK6hrq_offerItem"
+    },
+    "rendered_component_sha256": {
+      "components/v2/layout/V2Shell.tsx": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c",
+      "src/features/news/components/NewsPage.tsx": "179498bdaa8a1b5e27f8b6055f18899be95f09f46bc86e760f73664763ba3ca9",
+      "src/features/news/components/NewsPublisherGroup.tsx": "814db7ff594839be6690419b563530bcb071d5e1045bc710f4794dc0899ea6c5",
+      "src/features/news/components/NewsOfferSection.tsx": "57d7582fb2fde4dfcde0a349aec6d29742e30f30268a6535badb867985bcc5ea",
+      "src/features/news/components/NewsJobPreview.tsx": "7ade55e981855487ff2615df7b9a6869c9ddd332c826bd31c29aa60168f42de9",
+      "src/features/news/components/NewsServicePreview.tsx": "cbea2d6805bbb7adaa8b5dfbd94daeeb8e115ffacf94936444525a4af65d700d",
+      "src/features/news/components/NewsListingPreview.tsx": "cc439cf0228052da4e2cb372437be6dc3181a0bae7a6536735117bd05b3e47b8",
+      "src/features/profile-announcements/components/PublicAnnouncementCard.tsx": "e3b191a476de668c636bb93af27e8581194d3524b91f857cd0896cc0b9089058"
+    },
+    "mobile": {
+      "viewport_px": 390,
+      "card_counts": [
+        1,
+        2,
+        4
+      ],
+      "card_width_px": 237.796875,
+      "row_width_px": 298,
+      "scroll_widths_px": [
+        298,
+        496,
+        995
+      ],
+      "flex_shrink": 0,
+      "native_horizontal_input_advanced_row": true,
+      "horizontal_input_preserved_vertical_position": true,
+      "document_horizontal_overflow": false
+    },
+    "desktop": {
+      "viewport_px": 1280,
+      "columns": 4,
+      "card_width_px": 248,
+      "document_horizontal_overflow": false
+    },
+    "job_theme": {
+      "surface": "#eff6ff",
+      "accent": "#2b7fff",
+      "accent_height_px": 6
+    },
+    "boundary": "Actual current NewsPage, publisher/job/service/listing/announcement components and V2Shell container rendered by the accepted client SSR loader; real emitted CSS modules mapped from the completed Next production build and all route stylesheets in emitted order. Synthetic public records and ready-state/translation only; header/mobile-navigation perimeter omitted. Native local Chromium geometry, colors and horizontal wheel; no hydration or hosted requests.",
+    "proof_sha256": "fd6fee991faa931443f3dedb0621db496995cdb4d26ae142e4303c28bb7826b9"
+  },
+  "build": {
+    "passed": true,
+    "typescript": true,
+    "routes": [
+      "/api/v2/news",
+      "/v2/news",
+      "/v2/job/[id]"
+    ],
+    "supabase_environment": "synthetic, non-routable",
+    "log_sha256": "9fef106bfda2fb05486a2f084e30c8ca49c2274b0e2fb139bdee4bb9a3480ec5"
+  },
+  "lint": {
+    "new_scope_passed": true,
+    "scope": [
+      "src/entities/news/model/protocol.ts",
+      "src/server/profile-news",
+      "src/features/news",
+      "src/features/jobs/components/JobReturnBackLink.tsx"
+    ],
+    "baseline_diagnostic": {
+      "file": "src/features/jobs/components/JobDetailPage.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "line": 21,
+      "present_on_base_commit": true,
+      "existing_fetch_effect_unchanged": true
+    }
+  },
+  "continuity_check": "PASS",
+  "native_sql": {
+    "proof": "tests/profile-news-jobs-v1/native-proof.json",
+    "passed_checks": 16,
+    "postgres": "17.6",
+    "hosted_requests": 0
+  },
+  "native_release": {
+    "proof": "tests/profile-news-jobs-v1/release-proof.json",
+    "passed_checks": 7,
+    "baseline_catalog_sha256": "41b0e8c52264309d12f6bd71ecdd82f283fab8114ee351b336d9ff5975ad975e",
+    "installed_catalog_sha256": "2586765eed875e9b332ce539620abe3aa071f44a776176d7bb1275483174fb2b"
+  },
+  "installer_adapter": {
+    "passed_tests": 10,
+    "scope": "tests/news-jobs-release/package.test.py",
+    "accepted_runtime_files_unchanged": 18,
+    "python_syntax": "3.9",
+    "sealed_candidate_audit": "Performed after exact GitHub candidate creation, outside this immutable source proof."
+  },
+  "transport_bound": {
+    "limit_bytes": 1048576,
+    "valid_mixed_fixture_bytes": 847958,
+    "groups": 10,
+    "jobs": 40,
+    "boundary": "Accepted by actual strict parser with configured synthetic profile-media origin; larger bodies remain refused."
+  },
+  "review": {
+    "unresolved_findings": 0,
+    "resolved": [
+      "Canonical managed avatar helper covers replacement and authoritative removal while preserving supported legacy fallback.",
+      "Job publication actor is distinct from canonical business owner; first publication ordering and current visibility remain bound.",
+      "SQL preview trim matches JavaScript trim including newline, tab, NBSP and BOM after Unicode truncation.",
+      "Invalid datetime syntax in a malformed completed receipt is refused instead of aborting backfill."
+    ]
+  },
+  "visual_evidence_sha256": {
+    "news-jobs-mobile.png": "fa719fe8a1388d8b79f58f0bf9c7950e6d43726f1eec98e1789f24b53e5543ae",
+    "news-jobs-desktop.png": "4f43ba3d24c96af8471155a4801effee4ebe873e423be355438255e2dfd9930f",
+    "news-jobs-production-mobile.png": "70d6a2a34db182e2f6695c09f31601d94ba253c1d3d73b3af64c72efc24f02e4",
+    "news-jobs-production-desktop.png": "7075886a98767b5c73bd8de23dec63e2c6ea63d08678078622bce2890c77a58c"
+  }
+}

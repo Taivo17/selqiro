@@ -1,0 +1,4008 @@
+{
+  "news": {
+    "schema": {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "CREATE"
+        },
+        {
+          "grantee": "postgres",
+          "grantable": false,
+          "privilege": "USAGE"
+        }
+      ],
+      "owner": "postgres"
+    },
+    "functions": [
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.authors(uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "eebb250a3a5f0e47c3475fa99dd7cb7ad9791a687bc368b9ddf669faada9aa96"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.canonical_owner(uuid)",
+        "volatility": "s",
+        "definition_sha256": "3f961fb18d98d5cd199db2a2803f4dff6869ea9d7ca72c8ee1316b5aa8e8ce28"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.capture_event()",
+        "volatility": "v",
+        "definition_sha256": "0ae4a607e4ddb34cb86b0e9be69221e65d844c913805d5c296b6498ccf75bd66"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.capture_job_event()",
+        "volatility": "v",
+        "definition_sha256": "eefc3db0c52ab8a710794729e2dd16851246492b5d5133ee352dd61df660cab5"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.capture_service_event()",
+        "volatility": "v",
+        "definition_sha256": "3ff8ff76c4683d8c075149b20628b01c32a0c1a539cb56e2b43eea1702759e03"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.card(profile_news_private.events)",
+        "volatility": "s",
+        "definition_sha256": "37db24b130cb44e39f383bc69e2409e0d64c8aa30c43a18aa70b585d820799d2"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.card_v2(profile_news_private.events_v2)",
+        "volatility": "s",
+        "definition_sha256": "72df188257152963713a125dca205fd911d0eafbc18cb3aa7bdc270d8c8d86f9"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.card_v3(profile_news_private.events_v3)",
+        "volatility": "s",
+        "definition_sha256": "66c723fcde33dc673b2645e4a4a7557fc99fefb2d55fa6e061ee0a4886f6254b"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.cursor(uuid,text,uuid,text,timestamp with time zone,text,text)",
+        "volatility": "i",
+        "definition_sha256": "7747ae8e25e0b54279012f8b4679bae9385078a638308545bcc5176199108ce9"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.cursor_v2(uuid,text,uuid,text,timestamp with time zone,text,text)",
+        "volatility": "i",
+        "definition_sha256": "85f5e96843bbc9ca03aff8f0b2faaa528b675079efdc8e6fbee608e124f269df"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.cursor_v3(uuid,text,uuid,text,timestamp with time zone,text,text)",
+        "volatility": "i",
+        "definition_sha256": "ca29f4d42c0f7b3a55f154deb2604cb5a84c6b82e78c49f141da41cdd30afe9e"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.eligible(profile_news_private.events,uuid)",
+        "volatility": "s",
+        "definition_sha256": "c27cf6583993f0c345def63ec9d78946d54c3234945ea16deaf9361c5e7797e5"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.eligible_v2(profile_news_private.events_v2,uuid)",
+        "volatility": "s",
+        "definition_sha256": "0c06ca6bedec0bbff9f96cfccc19ef2a579d54a3e88958758fb53b2d2a149d2c"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.eligible_v3(profile_news_private.events_v3,uuid)",
+        "volatility": "s",
+        "definition_sha256": "258718c4d0c47df29269783c9ee702cd2515fd59e5ec1668ba8b39ffe73031b6"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.envelope(profile_news_private.views,text)",
+        "volatility": "i",
+        "definition_sha256": "bbd0bc96987cc6a8bdb27f326e0ffbc4003dcb6af557e95e5110dc60285724b0"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.envelope_v2(profile_news_private.views_v2,text)",
+        "volatility": "i",
+        "definition_sha256": "459672bc5fafb9b8a9b4de2e843e5c704bbdcf2917c1061e51266c427cfdca91"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.envelope_v3(profile_news_private.views_v3,text)",
+        "volatility": "i",
+        "definition_sha256": "bc7cccb3437fd7530674c0a4a5a6ec574258ce209164dda0afb5ec9812f9f677"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.group_card(profile_news_private.views,uuid,uuid,timestamp with time zone)",
+        "volatility": "s",
+        "definition_sha256": "2cc5d140e0c22325e6216e3fc316e057798a680fcb0605a6446bdeef1d6a01f8"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.group_card_v2(profile_news_private.views_v2,uuid,uuid,timestamp with time zone)",
+        "volatility": "s",
+        "definition_sha256": "d772f5acbef66d5133ce75865ae866be3a2f217ab077f68cc5d9e67502d40c31"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.group_card_v3(profile_news_private.views_v3,uuid,uuid,timestamp with time zone)",
+        "volatility": "s",
+        "definition_sha256": "67083e73a3a67adeb6c4dc466d69f56fd6fc538f965fa118b628b03cffcd5dcc"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.invalidate_follow_scope()",
+        "volatility": "v",
+        "definition_sha256": "b8ba874d805e12cebb7ec92ad68dc361eada3a57edd0abd0195b1313e5c23a5f"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.job_publication_matches(public.jobs,jobs_private.requests)",
+        "volatility": "s",
+        "definition_sha256": "c48cf7aa338bfd017f766ddd061a824914f2cc60e1fe1c63b681a88ec114413a"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.parse_cursor(text,uuid,text,uuid,text)",
+        "volatility": "i",
+        "definition_sha256": "70bafdc674fe34ae53db4265e0382602d3a1e0ed2292de2c76361f9d62281661"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.parse_cursor_v2(text,uuid,text,uuid,text)",
+        "volatility": "i",
+        "definition_sha256": "1641b9929f73009e04d6fec8e5fe92c338d312597613381ee60153d8b5255ea2"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.parse_cursor_v3(text,uuid,text,uuid,text)",
+        "volatility": "i",
+        "definition_sha256": "730b168432b6faf7babd9731fc12c538746c67891d572aee9bf05b7fcec1e441"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": false,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.preserve_event()",
+        "volatility": "v",
+        "definition_sha256": "cd392f70e423acde25d200891e72ff49b802017a667e67cbd8e070c19c435a62"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "sql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.publisher(uuid)",
+        "volatility": "s",
+        "definition_sha256": "0717ac13ff5433cf511ea4ee79a2b6fb1b0b4b4c09dca9ac6f87e2aef5622f0f"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.read_view(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "14ab13a2658810c26a7741a1454891a7f39a47a0d9554581ca5bdfb4ffe99d3a"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.read_view_v2(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "b694974ce32193d0c9b39fc56b222503a8a07ba05f5fa9db68b34810b79a9ee5"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.read_view_v3(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "f9541966e879c992ef1367e2e626b8a655471058d0c0adb161a27069cd8be114"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "profile_news_private.require_actor(uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "64c5d3892875a25fc74ca4f93bca80eaae1c752ada8d801e0c2ea03957b3cdea"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.check_my_profile_news_v1(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "021842e56432eb1da996bc52a32d8570967153ce02b0f03924d6ae508e00a16b"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.check_my_profile_news_v2(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "deedb438d274700d6e0dcf0f874bc362163582be10c3fdf2dcbaee8d3fa74e87"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.check_my_profile_news_v3(uuid,uuid,uuid)",
+        "volatility": "s",
+        "definition_sha256": "ed1e2f511dc4882f52fd8079ce4fa09953e7739670d50094aea4ab5b03b42ece"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_author_v1(uuid,uuid,uuid,uuid,text,text)",
+        "volatility": "s",
+        "definition_sha256": "0febe0cb8ba15d60c46e39cd50663850da586903964c5a01a6ec04b3c3a9abce"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_author_v2(uuid,uuid,uuid,uuid,text,text)",
+        "volatility": "s",
+        "definition_sha256": "5fc1fa584b966abfc7ca4ef67f25905e5eccac7438ac4d774670850ee709c7b8"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_author_v3(uuid,uuid,uuid,uuid,text,text)",
+        "volatility": "s",
+        "definition_sha256": "ed57a797dd7835e69128b63b53ee6333eb3faa71489861adc5931a53dca564e9"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_v1(uuid,uuid,uuid,text)",
+        "volatility": "s",
+        "definition_sha256": "16a79fc16fd5b61e1f7b767fdd071df7d82c91c5c826207e95043d4f4481256a"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_v2(uuid,uuid,uuid,text)",
+        "volatility": "s",
+        "definition_sha256": "6f06769df82a68839f4966389744fced2b62958d00c102d61776e6b46e5e7f9b"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.get_my_profile_news_v3(uuid,uuid,uuid,text)",
+        "volatility": "s",
+        "definition_sha256": "8383439a73bf2ab65543b9b2f582a7bad063dc3ad909b573bead840b15fe6384"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.start_my_profile_news_v1(uuid,uuid,integer,uuid)",
+        "volatility": "v",
+        "definition_sha256": "588cc24ea4aa29601abfb0444fad1744dad5b036a36b9ff4203ac475a23c7673"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.start_my_profile_news_v2(uuid,uuid,integer,uuid)",
+        "volatility": "v",
+        "definition_sha256": "4eb2ad7aa60e47e1ebbed5a543316e8ebc5baa329856acd2c8d01a45018f3933"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "kind": "f",
+        "owner": "postgres",
+        "strict": false,
+        "definer": true,
+        "language": "plpgsql",
+        "parallel": "u",
+        "leakproof": false,
+        "signature": "public.start_my_profile_news_v3(uuid,uuid,integer,uuid)",
+        "volatility": "v",
+        "definition_sha256": "7b6b0fbcbf9ef2f7def84d5383022d4dd6d97fb0d0773d123b619067576254b0"
+      }
+    ],
+    "relations": [
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "events",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "kind",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "content_id",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "owner_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "first_published_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_xid",
+            "type": "xid8",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX events_pkey ON profile_news_private.events USING btree (kind, content_id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_author_events ON profile_news_private.events USING btree (identity_id, owner_user_id, first_published_at DESC, kind, content_id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [
+          {
+            "name": "profile_news_event_immutable",
+            "enabled": "O",
+            "definition_sha256": "19188a935ae5e34dff2beedcc6b2dd5e555c0adf9ed2be44e5836dda3f0bd50c"
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "events_content_id_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((length(content_id) >= 1) AND (length(content_id) <= 64)))"
+          },
+          {
+            "name": "events_first_published_at_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(first_published_at))"
+          },
+          {
+            "name": "events_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "events_kind_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((kind = ANY (ARRAY['listing'::text, 'horse_offer'::text, 'announcement'::text])))"
+          },
+          {
+            "name": "events_owner_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "events_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (kind, content_id)"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": false,
+        "kind": "v",
+        "name": "events_v2",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "kind",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "content_id",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "owner_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "first_published_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_xid",
+            "type": "xid8",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          }
+        ],
+        "indexes": null,
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": null,
+        "view_definition_sha256": "b70cf3055768f6bf267d359655745387c479bb06e7064da382f588e71e2ca76d"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": false,
+        "kind": "v",
+        "name": "events_v3",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "kind",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "content_id",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "owner_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "first_published_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_xid",
+            "type": "xid8",
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+          }
+        ],
+        "indexes": null,
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": null,
+        "view_definition_sha256": "6061675098808bf5f0d593306912a6e56b1536b61095c412fd788675d4af0bdf"
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "job_events",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "kind",
+            "type": "text",
+            "default": "'job'::text",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "content_id",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "owner_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "first_published_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_xid",
+            "type": "xid8",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_actor_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_request_key",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX job_events_pkey ON profile_news_private.job_events USING btree (kind, content_id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_author_jobs ON profile_news_private.job_events USING btree (identity_id, owner_user_id, first_published_at DESC, kind, content_id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [
+          {
+            "name": "profile_news_job_event_immutable",
+            "enabled": "O",
+            "definition_sha256": "41cffd333ce33eca80cb3cef8480c7ad2f138bd5817c1b73db8658cb017d2184"
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "job_events_content_id_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((length(content_id) >= 1) AND (length(content_id) <= 64)))"
+          },
+          {
+            "name": "job_events_first_published_at_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(first_published_at))"
+          },
+          {
+            "name": "job_events_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "job_events_kind_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((kind = 'job'::text))"
+          },
+          {
+            "name": "job_events_owner_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "job_events_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (kind, content_id)"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "scopes",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "revision",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX scopes_pkey ON profile_news_private.scopes USING btree (identity_id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "scopes_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "scopes_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (identity_id)"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "service_events",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "kind",
+            "type": "text",
+            "default": "'service'::text",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "content_id",
+            "type": "text",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "owner_user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "first_published_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_xid",
+            "type": "xid8",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_author_services ON profile_news_private.service_events USING btree (identity_id, owner_user_id, first_published_at DESC, kind, content_id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX service_events_pkey ON profile_news_private.service_events USING btree (kind, content_id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [
+          {
+            "name": "profile_news_service_event_immutable",
+            "enabled": "O",
+            "definition_sha256": "a4b54314f98d94bcebafc1e920dd9e15d81ad6e299098117c8020bb4911c7b74"
+          }
+        ],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "service_events_content_id_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((length(content_id) >= 1) AND (length(content_id) <= 64)))"
+          },
+          {
+            "name": "service_events_first_published_at_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(first_published_at))"
+          },
+          {
+            "name": "service_events_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "service_events_kind_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((kind = 'service'::text))"
+          },
+          {
+            "name": "service_events_owner_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "service_events_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (kind, content_id)"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "views",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "scope_revision",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_snapshot",
+            "type": "pg_snapshot",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_start",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_end",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "period_offset",
+            "type": "integer",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_views_owner ON profile_news_private.views USING btree (user_id, created_at DESC, id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX views_pkey ON profile_news_private.views USING btree (id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "views_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(window_start) AND isfinite(window_end) AND ((window_end - window_start) = '168:00:00'::interval)))"
+          },
+          {
+            "name": "views_check1",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(created_at) AND (expires_at = (created_at + '00:30:00'::interval))))"
+          },
+          {
+            "name": "views_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "views_period_offset_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((period_offset >= 0) AND (period_offset <= 5200)))"
+          },
+          {
+            "name": "views_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (id)"
+          },
+          {
+            "name": "views_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "views_v2",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "scope_revision",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_snapshot",
+            "type": "pg_snapshot",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_start",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_end",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "period_offset",
+            "type": "integer",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_views_v2_owner ON profile_news_private.views_v2 USING btree (user_id, created_at DESC, id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX views_v2_pkey ON profile_news_private.views_v2 USING btree (id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "views_v2_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(window_start) AND isfinite(window_end) AND ((window_end - window_start) = '168:00:00'::interval)))"
+          },
+          {
+            "name": "views_v2_check1",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(created_at) AND (expires_at = (created_at + '00:30:00'::interval))))"
+          },
+          {
+            "name": "views_v2_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "views_v2_period_offset_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((period_offset >= 0) AND (period_offset <= 5200)))"
+          },
+          {
+            "name": "views_v2_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (id)"
+          },
+          {
+            "name": "views_v2_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          }
+        ],
+        "view_definition_sha256": null
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "views_v3",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "user_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "identity_id",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "scope_revision",
+            "type": "uuid",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "publication_snapshot",
+            "type": "pg_snapshot",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_start",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "window_end",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "period_offset",
+            "type": "integer",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          },
+          {
+            "acl": null,
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE INDEX profile_news_views_v3_owner ON profile_news_private.views_v3 USING btree (user_id, created_at DESC, id)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX views_v3_pkey ON profile_news_private.views_v3 USING btree (id)"
+          }
+        ],
+        "policies": 0,
+        "triggers": [],
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "views_v3_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(window_start) AND isfinite(window_end) AND ((window_end - window_start) = '168:00:00'::interval)))"
+          },
+          {
+            "name": "views_v3_check1",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((isfinite(created_at) AND (expires_at = (created_at + '00:30:00'::interval))))"
+          },
+          {
+            "name": "views_v3_identity_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (identity_id) REFERENCES public.identities(id) ON DELETE CASCADE"
+          },
+          {
+            "name": "views_v3_period_offset_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (((period_offset >= 0) AND (period_offset <= 5200)))"
+          },
+          {
+            "name": "views_v3_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (id)"
+          },
+          {
+            "name": "views_v3_user_id_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+          }
+        ],
+        "view_definition_sha256": null
+      }
+    ],
+    "extra_types": 0,
+    "api_permissions": [
+      {
+        "role": "anon",
+        "tables": [
+          {
+            "name": "events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v3",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "job_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "scopes",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "service_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v3",
+            "table": false,
+            "columns": false
+          }
+        ],
+        "functions": [
+          {
+            "execute": false,
+            "signature": "profile_news_private.authors(uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.canonical_owner(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_job_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_service_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card(profile_news_private.events)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v2(profile_news_private.events_v2)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v3(profile_news_private.events_v3)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v2(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v3(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible(profile_news_private.events,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v2(profile_news_private.events_v2,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v3(profile_news_private.events_v3,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope(profile_news_private.views,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v2(profile_news_private.views_v2,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v3(profile_news_private.views_v3,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card(profile_news_private.views,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v2(profile_news_private.views_v2,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v3(profile_news_private.views_v3,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.invalidate_follow_scope()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.job_publication_matches(public.jobs,jobs_private.requests)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v2(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v3(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.preserve_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.publisher(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.require_actor(uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v1(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v1(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v2(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v3(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v1(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v2(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v3(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v1(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v2(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v3(uuid,uuid,integer,uuid)"
+          }
+        ],
+        "private_schema": false
+      },
+      {
+        "role": "authenticated",
+        "tables": [
+          {
+            "name": "events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v3",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "job_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "scopes",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "service_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v3",
+            "table": false,
+            "columns": false
+          }
+        ],
+        "functions": [
+          {
+            "execute": false,
+            "signature": "profile_news_private.authors(uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.canonical_owner(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_job_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_service_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card(profile_news_private.events)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v2(profile_news_private.events_v2)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v3(profile_news_private.events_v3)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v2(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v3(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible(profile_news_private.events,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v2(profile_news_private.events_v2,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v3(profile_news_private.events_v3,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope(profile_news_private.views,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v2(profile_news_private.views_v2,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v3(profile_news_private.views_v3,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card(profile_news_private.views,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v2(profile_news_private.views_v2,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v3(profile_news_private.views_v3,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.invalidate_follow_scope()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.job_publication_matches(public.jobs,jobs_private.requests)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v2(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v3(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.preserve_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.publisher(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.require_actor(uuid,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.check_my_profile_news_v1(uuid,uuid,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.check_my_profile_news_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.check_my_profile_news_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_author_v1(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_author_v2(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_author_v3(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_v1(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_v2(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.get_my_profile_news_v3(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": true,
+            "signature": "public.start_my_profile_news_v1(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.start_my_profile_news_v2(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": true,
+            "signature": "public.start_my_profile_news_v3(uuid,uuid,integer,uuid)"
+          }
+        ],
+        "private_schema": false
+      },
+      {
+        "role": "service_role",
+        "tables": [
+          {
+            "name": "events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "events_v3",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "job_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "scopes",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "service_events",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v2",
+            "table": false,
+            "columns": false
+          },
+          {
+            "name": "views_v3",
+            "table": false,
+            "columns": false
+          }
+        ],
+        "functions": [
+          {
+            "execute": false,
+            "signature": "profile_news_private.authors(uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.canonical_owner(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_job_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.capture_service_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card(profile_news_private.events)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v2(profile_news_private.events_v2)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.card_v3(profile_news_private.events_v3)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v2(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.cursor_v3(uuid,text,uuid,text,timestamp with time zone,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible(profile_news_private.events,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v2(profile_news_private.events_v2,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.eligible_v3(profile_news_private.events_v3,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope(profile_news_private.views,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v2(profile_news_private.views_v2,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.envelope_v3(profile_news_private.views_v3,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card(profile_news_private.views,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v2(profile_news_private.views_v2,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.group_card_v3(profile_news_private.views_v3,uuid,uuid,timestamp with time zone)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.invalidate_follow_scope()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.job_publication_matches(public.jobs,jobs_private.requests)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v2(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.parse_cursor_v3(text,uuid,text,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.preserve_event()"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.publisher(uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.read_view_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "profile_news_private.require_actor(uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v1(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v2(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.check_my_profile_news_v3(uuid,uuid,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v1(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v2(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_author_v3(uuid,uuid,uuid,uuid,text,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v1(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v2(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.get_my_profile_news_v3(uuid,uuid,uuid,text)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v1(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v2(uuid,uuid,integer,uuid)"
+          },
+          {
+            "execute": false,
+            "signature": "public.start_my_profile_news_v3(uuid,uuid,integer,uuid)"
+          }
+        ],
+        "private_schema": false
+      }
+    ],
+    "capture_triggers": [
+      {
+        "name": "profile_news_job_first",
+        "enabled": "O",
+        "relation": "jobs_private.requests",
+        "definition_sha256": "862956c1a55f8ff002a1e5cbcfc8d789b579255f20662c2e7e2ff0c041ba9ae6"
+      },
+      {
+        "name": "profile_news_announcement_first",
+        "enabled": "O",
+        "relation": "profile_announcements_private.posts",
+        "definition_sha256": "009092b79c544807ed8bbaab189e01c64749ca0e1df6beda7283266ecf7f2ba6"
+      },
+      {
+        "name": "profile_news_follow_scope",
+        "enabled": "O",
+        "relation": "profile_following_private.pairs",
+        "definition_sha256": "dbc3da3099e50d1fdb501a85664a4a51fcb533c71f60108d276349b63efe7adb"
+      },
+      {
+        "name": "profile_news_horse_first",
+        "enabled": "O",
+        "relation": "public.horse_offers",
+        "definition_sha256": "ffe2d9a56e5d219ef15b2478e3930d4da6ca3a529571c65b1de2bb798300b86d"
+      },
+      {
+        "name": "profile_news_listing_first",
+        "enabled": "O",
+        "relation": "public.listings",
+        "definition_sha256": "133898e6cec2a6eae197a56135ea1f803cb07a20747e13f5f26fd93685c2dcbb"
+      },
+      {
+        "name": "profile_news_service_first",
+        "enabled": "O",
+        "relation": "service_publication_private.commands",
+        "definition_sha256": "0e357533317c1de855f0cd3932da6517dbcf33f1fa304cce9852625af4efc2fb"
+      }
+    ]
+  },
+  "dependencies": {
+    "columns": [
+      {
+        "name": "account_user_id",
+        "type": "uuid",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "revision",
+        "type": "bigint",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "banned_until",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "auth.users"
+      },
+      {
+        "name": "actor_user_id",
+        "type": "uuid",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "operation",
+        "type": "text",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "request",
+        "type": "jsonb",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "request_hash",
+        "type": "bytea",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "request_key",
+        "type": "uuid",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "result",
+        "type": "jsonb",
+        "relation": "jobs_private.requests"
+      },
+      {
+        "name": "content_id",
+        "type": "uuid",
+        "relation": "owner_content_removal_private.receipts"
+      },
+      {
+        "name": "content_type",
+        "type": "text",
+        "relation": "owner_content_removal_private.receipts"
+      },
+      {
+        "name": "announcement_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "attached_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "bytes",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "cleanup_claim_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "cleanup_claimed_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "detached_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "height",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "object_path",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "ready_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "sha256",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "source_bytes",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "source_sha256",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "width",
+        "type": "integer",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_deadline",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_started_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "write_token",
+        "type": "uuid",
+        "relation": "profile_announcements_private.assets"
+      },
+      {
+        "name": "asset_ids",
+        "type": "uuid[]",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "first_published_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "revision",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "text",
+        "type": "text",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "profile_announcements_private.posts"
+      },
+      {
+        "name": "follower_identity_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "follower_user_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "is_following",
+        "type": "boolean",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "revision",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "target_identity_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "target_user_id",
+        "type": "uuid",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "relation": "profile_following_private.pairs"
+      },
+      {
+        "name": "asset_id",
+        "type": "uuid",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "height",
+        "type": "integer",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "object_name",
+        "type": "text",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "slot",
+        "type": "text",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "width",
+        "type": "integer",
+        "relation": "profile_media_private.assets"
+      },
+      {
+        "name": "avatar_asset_id",
+        "type": "uuid",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "avatar_managed",
+        "type": "boolean",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "cover_asset_id",
+        "type": "uuid",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "cover_managed",
+        "type": "boolean",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "revision",
+        "type": "uuid",
+        "relation": "profile_media_private.identity_state"
+      },
+      {
+        "name": "hidden_until",
+        "type": "timestamp with time zone",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "provider_identity_id",
+        "type": "uuid",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "viewer_user_id",
+        "type": "uuid",
+        "relation": "provider_controls_private.hidden_providers"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "owner_user_id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "created_by_user_id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.horse_offers"
+      },
+      {
+        "name": "avatar_url",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "avatar_url",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "banner_url",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "display_name",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "relation": "public.identity_profiles"
+      },
+      {
+        "name": "active_until",
+        "type": "timestamp with time zone",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "city",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "country_code",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "created_by_user_id",
+        "type": "uuid",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "edit_revision",
+        "type": "bigint",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "employment_type",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "last_confirmed_at",
+        "type": "timestamp with time zone",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "location_label",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "salary_currency",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "salary_max",
+        "type": "numeric",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "salary_min",
+        "type": "numeric",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "salary_period",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "working_time",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "workplace_type",
+        "type": "text",
+        "relation": "public.jobs"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "public.listings"
+      },
+      {
+        "name": "id",
+        "type": "bigint",
+        "relation": "public.listings"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.listings"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.listings"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.listings"
+      },
+      {
+        "name": "active_identity_id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "avatar_url",
+        "type": "text",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "banner_url",
+        "type": "text",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.services"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "public.services"
+      },
+      {
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "relation": "public.services"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.services"
+      },
+      {
+        "name": "blocked_id",
+        "type": "uuid",
+        "relation": "public.user_blocks"
+      },
+      {
+        "name": "blocker_id",
+        "type": "uuid",
+        "relation": "public.user_blocks"
+      },
+      {
+        "name": "active_until",
+        "type": "timestamp with time zone",
+        "relation": "service_publication_private.activity"
+      },
+      {
+        "name": "service_id",
+        "type": "uuid",
+        "relation": "service_publication_private.activity"
+      },
+      {
+        "name": "actor_user_id",
+        "type": "uuid",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "attempt_id",
+        "type": "uuid",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "publication_event_id",
+        "type": "uuid",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "service_id",
+        "type": "uuid",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "service_publication_private.commands"
+      },
+      {
+        "name": "actor_user_id",
+        "type": "uuid",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "content_hash",
+        "type": "text",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "content_snapshot",
+        "type": "jsonb",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "decision",
+        "type": "text",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "identity_id",
+        "type": "uuid",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "service_id",
+        "type": "uuid",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "submission_key",
+        "type": "uuid",
+        "relation": "service_publication_private.events"
+      },
+      {
+        "name": "event_id",
+        "type": "uuid",
+        "relation": "service_publication_private.heads"
+      },
+      {
+        "name": "service_id",
+        "type": "uuid",
+        "relation": "service_publication_private.heads"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "owner_job_request_removed",
+        "enabled": "O",
+        "relation": "jobs_private.requests",
+        "definition_sha256": "f282d07dffcc9231a1bb3539ccb43522b52a8a818d7d4f986d0f45bb4e67ee7b"
+      },
+      {
+        "name": "owner_job_removed",
+        "enabled": "O",
+        "relation": "public.jobs",
+        "definition_sha256": "016327430daa5985d0b9c4bfdf7b0cc6949a59d27a58c6ddf5e4cc5f054d20eb"
+      },
+      {
+        "name": "service_activity_start",
+        "enabled": "O",
+        "relation": "public.services",
+        "definition_sha256": "73ffe09cefbdd9e9df53701d0d2f8b955c13682329c43d10ef1f999f7b403c6b"
+      },
+      {
+        "name": "service_command_immutable",
+        "enabled": "O",
+        "relation": "service_publication_private.commands",
+        "definition_sha256": "ad58ed1db7ffcf962ef51c71b82975ad9f0f10a1ba13b13da329276a00febc80"
+      },
+      {
+        "name": "service_event_immutable",
+        "enabled": "O",
+        "relation": "service_publication_private.events",
+        "definition_sha256": "918a28fdfd987afbe044077a294fff4eff8aaf08a503d8ce4e807424cb2f8bd5"
+      }
+    ],
+    "functions": [
+      {
+        "owner": "postgres",
+        "signature": "account_lifecycle_private.account_is_available(uuid)",
+        "definition_sha256": "35b2f752b263935eb8f9b9c9ee5ab4aa20d65cbf3fece7f929eca0faf6c145b1"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "signature": "auth.role()",
+        "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "signature": "auth.uid()",
+        "definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7"
+      },
+      {
+        "owner": "postgres",
+        "signature": "discovery_private.card(text,text)",
+        "definition_sha256": "e80ff5cbb33153830a685b2fbee842d8b8ac37c1175ec173a68abd9e04f4ff7c"
+      },
+      {
+        "owner": "postgres",
+        "signature": "discovery_private.eligible(text,text,jsonb,uuid)",
+        "definition_sha256": "3a865a04f58aadd2f3e57216f01b0a7a533fab24215aa15d2f39d0ff99d617fb"
+      },
+      {
+        "owner": "postgres",
+        "signature": "horse_publication_private.is_public(uuid)",
+        "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.content(public.jobs)",
+        "definition_sha256": "75538558f8d39d5a8177ca2796e45464e1a5431dcfa8e1286a1c9332c9ff4ff5"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.is_public(public.jobs)",
+        "definition_sha256": "9428bb0d8696f6fff4a65a7c7807edd335354b9227a4f2adbe3e0a64bea520e6"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.mutate(uuid,uuid,uuid,text,jsonb)",
+        "definition_sha256": "454cf3c0a398c067418eb7f9a9ce96983d5a089f928f8431d2e154c01f0bd44e"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.owner_fields(public.jobs,uuid)",
+        "definition_sha256": "0fc795858fbf72d35c23e7b4f80e6e7dbeb6da72cdfb1a00fd1d56aec2baa0c4"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.public_fields(public.jobs)",
+        "definition_sha256": "b279c0b3b0e9e00429f588ea95fdf100683d7dc03bdd2fcec3c9e8859757e646"
+      },
+      {
+        "owner": "postgres",
+        "signature": "jobs_private.visible_to_viewer(uuid)",
+        "definition_sha256": "b34ca39ad401d681b4f5edb5777f48751304a4699f6458f905e261c547796801"
+      },
+      {
+        "owner": "postgres",
+        "signature": "owner_content_removal_private.guard_job()",
+        "definition_sha256": "5d778df2e0f65ec4350a9760997df90361c603c9084fb66f6a9886cfbc12d880"
+      },
+      {
+        "owner": "postgres",
+        "signature": "owner_content_removal_private.is_removed(text,uuid)",
+        "definition_sha256": "3e4ee49555dd591b21a66a0ad31f4fac6bc007ecf5e8fe283096a46aacbb7e6c"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.post_json(profile_announcements_private.posts,boolean)",
+        "definition_sha256": "0a2bcafca2cb1dcdac74f88e2d8d25c1dcba8a959bac729724b7fa38299c8e8d"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.public_owner(uuid,uuid)",
+        "definition_sha256": "e7ca924bd50c557d9f686b9dbfb72a733404774746e174115fece423e816cee3"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_announcements_private.valid_id(uuid)",
+        "definition_sha256": "b0188819781eae8a3d35919c0e47ace2ac0ecb3bce721ddcd262feade09d0ea0"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_media_private.public_url(text)",
+        "definition_sha256": "3684d4186c316a1a357ed0da0260d80413e04cd698898f66782c6a9e5f8256a7"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_media_private.slot_asset(uuid,text)",
+        "definition_sha256": "1854ad13b647f7ee040bff34bbdcda5f8ed5d7780a570c12229a541d1a17b29a"
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_media_private.slot_url(uuid,text)",
+        "definition_sha256": "23e6949c3bc210117f921eedff34bb59f445e9ebe5d0e11b69734cb20acebfc3"
+      },
+      {
+        "owner": "postgres",
+        "signature": "public.publish_my_service_v1(uuid,uuid,uuid,uuid)",
+        "definition_sha256": "ef61c5d50183e43f4979a0d6c5006ada1f52d06a251c5d074ce6f7cc452d52f8"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.content(public.services)",
+        "definition_sha256": "bea8661666ef3de850d23066956bc8d0b464cad1e1f2b7af3515b0ec921bd228"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.content_snapshot(uuid)",
+        "definition_sha256": "11484b85463e402c84c2ea3abcd6d95c5def62782a4c796b8cdd16042deeb49d"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.has_current_publication(uuid)",
+        "definition_sha256": "ccfbe03f937d9efa9ce17dddbd42fceb3d240e09703313b22f0d302e7154800d"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.image_projection(uuid,boolean)",
+        "definition_sha256": "89cc48dab2354b0ef3ef1eb385ec863be4e84a60844145144c18b2aab6f2b31b"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.is_public(uuid)",
+        "definition_sha256": "3578dc473ce8f4e28e76e9314016abec973cfe51957885b07937897b0186a27e"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.protect_receipt()",
+        "definition_sha256": "4a7e10b2fad762bb5ed03e6d63cbcddf2f7ae3e291e304c6a2d718f262029cfb"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.public_fields(public.services)",
+        "definition_sha256": "929445ad2ef2c758629fcda21079e1a88d65c8b46d94c59924e415009f7e3606"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.start_activity()",
+        "definition_sha256": "fd57aecbf40df1d147d3f367ed79e8e3ccdbd57e97f1c4ab2ecb0048721630cc"
+      },
+      {
+        "owner": "postgres",
+        "signature": "service_publication_private.visible_to_viewer(uuid)",
+        "definition_sha256": "346e07c31de3af81ea4e3ec207155c117518c7a17f743add330f3c1583afb8d9"
+      }
+    ],
+    "unexpected_overloads": []
+  }
+}

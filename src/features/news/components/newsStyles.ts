@@ -6,6 +6,7 @@ import { announcementSectionClass, announcementTheme } from "../../../shared/mar
 const contentStyles = {
   listings: { section: getOfferSectionClass("listing"), theme: getOfferTheme("listing") },
   services: { section: getOfferSectionClass("service"), theme: getOfferTheme("service") },
+  jobs: { section: getOfferSectionClass("job"), theme: getOfferTheme("job") },
   announcements: { section: announcementSectionClass, theme: announcementTheme },
 } as const;
 

@@ -1,0 +1,256 @@
+{
+  "format": "selqiro-profile-news-jobs-native-proof-v1",
+  "passed": true,
+  "postgres": "17.6",
+  "hosted_requests": 0,
+  "fixture_only": true,
+  "non_superuser_install": true,
+  "checks": [
+    "final managed published/paused/closed job history keeps saved 2001 timestamp and xid on replay; drafts, receiptless jobs, mismatching time/identity/revision, nonfinal result and removed jobs omitted; member receipt captures canonical owner and later backfill replay cannot adopt changed owner",
+    "own job-only group without self-follow; other own identities and unfollowed profiles excluded; role/context fences retained; v1/v2 shape and separate snapshot isolation preserved",
+    "four independent job previews and exact 24+6 collection; all workplace modes including remote and tasks visible; deterministic ties and typed v3 cursor refuse cross-kind/v2/malformed values",
+    "products, services, employment/tasks and announcement coexist with independent preview limits; retained v2 excludes jobs without losing its supported content",
+    "only completed publish receipt captures saved first publication; edits, close/pause/resume and renew retain time/xid/order; lost receipt finality hides job; publication rollback rolls back event; immutable ledger rejects updates",
+    "live job visibility rechecks both block directions, provider hiding, unavailable/deleted account, expiry, permanent removal, source identity and saved publication-time integrity",
+    "canonical nonzero UUID/money/content schema preserved; preview bounded to 280 Unicode characters with JS-compatible trailing whitespace trim; full source content unchanged",
+    "native concurrent publish receipt in subtransaction committed after view stays outside snapshot; refresh admits it",
+    "unmanaged valid legacy avatar remains visible in News group and publisher collection",
+    "managed current avatar overrides inline or stale legacy pointers; replacement URL changes on the same News snapshot without moving publications",
+    "explicit avatar removal, retired asset and wrong-slot asset return NULL without reviving the legacy photo",
+    "unsafe and oversized legacy avatars become NULL while public News content and ordering remain intact",
+    "member publish binds canonical business owner; former member inactivity does not retract owned content; transfer/re-follow cannot adopt old events; new publication captures new owner",
+    "original job history stays in 168-hour periods; profile/follow scope changes and expiry invalidate views; foreign views and all private tables denied",
+    "25 mixed and job-only authors paginate 10/10/5 with deterministic equal-time ordering, no duplicates and bounded latency",
+    "all successful v3 SQL replies accepted by actual shared TypeScript News and canonical job parsers"
+  ],
+  "performance": {
+    "first_page_ms": 85.888855,
+    "author_seek_plan": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.45,
+          "Total Cost": 1.52,
+          "Plan Rows": 1,
+          "Plan Width": 45,
+          "Actual Startup Time": 0.033,
+          "Actual Total Time": 0.033,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Merge Append",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.45,
+              "Total Cost": 36.86,
+              "Plan Rows": 34,
+              "Plan Width": 45,
+              "Actual Startup Time": 0.032,
+              "Actual Total Time": 0.032,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "events.first_published_at DESC",
+                "events.kind COLLATE \"C\"",
+                "events.content_id COLLATE \"C\""
+              ],
+              "Subplans Removed": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Member",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "profile_news_author_events",
+                  "Relation Name": "events",
+                  "Alias": "events",
+                  "Startup Cost": 0.14,
+                  "Total Cost": 12.32,
+                  "Plan Rows": 7,
+                  "Plan Width": 23,
+                  "Actual Startup Time": 0.017,
+                  "Actual Total Time": 0.017,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Index Cond": "((identity_id = '70000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '70000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 1
+                },
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Member",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "profile_news_author_services",
+                  "Relation Name": "service_events",
+                  "Alias": "service_events",
+                  "Startup Cost": 0.14,
+                  "Total Cost": 12.29,
+                  "Plan Rows": 6,
+                  "Plan Width": 53,
+                  "Actual Startup Time": 0.007,
+                  "Actual Total Time": 0.007,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Index Cond": "((identity_id = '70000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '70000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 1
+                },
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Member",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "profile_news_author_jobs",
+                  "Relation Name": "job_events",
+                  "Alias": "job_events",
+                  "Startup Cost": 0.15,
+                  "Total Cost": 11.79,
+                  "Plan Rows": 21,
+                  "Plan Width": 49,
+                  "Actual Startup Time": 0.007,
+                  "Actual Total Time": 0.007,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Index Cond": "((identity_id = '70000000-0000-4000-8000-000000000102'::uuid) AND (owner_user_id = '70000000-0000-4000-8000-000000000002'::uuid) AND (first_published_at >= (now() - '7 days'::interval)) AND (first_published_at < now()))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 1
+                }
+              ]
+            }
+          ]
+        },
+        "Planning Time": 0.581,
+        "Triggers": [],
+        "Execution Time": 0.06
+      }
+    ]
+  },
+  "modules_sha256": {
+    "01-state.sql": "b687216d5d7eeb405f1a1588940d5727211d38dcd7ce9e098b05feaef90cc09f",
+    "02-visibility.sql": "0da6a82346b0340eedd38bcbb41b8b6637e2a51f90b8e48c672197308cc3d3c5",
+    "03-readers.sql": "2c87aa9c0d15209d6ee99e9646a7a681ca0051e3d1d5d9eb5b060b0dc9f7acc0",
+    "04-backfill.sql": "861cd71dbee125c78d0ced8e69e7d9d9c4633ece8270683bc19e223de5aad6ec",
+    "05-publisher.sql": "4469465baa673cf1208d97b11c9b745bb03df0fb2db16e5f2859d0b350041644"
+  },
+  "source_provenance": [
+    {
+      "file": "supabase/releases/listing-offer-terms-v1/01_terms.sql",
+      "sha256": "ad034d2be32ac4e4cb061f80ae4005eba191af5bca6081a1408e99974cc1676d"
+    },
+    {
+      "file": "supabase/releases/listing-publication-hosted-preview-v1/40_read_models_and_owner.sql",
+      "sha256": "d19bf23e0746e8e6ba6750f4c235135fbaa9cff3b3f184e05a87433c10eaad78"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_lifecycle/01_lifecycle_core.sql",
+      "sha256": "1fb33e3d2d5403ce599f43e96550c523d160e21b2fa2261f52979d971fc3d58b"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/03-horse.sql",
+      "sha256": "4abc1df00f557bab64c481dfc5ff4911814ef9becfafa835023dd45e7e7e2000"
+    },
+    {
+      "file": "supabase/repairs/20261108_horse_publication/07_public.sql",
+      "sha256": "a7561dfc90514af190ce3a246e690a165285fee284b3853efff08849168ac353"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "file": "supabase/releases/discovery-location-v1/04_readers.sql",
+      "sha256": "fda43f11949380cc53aba4fc0f986ac04466751bb4ac1adbc70cdf181b9e6ccf"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/02_content.sql",
+      "sha256": "6cd60b1e773ba394574c0c3cbbcca98bb25e09bc47d0e07543ac666c31f305de"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/03_commands.sql",
+      "sha256": "ba40cd1edc847172c2f1ae65ba9b904eec1c0c5b75b05b1a4556f3cd1e16b550"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/01_state.sql",
+      "sha256": "b0a8a744befacab337eb81bb41c985387056c6aa9e1c577f4a2e7b6fb92e22d9"
+    },
+    {
+      "file": "supabase/repairs/20261108_service_publication/06_reads_status.sql",
+      "sha256": "a41834df2927f690e193b546539390afb72100e292ab617ef8e47aa6a425e95d"
+    },
+    {
+      "file": "supabase/releases/account-service-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "2dcc73d748dbdfe6bccfd55d02ce1038e2bd9b9d66cd5f3ecf364bd6f81b1527"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/01-state.sql",
+      "sha256": "15558b883338fcaea4de8b76ca8c869402a236ed9e16d2d6d2afbb2b7ffa96e5"
+    },
+    {
+      "file": "supabase/repairs/20261120_profile_media/apply.sql",
+      "sha256": "a2f8a16a07956e90c42260b0d40e1494f60d95ba689f7f453854b220b99bc940"
+    },
+    {
+      "file": "supabase/repairs/20261120_profile_media_load/apply.sql",
+      "sha256": "6bda366d85f47f487f49e8629eb2e0b8d976298c01c5d4ea36d8ebb2bb3dbae9"
+    },
+    {
+      "file": "supabase/repairs/20261120_profile_media/apply.sql",
+      "sha256": "a2f8a16a07956e90c42260b0d40e1494f60d95ba689f7f453854b220b99bc940"
+    },
+    {
+      "file": "supabase/repairs/20261116_jobs_public/03_content.sql",
+      "sha256": "9d449056030e5af3def0c421c9596ab0a133f98c074ff1967e7623d60658f7ba"
+    },
+    {
+      "file": "supabase/repairs/20261116_jobs_public/03_content.sql",
+      "sha256": "9d449056030e5af3def0c421c9596ab0a133f98c074ff1967e7623d60658f7ba"
+    },
+    {
+      "file": "supabase/repairs/20261121_personal_jobs/03_visibility.sql",
+      "sha256": "b470831cdb5b526b4e1e913e29c4a53cbe3fa6fe25f542c125b4143012c1538a"
+    },
+    {
+      "file": "supabase/repairs/20261121_job_image_read/01_public_fields.sql",
+      "sha256": "f77979e3b0f44a8b20c7ad328b2c8f0a1fa2cb2e77f552bf13d2dacd88364c6e"
+    },
+    {
+      "file": "supabase/releases/account-job-read-fence-v1/visible-to-viewer.sql",
+      "sha256": "cbf49ba81d4aeeea527c8e86b6c0111f3c33a668f7ec129d5f51d6021f7feb8a"
+    },
+    {
+      "file": "supabase/releases/account-job-write-fence-v1/mutate.sql",
+      "sha256": "8ff15ac856b39f631efc1932360d3712f2642d73a58d945a9f13bd11300b3561"
+    },
+    {
+      "file": "supabase/releases/owner-content-removal-v1/04-job.sql",
+      "sha256": "d15fee5fb0fa585a4c790ae065b471bae6f09189dded30f7d456fdb4b20fd2ab"
+    }
+  ],
+  "retained_subsystem_witnesses": [
+    "listing_price_tuple_valid_v1",
+    "horse_publication_private.has_current_publication",
+    "public_listing_search_document_v1",
+    "service publication writer transaction and Storage (actual finality/card predicates executed)",
+    "job publication actor/policy/write transaction (accepted mutate definition pinned; actual receipt/source predicates executed)"
+  ]
+}

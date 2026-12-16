@@ -14,6 +14,9 @@ function mixedPageWithLongPublicMedia(origin) {
         identity_id:identityId,title:'業'.repeat(140),description:'文'.repeat(280),category:'vehicle_machinery',
         country:'EE',city:'市'.repeat(160),location_label:'地'.repeat(300),seller_name:name,seller_slug:slug,
         images:[{id:f.serviceId(g*10+n+1000),url:image('service-images')}]})),
+      jobs:Array.from({length:4},(_,n)=>f.job(g*10+n+1,{
+        identity_id:identityId,employer:{name,slug,logo_url:publisher.avatarUrl,identity_type:'business'},
+        content:{...f.job().content,title:'職'.repeat(140),description:'文'.repeat(280),city:'市'.repeat(160),locationLabel:'地'.repeat(300)}})),
       announcement:f.announcement({id:f.serviceId(g+20000),identityId,text:'文'.repeat(2000)})});
   });
   return f.groups({groups});

@@ -8,12 +8,12 @@ const config={appOrigin:'https://news-test.example',projectOrigin:'https://abcde
  publicKey:'synthetic-public',serviceKey:'must-never-send-service-key'};
 const actor={expectedUserId:U,expectedIdentityId:I};
 const command=(extra={})=>({...actor,mode:'groups',periodOffset:0,...extra});
-const common={contract:'profile-news-v2',actorUserId:U,actorIdentityId:I,snapshot:V,
+const common={contract:'profile-news-v3',actorUserId:U,actorIdentityId:I,snapshot:V,
  windowStart:'2026-12-08T10:00:00Z',windowEnd:'2026-12-15T10:00:00Z',periodOffset:0,expiresAt:'2026-12-15T11:00:00Z'};
 const page=(extra={})=>({...common,mode:'groups',groups:[],nextCursor:null,hasOlder:false,hasFollowedProfiles:false,...extra});
 const publisher={identityId:A,slug:'public-publisher',displayName:'Public publisher',avatarUrl:null};
 const collection=(extra={})=>({...common,mode:'publisher',publisher,kind:'listings',items:[],nextCursor:null,...extra});
-const refresh=(extra={})=>({contract:'profile-news-v2',mode:'refresh-check',actorUserId:U,actorIdentityId:I,snapshot:V,hasNew:false,...extra});
+const refresh=(extra={})=>({contract:'profile-news-v3',mode:'refresh-check',actorUserId:U,actorIdentityId:I,snapshot:V,hasNew:false,...extra});
 const service=(extra={})=>({schema_version:1,content_type:'service',content_id:'77777777-7777-4777-8777-777777777777',
  identity_id:A,title:'Local repair service',description:'Public service description',category:'repair',subcategory:null,
  price_type:'hourly',price_amount:'25',currency:'EUR',country:'EE',city:'Test city',location_label:null,
@@ -21,7 +21,7 @@ const service=(extra={})=>({schema_version:1,content_type:'service',content_id:'
  seller_name:'Public publisher',seller_slug:'public-publisher',seller_type:'private',
  published_at:'2026-12-15T09:00:00Z',updated_at:'2026-12-15T09:00:00Z',...extra});
 const serviceGroup=(extra={})=>({publisher,anchor:'2026-12-15T09:00:00Z',previews:[],services:[service()],
- announcement:null,hasMoreListings:false,hasMoreServices:false,hasMoreAnnouncements:false,...extra});
+ announcement:null,hasMoreListings:false,hasMoreServices:false,jobs:[],hasMoreJobs:false,hasMoreAnnouncements:false,...extra});
 function request(body=command(),extra={}) {return new Request(config.appOrigin+'/api/v2/news',{
  method:'POST',headers:{host:new URL(config.appOrigin).host,origin:config.appOrigin,
  authorization:'Bearer '+token,'content-type':'application/json',...extra.headers},body:JSON.stringify(body),...extra});}

@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {transform}=require('lightningcss');
 const {React,renderToStaticMarkup}=require('../publication-followup-v1/client-render-runtime.cjs');
-const {loader,actor,parseNewsResponse,groups,collection,group,publisher,announcement,service,serviceId,I}=require('./client-fixtures.cjs');
+const {loader,actor,parseNewsResponse,groups,collection,group,publisher,announcement,service,serviceId,job,jobId,I}=require('./client-fixtures.cjs');
 const t=catalog=>({language:'et',t:(key,params={})=>Object.entries(params).reduce((text,[name,value])=>text.replaceAll('{'+name+'}',String(value)),catalog.et[key]??catalog.en[key])});
 function setup(state){
   return loader({
@@ -40,13 +40,14 @@ test('a publisher with services alone appears with correct public prices, photos
   assert.match(html,new RegExp('href="/v2/service/'+serviceId(1)+'"'));assert.match(html,new RegExp('src="/api/v2/service-media/'+serviceId(1)+'/0\\?variant=card"'));
   assert.match(html,/Pildita/);assert.doesNotMatch(html,/data-news-content="listings"|data-news-content="announcements"|Muuda|Kustuta/);
 });
-test('mixed publisher keeps four listings, four services and its announcement as separate content types',()=>{
+test('mixed publisher keeps four listings, services and jobs plus its announcement as separate content types',()=>{
   const load=setup(),Component=load('src/features/news/components/NewsPublisherGroup.tsx').default;
-  const g=parseNewsResponse(groups({groups:[group({services:[1,2,3,4].map(n=>service(n)),hasMoreServices:true})]})).groups[0];
+  const g=parseNewsResponse(groups({groups:[group({services:[1,2,3,4].map(n=>service(n)),hasMoreServices:true,jobs:[1,2,3,4].map(n=>job(n)),hasMoreJobs:true})]})).groups[0];
   const html=renderToStaticMarkup(React.createElement(Component,{group:g,ownIdentityId:I,disabled:false,remember(){},open(){}}));
   assert.equal((html.match(/data-news-anchor="listing:/g)||[]).length,4);assert.equal((html.match(/data-news-anchor="service:/g)||[]).length,4);
-  assert.equal((html.match(/data-news-offer-strip/g)||[]).length,2);assert.match(html,/A separate public announcement/);
-  assert.match(html,/bg-amber-50/);assert.match(html,/bg-teal-50/);assert.match(html,/bg-rose-50/);
+  assert.equal((html.match(/data-news-anchor="job:/g)||[]).length,4);
+  assert.equal((html.match(/data-news-offer-strip/g)||[]).length,3);assert.match(html,/A separate public announcement/);
+  assert.match(html,/bg-amber-50/);assert.match(html,/bg-teal-50/);assert.match(html,/bg-blue-50/);assert.match(html,/bg-rose-50/);
 });
 test('publisher service collection shows its service cards and type label instead of treating them as announcements',()=>{
   const load=setup(),Component=load('src/features/news/components/NewsPublisherCollection.tsx').default;
@@ -54,6 +55,24 @@ test('publisher service collection shows its service cards and type label instea
   const html=renderToStaticMarkup(React.createElement(Component,{page,disabled:false,remember(){},close(){}}));
   assert.match(html,/data-news-collection="services"/);assert.match(html,/>Teenused</);assert.match(html,/Tagasi profiilide juurde/);
   assert.equal((html.match(/data-news-anchor="service:/g)||[]).length,2);assert.doesNotMatch(html,/announcement-/);
+});
+test('job-only publishers show blue job and task cards with current salary semantics and detail links',()=>{
+  const load=setup(),Component=load('src/features/news/components/NewsPublisherGroup.tsx').default;
+  const jobs=[job(1,{content:{...job().content,title:'Remote engineer',workplaceType:'remote',salaryMin:'1250.51',salaryMax:'2400',salaryCurrency:'EUR',salaryPeriod:'month'}}),
+    job(2,{content:{...job().content,title:'Repair the fence',employmentType:'task',salaryMin:'125.51',salaryMax:null,salaryCurrency:'USD',salaryPeriod:'task'}})];
+  const g=parseNewsResponse(groups({groups:[group({previews:[],hasMoreListings:false,announcement:null,jobs})]})).groups[0];
+  const html=renderToStaticMarkup(React.createElement(Component,{group:g,ownIdentityId:I,disabled:false,remember(){},open(){}}));
+  assert.match(html,/data-news-content="jobs"[^>]*bg-blue-50/);assert.match(html,/Kaugtöö/);assert.match(html,/Tööots/);
+  assert.match(html,/1250.51–2400 EUR/);assert.match(html,/125.51 USD kogu töö eest/);
+  assert.match(html,new RegExp('href="/v2/job/'+jobId(1)+'"'));assert.equal((html.match(/data-news-anchor="job:/g)||[]).length,2);
+  assert.doesNotMatch(html,/data-news-content="listings"|data-news-content="services"|data-news-content="announcements"|Muuda|Kustuta/);
+});
+test('job collection uses compact jobs and the correct collection type instead of announcement cards',()=>{
+  const load=setup(),Component=load('src/features/news/components/NewsPublisherCollection.tsx').default;
+  const page=parseNewsResponse(collection({kind:'jobs',items:[job(5),job(6)]}));
+  const html=renderToStaticMarkup(React.createElement(Component,{page,disabled:false,remember(){},close(){}}));
+  assert.match(html,/data-news-collection="jobs"/);assert.match(html,/>Töö</);assert.match(html,/Tagasi profiilide juurde/);
+  assert.equal((html.match(/data-news-anchor="job:/g)||[]).length,2);assert.doesNotMatch(html,/announcement-/);
 });
 test('anonymous page offers sign-in return to News without rendering an actor feed',()=>{
   const load=setup({account:{actor:null,anonymous:true,loading:false,error:null}}),Component=load('src/features/news/components/NewsPage.tsx').default;
