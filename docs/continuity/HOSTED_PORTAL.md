@@ -1,56 +1,47 @@
-# Selqiro — Uudiste logod ja tööpakkumised
+# Selqiro — Uudiste logod ja tööpakkumised vastu võetud
 
-Seis: 16.12.2026. Kasutaja kinnitas teenuste nähtavust Uudistes. Järgmine
-töö on parandada avaldajate logo allikas ning lisada Uudistesse avaldatud
-tööpakkumised ja tööotsad.
+Seis: 17.12.2026 Europe/Tallinn. Kasutaja kinnitas: „logod on olemas ja töö
+on olemas”. Uudiste logode ja tööpakkumiste paranduse paigaldus on lõpetatud.
 
 ## Viimane vastu võetud paigaldus
 
-**6fa50f8** on vastu võetud teenustega Uudiste versioon. Paigaldusraport
-seob sama lähtekoodiga 92/92 testi, ehituse, ühe andmebaasipaigalduse,
-eraldi lugemisega kinnitatud tulemuse ning täpse main-versiooni saatmise.
-Kasutaja kuvatõmmis näitas sama versiooni Ready / Production / main ja
-kasutaja kinnitas teenuse olemasolu Uudistes. Need kasutaja tõendid on
-eraldi paigaldaja kontrollidest; paigaldaja ise brauserit ega Vercelit ei
-kontrollinud. Minimeeritud vastuvõtt: `news-services-accepted-20261216.json`.
-
-## Käesolev töö
-
-Tööharu: `work/uudiste-logod-too-20261216`, lähteversioon
+**46d5142395e1a57f60e72d4c713120ff0c5bd747**, puu
+`f5c12ba92234ef7485cb3c6ba6ef42bfe7256de3`, on paigaldatud main-harusse.
+Selle ainus vanem on vastu võetud teenuste versioon
 `6fa50f80dd0f6ecb6221c08d3cc081eca3c189fc`.
 
-Uudiste avaldaja ja teate autori logo tuleb nüüd samast profiilipildi
-allikast nagu päises. Pildi vahetamine kajastub järgmisel lugemisel;
-eemaldatud pildi asemel ei taastata vana logo. Muudatus ei nõua piltide
-uuesti üleslaadimist ega kirjuta profiilipilte ümber.
+Maci paigaldusraport lõpetas 16.12.2026 kell 12:06:58 Europe/Tallinn:
+104/104 rakendustesti, tööüleandmise kontroll ja ehitus läbisid. Raport seob
+sama lähtekoodi, ühe andmebaasipaigalduse, eraldi ainult lugemisega tehtud
+lõppkontrolli ning täpse main-versiooni saatmise ja tagasilugemise.
 
-Tööpakkumised ja tööotsad saavad avaldaja all sinise jaotise. See hõlmab
-ka kaugtööd ja hübriidtööd. Telefonis kasutatakse olemasolevat külgkeritavat
-rida, mille kaardid ei kahane pakkumiste arvu kasvamisel. Eelvaates on kuni
-neli pakkumist; täielik nimekiri avaneb samas ajavahemikus ja töö detailist
-saab tagasi samasse Uudiste vaatesse.
+Kasutaja lisatud kuvatõmmis näitab sama `46d5142` versiooni
+Ready / Production / main. 17.12 kuvatõmmistel on praegune avaldaja logo nii
+Uudiste grupi päises kui ka teate autoril; nähtav on ka teise avaldaja logo
+ning sinises Töö jaotises avaldatud tööots. Teenused ja teated on samas
+uudisvoos nähtavad. GitHubi värske main-lugemine kattub paigaldatud versiooniga
+ning PR #25 on ühendatud.
 
-Uudis kasutab töö algset salvestatud avaldamisaega. Sobiv olemasolev ajalugu
-lisatakse õigesse nädalasse, muutmine ega pikendamine ei loo uut uudist.
-Lugeja kontrollib töö hetkeolekut; mustandid, eemaldatud, suletud ja aegunud
-pakkumised ei ilmu avalikku Uudiste loendisse.
+Minimeeritud vastuvõtt: `news-jobs-logos-accepted-20261217.json`.
+Teostuse kirjeldus: `../architecture/news-jobs-and-logos-20261216.md`.
+Varasemad kohalikud kontrollid: `tests/news/jobs-integration-proof.json`.
 
-Tehniline kirjeldus: `../architecture/news-jobs-and-logos-20261216.md`.
-Andmebaasiosa: `supabase/releases/profile-news-jobs-v1/`.
-Paigalduspaki koostaja: `scripts/releases/news_jobs/package.py`.
-Kohalike kontrollide täpne ulatus: `tests/news/jobs-integration-proof.json`.
+## Tõendite piir
 
-## Avaldamise piir
+Maci paigaldaja ei kontrollinud Vercelit ega brauserit. Productioni seisund
+ja tegelik kuvamine on eraldi kasutaja kuvatõmmiste ning kinnituse tõendid.
+Selle vastuvõtu käigus ei tehtud uut rakenduse ehitust, SQL-kirjutust,
+piltide üleslaadimist ega main-haru muudatust. Toorraport ja kuvatõmmised
+jäävad privaatseteks tõenditeks; vastuvõtufail sisaldab räsidega seotud
+minimeeritud kontrollitulemusi.
 
-GitHubi tööharu ja eelvaade ei kinnita veel andmebaasi ega Productioni
-paigaldust. Maci paigaldaja kontrollib täpset lähteversiooni, rakenduse teste
-ja ehitust, rakendab andmebaasiosa ühe katsega ning kinnitab tulemuse eraldi
-lugemisega. Seejärel saadab ta kontrollitud versiooni main'i. Raport
-salvestatakse unikaalse nimega Downloads-kausta ja avatakse Finderis.
+## Tööjärg
 
-Kuni selle sammu raport ja sama versiooni Production pole kinnitatud,
-jääb viimane vastu võetud paigaldus **6fa50f8**-ks. Värvide, külgkerimise ega
-teenuste sammu ei ole vaja uuesti paigaldada. Varasem genereeritud
-tööüleandmine kirjeldab värvide sammu; käesolev dokument annab hilisema
-kasutajajuhise ja töö ulatuse. Pildifailide vana hooldusteade ja pakkumiste
-esiletõstmine ei kuulu käesolevasse parandusse.
+Selle paranduse jaoks pole uut paigalduskäsku ega korduspaigaldust vaja.
+Logode ja tööpakkumiste nähtavuse etapp on lõpetatud. Varasemad teenuste,
+värvide ja telefoni külgkerimise vastuvõtud säilivad oma tõendite ulatuses.
+
+Varasem genereeritud tööüleandmine kirjeldab värvide sammu; käesolev
+dokument ja uus vastuvõtufail annavad selle järel kinnitatud seisundi.
+Sealt pärit vanu paigalduskäske ei käsitleta tänase järgmise tegevusena.
+Järgmise funktsiooni teostamist selle vastuvõtuga ei alustata.
