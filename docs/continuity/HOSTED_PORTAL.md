@@ -1,73 +1,76 @@
-# Selqiro — esiletõstetud rida on valmis paigaldamiseks
+# Selqiro — esiletõstmise paigalduse jätkamine
 
-Seis: 18.12.2026 Europe/Tallinn. Viimane vastu võetud Production on
-kompaktse otsingu versioon **c426919**. Uus esiletõstmise kandidaat on
-eraldi tööharul `work/esiletostetud-rida-20261218`.
+Seis: 18.12.2026 Europe/Tallinn. Viimane vastu võetud Production ning eraldi
+loetud remote main on **c426919**. Esiletõstmise kandidaat **51cb64f** on
+kasutaja Macis, kuid selle andmebaasieelkontroll peatus enne kirjutust ja pushi.
+Paranduse tööharu on `work/esiletostetud-lahteolukord-20261218`.
 
-## Paigaldatud alus
+## Paigaldatud alus ja peatunud kandidaat
 
 Main: `c426919748203893aabf7317069625748aba5f9f`, puu
-`979801fe8655267fe05e92735413d1713b7f39b3`.
-Maci lõpetatud raport, GitHubi eraldi lugemine ja kasutaja sama commit'i
-Verceli Ready / Production pilt kinnitavad seda paigaldust.
-Arvuti- ja telefonipildid kinnitavad kompaktseid otsinguridu ning nähtavaid
-filtripaneele; staatilised pildid ei tõenda kõiki filtrite tegevusi.
-Minimeeritud vastuvõtt: `compact-discovery-accepted-20261218.json`.
+`979801fe8655267fe05e92735413d1713b7f39b3`. Maci lõpetatud raport, GitHubi
+lugemine ja kasutaja sama commit'i Verceli Ready / Production pilt kinnitavad
+kompaktse otsingu paigaldust. Minimeeritud vastuvõtt:
+`compact-discovery-accepted-20261218.json`.
 
-Sama versiooni ega varasemaid Uudiste paigaldusi ei korrata. Kasutaja Maci
-hilisemat tööpuud siin värskelt loetud ei ole.
+Esiletõstmise algne kandidaat on `51cb64fbb0b7c6b24e6764f5921bfba95e59bc0c`,
+puu `eaa370c8e609eecbe6a909f827f37f4cfe49c0e9`. Kasutaja 18.12 raport kinnitab:
 
-## Uus kandidaat
+- 84/84 testi, üleandmiskontroll ja Next.js 16.4.6 build läbisid.
+- Üks lõpetatud ja nonce'iga seotud READ ONLY andmebaasieelkontroll.
+- Peatumine `DATABASE_BASELINE_NOT_RECOGNIZED`.
+- `database_apply_count=0`, `push_attempted=false`.
 
-Kuulutuste, Teenuste ja Töö kompaktse otsingu järel on sobivate pakkumiste
-olemasolul keritav esiletõstetud rida. Reas on kuni 15 kaarti; telefonis üks
-kaart ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulikku
-puuteplaadi/sõrme kerimist täiendavad arvuti nooled ja klaviatuur. Rida ei
-liigu ise. „Vaata kõiki” säilitab otsingu ja asukoha tingimused ning avab
-serveris lehekülgedeks jaotatud vaate. Detailist tagasi tulles taastub
-külastuse järjestus ja avatud kaardi koht.
+See on kohalike kontrollide ja peatunud lugemise tõend. See ei kinnita
+esiletõstmise andmebaasiosa paigaldamist ega Productionisse jõudmist.
+Algset pakki, raportit ja päevikut säilitatakse; sama vana paigaldajat ei korrata.
+Minimeeritud tõend: `proofs/featured-discovery-recovery-20261218/stopped-installation.json`.
 
-Tavaloendi loomulik järjestus säilib. Kehtiva õigusega pakkumine saab seal
-märgi ka juhul, kui ta ei mahtunud esimesse 15-sse. Aktiivse profiili vahetus
-peatab vana konteksti päringud. Riigi, filtrite, avalikkuse ja avaldaja
-privaatsusreeglid rakenduvad ka esiletõstetud sisule.
+## Põhjus ja parandus
 
-Täielik käitumine ja piirid: `docs/featured-discovery.md`.
+Sõltuvusleping nimetas pgcrypto 1.3 baidikujulise HMAC-funktsiooni, kuid jättis
+välja sama laienduse standardse tekstivariandi `hmac(text,text,text)`. Range
+ülekoormuste kontroll luges selle tundmatuks. Algse lähtekataloogi muutmine
+ainult selle ühe kirje võrra taastab täpselt kasutaja raporti täheldatud räsi.
 
-## Kontrollid ja tõendite piir
+Parandus lisab tekstivariandi täpse definitsiooni ja omaniku kontrolli. Kõik muud
+määratlemata ülekoormused, definitsioonierinevused ning omanikumuutused põhjustavad
+endiselt keeldumise. Uus native-test kontrollib päris pgcrypto metaandmeid enne
+fikstuuride kohandamist; nii ei saa sama viga kohaliku räsi kohandamise taha jääda.
+Tõend: `supabase/releases/featured-discovery-v1/baseline-correction-proof.json`.
 
-- 84/84 sihitud Node testi seitsmes failis; ESLint 45 faili, 0 viga ja hoiatust.
-- Next.js 16.4.6 build `bRHJv2lHeIo4ahC6KiOi1`: kompileerimine, tüübid ja teed läbisid.
-- Samal build'il 36/36 esiletõstmise ja 20/20 kompaktse otsingu Chromiumi juhtu.
-  Tegelikud komponendid ja tootmis-CSS, sünteetilised andmetranspordid ning
-  Nexti navigeerimise, konto ja keele piir. Lehevigu ega lähtekoodide muutumist
-  kontrolli ajal ei olnud. Päris Nexti ajaloo ja hosted-andmete kontroll on eraldi.
-- Isoleeritud PostgreSQL 17.6 kontrollid: lugejad, TEST-aktiveerimine,
-  nähtavustunnused, õigused, täpne paigaldusleping ja tehingu tagasipööre.
-- Paigaldaja 11 offline-testi läbisid. Töövoog säilitab ühe kirjutuse,
-  eraldi tagasilugemise, täpse commit'i ja ebaselge seisu korral peatumise.
+## Jätkamispakk
 
-Koond: `proofs/featured-discovery-20261218/verification.json`.
-Kohalikud katsed ei võrdu kasutaja Maci paigalduse ega Productioni testiga.
+`selqiro-esiletostetud-jatk-20261218.zip` sisaldab `jatka.py --publish` töövoogu.
+Koostaja on `scripts/releases/featured_discovery_recovery/package.py`.
+Paki manifest seob paranduskandidaadi ühe vanemaga otse `51cb64f` peale ning
+hoiab remote main'i lähteks `c426919`. Uus eraldi päevik lukustab ja kontrollib
+algse peatunud päeviku muutumatust; vana ajalugu ümber ei kirjutata.
 
-## Paigaldus ja järgmine kontroll
+Parandatud täpne kandidaat läbib senised 84 testi, uue üleandmiskontrolli ja ühe
+uue build'i. Põhjus: Tailwind v4 skannib automaatselt ka hoidla dokumente ja
+paigaldajafaile. Nende muutus ei tõesta build'i sisendite samasust isegi siis,
+kui rakenduse põhifailid on muutumatud. Vana õnnestunud build jääb vana kandidaadi
+tõendiks. Uut ebaselge tulemusega build'i ei korrata automaatselt.
 
-`selqiro-esiletostetud-20261218.zip` sisaldab täpse kandidaadiga seotud
-Maci paigaldajat. Järgi paki README-d. Kontrolli lõpetatud JSON-raportit ning
-seejärel sama commit'i Verceli Ready / Production seisu.
+Järgnevad range ainult lugemisega eelkontroll, kõige rohkem üks päevikusse
+salvestatud andmebaasikirjutus ja eraldi tagasilugemine. Alles siis avaldatakse
+täpselt parandatud commit. Ebaselget kirjutust või pushi ei korrata automaatselt.
 
-**Paigaldus ei esiletõsta ühtegi päris pakkumist.** Uus õiguste tabel on tühi.
-Pärisportaalis TEST-kontrolliks on vaja selgelt valitud avaldatud pakkumist,
-profiili, riiki, algust, lõppu ja administraatori toimingut. Paigaldaja ei vali
-neid ise. Sobiva aktiivse esiletõstmiseta rida ruumi ei võta.
+## Kasutuskäitumine ja järgmine kontroll
 
-Tasuline ostmine, hinnad, tasulised perioodid, kassa ja Energy debiteerimine
-jäävad eraldi tööks. Diagnostilised nähtavusvaatlused ei ole arvelduse alus.
-Ükski selle töö lokaalne katse ei ole hosted-andmebaasi kirjutanud, main'i
-muutnud ega päris kampaaniat aktiveerinud.
+Kuulutuste, Teenuste ja Töö otsingu järel on sobivate pakkumiste olemasolul kuni
+15 kaardiga külgsuunas keritav rida. Puuteplaadi ja sõrmega kerimist täiendavad
+arvuti nooled ning klaviatuur. „Vaata kõiki” säilitab filtrid ja külastuse
+järjestuse. Detailist tagasi tulles taastub avatud kaardi koht.
+Käitumise täielik kirjeldus: `docs/featured-discovery.md`.
 
-Pärast paigaldust ja selgelt valitud TEST-esiletõstmist kontrolli rida,
-filtreid ja tagasitulekut arvutis ning telefonis. Seejärel jätkuvad tasulise
-avamise tervik, reklaamid ja avamiseelne lõpetamine. Pikem ajalooline
-`PRODUCT_WORK_QUEUE.md` säilib; praegune etapp on selles failis ja
-`CURRENT_STATE.json` kirjes.
+Paigaldus ei esiletõsta päris pakkumisi. Õiguste tabel alustab tühjana. Päris TEST
+vajab valitud avaldatud pakkumist, profiili, riiki, algust, lõppu ja administraatori
+toimingut. Sobivate aktiivsete esiletõstmisteta rida ruumi ei võta. Tasuline
+ostmine, hinnad, kassa ja Energy debiteerimine jäävad eraldi tööks.
+
+Pärast jätkamist kontrolli uut JSON-raportit ja sama commit'i Verceli Ready /
+Production seisu. Seejärel kontrolli selgelt valitud TEST-esiletõstmisega rida,
+filtreid ja tagasitulekut arvutis ning telefonis. Arenduskeskkonna kohalikke
+katseid ei nimetata hosted-paigalduseks ega päris kasutaja tegevuskatseks.

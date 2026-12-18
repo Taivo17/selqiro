@@ -1,0 +1,85 @@
+{
+  "format": "selqiro-featured-recovery-verification-v1",
+  "recorded_on": "2026-12-18 Europe/Tallinn",
+  "source_parent": "51cb64fbb0b7c6b24e6764f5921bfba95e59bc0c",
+  "remote_base": "c426919748203893aabf7317069625748aba5f9f",
+  "branch": "work/esiletostetud-lahteolukord-20261218",
+  "candidate_binding": "The final single-parent corrective commit, tree and exact finite old/new delta are bound by the sealed continuation manifest. The original source candidate and the older remote main are separate pins.",
+  "native_sql": {
+    "tests": 9,
+    "scenarios": 8,
+    "failed": 0,
+    "skipped": 0,
+    "engine": "PostgreSQL 17.6 with pgcrypto 1.3",
+    "proof": "supabase/releases/featured-discovery-v1/release-native-proof.json",
+    "proof_sha256": "55f29a455be7f77d1c85489fdfb8d5bf443b0f48ab6976ccacb54af1914f316c",
+    "baseline_reconstruction_proof": "supabase/releases/featured-discovery-v1/baseline-correction-proof.json",
+    "baseline_reconstruction_proof_sha256": "c5d8628b6032629ae2169d4eac18ccc0fa089250bbc52165b55163f4583c90c6",
+    "scope": "Canonical crypto is checked before fixture adaptation. Extra overloads, changed definitions and ownership refuse before release objects are created. Original hash mismatch is exactly reproduced. Existing additive apply, rollback and readback checks remain. No hosted writes."
+  },
+  "continuation_tests": {
+    "command": "python3 -I -B tests/featured-discovery-release/recovery.test.py -v",
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "777000c0c26bda546bc9fa2309ba2ebf5661dff75782dc95e250e8041ca72706",
+    "log_bytes": 2879,
+    "scope": "Actual sealed bootstrap, original-evidence lease, accepted verification/database guards and corrective install/publish logic. Source/process/CLI boundaries and input fingerprints are synthetic; no user report contents, real Git writes or hosted execution are included.",
+    "cases": [
+      "Exact original manifest reconstruction and production report pins",
+      "Deterministic package, exact parent/remote/delta/unchanged runtime hashes",
+      "Refuse application, dependency, config or helper changes",
+      "Refuse wrong parent, original lineage or changed report",
+      "Refuse package tampering and SQL symlink before module execution",
+      "Original lock contention, changed cursor/checkpoint/package",
+      "Fresh checks, apply, independent readback and exact publish with unchanged historical evidence",
+      "Original dependency, index or build drift before any source write",
+      "Unexpected local head, remote head or unproven child",
+      "Lost fetch acknowledgement without another fetch",
+      "Lost merge acknowledgement adopts only the journaled exact child",
+      "New input drift after build does not reach SQL and does not repeat build",
+      "Uncertain apply resumes with read-only verification and no second write",
+      "Uncertain push uses independent readback and no second push",
+      "Remote candidate without local push intent cannot complete",
+      "Completed replay creates no new command or checkpoint"
+    ]
+  },
+  "independent_review": {
+    "status": "passed",
+    "blocking_findings": 0,
+    "scope": "Reviewed all continuation runtime/sealer/bootstrap files, focused tests and build-input implications. Independently checked application/config/dependency/test/helper byte equivalence against the parent. Native hash reconstruction was also independently repeated by root."
+  },
+  "runtime_source_sha256": {
+    "scripts/releases/featured_discovery_recovery/README.txt": "fe71a95da1387bfdd3ddd9786d94b9bd966f451d4ccb4dade5b3179adcecb0cc",
+    "scripts/releases/featured_discovery_recovery/bootstrap.py": "00fe67fd6d8ca446f437febe56f89f2a015f419e70d8b498b78ec09a80102215",
+    "scripts/releases/featured_discovery_recovery/package.py": "4c303180abae8c0f3e0a17540ae9719e6e7e2233c18021f30fda2e45b5386451",
+    "scripts/releases/featured_discovery_recovery/prior.py": "83991cb1d1a8f30694a0ec91aeb092022e550e7005939521b93bbac09adbf000",
+    "scripts/releases/featured_discovery_recovery/settings.py": "dfc1f25b138dab41fa2615b21791f9514f2b211701f63e3164986b113cb76752",
+    "scripts/releases/featured_discovery_recovery/source.py": "6b30cedea1a481a9e00c95697552382bd0af8ed449dd40f62d56fc86e550ef24",
+    "scripts/releases/featured_discovery_recovery/workflow.py": "a8102c19bc550a7078994a1da167464db5671299290c4ea61347b68f4cf2605c",
+    "tests/featured-discovery-release/recovery.test.py": "e33f5f678c01a47f1342ec43b80d6014f49bdd8f70150f4413e3e2fadf03f594",
+    "tests/featured-discovery-release/recovery_helpers.py": "272c36837da4cd10e0a61a66bc5dad1f9e4d66e718338112b10800c3705a745f"
+  },
+  "fresh_candidate_gate": {
+    "reason": "Tailwind default automatic source scanning includes changed SQL, Python, JSON, tests and docs. Non-application delta alone does not establish identical build inputs.",
+    "historical_checks_reassigned": false,
+    "original_report_preserved": true,
+    "required_tests": 84,
+    "required_handoff": "matches_current_state",
+    "required_framework": "Next.js 16.4.6",
+    "required_builds_per_journal": 1,
+    "delivery": "Freeze and verify the exact corrective child before producing the final ZIP. Fresh local build/test logs are retained outside Git to avoid modifying source inputs after that build. The Mac continuation repeats the accepted exact-candidate gate using its own current inputs."
+  },
+  "runtime_boundaries": {
+    "accepted_runtime_sources_byte_identical_to_original_package": 16,
+    "original_package_writes": 0,
+    "original_journal_writes": 0,
+    "maximum_database_apply_attempts": 1,
+    "independent_readback_before_push": true,
+    "test_grants": "not_activated",
+    "paid_activation": "closed",
+    "cloud_database_execution": "not_performed",
+    "production_push": "not_performed"
+  },
+  "limits": "Local recovery and native tests do not confirm the user Mac run, hosted installation, Vercel Ready / Production or actual featured usage. Those observations remain separate."
+}

@@ -1,0 +1,24 @@
+{
+  "format": "selqiro-featured-baseline-correction-v1",
+  "status": "passed",
+  "hosted_writes": false,
+  "original_candidate": "51cb64f",
+  "original_expected_sha256": "b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a",
+  "original_observed_sha256": "057bf857921e40ba595f176a998b3c776218f44a583d6127c1ee195f6999f932",
+  "exact_difference": {
+    "path": "dependencies.unexpected_overloads",
+    "expected": [],
+    "observed": [
+      "extensions.hmac(text, text, text)"
+    ]
+  },
+  "canonical_text_hmac": {
+    "owner": "postgres",
+    "signature": "extensions.hmac(text,text,text)",
+    "definition_sha256": "9b0fa943cba1805995e3bc8dcce412a737e4abf44142936c50f60d3fef6aea9b"
+  },
+  "corrected_baseline_sha256": "0633f4d55b607fc9870ec1a5fad10ba63e779774b86fe5c9b32267abeae61ad3",
+  "corrected_installed_sha256": "3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4",
+  "reproduction": "Remove only the text HMAC pinned function from before-catalog.json to reconstruct the original expected catalog; add only its signature to unexpected_overloads to reconstruct the original observed catalog. Hash both with PostgreSQL jsonb::text UTF8 SHA256.",
+  "source_sha256": "de2a248f9f917c25c9e7008a1ece3a870fbf7b7ed8430d86bfc93a1e7903779d"
+}

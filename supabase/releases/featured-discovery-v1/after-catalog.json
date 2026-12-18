@@ -92,6 +92,11 @@
         "definition_sha256": "8775a7fbd71cd0fdf51d9a3864c62399125361f281bbefb032287abe68a1ba1c"
       },
       {
+        "owner": "postgres",
+        "signature": "extensions.hmac(text,text,text)",
+        "definition_sha256": "9b0fa943cba1805995e3bc8dcce412a737e4abf44142936c50f60d3fef6aea9b"
+      },
+      {
         "signature": "horse_publication_private.is_public(uuid)",
         "owner": "postgres",
         "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"

@@ -92,6 +92,11 @@
       "definition_sha256": "8775a7fbd71cd0fdf51d9a3864c62399125361f281bbefb032287abe68a1ba1c"
     },
     {
+      "owner": "postgres",
+      "signature": "extensions.hmac(text,text,text)",
+      "definition_sha256": "9b0fa943cba1805995e3bc8dcce412a737e4abf44142936c50f60d3fef6aea9b"
+    },
+    {
       "signature": "horse_publication_private.is_public(uuid)",
       "owner": "postgres",
       "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"
@@ -240,5 +245,5 @@
     "supabase/repairs/20261210_discovery_publication_order/expected-contract.json",
     "supabase/releases/account-listing-read-fence-v1/expected-contract.json"
   ],
-  "crypto": "extensions.pgcrypto 1.3 canonical native PostgreSQL17.6 function declarations, added by release-builder.mjs"
+  "crypto": "extensions.pgcrypto 1.3 canonical native PostgreSQL17.6 declarations: gen_random_bytes plus both standard hmac overloads. Reviewed owner/definition pins are checked by tests/featured-discovery/build-release.mjs before any fixture adaptation."
 }

@@ -52,6 +52,7 @@ WITH wanted(signature) AS (VALUES
  ('service_publication_private.public_fields(public.services)'),
  ('service_publication_private.visible_to_viewer(uuid)'),
  ('extensions.hmac(bytea,bytea,text)'),
+ ('extensions.hmac(text,text,text)'),
  ('extensions.gen_random_bytes(integer)')
 ), required_columns(relation,name) AS (VALUES
  ('discovery_private.centers','country_code'),
@@ -139,7 +140,7 @@ SELECT jsonb_build_object(
 ) AS result
 ) SELECT jsonb_build_object('dependencies',dependencies.result,'featured',featured.result) AS result FROM dependencies,featured
  ) q;
- IF observed IS DISTINCT FROM 'b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a' THEN
+ IF observed IS DISTINCT FROM '0633f4d55b607fc9870ec1a5fad10ba63e779774b86fe5c9b32267abeae61ad3' THEN
   RAISE EXCEPTION 'FEATURED_INSTALLATION_BASELINE_CHANGED' USING ERRCODE='55000'; END IF;
 END; $featured_guard$;
 
@@ -739,6 +740,7 @@ WITH wanted(signature) AS (VALUES
  ('service_publication_private.public_fields(public.services)'),
  ('service_publication_private.visible_to_viewer(uuid)'),
  ('extensions.hmac(bytea,bytea,text)'),
+ ('extensions.hmac(text,text,text)'),
  ('extensions.gen_random_bytes(integer)')
 ), required_columns(relation,name) AS (VALUES
  ('discovery_private.centers','country_code'),
@@ -826,7 +828,7 @@ SELECT jsonb_build_object(
 ) AS result
 ) SELECT jsonb_build_object('dependencies',dependencies.result,'featured',featured.result) AS result FROM dependencies,featured
  ) q;
- IF observed IS DISTINCT FROM '32d5fb460f5aefba8541885018cd6719e1d78fd58fb1666a0c567c0494df02c4' THEN
+ IF observed IS DISTINCT FROM '3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4' THEN
   RAISE EXCEPTION 'FEATURED_INSTALLATION_VERIFICATION_FAILED' USING ERRCODE='55000'; END IF;
 END; $featured_guard$;
 NOTIFY pgrst, 'reload schema';
@@ -863,6 +865,7 @@ WITH wanted(signature) AS (VALUES
  ('service_publication_private.public_fields(public.services)'),
  ('service_publication_private.visible_to_viewer(uuid)'),
  ('extensions.hmac(bytea,bytea,text)'),
+ ('extensions.hmac(text,text,text)'),
  ('extensions.gen_random_bytes(integer)')
 ), required_columns(relation,name) AS (VALUES
  ('discovery_private.centers','country_code'),
@@ -950,11 +953,11 @@ SELECT jsonb_build_object(
 ) AS result
 ) SELECT jsonb_build_object('dependencies',dependencies.result,'featured',featured.result) AS result FROM dependencies,featured
  ) q
-), state AS (SELECT digest,CASE WHEN digest='b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a' THEN 'before'
- WHEN digest='32d5fb460f5aefba8541885018cd6719e1d78fd58fb1666a0c567c0494df02c4' THEN 'after' ELSE 'unknown' END state FROM observed)
+), state AS (SELECT digest,CASE WHEN digest='0633f4d55b607fc9870ec1a5fad10ba63e779774b86fe5c9b32267abeae61ad3' THEN 'before'
+ WHEN digest='3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4' THEN 'after' ELSE 'unknown' END state FROM observed)
 SELECT jsonb_build_object('format','selqiro-profile-news-release-v1',
  'run_nonce','__RUN_NONCE__','stage','apply','state',state,
  'recognized',state IN('before','after'),'news_verified',state='after','authority_verified',state='after',
- 'read_only',false,'baseline_sha256','b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a',
+ 'read_only',false,'baseline_sha256','0633f4d55b607fc9870ec1a5fad10ba63e779774b86fe5c9b32267abeae61ad3',
  'installed_sha256',CASE WHEN state='before' THEN NULL ELSE digest END) AS result FROM state;
 COMMIT;

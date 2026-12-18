@@ -28,6 +28,21 @@ export async function prepareReleaseFixture(db){
 export const catalog=async db=>(await db.query(read('catalog-query.sql'))).rows[0].result;
 export const pgHash=async(db,value)=>(await db.query("SELECT encode(sha256(convert_to($1::jsonb::text,'UTF8')),'hex') hash",[value])).rows[0].hash;
 
+export function assertCanonicalCryptoDependencies(dependencies,contract){
+ const expected=contract.functions.filter(value=>value.signature.startsWith('extensions.'));
+ assert.deepEqual(expected.map(value=>value.signature),[
+  'extensions.gen_random_bytes(integer)',
+  'extensions.hmac(bytea,bytea,text)',
+  'extensions.hmac(text,text,text)',
+ ],'the reviewed contract must pin both standard HMAC overloads');
+ assert(expected.every(value=>value.owner==='postgres'&&/^[0-9a-f]{64}$/.test(value.definition_sha256)));
+ assert.deepEqual(dependencies.functions.filter(value=>value.signature.startsWith('extensions.')),expected,
+  'native pgcrypto definitions and owners must match reviewed pins before fixture adaptation');
+ assert.deepEqual(contract.unexpected_overloads,[],'the contract must not permit undeclared overloads');
+ assert.deepEqual(dependencies.unexpected_overloads,contract.unexpected_overloads,
+  'undeclared same-name overloads must fail before fixture adaptation');
+}
+
 const prerequisite=`DO $featured_authority$
 BEGIN
  IF current_user<>'postgres' OR NOT has_database_privilege(current_user,current_database(),'CREATE')
@@ -86,12 +101,8 @@ export async function build(){
  try{
   await prepareReleaseFixture(db);
   const nativeBefore=await catalog(db),dep=JSON.parse(read('dependency-contract.json'));
-  const cryptoFunctions=nativeBefore.dependencies.functions.filter(value=>value.signature.startsWith('extensions.'));
-  assert.equal(cryptoFunctions.length,2);assert(cryptoFunctions.every(value=>value.owner==='postgres'&&/^[0-9a-f]{64}$/.test(value.definition_sha256)));
-  dep.functions=[...dep.functions.filter(value=>!value.signature.startsWith('extensions.')),...cryptoFunctions]
-   .sort((a,b)=>a.signature<b.signature?-1:a.signature>b.signature?1:0);
-  fs.writeFileSync(path.join(dir,'dependency-contract.json'),JSON.stringify(dep,null,2)+'\n');
-  const expectedDependencies={functions:dep.functions,columns:dep.columns,unexpected_overloads:[]};
+  assertCanonicalCryptoDependencies(nativeBefore.dependencies,dep);
+  const expectedDependencies={functions:dep.functions,columns:dep.columns,unexpected_overloads:dep.unexpected_overloads};
   const before={dependencies:expectedDependencies,featured:nativeBefore.featured};
   for(const file of modules)await db.exec(read(file));
   const nativeAfter=await catalog(db),after={dependencies:expectedDependencies,featured:nativeAfter.featured};

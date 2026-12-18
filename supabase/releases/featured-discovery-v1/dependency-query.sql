@@ -28,6 +28,7 @@ WITH wanted(signature) AS (VALUES
  ('service_publication_private.public_fields(public.services)'),
  ('service_publication_private.visible_to_viewer(uuid)'),
  ('extensions.hmac(bytea,bytea,text)'),
+ ('extensions.hmac(text,text,text)'),
  ('extensions.gen_random_bytes(integer)')
 ), required_columns(relation,name) AS (VALUES
  ('discovery_private.centers','country_code'),

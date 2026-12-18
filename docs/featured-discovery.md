@@ -87,16 +87,32 @@ ja reklaamikampaaniate müük ei kuulu sellesse paigaldusse.
 
 ## Paigaldus ja tõendite piir
 
-Alus on kasutaja poolt vastu võetud `c426919` kompaktse otsingu paigaldus.
-Uus tööharu on `work/esiletostetud-rida-20261218`. Paigalduspaki koostab
-`scripts/releases/featured_discovery/package.py` ühest täpsest kandidaadist.
-Maci paigaldaja kontrollib lähtekoode, sihitud teste, üleandmist, värsket build'i
-ning andmebaasi täpset enne/pärast-lepingut. Ebaselget SQL-kirjutust, build'i või
-push'i automaatselt ei korrata. Main'i avaldamisele eelneb eraldi andmebaasi
-tagasilugemine.
+Productioni alus on kasutaja poolt vastu võetud `c426919` kompaktse otsingu
+paigaldus. Esiletõstmise algne kandidaat `51cb64f` jõudis kasutaja Maci: 84 testi,
+üleandmiskontroll ja build läbisid. Selle ainus andmebaasieelkontroll peatus
+`DATABASE_BASELINE_NOT_RECOGNIZED`; kirjutuskatseid ja main-pushi ei olnud.
 
-Andmebaasi leping ja kohalikud native PostgreSQL kontrollid on kirjeldatud
-`supabase/releases/featured-discovery-v1/README.md` failis. Kasutajaliidese
-kontrolltõendid koondatakse faili `proofs/featured-discovery-20261218/verification.json`.
-Sünteetilised kohalikud katsed ei asenda kasutaja Maci raportit, Verceli sama
-commit'i Production kinnitust ega päris telefoni tegevuskatset.
+Põhjus on täpselt taastatud: pgcrypto 1.3 standardne `hmac(text,text,text)` jäi
+sõltuvuslepingus deklareerimata. Parandus lisab selle omaniku ja definitsiooni
+kontrolli ning jätab tundmatute erinevuste keelu alles. Algne native-test kohandas
+kogu fikstuuri räsi; uus test kontrollib krüptosõltuvusi enne seda kohandamist.
+
+Jätkamise tööharu on `work/esiletostetud-lahteolukord-20261218` ning koostaja
+`scripts/releases/featured_discovery_recovery/package.py`. Eraldi jätkamispakk
+seob muutumatu algse raporti, parandatud SQLi ja ühe vanemaga paranduskandidaadi.
+Vana pakki ega päevikut ei muudeta. Parandatud kandidaat läbib senised 84 testi,
+üleandmiskontrolli ja ühe uue build'i, sest Tailwind skannib ka hoidla muid
+tekstifaile. Algse kandidaadi build'i ei omistata paranduskandidaadile.
+
+Andmebaasi eelkontroll ja eraldi tagasilugemine jäävad kohustuslikuks; kirjutusi
+saab olla kõige rohkem üks. Ebaselget kirjutust, build'i või pushi automaatselt
+ei korrata. Main'i avaldamisele eelneb parandatud lepingule vastav tagasilugemine.
+
+Algne kohalike kontrollide ajalugu:
+`proofs/featured-discovery-20261218/verification.json`.
+Peatumise minimeeritud tõend ja paranduse kontrollid:
+`proofs/featured-discovery-recovery-20261218/`.
+Andmebaasi leping ja isoleeritud PostgreSQLi kontrollide piir:
+`supabase/releases/featured-discovery-v1/README.md`.
+Need ei asenda jätkamise Maci raportit, Verceli sama commit'i Production kinnitust
+ega päris telefoni tegevuskatset.

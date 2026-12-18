@@ -102,6 +102,21 @@ permissions. Unknown metadata refuses installation instead of updating the
 expected authority automatically. No provider secret or user row is part of the
 metadata receipts.
 
+Both standard HMAC overloads, `hmac(bytea,bytea,text)` and
+`hmac(text,text,text)`, have explicit owner and definition pins. The builder checks
+the real native pgcrypto catalog against those reviewed pins before constructing
+release hashes; it never replaces those pins with newly observed definitions.
+Every other same-name overload still refuses installation.
+
+The first candidate omitted the standard text HMAC overload from the dependency
+allowlist. The exact original expected and observed catalog hashes can be
+reconstructed by changing only that overload entry. `baseline-correction-proof.json`
+records this minimized evidence without report contents, user data or project
+identifiers. The native regression reproduces both hashes with PostgreSQL's own
+JSONB serialization, verifies canonical crypto before fixture adaptation, and
+confirms that additional overloads, changed definitions and ownership still block
+installation before any release object is created.
+
 To rebuild the generated SQL and hashes after an intentional module change:
 
 ```sh
