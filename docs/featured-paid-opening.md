@@ -1,6 +1,6 @@
 # Tasulise esiletõstmise ettevalmistus
 
-18.12.2026 · hinnastuse lähtekood; tasuline teenus ei ole avatud.
+19.12.2026 · stardihinnad kinnitatud; tasuline teenus ei ole avatud.
 
 ## Lähteseis
 
@@ -13,6 +13,26 @@ Järgmine kokkulepitud etapp on tasulise esiletõstmise tervik. Selle esimene
 osa on kontrollitav hinnakiri ja serveris koostatav hinna eelvaade. Olemasolev
 tasuta TEST-toiming jääb omaette: selle 1, 3 ja 7 päeva valikud ei määra
 tasulise teenuse pakette.
+
+## Kinnitatud stardihinnad
+
+Kasutaja kinnitas 19.12.2026 hinnakirja ettepaneku:
+
+| Esiletõstmise kestus | Hind | Euroväärtus Energy baashinnaga ostes |
+| --- | ---: | ---: |
+| 1 päev | 100 Energy | 1 € |
+| 7 päeva | 300 Energy | 3 € |
+| 30 päeva | 700 Energy | 7 € |
+
+Energy baasostuhind on **100 Energy / 1 €** ja eurodes juurdeostu miinimum
+**1 €**. Sama stardihind kehtib kuulutustele, hobusekuulutustele, teenustele
+ja tööpakkumistele ning eraisikule ja ettevõttele. Need on kinnitatud
+äritingimused; tootmiskataloogi pole nende alusel avatud.
+
+Hinnakirja kinnitus ei määra makseteenust, müüja riiki ega arvelduskontot,
+maksuseadistust, avatud müügiturge ega teiste valuutade hindu. Kasutaja uurib
+mitme valuuta makseid ja Stripe'i võimalikku krüptotuge; krüptomakse pole
+esimese avamise nõue. Makseviisi ja valuuta valik ei ava iseenesest uut turgu.
 
 ## Kasutaja teekond
 
@@ -51,8 +71,8 @@ luba neid piiranguid laiendada.
 
 `src/server/featured-pricing/` sisaldab versioonitud hinnakirja kontrolli,
 hinna leidmist ja muutumatu hinna eelvaate koostamist. Tootmiskonfiguratsioon
-on suletud. Numbrilised hinnad, perioodid ja kehtivusajad on ainult
-sünteetilistes katseandmetes.
+on suletud. Rakenduse arvulised seadistused on endiselt ainult sünteetilistes
+katseandmetes; eespool kinnitatud hinnad on praegu dokumenteeritud otsus.
 
 Eelvaade on **allkirjastamata andmeobjekt**, mis ei anna õigust Energyt
 kulutada, makset alustada ega esiletõstmist aktiveerida. See ei asenda
@@ -66,11 +86,14 @@ veel ei kutsu. Andmebaasi skeem ja esiletõstmise õigused jäävad seniseks.
 
 ## Kontrollimise ulatus
 
-Sihitud katsed peavad kontrollima suletud turgu, vale pakkumisriiki,
-riigihinna eelistamist, puuduvat või vastuolulist seadistust, hinnaversiooni
-ja kehtivusaja piire, täisarvude ületäitumist ning koostatud eelvaate
-tingimuste säilimist. Uue lähtekoodi tüübi- ja koostekontroll tehakse värske
-build'iga. Täpsed tulemused seotakse eraldi lähtekoodiräsidega.
+Hinnastuse lähtekood `27818a99b45f50936874b047eb1673d5d9a61002` läbis
+20/20 sihitud testi, keelele vastava lint-kontrolli ja värske build'i.
+Kontrollid hõlmavad suletud turgu, vale pakkumisriiki, riigihinna eelistamist,
+puuduvat või vastuolulist seadistust, hinnaversiooni ja kehtivusaja piire,
+täisarvude ületäitumist ning eelvaate tingimuste säilimist. Tulemused ja
+muutumatud sisendid on seotud välises kontrollkoondis selle lähtekoodiga.
+19.12 hinnakinnituse muudatus on ainult dokumentatsioon; uut rakenduse
+build'i ega uut Productioni paigaldust sellega ei väideta.
 
 Need katsed ei tõenda makse kinnitamist, samaaegsete ostude arvestust ega
 tasulist aktiveerimist. Kasutajaliides ei muutu, seetõttu varem vastu võetud
@@ -80,15 +103,13 @@ arvuti- ja telefonikujunduse katset ei korrata selle serverimooduli pärast.
 
 Enne müügis oleva paketi ühendamist tuleb kinnitada:
 
-- perioodid ja Energy hinnad ning millistel pakkumisliikidel need kehtivad;
-- avatud müügiriigid, juurdeostu rahaline hind ja toetatud valuuta;
-- makseteenus ning arveldaja andmed ja maksedokumentide korraldus;
+- avatud müügiriigid, toetatud maksevaluutad ja nende hinnastamise kord;
+- makseteenus, müüja riik ja arvelduskonto, maksud ning maksedokumendid;
+- hinnapakkumise kehtivusaeg ja aegunud tingimuste uus kinnitamine;
 - esiletõstmise katkestamise ja ebaõnnestunud täitmise käsitlus.
 
-Kasutaja palus koostada konkreetse stardihinnakirja ettepaneku. Ettepanek
-esitatakse talle eraldi; hinnad vajavad enne müügis kasutamist kinnitamist.
-Ühtegi katsehinda ega vana dokumendi arvulist näidet ei käsitleta kinnitatud
-müügihinnana.
+Stardihinnad on kinnitatud eespool olevas jaotises. Testifiktuuride või vanade
+dokumentide teisi arvulisi näiteid ei käsitleta müügihindadena.
 
 Tehniliselt järgneb püsiv serveripoolne tellimus, mis seob kinnitatud
 tingimused, õige profiili rahakoti ja esiletõstmise õiguse. Korduv kinnitus

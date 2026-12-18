@@ -1,6 +1,6 @@
 # Selqiro — paigaldatud kujundus ja tasulise esiletõstmise alus
 
-Seis: 18.12.2026 Europe/Tallinn. Viimane vastu võetud Production on
+Seis: 19.12.2026 Europe/Tallinn. Viimane vastu võetud Production on
 **a88ae1c**; selle etapi alguses värskelt ja sõltumatult loetud remote main
 vastab samale commit'ile. Käimasolev lähtekoodi tööharu on
 `work/esiletostmine-hinnastuse-alus-20261218`.
@@ -37,7 +37,7 @@ lõpuaja ja lõpetamise nupu nähtavuse. Lõpetamistehingut ega telefoni
 haldusvoogu kujunduse vastuvõtt ei lisa. Ka varasemad esiletõstmise,
 kompaktse otsingu ning uudiste vastuvõtud säilivad oma ulatuses.
 
-## Käimasolev etapp: hinnastuse lähtekood
+## Käimasolev etapp: kinnitatud hinnad ja tellimuse ühendus
 
 Kasutaja „jätkame” järel on järgmine kokkulepitud etapp tasulise esiletõstmise
 tervik. Praegune **SOURCE-ONLY** osa on deterministlik versioonitud
@@ -46,12 +46,18 @@ hinnakataloog ning mitteostetav serveri hinnapakkumise **PREVIEW** asukohas
 `docs/featured-paid-opening.md`; mooduli leping asub
 `src/server/featured-pricing/README.md`.
 
-Tootmiskataloogi ligipääs jääb suletuks. Numbrilised hinnad, perioodid ja
-kehtivusajad on ainult testifiktuurides. Kommertshindu, müügiperioode,
-hinnapakkumise TTL-i ega maksepakkujat pole heaks kiidetud. Kasutaja palus
-koostada konkreetse stardihinnakirja ettepaneku; see esitatakse talle eraldi
-ning vajab enne müügis kasutamist kinnitamist.
-Senise tasuta TEST-i 1/3/7 päeva ei ole müügiperioodide heakskiit.
+Kasutaja kinnitas 19.12.2026 stardihinnad: **1/7/30 päeva =
+100/300/700 Energyt**, euroväärtusega **1/3/7 €** baashinnaga ostes.
+Energy baasostuhind on **100 ühikut / 1 €** ja eurodes juurdeostu miinimum
+**1 €**. Sama stardihind kehtib kuulutusele, hobusekuulutusele, teenusele ja
+tööpakkumisele ning eraisikule ja ettevõttele.
+
+Tootmiskataloog jääb suletuks; kinnitatud hinnad on praegu dokumenteeritud
+otsus. Maksepakkujat, müüja riiki/arvelduskontot, maksuseadistust, avatud
+turge, teiste valuutade hindu ega hinnapakkumise TTL-i pole kinnitatud.
+Kasutaja uurib mitme valuuta makseid ja Stripe'i hilisemat krüptovõimalust;
+krüptomakse pole esimese avamise nõue. Senise tasuta TEST-i 1/3/7 päeva
+valikud säilivad omaette ega määra tasulisi pakette.
 
 See osa ei lisa API-route'i, kasutajaliidest, migratsiooni, DB-ühendust,
 makset, rahakoti muutmist ega esiletõstmise õigust. PREVIEW ei ole püsiv
@@ -61,20 +67,22 @@ native-kerimine ning vastu võetud kaartide kujundus säilivad.
 
 ## Selle etapi kontrollid ja järgmine ühendus
 
-Sihitud katsed asuvad `tests/featured-pricing/`. Need peavad kontrollima
-kataloogi ja hinnapakkumise determinismi, versiooni, lubatud turgu,
-serveri valitud hinnareegleid, täisarvude/kehtivusaja piire ning suletud
-tootmispääsu. Lõpetatud lähtekoodi ja tööjärjega tuleb teha
-üleandmiskontroll ning värske build. Täpsed tulemused ja sisendiräsid
-seotakse välises kontrollkoondis; siin ei väideta uue koodi testide ega
-build'i õnnestumist ette.
+Hinnastuse lähtekood **27818a99b45f50936874b047eb1673d5d9a61002**,
+puu `e1cb9321b55d61b9098264aad923c365dfeeaeb3`, läbis **20/20 sihitud testi**,
+üleandmiskontrolli, keelele vastava lint-kontrolli ja värske build'i.
+Katsed asuvad `tests/featured-pricing/`; need kontrollivad determinismi,
+versiooni, lubatud turgu, serveri valitud hinnareegleid, täisarvude ja
+kehtivusaja piire ning suletud tootmispääsu. Täpsed tulemused ja muutumatud
+sisendid on seotud välises kontrollkoondis nimetatud lähtekoodiga.
+19.12 hinnakinnituse uuendus on ainult dokumentatsioon; see ei lisa uut
+rakenduse build'i ega kinnita päris makset või uut Productioni paigaldust.
 
 Selle eraldiseisva lähtekoodialuse jaoks pole uut Maci paigalduspaki käsku
 ega kinnitatud uut Productioni paigaldust. Kujunduse varasemat
 paigalduskäsku ei korrata hinnastuse töö tegemiseks.
 
-Pärast kommertstingimuste kinnitamist järgneb eraldi päris tasulise
-tellimuse tehing: kinnitatud tingimuste, õige profiili Energy arvestuse
+Kinnitatud stardihindadega järgneb eraldi püsiva tasulise tellimuse tehing:
+kinnitatud tingimuste, õige profiili Energy arvestuse
 ja esiletõstmise õiguse sidumine koos korduse ning katkestuse käsitlusega.
 Energy juurdeost, maksepakkuja serverikinnitus ja arvestusdokument tuleb
 ühendada enne tasulise teenuse avamist. Praegune PREVIEW neid samme

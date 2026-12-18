@@ -1,25 +1,25 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 18.12.2026 Europe/Tallinn — kujundus a88ae1c vastu võetud; tasulise esiletõstmise hinnastuse alus
+Seisukirje: 19.12.2026 Europe/Tallinn — hinnastuse alus 27818a9 valmis; stardihinnad kinnitatud
 
 ## Praegune checkpoint
 
-Esiletõstetud ridade ja kaartide kujundus a88ae1c on paigaldatud; Maci raport, sõltumatu main’i lugemine, Verceli Ready / Production ning kasutaja arvuti- ja telefonivaated on eraldi kinnitatud. Kasutaja „jätkame” järel on järgmine etapp tasuline esiletõstmine. Lähtekoodis on ette valmistatud hinnastuse alus: deterministlik versioonitud hinnakataloog ja mitteostetav serveri hinnapakkumise PREVIEW. Kommertshindu, müügiperioode ega hinnapakkumise kehtivusaega pole heaks kiidetud.
+Esiletõstetud ridade ja kaartide kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastuse lähtekood 27818a9 sisaldab versioonitud hinnakataloogi ja mitteostetavat serveri PREVIEW-d; selle 20/20 testi ning värske build on kinnitatud. Kasutaja kinnitas 19.12 stardihinnad: 1/7/30 päeva maksavad 100/300/700 Energyt ehk baashinnaga 1/3/7 €. Energy baasostuhind on 100 ühikut / 1 € ja eurodes juurdeostu miinimum 1 €. Tasuline teenus on suletud; makseteenus, arveldaja, müügiturud, teiste valuutade hinnastus ja hinnapakkumise kehtivusaeg vajavad veel otsust.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** a88ae1cee063ecf74620248824420716c14cb7fa, puu 441b653994dbbd98d5a62f77ef30e92522d80342. Minimeeritud vastuvõtt: docs/continuity/featured-visuals-accepted-20261218.json.
-- **Käimasolev tööharu:** work/esiletostmine-hinnastuse-alus-20261218. Lähteks on vastu võetud a88ae1c; lõplikud koodi- ja build’i sisendiräsid seotakse välises kontrollkoondis.
-- **Töö ulatus:** SOURCE-ONLY: src/server/featured-pricing. Tootmiskataloogi ligipääs jääb suletuks; arvulised näited ainult testides. Ei lisata route’i, kasutajaliidest, migratsiooni, andmebaasiühendust, makset ega esiletõstmise õigust. Selle aluse jaoks pole uut Maci paigalduspaki käsku.
-- **Tõendi piir:** Uue aluse sihitud testid, üleandmiskontroll ja värske build tuleb kinnitada lõpetatud sisendiga. Täpsed tulemused jäävad välisesse koondisse, et tõendifaili kirjutamine ei muudaks build’i sisendit. Paigaldatud kujunduse tõendid ei kinnita hilisema hinnastusaluse valmimist.
+- **Käimasolev tööharu:** work/esiletostmine-hinnastuse-alus-20261218. Kontrollitud lähtekood: 27818a99b45f50936874b047eb1673d5d9a61002, puu e1cb9321b55d61b9098264aad923c365dfeeaeb3; vanem on paigaldatud a88ae1c. Praegune hinnakinnituse uuendus puudutab ainult dokumentatsiooni.
+- **Töö ulatus:** SOURCE-ONLY: src/server/featured-pricing. Tootmiskataloog jääb suletuks; kinnitatud hinnad on dokumenteeritud, rakenduse arvulised seadistused on ainult testides. Ei lisata route’i, kasutajaliidest, migratsiooni, DB-ühendust, makset ega esiletõstmise õigust. Uut Maci paigalduskäsku pole.
+- **Tõendi piir:** 20/20 sihitud testi, lint ja värske build on kinnitatud lähtekoodile 27818a9 sama muutumatu sisendiga. Täpsed tulemused jäävad välisesse koondisse. Dokumentatsiooni hinnakinnitus ei ole uus build ega Productioni paigaldus; kujunduse vastuvõtt ei tõenda maksevoogu.
 - **GitHubi luba:** Kasutaja kinnitatud töö ja varasem lähtekoodi, testide ning minimeeritud tööjärje tööharule salvestamise luba säilivad. PR-i see töö ei loo. Main/Production muutuvad kasutaja kontrollitud Maci paigaldusega.
 
 ## Tegelik kohalik katse
 
 - Paigaldatud a88ae1c Maci raport kinnitab 30/30 testi, üleandmiskontrolli, sama sisendiga värsket build’i ja kontrollitud push’i. See on kujundusversiooni tõend.
-- Uue hinnastusaluse sihitud katsed peavad kontrollima determinismi, kataloogiversiooni, lubatud turgu, serveri valitud hinnareegleid, täisarvude ja kehtivusaja piire, PREVIEW mitteostetavust ning suletud tootmispääsu. Testandmed ei kinnita ärilisi hindu, perioode ega TTL-i.
-- Üleandmiskontroll ja värske build tehakse pärast lähtekoodi ning tööjärje lõpetamist. Täpsed tulemused ja sisendiräsid jäävad välisesse kontrollkoondisse; uue koodi õnnestumist see seisukirje ette ei kinnita.
+- Hinnastusaluse 27818a9 kõik 20 sihitud testi läbisid; kontrollitud on determinism, kataloogiversioon, lubatud turg, serveri valitud hinnareeglid, täisarvude ja kehtivusaja piirid, PREVIEW mitteostetavus ning suletud tootmispääs. Testifiktuurid ei määra äritingimusi.
+- Lähtekood 27818a9 läbis üleandmiskontrolli, keelele vastava lint-kontrolli ja värske build’i. Täpsed tulemused ja samad sisendiräsid on välises kontrollkoondis. 19.12 hinnakinnituse uuendus on ainult dokumentatsioon; selle jaoks uut rakenduse build’i ei väideta.
 
 ## Production / kasutajaliides
 
@@ -30,7 +30,7 @@ Esiletõstetud ridade ja kaartide kujundus a88ae1c on paigaldatud; Maci raport, 
 
 ## Üks järgmine töö
 
-Vaata koos kasutajaga läbi tema soovitud stardihinnakirja ettepanek ja kinnita kommertstingimused. Lähtekoodis on hinnastuse kataloog ja mitteostetav serveri PREVIEW; täpsed sihitud kontrolli- ning build’i tulemused on eraldi kontrollkoondis. Kinnitatud tingimuste järel järgneb eraldi päris tasulise tellimuse tehing ja Energy juurdeostu maksepakkuja ühendus. Selle eraldiseisva lähtekoodialuse jaoks pole uut Maci paigalduskäsku; kujunduse paigaldajat ei korrata.
+Koosta püsiva tasulise tellimuse ning Energy arvestuse ühendus kinnitatud stardihindadega. Täpsusta makseteenus, müüja riik/arvelduskonto, müügiturud ja maksevaluutad enne päris maksete avamist. Kasutaja uurib Stripe’i mitme valuuta ja hilisema krüptomakse võimalust; krüpto pole esimese avamise nõue. PREVIEW ei ole veel ostetav tellimus. Selle dokumentatsiooniuuenduse jaoks pole uut Maci paigalduskäsku; kujunduse paigaldajat ei korrata.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
@@ -38,7 +38,7 @@ Vaata koos kasutajaga läbi tema soovitud stardihinnakirja ettepanek ja kinnita 
 
 - docs/continuity/featured-visuals-accepted-20261218.json — a88ae1c Maci/main/Verceli ning arvuti- ja telefonivaate minimeeritud vastuvõtt.
 - docs/continuity/HOSTED_PORTAL.md — paigaldatud kujundus ning ainult lähtekoodis tehtava hinnastusaluse eraldi seis.
-- docs/featured-paid-opening.md — tasulise terviku ulatus, lahtised äritingimused ja järgnev tellimuse/makse ühendus.
+- docs/featured-paid-opening.md — 19.12 kinnitatud stardihinnad, veel lahtised äritingimused ning järgnev tellimuse/makse ühendus.
 - src/server/featured-pricing/README.md — hinnakataloogi ja mitteostetava PREVIEW leping; tootmishinnad suletud.
 - tests/featured-pricing/ — sihitud kontrollid; näitarvud on ainult testifiktuurid.
 - docs/featured-management.md — olemasolev tasuta TEST-voog; 1/3/7 päeva ei ole kommertstingimuste heakskiit.
@@ -56,7 +56,7 @@ Vaata koos kasutajaga läbi tema soovitud stardihinnakirja ettepanek ja kinnita 
 - Esiletõstetud reas kuni 15 kaarti; telefonis üks ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulik külgkerimine, vabatahtlikud nooled ja klaviatuur. Vaata kõiki säilitab filtrid ja külastuse järjestuse. Automaatset liikumist ega püstkerimise ülevõtmist pole.
 - Järjekord: esiletõstetud rida, Minu ala tasuta TEST-juhtimine ja kaartide kujundus on vastu võetud → lähtekoodi hinnastusalus → kinnitatud tingimustega tasulise tellimuse tervik → reklaamid → avamiseelne lõpetamine. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne režiim jäävad eraldi töödeks.
 - Tavaline osalemine ei sõltu Energy ostust. AI päringuteed jäävad suletuks. Privaatne esiletõstmise õigus ei usalda vanu owner-muudetavaid boost-välju; ainult aktiivse administraatori selge TEST-toiming. Praegune alus ei ava ostu, makset, Energy debiteerimist ega tasulist õigust.
-- Hinnastuse arvulised näited kuuluvad ainult testidesse; tootmishinnad, müügiperioodid, hinnapakkumise TTL ja maksepakkuja vajavad eraldi otsust. Versioonitud kataloog ja serveri PREVIEW ei ole ostetav tellimus ega hinnalubadus. Tootmispääs jääb suletuks; route’i, kasutajaliidest, DB-d ega migratsiooni selles etapis ei lisata.
+- 19.12 kinnitatud stardihinnad: 1/7/30 päeva = 100/300/700 Energyt ehk baashinnaga 1/3/7 €, 100 Energy / 1 € ja eurodes juurdeostu miinimum 1 €. Sama hind kõigile neljale pakkumisliigile, eraisikule ja ettevõttele. Kinnitus ei ava turge, valuutasid ega makseid. TTL, makseteenus, müüja/arveldaja ja maksuseadistus on lahtised; kataloog ja PREVIEW ei ole ostetav tellimus.
 - Nähtavusvaatlused on diagnostilised: nähtavas vahelehes vähemalt 50% kaardi geomeetrilisest vaatealast ühe katkematu sekundi vältel, filtripaneeli ajal peatatud. Fikseeritud päise/alumise riba kattuvad pikslid pole eraldi lahutatud. See ei tõenda inimese tähelepanu ega ole maksete alus.
 - V1 kasutajaliides on suletud; V2 vajalikud jagatud API-d ja Auth/konto/identiteedid säilivad. 09.12 otsuse järgi vana testisisu säilitamine pole nõue, kuid see otsingumuudatus sisu ei kustuta. Minu ala kustutamise valib ja kinnitab kasutaja. Konto sulgemine/taastamine jääb eraldi tööks; Auth/konto-oleku tehing tuleb lõpetada enne sisu/profiili lukkude võtmist.
 - Tehinguliigi teadmata väärtus jääb teadmata kuni omaniku valikuni. Valuuta-, hinna-, rendiühiku-, kinnisvara seisukorra ja hobuste reeglid säilivad; ajaloolisi avaldamiskviitungeid ega sõnumikaarte ei kirjutata ümber.
