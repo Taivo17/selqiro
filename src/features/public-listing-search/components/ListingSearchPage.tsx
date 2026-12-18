@@ -13,6 +13,8 @@ import { useLocationResults } from "../../../shared/discovery/useLocationResults
 import { clearDiscoveryFilters } from "../../../shared/discovery/discoveryLocation";
 import { readMarketplaceDiscoveryFilters } from "../../../shared/discovery/discoveryFilters";
 import { searchMarketplaceByLocation } from "../../../shared/discovery/locationSearchClient";
+import DiscoverySearchBar from "../../../shared/discovery/DiscoverySearchBar";
+import DiscoveryLocationSummary from "../../../shared/discovery/DiscoveryLocationSummary";
 import DiscoveryLocationPicker from "../../../shared/discovery/DiscoveryLocationPicker";
 import LocationResults from "../../../shared/discovery/LocationResults";
 import SearchFilters from "./SearchFilters";
@@ -39,23 +41,14 @@ export default function ListingSearchPage() {
   }
   const clear = () => url.replace(clearDiscoveryFilters(url.params));
   const count = publicFilterCount(input), category = publicCategoryPath(input, uiLanguage), condition = searchConditionLabel(input.condition, uiLanguage);
-  return <div className="min-w-0 space-y-5">
+  return <div className="min-w-0 space-y-4">
     <V2DiscoveryTypeSwitcher active="products" search={url.serialized} />
-    <header><h1 className="text-3xl font-black sm:text-4xl">{t("listings")}</h1><p className="mt-2 text-sm text-neutral-600">{t("search_by_keywords_and_refine_the_results_with_filters")}</p></header>
-    <div className="sticky z-30 -mx-1 rounded-2xl border border-amber-200 bg-white p-2 shadow-sm transition-[top] duration-200 motion-reduce:transition-none" style={{top: `calc(var(--v2-header-visible-height, ${headerHeight}px) + 8px)`}}>
-      <form role="search" className="flex min-w-0 items-center gap-2" onSubmit={event => event.preventDefault()}>
-        <label className="min-w-0 flex-1"><span className="sr-only">{t("search_listings")}</span>
-          <input type="search" value={input.query} maxLength={160} placeholder={t("search_listings_2")} aria-describedby="public-search-help"
-            className="min-h-11 w-full min-w-0 rounded-xl bg-neutral-50 px-3 py-2 text-base outline-none focus:ring-2 focus:ring-amber-500"
-            onChange={event => change({query: event.target.value})} />
-        </label>
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className="min-h-11 shrink-0 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-bold text-amber-900">{t("filters")}{count ? ` (${count})` : ""}</button>
-      </form>
-    </div>
-    <p id="public-search-help" className="text-sm leading-6 text-neutral-600">{t("enter_a_name_brand_model_or_key_feature_such_as_audi_a4_automatic_all_enter")}</p>
-    <DiscoveryLocationPicker read={url.location} center={center.center} pending={center.pending} error={center.error}
-      onChange={url.changeLocation} onEditing={setEditingLocation} onRetry={center.retry} />
-    <div className="flex flex-wrap items-center gap-2 text-sm">
+    <header><h1 className="text-2xl font-black tracking-tight sm:text-3xl">{t("listings")}</h1></header>
+    <DiscoverySearchBar kind="listing" value={input.query} onChange={value => change({query: value})}
+      label={t("search_listings")} placeholder={t("search_listings_2")} maxLength={160}
+      filterCount={count} onFilters={() => setOpen(true)} />
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+      <DiscoveryLocationSummary read={url.location} center={center.center} pending={center.pending} error={center.error} onOpen={() => setOpen(true)} />
       {category ? <button type="button" className="min-h-10 rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-left" aria-label={t("remove_category") + category}
         onClick={() => change({category: "", subcategory: "", detailCategory: ""})}>{category} ×</button> : null}
       {input.transactionKind ? <button type="button" className="min-h-10 rounded-full border border-amber-300 bg-amber-50 px-3 py-2"
@@ -69,6 +62,8 @@ export default function ListingSearchPage() {
         retry={audience.error ? audience.refresh : result.retry} loadMore={() => {void result.loadMore();}} clearFilters={clear}
         countryView={() => url.changeLocation({...url.location.value, centerId: null})} resumed={result.resumed} fromBeginning={result.fromBeginning} />
     </div>
-    {open ? <SearchFilters input={input} onChange={change} onClear={clear} onClose={() => setOpen(false)} hideLegacyLocation /> : null}
+    {open ? <SearchFilters input={input} onChange={change} onClear={clear} onClose={() => setOpen(false)} hideLegacyLocation
+      locationControls={<DiscoveryLocationPicker read={url.location} center={center.center} pending={center.pending} error={center.error}
+        onChange={url.changeLocation} onEditing={setEditingLocation} onRetry={center.retry} />} /> : null}
   </div>;
 }

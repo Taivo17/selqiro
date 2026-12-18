@@ -1,75 +1,59 @@
 {
+  "format": "selqiro_repo_handoff_v1",
+  "recorded_on": "18.12.2026 Europe/Tallinn — Uudiste logod/töö vastu võetud; kompaktne otsing kontrollitud, paigaldus ootel",
+  "checkpoint": "Uudiste versioon 46d5142 on vastu võetud: Maci lõpetatud raport, main/Production ning kasutaja kinnitus „logod on olemas ja töö on olemas” kattuvad oma tõendiulatuses. Kuulutuste, Teenuste ja Töö kompaktne otsing on kontrollitud kui kasutaja kinnitatud esiletõstmise paigutuse alus. Märksõna ja valitud asukoha kokkuvõte jäävad nähtavale, täpsemad valikud avanevad Filtrid-paneelis. Uut kandidaati pole veel Macis ega Productionis paigaldatud.",
+  "source": {
+    "Paigaldatud alus": "46d5142395e1a57f60e72d4c713120ff0c5bd747, puu f5c12ba92234ef7485cb3c6ba6ef42bfe7256de3. Vastuvõtt: docs/continuity/news-jobs-logos-accepted-20261217.json. Rakenduse PR #25 on ühendatud.",
+    "Käimasolev tööharu": "work/otsingu-ruum-20261218. Kompaktse otsingu kandidaat on 46d5142 ainus laps; väljastatava paigalduspaki manifest seob täpse commit’i ja puu. Kontrollide koond: proofs/compact-discovery-20261218/verification.json.",
+    "Paigalduspakk": "scripts/releases/compact_discovery/package.py koostab selqiro-otsingu-ruum-20261218.zip. Kasutab muutmata vastu võetud pakendajat ja 15 käitusfaili. SQL-i, sõltuvuste muutust, Energy kasutust ega tasulise kampaania aktiveerimist pole.",
+    "Vastuvõtu päritolu": "17.12 minimeeritud logode/töö vastuvõtt loeti commit’ist 1e1273b31b0bdeafc0ea64061b2833b7ba71fa4a (docs-only PR #26). See on tõendiparandus, mitte selle kompaktse otsingu kandidaadi paigaldus.",
+    "GitHubi luba": "Kasutaja antud lähtekoodi, testide ja minimeeritud tööjärje eraldi tööharule salvestamise luba kehtib. Main/Production muutub alles täpse paigalduspaki kontrollitud Maci käivituse järel."
+  },
+  "local_test": [
+    "47/47 sihitud rakendustesti läbisid; ebaõnnestunud ja vahele jäetud teste pole. Ulatus: asukoha/otsingufiltrite leping, asukoha ja tulemuste hook’id, tööotsingu liigid ning otse otsingusse sisenemine. Kõigi 11 muudetud TS/TSX faili ESLint läbis.",
+    "Värske Next.js 16.4.6 build lõpetas koodiga 0; kompileerimine, tüübikontroll ja nõutud teed läbisid. Build ID: vAsY_iTUX3oChGlnmFDVy. See on arenduskeskkonna kontroll, mitte uus Maci paigaldus.",
+    "Brauserikontroll läbis 20/20 juhtu laiustel 1280/390/320 px tegelike komponentide ja tootmis-CSS-iga. Avalikud andmetranspordid ning Nexti navigeerimise, autentimise ja keele piir olid kontrollitud sünteetilised asendused. Lehevigu ega kontrolli ajal allikate muutumist ei olnud. Esimeste kaartide ülaserv oli töölaual 368 px, telefoni kuulutuste/teenuste vaates 418 px ning töö vaates 470 px. See ei ole päris telefoni ega Productioni katse.",
+    "Minimeeritud koond on proofs/compact-discovery-20261218/verification.json. Toorraportid ja kuvatõmmised jäävad privaatseks. Õhukese paigalduspaki Python 3.9 süntaks ja scope’i sidumine läbisid; väljastamisel seob manifest täpse kandidaadi. Varasemad 104 testi kuuluvad 46d5142 Maci jooksule, mitte sellele kandidaadile."
+  ],
+  "production": [
+    "Viimane vastu võetud versioon on 46d5142. 16.12 lõppenud Maci raport kinnitab 104 testi, tööüleandmise kontrolli, build’i, ühe SQL-paigalduse ja eraldi readback’i ning täpse commit’i main-pushi. 17.12 kasutaja Production-kuvatõmmis ja „logod on olemas ja töö on olemas” kinnitavad nähtavat tulemust.",
+    "Uudistes on kuulutused, teenused, tööpakkumised ja teated ning praegused avaldajalogod. Varasemad värvide ja telefoni külgkerimise vastuvõtud säilivad; see vastuvõtt ei lisa uut telefoni tegevuskatset.",
+    "Kompaktse otsingu uus Maci raport, sama kandidaadi Ready / Production ning kasutaja arvuti/telefoni kontroll on ootel. Esiletõstmise ostu ega reklaamikampaaniat pole selle tööga aktiveeritud."
+  ],
+  "next_action": "Pärast kontrollitud ZIP-i väljastamist käivita ainult uus selqiro-otsingu-ruum-20261218/uuenda.py --publish HOSTED_PORTAL.md järgi. Kontrolli selle Maci raportit, sama commit’i Ready / Production ning filtrite ja asukoha kasutust arvutis ja telefonis. Uudiste varasemaid paigaldusi ei korrata. Kompaktse otsingu järel jätkub esiletõstetud pakkumiste rida koos toimiva ostu/aktiveerimise teega, siis reklaamid ning avamiseelne lõpetamine.",
+  "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
-  "boundaries": [
-    "Kolm kontot kuuluvad kasutajale; ainult ühel on kaks identiteeti: Taivo Garaaz on eraisik ja Milline Vedu ettevõte. Uus tavakonto valib eraisiku VÕI ettevõtte. Ettevõte otsustab ise konto haldamise; töötajate/liikmete/rollide ning omandi üleandmise iseteenindust avamisse ei lisata. Serveri autentitud omanikukontroll ja senise testierandi õigused säilivad.",
-    "09.12.2026 kasutaja otsus: V1 esimese versiooni säilitamine pole vajalik. Kõik senised sõnumid, pildid ja kuulutused on testimiseks ning nende säilitamine pole enam nõue. See asendab varasema testisisu säilitamise ja kustutusele lisakinnituse nõude. V2 tööks vajalikud kontod, Auth, identiteedid ning jagatud teenused säilivad; vastu võetud V1 sulgemine ei tühjendanud andmebaasi. Konto sulgemise/taastamise iseteenindus jääb eraldi tööks.",
-    "E-posti aktiveerimine jääb põhidomeeni selqiro.com kasutuselevõtu juurde. Saatmine, kinnitamine ja parooli taastamine peavad olema lõpuni kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil.",
-    "Kasutajale kuuluvad ka selqiro.app/.io ja selkiro.com/.app/.io. Domeeni valikut uuesti ei küsita; DNS-i selles sammus ei muudeta.",
-    "AI päringuteed jäävad suletuks. Tavaline osalemine ei sõltu Energy ostust. Riigipõhised töökuulutuse poliitikad ja senised avaldamise/vestluse lepingud säilivad.",
-    "Varasemad galerii, konto-pildi, asukoha, valuuta/seisukorra ning avaldamise tööd jäävad oma vastuvõtufailide tõendiulatuses kinnitatuks. Vana testisisu säilitamise osas kehtib 09.12.2026 kasutaja otsus.",
-    "12.12.2026 kasutaja täpsustus: Uudised koondab aktiivse profiili enda avaldatud avaliku sisu ja tema jälgitavate profiilide sisu. Teisi sama konto profiile vaikimisi ei liideta, enda jälgimist ei looda ning sama kaart esineb ühe korra. Mustandid jäävad Minu alasse. Uus kuulutus, muutmine/pikendamine ja eraldi teade ei ole automaatselt sama uus sündmus.",
-    "Uudiste lahendus peab olema serveris piiratud ja indekseeritud lehekülgedega. Kogu jälgimisnimekirja või kogu voo brauserisse laadimine ei ole uue V2 lahenduse alus. Suurt samaaegsust ei loeta tõendatuks väikese kasutustee ega ühe kliendi sünteetilise katse põhjal.",
-    "15.12 Uudiste teostusvalik: neli kuulutuse eelvaadet ja eraldi teade avaldaja kohta; alguses fikseeritud 168 tundi, vanemad perioodid sama alguspiiri järgi. See ei lisa loetuks märkimist ega lase suurel kuulutuste hulgal teadet välja tõrjuda.",
-    "Fotobaitide välissalvestus ja andmebaasi tehing ei ole ühine tehing. Olemasolev koristustee nõuab täpset sihti, kehtivat tööõigust ja värsket puudumise tõendit; ebaselget tulemust ei kinnitata lõplikuks. Uus jätkamistee kasutab sama kaitstud worker’it, ei laienda kustutusõigust ega luba vana avaliku URL-i kohest kadumist. Konto lõppkustutus jääb eraldi.",
-    "Pakkumislink lisatakse ühe teadliku kontaktiavamise kohta järgmisele sõnumile, mitte ainult üks kord kogu vestluse ajal. Sama pakkumise hilisem uus avamine võib selle uuesti lisada. Kaardi automaatne lisamine igale sõnumile ja eraldi Lisa link uuesti tegevus ei kuulu kokkulepitud lahendusse. Kasutaja võib enne saatmist ootel kaardi eemaldada. Vestluse päises on viimati tegelikult jagatud pakkumise nimi ja klõpsatav link; saatmata või eemaldatud kaart päist ei muuda. Sama käitumine kehtib tavakuulutusele, hobusekuulutusele, teenusele ja tööle.",
-    "Töökuulutuse konto kontroll ei aktiveeri sulgemist. Tulevane sulgemine teeb Auth/konto-oleku ülemineku ja COMMIT enne profiili/sisu lukkude võtmist eraldi tehingus; vastupidist lukujärjekorda ei lisata.",
-    "Valitud riik on range otsingupiir; keskpunkt peab kuuluma samasse riiki. Kõik sobivuse/nähtavuse filtrid rakenduvad enne serveri kaugusjärjestust ja lehekülge. Tühi tulemus ei laienda otsingut naaberriiki. Ülemaailmne režiim on hilisem töö.",
-    "Eraisiku avalik koht ja kaugus lähtuvad asula/piirkonna punktist. Täpne koht on ainult ettevõttele teadlikul valikul. Teenindusala, teenuse ajutine koht, tegelik töökoht ja kauba kättesaamise koht on eraldi tähendused; puuduvat punkti ei asendata salaja profiili või (0,0) punktiga.",
-    "Vanade pakkumiste asukohti ei geokodeerita, täideta ega teisendata automaatselt. Need säilivad detailis ja senistes vaadetes; uude lähedusotsingusse ei anta neile väljamõeldud kaugust. Profiili uus põhiasukoht ei liiguta olemasolevaid pakkumisi.",
-    "Otsingukoht ei muuda profiili põhiasukohta. Eeltäide on ainult aktiivse profiili puutumata uue mustandi ühekordne koopia; käsitsi valik, taastatud mustand ja pooleliolev avaldamiskäsk on ülimuslikud. Hobuste senine turupiirang säilib.",
-    "Ajutine teenusekoht on hilisem eraldi etapp: üks käsitsi asukoht, algus/lõpp, aegumine ja tühistamine. See ei ole GPS-jälgimine, saadavuse garantii ega teenuse avaldamise pikendamine. Vana sisuhetktõmmise kviitungeid ei muudeta.",
-    "300 s avalike piltide CDN-poliitika säilib. e8235d6 konto kontroll on origin’i kolmes hallatud pildiseoses rakendatud ja SQL readback’iga kinnitatud. Varem lubatud CDN-vastus võib püsida oma järelejäänud värskusaja; sama kirje aegumine, tegelik piiratud konto HTTP-katse, vana V1 otse-URL ja allalaaditud koopiad jäävad eraldi piirideks. 60 s otsingupoliitika peab arvestama vaataja blokeeringutega. Uue profiiliteate pilditee kasutab eraldi private, no-store vastust ja kontrollib avalikku seost ka serveri baidivahemälu korral.",
-    "Tehinguliigi puudumine vanal V1/V2 kirjel jääb teadmata liigiks kuni omaniku selge valikuni. Olemasolevat avaldamise sisendit, päevikuid ega sõnumi ajaloolisi kaarte ei kirjutata ümber.",
-    "Ostueelarve ei ole müügihind. Fikseeritud renditasu vajab tunni/päeva/nädala/kuu/aasta ühikut. Praegused täpsed valuutareeglid ja hobuste eraldi liigid säilivad.",
-    "V1 kasutajaliidese teede sulgemine on 88f5518 alusel vastu võetud. V2 kasutuses olevaid jagatud API-sid ja andmebaasifunktsioone ei eemaldata nime v1 järgi. Vana UI sulgemine ja vana brauseri otsene andmebaasi/Storage ligipääs on eraldi kontrollid. Uut mitme liikme ettevõttekonto süsteemi ei lisata.",
-    "V2 tehinguliigi leping jääb samaks. Kuus uut kinnisvara seisukorda on eraldi kanoonilised property_* väärtused, mitte kasutatud/uus ümbertõlgendus. Maa uus sisend võib condition=null; vanu ridu ja avaldamispäevikuid ei kirjutata ümber. Mustandi valuutamälu pole serverihinna ega eelistuse uus allikas.",
-    "11.12.2026 kasutaja otsus: püsiv tutvustus on tekstipõhine; värske info tuleb piltidega teadetesse; tootenäidiste avalikust plokist loobuti. Teated on uusim ees ja vanemad piiratud lehekülgedena. Vanu näiteid automaatselt teadeteks ei teisendata. Jälgimise, teadete, galerii, loetavuse, Minu ala ja Uudiste vastuvõtud säilivad oma tõendifailides. 15.12 telefoni viimistlus jätkab sama kasutusvoogu.",
-    "Kasutaja kinnitatud sissepääs: üldaadress ja logo avavad kohe kuulutuste tulemused, ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht jääb ära. Esiletõstetud pakkumine võib olla eraldi alal, kuid jääb üldisesse otsingusse oma filtrite ja loomuliku järjestuse järgi ühe korra, eristuva märgisega. Salvestatud otsing on hilisem töö.",
-    "Kinnitatud punktita pakkumised jäävad riigivaates leitavaks; neil pole lähedusvaates väljamõeldud kaugust. Olemasoleva kontrollitud seose projitseerimine ei ole vana asukohateksti automaatne geokodeerimine.",
-    "Otsingupunkt on valitud asula/piirkonna avalik punkt. Sirgjooneline ligikaudne kaugus ei ole teekaugus ega teenuse osutamise lubadus. Suurriigi otsingul puudub kunstlik väike maksimumraadius; andmekatvus sõltub pakkuja kohtadest ja pakkumiste kinnitatud asukohtadest.",
-    "Kinnitatud tootejärjekord: päris Uudised → esiletõstmine → reklaamid → avamiseelne lõpetamine, sealhulgas eraldi pildihoolduse järjekorra klassifikatsioon. Täpne järjekord on PRODUCT_WORK_QUEUE.md-s.",
-    "13.12 kasutaja soov: Minu ala näitab alguses kuni viis kirjet ja lubab iga sisu kustutada haldusreast. Teenuse, töö ja hobuse kustutamine on eraldi pöördumatu seis, mitte Peatatud/Müüdud/Suletud ümbernimetus. Kustutamise valib ja kinnitab kasutaja; paigaldaja ise sisu ei kustuta.",
-    "15.12 telefoni valik: üks madal ühine päis, keelevalik/väljalogimine menüüs; alla kerides peitu, üles tagasi. Aktiivne profiil jääb nähtavasse päisesse. Uudistes üks avaldaja kuulutusterida küljele; teatel kuni neli tegelikku rida ja avamine. Andmepäringute, õiguste, sisu, SQL-i ja Storage’i lepingud säilivad.",
-    "15.12 Uudiste värvid: kasutatakse sama kuulutuste kollast, teenuste türkiissinist, töö sinist ja teadete roosat teemat. Avaldaja raam on neutraalne, sisuliik nimetatud. Praegune voog toetab kuulutusi ja teateid; teenuste/töö lisamine on eraldi andmeleping, mitte värvimuudatuse kõrvalmõju."
-  ],
-  "checkpoint": "Uudiste külgkerimise parandus 475cc07 on paigaldatud ja vastu võetud: Maci raport, Ready / Production, GitHubi main ja kasutaja telefoni kinnitus kattuvad. Kasutaja järgmise soovi järgi eristuvad kuulutused kollase ning teated roosa tausta ja ülaservaga; avaldaja ühine raam jääb neutraalseks. Uus värvimuudatus läbis testid, build’i ning tegeliku brauseri kontrollid ja on uue paigalduspaki jaoks valmis.",
-  "environment": [
-    "Lõpetatud Maci raport kinnitab puhast main 475cc07 ning kontrollitud origin’i. PR #21 on sama commit’iga ühendatud; eraldi GitHubi main-lugemine ja kasutaja Ready 27s / Production kattuvad. See ei ole Maci praeguse tööpuu uus lugemine; uus paigaldaja kontrollib tegelikku seisu enne kirjutust.",
-    "Olemasolev Supabase projekt ja CLI 2.117.0 pin säilivad. Raportisse ei kopeerita salajaste keskkonnafailide sisu; uusi teenuseid, kontosüsteemi ega pilvebaasi ei looda.",
-    "Toorraport ja kasutaja kuvatõmmised jäävad privaatseteks tõenditeks. Avalikus vastuvõtus on räsid, minimeeritud tulemused ja piirid; kontoteid, sisu-ID-sid ega autentimist ei lisata."
-  ],
-  "format": "selqiro_repo_handoff_v1",
-  "local_test": [
-    "Uue värvimuudatuse 28/28 olemasolevat sihitud rakenduse testi ja nelja muudetud TS/TSX faili ESLint läbisid. Külgkerimise CSS-moodul ja selle kompileeritud deklaratsioonide kontrollid säilivad.",
-    "Värske Next.js 16.4.6 build koos tüübikontrolliga läbis; 35 staatilist lehte, 76 app-teed ning üheksa nõutud V2 teed on olemas. Ehitamisel kasutati ainult sünteetilisi avalikke Supabase’i seadeid.",
-    "Tegelik React/CSS brauserikomplekt läbis 13/13 kasutusjuhtu. Värske tootmis-CSS-iga kuus piiratud paigutuse/värvide kontrolli läbisid: 320/390/1280 px, 390 px kahe/nelja kaardi sama laius ning mõlemad laiendatud kogud. Külgkerimine, järgmise kaardi serv, lehe laius, tüübisildid ja teemad säilivad. Andmed olid sünteetilised.",
-    "Õhukese paketisidumise viis kontrolli läbisid; vastu võetud pakendaja ja 15 varasemat käitusfaili on muutmata. Uut Maci jooksu ei ole tehtud."
-  ],
-  "next_action": "Käivita ainult uus selqiro-uudiste-varvid-20261215/uuenda.py --publish HOSTED_PORTAL.md järgi. Seejärel kontrolli raportit ja sama commit’i Ready / Production kujundust. 475cc07 paigaldust ja telefoni külgkerimise kinnitust ei korrata. Edasi jätkub esiletõstmine; teenuste/töö Uudistesse lisamine ja pildihoolduse järjekorra klassifikatsioon jäävad eraldi töödeks.",
-  "production": [
-    "Viimane kinnitatud Production ja eraldi loetud GitHubi main on 475cc07ece438b898906c345f690c6868db8f40d, Ready 27s. Macis läbisid 28 testi, handoff ja üks build; üks push ning selle readback on kinnitatud. PR #21 on sama commit’iga ühendatud.",
-    "Kasutaja kinnitas: „nüüd on telefonis scrollitav vasakule paremale”. Telefonipildid näitavad loetavat ühe rea kaarti, järgmise kaardi serva ja nihutatud rida. Töölaual on näha neli eelvaadet ning viie kaardiga laiendatud kogu. Üksikute nuppude ja päris klaviatuuri kõiki tegevusi neist ei järeldata.",
-    "Minu ala ning pildihoolduse SQL-koondparanduse varasemad vastuvõtud säilivad. pending=3 / blocked=1 / no_work järjekorra klassifikatsioon on avamiseelne eraldi töö. Uus värvimuudatus ei ole veel Productioni paigaldatud."
-  ],
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — Uudiste värvide üks uus paigalduskäsk.",
-    "docs/continuity/news-mobile-strip-accepted-20261215.json — 475cc07 paigaldus ja telefoni külgkerimine vastu võetud.",
-    "docs/architecture/news-colors-20261215.md — ühised värvid, praegused Uudiste sisuliigid ja säiliv käitumine.",
-    "docs/continuity/proofs/news-colors-20261215/verification.json — uue kujunduse kontrollid ning piirid.",
-    "docs/continuity/PRODUCT_WORK_QUEUE.md — värvide järel esiletõstmine; muud eraldi etapid säilivad."
+    "docs/continuity/HOSTED_PORTAL.md — käesoleva kandidaadi ulatus, paigaldus ja tõendipiirid.",
+    "scripts/releases/compact_discovery/README.txt — uue paigalduspaki kasutus.",
+    "proofs/compact-discovery-20261218/verification.json — kandidaadi 47 testi, ESLint, build ja 20 brauserijuhtu koos tõendipiiridega.",
+    "docs/continuity/news-jobs-logos-accepted-20261217.json — vastu võetud 46d5142, uut paigaldust ei nõua.",
+    "docs/continuity/PRODUCT_WORK_QUEUE.md — varasem pikem tööjärg ja ajalugu. Selle 15.12 etapi staatust asendab käesolev 18.12 seis: Uudised on vastu võetud; käimas on kompaktne otsing esiletõstmise aluseks."
   ],
-  "recorded_on": "15.12.2026 Europe/Tallinn — 475cc07 külgkerimine vastu võetud; Uudiste värvimuudatus kontrollitud",
-  "source": {
-    "Paigaldatud alus": "475cc07ece438b898906c345f690c6868db8f40d, puu bb18aac5316f3f19b01d8209d5bb670bf93115fe. PR #21 ja Ready 27s / Production. Vastuvõtt: docs/continuity/news-mobile-strip-accepted-20261215.json.",
-    "Värvide tööharu": "work/uudiste-varvid-20261215. Väljastatav kandidaat on 475cc07 ainus laps; täpne SHA ja puu on uue paki manifestis. Varasemad tööharud, runtime, ZIP-id ja tõendid säilivad.",
-    "Uus värvipakk": "scripts/releases/news_colors/package.py koostab selqiro-uudiste-varvid-20261215.zip täpsest committed puust. Kasutusel on muutmata vastu võetud pakendaja ja 15 käitusfaili. SQL-i ega sõltuvuste paigaldamist pole.",
-    "Sisuliigid": "Ühised toonid: kuulutused kollane, teenused türkiissinine, töö sinine, teated roosa. Praegune Uudiste voog sisaldab kuulutusi ja teateid; nende esitust muudame. Teenuste/töö sündmusi selles sammus ei lisata.",
-    "Kontrollid": "docs/continuity/proofs/news-colors-20261215/verification.json. Uus Maci raport ning sama commit’i Productioni kujundus kinnitatakse eraldi.",
-    "GitHubi luba": "Kasutaja 15.12: „jätkame tööd. Luban githubi salvestada”. Lähtekoodi, testide ja minimeeritud tööjärje salvestamise luba kehtib."
-  },
-  "stop_rule": "Säilita valmis ZIP-id, kasutaja muudatused ja päevikud. Ebaselget SQL-kirjutust ega push’i ei korrata; uus käsk kasutab kinnitamiseks eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Uus kandidaat, Maci paigaldus ning tegelik deployment/kasutus on eraldi tõendid. Vanade testide või paigaldajate kordamine vajab uut konkreetset põhjust."
+  "boundaries": [
+    "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
+    "Kompaktne otsing säilitab märksõna, nähtava riigi/piirkonna kokkuvõtte ja aktiivsed valikud. Täpsemad filtrid on paneelis. Otsingulehe päisest eemaldatakse lisamistegevused; Minu ala ja telefoni alumine Lisa otsetee säilivad.",
+    "Valitud riik on range piir ja kinnitatud keskpunkt peab kuuluma samasse riiki. Sobivus/nähtavus rakenduvad enne kaugusjärjestust ja lehekülge. Tühi tulemus ega vigane koht ei laienda otsingut vaikimisi. Otsingukoht ei muuda profiili.",
+    "Eraisiku avalik koht/kaugus lähtub asula või piirkonna punktist; ettevõtte täpne koht vajab teadlikku valikut. Vanade kirjete kohti ei geokodeerita ega täideta automaatselt. Kinnitatud punktita pakkumised jäävad riigivaates leitavaks ilma väljamõeldud kauguseta.",
+    "Profiilikoha eeltäide on ainult puutumata uue mustandi ühekordne koopia. Käsitsi valik, taastatud mustand ja pooleliolev avaldamine on ülimuslikud. Ligikaudne sirgjooneline kaugus ei ole teekaugus ega teenindusala lubadus; hobuste senine turupiirang säilib.",
+    "Uudised koondab aktiivse profiili enda ja tema jälgitavate profiilide avaliku sisu. Mustandid, teised sama konto profiilid ja kordused ei lisandu vaikimisi. Algne avaldamine, muutmine/pikendamine ja teade pole sama sündmus. Serveri piiratud indekseeritud leheküljed ning 168 tunni perioodid säilivad.",
+    "Kasutaja kinnitatud esiletõstmise paik on Kuulutuste, Teenuste ja Töö kompaktse otsingu järel enne tavalisi tulemusi. Eraldi rida järgib sama riigi, päringu ja kategooria filtreid. Sama pakkumine jääb tavaloendis ühe korra loomulikku järjekorda ning kannab eristuvat märgist.",
+    "Esiletõstmise kavand: töölaual kuni neli loetavat kaarti, telefonis üks kaart ja järgmise serv külgkerimisega. Rida ei vahetu vaatamise ajal automaatselt. Hinnad ja kestused pole numbriliselt kinnitatud; ostu, makse kinnituse ja kasutusõiguse teostus on eraldi vajalik enne tasulist avamist.",
+    "Järjekord on Uudised (vastu võetud) → esiletõstmise alusena kompaktne otsing → esiletõstmine → reklaamid → avamiseelne lõpetamine. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne režiim jäävad eraldi töödeks. See 18.12 seis täpsustab PRODUCT_WORK_QUEUE.md vanemat 15.12 staatust; ajaloolist faili ei kirjutata ümber.",
+    "Tavaline osalemine ei sõltu Energy ostust. AI päringuteed jäävad suletuks. Kompaktne otsing ei muuda SQL-i, Storage’it, makseid ega avaldamis-/vestlusõigusi. Tavakonto eraisiku/ettevõtte valik, omaniku serverikontroll ja senised testierandid säilivad; uut liikme-, rolli- ega omandiüleandmise süsteemi ei lisata.",
+    "V1 kasutajaliides on suletud; V2 vajalikud jagatud API-d ja Auth/konto/identiteedid säilivad. 09.12 otsuse järgi vana testisisu säilitamine pole nõue, kuid see otsingumuudatus sisu ei kustuta. Minu ala kustutamise valib ja kinnitab kasutaja. Konto sulgemine/taastamine jääb eraldi tööks; Auth/konto-oleku tehing tuleb lõpetada enne sisu/profiili lukkude võtmist.",
+    "Tehinguliigi teadmata väärtus jääb teadmata kuni omaniku valikuni. Valuuta-, hinna-, rendiühiku-, kinnisvara seisukorra ja hobuste reeglid säilivad; ajaloolisi avaldamiskviitungeid ega sõnumikaarte ei kirjutata ümber.",
+    "Pakkumiskaart lisatakse teadliku kontaktiavamise järel järgmisele sõnumile, kasutaja võib ootel kaardi eemaldada. Päis näitab viimati tegelikult jagatud pakkumist. Sama pakkumise uus teadlik avamine võib selle uuesti lisada; automaatset kaarti igale sõnumile ei lisata.",
+    "Fotobaitide väline salvestus ja andmebaas pole üks tehing. Koristus nõuab täpset sihti, kehtivat õigust ja värsket puudumise tõendit. Avalike piltide senine 300 s CDN piir ning vaataja blokeeringut arvestav otsing säilivad; teatepildid on private/no-store. Alles oleva pildihooldusjärjekorra klassifikatsioon jääb avamiseelseks eraldi tööks.",
+    "Telefoni madal ühine päis, peitumine/taastumine kerimissuunaga, keelevalik menüüs, uudisteridade mittekahanevad kaardid ja kuni nelja rea teate eelvaade säilivad. Sisuliigid on nimetatud: kuulutused kollane, teenused türkiissinine, töö sinine, teated roosa.",
+    "Põhidomeen on selqiro.com; DNS-i siin ei muudeta. E-posti saatmine, kinnitamine ja parooli taastamine peavad olema kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil. Varasemad vastuvõtud säilivad oma tõendifailide ulatuses."
+  ],
+  "environment": [
+    "Arenduskeskkonna ja Maci paigalduskontrollid on eraldi. Uus paigaldaja nõuab tegelikku puhast ~/selqiro main-tööpuud kinnitatud 46d5142 alusel ja täpset kandidaatharu; kasutaja senise raporti põhjal ei väideta Maci hetkeoleku uut lugemist.",
+    "Olemasolev Supabase projekt ja senine CLI pin säilivad. Toorraporte, kasutaja kuvatõmmiseid, kontoteid, sisu-ID-sid ega autentimisteavet ei kopeerita avalikesse tööjärjedokumentidesse."
+  ]
 }

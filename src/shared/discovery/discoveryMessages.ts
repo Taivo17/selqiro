@@ -1,5 +1,8 @@
 export const discoveryMessages = {
   en: {
+    filters: "Filters", refineSearch: "Refine your search", closeFilters: "Close filters", showResults: "Show results",
+    filtersHelp: "Filters apply automatically. Choose a suggested place to confirm a new location. Unconfirmed place text is discarded when you close this panel.",
+    changeLocation: "Change search location", checkLocation: "Check search location", remoteCountry: "Remote work · newest first",
     country: "Country", place: "Town or region", countryHint: "Choose a country", placeHint: "Type a town or region",
     boundary: "Search stays within {country}.", newest: "Newest first", nearest: "Nearest first", search: "Search",
     selectPlace: "Choose a suggestion to search from that place.", selected: "Search center: {place}",
@@ -21,6 +24,9 @@ export const discoveryMessages = {
     invalidFilters: "This link has unsupported search filters. Clear the filters and try again.",
   },
   et: {
+    filters: "Filtrid", refineSearch: "Täpsusta otsingut", closeFilters: "Sulge filtrid", showResults: "Näita tulemusi",
+    filtersHelp: "Filtrid rakenduvad automaatselt. Uue asukoha kinnitamiseks vali koht soovitustest. Kinnitamata kohanimi jääb paneeli sulgemisel rakendamata.",
+    changeLocation: "Muuda otsingu asukohta", checkLocation: "Kontrolli otsingu asukohta", remoteCountry: "Kaugtöö · uuemad enne",
     country: "Riik", place: "Linn või piirkond", countryHint: "Vali riik", placeHint: "Kirjuta linn või piirkond",
     boundary: "Otsime ainult riigis {country}.", newest: "Uuemad enne", nearest: "Lähimad enne", search: "Otsi",
     selectPlace: "Lähedusest otsimiseks vali koht soovituste hulgast.", selected: "Otsingu keskpunkt: {place}",

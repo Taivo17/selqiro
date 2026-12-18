@@ -1,0 +1,90 @@
+{
+  "format": "selqiro-news-jobs-logos-accepted-v1",
+  "audit_date": "2026-12-17",
+  "timezone": "Europe/Tallinn",
+  "completed_at_tallinn": "2026-12-16T12:06:58.985+02:00",
+  "result": "PASS",
+  "source": {
+    "base_commit": "6fa50f80dd0f6ecb6221c08d3cc081eca3c189fc",
+    "candidate_commit": "46d5142395e1a57f60e72d4c713120ff0c5bd747",
+    "candidate_tree": "f5c12ba92234ef7485cb3c6ba6ef42bfe7256de3",
+    "single_parent_verified": true,
+    "manifest_sha256": "1d7b6bbc4ffab326af208e76c3cdb95eae8afb8177b46e1fe7314d937b5de2e8",
+    "report_sha256": "43480049f903dbd63a70835be62e08ad92450167cd4c37c33fd95cb55a551b36",
+    "packaged_file_hashes_verified": 24,
+    "inputs_and_checks_bind_same_source": true
+  },
+  "verification": {
+    "tests": {
+      "tests": 104,
+      "pass": 104,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "matches_current_state",
+    "build": "passed",
+    "installer_commands_recorded": 333,
+    "installer_command_statuses_all_ok": true,
+    "command_exit_counts": {
+      "zero": 305,
+      "expected_absent_git_config": 28
+    },
+    "command_cleanup_confirmed": true
+  },
+  "database": {
+    "status": "verified",
+    "apply_count": 1,
+    "request_stages": ["preflight", "apply", "verify"],
+    "sql_hashes_and_lengths_verified": true,
+    "baseline_sha256": "41b0e8c52264309d12f6bd71ecdd82f283fab8114ee351b336d9ff5975ad975e",
+    "installed_sha256": "2586765eed875e9b332ce539620abe3aa071f44a776176d7bb1275483174fb2b",
+    "separate_read_only_commit_verification": true
+  },
+  "publication": {
+    "installer_stage": "complete",
+    "installer_last_stop": null,
+    "push": "verified",
+    "post_push_main_readback_matches_candidate": true,
+    "fresh_remote_main_and_tree_match_candidate": true,
+    "implementation_pull_request": 25,
+    "implementation_pull_request_merged": true
+  },
+  "user_evidence": {
+    "confirmation": "logod on olemas ja töö on olemas",
+    "production_screenshot": {
+      "branch": "main",
+      "commit_short": "46d5142",
+      "environment": "Production",
+      "status": "Ready",
+      "sha256": "36855a2065a142b2515dc47fad4c4be17f717e012f721d9a805bb84221da3dec"
+    },
+    "desktop_screenshots": [
+      {
+        "observed": "Current publisher avatar in News group header",
+        "sha256": "3efe504be47ae3d58df5a4e5d0c75c6e222b30c1ca7341c6fb08590c1a3de823"
+      },
+      {
+        "observed": "Published task in blue Jobs section alongside service and announcement",
+        "sha256": "bfcc365ce7471da054b4d6b2039db551a8e32357e1cacea7ecf24a6b69e64571"
+      },
+      {
+        "observed": "Current announcement author avatar and another publisher avatar",
+        "sha256": "90266073a34e31e51aff1c388a1c3f3cb0f238314b140ed60495cbe112843bd9"
+      }
+    ]
+  },
+  "limits": {
+    "report_browser_status": "NOT_CHECKED",
+    "report_vercel_status": "READY_NOT_CHECKED",
+    "production_and_ui_evidence": "User-provided screenshots and confirmation, separate from installer checks",
+    "new_phone_interaction_evidence": "not_recorded_in_this_acceptance",
+    "storage": "not_performed",
+    "dependency_install": "not_performed",
+    "hosted_operations_by_auditor": "none",
+    "new_application_build_by_auditor": "not_performed",
+    "raw_report_and_screenshots": "retained_as_private_evidence_not_copied_into_repository"
+  },
+  "next_action": "No reinstall is required for this completed release. This acceptance does not start another feature."
+}

@@ -1,0 +1,152 @@
+{
+  "format": "selqiro-compact-discovery-verification-v1",
+  "recorded_on": "2026-12-18",
+  "timezone": "Europe/Tallinn",
+  "result": "PASS",
+  "base_commit": "46d5142395e1a57f60e72d4c713120ff0c5bd747",
+  "candidate_binding": "Exact commit and tree are sealed in the delivered package manifest; this record is part of that tree.",
+  "source_files": {
+    "components/v2/services/V2ServicesPage.tsx": "7107dc55e8d49a25a65ca29ce94d124e95e5d6e34b6fac149ec779a77a0ba7b3",
+    "src/features/jobs/components/JobDiscoveryFilters.tsx": "c96b60597ddfa3edd6e78696fa850559a2bb0ecc1f225cc00f9b2bdc127277da",
+    "src/features/jobs/components/JobDiscoveryPage.tsx": "685317049fa480685c52fb6ab4e927968eb2e82e62188f0707c3e0b725d4b7c8",
+    "src/features/jobs/model/jobMessages.ts": "b2cf5e89fe8155b667f566f888a6ee6aac65247a912e8c2f9ad26175ae49e823",
+    "src/features/public-listing-search/components/ListingSearchPage.tsx": "bc2f63e276404d03e40199a93f47ab0523a3c34c7750ee1871092481916961f8",
+    "src/features/public-listing-search/components/SearchFilters.tsx": "fd126145d60ed12e1e7c78ba5f39f2f6d7ab5f590eaf2687290be122761586a8",
+    "src/shared/discovery/DiscoveryFilterSheet.tsx": "ae95645d291d66d9056987a7aa8d9d3804012479d9b1298c8163a042a310da55",
+    "src/shared/discovery/DiscoveryLocationPicker.tsx": "7c6dc00c2c628e0e47b43487c8ea8b5e76a638f52ec4350b35d18bc1aceeac1e",
+    "src/shared/discovery/DiscoveryLocationSummary.tsx": "16fc11720fc271ade27764546b0d3aefdabf76ad5bacf91c1de2577e24c38a11",
+    "src/shared/discovery/DiscoverySearchBar.tsx": "2cd1bf9d66b499843d21526099baa69a914990373968c1ef5dd423fe1491ba88",
+    "src/shared/discovery/discoveryMessages.ts": "6d4c16fef34055297659b949f518a643a2faa3081967cfd6c54b8745a3018395"
+  },
+  "tests": {
+    "tests": 47,
+    "pass": 47,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report_sha256": "c35cb65fd71258dd6658ff1475dfdb512f8f62a02cad8bb6086deaec8fd11a16"
+  },
+  "lint": {
+    "result": "PASS",
+    "changed_typescript_files": 11,
+    "report_sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+  },
+  "build": {
+    "result": "PASS",
+    "next_version": "16.4.6",
+    "build_id": "vAsY_iTUX3oChGlnmFDVy",
+    "compile_typecheck_routes": "PASS",
+    "required_routes_present": [
+      "/v2/products/page",
+      "/v2/services/page",
+      "/v2/jobs/page",
+      "/v2/my-area/page",
+      "/v2/news/page"
+    ],
+    "log_sha256": "c7ee42ea556559197754b3cd517985486ff53d2e0b916792e7c70e4b6b0e3f07",
+    "environment": "Synthetic public configuration; no hosted writes"
+  },
+  "browser": {
+    "result": "PASS",
+    "cases": 20,
+    "version": "158.0.8127.0",
+    "build_id": "vAsY_iTUX3oChGlnmFDVy",
+    "report_sha256": "71ed7ec180ae720de85dca84635e6c8eeb116bed329d82bba0690bdc403e7818",
+    "page_errors": 0,
+    "external_requests": 0,
+    "source_drift": 0,
+    "geometry": [
+      {
+        "case": "products at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 1280,
+        "first_card_top": 368,
+        "page_scroll_width": 1280
+      },
+      {
+        "case": "services at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 1280,
+        "first_card_top": 368,
+        "page_scroll_width": 1280
+      },
+      {
+        "case": "jobs at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 1280,
+        "first_card_top": 368,
+        "page_scroll_width": 1280
+      },
+      {
+        "case": "products at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 390,
+        "first_card_top": 418,
+        "page_scroll_width": 390
+      },
+      {
+        "case": "services at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 390,
+        "first_card_top": 418,
+        "page_scroll_width": 390
+      },
+      {
+        "case": "jobs at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 390,
+        "first_card_top": 470,
+        "page_scroll_width": 390
+      },
+      {
+        "case": "products at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 320,
+        "first_card_top": 418,
+        "page_scroll_width": 320
+      },
+      {
+        "case": "services at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 320,
+        "first_card_top": 418,
+        "page_scroll_width": 320
+      },
+      {
+        "case": "jobs at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "viewport_width": 320,
+        "first_card_top": 470,
+        "page_scroll_width": 320
+      }
+    ],
+    "checks": [
+      "products at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "services at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "jobs at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "products at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "services at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "jobs at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "products at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "services at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "jobs at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+      "products: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+      "services: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+      "jobs: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+      "Closing a pending place confirmation aborts that request and cannot replace the retained country context later.",
+      "products: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+      "services: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+      "jobs: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+      "Job purpose changes clear incompatible workload; remote work retains country and saved center in URL while querying without distance.",
+      "products: collapsed invalid location remains recoverable and never broadens into a default-country request.",
+      "services: collapsed invalid location remains recoverable and never broadens into a default-country request.",
+      "jobs: collapsed invalid location remains recoverable and never broadens into a default-country request."
+    ],
+    "boundary": "Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here; native redirects are tested separately.",
+    "visual_review": "Desktop Jobs, mobile Listings and Services, and top of mobile Jobs filter dialog inspected by primary agent."
+  },
+  "release": {
+    "scope": "Compact discovery UI and source-only installer; no SQL, dependency, payment or campaign activation changes",
+    "accepted_runtime_sources_unchanged": 15,
+    "candidate_branch": "work/otsingu-ruum-20261218"
+  },
+  "limits": {
+    "mac_execution": "NOT_PERFORMED",
+    "production_deployment": "NOT_PERFORMED",
+    "real_phone_use": "NOT_PERFORMED",
+    "hosted_database_queries": "NOT_PERFORMED",
+    "raw_logs_reports_screenshots": "Retained in private scratch; not copied into the repository"
+  }
+}

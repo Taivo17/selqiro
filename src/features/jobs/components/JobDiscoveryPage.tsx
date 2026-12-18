@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import V2DiscoveryTypeSwitcher from "../../v2-shell/components/V2DiscoveryTypeSwitcher";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
@@ -12,17 +11,25 @@ import { readJobDiscoveryFilters } from "../../../shared/discovery/discoveryFilt
 import { searchJobsByLocation } from "../../../shared/discovery/locationSearchClient";
 import { discoveryMessages } from "../../../shared/discovery/discoveryMessages";
 import DiscoveryLocationPicker from "../../../shared/discovery/DiscoveryLocationPicker";
+import DiscoveryLocationSummary from "../../../shared/discovery/DiscoveryLocationSummary";
+import DiscoverySearchBar from "../../../shared/discovery/DiscoverySearchBar";
+import DiscoveryFilterSheet from "../../../shared/discovery/DiscoveryFilterSheet";
 import LocationResults from "../../../shared/discovery/LocationResults";
 import { isPlainServiceClick } from "../../service-navigation/model/serviceReturnContext";
 import type { JobSearch } from "../../../entities/job/model/types";
 import { jobMessages } from "../model/jobMessages";
-import JobSearchForm from "./JobSearchForm";
+import { useJobCategories } from "../model/useJobCategories";
+import { jobSearchPurpose } from "../model/jobSearchPurpose";
+import JobDiscoveryFilters from "./JobDiscoveryFilters";
 import JobCard from "./JobCard";
-import { jobButton, jobPanel } from "./jobStyles";
+
+const summaryButton = "min-h-11 max-w-full rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-left text-sm font-semibold text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
+
 export default function JobDiscoveryPage() {
-  const {t} = useV2Translation(jobMessages), {t: d} = useV2Translation(discoveryMessages), audience = useViewerReadScope("discovery");
-  const url = useDiscoveryUrl("jobs"), center = useDiscoveryCenter(url.location), [editingLocation, setEditingLocation] = useState(false);
-  const filters = readJobDiscoveryFilters(url.params), {input, view} = filters;
+  const {language, t} = useV2Translation(jobMessages), {t: d} = useV2Translation(discoveryMessages), audience = useViewerReadScope("discovery");
+  const url = useDiscoveryUrl("jobs"), center = useDiscoveryCenter(url.location), categories = useJobCategories();
+  const [editingLocation, setEditingLocation] = useState(false), [open, setOpen] = useState(false);
+  const filters = readJobDiscoveryFilters(url.params), {input, view} = filters, purpose = jobSearchPurpose(input);
   const key = JSON.stringify(["jobs", audience.key, url.location.value, input, view]);
   const result = useLocationResults({tab: "jobs", key, ready: audience.ready && center.ready && !editingLocation && !filters.error,
     read: (cursor, signal) => searchJobsByLocation(input, url.location.value, view, cursor, signal), id: card => card.content_id});
@@ -31,25 +38,38 @@ export default function JobDiscoveryPage() {
     if (JSON.stringify(next) === JSON.stringify(input)) {void result.reload(); return;}
     url.change({q: next.query, category: next.category, workplace: next.workplaceType, employment: next.employmentType, hours: next.workingTime, view});
   }
-  return <div className="min-w-0 space-y-6">
+  const clear = () => url.replace(clearDiscoveryFilters(url.params));
+  const category = categories.items.find(item => item.code === input.category);
+  const count = [input.category, input.employmentType, input.workingTime, input.workplaceType].filter(Boolean).length;
+  const summaries = [input.workplaceType && view === "local" ? t(input.workplaceType) : d(view),
+    purpose === "task" ? t("task") : purpose === "employment" ? input.employmentType && input.employmentType !== "employment"
+      ? `${t("employmentOffer")} · ${t(input.employmentType)}` : t("employmentOffer") : null,
+    input.workingTime ? t(input.workingTime) : null,
+    category ? category.labels[language === "et" ? "et" : "en"] : input.category].filter(Boolean);
+  return <div className="min-w-0 space-y-4">
     <V2DiscoveryTypeSwitcher active="jobs" search={url.serialized} />
-    <section className={jobPanel}>
-      <header className="flex min-w-0 flex-wrap items-start justify-between gap-4"><div><h1 className="text-3xl font-black">{t("jobs")}</h1><p className="mt-2 text-sm text-neutral-600">{t("intro")}</p></div><Link href="/v2/my-area/jobs/new" className={jobButton}>{t("addJob")}</Link></header>
-      <div className="mt-5 grid min-w-0 grid-cols-2 gap-2 rounded-2xl bg-neutral-100 p-1">
-        {(["local", "remote"] as const).map(item => <button key={item} type="button" aria-pressed={view === item}
-          className={`min-h-12 rounded-xl px-3 py-2 text-sm font-bold ${view === item ? "bg-white text-blue-900 shadow-sm" : "text-neutral-700"}`}
-          onClick={() => url.change({view: item, workplace: item === "remote" ? "remote" : null})}>{d(item)}</button>)}
-      </div>
-      <JobSearchForm value={input} onSearch={change} locationView={view} />
-    </section>
-    <DiscoveryLocationPicker read={url.location} center={center.center} pending={center.pending} error={center.error}
-      onChange={url.changeLocation} onEditing={setEditingLocation} onRetry={center.retry} remote={view === "remote"} />
+    <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{t("jobs")}</h1>
+    <DiscoverySearchBar kind="job" value={input.query} onChange={query => change({...input, query})}
+      placeholder={t("discoverySearch")} label={t("query")} filterCount={count} onFilters={() => setOpen(true)} />
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <DiscoveryLocationSummary read={url.location} center={center.center} pending={center.pending} error={center.error}
+        onOpen={() => setOpen(true)} remote={view === "remote"} />
+      {summaries.map((label, index) => <button key={`${index}:${label}`} type="button" className={summaryButton}
+        aria-haspopup="dialog" onClick={() => setOpen(true)}>{label}</button>)}
+      {input.query || count || filters.error ? <button type="button" className="min-h-11 px-2 text-sm font-bold text-neutral-700 underline underline-offset-2" onClick={clear}>{t("clearFilters")}</button> : null}
+    </div>
     <LocationResults kind="job" countryCode={url.location.value.countryCode} nearest={view === "local" && !!url.location.value.centerId}
       page={result.page} loading={result.loading} loadingMore={result.loadingMore} error={!!audience.error || result.error} invalidFilters={filters.error}
       id={card => card.content_id} render={(card, distance) => <JobCard job={card} distance={distance} onRemember={event => {
         if (isPlainServiceClick(event)) result.remember(card, event.currentTarget.closest<HTMLElement>("[data-discovery-id]")?.getBoundingClientRect().top ?? event.currentTarget.getBoundingClientRect().top);
       }} />}
-      retry={audience.error ? audience.refresh : result.retry} loadMore={() => {void result.loadMore();}} clearFilters={() => url.replace(clearDiscoveryFilters(url.params))}
+      retry={audience.error ? audience.refresh : result.retry} loadMore={() => {void result.loadMore();}} clearFilters={clear}
       countryView={() => url.changeLocation({...url.location.value, centerId: null})} resumed={result.resumed} fromBeginning={result.fromBeginning} />
+    {open ? <DiscoveryFilterSheet onClose={() => setOpen(false)} onClear={clear}>
+      <DiscoveryLocationPicker read={url.location} center={center.center} pending={center.pending} error={center.error}
+        onChange={url.changeLocation} onEditing={setEditingLocation} onRetry={center.retry} remote={view === "remote"} />
+      <JobDiscoveryFilters value={input} view={view} categories={categories} onChange={change}
+        onView={next => url.change({view: next, workplace: next === "remote" ? "remote" : null})} />
+    </DiscoveryFilterSheet> : null}
   </div>;
 }

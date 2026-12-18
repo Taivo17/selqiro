@@ -47,7 +47,8 @@ export default function DiscoveryLocationPicker(props: Props) {
   useEffect(() => () => {lookup.suspend(); selectRequest.current?.abort();}, [lookup]);
   useLayoutEffect(() => {selectRequest.current?.abort();}, [contextKey]);
   const {onEditing} = props;
-  useEffect(() => {onEditing(editing || pending);}, [editing, pending, onEditing]);
+  // Closing a filter sheet cancels an unconfirmed edit; the last confirmed URL remains authoritative.
+  useEffect(() => {onEditing(editing || pending); return () => onEditing(false);}, [editing, pending, onEditing]);
   useEffect(() => {if (open && index >= 0) document.getElementById(`${listId}-${index}`)?.scrollIntoView({block: "nearest"});}, [open, index, listId]);
   function edit(value: string) {
     // An intentional clear uses the same country view as the explicit button.
@@ -87,7 +88,7 @@ export default function DiscoveryLocationPicker(props: Props) {
       if (props.submitOnConfirmedEnter && !editing && !pending && !props.pending && !props.error) return;
       event.preventDefault(); if (open && index >= 0 && suggestions[index]) void choose(suggestions[index]); else setOpen(true);
     }
-    else if (event.key === "Escape") {event.preventDefault(); setOpen(false); setIndex(-1);}
+    else if (event.key === "Escape" && open) {event.preventDefault(); setOpen(false); setIndex(-1);}
   }
   const status = pending ? t("selecting") : selectionError ? t(selectionError === "rateLimited" ? "rateLimited" : selectionError === "invalid" ? "chooseError" : "lookupError")
     : lookupError ? t(lookupError === "rateLimited" ? "rateLimited" : "lookupError")
