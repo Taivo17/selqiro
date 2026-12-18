@@ -10,6 +10,7 @@ import {serviceLocationLabel, servicePriceLabel} from "../../../entities/service
 import type {useMyServicePublications} from "../model/useMyServicePublications";
 import ServiceActivityControl from "../../service-activity/components/ServiceActivityControl";
 import ServiceOwnerImage from "./ServiceOwnerImage";
+import { FeaturedOfferAction } from "../../featured-management/components/FeaturedManagementProvider";
 
 const button = "inline-flex min-h-11 items-center justify-center rounded-full border border-teal-200 bg-white px-5 py-3 text-sm font-bold hover:border-teal-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-40";
 export default function MyAreaServiceRow({row, owner, now}: {row: ServiceOwnerActivitySnapshot; owner: ReturnType<typeof useMyServicePublications>; now: number}) {
@@ -48,6 +49,9 @@ export default function MyAreaServiceRow({row, owner, now}: {row: ServiceOwnerAc
         </select>
       </label>}
       <Link href={editHref} className={button}>{t("edit")}</Link>
+      {service.identityId === owner.actor.identityId ? <FeaturedOfferAction kind="service" offerId={service.id}
+        identityId={service.identityId} title={service.title} eligible={service.status === "published" && display.state === "active"}
+        disabled={state.busyId !== null || deletionBlocked || state.uncertainIds.includes(service.id) || state.activityCheckIds.includes(service.id)} /> : null}
     </div>
   </article>;
 }

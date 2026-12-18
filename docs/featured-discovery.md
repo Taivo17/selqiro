@@ -87,6 +87,18 @@ ja reklaamikampaaniate müük ei kuulu sellesse paigaldusse.
 
 ## Paigaldus ja tõendite piir
 
+18.12.2026 jätkamise paigaldus on vastu võetud versioonil **f60de21**.
+Maci lõpetatud raport kinnitab 84/84 testi, värsket build'i, üht
+andmebaasikirjutust, eraldi tagasilugemist ja sama commit'i main-pushi.
+Kasutaja Verceli pilt kinnitab sama versiooni Ready / Production seisus.
+Minimeeritud vastuvõtt: `docs/continuity/featured-discovery-accepted-20261218.json`.
+Järgmised lõigud kirjeldavad säilitatud paranduse ajalugu, mitte uut käivituskäsku.
+
+Pärast paigaldust teatas kasutaja, et esiletõstmise valikut veel pole. Selle
+versiooni haldustoiming oli ainult privaatne TEST-liides; „Minu ala” nuppu
+polnud lisatud. Kasutaja kinnitas lihtsa pakkumise-põhise juhtimise lisamise.
+Selle eraldi lisanduse kirjeldus ja paigalduse piir on `docs/featured-management.md`.
+
 Productioni alus on kasutaja poolt vastu võetud `c426919` kompaktse otsingu
 paigaldus. Esiletõstmise algne kandidaat `51cb64f` jõudis kasutaja Maci: 84 testi,
 üleandmiskontroll ja build läbisid. Selle ainus andmebaasieelkontroll peatus
@@ -114,5 +126,6 @@ Peatumise minimeeritud tõend ja paranduse kontrollid:
 `proofs/featured-discovery-recovery-20261218/`.
 Andmebaasi leping ja isoleeritud PostgreSQLi kontrollide piir:
 `supabase/releases/featured-discovery-v1/README.md`.
-Need ei asenda jätkamise Maci raportit, Verceli sama commit'i Production kinnitust
-ega päris telefoni tegevuskatset.
+Need ei asenda Maci raportit ega sama commit'i Verceli Production kinnitust;
+need tõendid on nüüd eraldi vastu võetud. Päris TEST-esiletõstmise kasutaja
+tegevuskatset pole veel kinnitatud.

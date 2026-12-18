@@ -19,6 +19,7 @@ import { managedListingMedia } from "../../../entities/listing/model/listingMedi
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 import ManagedOwnerImage from "../../listing-edit/components/ManagedOwnerImage";
 import OwnerListingActions from "./OwnerListingActions";
+import { FeaturedOfferAction } from "../../featured-management/components/FeaturedManagementProvider";
 
 type Props = { listing: MyAreaListingMarketplaceItemRow; now: number; busy: boolean; disabled: boolean;
   activeIdentityId: string | null; ownerActor?: PublicationActor | null; onRenew: () => void;
@@ -57,7 +58,10 @@ export default function MyAreaListingRow({ listing, now, busy, disabled, activeI
       <OwnerListingActions itemKey={listing.key} title={listing.title} status={listing.status} activity={activity}
         closedLabel={listingClosedLabel(listing.terms, uiLanguage)} canRenew={canRenew} disabled={disabled} busy={busy}
         editHref={listing.editHref} onRenew={onRenew} onStatus={onStatus}
-        onDelete={listing.identityId === activeIdentityId && isRenewableListingId(listing.id) ? onDelete : undefined} />
+        onDelete={listing.identityId === activeIdentityId && isRenewableListingId(listing.id) ? onDelete : undefined}
+        featuredAction={listing.identityId && listing.identityId === activeIdentityId && isRenewableListingId(listing.id)
+          ? <FeaturedOfferAction kind="listing" offerId={listing.id} identityId={listing.identityId} title={listing.title}
+              eligible={activity.state === "active"} disabled={disabled || busy} /> : null} />
     </div>
   );
 }

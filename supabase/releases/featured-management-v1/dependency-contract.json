@@ -1,0 +1,171 @@
+{
+  "format": "selqiro-featured-management-dependencies-v1",
+  "functions": [
+    {
+      "acl": [
+        {
+          "grantee": "postgres",
+          "grantor": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ],
+      "body": "95fa4091eade87dd25b39d33f705f52ab38fe618a8bca02227c38f6164b33eb5",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog",
+        "lock_timeout=2s"
+      ],
+      "result": "void",
+      "strict": false,
+      "definer": true,
+      "defaults": null,
+      "language": "plpgsql",
+      "parallel": "u",
+      "arguments": [
+        "p_actor",
+        "p_owner"
+      ],
+      "leakproof": false,
+      "signature": "jobs_private.require_available_accounts_v1(uuid,uuid)",
+      "volatility": "v"
+    }
+  ],
+  "columns": [
+    {
+      "name": "account_user_id",
+      "type": "uuid",
+      "relation": "account_lifecycle_private.account_states"
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "relation": "account_lifecycle_private.account_states"
+    },
+    {
+      "name": "state",
+      "type": "text",
+      "relation": "account_lifecycle_private.account_states"
+    },
+    {
+      "name": "banned_until",
+      "type": "timestamp with time zone",
+      "relation": "auth.users"
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "relation": "auth.users"
+    },
+    {
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "relation": "auth.users"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "auth.users"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "public.business_accounts"
+    },
+    {
+      "name": "owner_user_id",
+      "type": "uuid",
+      "relation": "public.business_accounts"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "relation": "public.business_accounts"
+    },
+    {
+      "name": "business_account_id",
+      "type": "uuid",
+      "relation": "public.business_members"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "relation": "public.business_members"
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "relation": "public.business_members"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "public.horse_offers"
+    },
+    {
+      "name": "identity_id",
+      "type": "uuid",
+      "relation": "public.horse_offers"
+    },
+    {
+      "name": "business_account_id",
+      "type": "uuid",
+      "relation": "public.identities"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "public.identities"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "relation": "public.identities"
+    },
+    {
+      "name": "type",
+      "type": "text",
+      "relation": "public.identities"
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "relation": "public.identities"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "public.jobs"
+    },
+    {
+      "name": "identity_id",
+      "type": "uuid",
+      "relation": "public.jobs"
+    },
+    {
+      "name": "id",
+      "type": "bigint",
+      "relation": "public.listings"
+    },
+    {
+      "name": "identity_id",
+      "type": "uuid",
+      "relation": "public.listings"
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "relation": "public.services"
+    },
+    {
+      "name": "identity_id",
+      "type": "uuid",
+      "relation": "public.services"
+    }
+  ],
+  "unexpected_overloads": [],
+  "source_pins": {
+    "supabase/releases/profile-news-jobs-v1/after-catalog.json": "5d8bbd28d50d573857e2336b6ff58058b17b0ef9790f390b5cd3445851c0abc3",
+    "supabase/releases/account-job-write-fence-v1/expected-contract.json": "195d742cf44245a4a417e8912a59d5dee8e737ac8d48e2fd93ee6ca10c8c6f30"
+  }
+}

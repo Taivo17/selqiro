@@ -17,6 +17,7 @@ import { getMyAreaWantedSummaryLabels } from "../model/myAreaWantedSummary";
 import type { MyAreaHorseOfferMarketplaceItemRow } from "../model/myAreaMarketplaceItemRow";
 import ManagedOwnerImage from "../../listing-edit/components/ManagedOwnerImage";
 import OwnerListingActions from "./OwnerListingActions";
+import { FeaturedOfferAction } from "../../featured-management/components/FeaturedManagementProvider";
 
 type Props = { item: MyAreaHorseOfferMarketplaceItemRow; now: number; busy: boolean; disabled: boolean;
   activeIdentityId: string | null; ownerActor?: PublicationActor | null;
@@ -80,6 +81,9 @@ export default function MyAreaHorseOfferRow({ item, now, busy, disabled, activeI
     <OwnerListingActions itemKey={item.key} title={label} status={status ?? item.sourceStatus} activity={activity} busy={busy}
       disabled={disabled} canChangeStatus={item.canChangeStatus} canRenew={canRenew} editHref={editable ? editHref : null}
       unavailableLabel={r(OWNER_HORSE_STATUS_LABELS[item.sourceStatus] || item.statusLabel)} onRenew={onRenew} onStatus={onStatus}
-      onDelete={item.identityId === activeIdentityId && isUploadUuid(item.contentId) ? onDelete : undefined} />
+      onDelete={item.identityId === activeIdentityId && isUploadUuid(item.contentId) ? onDelete : undefined}
+      featuredAction={item.identityId && item.identityId === activeIdentityId && isUploadUuid(item.contentId)
+        ? <FeaturedOfferAction kind="horse_offer" offerId={item.contentId} identityId={item.identityId} title={label}
+            eligible={activity.state === "active"} disabled={disabled || busy} /> : null} />
   </article>;
 }

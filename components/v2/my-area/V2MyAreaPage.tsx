@@ -28,6 +28,7 @@ import { accountStateMessages } from "../../../src/features/account-lifecycle/i1
 import MyAreaAnnouncementsSection from "../../../src/features/profile-announcements/components/MyAreaAnnouncementsSection";
 import { announcementMessages } from "../../../src/features/profile-announcements/model/messages";
 import { announcementButton } from "../../../src/shared/marketplace/announcementTheme";
+import FeaturedManagementProvider, { FeaturedManagementNotice } from "../../../src/features/featured-management/components/FeaturedManagementProvider";
 
 const actionClass = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-bold shadow-sm transition hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 const navClass = "flex min-h-11 items-center rounded-2xl px-4 py-3 text-sm font-bold text-neutral-700 hover:bg-neutral-100 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
@@ -79,6 +80,7 @@ export default function V2MyAreaPage() {
   }
 
   return (
+    <FeaturedManagementProvider actor={actor} publisherName={identity?.displayName ?? ""}>
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
       <aside className="hidden lg:block">
         <nav aria-label={t("my_area")} className="sticky top-28 space-y-1 rounded-[30px] border border-black/5 bg-white p-4 shadow-sm">
@@ -136,6 +138,7 @@ export default function V2MyAreaPage() {
           </div>
         </section>
 
+        <FeaturedManagementNotice />
         <div id="my-area-listings" className="min-w-0 scroll-mt-28"><MyAreaListingsSection /></div>
         <div id="my-area-services" className="min-w-0 scroll-mt-28"><MyAreaServicesSection /></div>
         <MyJobsSection identity={identity} actor={actor} loading={loading} error={error}/>
@@ -151,5 +154,6 @@ export default function V2MyAreaPage() {
         </> : null}
       </div>
     </div>
+    </FeaturedManagementProvider>
   );
 }

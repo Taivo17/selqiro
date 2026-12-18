@@ -1,0 +1,49 @@
+{
+  "format": "selqiro-profile-news-release-contract-v1",
+  "source_base_commit": "f60de21fc14d504c861c144edb7857a81dbe6174",
+  "baseline_sha256": "c50fe6d992a076163d17cae5e5625bf5eec3b1f44e10fe5c9fec2a19f6c7fa28",
+  "installed_sha256": "64c39a7a980f043191c4a38dec49a1794163053132d44b71d9b8ee28c0f1305e",
+  "retained_featured_installed_sha256": "3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4",
+  "sql_sha256": {
+    "preflight.sql": "3ec68fe9f0d9fae5a4d9264f46f3fe54316058357191464c7dab74d2cc3b44e0",
+    "apply.sql": "16d580a9404e5fe625966fd8e1c9623354cab4efd279d2f86670ba0854df9eba",
+    "verify.sql": "4f59343380b211c6469609ff4a3e3695f4f0f419a8e6a888cc3e9aef2781dc54"
+  },
+  "source_sha256": {
+    "00_management.sql": "3e08c4c4d2fe780d6621dae008c8b379dfd718eb760938ad913708ed85f63d9e",
+    "dependency-contract.json": "7f667d995b6b190f84970fee580d3fdd1811d4a9e55b3eed26683686312479e8",
+    "dependency-query.sql": "c1b32b232d15a18d8a1ddc322f14ab276afc5a72f7f50a3e14c64989c309c7be",
+    "catalog-query.sql": "61e61a75fe8f314f41896f37b5bff71ef58f3591b5ef51e83c2873f54dc386e8",
+    "execution-prerequisite.sql": "1df319b2045170c8b369e2f09db70ba79fa92c40ac4ccde445cd1e96d15ac435"
+  },
+  "retained_source_sha256": {
+    "supabase/releases/featured-discovery-v1/00_schema.sql": "b583b7fc3ecf5956b20a38707bfb2eef9560788b63271142cf00b039594e1e1a",
+    "supabase/releases/featured-discovery-v1/01_readers.sql": "f18365993c6c9d7b5800737b95634b1190d53fffe1895d4b419c250f47b30f8a",
+    "supabase/releases/featured-discovery-v1/02_test_activation.sql": "8ac683a83f7c9441b08e0c130023df4b98859c5eb2287e16d13b75b08dde2315",
+    "supabase/releases/featured-discovery-v1/03_impressions.sql": "2afa8f66504f649a050154cc3e8e8ecfbdb95f3e7f0998d2a2c0ea7a8de08cac",
+    "supabase/releases/featured-discovery-v1/after-catalog.json": "16de39763bdb11d21f2d63fbd17c25e5dc683f4fa3fea638f6f1e52384e2877e",
+    "supabase/releases/featured-discovery-v1/catalog-query.sql": "650cf69c9305586058cfa5530e4acb3e20aa4274daeecc96d3f44832040da521",
+    "supabase/releases/featured-discovery-v1/expected-contract.json": "c1127bc541ab0e845512502c2706543f6d798fd3d1186e3a5f2d5d8a44a2c9b3",
+    "supabase/releases/featured-discovery-v1/dependency-contract.json": "449b7b93ea16a060f60238c37d742ce25f64149374bd41c886e977d05547cc04",
+    "supabase/releases/featured-discovery-v1/execution-prerequisite.sql": "1df319b2045170c8b369e2f09db70ba79fa92c40ac4ccde445cd1e96d15ac435"
+  },
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "news_verified",
+    "authority_verified",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ],
+  "receipt_protocol_note": "The retained news_verified slot verifies the full installed featured catalog plus the additive owner-management wrappers and dependencies.",
+  "catalog_source": "Exact accepted installed featured catalog plus separately pinned existing identity/source/account columns and the accepted account-lock helper. New wrapper metadata captured on isolated native PostgreSQL. Hosted metadata is checked before any write.",
+  "activation": "No activation during install. Explicit administrator free TEST grant/revoke for own active-profile published offers only; no paid activation or role provisioning.",
+  "installer_deletes_user_content": false,
+  "new_provider_resources": false,
+  "application_reads_use": "Discovery retains viewer JWT. Management API verifies Bearer user and same-origin action, then uses server-only wrappers; no browser service key.",
+  "builder_sha256": "a26f7bdb7cfda36f8400a1f7d2e3723f64211bb37a0c72611addbc919ac54b98"
+}

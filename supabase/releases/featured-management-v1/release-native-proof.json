@@ -1,0 +1,32 @@
+{
+  "format": "selqiro-featured-management-release-native-v1",
+  "status": "passed",
+  "completed_scenarios": 7,
+  "engine": "17.6",
+  "hosted_writes": false,
+  "retained_featured_installed_sha256": "3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4",
+  "production_baseline_sha256": "c50fe6d992a076163d17cae5e5625bf5eec3b1f44e10fe5c9fec2a19f6c7fa28",
+  "production_installed_sha256": "64c39a7a980f043191c4a38dec49a1794163053132d44b71d9b8ee28c0f1305e",
+  "native_before_sha256": "8275b60295a926b290031fd9ffc8b9466fdaa43d02575e27ef79c6df461c8a31",
+  "native_after_sha256": "ae3fa3a1acb6451822390cc1d2e4f2eb5d5256e2f93b9e6ec98496d968e1bf28",
+  "fixture_scope": "Retained native discovery fixture with explicit account/Auth/horse witnesses; production preflight rejects witnesses. New account-lock helper and column types match accepted exact metadata. No hosted database accessed.",
+  "source_sha256": "3c3869fa9e23f412fd3c39b686a287bc3080b69c045035ad9c24af5f2d493375",
+  "checks": [
+    "source_hashes",
+    "accepted_installed_catalog",
+    "canonical_crypto",
+    "new_dependency_pins",
+    "unknown_baseline",
+    "lock_helper_acl_drift",
+    "lock_helper_overload",
+    "atomic_rollback",
+    "all_retained_authority_unchanged",
+    "all_existing_rows_unchanged",
+    "no_automatic_activation",
+    "one_atomic_apply",
+    "separate_read_only_verify",
+    "browser_privilege_drift",
+    "privacy_authority_drift",
+    "exact_production_phases"
+  ]
+}

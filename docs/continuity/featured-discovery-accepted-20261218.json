@@ -1,0 +1,43 @@
+{
+  "format": "selqiro_featured_discovery_production_acceptance_v1",
+  "recorded_on": "2026-12-18 Europe/Tallinn",
+  "commit": "f60de21fc14d504c861c144edb7857a81dbe6174",
+  "tree": "91c0d7300600d19e3d1080ee22629e5e4e9e183d",
+  "mac_report": {
+    "report_sha256": "90ad5c811436c165aace64053f869517d76662d94cde7921daa9f5ac5e47568f",
+    "report_bytes": 800382,
+    "manifest_sha256": "c8f36468dfa95573f4344c7250737a4755fba1931d7a06d3ecfd28aaea62294d",
+    "finished_at": "2026-12-18T17:33:37.144+00:00",
+    "application_tests_passed": 84,
+    "handoff_passed": true,
+    "build_passed": true,
+    "database_apply_count": 1,
+    "database_verified_by_separate_read": true,
+    "source_push_verified": true,
+    "original_evidence_unchanged": true
+  },
+  "vercel": {
+    "source": "user_supplied_screenshot",
+    "filename": "Screenshot 2026-12-18 at 19.34.45.webp",
+    "sha256": "af7f8b3c269314f6fc42ddf57dd3c5704d988ba4dfb208da92fb8e3762c4eeb1",
+    "visible_status": "Ready / Production",
+    "visible_branch": "main",
+    "visible_commit": "f60de21"
+  },
+  "remote_main": {
+    "commit": "f60de21fc14d504c861c144edb7857a81dbe6174",
+    "read_only_ref_read": true
+  },
+  "scope": {
+    "installation_and_dashboard_status": "accepted",
+    "real_featured_activation": "not_observed",
+    "featured_row_real_browser_test": "not_observed",
+    "owner_activation_ui": "not_part_of_f60de21",
+    "paid_activation": "closed"
+  },
+  "next_user_decision": {
+    "request": "Esiletõstmine peab olema lihtne ja arusaadav.",
+    "accepted_flow": "Minu ala → avaldatud kuulutus, teenus või tööpakkumine → Esiletõsta → nähtav periood ja kinnitus → lõppaeg ja lõpetamise võimalus.",
+    "first_version": "Explicit free administrator TEST activation. Prices, paid periods and Energy debits remain outside this task."
+  }
+}

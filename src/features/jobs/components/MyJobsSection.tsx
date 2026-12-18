@@ -12,6 +12,7 @@ import { myAreaManagementMessages } from "../../my-area-management/model/myAreaM
 import OwnerCollectionRemoval from "../../my-area-management/components/OwnerCollectionRemoval";
 import JobPagination from "./JobPagination";
 import { jobButton,jobSecondary } from "./jobStyles";
+import { FeaturedOfferAction } from "../../featured-management/components/FeaturedManagementProvider";
 type Props = {identity: IdentitySummary | null;actor: JobActor | null;loading: boolean;error: string | null};
 export default function MyJobsSection({identity,actor,loading,error}: Props) {
   const {language,t} = useV2Translation(jobMessages), eligible = identity?.type === "business" || identity?.type === "private", result = useOwnerJobs(actor,eligible && !loading && !error);
@@ -40,6 +41,8 @@ export default function MyJobsSection({identity,actor,loading,error}: Props) {
             {job.active_until ? <p className="mt-1 text-xs text-neutral-500">{t("validUntil",{date: jobDate(job.active_until,language)})}</p> : null}
           </div>
           <div className="flex flex-wrap gap-3">
+            {job.identity_id === actor?.identityId ? <FeaturedOfferAction kind="job" offerId={job.job_id}
+              identityId={job.identity_id} title={job.content.title} eligible={status === "active"} disabled={result.removal.isBlocking()} /> : null}
             <Link href={`/v2/my-area/jobs/${job.job_id}/edit`} className={jobSecondary}>{t("manage")}</Link>
             <button type="button" className={`${jobSecondary} border-red-200 text-red-700`} disabled={result.removal.isBlocking()}
               onClick={() => result.removal.request({key: `job:${job.job_id}`, title: job.content.title, contentType: "job",

@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 
 import Link from "next/link";
 import type { ListingStatus } from "../../../entities/listing/api/updateListingStatus";
@@ -10,11 +11,11 @@ import { myAreaManagementMessages } from "../../my-area-management/model/myAreaM
 type Props = { itemKey: string; title: string; status: string; activity: ListingActivity;
   closedLabel?: string; unavailableLabel?: string; canChangeStatus?: boolean;
   canRenew: boolean; busy: boolean; disabled: boolean; editHref: string | null;
-  onRenew: () => void; onStatus: (status: ListingStatus) => void; onDelete?: () => void };
+  onRenew: () => void; onStatus: (status: ListingStatus) => void; onDelete?: () => void; featuredAction?: ReactNode };
 
 /** The same owner controls for ordinary listings and canonical horse offers. */
 export default function OwnerListingActions({ itemKey, title, status, activity, canRenew, busy, disabled,
-  editHref, onRenew, onStatus, onDelete, closedLabel, unavailableLabel, canChangeStatus = true }: Props) {
+  editHref, onRenew, onStatus, onDelete, closedLabel, unavailableLabel, featuredAction, canChangeStatus = true }: Props) {
   const { t } = useV2Translation(accountUiMessages);
   const { t: manage } = useV2Translation(myAreaManagementMessages);
   const knownStatus = ["active", "paused", "sold"].includes(status);
@@ -48,5 +49,6 @@ export default function OwnerListingActions({ itemKey, title, status, activity, 
       className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-neutral-200 px-3 py-2 text-xs font-bold">
       {t("edit")}
     </Link> : null}
+    {featuredAction}
   </div>;
 }
