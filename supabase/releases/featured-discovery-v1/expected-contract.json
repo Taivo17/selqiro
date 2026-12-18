@@ -1,0 +1,41 @@
+{
+  "format": "selqiro-profile-news-release-contract-v1",
+  "baseline_sha256": "b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a",
+  "installed_sha256": "32d5fb460f5aefba8541885018cd6719e1d78fd58fb1666a0c567c0494df02c4",
+  "source_base_commit": "c426919748203893aabf7317069625748aba5f9f",
+  "sql_sha256": {
+    "preflight.sql": "856fa69dda588fc409805f64b3ef7c5fe9340eb4f8afda92705c1ce7ade12c8b",
+    "apply.sql": "49b04b1629b374bac6798f91607575137dc1b06cfb236a24501782e8029c1c1d",
+    "verify.sql": "f8cb9114506c134331b8cf1f94487f0d3543056365b02e1fb560a95281254b06"
+  },
+  "source_sha256": {
+    "00_schema.sql": "b583b7fc3ecf5956b20a38707bfb2eef9560788b63271142cf00b039594e1e1a",
+    "01_readers.sql": "f18365993c6c9d7b5800737b95634b1190d53fffe1895d4b419c250f47b30f8a",
+    "02_test_activation.sql": "8ac683a83f7c9441b08e0c130023df4b98859c5eb2287e16d13b75b08dde2315",
+    "03_impressions.sql": "2afa8f66504f649a050154cc3e8e8ecfbdb95f3e7f0998d2a2c0ea7a8de08cac",
+    "dependency-contract.json": "8a1de18e46576d10c620ea3c07ba39a6ee017cddec880f1bce667d9324386c1c",
+    "dependency-query.sql": "8533c6c31823c6ef302347104b6727aedf011d572461d3abb96e73a04fee9e72",
+    "new-catalog-query.sql": "d59305dd799c38174df238984833efc8d7554db084888d2cbf50413958477bf7",
+    "catalog-query.sql": "fa83786b39f6fb296e1abfd243e032f268daec9602da011591e82b18f23ade92",
+    "execution-prerequisite.sql": "1df319b2045170c8b369e2f09db70ba79fa92c40ac4ccde445cd1e96d15ac435"
+  },
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "news_verified",
+    "authority_verified",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ],
+  "receipt_protocol_note": "The retained guarded installer calls its verification slot news_verified. Here it verifies the complete featured-discovery catalog, not News behavior.",
+  "catalog_source": "Existing dependency definition/owner pins from accepted repository contracts; new target metadata and canonical pgcrypto1.3 functions independently captured on isolated native PostgreSQL17.6. Hosted metadata is checked before any write.",
+  "activation": "Explicit audited administrative TEST grants only. Empty entitlement table on install; no paid activation or price/duration defaults.",
+  "installer_deletes_user_content": false,
+  "new_provider_resources": false,
+  "application_reads_use": "Captured browser/viewer JWT and public API key; no service-role discovery path.",
+  "builder_sha256": "afc9746c5c2280fd7cbdc12d4559c84db3a85a5bebef7cfa93dfbbbed835bd21"
+}

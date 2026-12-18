@@ -20,17 +20,19 @@ type Options<Page, Cursor> = {
 export function createScrollPages<Page, Cursor>() {
   let state = emptyScrollPage<Page>(), options: Options<Page, Cursor> | null = null;
   let generation = 0, request: AbortController | null = null;
+  let failed: {cursor: Cursor; initial: boolean} | null = null;
   let debounce: ReturnType<typeof setTimeout> | undefined;
   const listeners = new Set<() => void>();
   const emit = (value: ScrollPageState<Page>) => {state = value; for (const listener of listeners) listener();};
   function retire() {
-    generation += 1; request?.abort(); request = null;
+    generation += 1; request?.abort(); request = null; failed = null;
     if (debounce) clearTimeout(debounce); debounce = undefined;
   }
   async function read(cursor: Cursor, initial: boolean) {
     const own = options, ticket = generation;
     if (!own?.ready || !own.isCurrent() || request) return;
     const abort = new AbortController(); request = abort;
+    failed = null;
     const current = () => own === options && ticket === generation && own.isCurrent() && !abort.signal.aborted;
     const before = state.page;
     emit({...state, loading: initial, loadingMore: !initial, error: false});
@@ -42,7 +44,7 @@ export function createScrollPages<Page, Cursor>() {
       emit({key: own.key, page: !initial && before ? own.merge(before, page) : page,
         loading: false, loadingMore: false, error: false});
     } catch {
-      if (current()) emit({...state, loading: false, loadingMore: false, error: true});
+      if (current()) {failed = {cursor, initial}; emit({...state, loading: false, loadingMore: false, error: true});}
     } finally {
       abort.abort(); if (request === abort) request = null;
     }
@@ -62,7 +64,8 @@ export function createScrollPages<Page, Cursor>() {
       else void read(value.initialCursor, true);
     },
     loadMore: next,
-    retry() {if (state.page) return next(); if (options) return read(options.initialCursor, true);},
+    retry() {if (failed) return read(failed.cursor, failed.initial); if (state.page) return next(); if (options) return read(options.initialCursor, true);},
+    revalidate() {if (options && !state.loading && !state.loadingMore) return read(options.initialCursor, true);},
     reload() {if (options) {retire(); emit(emptyScrollPage(options.key, options.ready)); return read(options.initialCursor, true);}},
     retire,
   };

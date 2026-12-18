@@ -21,5 +21,5 @@ export function useScrollPages<Page, Cursor>(options: {
   }, [pager, key, ready]);
   // Render gating also hides previous audience/filter rows before effect cleanup.
   const visible = ready && state.key === key ? state : emptyScrollPage<Page>(key, ready);
-  return {...visible, loadMore: pager.loadMore, retry: pager.retry, reload: pager.reload};
+  return {...visible, loadMore: pager.loadMore, retry: pager.retry, reload: pager.reload, revalidate: pager.revalidate};
 }

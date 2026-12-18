@@ -19,15 +19,28 @@ import DiscoveryLocationPicker from "../../../shared/discovery/DiscoveryLocation
 import LocationResults from "../../../shared/discovery/LocationResults";
 import SearchFilters from "./SearchFilters";
 import SearchResultCard from "./SearchResultCard";
+import { marketplaceFeaturedQuery } from "../../../shared/discovery/featuredDiscoveryClient";
+import { useFeaturedDiscovery } from "../../../shared/discovery/useFeaturedDiscovery";
+import { useFeaturedBadges } from "../../../shared/discovery/useFeaturedBadges";
+import FeaturedDiscovery from "../../../shared/discovery/FeaturedDiscovery";
+import { useFeaturedReadScope } from "../../../shared/discovery/useFeaturedReadScope";
 
 export default function ListingSearchPage() {
   const {language: uiLanguage, t} = useV2Translation(publicUiMessages), url = useDiscoveryUrl("products"), audience = useViewerReadScope("discovery");
+  const featuredScope = useFeaturedReadScope(audience);
   const filters = readMarketplaceDiscoveryFilters(url.params), input = filters.input, center = useDiscoveryCenter(url.location);
   const [open, setOpen] = useState(false), [editingLocation, setEditingLocation] = useState(false), [headerHeight, setHeaderHeight] = useState(80);
   const resultsRef = useRef<HTMLDivElement>(null), moveToResults = useRef(false);
   const key = JSON.stringify(["marketplace", audience.key, url.location.value, input]);
-  const result = useLocationResults({tab: "products", key, ready: audience.ready && center.ready && !editingLocation && !filters.error,
+  const ready = audience.ready && center.ready && !editingLocation && !filters.error, featuredQuery = marketplaceFeaturedQuery(input, url.location.value);
+  const featuredKey = JSON.stringify(["marketplace", featuredScope.stableKey, url.location.value, input]);
+  const featuredRequestKey = `${featuredKey}:${featuredScope.requestKey}`;
+  const featured = useFeaturedDiscovery({tab: "products", scopeKey: featuredKey, requestKey: featuredRequestKey,
+    audienceKey: featuredScope.stableKey, ready: ready && featuredScope.ready, params: url.params, query: featuredQuery});
+  const invalid = filters.error || featured.mode === "invalid";
+  const result = useLocationResults({tab: "products", key, ready: ready && featured.mode === "rail", layoutReady: !featured.loading,
     read: (cursor, signal) => searchMarketplaceByLocation(input, url.location.value, cursor, signal), id: card => `${card.contentType}:${card.id}`});
+  const isFeatured = useFeaturedBadges(featuredQuery, featuredRequestKey, ready && featuredScope.ready && featured.mode === "rail", result.page?.items.map(item => featuredQuery.offerRef(item.card)) ?? []);
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("[data-v2-header]"); if (!header) return;
     const measure = () => setHeaderHeight(Math.ceil(header.getBoundingClientRect().height)); measure();
@@ -55,13 +68,16 @@ export default function ListingSearchPage() {
         aria-label={getCatalogTranslation(uiLanguage, listingOfferMessages, "remove_transaction_kind")} onClick={() => change({transactionKind: ""})}>{listingTransactionKindLabel(input.transactionKind, uiLanguage)} ×</button> : null}
       {condition ? <button type="button" className="min-h-10 rounded-full border border-neutral-300 bg-white px-3 py-2" aria-label={t("remove_condition") + condition} onClick={() => change({condition: ""})}>{condition} ×</button> : null}
     </div>
-    <div ref={resultsRef} style={{scrollMarginTop: `calc(var(--v2-header-visible-height, ${headerHeight}px) + 88px)`}}>
+    <FeaturedDiscovery state={featured} kind="listing" layoutReady={!result.loading} invalid={invalid} onClear={clear} obscured={open}
+      availabilityError={!!audience.error || !!center.error} retryAvailability={audience.error ? audience.refresh : center.retry}
+      render={(card, distance, compact) => <SearchResultCard item={card} distance={distance} compact={compact} featured featuredReturn />} />
+    {featured.mode !== "all" ? <div ref={resultsRef} style={{scrollMarginTop: `calc(var(--v2-header-visible-height, ${headerHeight}px) + 88px)`}}>
       <LocationResults kind="listing" countryCode={url.location.value.countryCode} nearest={!!url.location.value.centerId}
-        page={result.page} loading={result.loading} loadingMore={result.loadingMore} error={!!audience.error || result.error} invalidFilters={filters.error}
-        id={card => `${card.contentType}:${card.id}`} render={(card, distance) => <SearchResultCard item={card} distance={distance} onRemember={result.remember} />}
+        page={result.page} loading={result.loading} loadingMore={result.loadingMore} error={!!audience.error || result.error} invalidFilters={invalid}
+        id={card => `${card.contentType}:${card.id}`} render={(card, distance) => <SearchResultCard item={card} distance={distance} featured={isFeatured(featuredQuery.offerRef(card))} onRemember={result.remember} />}
         retry={audience.error ? audience.refresh : result.retry} loadMore={() => {void result.loadMore();}} clearFilters={clear}
         countryView={() => url.changeLocation({...url.location.value, centerId: null})} resumed={result.resumed} fromBeginning={result.fromBeginning} />
-    </div>
+    </div> : null}
     {open ? <SearchFilters input={input} onChange={change} onClear={clear} onClose={() => setOpen(false)} hideLegacyLocation
       locationControls={<DiscoveryLocationPicker read={url.location} center={center.center} pending={center.pending} error={center.error}
         onChange={url.changeLocation} onEditing={setEditingLocation} onRetry={center.retry} />} /> : null}

@@ -1,0 +1,244 @@
+{
+  "format": "selqiro-featured-discovery-dependencies-v1",
+  "functions": [
+    {
+      "signature": "account_lifecycle_private.account_is_available(uuid)",
+      "owner": "postgres",
+      "definition_sha256": "35b2f752b263935eb8f9b9c9ee5ab4aa20d65cbf3fece7f929eca0faf6c145b1"
+    },
+    {
+      "signature": "auth.role()",
+      "owner": "supabase_auth_admin",
+      "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b"
+    },
+    {
+      "signature": "auth.uid()",
+      "owner": "supabase_auth_admin",
+      "definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7"
+    },
+    {
+      "signature": "discovery_private.admit()",
+      "owner": "postgres",
+      "definition_sha256": "1f6946592bb500f35031a6b20da7b6ffa900388def1c20b28d153affdccb592f"
+    },
+    {
+      "signature": "discovery_private.card(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "e80ff5cbb33153830a685b2fbee842d8b8ac37c1175ec173a68abd9e04f4ff7c"
+    },
+    {
+      "signature": "discovery_private.country_box(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "ffc39ce679769ff4a694fd5ffd897b6ca860041aeb7bb1baa4d24a7d85a9b837"
+    },
+    {
+      "signature": "discovery_private.country_code(text)",
+      "owner": "postgres",
+      "definition_sha256": "f97b780b2e45f7de64b6c3b85730282f963c8ea4da809a3354ad00d12990ff3a"
+    },
+    {
+      "signature": "discovery_private.eligible(text, text, jsonb, uuid)",
+      "owner": "postgres",
+      "definition_sha256": "3a865a04f58aadd2f3e57216f01b0a7a533fab24215aa15d2f39d0ff99d617fb"
+    },
+    {
+      "signature": "discovery_private.filters(text, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "ce5aa1c398928aa7705db840b20a5c3c5c8d14478589deeff5ee641b5549d9b8"
+    },
+    {
+      "signature": "discovery_private.metres(double precision)",
+      "owner": "postgres",
+      "definition_sha256": "55f5e248f8f15f7dcce14f77d1c90639c8868ed6e66dcfc13dccfeea5c732d6b"
+    },
+    {
+      "signature": "discovery_private.refresh(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "d9064cdcb26b19a1c11aa6d1e65d0a86f9ae32851a6e6772b98194e4aadb9d31"
+    },
+    {
+      "signature": "discovery_private.refresh_binding()",
+      "owner": "postgres",
+      "definition_sha256": "c4a54360928c863cfa01d2191642ce60d9219131423fecc60f0bea43d119f7dd"
+    },
+    {
+      "signature": "discovery_private.refresh_source()",
+      "owner": "postgres",
+      "definition_sha256": "baed3e6c4f28a56be5e86e889011083d63481a616e81b0f83bd112d3120e6613"
+    },
+    {
+      "signature": "discovery_private.search(text, text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "5245fe03b3105bc229bc10f7d2c1310a12960379d300e7332d3d637faafa3fa1"
+    },
+    {
+      "signature": "discovery_private.space_key(text, text)",
+      "owner": "postgres",
+      "definition_sha256": "e56e305ed276c47ea3207defc5295b86e72ae26782f608ccc5a0fba45fc771b7"
+    },
+    {
+      "signature": "discovery_private.sphere_point(text, text, double precision, double precision)",
+      "owner": "postgres",
+      "definition_sha256": "e8c97fd9a3c2816558a99236f1188ae6e4582fb67475ec9db365322bd082e1a9"
+    },
+    {
+      "owner": "postgres",
+      "signature": "extensions.gen_random_bytes(integer)",
+      "definition_sha256": "cbbcbd7815141ad7bd74f0d9a3b7591c57d3ed1fb4d59bd2b24c07c41c1087ec"
+    },
+    {
+      "owner": "postgres",
+      "signature": "extensions.hmac(bytea,bytea,text)",
+      "definition_sha256": "8775a7fbd71cd0fdf51d9a3864c62399125361f281bbefb032287abe68a1ba1c"
+    },
+    {
+      "signature": "horse_publication_private.is_public(uuid)",
+      "owner": "postgres",
+      "definition_sha256": "a60d0bc58f8f9ffc17732c4391a6d32759f86ebbb04818fd686e265a37616dc7"
+    },
+    {
+      "signature": "jobs_private.is_public(public.jobs)",
+      "owner": "postgres",
+      "definition_sha256": "9428bb0d8696f6fff4a65a7c7807edd335354b9227a4f2adbe3e0a64bea520e6"
+    },
+    {
+      "signature": "jobs_private.public_fields(public.jobs)",
+      "owner": "postgres",
+      "definition_sha256": "b279c0b3b0e9e00429f588ea95fdf100683d7dc03bdd2fcec3c9e8859757e646"
+    },
+    {
+      "signature": "jobs_private.visible_to_viewer(uuid)",
+      "owner": "postgres",
+      "definition_sha256": "b34ca39ad401d681b4f5edb5777f48751304a4699f6458f905e261c547796801"
+    },
+    {
+      "signature": "public.listing_actor_uid_hosted_v1()",
+      "owner": "postgres",
+      "definition_sha256": "1aced17f656a8fdb366dfe22cbb53ca53f8e281cc3c6fc8aeb6bccb3ad409770"
+    },
+    {
+      "signature": "public.search_public_jobs_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "ad29d0b5d81b14ab15b3f2001a27cb368f51b74dfadc8a97a1dac268718a9ead"
+    },
+    {
+      "signature": "public.search_public_marketplace_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "d53a966a861445ebd7d2f4cd782a519047345db56f9bb404f138f07cac632e82"
+    },
+    {
+      "signature": "public.search_public_services_location_v1(text, uuid, jsonb, integer, jsonb)",
+      "owner": "postgres",
+      "definition_sha256": "c7b5529459b827cc70735932deaea61f78ec8617239a5955c40fe2f0a46b7ac0"
+    },
+    {
+      "signature": "service_publication_private.is_public(uuid)",
+      "owner": "postgres",
+      "definition_sha256": "3578dc473ce8f4e28e76e9314016abec973cfe51957885b07937897b0186a27e"
+    },
+    {
+      "signature": "service_publication_private.public_fields(public.services)",
+      "owner": "postgres",
+      "definition_sha256": "929445ad2ef2c758629fcda21079e1a88d65c8b46d94c59924e415009f7e3606"
+    },
+    {
+      "signature": "service_publication_private.visible_to_viewer(uuid)",
+      "owner": "postgres",
+      "definition_sha256": "346e07c31de3af81ea4e3ec207155c117518c7a17f743add330f3c1583afb8d9"
+    }
+  ],
+  "columns": [
+    {
+      "relation": "discovery_private.centers",
+      "name": "country_code",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.centers",
+      "name": "id",
+      "type": "uuid"
+    },
+    {
+      "relation": "discovery_private.centers",
+      "name": "location",
+      "type": "jsonb"
+    },
+    {
+      "relation": "discovery_private.centers",
+      "name": "location_hash",
+      "type": "bytea"
+    },
+    {
+      "relation": "discovery_private.countries",
+      "name": "code",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "country_code",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "identity_id",
+      "type": "uuid"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "kind",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "offer_id",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "point",
+      "type": "discovery_geo_private.cube"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "precision",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "scope",
+      "type": "text"
+    },
+    {
+      "relation": "discovery_private.offers",
+      "name": "sort_at",
+      "type": "timestamp with time zone"
+    },
+    {
+      "relation": "public.admin_users",
+      "name": "is_active",
+      "type": "boolean"
+    },
+    {
+      "relation": "public.admin_users",
+      "name": "user_id",
+      "type": "uuid"
+    },
+    {
+      "relation": "public.profiles",
+      "name": "active_identity_id",
+      "type": "uuid"
+    },
+    {
+      "relation": "public.profiles",
+      "name": "id",
+      "type": "uuid"
+    }
+  ],
+  "unexpected_overloads": [],
+  "provenance": [
+    "supabase/releases/profile-news-jobs-v1/dependency-contract.json",
+    "supabase/repairs/20261210_discovery_publication_order/expected-contract.json",
+    "supabase/releases/account-listing-read-fence-v1/expected-contract.json"
+  ],
+  "crypto": "extensions.pgcrypto 1.3 canonical native PostgreSQL17.6 function declarations, added by release-builder.mjs"
+}

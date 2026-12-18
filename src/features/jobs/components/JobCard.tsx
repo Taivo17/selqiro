@@ -7,23 +7,25 @@ import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import { jobMessages } from "../model/jobMessages";
 import { jobDate,jobLocation,jobSalary } from "../model/jobForm";
 import type { MouseEvent } from "react";
-export default function JobCard({job, distance, onRemember}: {job: PublicJob; distance?: string | null; onRemember?: (event: MouseEvent<HTMLAnchorElement>) => void}) {
+import FeaturedBadge from "../../../shared/discovery/FeaturedBadge";
+export default function JobCard({job, distance, onRemember, compact = false, featured = false}: {job: PublicJob; distance?: string | null; onRemember?: (event: MouseEvent<HTMLAnchorElement>) => void; compact?: boolean; featured?: boolean}) {
   const {language,t} = useV2Translation(jobMessages), theme = getOfferTheme("job"), location = jobLocation(job.content,language), salary = jobSalary(job.content,t);
   return <Link href={`/v2/job/${job.content_id}`} aria-label={job.content.title} prefetch={false} onClick={onRemember}
-    className={`group block h-full min-w-0 cursor-pointer rounded-[26px] border bg-white p-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 motion-reduce:transition-none ${theme.border}`}>
+    className={`group block h-full min-w-0 cursor-pointer rounded-[26px] border bg-white ${compact ? "p-3" : "p-5"} shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 motion-reduce:transition-none ${theme.border}`}>
     <article>
+    {featured && !compact ? <div className="mb-2"><FeaturedBadge kind="job" /></div> : null}
     <div className="flex min-w-0 items-center gap-3">
       <ProfileAvatar url={job.employer.logo_url} name={job.employer.name} loading="lazy" decoding="async" />
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
         <p className="min-w-0 max-w-full truncate text-sm font-medium text-neutral-600">{job.employer.name}</p>
-        {job.employer.identity_type ? <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-600">{t(job.employer.identity_type === "private" ? "privatePublisher" : "businessPublisher")}</span> : null}
+        {!compact && job.employer.identity_type ? <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-600">{t(job.employer.identity_type === "private" ? "privatePublisher" : "businessPublisher")}</span> : null}
       </div>
     </div>
-    <h3 className="mt-2 break-words text-xl font-black leading-7 text-neutral-950 group-hover:text-blue-800 group-focus-visible:text-blue-800">{job.content.title}</h3>
+    <h3 className={`mt-2 break-words font-black text-neutral-950 group-hover:text-blue-800 group-focus-visible:text-blue-800 ${compact ? "line-clamp-2 text-base leading-tight" : "text-xl leading-7"}`}>{job.content.title}</h3>
     <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold"><span className={`rounded-full px-3 py-1 ${theme.badge}`}>{t(job.content.employmentType === "task" ? "task" : "employmentOffer")}</span>
-      {job.content.employmentType && job.content.employmentType !== "task" ? <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.employmentType)}</span> : null}
+      {!compact && job.content.employmentType && job.content.employmentType !== "task" ? <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.employmentType)}</span> : null}
       <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.workplaceType)}</span>
-      {job.content.workingTime ? <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.workingTime)}</span> : null}</div>
+      {!compact && job.content.workingTime ? <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">{t(job.content.workingTime)}</span> : null}</div>
     {location ? <p className="mt-3 break-words text-sm text-neutral-600">{location}</p> : null}
     {distance ? <p className="mt-2 text-sm font-semibold text-blue-900">{distance}</p> : null}
     {salary ? <p className="mt-3 break-words font-bold text-neutral-950">{salary}</p> : null}

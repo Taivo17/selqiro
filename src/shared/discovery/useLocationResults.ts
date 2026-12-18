@@ -6,6 +6,7 @@ import { clearLocationReturn, readLocationReturn, saveLocationReturn, type Disco
 
 type ViewPage<Card> = LocationSearchPage<Card> & {origins: Readonly<Record<string, DiscoveryCursor | null>>};
 export function useLocationResults<Card>(options: {tab: DiscoveryTab; key: string; ready: boolean;
+  layoutReady?: boolean;
   read: (cursor: DiscoveryCursor | null, signal: AbortSignal) => Promise<LocationSearchPage<Card>>; id: (card: Card) => string}) {
   const [boot, setBoot] = useState<{key: string; snapshot: LocationReturn | null}>({key: "", snapshot: null});
   const [restart, setRestart] = useState(0), restored = useRef("");
@@ -24,7 +25,16 @@ export function useLocationResults<Card>(options: {tab: DiscoveryTab; key: strin
     merge: (before, after) => ({...mergeLocationSearchPages(before, after, options.id), origins: {...after.origins, ...before.origins}})});
   const ids = data.page?.items.map(item => options.id(item.card)).join(",") ?? "";
   useEffect(() => {
-    if (!snapshot || restored.current === snapshot.token || !options.ready || data.loading || data.error || !data.page) return;
+    if (!snapshot || restored.current === snapshot.token) return;
+    // A user may start scrolling while the featured layout is still loading.
+    // That intent also cancels a restoration which has not started yet.
+    const moved = () => {restored.current = snapshot.token; clearLocationReturn(snapshot.token);};
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+    events.forEach(event => window.addEventListener(event, moved, {passive: true}));
+    return () => events.forEach(event => window.removeEventListener(event, moved));
+  }, [snapshot]);
+  useEffect(() => {
+    if (!snapshot || restored.current === snapshot.token || !options.ready || options.layoutReady === false || data.loading || data.error || !data.page) return;
     let active = true; const timers: ReturnType<typeof setTimeout>[] = [], previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     const stop = (consume: boolean) => {if (!active) return; active = false; timers.forEach(clearTimeout); window.history.scrollRestoration = previous;
@@ -38,7 +48,7 @@ export function useLocationResults<Card>(options: {tab: DiscoveryTab; key: strin
       if (delay === 360) stop(true);
     }, delay));
     return () => {stop(false); for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) window.removeEventListener(event, moved);};
-  }, [snapshot, options.ready, data.loading, data.error, data.page, ids]);
+  }, [snapshot, options.ready, options.layoutReady, data.loading, data.error, data.page, ids]);
   return {...data, resumed: snapshot?.cursor !== null && snapshot?.cursor !== undefined,
     fromBeginning: () => {clearLocationReturn(); setBoot({key: options.key, snapshot: null}); setRestart(value => value + 1);},
     remember: (card: Card, top: number) => {

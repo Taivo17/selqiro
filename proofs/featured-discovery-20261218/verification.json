@@ -1,0 +1,444 @@
+{
+  "format": "selqiro-featured-discovery-verification-v1",
+  "recorded_on": "2026-12-18 Europe/Tallinn",
+  "source_base_commit": "c426919748203893aabf7317069625748aba5f9f",
+  "branch": "work/esiletostetud-rida-20261218",
+  "candidate_binding": "Exact single-parent commit and tree are sealed into the installer manifest after this evidence record is committed.",
+  "application_tests": {
+    "command": "node --test --test-reporter=tap tests/featured-discovery-v1/frontend.test.cjs tests/featured-discovery/return.test.cjs tests/featured-discovery/read-scope.test.cjs tests/discovery-location-v1/frontend.test.cjs tests/discovery-location-v1/frontend-hooks.test.cjs tests/job-search-purpose.test.cjs tests/direct-discovery/entry.test.cjs",
+    "passed": 84,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exit_code": 0,
+    "log_sha256": "8f5559f16a5b32ed44578d1fbc1d16a36f97055c234a94fae10cb73a3c3d45f1",
+    "test_sources": {
+      "tests/featured-discovery-v1/frontend.test.cjs": "048508e8b6d9653d391ac1a63494bf0a7b56ff4a26621664b52f433a0edaf097",
+      "tests/featured-discovery/return.test.cjs": "5a4d094e57b6301c631835b7cc29072819fd7b7e81655e52bf5753c1bbb92d63",
+      "tests/featured-discovery/read-scope.test.cjs": "a3dc32724815a014c903077670205791bb09223179a96692a9b00f3e40ddc7b1",
+      "tests/discovery-location-v1/frontend.test.cjs": "b8ab7fb5cde0092953f95ac8ebeaa4a9ff48801bd30a0b5f9bcb47cde10b6104",
+      "tests/discovery-location-v1/frontend-hooks.test.cjs": "4d98219bc637013ca530362c4f40e2449158a542ddb90ded217cd4376e96ceeb",
+      "tests/job-search-purpose.test.cjs": "5665974ef844659d0b7e3dfdf40d27e3ab99cb72ad498aa1f2e1adbf479112aa",
+      "tests/direct-discovery/entry.test.cjs": "728625f74841c42f6c2c42a130b29792700ece01c9f604f562924996b1a4fbd9"
+    }
+  },
+  "eslint": {
+    "files": 45,
+    "errors": 0,
+    "warnings": 0,
+    "exit_code": 0,
+    "log_sha256": "fd51582118084ef133bbf7010d575ac805dee6462c68a1f65c825d835ed37ac1"
+  },
+  "build": {
+    "framework": "Next.js 16.4.6",
+    "build_id": "bRHJv2lHeIo4ahC6KiOi1",
+    "exit_code": 0,
+    "typescript_passed": true,
+    "required_routes": [
+      "/v2/news/page",
+      "/v2/page",
+      "/v2/products/page",
+      "/v2/services/page",
+      "/v2/jobs/page",
+      "/v2/listing/[id]/page",
+      "/v2/horse-offer/[id]/page",
+      "/v2/service/[id]/page",
+      "/v2/job/[id]/page",
+      "/v2/messages/page",
+      "/v2/messages/[conversationId]/page",
+      "/v2/my-area/page",
+      "/v2/profile/[slug]/page"
+    ],
+    "log_sha256": "835fa160561cf19bf1109573d24cbefde6e3501d3673821ae59e2ab4d8aa95ae",
+    "environment": "Synthetic invalid Supabase URL/key and local integration flag; no real user or hosted read."
+  },
+  "browser": [
+    {
+      "suite": "featured",
+      "passed": 36,
+      "failed": 0,
+      "build_id": "bRHJv2lHeIo4ahC6KiOi1",
+      "browser": "138.0.7204.0",
+      "report_sha256": "88e338d584907efd78a771bb8063d9455b47e59df59902c25e45a8016f009628",
+      "report_retention": "local controlled-test artifact; raw requests and screenshots omitted from repository proof",
+      "source_manifest_sha256": "f95d0248aadf464f7fc806415b4f6992e8c23e45e84d0895929f0dce95f55d62",
+      "source_count": 137,
+      "bundle_sha256": "0052d8dc377dc08dbc5fb431ee228e8fee328bed925e36e421b12a85124ed176",
+      "css": [
+        {
+          "path": ".next/static/chunks/0zboc5l82j1r3.css",
+          "sha256": "618eaaf8bcd1b0f573d5cacc078cc9576c93a77d42d7d6767b6b1cf7df6c57a2"
+        },
+        {
+          "path": ".next/static/chunks/1jpt9vivit0_r.css",
+          "sha256": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+        },
+        {
+          "path": ".next/static/chunks/2_akmwv2hejh7.css",
+          "sha256": "803b2df466f62029038e014fa425e69405bcc9d1192f15c13455bcc85bf00119"
+        }
+      ],
+      "case_names": [
+        "products 320px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "services 320px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "jobs 320px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "products 390px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "services 390px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "jobs 390px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "products 1280px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "services 1280px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "jobs 1280px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "products 1600px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "services 1600px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "jobs 1600px: bounded native rail, next edge, optional arrows, keyboard reveal and unchanged vertical scrolling.",
+        "products: View all retains filters and seed without a seed URL; 30+5 pagination; clearing filters preserves all mode and confirmed location.",
+        "services: View all retains filters and seed without a seed URL; 30+5 pagination; clearing filters preserves all mode and confirmed location.",
+        "jobs: View all retains filters and seed without a seed URL; 30+5 pagination; clearing filters preserves all mode and confirmed location.",
+        "products: active featured badges are independently resolved for ordinary offers outside the selected 15.",
+        "services: active featured badges are independently resolved for ordinary offers outside the selected 15.",
+        "jobs: active featured badges are independently resolved for ordinary offers outside the selected 15.",
+        "products: actual detail Back and repeated native Back/Forward restore the featured duplicate, its horizontal position and exact vertical anchor.",
+        "services: actual detail Back and repeated native Back/Forward restore the featured duplicate, its horizontal position and exact vertical anchor.",
+        "jobs: actual detail Back and repeated native Back/Forward restore the featured duplicate, its horizontal position and exact vertical anchor.",
+        "All-mode detail return resumes its bounded cursor page and anchor; Show from beginning restores the first 30.",
+        "Manual input cancels a featured anchor while the ordinary layout is still pending and releases scroll-restoration ownership.",
+        "Manual input cancels an ordinary anchor before a delayed featured strip settles, preventing a later unwanted jump.",
+        "products: an empty featured set leaves ordinary results immediately usable without an empty frame.",
+        "products: unavailable featured endpoints leave ordinary search/results usable.",
+        "services: an empty featured set leaves ordinary results immediately usable without an empty frame.",
+        "services: unavailable featured endpoints leave ordinary search/results usable.",
+        "jobs: an empty featured set leaves ordinary results immediately usable without an empty frame.",
+        "jobs: unavailable featured endpoints leave ordinary search/results usable.",
+        "A failed all-featured page offers a working bounded retry.",
+        "An empty all-featured page explains the absence without mixing in ordinary results.",
+        "Expiry removes featured placement and badges while ordinary offers remain available.",
+        "A real Chromium touch swipe scrolls the phone strip natively without moving the document vertically.",
+        "The real IntersectionObserver records only ≥50% visibility for a continuous second; fast/hidden cards and a covering filter dialog do not count.",
+        "Actual profile-change protocol retires old data, aborts held reads and rotates seed/cursor; provider-only refresh preserves seed; cross-tab change rotates again."
+      ],
+      "screenshots": [
+        {
+          "file": "featured-products-390.png",
+          "sha256": "5e82470929671f4ef00f9005a23ea1206adc91d700999a130775b2f57f740e74"
+        },
+        {
+          "file": "featured-services-390.png",
+          "sha256": "af14c97bbe1cf7da2e61fef3ac1ade8d2bb3192becb9d491ac5aaa4abeca3676"
+        },
+        {
+          "file": "featured-jobs-390.png",
+          "sha256": "45f1202901691cb7c9d7bbb8e3349fed2d39e15ea796c860516f873360de1cb0"
+        },
+        {
+          "file": "featured-products-1280.png",
+          "sha256": "782e54a8ca12fb949898061f6636259595d97f6cdc376cac139d8c65299428e2"
+        },
+        {
+          "file": "featured-services-1280.png",
+          "sha256": "affbda89ffcd8e221791074930423de77a42a1bb28dd487cc1e4919741317ffe"
+        },
+        {
+          "file": "featured-jobs-1280.png",
+          "sha256": "9f2d270da108b18c9e398a9ef0a8ce322a840d143c5e2f186866d7c83abd076f"
+        }
+      ],
+      "input_drift": 0,
+      "page_errors": 0,
+      "forbidden_requests": 0,
+      "boundary": "Actual products/services/jobs routes, shell, featured rail/grid, navigation return helpers, detail Back controls, discovery hooks and response parsers, compact/ordinary cards, impression observer, identity boundary and provider event protocol in React StrictMode/Chromium with candidate production CSS. Next router/link, account actor/UI and locale are controlled; featured/ordinary/category/location transport responses are synthetic. Detail bodies are placeholders. Synthetic fixtures do not enforce database eligibility, privacy or ranking and do not verify hosted services, authentication, billing, production deployment or real Next history integration.",
+      "impression_geometry": "IntersectionObserver measures clipped geometric visibility; opening the filter dialog explicitly disables dwell. Overlapping fixed header/mobile-navigation pixels are not subtracted. These checks do not establish human attention or billable monetary amounts."
+    },
+    {
+      "suite": "compact",
+      "passed": 20,
+      "failed": 0,
+      "build_id": "bRHJv2lHeIo4ahC6KiOi1",
+      "browser": "138.0.7204.0",
+      "report_sha256": "31b3255383789b517a02f10871d24fa2df6bfaa94763989a0fb570120bc7ddef",
+      "report_retention": "local controlled-test artifact; raw requests and screenshots omitted from repository proof",
+      "source_manifest_sha256": "bdf211f1553fe868043b5e1201d173da1d63efc7174d5d60058a22642dd3e877",
+      "source_count": 137,
+      "bundle_sha256": "df0b9082a975b58374ba11fb331f2c92146c7aa895a3131be1952c6f6ca945cd",
+      "css": [
+        {
+          "path": ".next/static/chunks/0zboc5l82j1r3.css",
+          "sha256": "618eaaf8bcd1b0f573d5cacc078cc9576c93a77d42d7d6767b6b1cf7df6c57a2"
+        },
+        {
+          "path": ".next/static/chunks/1jpt9vivit0_r.css",
+          "sha256": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+        },
+        {
+          "path": ".next/static/chunks/2_akmwv2hejh7.css",
+          "sha256": "803b2df466f62029038e014fa425e69405bcc9d1192f15c13455bcc85bf00119"
+        }
+      ],
+      "case_names": [
+        "products at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "services at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "jobs at 1280px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "products at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "services at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "jobs at 390px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "products at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "services at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "jobs at 320px: compact initial results, no page overflow, modal keyboard/focus behavior and publishing navigation.",
+        "products: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+        "services: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+        "jobs: cancelled place draft retains confirmed center, search resumes, keyword stays live, deliberate country change clears only the center.",
+        "Closing a pending place confirmation aborts that request and cannot replace the retained country context later.",
+        "products: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+        "services: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+        "jobs: category changes reach the original RPC, stay selected after closing, and clear without dropping the confirmed location.",
+        "Job purpose changes clear incompatible workload; remote work retains country and saved center in URL while querying without distance.",
+        "products: collapsed invalid location remains recoverable and never broadens into a default-country request.",
+        "services: collapsed invalid location remains recoverable and never broadens into a default-country request.",
+        "jobs: collapsed invalid location remains recoverable and never broadens into a default-country request."
+      ],
+      "screenshots": [
+        {
+          "file": "compact-products-1280.png",
+          "sha256": "9a75582b160cf9e889c8c118e0e0ab2d5ccda3ed3c5766e59be6f6a23b0a115b"
+        },
+        {
+          "file": "compact-services-1280.png",
+          "sha256": "3304dda8520fc51d01b1bc569710db1ab3b8ee1e249b5e90212f067aeba7cbc1"
+        },
+        {
+          "file": "compact-jobs-1280.png",
+          "sha256": "56ea1f30d824c5808a7e5129ad6bd9be94788ddc9e669e8d8ebcf1576aa88bd9"
+        },
+        {
+          "file": "compact-products-390.png",
+          "sha256": "59793100575b6e4377d87eccf37868c62d03f79dcb74f275df5a922478269e6a"
+        },
+        {
+          "file": "compact-services-390.png",
+          "sha256": "c271d84eeb50eeb0c4b8cbc22f104911e81dc1583c76ad428578203ab3812a3b"
+        },
+        {
+          "file": "compact-jobs-390.png",
+          "sha256": "4dcfa86d33d6455f8d1c8aa5ba1b752ed9cd8d73f168cda1d582e1366d919e65"
+        },
+        {
+          "file": "compact-jobs-mobile-filters.png",
+          "sha256": "ecffde92caf976ec168eaa5e157bee46ae082fa8f8d67ec98ae37e726a279518"
+        }
+      ],
+      "input_drift": 0,
+      "page_errors": 0,
+      "forbidden_requests": 0,
+      "boundary": "Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here; native redirects are tested separately.",
+      "impression_geometry": "No featured exposure required for this compact-search regression suite."
+    }
+  ],
+  "browser_source_inputs": {
+    "app/globals.css": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651",
+    "app/v2/jobs/page.tsx": "6899e6cc8ecaafb5a766e30d1569ea699e3191abbc5924afffceaffd92c84a77",
+    "app/v2/products/page.tsx": "019a0d78ab5208dfa600298651a5426881849fe581671492f8501c05e22b9710",
+    "app/v2/services/page.tsx": "3b0ea3781c5c42b9d1459f93591b8b91d51385ef50c0cdd8da3a5ea372b2b8f2",
+    "components/v2/layout/V2Header.tsx": "a65c45a0d9a2079b323688177727a9bddb6a98bd8515ed2831647143be685cea",
+    "components/v2/layout/V2Shell.tsx": "54ad97c90472be23bb15e810337a1b2c9826eb7f1310edd236fc152ad07c5f5c",
+    "components/v2/products/V2ProductDiscoveryPage.tsx": "92786f32b2dded3a13e6e16604f883d1ac83ddcf273f9e1a78f95ccad86f4f69",
+    "components/v2/services/V2ServicesPage.tsx": "348ce47808a255c04a53539f9a4b24ba217fa74b8c9285ab5ec09d038b4bd331",
+    "lib/categories.ts": "2b3bb98a9cbc2a718a42018a69553c0e202d26105ab71d80b5846b5f500f3ebf",
+    "lib/i18n/catalogs/horsePublic.ts": "66c7597ab07fee3002bec0a2c4cc9f4f175b6e0088162320693a29c153f84455",
+    "lib/i18n/catalogs/interfaceFeedback.ts": "d4325d51c93ca1e0c0a3243cc4a20350993541eb0f07de15d65508b89f375302",
+    "lib/i18n/catalogs/listingPresentation.ts": "0cd62ea15512190d6e392df3e0e82f4280166b01c9d4464372b65196ca1ec0d0",
+    "lib/i18n/catalogs/marketplaceUi.ts": "7a83d71e82370027f9b6237bdd174a92294c65f05063fbfdcfe9a4703f4b0355",
+    "lib/i18n/catalogs/publicUi.ts": "d844fb2a88cf8a5171381be637774cb9996bc9317d25bad45140c6ad1a19273c",
+    "lib/i18n/catalogs/shellUi.ts": "fdbfa2b78ee3a059fca2198b146202f30918156bf1d135443a76a18b5afeb8f4",
+    "lib/i18n/interfaceMessage.ts": "0fdb2fe66755cdb2819fcef43c0751ffd11ee511539e1762dea138f91c635c4a",
+    "lib/i18n/translations.ts": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b",
+    "lib/i18n/useTranslation.ts": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc",
+    "package.json": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+    "src/entities/conversation/model/contactDiagnostic.ts": "42c309d5a0e896bed0d8782871b3b551cf5da680ba0c70961c864a5298cffb0b",
+    "src/entities/conversation/model/listingContact.ts": "f012b599c79e218bf7d685764c98a7276f0f7c459fcf12b578e916a1be12e80c",
+    "src/entities/conversation/model/messagingValidation.ts": "0086229b1787ef583876f3d1ab938e3356d830b1ac424ccdb6eabaa5b0d2d7ee",
+    "src/entities/horse-offer/model/publicHorse.ts": "4bb9a5abfd0fae5b74f70dbb25e44bc29e5933f72c85327da21f56b5e5a25814",
+    "src/entities/job/api/jobClient.ts": "35c2aa1bf699de2312d68ea74b609fa060a53aad08193478900dd3a56a10847c",
+    "src/entities/job/api/jobLocationClient.ts": "ffe90d7fee2574add61a16a465d60048bfe96e2c3c28fa54f6d3fbf8f14c8a41",
+    "src/entities/job/model/jobContent.ts": "0c7d8a829b2945c04a9bbd9c12a5a63eb8b61bad83fa5699529caf6415ecd256",
+    "src/entities/job/model/jobIntent.ts": "a480b47eae7b1d9d8b565fafa4528e3f548cd314eb60991b4d1fa2145df23586",
+    "src/entities/job/model/jobLocation.ts": "45fd36eba6d5c62defc624071c8e530baa2e6e768d10fc8355903703c2f2b989",
+    "src/entities/job/model/jobParsers.ts": "6c8b138c17a3daabdc197ef654e0b5a2658765dc209b5b5ccde19a5a2eeb9be8",
+    "src/entities/job/model/jobReadFailure.ts": "9773c1105f506f3c9efc3dab2ffd797372691f7c4a45b29181f646fe9eb15053",
+    "src/entities/job/model/types.ts": "4f602d1f4e9b567754fe0dcf237033b3e894d40adcdcecfca6cbf3d0f057bbc1",
+    "src/entities/listing/model/listingCondition.ts": "c4ec9d364ec152e87b8fefe37aadddc6b151498b8ca3543c505bbd03e2188037",
+    "src/entities/listing/model/listingMediaUrl.ts": "ca6b7bcf171031d39d428df676f2108f4515992eac81b2a73339a636950d2453",
+    "src/entities/listing/model/listingOfferPresentation.ts": "b06491dead495644be5c27fd16c76b8658c988abe5de0d2174df429c133f84d2",
+    "src/entities/listing/model/listingOfferTerms.ts": "2d4d5af38898495713929ca415e2e1da92ee61a3599eb3c2b036922ef3720865",
+    "src/entities/listing/model/listingOfferTermsMessages.ts": "6139028862764a0f6fbbe5c17ddd3f06041ec64cee711103bab4d197343decf3",
+    "src/entities/listing/model/listingPriceInput.ts": "6554b08dbcb07d731cf5bc4802ac91a9f5db6f611c4514f35e2b41051d1cb2d2",
+    "src/entities/listing/model/listingRentalPolicy.json": "fbb224e4c14b55263bca7518582b72c7019524f8403a83f6cdd68905d5b58e79",
+    "src/entities/listing/model/priceDisplay.ts": "fa5771d8cf8e364c35257cf0f03241f17449d50374c4cb7861d5d0bb100eb728",
+    "src/entities/listing/model/publicRead/offerTermsRead.ts": "344e376a0ef0db69efa58242bae05c2fa46b4e8a92fbed2ae8ee12a73756ceb9",
+    "src/entities/listing/model/publicRead/presentation.ts": "a4d4eb3c214b51a5780df8488127180067393892543c21e1e9fc41abe4f5a0ff",
+    "src/entities/listing/model/publicRead/priceRead.ts": "0d30d3619224f07911ee8e7e2573a8d0f6647a4db1be151d763875d96a66ec42",
+    "src/entities/listing/model/publicRead/publicMarketplace.ts": "ddb5a54716d5e8de1106f74a7cabde10c24ae06f9b55fb82b466ec2428590353",
+    "src/entities/listing/model/publicRead/publicSearchV2.ts": "705ca630ab27471061d276141b156e116e775c1177004fc7cfef772322258f69",
+    "src/entities/listing/model/publicSearch.ts": "782aa9ea3d3715539ae9340b261cd53430e720c5a594957f4dcc3ad3dfb5c599",
+    "src/entities/listing/ui/ListingPrice.tsx": "63348a25fdf6e706ff71f5ee394cf8f350973ec225ecae74c1f560c4ca5035a1",
+    "src/entities/location/model/countries.generated.ts": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f",
+    "src/entities/location/model/countries.ts": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0",
+    "src/entities/location/model/location.ts": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913",
+    "src/entities/location/model/offerLocation.ts": "cc0bf15a49f03115f2bad2f9d36301d23d82cd4ac21b6d6e381c5ff610074c95",
+    "src/entities/service-category/api/getServiceCategories.ts": "538ab117aad08a04eb15893a2d61c94286e3cd7179d7da0e4b05b5e3a175ed62",
+    "src/entities/service-category/model/types.ts": "fff02792f4385242df60e65258b317618df7297dc5ac9a55a7b452647d914f19",
+    "src/entities/service/model/publicService.ts": "cfb931c863a0a94e8099e89c210cae029711410daf1cfae8333b599d020d70f6",
+    "src/features/jobs/components/JobCard.tsx": "3cc3995ed469b2182cd516be4e08d7d6158b30173305b1a23207e8506ea5d76f",
+    "src/features/jobs/components/JobDiscoveryFilters.tsx": "c96b60597ddfa3edd6e78696fa850559a2bb0ecc1f225cc00f9b2bdc127277da",
+    "src/features/jobs/components/JobDiscoveryPage.tsx": "5ec05ae5880d904f28668ba2211112c9ab56e81d6dde1b72d5fd08708e28bbb7",
+    "src/features/jobs/components/JobReturnBackLink.tsx": "fe07bf40206a33117d5636a56806db2abf31ef3429e3030a4dfcdf800f70b8d9",
+    "src/features/jobs/components/jobStyles.ts": "718a87f3079b1c3b709cff2be5aebec5ba098b35c4c2a770cd16e1ff2f356aba",
+    "src/features/jobs/model/jobForm.ts": "e53f413710f2ceed208e25a9e2ccd8cfd2c004c1b7f602b70686742d5f240fd4",
+    "src/features/jobs/model/jobMessages.ts": "b2cf5e89fe8155b667f566f888a6ee6aac65247a912e8c2f9ad26175ae49e823",
+    "src/features/jobs/model/jobSearchPurpose.ts": "0a41443e77d144a20882fbecf7b2dfa671a0a0c0d431588f07807f9fb1ddaca4",
+    "src/features/jobs/model/useJobCategories.ts": "c84998515e9ff7425a73ae11cc455d8ad134ac0115119bb30b2050f0e3c63361",
+    "src/features/listing-navigation/components/ListingReturnBackButton.tsx": "024a9c5aa1157724646d253d9698dc4cd8d2b47f3982c4114cc1910ab1d5ac27",
+    "src/features/listing-navigation/model/listingReturnContext.ts": "ee97ea6564b40b2f3354d0fff2d2df5b075bba7addf43543bbc0c24363994344",
+    "src/features/news/model/newsMessages.ts": "77dcc2aa08ba6a140455080ce99b802eadf175408a106238d674c6a7a0faf7a3",
+    "src/features/news/model/newsOfferStrip.ts": "e40a8ef8361c2703e4137cca7e931148b2d785ab4cc3e2bd6bb991bcc033e393",
+    "src/features/news/model/newsReturnContext.ts": "26043709101b5c86723f56c4676b0374b8c77c50c1c1871f209c742e10a95df5",
+    "src/features/news/model/newsState.ts": "3aa4adea1b206b0e74e3f9243b549e4e9a19ca904b47500188a63da399c7f096",
+    "src/features/news/model/types.ts": "4b890215f4f2056937afdf64d14c98ada39f364591112b63b5f8133b54b7ea1d",
+    "src/features/public-listing-search/components/ListingSearchPage.tsx": "3ef8708470626106f6fa45f4f765ebeb46f9c7300c854a8650c0c0038a790229",
+    "src/features/public-listing-search/components/SearchFilters.tsx": "fd126145d60ed12e1e7c78ba5f39f2f6d7ab5f590eaf2687290be122761586a8",
+    "src/features/public-listing-search/components/SearchResultCard.tsx": "2435f7af61de05bb8a0f3e0f0c5c5260af83ed9a4ac8c8e93e30ffd0d7a0f03e",
+    "src/features/public-listing-search/model/searchReturnWindow.ts": "99735890a226f09308b61e8af61efea9a57b2490e409d2454dc1ef082aea5f0d",
+    "src/features/service-category-selection/model/useServiceCategories.ts": "5edd8b58ff24e80d2d2a2071625ea770bcdf0fe50153a3f53036de64a305dc9c",
+    "src/features/service-detail/components/ServiceDiscoveryCard.tsx": "daf32b6df8a1de467b9543ee9ed051ffe5d5989e56624498fcea527fbd99abec",
+    "src/features/service-editor/model/serviceEditorMessages.ts": "ea745b9e1ed24adf30f2341876c96a71d0bae0b15bf68275836e063d651faf61",
+    "src/features/service-navigation/components/ServiceReturnBackLink.tsx": "358c3a7a5192e1fe494a45cb0b17e2f08b22eca2ab021c732199b5b21f02a3e9",
+    "src/features/service-navigation/model/serviceReturnContext.ts": "a52837e1512162471719313f68b0aef4a6bf992c56998b81c6fa8df7bf50604b",
+    "src/features/v2-shell/components/V2DiscoveryTypeSwitcher.tsx": "763b0cd5887c8b46d9a20aeeb3c9e3cc0facb4c2f5517030694c690677a827e3",
+    "src/features/v2-shell/components/V2MobileNavigation.tsx": "d7e1b401f30719479b88a6cc61b397ccc42908186eae4c25d3485b0481d88394",
+    "src/features/v2-shell/components/header.module.css": "b1143864aa0c6cd9f6155fab0494bea278b691c07ce8e6eead35ba4d15d54032",
+    "src/features/v2-shell/model/identityEvents.ts": "a75aab4d8fc8a6d63be7fd0f39c08d47875b09783b504e1bdca2e6e41f3029f6",
+    "src/features/v2-shell/model/mobileHeaderScroll.ts": "e1f339653ed9c7e60a7ad8de3a1fdef2b8c9b303536c9cc29559adbb7a58e761",
+    "src/features/v2-shell/model/useMobileHeader.ts": "899d8dee45d71465e7cf6321b21e60e3c542e5ea3fc7c9ca7c9547512c629f26",
+    "src/shared/async/awaitBoundedRead.ts": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849",
+    "src/shared/async/waitForReadRetry.ts": "892e78ef2063172d8e08083a1baddb0055ae8e8c9f27cbaa616bf35a3449afb5",
+    "src/shared/currency/listingCurrencies.generated.ts": "bbcaf613ee86d4041bce74b829abc45d992fec8ec75000c42ad6da45ff05b581",
+    "src/shared/discovery/DiscoveryFilterSheet.tsx": "ae95645d291d66d9056987a7aa8d9d3804012479d9b1298c8163a042a310da55",
+    "src/shared/discovery/DiscoveryLocationPicker.tsx": "7c6dc00c2c628e0e47b43487c8ea8b5e76a638f52ec4350b35d18bc1aceeac1e",
+    "src/shared/discovery/DiscoveryLocationSummary.tsx": "16fc11720fc271ade27764546b0d3aefdabf76ad5bacf91c1de2577e24c38a11",
+    "src/shared/discovery/DiscoveryNavigationLink.tsx": "5849f041d853084b2339183a223fc2011357abf95850fb83d392e46748db3e44",
+    "src/shared/discovery/DiscoverySearchBar.tsx": "2cd1bf9d66b499843d21526099baa69a914990373968c1ef5dd423fe1491ba88",
+    "src/shared/discovery/FeaturedBadge.tsx": "cbc8c6adcb7a802e20d33e5ba9f8b1e91568cbe3c95e42fbb970ee4699a9fd0a",
+    "src/shared/discovery/FeaturedDiscovery.tsx": "9fe15bfb8c7b195d07d44abe33eab3afdcaefc8195ec6080bb78dc233a846c6d",
+    "src/shared/discovery/FeaturedOfferRail.tsx": "fb954bd46a6f68d6486f0295669dbb052c2a4b2b21a7900849a6df42e292a29d",
+    "src/shared/discovery/LocationResults.tsx": "395a38131fe0327c93149b98bff777cf4aa72d18ef2246be12b62257d18b4bcc",
+    "src/shared/discovery/discoveryConstants.ts": "c64edd569cb681f1cae89d515b5b07a58867cf68d52f74fcfeff1b0b40a5e905",
+    "src/shared/discovery/discoveryFilters.ts": "6c457963e7dbd0ff1e7188768dc38706e83a5bb9f724aeb0e76a085b0a59c287",
+    "src/shared/discovery/discoveryLocation.ts": "a980c54f198d4746ae256c93b583ab8c2d5c45f2a72121cb25fb970f3fef6b5d",
+    "src/shared/discovery/discoveryLocationClient.ts": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9",
+    "src/shared/discovery/discoveryMessages.ts": "6d4c16fef34055297659b949f518a643a2faa3081967cfd6c54b8745a3018395",
+    "src/shared/discovery/discoveryRequestFilters.ts": "4c4b6ec9692596dba2cff94d7573975c40e787010ea6e7a91264b59a916476af",
+    "src/shared/discovery/featuredDiscoveryClient.ts": "87d552387369042fe1fe27b874d05a3900039cbf65ccedd1ae9cc04bcf1c047b",
+    "src/shared/discovery/featuredDiscoveryResponse.ts": "73fc4aeb4dd64f23fa5aa62595a5271e63df7eb7179aceb891e073fa64747328",
+    "src/shared/discovery/featuredDiscoveryReturn.ts": "af173a2966ae07456b4e7f2d60959c913312ffdcadb4718939eb6c0b7fad3888",
+    "src/shared/discovery/featuredMessages.ts": "5c6925fd4a2f2e841fd32d0566fa474cb299bd02d11dab13c93edae776cdf611",
+    "src/shared/discovery/featuredOfferRail.module.css": "a201e3f0da89dddef3dd848c534ea3813593f8e4f43c5d68e6281fbfc3cf0f6e",
+    "src/shared/discovery/locationSearchClient.ts": "27076dce41cd9faab8f0b08210b7e630802649545e4a11abc7d46800236b2454",
+    "src/shared/discovery/locationSearchResponse.ts": "546361c95b811e1b562f1b020b72478c4c4c90872f1480679ca70d2d0e0a319e",
+    "src/shared/discovery/locationSearchReturn.ts": "c8eacb00a588c70af89cc53939a2375315a9d27c5802a8d2101e9d806509ec0f",
+    "src/shared/discovery/readDiscoveryPage.ts": "9617bebecc56a8c783e5df9d59d09c4e9a9c4aaaec157e3aa13b94b181b0d9f5",
+    "src/shared/discovery/scrollPages.ts": "e67eefa064b8473693e3817f727cb09e237aa410894a508888fdd582b9a43a87",
+    "src/shared/discovery/useDiscoveryCenter.ts": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599",
+    "src/shared/discovery/useDiscoveryUrl.ts": "7ee3049279f27f102b1a817a80cdce90e9e9365fc1d9d394680c491c69fd3cf0",
+    "src/shared/discovery/useFeaturedBadges.ts": "5413032685ee525abebd78c7910645be2e6cbd16556275562074a162d205d96e",
+    "src/shared/discovery/useFeaturedDetailReturn.ts": "1612e2c9d5c8f37113aea0604b4f34adb00c382d95252a81493364254ddce78d",
+    "src/shared/discovery/useFeaturedDiscovery.ts": "5c11bc1dee9410e571d65ec1e950c1f40bef36a34ff1e1730efa6bf6e440f8b1",
+    "src/shared/discovery/useFeaturedImpressions.ts": "0cac6d935731cc39f640c9293f932fe9597a5b4e1865e502430286af6b8a1ccd",
+    "src/shared/discovery/useFeaturedPosition.ts": "b75ab9736176408994f72f571bc1257e47e69c4eb3f3d139e354af0cd6ea8d22",
+    "src/shared/discovery/useFeaturedReadScope.ts": "84137a9ecf3597e070be6c64619e1f48972570f0db321c323b1c614f779e5156",
+    "src/shared/discovery/useLocationResults.ts": "8153f0c14d1d3d3e2a5e8aa8179e02ae0444ff7ce95a9a1595cebf1c25a3139e",
+    "src/shared/discovery/useScrollBatchTrigger.ts": "277f78b40d6b90b64e5c6bfb8ec6470a44e5dec2c912fb5f83e8fd1f3c01fd28",
+    "src/shared/discovery/useScrollPages.ts": "b60294e97afafaaad9e1041edc6fa02d46fbabb24ff863b3654e4d8f3aac5a8e",
+    "src/shared/i18n/V2LanguageSelect.tsx": "cef51d50c73b7077fdbd35fc173abcb5b3be2468b4b9f60b1b2ed81a93318cf6",
+    "src/shared/i18n/marketplaceMessages.ts": "dc84659e8681a62237c54bb596fa86aecde59ed6feb1f1d7d57111e268b0ce9b",
+    "src/shared/location/lookupSession.ts": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7",
+    "src/shared/marketplace/offerTheme.ts": "57a108266b01963dd7c471a56562d651219c3d369d9ca4138dee2d8525c686a6",
+    "src/shared/media/PublicImageStatus.tsx": "29f1b94749b9fbd428de2c7f47d1bffb9dea40546b2acbd70d88efc6f1cf0089",
+    "src/shared/media/publicImageDemand.ts": "12da7b5b980f63b00473ca8fd905b1f7bdb2b169b048881316944ea1074f0f09",
+    "src/shared/media/publicMediaVariant.ts": "ad970da60279c9e1af3caab80a051808dc5ba99ff102c3efd82c1f7926ff69e1",
+    "src/shared/media/usePublicImage.ts": "51060335a98e513b25db465fd66ce62b2a1854c393104e826c8eeb66f63ae7be",
+    "src/shared/profile-media/ProfileAvatar.tsx": "31fd862265db58e1a3abf2b287311a6f0d2c5294cb5e40ba79e0b1aaca6c523d",
+    "src/shared/profile-media/profileImageUrl.ts": "64f4478cdaf8b45c1fe545cdadaed1d439311cef107840f8515525f5431764c0",
+    "src/shared/provider-controls/providerControlEvents.ts": "f0dc67b5af148fb5ade44a494b6bd22ada3c08a5f8c0fe67c278d3535b9de93a",
+    "tests/direct-discovery/fixture.jsx": "ce569036ae51632015b04e1110c47d3bfb6b68e5f2ebe5ae67a64f29d2dc04bf",
+    "tests/featured-discovery/browser.mjs": "571e76cd031aec26572b879eb548c2c7659ccf6af7c2df79f10b1770309bf466",
+    "tests/helpers/production-css-module.mjs": "ead54749e4ddfb8d3d8837895049e2a8bf2ef76037a14bf8645908d57368e3f4",
+    "tests/compact-discovery/browser.mjs": "06268d5e7fb59d24c6abd72c469a482589dab536d67069200564cb7a225e577b"
+  },
+  "native_postgresql": {
+    "version": "17.6",
+    "hosted_reads": 0,
+    "hosted_writes": 0,
+    "reader": {
+      "passed_node_records": 14,
+      "behavioral_scenarios": 13,
+      "failed": 0,
+      "provenance": "Observed delegated tool command exit 0; no standalone TAP log persisted.",
+      "command": "FEATURED_READER_NATIVE=1 node --test tests/featured-discovery/database.test.mjs"
+    },
+    "activation_and_impressions": {
+      "passed_node_records": 18,
+      "behavioral_scenarios": 17,
+      "failed": 0,
+      "provenance": "Observed delegated tool command exit 0; no standalone TAP log persisted.",
+      "command": "node --test tests/featured-discovery-v1/activation-impressions.native.test.mjs"
+    },
+    "guarded_release": {
+      "passed_node_records": 6,
+      "behavioral_scenarios": 5,
+      "failed": 0,
+      "proof": "supabase/releases/featured-discovery-v1/release-native-proof.json",
+      "proof_sha256": "4d4bce4062791a0db3d24acd43a4d15b678417dc87e7a7400ae162d1be70869f"
+    },
+    "source_sha256": {
+      "tests/featured-discovery/database.test.mjs": "e67ce55267f108755770b88e3b09d812673ccafae2590ee40ce05a8d8a7f0a71",
+      "tests/featured-discovery/database-fixture.mjs": "937e2a4c185e77d8313636de1d513afc105ebf5015362a9300bbfd9343ec7263",
+      "tests/featured-discovery/release-native.test.mjs": "90ed21cc176c3f19cb67c864737530e2c96b27ab9468fb8b89a5d52400fbe191",
+      "tests/featured-discovery-v1/activation-impressions.native.test.mjs": "55d7ab099dacfb8030035d2e45a271bc35d3188d05d56ce9fc1ed27bc2c94f2e",
+      "tests/featured-discovery-v1/native-runtime.mjs": "2dcb77b8daddb5f3a537aa555502f38eb196130c2d34a464e68f86484e1806c6"
+    },
+    "fixture_boundary": "Retained discovery SQL plus explicit account,horse,Auth witnesses; production dependency pins deliberately reject these witnesses.",
+    "contract_sha256": "daf3fe7387d75170a140630b7ad503512931017f4c17c2cc43a42a5554d03143",
+    "production_baseline_sha256": "b606160ab5163c1b7abb33d24003f6f495265249fc941a9ec1166274ffa1255a",
+    "production_installed_sha256": "32d5fb460f5aefba8541885018cd6719e1d78fd58fb1666a0c567c0494df02c4",
+    "sql_sha256": {
+      "preflight.sql": "856fa69dda588fc409805f64b3ef7c5fe9340eb4f8afda92705c1ce7ade12c8b",
+      "apply.sql": "49b04b1629b374bac6798f91607575137dc1b06cfb236a24501782e8029c1c1d",
+      "verify.sql": "f8cb9114506c134331b8cf1f94487f0d3543056365b02e1fb560a95281254b06"
+    }
+  },
+  "installer_offline": {
+    "command": "python3 -I -B tests/featured-discovery-release/package.test.py",
+    "passed": 11,
+    "failed": 0,
+    "exit_code": 0,
+    "log_sha256": "31c3592db4625dee18a85446a772d1787c10902b988c26ce1f519d20f8060b42",
+    "source_sha256": {
+      "scripts/releases/featured_discovery/package.py": "4ae0ac196f6d4adbaa10a00ff201cfb96054d4113caf96195571b4e4828361e3",
+      "scripts/releases/featured_discovery/settings.py": "9b0419709a446e529405965741a3a12b516542fea0bdec1fad659b2c3a2a02cb",
+      "tests/featured-discovery-release/package.test.py": "40f9c5e8a29ea126d18942600e655e4f50a7a04038dc2dfeb746a15c77cf0fab"
+    }
+  },
+  "installed_state": {
+    "last_accepted_production_commit": "c426919748203893aabf7317069625748aba5f9f",
+    "candidate_mac_execution": "not_performed",
+    "candidate_hosted_sql": "not_performed",
+    "candidate_production": "not_deployed",
+    "real_test_entitlement": "not_activated",
+    "paid_activation": "closed"
+  },
+  "evidence_limits": [
+    "Browser tests use synthetic public transports and controlled Next/account/locale boundaries; actual components and production CSS are exercised.",
+    "Native tests use isolated PostgreSQL with explicit Auth/account/privacy fixture witnesses, not hosted Supabase.",
+    "Native reader and activation results are observed delegated command results; the guarded-release proof is a separate persisted artifact.",
+    "Impressions establish clipped geometric exposure and dwell; fixed header/mobile-navigation pixels are not subtracted. They do not prove human attention and are not billable.",
+    "No automatic test grant, paid pricing, checkout, payment confirmation or Energy debit is implemented by this package."
+  ]
+}

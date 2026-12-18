@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {mkdir, readFile, writeFile, stat, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
+import {productionCssModule, featuredRailLocals} from '../helpers/production-css-module.mjs';
 
 const require = createRequire(import.meta.url), root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const output = path.resolve(process.env.SELQIRO_COMPACT_DISCOVERY_OUTPUT || path.join(root, '../checks/compact-discovery-browser'));
@@ -22,15 +23,17 @@ const headerClass = builtHtml.match(/<header\b[^>]*data-v2-header="true"[^>]*cla
 const surfaceClass = builtHtml.match(/<div\b[^>]*data-v2-header-surface="true"[^>]*class="([^"]+)"/)?.[1];
 assert.match(headerClass || '', /^[\w-]+_header$/); assert.match(surfaceClass || '', /^[\w-]+_surface$/);
 const headerClasses = {header: headerClass, surface: surfaceClass};
+const featuredClasses = await productionCssModule(cssRoot, 'featuredOfferRail', featuredRailLocals);
 const mockSources = {
   'next/navigation': 'export {useFixtureSearchParams as useSearchParams,useFixturePathname as usePathname,useFixtureRouter as useRouter}' + fromFixture,
   'next/link': 'export {FixtureLink as default}' + fromFixture,
   'src/shared/i18n/V2LanguageProvider.tsx': 'export {useFixtureLanguage as useV2Language,useFixtureTranslation as useV2Translation}' + fromFixture,
   'src/features/v2-shell/components/V2AccountActions.tsx': 'export {FixtureAccountActions as default}' + fromFixture,
-  'src/shared/provider-controls/useViewerReadScope.ts': 'export const useViewerReadScope=()=>({ready:true,error:false,key:"synthetic-anonymous",refresh:()=>{}});',
+  'src/shared/provider-controls/useViewerReadScope.ts': 'export {useFixtureViewerReadScope as useViewerReadScope}' + fromFixture,
   'src/shared/supabase/browserClient.ts': 'import {fixture}' + fromFixture + 'export const supabaseBrowserClient=new Proxy({}, {get:(_target,key)=>fixture.supabase[key]});',
   'lib/supabase.ts': 'import {fixture}' + fromFixture + 'export const supabase=new Proxy({}, {get:(_target,key)=>fixture.supabase[key]});',
   'src/features/v2-shell/components/header.module.css': 'export default ' + JSON.stringify(headerClasses) + ';',
+  'src/shared/discovery/featuredOfferRail.module.css': 'export default ' + JSON.stringify(featuredClasses) + ';',
 };
 const mocks = new Map();
 for (const [index, [name, content]] of Object.entries(mockSources).entries()) {
@@ -57,10 +60,11 @@ if (stats.hasErrors()) throw Error(stats.toString({all: false, errors: true}));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const proof = {format: 'selqiro-compact-discovery-browser-v1', started_at: new Date().toISOString(),
   boundary: 'Actual products/services/jobs routes, shell, navigation, discovery hooks, HTTP/RPC response parsers, LocationResults and listing/service/job cards in React StrictMode/Chromium. Next router/link integration, signed-out account UI, locale and anonymous viewer boundaries are controlled. Only public RPC/category/location responses are synthetic. Detail route is a placeholder. No production query, database eligibility/ranking, authentication, deployment or true Next routing is verified here; native redirects are tested separately.',
-  mocks: Object.keys(mockSources), production_header_module: {classes: headerClasses, rendered_html_sha256: sha(builtHtml)},
+  mocks: Object.keys(mockSources), production_header_module: {classes: headerClasses, rendered_html_sha256: sha(builtHtml)}, production_featured_module: {classes: featuredClasses},
   inputs: [], css: [], cases: [], failures: [], screenshots: [], page_errors: [], blocked_requests: []};
 const dependencies = new Set([...stats.compilation.fileDependencies, fileURLToPath(import.meta.url), path.join(root, 'app/globals.css'),
-  path.join(root, 'src/features/v2-shell/components/header.module.css')]);
+  path.join(root, 'src/features/v2-shell/components/header.module.css'), path.join(root, 'src/shared/discovery/featuredOfferRail.module.css'),
+  path.join(root, 'tests/helpers/production-css-module.mjs')]);
 for (const file of [...dependencies].sort()) {
   if (file.startsWith(root + path.sep) && !file.includes(path.sep + 'node_modules' + path.sep) && (await stat(file)).isFile())
     proof.inputs.push({path: path.relative(root, file), sha256: sha(await readFile(file))});

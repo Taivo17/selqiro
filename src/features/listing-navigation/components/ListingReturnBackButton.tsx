@@ -5,12 +5,17 @@ import { useV2Language } from "../../../shared/i18n/V2LanguageProvider";
 import { getListingReturnBackLabel, markListingReturnFallbackNavigation,
   readListingReturnContext, type ListingReturnContext } from "../model/listingReturnContext";
 import { readNewsDetailReturn, prepareNewsReturn, type NewsReturnContext } from "../../news/model/newsReturnContext";
+import { getCatalogTranslation } from "../../../../lib/i18n/useTranslation";
+import { featuredMessages } from "../../../shared/discovery/featuredMessages";
+import { readFeaturedDetailReturn, prepareFeaturedSourceReturn } from "../../../shared/discovery/featuredDiscoveryReturn";
+import { useFeaturedDetailReturn } from "../../../shared/discovery/useFeaturedDetailReturn";
 
 /** Shared by numeric listings and canonical horse UUIDs; the saved ID must match the viewed detail. */
 export default function ListingReturnBackButton({listingId, className, fallbackHref = "/v2/products"}: {
   listingId: string; className: string; fallbackHref?: string;
 }) {
   const {language} = useV2Language(), router = useRouter();
+  const featured = useFeaturedDetailReturn(listingId);
   const [saved, setSaved] = useState<{id: string; context: ListingReturnContext | null} | null>(null);
   const [news, setNews] = useState<{id: string; context: NewsReturnContext | null} | null>(null);
   useEffect(() => {
@@ -21,6 +26,8 @@ export default function ListingReturnBackButton({listingId, className, fallbackH
   }, [listingId]);
   const context = saved?.id === listingId ? saved.context : null;
   function back() {
+    const featuredContext = readFeaturedDetailReturn(listingId);
+    if (featuredContext) {prepareFeaturedSourceReturn(featuredContext); router.push(featuredContext.sourceUrl, {scroll: false}); return;}
     const newsContext = readNewsDetailReturn(listingId);
     if (newsContext) {prepareNewsReturn(newsContext); router.push("/v2/news", {scroll: false}); return;}
     const current = readListingReturnContext(listingId);
@@ -30,6 +37,7 @@ export default function ListingReturnBackButton({listingId, className, fallbackH
     router.push(current.sourceUrl);
   }
   return <button type="button" onClick={back} className={className}>
-    {news?.id === listingId && news.context ? language === "et" ? "Tagasi uudistesse" : "Back to news" : getListingReturnBackLabel(context, language)}
+    {featured ? getCatalogTranslation(language, featuredMessages, featured.mode === "all" ? "backFeatured" : "back")
+      : news?.id === listingId && news.context ? language === "et" ? "Tagasi uudistesse" : "Back to news" : getListingReturnBackLabel(context, language)}
   </button>;
 }

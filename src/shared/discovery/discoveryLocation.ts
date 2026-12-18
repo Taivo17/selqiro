@@ -74,5 +74,6 @@ export function clearDiscoveryFilters(params: URLSearchParams): URLSearchParams 
   for (const key of ["country", "center", "city", "location", "lat", "lon", "lng", "latitude", "longitude", "center_lat", "center_lng", "radius"])
     for (const value of params.getAll(key)) next.append(key, value);
   if (!next.has("country") && !next.has("center")) next.set("country", "EE");
+  if (params.getAll("featured").length === 1 && params.get("featured") === "all") next.set("featured", "all");
   return next;
 }
