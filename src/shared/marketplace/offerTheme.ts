@@ -48,14 +48,49 @@ const themes: Record<OfferKind, OfferTheme> = {
   },
 };
 
+type FeaturedOfferTheme = Readonly<{
+  surface: string;
+  border: string;
+  cardSurface: string;
+}>;
+
+const featuredListing: FeaturedOfferTheme = {
+  surface: "bg-[#FFF0C2]",
+  border: "border-[#DFC17B]",
+  cardSurface: "bg-[#FFFCF2]",
+};
+
+/** Featured emphasis stays within each offer's colour family; ordinary tokens are unchanged. */
+const featuredThemes: Record<OfferKind, FeaturedOfferTheme> = {
+  listing: featuredListing,
+  horse: featuredListing,
+  service: {
+    surface: "bg-[#DDF3ED]",
+    border: "border-[#91C9BC]",
+    cardSurface: "bg-[#F5FCFA]",
+  },
+  job: {
+    surface: "bg-[#E3EDFF]",
+    border: "border-[#A7BFE4]",
+    cardSurface: "bg-[#F7FAFF]",
+  },
+};
+
 export function getOfferTheme(kind: OfferKind): OfferTheme {
   return themes[kind];
 }
 
-/** Collection frame; callers keep their existing responsive padding and white content cards. */
-export function getOfferSectionClass(kind: OfferKind): string {
+/** The same active-feature surface is used in the rail, featured grid and ordinary results. */
+export function getFeaturedOfferCardClass(kind: OfferKind): string {
+  const theme = featuredThemes[kind];
+  return `${theme.border} ${theme.cardSurface}`;
+}
+
+/** Collection frame; callers keep their existing responsive padding. */
+export function getOfferSectionClass(kind: OfferKind, emphasis: "ordinary" | "featured" = "ordinary"): string {
   const theme = getOfferTheme(kind);
-  return `relative min-w-0 overflow-hidden rounded-[30px] border ${theme.border} ${theme.surface} shadow-sm before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-1.5 ${theme.sectionAccent} before:content-['']`;
+  const surface = emphasis === "featured" ? featuredThemes[kind] : theme;
+  return `relative min-w-0 overflow-hidden rounded-[30px] border ${surface.border} ${surface.surface} shadow-sm before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-1.5 ${theme.sectionAccent} before:content-['']`;
 }
 
 export const offerButtonLayout = "inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-3 text-sm font-bold shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50";

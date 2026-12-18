@@ -8,6 +8,7 @@ import { usePublicImage } from "../../../shared/media/usePublicImage";
 import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 import FeaturedBadge from "../../../shared/discovery/FeaturedBadge";
+import { getFeaturedOfferCardClass } from "../../../shared/marketplace/offerTheme";
 
 export default function ServiceDiscoveryCard({service, categoryLabel, onRemember, distance, compact = false, featured = false}: {
   service: PublicServiceOffer; categoryLabel: string; distance?: string | null;
@@ -16,10 +17,10 @@ export default function ServiceDiscoveryCard({service, categoryLabel, onRemember
 }) {
   const {language, t} = useV2Translation(serviceEditorMessages);
   const {ref: imageRef, key: imageKey, src: imageSource, failed: imageFailed, loading: imageLoading, onLoad: imageLoaded, onError: imageErrored, retry: imageRetry} = usePublicImage(publicMediaVariant(service.images[0]?.url, "card"), true);
-  return <article data-service-card-id={service.id} className="relative h-full min-w-0 rounded-[26px] border border-black/5 bg-white p-3 shadow-sm">
+  return <article data-service-card-id={service.id} className={`relative h-full min-w-0 rounded-[26px] border p-3 shadow-sm ${featured ? getFeaturedOfferCardClass("service") : "border-black/5 bg-white"}`}>
     <Link href={`/v2/service/${service.id}`} prefetch={false} onClick={event => onRemember(event, service.id)} aria-label={t("openService", {title: service.title})}
       className="group flex h-full flex-col rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
-      {featured && !compact ? <div className="pointer-events-none absolute left-5 top-5 z-10"><FeaturedBadge kind="service" /></div> : null}
+      {featured ? <FeaturedBadge /> : null}
       {/* Already processed media retains the endpoint's publication checks. */}
       {service.images[0] ? <div className={`relative w-full overflow-hidden rounded-[20px] bg-neutral-100 ${compact ? "aspect-[2/1]" : "aspect-[4/3]"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

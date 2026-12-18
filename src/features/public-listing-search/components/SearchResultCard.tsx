@@ -20,6 +20,7 @@ import { usePublicImage } from "../../../shared/media/usePublicImage";
 import { publicMediaVariant } from "../../../shared/media/publicMediaVariant";
 import { PublicImageRetry, PublicImageStatus } from "../../../shared/media/PublicImageStatus";
 import FeaturedBadge from "../../../shared/discovery/FeaturedBadge";
+import { getFeaturedOfferCardClass } from "../../../shared/marketplace/offerTheme";
 
 export default function SearchResultCard({item, returnWindow, distance, onRemember, compact = false, featured = false, featuredReturn = false}: {item: PublicSearchCard; returnWindow?: SearchReturnWindow;
   distance?: string | null; onRemember?: (item: PublicSearchCard, top: number) => void; compact?: boolean; featured?: boolean; featuredReturn?: boolean}) {
@@ -42,9 +43,10 @@ export default function SearchResultCard({item, returnWindow, distance, onRememb
     ? uiLanguage === "et" ? "Eesti" : "Estonia" : item.country;
   const place = [...new Set([item.city, country].filter(Boolean))].join(" · ");
   return (
-    <article ref={ref} data-listing-card-id={item.id} className="relative h-full min-w-0 rounded-[26px] border border-black/5 bg-white shadow-sm">
+    <article ref={ref} data-listing-card-id={item.id} className={`relative h-full min-w-0 rounded-[26px] border shadow-sm ${featured ? getFeaturedOfferCardClass(item.contentType === "horse_offer" ? "horse" : "listing") : "border-black/5 bg-white"}`}>
       <Link href={(item.contentType === "horse_offer" ? "/v2/horse-offer/" : "/v2/listing/") + encodeURIComponent(item.id)} prefetch={false} onClick={remember}
         className="flex h-full flex-col p-3 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500">
+        {featured ? <FeaturedBadge /> : null}
         <div className={`relative flex w-full items-center justify-center overflow-hidden rounded-[20px] bg-neutral-100 ${compact ? "aspect-[2/1]" : "aspect-[4/3] md:aspect-[16/10]"}`}>
           {item.imageUrl ? <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,7 +55,6 @@ export default function SearchResultCard({item, returnWindow, distance, onRememb
             <PublicImageStatus failed={imageFailed} loading={imageLoading} />
           </>
             : <span className="text-sm text-neutral-500">{t("no_image")}</span>}
-          {featured && !compact ? <div className="absolute left-2 top-2"><FeaturedBadge kind="listing" /></div> : null}
         </div>
         {!compact && item.contentType !== "horse_offer" && item.terms ? <p className="mt-3 text-xs font-bold text-amber-800">{listingTransactionKindLabel(item.terms.transaction_kind, uiLanguage)}</p> : null}
         <h3 className={`${compact ? "mt-2 text-base" : "mt-4 text-lg"} line-clamp-2 break-words font-black leading-tight`}>{item.title || t("untitled_listing")}</h3>

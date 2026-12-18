@@ -29,8 +29,11 @@ See kasutab avaliku profiilivaate tuttavat horisontaalse kerimise põhimõtet.
 
 Kuulutuste kollane, teenuste türkiissinine ja töö sinine teema säilivad.
 Rea kaardid on tavakaartidest madalamad. Sama pakkumine võib olla ka tavalistes
-tulemustes; seal jääb ta loomulikku järjekorda ühe korra ja kannab märki
-„Esiletõstetud”. Märgi õigus ei sõltu sellest, kas pakkumine mahtus esimesse 15-sse.
+tulemustes; seal jääb ta loomulikku järjekorda ühe korra ja kannab
+esiletõstmise märki. Märgi õigus ei sõltu sellest, kas pakkumine mahtus
+esimesse 15-sse. 18.12 kinnitatud visuaalne täpsustus asendab pika kaarditeksti
+ühtse kuldse nurgatärniga ning lisab rea/kaardi toonid; leping on
+`docs/featured-visuals.md`.
 
 ## Sobivus ja tühjad olekud
 
@@ -127,5 +130,7 @@ Peatumise minimeeritud tõend ja paranduse kontrollid:
 Andmebaasi leping ja isoleeritud PostgreSQLi kontrollide piir:
 `supabase/releases/featured-discovery-v1/README.md`.
 Need ei asenda Maci raportit ega sama commit'i Verceli Production kinnitust;
-need tõendid on nüüd eraldi vastu võetud. Päris TEST-esiletõstmise kasutaja
-tegevuskatset pole veel kinnitatud.
+need tõendid on nüüd eraldi vastu võetud. Järgnev 5f94056 Minu ala lisandus
+on samuti paigaldatud ning kasutaja arvutipildid kinnitavad esimesed TEST-
+aktiveerimised ja kõigi kolme liigi read. Selle täpne vastuvõtu ulatus on
+`docs/continuity/featured-management-accepted-20261218.json`.

@@ -10,6 +10,7 @@ import type { FeaturedDiscoveryState } from "./useFeaturedDiscovery";
 import { useFeaturedPosition } from "./useFeaturedPosition";
 import { useFeaturedImpressions } from "./useFeaturedImpressions";
 import FeaturedOfferRail from "./FeaturedOfferRail";
+import { FeaturedStar } from "./FeaturedBadge";
 
 export default function FeaturedDiscovery<Card>({state, kind, render, layoutReady = true, invalid = false, onClear, availabilityError = false, retryAvailability, obscured = false}: {
   state: FeaturedDiscoveryState<Card>; kind: "listing" | "service" | "job";
@@ -35,8 +36,8 @@ export default function FeaturedDiscovery<Card>({state, kind, render, layoutRead
   const button = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50";
   if (state.mode !== "all" && (!state.items.length || invalid)) return null;
   return <div ref={rootRef} onClickCapture={remember}>
-    {state.mode === "all" ? <section data-featured-grid className={`${getOfferSectionClass(kind)} p-4 sm:p-6`} aria-busy={state.loading || state.loadingMore}>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black sm:text-2xl">{t("allTitle")}</h2>
+    {state.mode === "all" ? <section data-featured-grid className={`${getOfferSectionClass(kind, "featured")} p-4 sm:p-6`} aria-busy={state.loading || state.loadingMore}>
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="flex min-w-0 items-center gap-2 text-xl font-black sm:text-2xl"><FeaturedStar /><span>{t("allTitle")}</span></h2>
         <Link href={state.backHref} className={button} onClick={event => prepare(event, state.backHref)}>{t("back")}</Link></header>
       {invalid ? <div role="alert" className="mb-4"><p>{d("invalidFilters")}</p><button className={`${button} mt-3`} type="button" onClick={onClear}>{d("clearFilters")}</button></div>
         : state.error || availabilityError ? <div role="alert" className="mb-4"><p>{t("error")}</p><button className={`${button} mt-3`} type="button"

@@ -1,0 +1,46 @@
+{
+  "format": "selqiro_featured_management_production_acceptance_v1",
+  "recorded_on": "2026-12-18 Europe/Tallinn",
+  "commit": "5f940563d2bb66b98994ce0d608fcb1152060c31",
+  "tree": "4633ead21441a8682aa9299c8ffbf60af72f8de6",
+  "mac_report": {
+    "report_sha256": "bf0b2b59670e4d0d60418839796f2e68eede7e4480ed76e03fe848d1874fcda2",
+    "report_bytes": 620735,
+    "manifest_sha256": "db00d8d857045360e7a59a9c27817bfd47c099bc7e721f22bc6f0b7536bd2fb2",
+    "finished_at": "2026-12-18T18:52:24.609+00:00",
+    "application_tests_passed": 129,
+    "handoff_passed": true,
+    "build_passed": true,
+    "database_apply_count": 1,
+    "database_verified_by_separate_read": true,
+    "source_push_verified": true,
+    "original_evidence_unchanged": true
+  },
+  "vercel": {
+    "source": "user_supplied_screenshot",
+    "filename": "Screenshot 2026-12-18 at 20.53.56.webp",
+    "sha256": "988658f5dfce3fd05d6294a92a5bfd5c5598ef519f98b7d3e106d578062be99e",
+    "visible_status": "Ready / Production",
+    "visible_branch": "main",
+    "visible_commit": "5f94056"
+  },
+  "remote_main": {
+    "commit": "5f940563d2bb66b98994ce0d608fcb1152060c31",
+    "read_only_ref_read": true
+  },
+  "scope": {
+    "installation_and_dashboard_status": "accepted",
+    "listing_and_service_test_grant": "success_confirmations_observed_in_user_desktop_screenshots",
+    "listing_service_job_featured_rows": "observed_in_user_desktop_screenshots",
+    "expiry_and_end_control": "visible_in_owner_view",
+    "revoke_operation": "not_observed",
+    "phone_management_flow": "not_observed_in_this_attachment_set",
+    "paid_activation": "closed"
+  },
+  "next_approved_change": {
+    "request": "Esiletõstetud rea ja kaartide eristuv toon ning väike ühtne kuldne nurgatärn.",
+    "scope": "Visual refinement of existing discovery cards and rail; no database, activation, pricing, Energy or ordering changes.",
+    "user_approval": "teeme nii nagu soovitasid"
+  },
+  "evidence_boundary": "The Mac report records Vercel and browser as unperformed; dashboard and actual UI evidence are separate user screenshots. No raw report, screenshots, account data or credentials are copied into this repository."
+}

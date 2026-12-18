@@ -31,8 +31,9 @@ loetakse serverist; profiili nimi, e-post, kliendi tunnus ega service-role
 ühendus üksi ei anna administraatoriõigust. Mitteadministraatorile kuvatakse
 „Sellel kontol ei ole esiletõstmine veel saadaval.”
 
-Kasutaja päris hosted-administraatori liikmelisust pole selles töökeskkonnas
-kinnitatud. Paigaldaja ei lisa seda õigust ega aktiveeri ühtki pakkumist.
+Paigaldaja ei lisa administraatoriõigust ega aktiveeri ühtki pakkumist.
+Paigaldusjärgsed kasutaja arvutipildid kinnitavad 5f94056 versioonis kuulutuse
+ja teenuse TEST-toimingu õnnestumist; see ei ole teiste kontode õiguste audit.
 Üldine tasuline omaniku ostuteekond, maksepakkuja, hinnad ja Energy debiteerimine
 vajavad eraldi tööd. Varasemate boost-väljade tähendus ei muutu.
 
@@ -96,3 +97,15 @@ Värske build'i ja brauserikatse lõppväljund seotakse välises kontrollkoondis
 täpsete lähtekoodiräsidega, et tõendifaili enda kirjutamine ei muudaks Tailwindi
 ehitussisendit. Kohalik kontroll ei kinnita Maci paigaldust, hosted-õigust,
 Verceli Productionit ega päris esiletõstetud pakkumise nähtavust.
+
+## Paigaldusjärgne vastuvõtt 18.12.2026
+
+Versioon 5f94056 on paigaldatud ja kasutaja piltidel kasutatud. Maci raport
+kinnitab 129/129 testi, värsket build'i, üht SQL-kirjutust, eraldi tagasilugemist
+ning sama commit'i main-pushi. Verceli Ready / Production ja päris kasutaja
+tegevuspildid on eraldi tõendid. Minimeeritud vastuvõtt:
+`docs/continuity/featured-management-accepted-20261218.json`.
+
+Järgmine heaks kiidetud töö on ainult avalike kaartide ja esiletõstetud rea
+visuaalne täpsustus (`docs/featured-visuals.md`); see säilitab käesoleva
+haldusvoo. Eelmise SQL-paigalduse käsku selleks ei korrata.

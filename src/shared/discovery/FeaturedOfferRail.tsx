@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from "react";
 import { getOfferSectionClass, getOfferTheme } from "../marketplace/offerTheme";
+import { FeaturedStar } from "./FeaturedBadge";
 import styles from "./featuredOfferRail.module.css";
 
 export type FeaturedOfferRailProps<Item> = {
@@ -104,9 +105,9 @@ function FeaturedOfferRailVisit<Item>({kind, items, itemKey, renderItem, title, 
 
   if (!hasItems) return null;
   const controlClass = `${styles.control} ${theme.border} ${theme.text}`;
-  return <section aria-labelledby={headingId} data-featured-section={kind} className={`${getOfferSectionClass(kind)} ${styles.section}`}>
+  return <section aria-labelledby={headingId} data-featured-section={kind} className={`${getOfferSectionClass(kind, "featured")} ${styles.section}`}>
     <header className={styles.header}>
-      <h2 id={headingId} className="min-w-0 text-lg font-black leading-6 text-neutral-950 sm:text-xl">{title}</h2>
+      <h2 id={headingId} className="flex min-w-0 items-center gap-2 text-lg font-black leading-6 text-neutral-950 sm:text-xl"><FeaturedStar /><span>{title}</span></h2>
       <div className={styles.actions}>
         {edges.overflow ? <div className={styles.arrows}>
           <button type="button" className={controlClass} aria-label={previousLabel} aria-controls={railId}

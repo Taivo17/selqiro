@@ -2,7 +2,7 @@
 import Link from "next/link";
 import type { PublicJob } from "../../../entities/job/model/types";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
-import { getOfferTheme } from "../../../shared/marketplace/offerTheme";
+import { getFeaturedOfferCardClass, getOfferTheme } from "../../../shared/marketplace/offerTheme";
 import ProfileAvatar from "../../../shared/profile-media/ProfileAvatar";
 import { jobMessages } from "../model/jobMessages";
 import { jobDate,jobLocation,jobSalary } from "../model/jobForm";
@@ -11,10 +11,10 @@ import FeaturedBadge from "../../../shared/discovery/FeaturedBadge";
 export default function JobCard({job, distance, onRemember, compact = false, featured = false}: {job: PublicJob; distance?: string | null; onRemember?: (event: MouseEvent<HTMLAnchorElement>) => void; compact?: boolean; featured?: boolean}) {
   const {language,t} = useV2Translation(jobMessages), theme = getOfferTheme("job"), location = jobLocation(job.content,language), salary = jobSalary(job.content,t);
   return <Link href={`/v2/job/${job.content_id}`} aria-label={job.content.title} prefetch={false} onClick={onRemember}
-    className={`group block h-full min-w-0 cursor-pointer rounded-[26px] border bg-white ${compact ? "p-3" : "p-5"} shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 motion-reduce:transition-none ${theme.border}`}>
+    className={`group relative block h-full min-w-0 cursor-pointer rounded-[26px] border ${compact ? "p-3" : "p-5"} shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 motion-reduce:transition-none ${featured ? getFeaturedOfferCardClass("job") : `bg-white ${theme.border}`}`}>
     <article>
-    {featured && !compact ? <div className="mb-2"><FeaturedBadge kind="job" /></div> : null}
-    <div className="flex min-w-0 items-center gap-3">
+    {featured ? <FeaturedBadge /> : null}
+    <div className={`flex min-w-0 items-center gap-3 ${featured ? "pr-10" : ""}`}>
       <ProfileAvatar url={job.employer.logo_url} name={job.employer.name} loading="lazy" decoding="async" />
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
         <p className="min-w-0 max-w-full truncate text-sm font-medium text-neutral-600">{job.employer.name}</p>

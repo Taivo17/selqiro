@@ -1,69 +1,56 @@
-# Selqiro — paigaldatud esiletõstetud rida ja Minu ala lisandus
+# Selqiro — paigaldatud esiletõstmine ja kaartide kujundus
 
-Seis: 18.12.2026 Europe/Tallinn. Viimane vastu võetud Production ning eraldi
-loetud remote main on **f60de21**. Uus tööharu on
-`work/esiletostmine-minu-alas-20261218`.
+Seis: 18.12.2026 Europe/Tallinn. Paigaldatud Production ning värskelt loetud
+remote main on **5f94056**. Uus tööharu on
+`work/esiletostetud-kujundus-20261218`.
 
 ## Tegelikult paigaldatud alus
 
-Commit: `f60de21fc14d504c861c144edb7857a81dbe6174`.
-Puu: `91c0d7300600d19e3d1080ee22629e5e4e9e183d`.
+Commit: `5f940563d2bb66b98994ce0d608fcb1152060c31`.
+Puu: `4633ead21441a8682aa9299c8ffbf60af72f8de6`.
 
-Kasutaja Maci jätkamise raport lõppes 18.12.2026 kell 19.33.37 Eesti aja järgi.
-See kinnitab lõpetatud jooksu, 84/84 testi, üleandmiskontrolli, sama sisendiga
-värsket Next.js 16.4.6 build'i, üht andmebaasikirjutust, eraldi tagasilugemist
-ning sama commit'i kontrollitud main-pushi. Raporti faasid, päringute räsid ja
-nonce'id võrreldi tegeliku väljastatud paki manifestiga. Algne päevik säilis.
+Kasutaja Maci raport lõppes 18.12.2026 kell 20.52.24 Eesti aja järgi. See kinnitab
+129/129 testi, üleandmiskontrolli, sama sisendiga värsket Next.js 16.4.6 build'i,
+üht andmebaasikirjutust, eraldi ainult lugemisega kinnitust ning sama commit'i
+kontrollitud main-pushi. Raport ja manifest võrreldi väljastatud pakiga.
 
-Paigaldatud esiletõstmise kataloogi räsi:
-`3bfb6d5329d898a6fa2b031f553d11dac5ef3efb24745d7b6a5ac482ada322b4`.
-Kasutaja Verceli pildil on sama **f60de21 Ready / Production**. Raporti enda
-Verceli/brauseri väljad on NOT_CHECKED; pilditõend on eraldi. Minimeeritud
-vastuvõtt: `featured-discovery-accepted-20261218.json`.
+Kasutaja Verceli pildil on sama **5f94056 Ready / Production**. Arvutipildid
+näitavad kuulutuse ja teenuse tasuta TEST-esiletõstmise õnnestumist ning kõigi
+kolme pakkumisliigi esiletõstetud ridu. Minu alas on nähtav lõpuaeg ja lõpetamise
+nupp. Lõpetamistehingut ega telefoni haldusvoogu ei omistata nendele piltidele.
+Minimeeritud vastuvõtt: `featured-management-accepted-20261218.json`.
 
-Varasem `51cb64f` esimene paigaldus peatus standardse HMAC-ülekoormuse
-puudumise tõttu lähtelepingus. See põhjus parandati täpselt, tundmatute
-erinevuste keeldu lõdvendamata. Vana peatumise dokumendid ja jätkamispakk
-säilivad ajaloona; nende käsku pole uue töö jaoks vaja korrata.
+Raporti enda Verceli/brauseri väljad on NOT_CHECKED; pilditõend on eraldi.
+Varasemad f60de21, kompaktse otsingu ning uudiste vastuvõtud säilivad oma
+ajaloolistes tõendifailides. Varasemaid paigaldus- ega jätkamiskäske ei korrata.
 
-## Miks Esiletõsta-nuppu veel ei olnud
+## Heaks kiidetud järgmine muudatus
 
-Paigaldatud versioon sisaldab Kuulutuste, Teenuste ja Töö esiletõstetud ridu,
-kuid ainult privaatset administraatori TEST-toimingut. „Minu alasse”
-esiletõstmise valikut selles etapis ei lisatud. Pakkumiste paigaldusjärgne
-automaatne esiletõstmine puudub; sobivate õigusteta rida ei võta ruumi.
+Kasutaja kinnitas esiletõstmise visuaalse täpsustuse: keritavale reale tugevam
+hele rubriigitoon, esiletõstetud kaartidele õrn toon ja selgem peen piirjoon ning
+pika kaarditeksti asemele väike kuldne tärn paremas ülanurgas. Rea pealkiri jääb
+tekstiks, selle ette lisandub sama tärn. Kaardimärk säilitab lokaliseeritud
+ligipääsetava nimetuse. Täpne kujundusleping: `docs/featured-visuals.md`.
 
-Kasutaja kinnitas järgmise töö: **esiletõstmine peab olema lihtne ja arusaadav**.
-Uus lisandus seob pakkumise juures nupu **Esiletõsta**, teadliku tasuta
-1/3/7-päevase perioodi valiku, täpse lõppaja, kinnituse ja lõpetamise.
-Kasutajateekond ja katkestuste käsitlus: `docs/featured-management.md`.
+Olemasolev serveris kontrollitud esiletõstmise õigus, sobivus, järjestus,
+kehtivusaeg, native-kerimine ja Minu ala tekstiga tegevused säilivad. Uus
+kujundus ei lisa hinnastamist, Energy kasutust, administraatoreid ega aktiveeri
+pakkumisi. Vaba TEST-juhtimise õigus jääb senisele olemasolevale aktiivsele
+administraatorile tema enda aktiivse profiili pakkumise juures.
 
-## Uue lisanduse piirid
+## Uus paigaldus
 
-Esimene versioon kasutab olemasoleva aktiivse administraatori tasuta TEST-õigust
-tema oma aktiivse profiili pakkumisel. Kasutaja tegelikku hosted-administraatori
-liikmelisust pole siin kinnitatud. Konto, millel õigust pole, näeb selget
-saadavuse teadet. Paigaldaja ei lisa administraatoriõigust, ei aktiveeri päris
-pakkumisi, ei võta makset ega debiteeri Energiat.
-
-Server kontrollib Bearer-kasutajat, aktiivset profiili, liikmelisust, konto
-saadavust, administraatoriõigust ja pakkumise omanikku. Uus kitsas SQL-lisandus
-kutsub senist TEST-granti/revoke'i. Vana õiguse tabelid ja funktsioonid säilivad.
-Ebaselge kirjutusvastuse järel tehakse ainult sama operatsiooni lugemine.
-
-## Üks järgmine paigaldus
-
-Pakk: `selqiro-esiletostmine-minu-alas-20261218.zip`.
-Koostaja: `scripts/releases/featured_management/package.py`.
+Pakk: `selqiro-esiletostetud-kujundus-20261218.zip`.
+Koostaja: `scripts/releases/featured_visual/package.py`.
 Käivitamine: paki README `uuenda.py --publish` käsk kasutaja Macis.
 
-Pakk on seotud ühe täpse uue commit'i ja teadaoleva `f60de21` lähtega. Kontrollid
-toimuvad enne kõige rohkem üht SQL-kirjutust; tulemus loetakse eraldi tagasi.
-Main'i läheb alles sama kontrollitud kandidaat. Pakki, käivituse päevikut,
-toorraporte ega kasutaja faile ei kirjutata tagantjärele ümber.
+See on täpselt seotud koodiuuendus paigaldatud 5f94056 lähte pealt. Senine
+paigaldaja kontrollib puhast lähtekoodi, manifesti, testide/üleandmise/build'i
+sisendite samasust ja täpset push'i. Andmebaasipäringuid selles pakis pole.
+Algne päevik säilib ning uus privaatne raport kopeeritakse unikaalse nimega
+Downloads kausta ja tuuakse Finderis esile.
 
-Uue halduslisanduse Maci raport, sama commit'i Verceli Ready / Production ja
-päris kasutaja tegevuskatse on eraldi vajalikud. Kohalik sünteetiline brauseri
-või PostgreSQLi kontroll ei tõesta neid. Pärast paigaldust vali Minu alas üks
-oma avaldatud pakkumine, kinnita tasuta TEST ning kontrolli rida, lõpuaega ja
-lõpetamist arvutis ja telefonis.
+Uue kujunduse kohalikud testid, build ja tegelike komponentidega sünteetiline
+brauserikatse seotakse eraldi lähtekoodiräsidega. Uus Maci raport, sama commit'i
+Verceli Ready / Production ning kasutaja arvuti/telefoni vaade kinnitavad alles
+selle uue versiooni tegeliku paigalduse. Vana 5f94056 pilditõend seda ei asenda.
