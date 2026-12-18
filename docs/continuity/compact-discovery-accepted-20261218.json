@@ -1,0 +1,89 @@
+{
+  "format": "selqiro_compact_discovery_acceptance_v1",
+  "recorded_on": "2026-12-18",
+  "timezone": "Europe/Tallinn",
+  "status": "installation_and_visible_presentation_accepted",
+  "scope": "Listings, Services and Jobs compact search controls",
+  "installed_commit": "c426919748203893aabf7317069625748aba5f9f",
+  "installed_tree": "979801fe8655267fe05e92735413d1713b7f39b3",
+  "parent_commit": "46d5142395e1a57f60e72d4c713120ff0c5bd747",
+  "evidence": {
+    "mac_report": {
+      "sha256": "24f21ed6bf3b6003cd2d2ec48503c485e19404481bcc0a99380ea9feae5c306f",
+      "manifest_sha256": "7eddab0f2bca277af27d23a8c260b9e80c904ea9964b637cb1110a0cece3cd3b",
+      "manifest_hash_recomputed": true,
+      "stage": "complete",
+      "last_stop": null,
+      "publish_requested": true,
+      "push": "verified",
+      "post_push_main_readback_matches": true,
+      "tests": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "handoff": "passed",
+      "build": {
+        "status": "passed",
+        "next_version": "16.4.6",
+        "compiled_successfully": true
+      },
+      "checks_bound_to_same_inputs": true,
+      "final_worktree_clean": true,
+      "command_count": 226,
+      "command_cleanup_confirmed": true,
+      "dependency_install": "not_performed",
+      "vercel": "READY_NOT_CHECKED",
+      "browser": "NOT_CHECKED",
+      "finished_at_utc": "2026-12-18T13:31:55.884+00:00"
+    },
+    "github": {
+      "main_readback": "c426919748203893aabf7317069625748aba5f9f",
+      "commit_tree_and_single_parent_match": true,
+      "application_pr": 27,
+      "application_pr_url": "https://github.com/Taivo17/selqiro/pull/27",
+      "merged": true,
+      "merge_commit": "c426919748203893aabf7317069625748aba5f9f",
+      "read_date": "2026-12-18"
+    },
+    "user_screenshots": {
+      "deployment": {
+        "sha256": "5630a2b2cacec1858918774f3b349df2a7546b52dbccc52e0c14aa25bbfddf35",
+        "observed_commit": "c426919",
+        "observed_status": "Ready / Production",
+        "source": "user supplied screenshot"
+      },
+      "desktop": {
+        "image_count": 6,
+        "observed": [
+          "Listings, Services and Jobs compact search bars",
+          "Visible country/location summary and first result rows",
+          "Open filter sheets on all three discovery pages",
+          "Visible Show results and Clear filters actions"
+        ]
+      },
+      "mobile": {
+        "image_count": 5,
+        "observed": [
+          "Listings, Services and Jobs compact discovery pages",
+          "First result cards visible below compact controls",
+          "Open Listings and Jobs filter sheets",
+          "Jobs sheet in a scrolled state with visible header and footer",
+          "Bottom Add shortcut remains"
+        ]
+      },
+      "raw_images_published_to_repository": false
+    },
+    "prior_candidate_verification": "proofs/compact-discovery-20261218/verification.json"
+  },
+  "limits": [
+    "The installer does not establish Vercel Ready or browser behavior; the user's deployment screenshot and UI screenshots are separate evidence.",
+    "Static screenshots establish presentation and shown panel states, not every real-device filter-change, location-confirmation or clear-filter interaction.",
+    "The completed report records the Mac state at completion; no fresh direct read of the user's Mac was made.",
+    "The documentation acceptance changes no application code, SQL, dependencies, payment or campaign activation."
+  ],
+  "next": "Featured offers after compact search and before ordinary results, then advertisements and prelaunch completion; numerical prices and durations remain unapproved."
+}
