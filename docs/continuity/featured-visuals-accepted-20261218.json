@@ -1,0 +1,57 @@
+{
+  "format": "selqiro_featured_visuals_production_acceptance_v1",
+  "recorded_on": "2026-12-18 Europe/Tallinn",
+  "status": "installation_desktop_and_phone_visuals_accepted",
+  "commit": "a88ae1cee063ecf74620248824420716c14cb7fa",
+  "tree": "441b653994dbbd98d5a62f77ef30e92522d80342",
+  "parent": "5f940563d2bb66b98994ce0d608fcb1152060c31",
+  "mac_report": {
+    "stage": "complete",
+    "last_stop": null,
+    "finished_at_utc": "2026-12-18T20:06:17.013+00:00",
+    "finished_at_tallinn": "2026-12-18T22:06:17.013+02:00",
+    "application_tests": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    "handoff_passed": true,
+    "fresh_build_passed": true,
+    "source_push_verified": true
+  },
+  "remote_main": {
+    "commit": "a88ae1cee063ecf74620248824420716c14cb7fa",
+    "independent_read_only_ref_read": true,
+    "matched_installed_commit": true
+  },
+  "vercel": {
+    "source": "separate_user_supplied_screenshot",
+    "visible_status": "Ready",
+    "visible_environment": "Production",
+    "visible_branch": "main",
+    "visible_commit": "a88ae1c"
+  },
+  "visual_acceptance": {
+    "source": "user_supplied_still_images",
+    "desktop": "accepted",
+    "phone": "accepted",
+    "categories": [
+      "products",
+      "services",
+      "jobs"
+    ],
+    "features": [
+      "stronger_category_featured_rail_background",
+      "subtle_featured_card_surface_and_border",
+      "gold_top_right_star_replacing_text_badge",
+      "same_marker_among_ordinary_results",
+      "compact_job_cards_without_extra_badge_row"
+    ],
+    "visible_phone_layout_defect_observed": false
+  },
+  "evidence_boundaries": [
+    "The Mac report verifies installation checks, a fresh build and push. Vercel status and production UI have separate screenshot evidence.",
+    "Desktop and phone stills establish only the supplied visible states. Gesture, click, focus and navigation sequences are not proved.",
+    "This receipt does not approve paid activation, commercial prices, sales durations, quote validity or a payment provider."
+  ]
+}
