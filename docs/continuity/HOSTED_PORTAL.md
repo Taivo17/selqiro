@@ -1,80 +1,72 @@
-# Selqiro — kompaktne otsing esiletõstmise aluseks
+# Selqiro — kompaktne otsing on paigaldatud
 
-Seis: 18.12.2026 Europe/Tallinn. Uudiste logode ja tööpakkumiste
-versioon **46d5142** on vastu võetud. Käesolev töö teeb Kuulutuste,
-Teenuste ja Töö lehe ülaosa kompaktsemaks.
+Seis: 18.12.2026 Europe/Tallinn. Kuulutuste, Teenuste ja Töö kompaktse
+otsingu versioon **c426919** on paigaldatud. Arvuti- ja telefonivaade on
+kasutaja kuvatõmmistega kinnitatud.
 
-## Viimane vastu võetud paigaldus
+## Paigaldatud versioon
 
-Main/Production: `46d5142395e1a57f60e72d4c713120ff0c5bd747`, puu
-`f5c12ba92234ef7485cb3c6ba6ef42bfe7256de3`. Kasutaja kinnitas 17.12:
-„logod on olemas ja töö on olemas”. Lõpetatud Maci raport seob sama
-lähtekoodi 104/104 testi, build’i, ühe SQL-paigalduse ja eraldi readback’i
-ning kontrollitud main-pushiga. Ready / Production ja nähtavad logod/töö
-on kasutaja eraldi kuvatõmmiste tõendid. PR #25 on ühendatud.
+Main: `c426919748203893aabf7317069625748aba5f9f`, puu
+`979801fe8655267fe05e92735413d1713b7f39b3`, ainus vanem
+`46d5142395e1a57f60e72d4c713120ff0c5bd747`.
+GitHubi main ja commit loeti eraldi üle; PR #27 on ühendatud sama commit'iga.
+Kasutaja Verceli kuvatõmmis näitab **c426919 Ready / Production**.
 
-Minimeeritud vastuvõtt: `news-jobs-logos-accepted-20261217.json`, võetud
-muutmata kujul 17.12 dokumentatsioonikandidaadist `1e1273b` (PR #26).
-Selle lõpetatud Uudiste sammu jaoks korduspaigaldust pole vaja.
+18.12 lõpetatud Maci raporti lõppolek on `complete`, `last_stop=null`
+ning `push=verified`. Kontrollid: **47/47 testi**, genereeritud
+üleandmise kontroll ja Next.js 16.4.6 build läbisid. Main-pushile järgnes
+eraldi tagasilugemine. Raport lõpetati kell **15.31.55 Eesti aja järgi**;
+tööpuu oli raporti lõpus puhas.
 
-## Käesolev kandidaat
+Minimeeritud vastuvõtt: `compact-discovery-accepted-20261218.json`.
+Varasem logode ja tööpakkumiste vastuvõtt säilib failis
+`news-jobs-logos-accepted-20261217.json`.
 
-Tööharu: `work/otsingu-ruum-20261218`, alus **46d5142**.
+## Kasutajaliidese vastuvõtt
 
-Märksõna, nupp Filtrid ja valitud riigi/piirkonna lühikokkuvõte jäävad
-nähtavale. Täpsemad asukoha-, kategooria- ja töövalikud avanevad paneelis.
-Pikk otsingujuhis ja suured valikukastid ei lükka tulemusi lehe algusest
-kaugele. Teenuse ja töö lisamise nupud eemaldatakse otsingulehe päisest;
-Minu ala ja telefoni alumine Lisa otsetee säilivad.
+Kuulutustes, Teenustes ja Töös jäävad nähtavale märksõna, nupp Filtrid
+ning riigi/piirkonna lühikokkuvõte. Asukoha- ja liigipõhised valikud
+avanevad paneelis. Tulemused on varasemast kõrgemal. Teenuse ja töö
+lisamise nupud on otsingulehe päisest eemaldatud; Minu ala ja telefoni
+alumine Lisa otsetee säilivad.
 
-Esiletõstetud pakkumiste kokkulepitud paik on kompaktse otsingu järel enne
-tavalisi tulemusi. Need peavad järgima sama riigi, päringu ja kategooria
-piire; sama pakkumine jääb tavaloendis loomulikku järjekorda ühe korra.
-Selles kandidaadis tasulist esiletõstmise ostu ega reklaamikampaaniat ei
-aktiveerita. Hinda ja kestust pole numbriliselt kinnitatud. SQL, Energy,
-Storage ja avaldamisõigused jäävad selle kujundussammu ulatusest välja.
+Arvutipiltidel on kolm kompaktset otsingulehte ning iga lehe avatud
+filtripaneel. Telefonipiltidel on kõik kolm otsingulehte, Kuulutuste
+ja Töö avatud filtrid ning Töö paneeli keritud olek nähtava päise
+ja alumiste nuppudega.
 
-## Kontrollide hetkeseis
+See vastuvõtt kinnitab paigaldust ja piltidel nähtavat kujundust.
+Staatilised pildid ei kinnita kõiki filtri valimise, asukoha kinnitamise
+ja filtrite tühjendamise toiminguid. Paigaldusraport ise Vercelit ega
+brauserit ei kontrollinud; nende tõendid on eraldi.
 
-Kandidaadi sihitud rakendustestid: **47/47 läbisid**, ebaõnnestunud ja
-vahele jäetud teste pole. Kõigi 11 muudetud TS/TSX faili ESLint läbis.
-Värske Next.js 16.4.6 build lõpetas koodiga 0 koos tüübikontrolli ja nõutud
-teedega; build ID `vAsY_iTUX3oChGlnmFDVy`.
+## Varasemad kandidaadikontrollid
 
-Brauseris läbisid **20/20 juhtu** laiustel 1280, 390 ja 320 px tegelike
-komponentide ning tootmis-CSS-iga. Avalikud transpordid ja Nexti
-navigeerimise/autentimise/keele piir olid sünteetilised kontrollitud
-asendused. Lehevigu ega kontrolli ajal allikate muutumist ei olnud.
-See tõendab kohalikku kasutajaliidest; päris telefon ja Production on
-paigaldusjärgsed eraldi kontrollid.
+Enne paigaldust läbisid 47/47 sihitud testi, 11 muudetud TS/TSX faili
+ESLint ning Next.js 16.4.6 build. 20/20 Chromiumi juhtu läbisid laiustel
+1280, 390 ja 320 px tegelike komponentide ja tootmis-CSS-iga.
+Avalikud andmetranspordid ning navigeerimise/autentimise/keele piir olid
+kontrollitud sünteetilised asendused. Need katsed ei võrdu päris telefoni
+või Productioni tegevuskatsetega.
 
-Minimeeritud koond: `proofs/compact-discovery-20261218/verification.json`.
-Toorraportid ja kuvatõmmised jäävad privaatseks. GitHubi maini värske
-lugemine kinnitas endiselt 46d5142. Uut Maci jooksu ega Productioni
-paigaldust ei ole tehtud.
+Koond: `proofs/compact-discovery-20261218/verification.json`.
+Toorraportid, kasutaja kuvatõmmised ja kohalikud kontoteed jäävad privaatseks.
 
-## Uue paki kasutus
+## Järgmine tootearendus
 
-Paigalduspaki koostaja: `scripts/releases/compact_discovery/package.py`.
-Väljastatava paki manifest seob täpse kandidaadi ja puu, mille ainus vanem
-on 46d5142.
-Käivituskäsu kasutamise eeldus on valmis kontrollitud ZIP-i väljastamine.
-Pärast ZIP-i lahtipakkimist Downloads-kausta:
+Esiletõstetud pakkumiste rida tuleb kompaktse otsingu järel enne tavalisi
+tulemusi. Rida järgib sama riigi, päringu ja kategooria piire ning kannab
+selget Esiletõstetud märgist. Sama pakkumine jääb tavaloendis ühe korra
+loomulikku järjekorda. Töölaual kuni neli loetavat kaarti; telefonis üks
+kaart ja järgmise serv külgkerimisega. Automaatset vahetumist vaatamise
+ajal ei lisata.
 
-```bash
-python3 -I -B "$HOME/Downloads/selqiro-otsingu-ruum-20261218/uuenda.py" --publish
-```
+Enne tasulist avamist tuleb lõpetada ostu, makse kinnituse ja aktiveerimise
+tee. Arvulisi hindu ega kestusi ei ole kinnitatud. Seejärel jätkuvad
+reklaamid ja avamiseelne lõpetamine. Kompaktse otsingu paigaldus ei
+aktiveerinud esiletõstmist ega reklaamikampaaniaid.
 
-Paigaldaja nõuab puhast kohalikku main-haru, täpset lähteversiooni ja sama
-GitHubi kandidaati, kontrollib teste/üleandmist/build’i ning saadab alles
-seejärel sama commit’i main’i. Andmebaasi paigaldamist siin pole. Raport
-salvestatakse unikaalse nimega Downloads-kausta ja valitakse Finderis.
-
-Saada käsu `SAADA SEE FAIL:` real nimetatud raport; kui seda ei teki, saada
-STOP-rida. Uus Maci raport, sama commit’i Ready / Production ning
-arvuti/telefoni otsingu tegelik kasutus kinnitatakse eraldi.
-
-Tööjärg jätkub kompaktse otsingu järel esiletõstmise, siis reklaamide ning
-avamiseelse lõpetamisega. `PRODUCT_WORK_QUEUE.md` säilitab varasema pikema
-tööjärje ja ajaloo; selle 15.12 etapi staatust täpsustab käesolev 18.12 seis. Varasemate
-dokumentide paigalduskäske ei käsitleta tänase järgmise tegevusena.
+Käesolev vastuvõtuharu muudab ainult tööjärjedokumente. Uut paigalduskäsku
+ega ZIP-i ei ole vaja. Lõpetatud c426919 paigaldust ja varasemaid Uudiste
+paigaldusi ei korrata. `PRODUCT_WORK_QUEUE.md` säilitab varasema ajaloo;
+selle 15.12 etapi staatust täpsustab käesolev 18.12 seis.
