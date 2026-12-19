@@ -14,13 +14,36 @@ enne avamist lahendatavaid küsimusi. See ei kinnita toimiva maksevoo paigaldust
 | --- | --- |
 | Konto | Üks Auth konto loob ühe eraisiku **või** ettevõtte avaliku profiili. Alus on 22.11 otsus. |
 | Varasem testseis | Olemasolevad mitme identiteediga testandmed säilivad; neid ei ühendata ega kustutata selle töö raames. |
-| Müüja riik ja KM-staatus | Eesti ettevõte; kasutaja kinnitas 19.12, et ettevõte on käibemaksukohustuslane. Täpne juriidiline nimi ja KMKR-number tuleb maksete seadistamiseks veel saada ja kontrollida. |
+| Müüja riik ja KM-staatus | Eesti käibemaksukohustuslasest ettevõte 4orBuy OÜ. Kasutaja esitatud ärinimi, registrikood ja KMKR-andmed ühtivad e-Äriregistri ettevõttekaardiga; põhiandmed on allpool. [S22] |
 | Eurohinna maksusisaldus | Kasutaja kinnitas käibemaksuga lõpphinnad. Baasost 100 Energy / 1 € ja EUR miinimum 1 € sisaldavad kohaldatavat käibemaksu. |
 | Energy kasutusotstarve | Kasutaja kinnitas 19.12 piiratud paketi: ainult Selqiro enda esiletõstmine ja reklaam. |
 | Eelistatud maksustamise hetk | Paketi ostmisel, kui selle väljastamisel on maksustamise koht ja kohaldatav käibemaks teada. Üheotstarbelisus vajab sisulist kontrolli. |
 | Esimene makseviis | Tavaline Stripe, teenusepakkuja majutatud Checkout, EUR ning kaardi- ja toetatud rahakotimaksed. Konkreetsete meetodite aktiveerimine tuleb seadistada. |
 | Rahvusvaheline suund | Arveldus peab toetama välisriikide era- ja ärikliente ning võimalikult automaatset raamatupidamist. |
 | Avamise ulatus | Maksevaluuta ega üldhind ei ava iseenesest uut müügiriiki. Kehtivad pakkumiste senised turupiirangud. |
+
+### Müüja arveldusandmed
+
+| Väli | Kinnitatud andmed |
+| --- | --- |
+| Portaali nimi | Selqiro |
+| Juriidiline müüja | 4orBuy OÜ |
+| Registrikood | 11926396 |
+| Müüja riik | Eesti |
+| KMKR-number | EE102375840 |
+| KMKR registreeringu algus | 27.05.2021 |
+
+Kasutaja esitas need ettevõtteandmed 19.12.2026. Samal päeval loetud
+e-Äriregistri ettevõttekaart kinnitab sama ärinime, registrikoodi,
+KMKR-numbrit ja registreeringu algust; lõppkuupäeva ei ole märgitud. [S22]
+
+Arvete ja muude maksedokumentide müüjaks kavandatakse 4orBuy OÜ;
+Selqiro on portaali ja teenuse nimi. Arvel kasutatav aadress,
+arvelduskontakt ning väljamaksekonto tuleb maksete seadistamisel veel
+täpsustada. Stripe'i ettevõttekontroll ja konto seadistamine kuuluvad
+eraldi teostusse. Käesolev kirje on müüja põhiandmete ühine allikas.
+
+### Kinnitatud hinnad
 
 Kinnitatud hinnad pärinevad dokumendist `docs/featured-paid-opening.md`:
 
@@ -275,9 +298,10 @@ mitte ainult ajutist teenusepakkuja dokumendilinki. [S6] [S7]
 
 ## 7. Enne tasulise müügi avamist lahendada
 
-- Müüja täpne juriidiline identiteet, aadress, registrikood ja KMKR-number
-  koos vajaliku kontrolliga; käibemaksukohustus on kasutaja kinnitatud. Lisaks
-  arvelduskonto ning võimalikud püsivad tegevuskohad teistes riikides.
+- Müüja 4orBuy OÜ arvel kasutatav aadress, arvelduskontakt ja väljamaksekonto;
+  Stripe'i konto seostamine sama juriidilise müüjaga ning võimalikud püsivad
+  tegevuskohad teistes riikides. Ärinimi, registrikood ja KMKR-andmed on
+  eespool dokumenteeritud ja e-Äriregistri ettevõttekaardiga võrreldud.
 - Kinnitatud piiratud Energy kasutusotstarbe lepinguline teostus ning
   ostmisel maksustamise eeldused: teenuse tegelik sisu, ostu ajal teadaolev
   maksukoht ja käibemaks. Lisaks müügitulu arvestus ning kinnitatud
@@ -328,6 +352,7 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 - [S19] EMTA — Eesti üldine käibemaksumäär.
 - [S20] Stripe — Stripe Taxi maksusisaldus ja fikseeritud lõpphind.
 - [S21] Stripe — käsitsi Tax Rates'i vabastuse ja pöördmaksustamise erinevus.
+- [S22] e-Äriregister — 4orBuy OÜ ärinimi, registrikood ja käibemaksukohustuslase andmed.
 
 [S1]: https://www.emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksuseaduse-uldpohimotted/vautserite-maksustamine
 [S2]: https://taxation-customs.ec.europa.eu/document/download/23d6c227-514b-4742-8907-fbfc051005b3_en
@@ -350,3 +375,4 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 [S19]: https://www.emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksumaarad-ja-maksuvaba-kaive/uldine-kaibemaksumaar
 [S20]: https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior
 [S21]: https://docs.stripe.com/tax/tax-rates
+[S22]: https://ariregister.rik.ee/eng/company/11926396/4orBuy-O%C3%9C

@@ -29,18 +29,18 @@ Energy baasostuhind on **100 Energy / 1 €** ja eurodes juurdeostu miinimum
 ja tööpakkumistele ning eraisikule ja ettevõttele. Need on kinnitatud
 äritingimused; tootmiskataloogi pole nende alusel avatud.
 
-Kasutaja kinnitas, et Selqiro müüja on käibemaksukohustuslane ja eurohinnad
-sisaldavad kohaldatavat käibemaksu. **1 € ost annab 100 Energyt ning käibemaksu
+Kasutaja määratud Selqiro müüja on käibemaksukohustuslane 4orBuy OÜ.
+Kinnitatud eurohinnad sisaldavad kohaldatavat käibemaksu. **1 € ost annab 100 Energyt ning käibemaksu
 sellele hinnale juurde ei lisata.** Maksu eraldamine lõpphinnast ei vähenda
 Energy kogust. 1/3/7 € on vastavate Energy koguste käibemaksuga baasostuväärtus;
 hilisem esiletõstmiseks kulutamine ei ole sama väärtuse teine rahaline ost.
 
 19.12 täpsustusega on algsuunaks EUR-maksed Stripe'i majutatud Checkoutis
-kaardi ja toetatud digirahakotiga; portaali haldab Eestis registreeritud
-ettevõte. Juriidilise müüja täpsed andmed ja KMKR-number, Energy maksukäsitlus,
-tehingupõhine maksu rakendamine kinnitatud lõpphinnale, arvelduskonto,
-müügiturud ja teiste valuutade
-hinnad on veel lahtised. Makseviisi ja valuuta valik ei ava iseenesest uut
+kaardi ja toetatud digirahakotiga; portaali haldab 4orBuy OÜ. Ärinimi,
+registrikood ja KMKR-andmed on rahvusvahelise arvelduse dokumendis kinnitatud.
+Arvel kasutatav aadress, arvelduskontakt, väljamaksekonto, Energy maksukäsitlus,
+tehingupõhine maksu rakendamine kinnitatud lõpphinnale, müügiturud ja teiste
+valuutade hinnad on veel lahtised. Makseviisi ja valuuta valik ei ava iseenesest uut
 turgu. Krüptomakse pole esimese avamise nõue. Rahvusvahelise arvelduse
 tingimused on kirjes `docs/architecture/international-billing-20261219.md`.
 
@@ -134,8 +134,9 @@ arvuti- ja telefonikujunduse katset ei korrata selle serverimooduli pärast.
 Enne müügis oleva paketi ühendamist tuleb kinnitada:
 
 - avatud müügiriigid ning EUR-i järel lisanduvate valuutade hinnastamise kord;
-- Eesti müüja täpsed andmed ja KMKR-number, arvelduskonto ning Stripe'i
-  kinnitus Energy tegelikule mudelile; ostmisel maksustamise eeldused ja
+- Müüja 4orBuy OÜ arvel kasutatav aadress, arvelduskontakt, väljamaksekonto
+  ning Stripe'i konto seadistus ja sobivus Energy tegelikule mudelile;
+  ostmisel maksustamise eeldused ja
   kohaldatava maksu õige eristamine juba kinnitatud käibemaksuga hinnast;
 - automaatsed maksedokumendid, raamatupidamise ühendus ja vajalikud
   deklaratsioonid/maksumaksed toetatud riikides;

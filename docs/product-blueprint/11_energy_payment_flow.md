@@ -9,8 +9,10 @@ Private billing details do not add another public profile or a profile picker.
 Legacy test identities are preserved.
 
 The accepted initial payment direction is EUR Stripe hosted Checkout with
-cards and supported wallets. The operator will be an Estonian company whose
-VAT registration status is confirmed by the user; its exact VAT number is pending.
+cards and supported wallets. The operator and legal seller is the Estonian
+company 4orBuy OÜ, registry code 11926396, VAT number EE102375840. The
+international billing record holds the seller details and register corroboration;
+invoice address, billing contact and payment-provider setup remain open.
 Approved EUR prices include applicable VAT: 100 Energy costs 1 EUR in total,
 and the minimum EUR purchase is 1 EUR. Checkout must not add VAT on top of that
 approved final price or reduce the purchased units when separating included tax.

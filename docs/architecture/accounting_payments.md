@@ -6,9 +6,11 @@ The current international billing requirements and open decisions are recorded i
 [International billing](international-billing-20261219.md). That dated record
 supersedes older launch assumptions below where they conflict.
 
-- The operator will be an Estonian company. The user confirmed that it is VAT
-  registered; its legal billing details and actual VAT number still need to be
-  supplied and checked.
+- The operator and legal seller is 4orBuy OÜ, Estonian registry code 11926396,
+  VAT number EE102375840, registered for VAT since 27 May 2021. The user supplied
+  these details and the e-Business Register company page corroborates them.
+  The international billing record holds the canonical seller details and source;
+  invoice address, billing contact and payment-provider account setup remain open.
 - The user confirmed VAT-inclusive EUR prices: 100 Energy costs 1 EUR in total,
   and the EUR minimum purchase is 1 EUR. Applicable VAT is included in the price;
   extracting it must not reduce purchased units. The international billing plan
