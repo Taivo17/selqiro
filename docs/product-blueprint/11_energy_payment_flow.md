@@ -19,6 +19,15 @@ approved prices and periods. Other package amounts and discounts in this
 blueprint are illustrative, not approved launch commercial terms. AI remains
 closed and other future capabilities are not added by this payment work.
 
+The accepted package scope is only Selqiro's own highlighting and advertising.
+VAT at package purchase is the preferred design when single-purpose voucher
+conditions are met; known use alone is insufficient without known place of supply
+and VAT treatment. The purchase document and tax record are linked to later
+redemptions, which must not create another VAT charge for the same value.
+Service revenue is accounted for separately as the service is delivered.
+Paid and free promotional grants retain separate provenance. Other historical
+capability examples below do not expand this package's permitted use.
+
 ## Purpose
 
 Energy Payment Flow describes how users and businesses buy Energy Credits and use them for paid Selqiro capabilities.

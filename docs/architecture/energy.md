@@ -15,10 +15,19 @@ This document contains architecture and future scope. This clarification does
 not deploy onboarding for the first profile, welcome grants, payment collection or a
 new wallet model. Their implementation and acceptance remain separate.
 
-The current paid-opening scope is highlighting, with approved prices in
-[Featured paid opening](../featured-paid-opening.md). AI remains closed.
+Purchased Energy has an accepted restricted purpose: Selqiro's own highlighting
+and portal advertising only. Paid highlighting is implemented first, with prices
+in [Featured paid opening](../featured-paid-opening.md); advertising follows.
+The preferred model handles VAT at purchase, conditional on known place of supply
+and VAT treatment at issue. Subsequent usage retains its purchase allocation and
+service-delivery accounting without charging the same VAT again. See the
+international billing plan for conditions; this is not final tax approval.
+
+Paid and promotional Energy must retain separate provenance. The proposed
+300 welcome Energy is not an approved or issued grant. AI remains closed.
 Today's Story, paid temporary locations, recognition campaigns and other
-capabilities below are later design topics, not additional launch requirements.
+capabilities below are future design topics. They are not automatically eligible
+uses of purchased packages; additions require a separate scope and tax review.
 
 ## Purpose
 

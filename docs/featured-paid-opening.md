@@ -37,6 +37,21 @@ hinnad on veel lahtised. Makseviisi ja valuuta valik ei ava iseenesest uut
 turgu. Krüptomakse pole esimese avamise nõue. Rahvusvahelise arvelduse
 tingimused on kirjes `docs/architecture/international-billing-20261219.md`.
 
+## Kinnitatud Energy suund
+
+Kasutaja valis piiratud kasutusotstarbega ostetava Energy-paketi: ainult
+Selqiro enda esiletõstmine ja portaali reklaam. Eelistatud lahendus määrab
+maksukäsitluse paketi ostmisel. Üheotstarbelisuseks peavad väljastamisel
+olema teada maksustamise koht ja käibemaks; kasutusotstarbe piiramine üksi
+seda ei kinnita. Tingimused on rahvusvahelise arvelduse dokumendis.
+
+Ostetud Energy kasutamisel ei tehta sama väärtuse eest teist käibemaksuga
+ostu, kui paketi üheotstarbeline käsitlus on kinnitatud. Kasutus, ostu seos
+ja teenuse perioodi järgi müügitulu kajastamine jäävad automaatsesse arvestusse.
+Reklaamide teostus järgneb esiletõstmisele; AI ei lisandu paketi kasutusse.
+Tasuta tervitus-Energy on ostetud ühikutest eristatav ning 300 ühiku ettepanek
+ei ole selle otsusega kinnitatud grant.
+
 ## Kasutaja teekond
 
 Säilib varem kinnitatud iseteeninduse suund:
@@ -48,6 +63,8 @@ Säilib varem kinnitatud iseteeninduse suund:
    ega tavakasutajale mitme profiili valikut lisata.
 3. Kui Energyt on puudu, arvutab Selqiro puudujäägi ja näitab enne makset
    juurdeostu tegelikku rahalist kogukulu. Sama pakkumine ja periood säilivad.
+   Energy-paki ost saab oma maksu- ja ostudokumendi; hilisem teenuse
+   aktiveerimine seotakse selle ostuga ega tekita sama väärtuse eest teist arvet.
 4. Kasutaja kinnitab tellimuse. Server kontrollib õigust, pakkumise sobivust
    ja tellimuse tingimusi ning täidab ostu ühe korra.
 5. Minu alas on nähtav tellimuse olek ja esiletõstmise lõpp. Katkenud vastuse
@@ -111,7 +128,8 @@ Enne müügis oleva paketi ühendamist tuleb kinnitada:
 
 - avatud müügiriigid ning EUR-i järel lisanduvate valuutade hinnastamise kord;
 - Eesti müüja täpsed andmed, KMKR-staatus, arvelduskonto ja Stripe'i kinnitus
-  Energy tegelikule mudelile; maksustamise hetk ja hinnas sisalduvad maksud;
+  Energy tegelikule mudelile; ostmisel maksustamise eeldused ja hinnas
+  sisalduvad maksud;
 - automaatsed maksedokumendid, raamatupidamise ühendus ja vajalikud
   deklaratsioonid/maksumaksed toetatud riikides;
 - hinnapakkumise kehtivusaeg ja aegunud tingimuste uus kinnitamine;

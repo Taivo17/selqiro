@@ -1,17 +1,17 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 19.12.2026 Europe/Tallinn — kinnitatud hinnad, ühe profiili täpsustus ja rahvusvahelise arvelduse nõuded
+Seisukirje: 19.12.2026 Europe/Tallinn — piiratud Energy-pakett ja ostmisel maksustamise eelistatud suund
 
 ## Praegune checkpoint
 
-Esiletõstmise kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastuse lähtekood 27818a9 sisaldab suletud kataloogi ja mitteostetavat PREVIEW-d; 20/20 testi ning värske build on kinnitatud. 19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt, baasostuhind 100 Energy / 1 € ja EUR-juurdeostu miinimum 1 €. Esimene maksesuund on EUR Stripe Checkout kaardi/toetatud digirahakotiga; operaator on Eesti ettevõte. Üks konto → üks eraisiku VÕI ettevõtte avalik profiil on 22.11 otsus, nüüd uuesti kinnitatud. Rahvusvaheliste dokumentide ja raamatupidamise automaatika nõuded on dokumenteeritud; maksukäsitlus, täpsed müüjaandmed ning müügiturgude avamine on veel lahtised. Tasuline teenus on suletud.
+Esiletõstmise kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastuse lähtekood 27818a9 sisaldab suletud kataloogi ja mitteostetavat PREVIEW-d; 20/20 testi ning värske build on kinnitatud. Stardihinnad: 1/7/30 päeva = 100/300/700 Energyt, baasost 100 Energy / 1 € ja EUR miinimum 1 €. Eesti operaator, EUR Stripe Checkout ja üks konto → üks eraisiku VÕI ettevõtte avalik profiil on kinnitatud. Kasutaja valis ostetava Energy kasutuseks ainult Selqiro enda esiletõstmise ja reklaami. Eelistatud maksukäsitlus on ostmisel, kui väljastamisel on teada maksukoht ja käibemaks; lõplik liigitus vajab kontrolli. Teenusetulu arvestus jääb kasutuse/perioodiga seotuks. Tasuline teenus on suletud.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** a88ae1cee063ecf74620248824420716c14cb7fa, puu 441b653994dbbd98d5a62f77ef30e92522d80342. Minimeeritud vastuvõtt: docs/continuity/featured-visuals-accepted-20261218.json.
 - **Käimasolev tööharu:** work/esiletostmine-hinnastuse-alus-20261218. Kontrollitud lähtekood: 27818a99b45f50936874b047eb1673d5d9a61002, puu e1cb9321b55d61b9098264aad923c365dfeeaeb3; vanem on paigaldatud a88ae1c. Hilisemad hinna-, profiili- ja arveldusotsuste uuendused puudutavad ainult dokumentatsiooni.
-- **Töö ulatus:** SOURCE-ONLY hinnastusalus src/server/featured-pricing; praegune töö kooskõlastab dokumentatsiooni. Kinnitatud hindu, ühe profiili otsust ja rahvusvahelise arvelduse nõudeid ei käsitleta paigaldatud makse- ega kontoavamisvoona. Ei lisata route’i, kasutajaliidest, migratsiooni, DB-ühendust, makset, tervitusgranti ega esiletõstmise õigust. Uut Maci paigalduskäsku pole.
+- **Töö ulatus:** SOURCE-ONLY hinnastusalus src/server/featured-pricing; praegune muudatus fikseerib piiratud Energy-paketi ja tingimusliku ostmisel maksustamise suuna dokumentides. See ei paigalda makse- ega kontoavamisvoogu, route’i, kasutajaliidest, migratsiooni, DB-ühendust, tervitusgranti ega tasulist õigust. Uut Maci paigalduskäsku pole.
 - **Tõendi piir:** 20/20 sihitud testi, lint ja värske build on kinnitatud lähtekoodile 27818a9 sama muutumatu sisendiga. Dokumentatsiooni uuendus ei ole uus build ega Productioni paigaldus; kujunduse vastuvõtt ei tõenda maksevoogu. Uue dokumendikontrolli ulatus on JSON, genereeritud üleandmine ja viidete/otsuste kooskõla.
 - **GitHubi luba:** Kasutaja kinnitatud töö ja varasem lähtekoodi, testide ning minimeeritud tööjärje tööharule salvestamise luba säilivad. PR-i see töö ei loo. Main/Production muutuvad kasutaja kontrollitud Maci paigaldusega.
 
@@ -30,7 +30,7 @@ Esiletõstmise kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastu
 
 ## Üks järgmine töö
 
-Jätka püsiva tasulise tellimuse ja Energy arvestuse ühenduse ettevalmistust kinnitatud hindade ning ühe profiili reegliga. Enne päris makseid kinnita Eesti müüja täpsed andmed/KMKR-staatus, Energy maksu- ja Stripe'i sobivuskäsitlus, hinnas sisalduvad maksud, müügiriigid, arvelduskonto, raamatupidamise ühendus ja deklaratsioonide teenus. EUR Stripe Checkout on algsuund; krüpto pole esimese avamise nõue. 300 tervitus-Energyt on ettepanek, mitte heakskiidetud grant. PREVIEW ei ole ostetav tellimus; dokumentide uuenduseks pole Maci paigalduskäsku.
+Jätka piiratud Energy ostutellimuse ja esiletõstmise kasutustellimuse ühenduse ettevalmistust. Maksukäsitlus määratakse eelistatult ostmisel; kinnita selleks tegelik teenusesisu, maksukoht ja käibemaks ostu ajal. Sama väärtuse kulutamine ei tohi tekitada teist käibemaksu; ostukogum, kasutus ja teenitud müügitulu peavad jääma seostatavaks. Enne päris makseid lahenda Eesti müüja andmed/KMKR-staatus, hinna maksud, Stripe'i sobivus, lubatud müügiriigid, arvelduskonto ning raamatupidamise/deklaratsioonide ühendus. 300 tervitus-Energyt on ettepanek, mitte grant. PREVIEW ei ole ostetav tellimus.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
@@ -39,7 +39,7 @@ Jätka püsiva tasulise tellimuse ja Energy arvestuse ühenduse ettevalmistust k
 - docs/continuity/featured-visuals-accepted-20261218.json — a88ae1c Maci/main/Verceli ning arvuti- ja telefonivaate minimeeritud vastuvõtt.
 - docs/continuity/HOSTED_PORTAL.md — paigaldatud kujundus ning ainult lähtekoodis tehtava hinnastusaluse eraldi seis.
 - docs/architecture/account-model-lifecycle-20261122.md — üks konto ja üks valitud profiil, vanade testidentiteetide säilimine ning kontoavamise rakendamise piir.
-- docs/architecture/international-billing-20261219.md — Eesti operaator, EUR Stripe algsuund, automaatika nõuded ning veel lahtised maksu-, dokumendi- ja teenusepakkuja otsused.
+- docs/architecture/international-billing-20261219.md — piiratud Energy-pakett, ostmisel maksustamise tingimused, kasutuse/tulu arvestus ning rahvusvaheline automaatika.
 - docs/featured-paid-opening.md — 19.12 kinnitatud stardihinnad, veel lahtised äritingimused ning järgnev tellimuse/makse ühendus.
 - src/server/featured-pricing/README.md — hinnakataloogi ja mitteostetava PREVIEW leping; tootmishinnad suletud.
 - tests/featured-pricing/ — sihitud kontrollid; näitarvud on ainult testifiktuurid.
@@ -70,6 +70,7 @@ Jätka püsiva tasulise tellimuse ja Energy arvestuse ühenduse ettevalmistust k
 - Esiletõstetud rea tugevam toon ja kaardi õrn toon on liigipõhised; kuldne tärn on kõigil sama. Kaardimärk on passiivne ja lokaliseeritud ligipääsetava nimega, mitte uus lemmiku- või hinnangutoiming. Minu ala tegevuste tekstid ja kehtivusajad säilivad.
 - Üks sisselogimiskonto → üks valitud eraisiku VÕI ettevõtte avalik profiil; lisaprofiili loomine ei kuulu avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed ei ole avalik profiil. identity_id jääb sisemiseks omandivõtmeks; dokumentide otsus ei tõenda kontoavamise valiku paigaldust.
 - Rahvusvaheline arveldus: üks struktureeritud dokumendialus, kohaldatavad maksureeglid/vormingud ja automaatne raamatupidamise ülekanne. Maksevaluuta ega pakkumise sihtriik ei määra ostja maksustamise riiki. Stripe'i makse, maksuarvutus, deklareerimine ja maksude tasumine on eraldi. 300 tervitus-Energyt on ainult ettepanek; kavandatav ühekordsus käib konto, mitte profiili kohta.
+- Ostetav Energy on ainult Selqiro enda esiletõstmiseks ja reklaamiks. Ostmisel maksustamine on eelistatud üheotstarbelise paketi mudel, mille puhul maksukoht ja käibemaks peavad olema väljastamisel teada. Sama väärtuse kasutus ei loo uut käibemaksu; teenusetulu arvestus jääb eraldi. Paketi tulevaste kasutuste laiendamine ega tasuta grantide väljastamine ei ole selle otsusega kinnitatud.
 
 ## Keskkond
 

@@ -52,6 +52,14 @@ Energy baasostuhind on **100 ühikut / 1 €** ja eurodes juurdeostu miinimum
 **1 €**. Sama stardihind kehtib kuulutusele, hobusekuulutusele, teenusele ja
 tööpakkumisele ning eraisikule ja ettevõttele.
 
+Kasutaja kinnitas piiratud Energy-paketi Selqiro enda esiletõstmiseks ja
+reklaamiks. Eelistatud on maksukäsitluse määramine paketi ostmisel, kui
+väljastamisel on teada maksukoht ja käibemaks. Sama väärtuse kasutamine ei
+loo kinnitatud üheotstarbelise mudeli puhul uut käibemaksutehingut.
+Teenuse osutamise ja müügitulu arvestus jäävad eraldi automaatseks tööks.
+See on ärilise suuna otsus; lõplik maksu- ja teenusepakkuja sobivus on veel
+kontrollitav. Tasuta ja ostetud Energy päritolu hoitakse eraldi.
+
 Tootmiskataloog jääb suletuks; kinnitatud hinnad on praegu dokumenteeritud
 otsus. 19.12 täpsustati algsuunaks EUR Stripe Checkout kaardi ja toetatud
 digirahakotiga ning Eestis registreeritud operaator. Juriidilise müüja

@@ -21,7 +21,18 @@ supersedes older launch assumptions below where they conflict.
   company accounting are separate responsibilities. Stripe Checkout alone does
   not complete them all.
 
-Examples involving future advertising, AI or multiple staff are future scope.
+The user has chosen restricted-purpose purchased Energy for Selqiro's own
+highlighting and advertising only. The preferred model determines VAT at the
+package purchase, subject to verified single-purpose voucher conditions:
+place of supply and VAT treatment must already be known at issue. Redemption
+must not create a second VAT charge on the same value. Revenue recognition
+follows service delivery separately, with automated usage and liability records.
+Paid and promotional grants remain distinguishable. This decision does not
+confirm the final tax classification or open payments.
+
+Advertising implementation follows paid highlighting in the existing sequence.
+Examples involving AI, other capabilities or multiple staff are future scope;
+they do not become eligible uses of the accepted purchased package.
 The approved launch prices are in [Featured paid opening](../featured-paid-opening.md).
 
 ## Purpose

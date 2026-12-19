@@ -2,7 +2,8 @@
 
 19.12.2026 · Europe/Tallinn · otsustusraam ja teostusettepanek.
 
-Ulatus on Selqiro enda Energy ja esiletõstmisteenuse müük. Kasutajate
+Ulatus on Selqiro enda piiratud kasutusotstarbega Energy-pakettide ning
+esiletõstmise ja portaali reklaamiteenuste müük. Kasutajate
 omavaheliste kaupade ja teenuste tehingute arveldamine ei kuulu sellesse etappi.
 Dokument eristab kasutaja kinnitatud otsuseid, pakutavat arhitektuuri ja
 enne avamist lahendatavaid küsimusi. See ei kinnita toimiva maksevoo paigaldust.
@@ -14,6 +15,8 @@ enne avamist lahendatavaid küsimusi. See ei kinnita toimiva maksevoo paigaldust
 | Konto | Üks Auth konto loob ühe eraisiku **või** ettevõtte avaliku profiili. Alus on 22.11 otsus. |
 | Varasem testseis | Olemasolevad mitme identiteediga testandmed säilivad; neid ei ühendata ega kustutata selle töö raames. |
 | Müüja riik | Selqiro teenuse müüja ettevõtte riik on Eesti. Juriidiline nimi ja KMKR-staatus on veel täpsustamata. |
+| Energy kasutusotstarve | Kasutaja kinnitas 19.12 piiratud paketi: ainult Selqiro enda esiletõstmine ja reklaam. |
+| Eelistatud maksustamise hetk | Paketi ostmisel, kui selle väljastamisel on maksustamise koht ja kohaldatav käibemaks teada. Üheotstarbelisus vajab sisulist kontrolli. |
 | Esimene makseviis | Tavaline Stripe, teenusepakkuja majutatud Checkout, EUR ning kaardi- ja toetatud rahakotimaksed. Konkreetsete meetodite aktiveerimine tuleb seadistada. |
 | Rahvusvaheline suund | Arveldus peab toetama välisriikide era- ja ärikliente ning võimalikult automaatset raamatupidamist. |
 | Avamise ulatus | Maksevaluuta ega üldhind ei ava iseenesest uut müügiriiki. Kehtivad pakkumiste senised turupiirangud. |
@@ -54,23 +57,58 @@ kontrollitulemus ja asukohatõendid salvestatakse konkreetse ostu juurde.
 Andmeid küsitakse asjakohase riigi ja tehingu järgi; Eesti isiku- või registrikood
 ei ole kõigi välisklientide kohustuslik tunnus.
 
-## 3. Maksukäsitlus — lahendamata otsused ja piirid
+## 3. Piiratud Energy-pakett ja ostmisel maksustamise eesmärk
 
-**Energy õiguslik liigitus on lahtine.** Tuleb hinnata kasutustingimusi:
-kas tegu on ettemakse, ühe- või mitmeotstarbelise vautšeri või muu õigusega;
-milleks seda kasutada saab ning kas saaja, maksustamise koht ja maksusumma
-on väljastamisel teada. Vautšerite maksustamise aeg sõltub liigitusest. [S1]
+**Kinnitatud äriline valik:** ostetav Energy on kasutatav ainult Selqiro enda
+esiletõstmise ja portaali reklaamiteenusteks. Esimesena valmib tasuline
+esiletõstmine; reklaamide teostus järgneb senisele tööjärjekorrale.
+Paketile ei lisandu vaikimisi AI-d, andmeotsinguid ega teiste müüjate teenuseid.
+
+**Eelistatud maksuarhitektuur:** kujundada pakett üheotstarbeliseks vautšeriks
+ja määrata maksukäsitlus ostmisel. Teadaolevast kasutusotstarbest üksi ei piisa:
+väljastamisel peavad olema teada ka käibe tekkimise koht ning tasumisele
+kuuluv käibemaks. Nõuetele vastava üheotstarbelise vautšeri üleandmine
+(või varasem ettemakse) on maksusündmus; sama vautšeri eest teenuse osutamine
+ei ole uus iseseisev käibemaksutehing. [S1] [S16]
+
+See on valitud suund, mitte Energy lõpliku õigusliku liigituse kinnitus.
+Kaks lubatud teenusenimetust ei tee paketti automaatselt mitmeotstarbeliseks,
+kui nende maksukäsitlus on väljastamisel üheselt määratav. Kui lubatud
+kasutus jätab maksukoha või käibemaksu lahtiseks, ei saa sama paketti
+lihtsalt ostmisel maksustatavaks nimetada. [S16]
+
+### Paketi tingimused ja arvestus — teostusettepanek
+
+- Pakett seotakse konkreetse ostja ja ostu ajal kontrollitud arveldusandmetega.
+  Sama konto avalik profiil ja privaatsed arveldusandmed jäävad eraldi.
+- Energyt kasutatakse ainult müüja enda lubatud nähtavusteenusteks; paketti
+  ei kanta teistele kasutajatele ega kasutata nende kaupade/teenuste eest
+  maksmiseks. Tavapärast rahaks väljavõtmist ei kavandata. Nõutud tagasimaksed
+  ja parandused säilitavad eraldi jälgitava tee.
+- Iga ostukogum säilitab ühikud, tegeliku rahalise tasu, valuuta, maksukoha,
+  maksukäsitluse ja dokumendi. Hilisem kasutus seostub konkreetse ostuga.
+  Koondsaldo ei kaota eri ostude maksustamise ajalugu.
+- Ostja riigi või maksustaatuse sisulisel muutumisel kontrollitakse enne vana
+  saldo kasutamist selle sobivust. Vana arvet ega selle maksu ei kirjutata
+  uute profiiliandmete põhjal ümber.
+- Tasuta tervitus- ja kampaania-Energy päritolu on ostetud Energyst eristatav.
+  Tasuta grant ei esine rahalise ostu ega kliendi tasutud käibemaksuna;
+  kampaania maksukäsitlus hinnatakse selle tegelike tingimuste järgi.
+- Uue teenuseliigi lisamine vajab paketi tingimuste ja maksukäsitluse eraldi
+  hindamist. Praegune otsus ei laienda juba müüdud pakkide kasutusotstarvet.
+
+### Riik ja teenuse tegelik sisu
 
 Esiletõstmise enda liigitus on eraldi küsimus. Automaatselt veebis osutatav
 esiletõstmine võib olla elektrooniline teenus; seda toetavad automaatsuse,
 minimaalse inimsekkumise ja veebireklaamipinna tunnused. Kõik reklaamiteenused
 ei ole seetõttu automaatselt elektroonilised teenused. [S2]
 
-Sama väärtust ei tohi seadistada vaikimisi maksustuma nii Energy ostmisel
-kui ka selle kulutamisel. Valitud käsitlus peab määrama maksusündmuse,
-dokumendi liigi, parandused ja seose hilisema teenusega. Raamatupidamise
-müügitulu kajastamise hetk otsustatakse sellest eraldi; raha laekumine,
-käibemaksu tekkimine ja teenuse osutamine võivad toimuda eri ajal. [S1] [S9]
+Ostmisel maksustamise eesmärk ei tähenda kõigile klientidele Eesti käibemaksu
+lisamist. Iga ostu käsitlus lähtub müüjast, teenusest ja ostjast.
+Raamatupidamises hinnatakse müügitulu eraldi teenuse osutamise järgi;
+laekumine, käibemaksu tekkimine ja teenitud müügitulu võivad eri aegadel
+kajastuda. Kasutamata teenuseosa arvestust ei kaotata. [S9]
 
 EL-i ärikliendile osutatava asjaomase teenuse puhul hinnatakse saaja staatust,
 teenuse saamise kohta ja pöördmaksustamist. Arve peab sisaldama kohaldatavat
@@ -106,25 +144,44 @@ valitud teenuse vastutus ja maksekorraldus tuleb eraldi kinnitada. [S10] [S11]
 
 Managed Payments on võimalik hilisem Merchant of Record alternatiiv.
 Eesti ettevõtete riigitugi ei tähenda iga toote automaatset sobivust.
-Energy tegeliku suletud kasutusega mudeli jaoks tuleb saada Stripe'i kirjalik
-sobivuskinnitus nii tavalisele maksete vastuvõtule kui ka võimaliku Managed
-Paymentsi kasutamisele. Krediitide/väärtuse hoidmise piirangud ei luba praegu
-Energyt kategooriliselt heakskiidetuks ega keelatuks lugeda. [S12] [S14] [S15]
+Stripe'i Billing credits juhend lubab tasulisi ja tasuta krediite müüja enda
+konkreetsete teenuste tarbimiseks, piirates üldotstarbelist väärtuse hoidmist
+ja kolmandatele osapooltele maksmist. See toetab valitud suuna tehnilist
+võimalikkust, kuid ei ole Selqiro konkreetse kaupmehekonto või Energy mudeli
+sobivuskinnitus. Kehtivad teenuse tingimused ja valitud toote piirangud. [S17]
+Enne maksete avamist tuleb tegeliku mudeli sobivus Stripe'iga kinnitada;
+Managed Paymentsi sobivust hinnatakse eraldi. [S12] [S14] [S15]
 Managed Paymentsi maksuvastutus katab teenuses määratud riike; mujal võivad
 kohustused jääda müüjale. Seda ei käsitleta universaalse maksulahendusena. [S13]
 
+Billing credits valmisfunktsioon rakendub juhendi järgi kasutusmõõtmisega
+tellimusarvete ridadele, mitte suvalistele ühekordsetele arvetele, ning
+krediiti rakendatakse enne maksu arvutamist. Seetõttu ei valita seda
+automaatselt ostmisel maksustatud paketi teostuseks. Algne arhitektuur on
+Checkoutiga Energy-paki ost ning Selqiro enda ostu- ja kasutusregister;
+üheotstarbeliseks kinnitatud paketi sama väärtuse kasutamine ei tekita
+teist iseseisvat käibemaksutehingut. [S17] [S16]
+
 ## 5. Makse, Energy ja dokument — teostusettepanek
 
-1. Server loob tellimuse, seob konto/profiili, rahakoti ja pakkumise ning
-   säilitab hinnaversiooni, perioodi, maksja andmed ja kinnitatud kogusumma.
+Järgmine voog lähtub ostmisel maksustatavaks kinnitatud paketi mudelist.
+Energy-paki ost ja esiletõstmise/reklaami tellimus on seostatud, kuid eraldi
+arvestussündmused. Paketi saab osta ka ilma kohe konkreetset pakkumist valimata.
+
+1. Server loob Energy ostutellimuse, seob konto, rahakoti ja maksja ning
+   säilitab paketi tingimuste/hinna versiooni, ühikud, maksukäsitluse ja summa.
+   Esiletõstmise juurest alustades säilib eraldi teenusetellimus koos pakkumise,
+   perioodi ja serveris kontrollitud Energy hinnaga.
 2. Maksesse läheb serveri arvutatud rahasumma. Algne pakkumine ja tegevus
    säilivad, et kasutaja saaks pärast juurdeostu sama esiletõstmist jätkata.
 3. Server kontrollib Stripe'i kinnituse ehtsust, tegelikku makseolekut,
    summat, valuutat ja tellimuse seost. Brauseri tagasipöördumine pole maksetõend.
-4. Makse täitmine ja Energy lisamine on korduskindlad: sama makse ei lisa
-   Energyt kaks korda. Eraldi sündmuste kordused ja samaaegsed ostud on kaetud.
-5. Esiletõstmise tellimuse täitmine seob Energy kulutuse ja teenuse õiguse
-   ühekordse kontrollitava toiminguga. Katkenud töö jääb taastatavaks.
+4. Makse täitmine, Energy lisamine, maksukanne ja ostudokumendi väljastamine
+   on korduskindlad. Sama makse ega teavituse kordus ei loo uut saldot,
+   teist müüki või teist arvet. Samaaegsed ostud on kaetud.
+5. Teenusetellimuse täitmine seob konkreetsetest ostudest Energy kulutuse
+   ja teenuse õiguse ühe kontrollitava toiminguga. Hilisem kasutuskinnitus
+   ei tekita sama väärtuse eest uut käibemaksuga ostu. Katkenud töö on taastatav.
 6. Raha, Energy ostu, Energy kulutuse, teenuse ja dokumendi seosed säilivad.
    Tagasimakse, vaidlustus või parandus loob jälgitava vastukande.
 
@@ -156,6 +213,15 @@ Stripe'i pangaväljamakset ei kirjendata üksinda kogu müügituluna.
 Energy ühikute register ja rahaline pearaamat jäävad seostatavaks, kuid
 Energy saldo ei asenda tulude, maksude ega kliendikohustiste arvestust. [S8] [S9]
 
+Eelistatud mudeli puhul kajastatakse ostmisel makse, kohaldatav käibemaks
+ja kasutamata teenuseosa kohustis. Teenuse täitmise järgi kantakse vastav
+maksueelne osa müügitulusse; ajapõhine reklaam või esiletõstmine jaotatakse
+teenuse perioodile. Arvestuspõhimõte kinnitatakse kasutatava standardi järgi.
+RTJ 10 2026 perioodide redaktsioon ja 2027 algavate perioodide redaktsioon
+käsitlevad teenusetulu ajastamist eraldi raha laekumisest. [S9] [S18]
+Tegelik ostuhind, võimalik soodustus ja tasuta ühikud peavad olema eristatavad;
+kogu saldo korrutamine kehtiva Energy hinnaga ei asenda ostude arvestust.
+
 API või ekspordi adapter viib kokkulepitud kanded raamatupidamistarkvarasse.
 Keskne andmemudel ei sõltu ühe kohaliku tarkvara kontokoodidest ega ID-dest;
 adapter hoiab väliste kirjete vastendusi ja sünkroniseerimise olekut.
@@ -174,8 +240,9 @@ mitte ainult ajutist teenusepakkuja dokumendilinki. [S6] [S7]
 
 - Müüja täpne juriidiline identiteet, aadress, registri- ja maksustaatus,
   arvelduskonto ning võimalikud püsivad tegevuskohad teistes riikides.
-- Energy tingimused ja maksuliigitus, esiletõstmise teenuseliik,
-  maksusündmus, müügitulu kajastamine ning hinna maksudega seos.
+- Kinnitatud piiratud Energy kasutusotstarbe lepinguline teostus ning
+  ostmisel maksustamise eeldused: teenuse tegelik sisu, ostu ajal teadaolev
+  maksukoht ja käibemaks. Lisaks müügitulu arvestus ning hinna maksudega seos.
 - Stripe'i sobivuskinnitus tegelikule Energy mudelile ja konto seadistused.
 - Avatud riigid, era-/ärikliendi tõendid, maksuregistreeringud või erikorrad,
   dokumendinõuded ning deklareerimise ja tasumise vastutaja.
@@ -216,6 +283,9 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 - [S13] Stripe — Managed Paymentsi maksuvastutuse riigid.
 - [S14] Stripe — teenusetingimused, Managed Paymentsi piirangud.
 - [S15] Stripe — piiratud tegevusalad ja krediidimudelid.
+- [S16] Euroopa Kohus — C-68/23, punktid 35–38: üheotstarbelisuse tingimused ja lunastamine.
+- [S17] Stripe — Billing credits, lubatud kasutused ja tehnilised piirangud.
+- [S18] Rahandusministeerium — RTJ 10 redaktsioon 2027 algavatele aruandeperioodidele.
 
 [S1]: https://www.emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksuseaduse-uldpohimotted/vautserite-maksustamine
 [S2]: https://taxation-customs.ec.europa.eu/document/download/23d6c227-514b-4742-8907-fbfc051005b3_en
@@ -232,3 +302,6 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 [S13]: https://docs.stripe.com/payments/managed-payments/tax-compliance
 [S14]: https://stripe.com/en-ee/legal/ssa-service-terms
 [S15]: https://stripe.com/legal/restricted-businesses
+[S16]: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62023CJ0068
+[S17]: https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits
+[S18]: https://www.fin.ee/sites/default/files/documents/2026-09/RTJ%2010%20%20TULU%20KAJASTAMINE.pdf
