@@ -9,7 +9,11 @@ Private billing details do not add another public profile or a profile picker.
 Legacy test identities are preserved.
 
 The accepted initial payment direction is EUR Stripe hosted Checkout with
-cards and supported wallets. The operator will be an Estonian company.
+cards and supported wallets. The operator will be an Estonian company whose
+VAT registration status is confirmed by the user; its exact VAT number is pending.
+Approved EUR prices include applicable VAT: 100 Energy costs 1 EUR in total,
+and the minimum EUR purchase is 1 EUR. Checkout must not add VAT on top of that
+approved final price or reduce the purchased units when separating included tax.
 [International billing](../architecture/international-billing-20261219.md)
 defines the current automation/document requirements and remaining tax and
 provider decisions. The paid flow is not yet deployed.

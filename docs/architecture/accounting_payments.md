@@ -6,8 +6,13 @@ The current international billing requirements and open decisions are recorded i
 [International billing](international-billing-20261219.md). That dated record
 supersedes older launch assumptions below where they conflict.
 
-- The operator will be an Estonian company; its legal billing details and VAT
-  status still need confirmation.
+- The operator will be an Estonian company. The user confirmed that it is VAT
+  registered; its legal billing details and actual VAT number still need to be
+  supplied and checked.
+- The user confirmed VAT-inclusive EUR prices: 100 Energy costs 1 EUR in total,
+  and the EUR minimum purchase is 1 EUR. Applicable VAT is included in the price;
+  extracting it must not reduce purchased units. The international billing plan
+  records the fixed-total interpretation and treatment of foreign buyers.
 - The accepted first payment direction is EUR Stripe hosted Checkout with cards
   and supported wallets. Payments remain closed; this is not an implemented flow.
 - Normal launch has one login account and one chosen individual OR business

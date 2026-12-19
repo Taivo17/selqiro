@@ -50,7 +50,10 @@ Kasutaja kinnitas 19.12.2026 stardihinnad: **1/7/30 päeva =
 100/300/700 Energyt**, euroväärtusega **1/3/7 €** baashinnaga ostes.
 Energy baasostuhind on **100 ühikut / 1 €** ja eurodes juurdeostu miinimum
 **1 €**. Sama stardihind kehtib kuulutusele, hobusekuulutusele, teenusele ja
-tööpakkumisele ning eraisikule ja ettevõttele.
+tööpakkumisele ning eraisikule ja ettevõttele. Kasutaja kinnitas müüja
+käibemaksukohustuse ning eurohindade maksusisalduse: 1 € on 100 Energy
+käibemaksuga lõpphind, EUR miinimumost 1 € sisaldab samuti maksu.
+Maksuosa eristamine ei vähenda ostetud ühikuid.
 
 Kasutaja kinnitas piiratud Energy-paketi Selqiro enda esiletõstmiseks ja
 reklaamiks. Eelistatud on maksukäsitluse määramine paketi ostmisel, kui
@@ -63,8 +66,9 @@ kontrollitav. Tasuta ja ostetud Energy päritolu hoitakse eraldi.
 Tootmiskataloog jääb suletuks; kinnitatud hinnad on praegu dokumenteeritud
 otsus. 19.12 täpsustati algsuunaks EUR Stripe Checkout kaardi ja toetatud
 digirahakotiga ning Eestis registreeritud operaator. Juriidilise müüja
-täpsed andmed/KMKR-staatus, Energy maksu- ja teenusepakkuja käsitlus,
-hinnas sisalduvate maksude kord, arvelduskonto, avatud turud, teiste valuutade
+täpsed andmed ja KMKR-number, Energy maksu- ja teenusepakkuja käsitlus,
+tehingupõhine maksu rakendamine kinnitatud lõpphinnale, arvelduskonto,
+avatud turud, teiste valuutade
 hinnad ja hinnapakkumise TTL vajavad veel kinnitamist. Krüptomakse pole
 esimese avamise nõue. Senise tasuta TEST-i 1/3/7 päeva valikud säilivad
 omaette ega määra tasulisi pakette.

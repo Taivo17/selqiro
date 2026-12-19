@@ -14,7 +14,8 @@ enne avamist lahendatavaid küsimusi. See ei kinnita toimiva maksevoo paigaldust
 | --- | --- |
 | Konto | Üks Auth konto loob ühe eraisiku **või** ettevõtte avaliku profiili. Alus on 22.11 otsus. |
 | Varasem testseis | Olemasolevad mitme identiteediga testandmed säilivad; neid ei ühendata ega kustutata selle töö raames. |
-| Müüja riik | Selqiro teenuse müüja ettevõtte riik on Eesti. Juriidiline nimi ja KMKR-staatus on veel täpsustamata. |
+| Müüja riik ja KM-staatus | Eesti ettevõte; kasutaja kinnitas 19.12, et ettevõte on käibemaksukohustuslane. Täpne juriidiline nimi ja KMKR-number tuleb maksete seadistamiseks veel saada ja kontrollida. |
+| Eurohinna maksusisaldus | Kasutaja kinnitas käibemaksuga lõpphinnad. Baasost 100 Energy / 1 € ja EUR miinimum 1 € sisaldavad kohaldatavat käibemaksu. |
 | Energy kasutusotstarve | Kasutaja kinnitas 19.12 piiratud paketi: ainult Selqiro enda esiletõstmine ja reklaam. |
 | Eelistatud maksustamise hetk | Paketi ostmisel, kui selle väljastamisel on maksustamise koht ja kohaldatav käibemaks teada. Üheotstarbelisus vajab sisulist kontrolli. |
 | Esimene makseviis | Tavaline Stripe, teenusepakkuja majutatud Checkout, EUR ning kaardi- ja toetatud rahakotimaksed. Konkreetsete meetodite aktiveerimine tuleb seadistada. |
@@ -31,9 +32,45 @@ Kinnitatud hinnad pärinevad dokumendist `docs/featured-paid-opening.md`:
 | Esiletõstmine 30 päevaks | 700 Energy |
 
 Need hinnad kehtivad kinnitatud stardiulatuses era- ja ettevõtteprofiilile.
-**Maksude sisaldumine eurohinnas või lisandumine sellele on otsustamata.**
-Maksuseadistus ei tohi kinnitatud hindu vaikimisi muuta. Enne maksesse viimist
-tuleb kinnitada, milline on kliendi lõpphind ja sellest tulenev maksude käsitlus.
+**Kinnitatud eurohinnad sisaldavad käibemaksu.** Energy baasostu 1 € on
+kliendi lõpphind 100 ühiku eest; maksu sellele juurde ei lisata ega vähendata
+maksuosa tõttu saadavaid Energy ühikuid. Esiletõstmise 100/300/700 Energy
+baasostuväärtused on seega 1/3/7 € koos kohaldatava käibemaksuga.
+Energy kulutamine ei ole selle tõttu teine rahaline ost.
+
+### Käibemaksuga hinna rakendamine
+
+Eesti standardmäär on 19.12.2026 seisuga 24%. Eesti standardmääraga
+maksustatava ostu korral on maksueelne summa lõpphind / 1,24 ning
+käibemaks lõpphinna ja maksueelse summa vahe. [S19]
+
+| Kliendi lõpphind | Maksueelne osa | Sisalduv KM 24% | Energy baasostuga |
+| --- | ---: | ---: | ---: |
+| 1,00 € | 0,81 € | 0,19 € | 100 |
+| 3,00 € | 2,42 € | 0,58 € | 300 |
+| 7,00 € | 5,65 € | 1,35 € | 700 |
+
+Näited on ümardatud sendini ega määra müügitulu kajastamise aega.
+Teostus säilitab maksuarvutuse ja arve tegelikud summad ning ümardusreegli.
+24% ei kirjutata kõigi riikide ega klientide maksumääraks.
+
+Senise ühise era- ja ärikliendi stardihinna rakendustõlgendus on üks
+fikseeritud EUR-lõpphind lubatud turul; selle sees eristatakse kohaldatav
+maks. Pöördmaksustamise korral Eesti käibemaksu mitterakendamine ei loo
+iseenesest uut B2B allahindlust. Eraldi netohinnakiri või riigihinna muutus
+oleks uus hinnastamisotsus. Enne makset näidatakse ostja andmetel põhinevat
+täpset kogusummat ja maksukäsitlust.
+
+Stripe Tax toetab fikseeritud koguhinda seadistusega `tax_behavior=inclusive`,
+ka pöördmaksustamisel. Käsitsi Tax Rates'i inclusive-määr võib vabastatud või
+pöördmaksustatava ostja puhul teoreetilise maksu hinnast lahutada. Need kaks
+lahendust pole selles osas samaväärsed; valitud ühendus peab järgima eespool
+kirjeldatud hinnareeglit, mitte määrama äriloogikat vaikeseadistusega.
+Valuutapõhist `automatic` valikut ei kasutata hinnapoliitika asendusena. [S20] [S21]
+
+Müüja käibemaksukohustus ja hinna maksusisaldus ei kinnita üksinda Energy
+üheotstarbelisust; jaotise 3 tingimused jäävad kehtima.
+
 300 Energy tervitusboonus on ettepanek, mitte kinnitatud hinnakirja osa.
 
 ## 2. Avalik profiil ja privaatsed arveldusandmed — ettepanek
@@ -238,11 +275,13 @@ mitte ainult ajutist teenusepakkuja dokumendilinki. [S6] [S7]
 
 ## 7. Enne tasulise müügi avamist lahendada
 
-- Müüja täpne juriidiline identiteet, aadress, registri- ja maksustaatus,
+- Müüja täpne juriidiline identiteet, aadress, registrikood ja KMKR-number
+  koos vajaliku kontrolliga; käibemaksukohustus on kasutaja kinnitatud. Lisaks
   arvelduskonto ning võimalikud püsivad tegevuskohad teistes riikides.
 - Kinnitatud piiratud Energy kasutusotstarbe lepinguline teostus ning
   ostmisel maksustamise eeldused: teenuse tegelik sisu, ostu ajal teadaolev
-  maksukoht ja käibemaks. Lisaks müügitulu arvestus ning hinna maksudega seos.
+  maksukoht ja käibemaks. Lisaks müügitulu arvestus ning kinnitatud
+  käibemaksuga lõpphinna korrektne rakendamine eri maksukäsitlustes.
 - Stripe'i sobivuskinnitus tegelikule Energy mudelile ja konto seadistused.
 - Avatud riigid, era-/ärikliendi tõendid, maksuregistreeringud või erikorrad,
   dokumendinõuded ning deklareerimise ja tasumise vastutaja.
@@ -286,6 +325,9 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 - [S16] Euroopa Kohus — C-68/23, punktid 35–38: üheotstarbelisuse tingimused ja lunastamine.
 - [S17] Stripe — Billing credits, lubatud kasutused ja tehnilised piirangud.
 - [S18] Rahandusministeerium — RTJ 10 redaktsioon 2027 algavatele aruandeperioodidele.
+- [S19] EMTA — Eesti üldine käibemaksumäär.
+- [S20] Stripe — Stripe Taxi maksusisaldus ja fikseeritud lõpphind.
+- [S21] Stripe — käsitsi Tax Rates'i vabastuse ja pöördmaksustamise erinevus.
 
 [S1]: https://www.emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksuseaduse-uldpohimotted/vautserite-maksustamine
 [S2]: https://taxation-customs.ec.europa.eu/document/download/23d6c227-514b-4742-8907-fbfc051005b3_en
@@ -305,3 +347,6 @@ Kontrollitud seis 19.12.2026; enne turu avamist kontrollida muutunud nõudeid.
 [S16]: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62023CJ0068
 [S17]: https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits
 [S18]: https://www.fin.ee/sites/default/files/documents/2026-09/RTJ%2010%20%20TULU%20KAJASTAMINE.pdf
+[S19]: https://www.emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksumaarad-ja-maksuvaba-kaive/uldine-kaibemaksumaar
+[S20]: https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior
+[S21]: https://docs.stripe.com/tax/tax-rates

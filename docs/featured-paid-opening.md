@@ -1,6 +1,6 @@
 # Tasulise esiletõstmise ettevalmistus
 
-19.12.2026 · stardihinnad kinnitatud; tasuline teenus ei ole avatud.
+19.12.2026 · stardihinnad koos käibemaksuga kinnitatud; tasuline teenus ei ole avatud.
 
 ## Lähteseis
 
@@ -18,7 +18,7 @@ tasulise teenuse pakette.
 
 Kasutaja kinnitas 19.12.2026 hinnakirja ettepaneku:
 
-| Esiletõstmise kestus | Hind | Euroväärtus Energy baashinnaga ostes |
+| Esiletõstmise kestus | Hind | Euroväärtus Energy baashinnaga ostes, koos KM-ga |
 | --- | ---: | ---: |
 | 1 päev | 100 Energy | 1 € |
 | 7 päeva | 300 Energy | 3 € |
@@ -29,10 +29,17 @@ Energy baasostuhind on **100 Energy / 1 €** ja eurodes juurdeostu miinimum
 ja tööpakkumistele ning eraisikule ja ettevõttele. Need on kinnitatud
 äritingimused; tootmiskataloogi pole nende alusel avatud.
 
+Kasutaja kinnitas, et Selqiro müüja on käibemaksukohustuslane ja eurohinnad
+sisaldavad kohaldatavat käibemaksu. **1 € ost annab 100 Energyt ning käibemaksu
+sellele hinnale juurde ei lisata.** Maksu eraldamine lõpphinnast ei vähenda
+Energy kogust. 1/3/7 € on vastavate Energy koguste käibemaksuga baasostuväärtus;
+hilisem esiletõstmiseks kulutamine ei ole sama väärtuse teine rahaline ost.
+
 19.12 täpsustusega on algsuunaks EUR-maksed Stripe'i majutatud Checkoutis
 kaardi ja toetatud digirahakotiga; portaali haldab Eestis registreeritud
-ettevõte. Juriidilise müüja täpsed andmed, KMKR-staatus, Energy maksukäsitlus,
-hinnas sisalduvate maksude kord, arvelduskonto, müügiturud ja teiste valuutade
+ettevõte. Juriidilise müüja täpsed andmed ja KMKR-number, Energy maksukäsitlus,
+tehingupõhine maksu rakendamine kinnitatud lõpphinnale, arvelduskonto,
+müügiturud ja teiste valuutade
 hinnad on veel lahtised. Makseviisi ja valuuta valik ei ava iseenesest uut
 turgu. Krüptomakse pole esimese avamise nõue. Rahvusvahelise arvelduse
 tingimused on kirjes `docs/architecture/international-billing-20261219.md`.
@@ -127,9 +134,9 @@ arvuti- ja telefonikujunduse katset ei korrata selle serverimooduli pärast.
 Enne müügis oleva paketi ühendamist tuleb kinnitada:
 
 - avatud müügiriigid ning EUR-i järel lisanduvate valuutade hinnastamise kord;
-- Eesti müüja täpsed andmed, KMKR-staatus, arvelduskonto ja Stripe'i kinnitus
-  Energy tegelikule mudelile; ostmisel maksustamise eeldused ja hinnas
-  sisalduvad maksud;
+- Eesti müüja täpsed andmed ja KMKR-number, arvelduskonto ning Stripe'i
+  kinnitus Energy tegelikule mudelile; ostmisel maksustamise eeldused ja
+  kohaldatava maksu õige eristamine juba kinnitatud käibemaksuga hinnast;
 - automaatsed maksedokumendid, raamatupidamise ühendus ja vajalikud
   deklaratsioonid/maksumaksed toetatud riikides;
 - hinnapakkumise kehtivusaeg ja aegunud tingimuste uus kinnitamine;

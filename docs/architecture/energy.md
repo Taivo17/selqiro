@@ -18,6 +18,9 @@ new wallet model. Their implementation and acceptance remain separate.
 Purchased Energy has an accepted restricted purpose: Selqiro's own highlighting
 and portal advertising only. Paid highlighting is implemented first, with prices
 in [Featured paid opening](../featured-paid-opening.md); advertising follows.
+The seller is VAT registered according to the user's confirmation. Approved EUR
+prices include applicable VAT: 100 Energy costs 1 EUR in total. The EUR minimum
+purchase is also 1 EUR; extracting included VAT does not reduce Energy units.
 The preferred model handles VAT at purchase, conditional on known place of supply
 and VAT treatment at issue. Subsequent usage retains its purchase allocation and
 service-delivery accounting without charging the same VAT again. See the
