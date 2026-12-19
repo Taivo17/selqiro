@@ -53,11 +53,26 @@ Energy baasostuhind on **100 ühikut / 1 €** ja eurodes juurdeostu miinimum
 tööpakkumisele ning eraisikule ja ettevõttele.
 
 Tootmiskataloog jääb suletuks; kinnitatud hinnad on praegu dokumenteeritud
-otsus. Maksepakkujat, müüja riiki/arvelduskontot, maksuseadistust, avatud
-turge, teiste valuutade hindu ega hinnapakkumise TTL-i pole kinnitatud.
-Kasutaja uurib mitme valuuta makseid ja Stripe'i hilisemat krüptovõimalust;
-krüptomakse pole esimese avamise nõue. Senise tasuta TEST-i 1/3/7 päeva
-valikud säilivad omaette ega määra tasulisi pakette.
+otsus. 19.12 täpsustati algsuunaks EUR Stripe Checkout kaardi ja toetatud
+digirahakotiga ning Eestis registreeritud operaator. Juriidilise müüja
+täpsed andmed/KMKR-staatus, Energy maksu- ja teenusepakkuja käsitlus,
+hinnas sisalduvate maksude kord, arvelduskonto, avatud turud, teiste valuutade
+hinnad ja hinnapakkumise TTL vajavad veel kinnitamist. Krüptomakse pole
+esimese avamise nõue. Senise tasuta TEST-i 1/3/7 päeva valikud säilivad
+omaette ega määra tasulisi pakette.
+
+Tavakasutaja konto juurde kuulub üks valitud eraisiku VÕI ettevõtte avalik
+profiil; see 22.11 otsus kinnitati uuesti. Lisaprofiili loomine ei kuulu
+avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed
+ei ole uus avalik profiil. Dokumentide kooskõlastamine ei tõenda, et konto
+loomise valik või uus maksevoog oleks juba Productionis paigaldatud.
+
+Rahvusvahelised maksedokumendid ja võimalikult automaatne raamatupidamine
+on tasulise avamise nõue. Ühe muutumatu PDF-i ülemaailmset sobivust ei
+lubata; kohaldatavad maksud, dokumendivormid ning deklareerimine on eraldi
+ühendused. Kehtiv otsusekirje on
+`docs/architecture/international-billing-20261219.md`. Tervitus-Energy
+300 ühikut on ettepanek, mitte kinnitatud või tehtud väljamakse.
 
 See osa ei lisa API-route'i, kasutajaliidest, migratsiooni, DB-ühendust,
 makset, rahakoti muutmist ega esiletõstmise õigust. PREVIEW ei ole püsiv

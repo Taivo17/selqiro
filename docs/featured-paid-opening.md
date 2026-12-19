@@ -29,10 +29,13 @@ Energy baasostuhind on **100 Energy / 1 €** ja eurodes juurdeostu miinimum
 ja tööpakkumistele ning eraisikule ja ettevõttele. Need on kinnitatud
 äritingimused; tootmiskataloogi pole nende alusel avatud.
 
-Hinnakirja kinnitus ei määra makseteenust, müüja riiki ega arvelduskontot,
-maksuseadistust, avatud müügiturge ega teiste valuutade hindu. Kasutaja uurib
-mitme valuuta makseid ja Stripe'i võimalikku krüptotuge; krüptomakse pole
-esimese avamise nõue. Makseviisi ja valuuta valik ei ava iseenesest uut turgu.
+19.12 täpsustusega on algsuunaks EUR-maksed Stripe'i majutatud Checkoutis
+kaardi ja toetatud digirahakotiga; portaali haldab Eestis registreeritud
+ettevõte. Juriidilise müüja täpsed andmed, KMKR-staatus, Energy maksukäsitlus,
+hinnas sisalduvate maksude kord, arvelduskonto, müügiturud ja teiste valuutade
+hinnad on veel lahtised. Makseviisi ja valuuta valik ei ava iseenesest uut
+turgu. Krüptomakse pole esimese avamise nõue. Rahvusvahelise arvelduse
+tingimused on kirjes `docs/architecture/international-billing-20261219.md`.
 
 ## Kasutaja teekond
 
@@ -40,7 +43,9 @@ Säilib varem kinnitatud iseteeninduse suund:
 
 1. Kasutaja avab oma pakkumisel **Esiletõsta**.
 2. Ta valib müügis oleva perioodi ning näeb selle täpset Energy hinda,
-   algus- ja lõpuaega ning maksvat profiili.
+   algus- ja lõpuaega ning konto valitud profiili. Vajalikud privaatsed
+   arveldusandmed kinnitatakse ostu juures; uut avalikku profiili ei looda
+   ega tavakasutajale mitme profiili valikut lisata.
 3. Kui Energyt on puudu, arvutab Selqiro puudujäägi ja näitab enne makset
    juurdeostu tegelikku rahalist kogukulu. Sama pakkumine ja periood säilivad.
 4. Kasutaja kinnitab tellimuse. Server kontrollib õigust, pakkumise sobivust
@@ -56,6 +61,7 @@ ostunuppu ega uut maksevaadet.
 | Küsimus | Reegel |
 | --- | --- |
 | Milline riik määrab hinna? | Pakkumise serveris kinnitatud sihtriik. Otsinguriik, IP-aadress ja seadme asukoht ei määra seda. |
+| Milline riik määrab maksu? | Eraldi maksukäsitlus lähtub müüjast, teenusest ja ostja tõendatud maksustamise asukohast/staatusest. Pakkumise hinnastamise riik, otsinguriik ja maksevaluuta ei asenda seda. |
 | Kas igas riigis saab osta? | Ainult eraldi lubatud turul ja seal lubatud toote/perioodi jaoks. Üldhind ei ava uut turgu. |
 | Kas riikidel võib olla erinev hind? | Jah. Kehtiv riigihind asendab sama versiooni üldhinna; erandi puudumisel kasutatakse lubatud turu üldhinda. |
 | Kuidas hind muutub? | Uue hinnaversiooniga. Varasema kinnitatud tellimuse hind ja kestus jäävad selle tellimuse tingimustesse. |
@@ -103,8 +109,11 @@ arvuti- ja telefonikujunduse katset ei korrata selle serverimooduli pärast.
 
 Enne müügis oleva paketi ühendamist tuleb kinnitada:
 
-- avatud müügiriigid, toetatud maksevaluutad ja nende hinnastamise kord;
-- makseteenus, müüja riik ja arvelduskonto, maksud ning maksedokumendid;
+- avatud müügiriigid ning EUR-i järel lisanduvate valuutade hinnastamise kord;
+- Eesti müüja täpsed andmed, KMKR-staatus, arvelduskonto ja Stripe'i kinnitus
+  Energy tegelikule mudelile; maksustamise hetk ja hinnas sisalduvad maksud;
+- automaatsed maksedokumendid, raamatupidamise ühendus ja vajalikud
+  deklaratsioonid/maksumaksed toetatud riikides;
 - hinnapakkumise kehtivusaeg ja aegunud tingimuste uus kinnitamine;
 - esiletõstmise katkestamise ja ebaõnnestunud täitmise käsitlus.
 
@@ -119,6 +128,10 @@ arvestusdokument tuleb ühendada enne tasulise teenuse avamist.
 
 ## Alusdokumendid
 
+- `docs/architecture/account-model-lifecycle-20261122.md` — üks konto ja
+  üks valitud eraisiku või ettevõtte profiil; vanad testidentiteedid säilivad.
+- `docs/architecture/international-billing-20261219.md` — Eesti operaator,
+  rahvusvahelise arvelduse automaatika ning kinnitatud/lahtiste otsuste piir.
 - `docs/architecture/advertising-pricing-self-service-plan.md` — sihtriigi,
   hinnaversioonide ja iseteeninduse kokkulepitud suund.
 - `docs/product-blueprint/11_energy_payment_flow.md` — üks ostuteekond ja

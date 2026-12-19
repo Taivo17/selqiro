@@ -1,25 +1,25 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 19.12.2026 Europe/Tallinn — hinnastuse alus 27818a9 valmis; stardihinnad kinnitatud
+Seisukirje: 19.12.2026 Europe/Tallinn — kinnitatud hinnad, ühe profiili täpsustus ja rahvusvahelise arvelduse nõuded
 
 ## Praegune checkpoint
 
-Esiletõstetud ridade ja kaartide kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastuse lähtekood 27818a9 sisaldab versioonitud hinnakataloogi ja mitteostetavat serveri PREVIEW-d; selle 20/20 testi ning värske build on kinnitatud. Kasutaja kinnitas 19.12 stardihinnad: 1/7/30 päeva maksavad 100/300/700 Energyt ehk baashinnaga 1/3/7 €. Energy baasostuhind on 100 ühikut / 1 € ja eurodes juurdeostu miinimum 1 €. Tasuline teenus on suletud; makseteenus, arveldaja, müügiturud, teiste valuutade hinnastus ja hinnapakkumise kehtivusaeg vajavad veel otsust.
+Esiletõstmise kujundus a88ae1c on paigaldatud ja eraldi vastu võetud. Hinnastuse lähtekood 27818a9 sisaldab suletud kataloogi ja mitteostetavat PREVIEW-d; 20/20 testi ning värske build on kinnitatud. 19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt, baasostuhind 100 Energy / 1 € ja EUR-juurdeostu miinimum 1 €. Esimene maksesuund on EUR Stripe Checkout kaardi/toetatud digirahakotiga; operaator on Eesti ettevõte. Üks konto → üks eraisiku VÕI ettevõtte avalik profiil on 22.11 otsus, nüüd uuesti kinnitatud. Rahvusvaheliste dokumentide ja raamatupidamise automaatika nõuded on dokumenteeritud; maksukäsitlus, täpsed müüjaandmed ning müügiturgude avamine on veel lahtised. Tasuline teenus on suletud.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** a88ae1cee063ecf74620248824420716c14cb7fa, puu 441b653994dbbd98d5a62f77ef30e92522d80342. Minimeeritud vastuvõtt: docs/continuity/featured-visuals-accepted-20261218.json.
-- **Käimasolev tööharu:** work/esiletostmine-hinnastuse-alus-20261218. Kontrollitud lähtekood: 27818a99b45f50936874b047eb1673d5d9a61002, puu e1cb9321b55d61b9098264aad923c365dfeeaeb3; vanem on paigaldatud a88ae1c. Praegune hinnakinnituse uuendus puudutab ainult dokumentatsiooni.
-- **Töö ulatus:** SOURCE-ONLY: src/server/featured-pricing. Tootmiskataloog jääb suletuks; kinnitatud hinnad on dokumenteeritud, rakenduse arvulised seadistused on ainult testides. Ei lisata route’i, kasutajaliidest, migratsiooni, DB-ühendust, makset ega esiletõstmise õigust. Uut Maci paigalduskäsku pole.
-- **Tõendi piir:** 20/20 sihitud testi, lint ja värske build on kinnitatud lähtekoodile 27818a9 sama muutumatu sisendiga. Täpsed tulemused jäävad välisesse koondisse. Dokumentatsiooni hinnakinnitus ei ole uus build ega Productioni paigaldus; kujunduse vastuvõtt ei tõenda maksevoogu.
+- **Käimasolev tööharu:** work/esiletostmine-hinnastuse-alus-20261218. Kontrollitud lähtekood: 27818a99b45f50936874b047eb1673d5d9a61002, puu e1cb9321b55d61b9098264aad923c365dfeeaeb3; vanem on paigaldatud a88ae1c. Hilisemad hinna-, profiili- ja arveldusotsuste uuendused puudutavad ainult dokumentatsiooni.
+- **Töö ulatus:** SOURCE-ONLY hinnastusalus src/server/featured-pricing; praegune töö kooskõlastab dokumentatsiooni. Kinnitatud hindu, ühe profiili otsust ja rahvusvahelise arvelduse nõudeid ei käsitleta paigaldatud makse- ega kontoavamisvoona. Ei lisata route’i, kasutajaliidest, migratsiooni, DB-ühendust, makset, tervitusgranti ega esiletõstmise õigust. Uut Maci paigalduskäsku pole.
+- **Tõendi piir:** 20/20 sihitud testi, lint ja värske build on kinnitatud lähtekoodile 27818a9 sama muutumatu sisendiga. Dokumentatsiooni uuendus ei ole uus build ega Productioni paigaldus; kujunduse vastuvõtt ei tõenda maksevoogu. Uue dokumendikontrolli ulatus on JSON, genereeritud üleandmine ja viidete/otsuste kooskõla.
 - **GitHubi luba:** Kasutaja kinnitatud töö ja varasem lähtekoodi, testide ning minimeeritud tööjärje tööharule salvestamise luba säilivad. PR-i see töö ei loo. Main/Production muutuvad kasutaja kontrollitud Maci paigaldusega.
 
 ## Tegelik kohalik katse
 
 - Paigaldatud a88ae1c Maci raport kinnitab 30/30 testi, üleandmiskontrolli, sama sisendiga värsket build’i ja kontrollitud push’i. See on kujundusversiooni tõend.
 - Hinnastusaluse 27818a9 kõik 20 sihitud testi läbisid; kontrollitud on determinism, kataloogiversioon, lubatud turg, serveri valitud hinnareeglid, täisarvude ja kehtivusaja piirid, PREVIEW mitteostetavus ning suletud tootmispääs. Testifiktuurid ei määra äritingimusi.
-- Lähtekood 27818a9 läbis üleandmiskontrolli, keelele vastava lint-kontrolli ja värske build’i. Täpsed tulemused ja samad sisendiräsid on välises kontrollkoondis. 19.12 hinnakinnituse uuendus on ainult dokumentatsioon; selle jaoks uut rakenduse build’i ei väideta.
+- Lähtekood 27818a9 läbis üleandmiskontrolli, keelele vastava lint-kontrolli ja värske build’i. Täpsed tulemused ja samad sisendiräsid on välises kontrollkoondis. 19.12 hinna-, profiili- ja arveldustäpsustused on ainult dokumentatsioon; nende jaoks uut rakenduse build’i ei väideta.
 
 ## Production / kasutajaliides
 
@@ -30,7 +30,7 @@ Esiletõstetud ridade ja kaartide kujundus a88ae1c on paigaldatud ja eraldi vast
 
 ## Üks järgmine töö
 
-Koosta püsiva tasulise tellimuse ning Energy arvestuse ühendus kinnitatud stardihindadega. Täpsusta makseteenus, müüja riik/arvelduskonto, müügiturud ja maksevaluutad enne päris maksete avamist. Kasutaja uurib Stripe’i mitme valuuta ja hilisema krüptomakse võimalust; krüpto pole esimese avamise nõue. PREVIEW ei ole veel ostetav tellimus. Selle dokumentatsiooniuuenduse jaoks pole uut Maci paigalduskäsku; kujunduse paigaldajat ei korrata.
+Jätka püsiva tasulise tellimuse ja Energy arvestuse ühenduse ettevalmistust kinnitatud hindade ning ühe profiili reegliga. Enne päris makseid kinnita Eesti müüja täpsed andmed/KMKR-staatus, Energy maksu- ja Stripe'i sobivuskäsitlus, hinnas sisalduvad maksud, müügiriigid, arvelduskonto, raamatupidamise ühendus ja deklaratsioonide teenus. EUR Stripe Checkout on algsuund; krüpto pole esimese avamise nõue. 300 tervitus-Energyt on ettepanek, mitte heakskiidetud grant. PREVIEW ei ole ostetav tellimus; dokumentide uuenduseks pole Maci paigalduskäsku.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
@@ -38,6 +38,8 @@ Koosta püsiva tasulise tellimuse ning Energy arvestuse ühendus kinnitatud star
 
 - docs/continuity/featured-visuals-accepted-20261218.json — a88ae1c Maci/main/Verceli ning arvuti- ja telefonivaate minimeeritud vastuvõtt.
 - docs/continuity/HOSTED_PORTAL.md — paigaldatud kujundus ning ainult lähtekoodis tehtava hinnastusaluse eraldi seis.
+- docs/architecture/account-model-lifecycle-20261122.md — üks konto ja üks valitud profiil, vanade testidentiteetide säilimine ning kontoavamise rakendamise piir.
+- docs/architecture/international-billing-20261219.md — Eesti operaator, EUR Stripe algsuund, automaatika nõuded ning veel lahtised maksu-, dokumendi- ja teenusepakkuja otsused.
 - docs/featured-paid-opening.md — 19.12 kinnitatud stardihinnad, veel lahtised äritingimused ning järgnev tellimuse/makse ühendus.
 - src/server/featured-pricing/README.md — hinnakataloogi ja mitteostetava PREVIEW leping; tootmishinnad suletud.
 - tests/featured-pricing/ — sihitud kontrollid; näitarvud on ainult testifiktuurid.
@@ -56,7 +58,7 @@ Koosta püsiva tasulise tellimuse ning Energy arvestuse ühendus kinnitatud star
 - Esiletõstetud reas kuni 15 kaarti; telefonis üks ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulik külgkerimine, vabatahtlikud nooled ja klaviatuur. Vaata kõiki säilitab filtrid ja külastuse järjestuse. Automaatset liikumist ega püstkerimise ülevõtmist pole.
 - Järjekord: esiletõstetud rida, Minu ala tasuta TEST-juhtimine ja kaartide kujundus on vastu võetud → lähtekoodi hinnastusalus → kinnitatud tingimustega tasulise tellimuse tervik → reklaamid → avamiseelne lõpetamine. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne režiim jäävad eraldi töödeks.
 - Tavaline osalemine ei sõltu Energy ostust. AI päringuteed jäävad suletuks. Privaatne esiletõstmise õigus ei usalda vanu owner-muudetavaid boost-välju; ainult aktiivse administraatori selge TEST-toiming. Praegune alus ei ava ostu, makset, Energy debiteerimist ega tasulist õigust.
-- 19.12 kinnitatud stardihinnad: 1/7/30 päeva = 100/300/700 Energyt ehk baashinnaga 1/3/7 €, 100 Energy / 1 € ja eurodes juurdeostu miinimum 1 €. Sama hind kõigile neljale pakkumisliigile, eraisikule ja ettevõttele. Kinnitus ei ava turge, valuutasid ega makseid. TTL, makseteenus, müüja/arveldaja ja maksuseadistus on lahtised; kataloog ja PREVIEW ei ole ostetav tellimus.
+- 19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt, baasostuhind 100 Energy / 1 € ja EUR miinimum 1 €. Sama hind neljale pakkumisliigile, eraisikule ja ettevõttele. EUR Stripe algsuund ja Eesti operaator on kinnitatud; müüja täpsed andmed, maksud/hinna maksukäsitlus, turud ning TTL on lahtised. Kataloog/PREVIEW ei ava ostu.
 - Nähtavusvaatlused on diagnostilised: nähtavas vahelehes vähemalt 50% kaardi geomeetrilisest vaatealast ühe katkematu sekundi vältel, filtripaneeli ajal peatatud. Fikseeritud päise/alumise riba kattuvad pikslid pole eraldi lahutatud. See ei tõenda inimese tähelepanu ega ole maksete alus.
 - V1 kasutajaliides on suletud; V2 vajalikud jagatud API-d ja Auth/konto/identiteedid säilivad. 09.12 otsuse järgi vana testisisu säilitamine pole nõue, kuid see otsingumuudatus sisu ei kustuta. Minu ala kustutamise valib ja kinnitab kasutaja. Konto sulgemine/taastamine jääb eraldi tööks; Auth/konto-oleku tehing tuleb lõpetada enne sisu/profiili lukkude võtmist.
 - Tehinguliigi teadmata väärtus jääb teadmata kuni omaniku valikuni. Valuuta-, hinna-, rendiühiku-, kinnisvara seisukorra ja hobuste reeglid säilivad; ajaloolisi avaldamiskviitungeid ega sõnumikaarte ei kirjutata ümber.
@@ -66,6 +68,8 @@ Koosta püsiva tasulise tellimuse ning Energy arvestuse ühendus kinnitatud star
 - Põhidomeen on selqiro.com; DNS-i siin ei muudeta. E-posti saatmine, kinnitamine ja parooli taastamine peavad olema kontrollitud enne väliseid testijaid või avalikku registreerimist ka vercel.app aadressil. Varasemad vastuvõtud säilivad oma tõendifailide ulatuses.
 - Esimene omaniku Esiletõsta-voog on olemasoleva aktiivse administraatori tasuta TEST oma aktiivse profiili pakkumisele. 1/3/7 päeva valitakse teadlikult; need pole tasulise teenuse hinnad ega lubatud müügiperioodid. Paigaldaja ei aktiveeri pakkumisi ega lisa administraatoreid.
 - Esiletõstetud rea tugevam toon ja kaardi õrn toon on liigipõhised; kuldne tärn on kõigil sama. Kaardimärk on passiivne ja lokaliseeritud ligipääsetava nimega, mitte uus lemmiku- või hinnangutoiming. Minu ala tegevuste tekstid ja kehtivusajad säilivad.
+- Üks sisselogimiskonto → üks valitud eraisiku VÕI ettevõtte avalik profiil; lisaprofiili loomine ei kuulu avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed ei ole avalik profiil. identity_id jääb sisemiseks omandivõtmeks; dokumentide otsus ei tõenda kontoavamise valiku paigaldust.
+- Rahvusvaheline arveldus: üks struktureeritud dokumendialus, kohaldatavad maksureeglid/vormingud ja automaatne raamatupidamise ülekanne. Maksevaluuta ega pakkumise sihtriik ei määra ostja maksustamise riiki. Stripe'i makse, maksuarvutus, deklareerimine ja maksude tasumine on eraldi. 300 tervitus-Energyt on ainult ettepanek; kavandatav ühekordsus käib konto, mitte profiili kohta.
 
 ## Keskkond
 

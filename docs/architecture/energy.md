@@ -1,5 +1,25 @@
 # Energy Architecture
 
+## Launch scope and implementation boundary — 19.12.2026
+
+The accepted [account and profile contract](account-model-lifecycle-20261122.md)
+sets the normal launch flow: one Auth login account, then one selected personal
+OR business profile. There is no normal flow for creating extra profiles. Existing legacy
+test identities and their ownership/history remain intact.
+
+The internal `identity_id` remains an ownership key. Private billing details do
+not create another public profile. The [international billing plan](international-billing-20261219.md)
+keeps authentication, public presentation and financial payer data distinct.
+
+This document contains architecture and future scope. This clarification does
+not deploy onboarding for the first profile, welcome grants, payment collection or a
+new wallet model. Their implementation and acceptance remain separate.
+
+The current paid-opening scope is highlighting, with approved prices in
+[Featured paid opening](../featured-paid-opening.md). AI remains closed.
+Today's Story, paid temporary locations, recognition campaigns and other
+capabilities below are later design topics, not additional launch requirements.
+
 ## Purpose
 
 Energy is Selqiro's internal economy for optional value-added capabilities.
@@ -71,28 +91,20 @@ I must pay before Selqiro becomes useful.
 
 ## Core model
 
-Energy should not belong directly only to the login account.
+Keep these responsibilities distinct:
 
-Energy should belong to a wallet.
+- Account = private authentication and account ownership.
+- Identity = internal actor/ownership key for the selected public profile.
+- Billing Entity = private financial payer data in the payment design.
+- Energy Wallet = available and reserved Energy balance.
+- Energy Transaction = audit trail.
 
-Wallet belongs to a billing entity.
-
-User acts through an identity.
-
-Recommended model:
-
-Account = who logs in
-Identity = who acts publicly
-Billing Entity = who pays
-Energy Wallet = spendable Energy balance
-Energy Transaction = audit trail
-
-Practical rule:
-
-Energy belongs to wallet.
-Wallet belongs to billing entity.
-Identity uses wallet.
-User acts through identity.
+The current repository [wallet foundation](../../supabase/migrations/20260817130000_add_energy_wallet_foundation.sql)
+stores one wallet per `identity_id`. Ownership by a billing entity described in the
+older conceptual model is not the current SQL wallet key. Future payment work
+must connect purchases and documents to the correct private payer while keeping
+the existing wallet/identity association explicit. This clarification does not
+migrate wallets or combine balances.
 
 ---
 
@@ -104,14 +116,13 @@ Account may contain:
 - email
 - authentication
 - security
-- owned identities
+- selected profile ownership, with legacy identity associations preserved
 - admin role if any
 
-Account should not be the only place where Energy belongs.
-
-Reason:
-
-A single account may control both personal and business identities.
+The normal launch account selects a personal OR business profile. Its public
+name and its login details do not replace private financial payer information.
+Existing test data with multiple identities remains a compatibility case; it does not
+introduce a workflow for a second profile for new users.
 
 ---
 
@@ -119,23 +130,22 @@ A single account may control both personal and business identities.
 
 Identity is the public actor.
 
-Examples:
-- personal identity
-- business identity
-- service provider identity
-- brand identity later
+The launch choice is personal OR business. A service provider uses the selected
+profile type; providing a service does not create another identity type.
+Additional identity types or profile management workflows are later scope.
 
-Identity uses a wallet depending on its billing setup.
-
-A business identity should usually use a business wallet.
-
-A personal identity should usually use a personal wallet.
+The selected profile uses the wallet attached to its internal `identity_id`.
+Private personal or business billing details belong to the payment relationship,
+not the public profile record.
 
 ---
 
 ## Billing Entity
 
-Billing Entity represents who is financially responsible.
+Billing Entity represents who is financially responsible. It is a private billing
+record, not another public profile or a chooser for additional profiles. A public display
+name, location or login email must not silently become legal invoice details.
+See the [international billing plan](international-billing-20261219.md).
 
 Types may include:
 - personal
@@ -158,23 +168,18 @@ Business invoices must be tied to business billing entity, not just login accoun
 
 ## Energy Wallet
 
-Energy Wallet holds balance.
+The current repository foundation stores one wallet per identity, enforced by
+`energy_wallets.identity_id` uniqueness. Paid, promotional and reserved balances
+remain distinct within that wallet.
 
-A billing entity has one or more wallets if needed.
+For normal launch use, the account's selected personal OR business profile uses
+its existing identity wallet. The server must validate the actor and ownership;
+public profile text is not an authorization source.
 
-Launch target:
-
-- personal account gets personal wallet
-- business identity gets business wallet
-- Energy usage is attributed to active identity
-
-This supports:
-- private users
-- companies
-- multiple identities
-- future staff managing company accounts
-- accounting
-- admin auditing
+Legacy test identities keep their existing wallet associations. Multiple wallets
+per billing entity, additional public profiles and delegated staff management
+are possible future design topics, not launch requirements. Private payer data
+can be connected to purchases without changing the present wallet ownership key.
 
 ---
 
@@ -273,14 +278,17 @@ Selqiro should support:
 - future accounting integrations
 
 Launch target:
-- payment provider invoices/receipts
+- appropriate customer invoices/receipts and automatic delivery
 - Selqiro Energy ledger
-- manual or export-based accounting
+- structured accounting export or API transfer that avoids routine manual entry
+- any e-invoice output required for the markets/customers being opened
 
 Future:
-- Merit integration
-- other accounting providers
-- structured e-invoice where needed
+- additional optional accounting providers and document formats
+
+The [international billing plan](international-billing-20261219.md) defines
+the current release requirements. The chosen accounting connector and foreign
+tax filing coverage remain to be confirmed; neither is implemented by this document.
 
 Do not build full accounting engine inside Selqiro.
 
@@ -304,7 +312,7 @@ Business user:
 - registration number
 - VAT number when applicable
 - billing address
-- accounting export later
+- usable accounting documents from the paid release
 
 Do not mix personal and business Energy spending.
 
@@ -314,31 +322,14 @@ Do not mix personal and business Energy spending.
 
 Future business accounts may allow several people to manage one business identity.
 
-Example:
+Illustrative future example:
 
-Owner:
-Taivo
+An authorized staff member acts for a business. The audit trail would identify
+the actual account actor, the business identity, its wallet and the private
+billing record for the purchase.
 
-Manager:
-Mari
-
-Active identity:
-Milline Vedu
-
-Wallet:
-Milline Vedu business wallet
-
-Actor:
-Mari
-
-Billing:
-Milline Vedu business billing entity
-
-Audit log should show:
-
-Mari used Milline Vedu wallet for Today's Story reservation.
-
-This is why Energy cannot belong only to the login user.
+Delegated access is outside the agreed launch flow. This future example does
+not require changing existing wallet ownership or adding UI for staff management now.
 
 ---
 
@@ -629,7 +620,7 @@ It should increase what users can achieve without restricting their ability to p
 
 Temporary service locations can use Energy when they create extra business value.
 
-Launch principle:
+Future concept, outside the current paid opening:
 
 - one temporary service location per day can be free
 - additional temporary service locations require Energy
@@ -649,11 +640,15 @@ This prevents abuse and creates a fair value-based revenue model.
 
 Service highlighting can use duration-based Energy pricing.
 
-Recommended principle:
+Approved launch periods and prices:
 
-- 1 day highlight has highest cost per day
-- 14 day highlight has lower cost per day
-- 30 day highlight has best cost per day
+- 1 day: 100 Energy
+- 7 days: 300 Energy
+- 30 days: 700 Energy
+
+The [approved price record](../featured-paid-opening.md) supersedes older
+14-day highlighting examples. The catalog remains closed pending the complete
+paid-order/payment implementation and required business decisions.
 
 Reason:
 
@@ -670,7 +665,7 @@ This encourages stable participation and reduces constant short-term manipulatio
 
 Temporary service location Energy use should be duration-based.
 
-Launch principle:
+Future concept, not approved launch commercial terms:
 
 - one free temporary service location update per day
 - 1 day paid access
@@ -725,14 +720,12 @@ Reason:
 
 Selqiro's first revenue features depend on Energy.
 
-Launch-paid features may include:
+Current paid-opening scope:
 
-- Today's Story
-- featured discovery
-- service highlighting
-- paid temporary service location access
-- future AI actions
-- future Knowledge Gateway actions
+- featured listings, horse listings, services and job offers under the
+  approved market and pricing rules
+
+Other paid capabilities are later scope and require their own decisions.
 
 Minimum Launch Energy system:
 
@@ -792,11 +785,9 @@ Today's Story reservation flow continues.
 
 ## Launch Energy spending
 
-Launch spending must support at least:
-
-- Today's Story reservation
-- featured discovery or service highlighting
-- paid temporary service location access if available
+The current paid opening must support the approved highlighting order and its
+Energy spend. Today's Story and paid temporary locations are future uses of the
+same architecture, not prerequisites for this release.
 
 Spending creates Energy transaction.
 
@@ -901,7 +892,8 @@ Larger package is useful when the business plans more activity.
 
 ## Minimum Energy purchase
 
-Selqiro may define a configurable minimum Energy purchase amount.
+The approved initial EUR minimum purchase is 1 EUR, corresponding to 100 Energy
+at the approved base price. Keep this policy configurable and versioned.
 
 Reason:
 
@@ -909,7 +901,8 @@ Very small payments are inefficient.
 
 If missing Energy is below minimum purchase threshold, the system can offer the minimum package.
 
-This threshold must be configurable, not hardcoded.
+Any change to this threshold requires a separately approved commercial policy.
+Tax-inclusive/exclusive price treatment is still unresolved in the dated billing plan.
 
 ---
 
@@ -1100,7 +1093,11 @@ But they must always be transparent in the ledger, justified by reason and visib
 
 ## Welcome Energy
 
-Selqiro should support Welcome Energy for new users.
+Welcome Energy remains a proposed onboarding benefit. Its implementation and
+commercial terms require separate acceptance. The suggested 300 Energy amount
+is not an accepted grant; the 100 Energy examples below are illustrative only.
+This document establishes no grant amount or expiry policy and does not claim
+that registration or reading a wallet currently awards welcome Energy.
 
 Purpose:
 
@@ -1117,11 +1114,11 @@ Recommended launch concept:
 
 Tervitus Energy
 
-Example amount:
+Illustrative amount only, not an accepted launch grant:
 
 100 Energy
 
-The exact amount must be configurable.
+Any eventual accepted amount must be configurable.
 
 ---
 
@@ -1131,9 +1128,14 @@ Welcome Energy should not be added silently.
 
 It must create an Energy transaction.
 
-Transaction type:
+Logical grant reason:
 
-welcome_grant
+`welcome_grant`
+
+This is not a currently accepted SQL `event_type`. The repository ledger permits
+`bonus_grant` for promotional credits; a future welcome implementation must bind
+its feature/reason and account entitlement to that contract or separately approve
+a contract change. This document adds no ledger event type.
 
 The transaction should include:
 
@@ -1147,7 +1149,7 @@ The transaction should include:
 
 User should see it in Energy history.
 
-Example:
+Illustrative history wording only:
 
 Tervitus Energy
 Uue liituja kingitus
@@ -1159,16 +1161,22 @@ Uue liituja kingitus
 
 Welcome Energy can create abuse risk if users create many accounts.
 
-Controls may include:
+Recommended safeguards, conditional on a separately accepted welcome offer:
 
-- one grant per account
-- email verification required
-- first identity creation required
+- one grant per verified Auth account, credited to its selected profile's wallet
+- server-verified email confirmation and completed selection of the first profile
+- grant uniqueness at account level across retries and legacy identity switches
 - optional phone verification later
-- optional profile completion requirement later
+- optional further requirements for profile completion later
 - configurable country/launch campaign limits
 - fraud monitoring
-- ability to disable or adjust amount
+- ability to disable or adjust the offered amount
+
+The current ledger uniqueness on `(wallet_id, operation_key, event_type)` alone
+cannot enforce one welcome grant across multiple legacy wallets of one account.
+A future grant operation needs an entitlement check at account level. A profile
+edit, identity switch or account restoration must not create another entitlement.
+These safeguards do not enable grants or authorize a migration of test data.
 
 Welcome Energy should be generous enough to try Selqiro, but not so large that abuse becomes attractive.
 
@@ -1182,7 +1190,7 @@ Rules:
 
 - cannot be withdrawn as money
 - cannot be transferred to another account unless policy later allows
-- may have expiration if needed
+- expiration requires a separately agreed policy; none is accepted here
 - can be used only inside Selqiro
 - should appear in the ledger
 - may have limits for high-visibility moderated features if needed

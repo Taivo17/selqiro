@@ -1,12 +1,25 @@
 # Identity and Account Flow
 
+## Launch decision — one selected profile
+
+The [22.11.2026 account and profile contract](../architecture/account-model-lifecycle-20261122.md)
+is the authority for launch: create one Auth login account, then choose one
+personal OR business profile. Normal use has no flow for creating extra profiles. Existing
+legacy test identities remain intact; their compatibility does not expand the
+new user journey.
+
+The [international billing plan](../architecture/international-billing-20261219.md)
+keeps private payer information separate from the public profile. This is a
+product/documentation contract, not evidence that onboarding for the first profile,
+payments or welcome grants have been deployed.
+
 ## Purpose
 
 Identity is one of Selqiro's core concepts.
 
-A user has one account, but can act through multiple identities.
-
-This allows one person or business owner to use Selqiro in different roles without creating separate accounts.
+A new user has one login account and selects one personal OR business profile.
+The internal `identity_id` records who owns and performs public actions; users
+do not need to manage additional identities in the normal launch flow.
 
 Examples:
 
@@ -40,7 +53,7 @@ Account-level data may include:
 - authentication
 - language preference
 - security settings
-- owned identities
+- selected profile ownership and preserved legacy identity associations
 - payment ownership later
 - admin role if applicable
 
@@ -70,7 +83,7 @@ Identity may own:
 - messages
 - follows
 - store sections
-- future Energy balance if decided later
+- the Energy wallet attached to its internal `identity_id`
 
 ---
 
@@ -83,7 +96,7 @@ It must always be clear in the UI.
 Example:
 
 Acting as:
-Milline Vedu
+Example business
 
 The active identity should be visible in the top navigation for logged-in users.
 
@@ -93,16 +106,18 @@ The active identity does.
 
 ---
 
-## Identity switcher
+## Identity switcher — legacy compatibility
 
-Users with multiple identities need a fast switcher.
+The existing switcher serves accounts that already have multiple legacy
+identities. The normal journey with one profile needs clear profile/account access,
+not a chooser for adding another profile. Creation of additional profiles, member
+management and ownership transfer require separate future scope.
 
-The switcher should show:
+Where legacy switching is available, show:
 
 - active identity
-- available identities
+- available existing identities
 - identity type if useful
-- create identity option later
 - account settings link
 
 Switching identity should update:
@@ -112,7 +127,7 @@ Switching identity should update:
 - store/Brand Space management
 - follow state
 - service management
-- future Energy/Business tools if identity-based
+- the Energy wallet read for the active identity
 
 ---
 
@@ -149,23 +164,15 @@ It should not expose private account details.
 
 ---
 
-## Multiple identities
+## Multiple identities — preserved legacy data
 
-A single account can own multiple identities.
+Existing legacy test data includes more than one identity under a login account.
+The internal model continues to preserve those ownership links, public activity,
+messages and wallet associations.
 
-Example:
-
-Account:
-taivo17@example.com
-
-Identities:
-- Taivo
-- Milline Vedu
-- Taivo Garaaž
-
-Each identity can have different public activity.
-
-This supports realistic real-world use.
+The launch decision to use one profile does not merge, migrate or delete these records.
+This exception does not introduce normal creation of additional profiles. Any
+future operation affecting a legacy account must make its scope explicit.
 
 ---
 
@@ -190,9 +197,11 @@ Messaging is identity-based.
 
 Each active identity has its own inbox.
 
-Switching identity should show conversations belonging to that identity.
+Where legacy identity switching is available, it should show conversations
+belonging to the selected identity.
 
-If a user switches identity while a conversation is open, Selqiro should redirect to inbox list rather than show a confusing error.
+If a legacy user switches identity while a conversation is open, Selqiro should
+return to the inbox list with the new context.
 
 ---
 
@@ -200,15 +209,10 @@ If a user switches identity while a conversation is open, Selqiro should redirec
 
 Following should be identity-based.
 
-Different identities under the same account may follow the same store independently.
-
-Example:
-
-Milline Vedu follows Jaani Pood.
-
-Taivo Garaaž can also follow Jaani Pood.
-
-The state must not conflict.
+Existing legacy identities under one account can retain independent follow
+state. Their state must not conflict or be combined merely because the login
+account is the same. This preserves existing data without adding a normal
+flow for a second profile.
 
 ---
 
@@ -327,27 +331,31 @@ All admin actions should be audit logged.
 
 ## Identity and Energy
 
-The final Energy ownership model should be decided carefully.
+The current repository [Energy foundation](../../supabase/migrations/20260817130000_add_energy_wallet_foundation.sql)
+uses one wallet per `identity_id`, with paid, promotional and reserved balances
+kept distinct. The normal launch account uses its selected profile's wallet;
+legacy wallet associations remain unchanged.
 
-Possible principle:
+Private billing information connects the financial payer to purchases and
+documents. It does not create another public profile or require a shared account
+balance. Any future change to the wallet model needs its own explicit design and scope.
+See [Energy architecture](../architecture/energy.md) for the implementation boundary.
 
-Energy may belong to account, while usage is attributed to identity.
-
-This allows one account owner to manage Energy across identities while still seeing which identity used it.
-
-Do not hardcode this too early.
-
-Energy architecture should support both account-level balance and identity-level usage attribution.
+If welcome Energy is separately approved and implemented, eligibility for a single grant
+belongs to the verified Auth account even though the credit goes to a profile's
+wallet. Switching a legacy identity must not grant a second welcome entitlement.
 
 ---
 
 ## Identity and payments
 
-Payments are account-owned or business-owned depending on billing setup.
+The payment design records the correct private financial payer and the account
+actor separately from public profile presentation. A private billing record is
+not a second public profile. Invoices should show the correct payer details;
+public display names and login details are not automatically legal billing data.
 
-Invoices should clearly show the billing entity.
-
-Future business accounts may need:
+Business billing requires the applicable legal and tax details before paid
+checkout is opened:
 
 - company name
 - registration number
@@ -361,15 +369,14 @@ Identity and billing may be related but should not be confused.
 
 ## Mobile behavior
 
-On mobile, the active identity must still be visible or easily accessible.
-
-Identity switching should not be hidden too deeply.
-
-A small identity chip in the header or menu is recommended.
+On mobile, the selected profile and account access must remain visible or easily
+accessible. Existing legacy switching should remain accessible where applicable.
+A small profile chip in the header or menu is recommended; it need not imply
+that a normal user can create another profile.
 
 Example:
 
-Milline Vedu ▼
+Example business
 
 ---
 
@@ -381,7 +388,7 @@ Example:
 
 Messages
 Notifications
-Milline Vedu ▼
+Example business
 
 The interface should feel calm and clear.
 
@@ -405,9 +412,10 @@ private account ownership behind the scenes.
 
 ## Final rule
 
-One account can own many identities.
-
-But every public action must clearly belong to one identity.
+Normal launch use is one Auth login account and one selected personal OR
+business profile. Existing legacy identities remain supported and preserved.
+Every public action must clearly belong to its internal identity; private billing
+records do not create additional public profiles.
 
 
 ## Aktiivse identiteedi lugemine — täpsustus 16.11.2026
