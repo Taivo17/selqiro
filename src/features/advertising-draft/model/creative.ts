@@ -11,6 +11,9 @@ export type AdvertisingDraftFields = {
   destinationUrl: string;
   countryCode: string;
   surface: "products" | "services" | "jobs" | "";
+  scope: "country" | "local";
+  centerId: string;
+  radiusKm: "10" | "25" | "50";
 };
 
 export const ADVERTISING_DRAFT_LIMITS = Object.freeze({
@@ -18,15 +21,19 @@ export const ADVERTISING_DRAFT_LIMITS = Object.freeze({
 });
 export const EMPTY_ADVERTISING_DRAFT_FIELDS: AdvertisingDraftFields = Object.freeze({
   advertiserName: "", headline: "", description: "", destinationUrl: "", countryCode: "", surface: "",
+  scope: "country", centerId: "", radiusKm: "25",
 });
 
 export type AdvertisingDraftIssue = "advertiserRequired" | "advertiserTooLong"
   | "headlineRequired" | "headlineTooLong" | "descriptionRequired" | "descriptionTooLong"
-  | "destinationInvalid" | "countryRequired" | "surfaceRequired";
+  | "destinationInvalid" | "countryRequired" | "surfaceRequired" | "placeRequired";
 export type AdvertisingDraftIssues = Partial<Record<keyof AdvertisingDraftFields, AdvertisingDraftIssue>>;
 
 const keys = Object.keys(EMPTY_ADVERTISING_DRAFT_FIELDS);
+const legacyKeys = keys.filter(key => !["scope", "centerId", "radiusKm"].includes(key));
 const surfaces: readonly string[] = ["products", "services", "jobs", ""];
+const centerId = (value: string) => value === "" || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value)
+  && value !== "00000000-0000-0000-0000-000000000000";
 const exactObject = (value: unknown, allowed: readonly string[]): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value)
   && Object.keys(value).length === allowed.length && Object.keys(value).every(key => allowed.includes(key));
@@ -37,10 +44,14 @@ function bindFields(value: unknown): AdvertisingDraftFields | null {
     if ((value[field] as string).length > limit) return null;
   }
   if (value.countryCode !== "" && !isLocationCountry(value.countryCode) || !surfaces.includes(value.surface as string)) return null;
+  if (!["country", "local"].includes(value.scope as string) || !["10", "25", "50"].includes(value.radiusKm as string)
+    || !centerId(value.centerId as string) || value.centerId !== "" && (!value.countryCode || value.scope !== "local")) return null;
   return Object.freeze({
     advertiserName: value.advertiserName as string, headline: value.headline as string,
     description: value.description as string, destinationUrl: value.destinationUrl as string,
     countryCode: value.countryCode as string, surface: value.surface as AdvertisingDraftFields["surface"],
+    scope: value.scope as AdvertisingDraftFields["scope"], centerId: value.centerId as string,
+    radiusKm: value.radiusKm as AdvertisingDraftFields["radiusKm"],
   });
 }
 
@@ -49,7 +60,7 @@ function bindFields(value: unknown): AdvertisingDraftFields | null {
 export function serializeAdvertisingDraftFields(fields: AdvertisingDraftFields): string {
   const bound = bindFields(fields);
   if (!bound) throw new Error("advertising_draft_invalid");
-  return JSON.stringify({version: 1, fields: bound});
+  return JSON.stringify({version: 2, fields: bound});
 }
 
 export function parseAdvertisingDraftFields(serialized: unknown): AdvertisingDraftFields | null {
@@ -57,8 +68,10 @@ export function parseAdvertisingDraftFields(serialized: unknown): AdvertisingDra
   if (typeof serialized !== "string" || serialized.length > 16000) return null;
   try {
     const value: unknown = JSON.parse(serialized);
-    if (!exactObject(value, ["version", "fields"]) || value.version !== 1) return null;
-    return bindFields(value.fields);
+    if (!exactObject(value, ["version", "fields"])) return null;
+    if (value.version === 1 && exactObject(value.fields, legacyKeys))
+      return bindFields({...value.fields, scope: "country", centerId: "", radiusKm: "25"});
+    return value.version === 2 ? bindFields(value.fields) : null;
   } catch {
     return null;
   }
@@ -79,5 +92,6 @@ export function validateAdvertisingDraftFields(fields: AdvertisingDraftFields): 
   if (!normalizeAdvertisingDestination(fields?.destinationUrl)) issues.destinationUrl = "destinationInvalid";
   if (!isLocationCountry(fields?.countryCode)) issues.countryCode = "countryRequired";
   if (!fields?.surface || !surfaces.includes(fields.surface)) issues.surface = "surfaceRequired";
+  if (fields?.scope === "local" && (!fields.centerId || !centerId(fields.centerId))) issues.centerId = "placeRequired";
   return Object.freeze(issues);
 }

@@ -1,0 +1,15 @@
+{
+  "format": "selqiro-advertising-drafts-catalog-pins-v1",
+  "source_base_commit": "ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8",
+  "engine": "PostgreSQL 17.6",
+  "baseline_sha256": "29b9df7b69c3eeb83bd17e8a7d2ed53fc24fcf983979524e8f8da46a570c607c",
+  "installed_sha256": "ef1e8cc4d7f1fc44ae188985713bc5502fecd269ade9e2ca07ef2bfce467bc10",
+  "retained_source_sha256": {
+    "supabase/releases/profile-location-v1/changes.sql": "efb63861ed24b046df17cfcf4d634e8fc292fac75514b920a99f4f1eb3b5369d",
+    "supabase/releases/profile-location-v1/expected-contract.json": "9a78b7ce6cd9aa6ba0221803095b98b1e21c54c5335a4b3d910d3c4af7d5657a",
+    "supabase/releases/discovery-location-v1/00_core.sql": "1f5edf660e139ec1a67d01157a66ae5ddefb185eed4d5a10515ad6502f7e9eff",
+    "supabase/releases/discovery-location-v1/01_centers.sql": "2d46808d3c7e502ebfbf0eb884c0ba127bb1fd789ff71b1fdbe641168c4fc187",
+    "supabase/releases/discovery-location-v1/target-manifest.json": "a59c87ec5d67990b8feb61c424e302164ea4e5a8850ab932724e0916ecfde89d"
+  },
+  "fixture_scope": "Only synthetic account, identity, bucket and center rows. All four retained function definitions and all required columns match accepted pins. Canonical center DDL is extracted from verified retained sources; no replacement fixture pins are used."
+}

@@ -5,6 +5,7 @@ import { COUNTRY_CODES, getLocationCountryName } from "../../../entities/locatio
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { ADVERTISING_DRAFT_LIMITS, type AdvertisingDraftFields } from "../model/creative";
 import { advertisingDraftMessages } from "../model/messages";
+import AdvertisingLocalPlace from "./AdvertisingLocalPlace";
 
 type Props = Readonly<{
   fields: AdvertisingDraftFields;
@@ -120,6 +121,27 @@ export default function AdvertisingFields({ fields, onChange, issues, disabled }
             {issue("surface")}
           </div>
         </div>
+        <fieldset disabled={disabled} className="mt-6 min-w-0 space-y-4">
+          <legend className={labelClass}>{t("scope")}</legend>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {(["country", "local"] as const).map(scope => <label key={scope} className={`inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-bold ${fields.scope === scope ? "border-emerald-700 bg-emerald-50 text-emerald-950" : "border-neutral-300 bg-white"}`}>
+              <input type="radio" name={`${prefix}-scope`} value={scope} checked={fields.scope === scope}
+                onChange={() => onChange("scope", scope)} className="accent-emerald-700" />{t(scope === "local" ? "scopeLocal" : "scopeCountry")}
+            </label>)}
+          </div>
+          {fields.scope === "local" ? <div className="min-w-0 space-y-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+            <AdvertisingLocalPlace key={fields.countryCode} countryCode={fields.countryCode} centerId={fields.centerId}
+              disabled={disabled} invalid={!!issues.centerId} onSelect={value => onChange("centerId", value)} />
+            {issue("centerId")}
+            <div>
+              <label htmlFor={id("radiusKm")} className={labelClass}>{t("radius")}</label>
+              <select id={id("radiusKm")} value={fields.radiusKm} onChange={event => onChange("radiusKm", event.target.value)} className={`${inputClass} mt-2`} aria-describedby={id("radius-help")}>
+                {["10", "25", "50"].map(radius => <option key={radius} value={radius}>{t("radiusOption", {radius})}</option>)}
+              </select>
+              <p id={id("radius-help")} className={helpClass}>{t("radiusHelp")}</p>
+            </div>
+          </div> : <p className={helpClass}>{t("scopeCountryHelp")}</p>}
+        </fieldset>
       </section>
     </div>
   );

@@ -1,6 +1,24 @@
 # Selqiro reklaamid ja esiletõstmine
 
-20.11.2026 · kavand, mitte kasutusele võetud reklaamiteenus.
+20.11.2026 · täpsustatud 20.12.2026 · kavand, mitte kasutusele võetud reklaamiteenus.
+
+## 20.12.2026 täpsustus
+
+Kasutaja kinnitas, et eraldi reklaamipaigutuse (`top_ad`) sisu ei pea vastama
+näitamislehe tavapakkumiste liigile. Spordiklubi võib reklaamida Kuulutuste,
+Teenuste või Töö lehel. Reklaamija valib näitamislehe; see ei loo uut
+sisurubriiki ega kinnita kõigi kolme lehe ühendpaketti ühe hinnaga.
+Tavapakkumiste ja esiletõstmise (`featured`) otsingureeglid säilivad.
+
+Poliitilise ja vägivaldse reklaami keelule lisaks kinnitas kasutaja stardis
+relvade, hasartmängude, täiskasvanusisu ning kõrge riskiga investeerimispakkumiste
+reklaami keelu. Täpsemad [sisureeglid ja kontrollid](advertising-safety-policy-20261220.md)
+kehtivad kõigil näitamislehtedel.
+
+Reklaami põhivoog on [iseteenindus](advertising-pricing-self-service-plan.md).
+[Kohalik sihtimine](advertising-local-targeting-20261220.md) ja
+[sisemine AI-kontroll](advertising-ai-review-20261220.md) on uued ettepanekud.
+Need pole rakendatud ega ava klientidele tasulist AI-teenust.
 
 ## Otsus, mida praeguses profiilitöös arvestada
 
@@ -29,8 +47,8 @@ kontode andmeid ega õigusi ei muudeta selle kavandiga.
    „Tõsta esile”.
 2. Pilt, pealkiri, pakkuja ning sihtlink tulevad olemasolevast pakkumisest.
 3. Kasutaja näeb üht arusaadavat asukoha ja kestuse valikut, koguhinda ning
-   eelvaadet. Näiteks seitsmepäevane pakett on võimalik algus, mitte juba
-   kinnitatud hinnakiri.
+   eelvaadet. Kinnitatud 1/7/30 päeva hinnad on esiletõstmise puhul
+   100/300/700 Energyt; tasuline teenus on endiselt suletud.
 4. Tellimus kontrollitakse ja tasumine kinnitatakse. Avaldamise algus, lõpp ning
    olek on „Minu reklaamid” vaates nähtavad.
 
@@ -42,20 +60,16 @@ omaniku eraldi tavapärase pikendamiseta.
 
 ### Oma veebilehele suunav reklaam
 
-Alguses piisab lehe „Reklaami Selqiros” lühikesest päringuvormist. Päringu
-esitamine ei loo automaatselt avalikku profiili ega käivita tasulist kampaaniat.
-Esimeses vormis küsime kontaktisikut ja e-posti, reklaamija nime, sihtveebilehte,
-teemat/piirkonda ning soovitud perioodi. Reklaampilt, lõplik tekst ja vajalikud
-arveldusandmed täpsustatakse tellimuse kinnitamisel. Nii saab päringu teha ka
-inimene, kes ei soovi veel püsivat halduskontot.
-
-Kui tellimusi tekib piisavalt, lisame samale teekonnale iseteeninduse:
+Reklaamija koostab reklaami, näeb hinda ja jälgib tellimuse olekut
+iseteeninduses. Varasema käsitsi päringust alustava põhivoo asendab
+riigipõhise hinnastuse ja iseteeninduse plaan; päringuvorm võib aidata
+erisoovide korral. Avalik Selqiro profiil jääb valikuliseks.
 
 1. Reklaamija kinnitab e-posti või kasutab olemasolevat sisselogimist.
 2. Valib reklaami sihiks enda veebilehe või olemasoleva Selqiro objekti.
 3. Välise sihi korral lisab lühikese pealkirja, teksti ja ühe sobiva pildi/logo.
-4. Valib rubriigi/piirkonna ja perioodi ning näeb hinda ja lõplikku eelvaadet.
-5. Pärast ülevaatust ja makse kinnitust saab tellimuse olekut vaadata.
+4. Valib näitamislehe, pakutava sihtala ja perioodi ning näeb hinda ja lõplikku eelvaadet.
+5. Läbib vajalikud kontrollid, kinnitab tellimuse ja saab selle olekut vaadata.
 
 Püsiv ligipääs kampaaniatele ja arvetele on konto ka siis, kui avalikku profiili
 pole. Seda ei turundata eksitavalt täiesti kontovaba iseteenindusena.
@@ -80,9 +94,12 @@ kampaania olekut ning põhjendatult säilitatavaid arveldusandmeid.
 Varasemas kokkuleppes on üks kampaaniasüsteem, kohad `top_ad` ja `featured`,
 fikseeritud Energy hind ja kestus ning olemasoleva Selqiro objekti pildi
 taaskasutus. CPC-d, CPM-i, oksjonit ega eraldi reklaamirahakotti esimesse
-versiooni ei lisata. Sama objekti ei näidata samal lehel korraga ülemises
-reklaamis, esiletõstetud kaardina ja tavalises tulemuses. Pakkumine peab jätkuvalt
-sobima otsingu, rubriigi ja piirkonnaga.
+versiooni ei lisata. Esiletõstetud pakkumine võib olla eraldi reas ja
+tavaloendis ühe korra loomulikus järjekorras. Tavapakkumised ja `featured`
+peavad jätkuvalt sobima otsingu, rubriigi ning riigi/piirkonnaga. `top_ad`
+järgib valitud näitamislehte ja lubatud sihtala; selle sisu ei pea vastama
+lehe otsinguteemale ega tavapakkumiste kategooriale. Sisu lubatavuse,
+blokeerimise ja kehtivuse kontrollid jäävad alles.
 
 **Väline veebiaadress on selle varasema, ainult Selqiro objekte lubanud mudeli
 laiendus.** Soovitus on lisada samasse süsteemi eristatav väline siht ja piiratud
@@ -90,11 +107,11 @@ reklaamisisu. Välisreklaam sobib esialgu rahulikku ülemisse reklaamikohta;
 esiletõstetud otsingukaardid jäävad Selqiro päris pakkumistele. Nii ei paista
 väline veebireklaam olematu kohaliku pakkumisena.
 
-Kujunduses säilivad väike pilt/logo, reklaamija, teema/piirkond, pealkiri ja üks
+Kujunduses säilivad väike pilt/logo, reklaamija, sihtala, pealkiri ja üks
 tegevusnupp. Reklaam on tasulisena selgelt tähistatud. Hüpikaknaid,
 automaatesitusega videot, vilkuvaid bännereid ega kolmanda poole käivitatavat
-HTML/JavaScripti ei pakuta. Kategooria ja piirkonna järgi asjakohase näitamisega
-saab alustada ilma inimeste veebikäitumist mujal jälgimata.
+HTML/JavaScripti ei pakuta. Näitamislehe ja teadlikult valitud sihtala järgi
+saab reklaami näidata ilma inimeste veebikäitumist mujal jälgimata.
 
 Kasutajale tuleb enne ostu näidata konkreetne koguhind ja periood, mitte sundida
 teda reklaami lisamise kõrval keerulist punktiarvestust õppima. Olemasolev
@@ -133,17 +150,18 @@ reklaamijale antava väärtusega, mitte teiste portaalide oletatavate hindadega.
 
 ## Etapid
 
-1. Sulgeda avamisel mittevajalikud tasulised AI-päringud, kontrollida profiili
+1. Sulgeda avamisel mittevajalikud tasulised kasutaja AI-päringud, kontrollida profiili
    õigused ja andmete privaatsus ning teha lihtne profiiliredaktor.
 2. Ühendada profiilipilt ja avaliku profiili link sõnumitesse.
 3. Teha olemasolevate pakkumiste esiletõstmise väike tervik: tellimus,
    arvestus, kestus, märgistus, sobiv näitamine ja omanikupoolne haldus.
-4. Avada välisreklaami päringuvorm koos käsitsi ülevaatusega.
-5. Lisada välisreklaami iseteenindus siis, kui tegelik kasutus seda õigustab.
+4. Luua välisreklaami iseteenindus koos avaldamiseelsete kontrollide ja
+   erandite ülevaatusega.
+5. Ühendada kontrollitud reklaam tellimuse, reklaamimahu ja avaliku näitamisega.
 
-Etapid 3 ja 4 võivad vajaduse järgi osaliselt kattuda; reklaamipäringu vastuvõtt
-ei nõua valmis automaatset kampaaniamootorit. Päringuvormil ei lubata tasulist
-avaldamist enne, kui tellimuse täitmise ja lõpetamise protsess on olemas.
+Etapid 3 ja 4 võivad vajaduse järgi osaliselt kattuda; privaatne reklaamimustand
+ei nõua valmis kampaaniamootorit. Tasuline avaldamine vajab toimivat
+kontrolli, saadavuse, tellimuse täitmise ja lõpetamise protsessi.
 
 ## Ametlike lahenduste võrdlus, kontrollitud 20.11.2026
 

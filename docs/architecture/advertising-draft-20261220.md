@@ -1,53 +1,123 @@
-# Reklaami koostamise esimene etapp
+# Reklaamimustand kontol ja kohaliku sihtala valik
 
-20.12.2026 Europe/Tallinn.
+20.12.2026 · Europe/Tallinn. Rakenduse järgmine kandidaat; uue etapi Maci
+paigaldust ja Verceli Productioni pole veel kinnitatud. Senine paigaldatud
+ca488b7 salvestab mustandit brauserisse.
 
-Kasutaja soovis jätkata portaali arendamist ja reklaamide lisamist ajal,
-mil domeeni haldusligipääs ja e-posti seadistus on veel lahendamisel.
-Esimene arendatav tervik on olemasoleva kasutaja reklaamimustand ja eelvaade.
-See annab katsetatava tulemuse enne päris maksete ja avaliku reklaamikoha avamist.
+## Kasutaja teekond
 
-## Nähtav teekond
+Minu ala → Reklaam → Koosta reklaam. Kasutaja sisestab reklaamija nime,
+pealkirja, lühiteksti, ühe pildi/logo ja sihtlingi. Arvuti ja telefoni
+eelvaade säilitab nähtava „Reklaam” märgise.
 
-Minu ala → Reklaam → Koosta reklaam. Kasutaja lisab reklaamija nime,
-pealkirja, lühiteksti, ühe pildi/logo ja sihtlingi ning valib riigi ja rubriigi.
-Eelvaates saab vahetada arvuti ja telefoni esitust. Reklaam on eraldi
-tekstiga „Reklaam” märgistatud; esiletõstetud pakkumise kuldset tärni selle
-tähendusena ei kasutata.
+Valik „Näitamise leht” pakub Kuulutusi, Teenuseid ja
+Tööd. Lehe valik ei piira reklaamitavat teemat: näiteks spordiklubi võib
+valida ükskõik millise neist. Reklaami sisureeglid kehtivad kõigil lehtedel.
 
-Mustandi salvestamine säilitab teksti ja pildi sama brauseri samal
-veebiaadressil. Piirang on kasutajale kirjas: teise seadme või domeeni
-vahetusel mustand automaatselt kaasa ei tule. Viga ega teise akna uuem
-revisjon ei tohi anda eksitavat salvestamise kinnitust.
+Geograafiline ulatus on eraldi valik:
 
-See etapp ei aktiveeri reklaami, määra müügihinda ega tarbi Energyt.
-Valitud sihtriik ei ole avatud müügituru ega ostja maksuriigi kinnitus.
-Varem kinnitatud piiratud Energy ja rahvusvahelise arvelduse otsused säilivad.
+- **Kogu riik** — valitud riik.
+- **Kohalik piirkond** — sama riigi kinnitatud linn või asula ning
+  10, 25 või 50 km raadius. Uue mustandi raadiuse eeltäide on 25 km;
+  seda saab enne salvestamist muuta.
 
-## Järjekord
+Asula valitakse soovitustest. Ainult kirjutatud kohanimi ei kinnita
+sihtala. Riigivahetus ja kogu riigi valimine eemaldavad vana asulavaliku.
+Maakonda või osariiki asula asemel ei kinnitata. Selles etapis on
+asulavalik ja raadius; interaktiivse sihtala kaardi ning avaliku reklaami
+sobitamise võimekust see ei lisa.
 
-1. Koostamise ja eelvaate paigaldus ning kasutaja tegelik telefoni/arvuti katse.
-2. Ühine püsiv ostu- ja kasutustellimus ning Energy päritolu/arvestus.
-   Reklaami privaatne serverimustand ja kontrollitud failid ühendatakse sama
-   omandimudeliga. Reklaami hind ja perioodid vajavad eraldi otsust.
-3. Makse/tellimuse kinnituse järel avalik reklaamikoht koos selge sobivuse,
-   saadavuse, kestuse ja peatamise loogikaga. Tasulise avamise eeldused
-   on `docs/featured-paid-opening.md` ja rahvusvahelise arvelduse plaanis.
+## Kontole salvestamine ja vana brauserimustand
 
-Kohalik mustand ei ole alternatiiv serveri tellimusele. Täielik
-iseteenindus ja profiilita reklaamija teekond jäävad lõppeesmärgiks.
-Käsitsi e-kirjaga reklaamitellimuste põhivoogu ei taastata.
+„Salvesta mustand” säilitab teksti, sihtala ja ühe privaatse pildi serveris.
+Sama konto ja aktiivse profiiliga saab salvestatud mustandi teises seadmes
+uuesti avada. Muudatused salvestatakse teadliku tegevusega, mitte iga
+klahvivajutuse järel. Poolik sisu võib olla mustand; see ei ole avaldamisluba.
 
-## Säilivad varasemad otsused
+Ühe omaniku kohta on üks töötav mustand. Vanade testkontode mitme
+identiteedi puhul on iga aktiivse profiili mustand eraldi. Tavakasutaja
+avamismudel jääb üks konto ja üks valitud eraisiku või ettevõtte profiil.
 
-- Üks konto ja üks valitud eraisiku või ettevõtte avalik profiil;
-  olemasolevad mitme identiteediga testkontod säilivad.
-- Esiletõstetud pakkumine võib olla eraldi reas ja tavaloendis ühe korra
-  loomulikus järjekorras. 20.11 vana reklaamiplaani täieliku korduse
-  eemaldamise lause ei tühista hiljem vastu võetud avastusvaate käitumist.
-- Esiletõstmine ja reklaam kasutavad ühist Energy arvestust; AI-päringud
-  jäävad avamisel suletuks. Tervitus-Energy ettepanek ei muutu automaatseks grandiks.
-- Tavapärane kuulutamine ja leidmine ei sõltu tasulise võimaluse ostmisest.
+„Too selle brauseri mustand” loeb senist eraldi IndexedDB salvestust ja
+kopeerib selle kasutaja kinnitusega vormi. Koopia muutub salvestamata tööks,
+mille kontole kandmiseks tuleb vajutada „Salvesta mustand”. Vana brauseri
+originaali ei kustutata ega kirjutata üle. Import ei käivitu automaatselt.
 
-Teostuse detailid ja piirid: `src/features/advertising-draft/README.md`.
-Kontrollide kehtiv ulatus: `docs/continuity/CURRENT_STATE.json`.
+Serveri revisjon takistab kahes aknas või seadmes tehtud muudatuste vaikset
+ülekirjutamist. Ka kustutamine jätab revisjonimärgi, et vana avatud aken
+ei taastaks kustutatud mustandit. Võrgutõrke järel kontrollitakse konkreetse
+salvestuse tulemust eraldi lugemisega. Teadmata tulemus ei anna salvestamise
+kinnitust. Konflikti korral säilib kohalik töö kuni kasutaja valib
+serveriversiooni laadimise ja kinnitab kohaliku töö asendamise.
+
+Enne akna või seadme vahetamist tuleb muudatused salvestada. Olemasolev
+salvestamata töö hoiatus säilib; brauseri SPA Back/Forward kaitse pole
+täielik. See piirang ei muutu serverisse salvestamisega automaatselt.
+
+## Serveri ja privaatse meedia leping
+
+`app/api/v2/advertising-drafts/[action]/route.ts` pakub ainult autentitud
+POST-tegevusi: omaniku lugemine, salvestus, pildi üleslaadimine,
+üleslaadimise tulemuse kontroll ja praeguse mustandipildi lugemine.
+
+Server kinnitab kasutaja Authi kaudu ning SQL kontrollib iga omaniku
+toimingu juures konto seisundit, aktiivset profiili ja omandit. Brauseri
+saadetud kasutaja- või profiili-ID üksi ei anna õigust. SQL-i teenuse-
+funktsioonid on lubatud ainult serveri rollile; privaatsetel tabelitel
+pole brauseri lugemis- ega kirjutamispoliitikaid.
+
+Kohaliku mustandi keskpunkt tuleb olemasolevast muutumatust
+`discovery_private.centers` kirjest. Kontrollitakse valitud riiki,
+`city/locality` liiki ja 10/25/50 km valikut ning kopeeritakse kontrollitud
+asukoht mustandisse. Vabateksti ja brauseri koordinaate ei usaldata.
+See ei käivita veel külastajatele geograafilist reklaamivalikut.
+
+Pilt normaliseeritakse olemasoleva eraldatud pilditöötlusega WebP-ks.
+Üleslaetava faili ülempiir on 2 MiB ja serveri tulemuse piir 4 MiB;
+brauser valmistab suuremast valitud pildist sobiva üleslaadimise.
+Privaatne bucket on `listing-publication-private`, uus eraldi nimeruum
+`advertising-drafts-v1/`. Muutumatu failivõti saab ühe salvestusloa.
+Faili tegelik sisu loetakse ja kontrollitakse enne valmisoleku kinnitamist.
+API ei väljasta avalikku pildilinki; omaniku pildilugemine kontrollib ka
+praegust mustandirevisjoni.
+
+Eemaldatud ja poolelijäänud failide võtmed jäävad koristusjärjekorda ka
+pärast konto või profiili kustutamist. Koristus valib üksnes mustandist
+lahti seotud failid pärast ooteaega ja kontrollib kustutuse tulemust.
+Praegune piiratud koristus käivitub omaniku õnnestunud kirjutustoimingute
+järeltööna. Eraldi ajastatud koristust ega tegevusetu portaali tähtaegset
+koristust see kandidaat ei luba.
+
+## Paigaldus ja kontrollimise piir
+
+Uus `selqiro-reklaam-serverisse-20261220.zip` kasutab paigaldatud ca488b7
+ainsa vahetu eelkäijana. SQL lisab uue privaatse nimeruumi ühe kontrollitud
+tehinguga; seniste pakkumiste sisu ei teisendata. Tundmatu või osaline
+andmebaasi lähteseis peatab paigalduse. Eraldi lugemine peab kinnitama
+täpsed paigaldatud objektid ja õigused enne testitud commit'i push'i.
+
+SQL on `supabase/releases/advertising-drafts-v1/`, serveri leping failis
+`src/server/advertising-drafts/README.md` ja kliendi leping failis
+`src/features/advertising-draft/README.md`. Paigaldusjuhis ja tegelike
+katsete järjekord on `docs/continuity/HOSTED_PORTAL.md`.
+
+Kohalikud mudeli-, API- ja andmebaasikatsed, Maci paigaldus ning päris
+portaali kasutus on eraldi tõendid. Ühe läbimine ei kinnita teisi.
+
+## Järgmised reklaami etapid
+
+See kandidaat valmistab ette püsiva sisuversiooni ning sihtala. Avalik
+reklaam, ülevaatuse otsus, Google Web Risk, sisemine AI-kontroll, ajastatud
+reklaamivahetus ja ostu-/maksevoog ei ole selle etapiga avatud.
+
+Järgneb versiooniga seotud ülevaatus ja lingikontroll, seejärel hinnapakkumine,
+saadavus ja püsiv tellimus koos Energy päritolu ning makse/arvega.
+Kinnitatud üleriigiline hind on 1/7/30 päeva eest 200/800/2000 Energyt;
+ostu ülempiir 30 päeva. Kohalik ja ülemaailmne hind jäävad eraldi otsuseks.
+
+Senised esiletõstetud read jäävad käsitsi keritavaks. Kliendile pakutav
+tasuline AI-abi on jätkuvalt suletud. Tervitus-Energy ettepanek ei muutu
+automaatselt väljastatavaks saldoks. Seotud plaanid:
+`advertising-local-targeting-20261220.md`, `advertising-safety-policy-20261220.md`,
+`advertising-rotation-20261220.md`, `advertising-ai-review-20261220.md`
+ja `advertising-global-scope-20261220.md`.

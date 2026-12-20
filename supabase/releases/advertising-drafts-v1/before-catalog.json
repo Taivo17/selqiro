@@ -1,0 +1,581 @@
+{
+  "advertising": {
+    "schema": null,
+    "functions": [],
+    "relations": [],
+    "extra_types": [],
+    "default_acls": [],
+    "extra_objects": {
+      "operators": 0,
+      "collations": 0,
+      "conversions": 0,
+      "text_search": 0,
+      "operator_classes": 0,
+      "operator_families": 0
+    },
+    "storage_policy": [],
+    "api_permissions": [
+      {
+        "role": "anon",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      },
+      {
+        "role": "authenticated",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      },
+      {
+        "role": "service_role",
+        "tables": [],
+        "functions": [],
+        "private_schema": false
+      }
+    ],
+    "outside_triggers": []
+  },
+  "dependencies": {
+    "columns": [
+      {
+        "name": "account_user_id",
+        "type": "uuid",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "revision",
+        "type": "bigint",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "relation": "account_lifecycle_private.account_states"
+      },
+      {
+        "name": "banned_until",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "relation": "auth.users"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "auth.users"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "owner_user_id",
+        "type": "uuid",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_accounts"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.business_members"
+      },
+      {
+        "name": "business_account_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "relation": "public.identities"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "relation": "public.identities"
+      },
+      {
+        "name": "active_identity_id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "relation": "public.profiles"
+      },
+      {
+        "name": "allowed_mime_types",
+        "type": "text[]",
+        "relation": "storage.buckets"
+      },
+      {
+        "name": "file_size_limit",
+        "type": "bigint",
+        "relation": "storage.buckets"
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "relation": "storage.buckets"
+      },
+      {
+        "name": "public",
+        "type": "boolean",
+        "relation": "storage.buckets"
+      },
+      {
+        "name": "bucket_id",
+        "type": "text",
+        "relation": "storage.objects"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "relation": "storage.objects"
+      }
+    ],
+    "functions": [
+      {
+        "owner": "supabase_auth_admin",
+        "signature": "auth.role()",
+        "private_acl": null,
+        "definition_sha256": "c96a9358b02089b03f3962fd85c5f83c9d64f32240481915c0efe74398dc761b",
+        "private_api_execute": null
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_location_private.lock_owner(uuid,uuid)",
+        "private_acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "definition_sha256": "7d39a3c29df91691eaa90f4f47744176dc493c177988c4e77ad9256ddf695422",
+        "private_api_execute": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ]
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_location_private.require_account(uuid)",
+        "private_acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "definition_sha256": "e95d649dadf3a73887108c9d5b9961be4eb02966ed29be2e9e6b40fe837e2dcf",
+        "private_api_execute": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ]
+      },
+      {
+        "owner": "postgres",
+        "signature": "profile_location_private.valid_location(jsonb)",
+        "private_acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "EXECUTE"
+          }
+        ],
+        "definition_sha256": "b507565d60f6bd532f4756807d348077a7fb5fddca1ae9f9ec22de1be361a283",
+        "private_api_execute": [
+          {
+            "role": "anon",
+            "execute": false
+          },
+          {
+            "role": "authenticated",
+            "execute": false
+          },
+          {
+            "role": "service_role",
+            "execute": false
+          }
+        ]
+      }
+    ],
+    "storage_rls": {
+      "rls": true,
+      "force_rls": false
+    },
+    "browser_roles": [
+      {
+        "name": "anon",
+        "superuser": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "authenticated",
+        "superuser": false,
+        "bypass_rls": false
+      }
+    ],
+    "private_bucket": {
+      "id": "listing-publication-private",
+      "public": false,
+      "file_size_limit": 26214400,
+      "allowed_mime_types": [
+        "application/octet-stream",
+        "image/webp"
+      ]
+    },
+    "canonical_relations": [
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "centers",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "id",
+            "type": "uuid",
+            "default": "gen_random_uuid()",
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "location",
+            "type": "jsonb",
+            "default": null,
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "location_hash",
+            "type": "bytea",
+            "default": null,
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "country_code",
+            "type": "text",
+            "default": null,
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "default": "clock_timestamp()",
+            "not_null": true
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX centers_location_hash_key ON discovery_private.centers USING btree (location_hash)"
+          },
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX centers_pkey ON discovery_private.centers USING btree (id)"
+          }
+        ],
+        "policies": 0,
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "centers_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((country_code = (location ->> 'country_code'::text)))"
+          },
+          {
+            "name": "centers_check1",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((location_hash = sha256(convert_to((location)::text, 'UTF8'::name))))"
+          },
+          {
+            "name": "centers_country_code_fkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "FOREIGN KEY (country_code) REFERENCES discovery_private.countries(code)"
+          },
+          {
+            "name": "centers_created_at_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (isfinite(created_at))"
+          },
+          {
+            "name": "centers_location_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK (profile_location_private.valid_location(location))"
+          },
+          {
+            "name": "centers_location_hash_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((octet_length(location_hash) = 32))"
+          },
+          {
+            "name": "centers_location_hash_key",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "UNIQUE (location_hash)"
+          },
+          {
+            "name": "centers_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (id)"
+          }
+        ],
+        "api_permissions": [
+          {
+            "role": "anon",
+            "table": false,
+            "schema": false,
+            "columns": false
+          },
+          {
+            "role": "authenticated",
+            "table": false,
+            "schema": false,
+            "columns": false
+          },
+          {
+            "role": "service_role",
+            "table": false,
+            "schema": false,
+            "columns": false
+          }
+        ]
+      },
+      {
+        "acl": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          }
+        ],
+        "rls": true,
+        "kind": "r",
+        "name": "countries",
+        "owner": "postgres",
+        "columns": [
+          {
+            "acl": null,
+            "name": "code",
+            "type": "text",
+            "default": null,
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "en",
+            "type": "text",
+            "default": null,
+            "not_null": true
+          },
+          {
+            "acl": null,
+            "name": "et",
+            "type": "text",
+            "default": null,
+            "not_null": true
+          }
+        ],
+        "indexes": [
+          {
+            "ready": true,
+            "valid": true,
+            "definition": "CREATE UNIQUE INDEX countries_pkey ON discovery_private.countries USING btree (code)"
+          }
+        ],
+        "policies": 0,
+        "force_rls": false,
+        "constraints": [
+          {
+            "name": "countries_code_check",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "CHECK ((code ~ '^[A-Z]{2}$'::text))"
+          },
+          {
+            "name": "countries_pkey",
+            "deferred": false,
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (code)"
+          }
+        ],
+        "api_permissions": [
+          {
+            "role": "anon",
+            "table": false,
+            "schema": false,
+            "columns": false
+          },
+          {
+            "role": "authenticated",
+            "table": false,
+            "schema": false,
+            "columns": false
+          },
+          {
+            "role": "service_role",
+            "table": false,
+            "schema": false,
+            "columns": false
+          }
+        ]
+      }
+    ],
+    "unexpected_overloads": []
+  }
+}

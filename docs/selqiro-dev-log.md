@@ -4777,3 +4777,42 @@ läbisid. Kandidaadi ainus vanem on paigaldatud a88ae1c ja täielik puu
 sisaldab dac4347 hinnastuse/dokumentide alust ning seda reklaamietappi.
 Varasem hinnastusharu säilib. SQL-i ega sõltuvusi ei lisata, Energy ega
 raha ei liigu. Käsk ja järgmised kasutuskatsed on HOSTED_PORTAL.md-s.
+
+
+## 20.12.2026 — reklaamimustand kontole ja kohalik sihtala
+
+Järgmine kandidaat lisab ühe privaatse serverimustandi aktiivse omaniku
+kohta. Tekst, sihtala ja üks privaatne pilt saab pärast teadlikku
+salvestamist teises seadmes jätkata. Varasema IndexedDB mustandi
+toomine vormi on eraldi tegevus; vana brauserikoopia jääb alles.
+Näitamise leht on reklaami teemast sõltumatu. Ulatus on kogu riik või
+sama riigi kinnitatud linna/asula keskpunkt ja 10/25/50 km, vaikimisi 25.
+
+Server kinnitab Authi ning iga omaniku SQL-toimingu juures konto seisundi
+ja aktiivse profiili. Revisjonivõrdlus väldib kahe seadme vaikset
+ülekirjutamist. Hilinenud või kadunud vastuse järel loetakse konkreetset
+tulemust; kirjutust ei korrata pimesi. Ristülevaatuses parandati stabiilne
+mustandi-ID pildi järel ebaõnnestunud esmasalvestusel ning pildi reserveerimisel
+tekkiva konflikti jõudmine olemasolevasse teadliku taaslaadimise voogu.
+
+Pilt töödeldakse eraldatud serveriprotsessis ja talletatakse olemasoleva
+privaatse bucketi uude kaitstud nimeruumi. Meedia loetakse tagasi ja
+kinnitatakse enne sidumist. Uus privaatne SQL lisatakse ühe tehinguga;
+algseisu, õigusi ja lõpptulemust kontrollitakse eraldi. Varasemad
+Authi/asukoha funktsioonid ning provider CLI jäävad samaks. Koristus on
+piiratud järeltöö pärast omaniku kirjutust, mitte uus ajastatud teenus.
+
+133/133 rakenduse testi, 29/29 native PostgreSQL 17.6 katset ja 11/11
+paigaldusadapteri kontrolli läbisid. Sihitud ESLint ning värske build koos
+tüübikontrolliga läbisid; pilditöötlusfailid ja Sharp on uue route'i jäljes.
+Lõpliku SQL-kommentaari järel kontrolliti SQL-i/adapterit uuesti ning
+rakendussisend säilis. Päris brauserikatset Chromiumi puudumisel ei tehtud.
+Maci paigaldus, sama commit'i Ready / Production ning arvuti/telefoni
+tegelik kasutus kinnitatakse eraldi.
+
+Uus haru work/reklaam-serverisse-20261220 põhineb ca488b7 otsesel vanemal
+ja sisaldab da3ac229 plaaniotsuseid. Uus ZIP on
+selqiro-reklaam-serverisse-20261220.zip; senised pakid säilivad. Avalikku
+reklaami, Web Riski/AI-kontrolli, ajastatud vahetust ega Energy/maksevoogu
+veel ei avata. Järgneb konkreetse sisuversiooni ülevaatus ja lingikontroll.
+Tõend: docs/continuity/proofs/advertising-server-20261220/verification.json.

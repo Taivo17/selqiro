@@ -11,7 +11,7 @@ const {
   validateAdvertisingDraftFields: validate,
   normalizeAdvertisingDestination: destination,
 } = load('src/features/advertising-draft/model/creative.ts');
-const valid = (overrides = {}) => ({advertiserName: 'Näidispood', headline: 'Leia uus lemmik',
+const valid = (overrides = {}) => ({...empty, advertiserName: 'Näidispood', headline: 'Leia uus lemmik',
   description: 'Vaata meie tooteid ja võta ühendust.', destinationUrl: 'https://example.com/products',
   countryCode: 'EE', surface: 'products', ...overrides});
 
@@ -37,7 +37,7 @@ test('empty and partly typed drafts round-trip exactly without becoming ready', 
 
 test('persistence refuses wrong versions, extra fields, invalid types and broken JSON', () => {
   for (const value of [null, {}, '', '{', '[]', '{}',
-    JSON.stringify({version: 2, fields: valid()}),
+    JSON.stringify({version: 99, fields: valid()}),
     JSON.stringify({version: 1, fields: valid(), active: true}),
     JSON.stringify({version: 1, fields: valid({published: true})}),
     JSON.stringify({version: 1, fields: valid({headline: 123})}),
@@ -110,4 +110,27 @@ test('the draft codec copies data and excludes account, payment, price and activ
   assert.equal(target.kind, 'selqiro'); // Classification is not an ownership/eligibility result.
   assert.equal(target.eligible, undefined);
   assert.equal(restored.purchasable, undefined);
+});
+
+test('legacy browser drafts upgrade to country targeting without losing their text', () => {
+  const legacy = {advertiserName: 'Klubi', headline: 'Trenn', description: 'Sport', destinationUrl: 'https://example.com', countryCode: 'EE', surface: 'jobs'};
+  const restored = parse(JSON.stringify({version: 1, fields: legacy}));
+  assert.deepEqual(restored, {...legacy, scope: 'country', centerId: '', radiusKm: '25'});
+  assert.equal(JSON.parse(serialize(restored)).version, 2);
+  assert.deepEqual(parse(serialize(restored)), restored);
+});
+
+test('local target accepts only three bounded radii and an explicit center while unfinished drafts remain saveable', () => {
+  const centerId = '12345678-1234-4234-8234-123456789012';
+  for (const radiusKm of ['10', '25', '50']) {
+    const fields = valid({scope: 'local', centerId, radiusKm});
+    assert.deepEqual(parse(serialize(fields)), fields); assert.deepEqual(validate(fields), {});
+  }
+  const unfinished = valid({scope: 'local'});
+  assert.deepEqual(parse(serialize(unfinished)), unfinished);
+  assert.equal(validate(unfinished).centerId, 'placeRequired');
+  for (const extra of [{radiusKm: '51'}, {radiusKm: '0'}, {radiusKm: 50}, {centerId: 'free text'},
+    {centerId, countryCode: ''}, {scope: 'country', centerId}, {latitude: 58.8}, {scope: 'world'}]) {
+    assert.throws(() => serialize(valid({scope: 'local', ...extra})), /advertising_draft_invalid/);
+  }
 });

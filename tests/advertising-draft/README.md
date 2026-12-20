@@ -1,11 +1,12 @@
 # Advertising draft browser fixture
 
 This isolated fixture imports the real advertisement editor, fields, preview,
-draft session, owner lease, IndexedDB store and photo processing. It creates no
+draft session, owner lease and photo processing. It creates no
 production route and does not change application authentication. The only
-module replacements are Next Link (an ordinary anchor) and the language
-provider (an ET/EN context). Its page shell and three actor contexts are
-synthetic.
+module replacements are Next Link (an ordinary anchor), the language provider
+(an ET/EN context) and the server store (an isolated synthetic IndexedDB store).
+Its page shell and three actor contexts are synthetic. The account-store
+simulation uses a separate database from the preserved browser draft import.
 
 ## Prerequisites
 
@@ -49,8 +50,8 @@ and closes when the test ends.
 
 ## Intended assertions
 
-- Explicitly saving six draft fields persists them across a real IndexedDB
-  reload.
+- Explicitly saving draft fields persists them across the synthetic account
+  store's IndexedDB reload.
 - JPG, PNG and WebP photo previews load. An unsupported replacement keeps the
   previous photo. Saving and reloading restores photo bytes.
 - Legacy profiles A/B on one synthetic account and profile C on another account
@@ -83,8 +84,9 @@ interaction. Source changes during a run make the result fail.
 This fixture does not verify the real signed-in account wrapper, Supabase
 authorization, real Next.js client-router transitions, browser Back/Forward
 navigation, mobile browser chrome or production deployment. It does not cover
-server draft storage, campaign activation, payment, invoice generation or a
-remote media upload. The header-anchor check exercises the document click
+real server draft storage or authorization, local place lookup, campaign
+activation, payment, invoice generation or a remote media upload.
+The header-anchor check exercises the document click
 guard through a same-origin anchor; it is not proof of all application routes.
 
 In the current preparation environment the isolated bundle compiled, but the

@@ -153,7 +153,7 @@ test('failed discard leaves the current content intact until a successful tombst
 
 test('malformed stored content, incompatible images and invalid revisions fail closed without overwrite', async () => {
   const invalidRecords = [
-    record({...data(), fields: '{'}), record({...data(), fields: JSON.stringify({version: 2, fields: empty})}),
+    record({...data(), fields: '{'}), record({...data(), fields: JSON.stringify({version: 99, fields: empty})}),
     record({...data(), photos: [photo(1), photo(2)]}), record({...data(), photos: [photo(1, 'image/gif')]}),
     record({...data(), photos: [{...photo(), bytes: new Blob([],{type:'image/png'})}]}),
     record({...data(), photos: [{...photo(), type: 'image/jpeg'}]}),
@@ -216,4 +216,36 @@ test('subscriptions are removable and no-context sessions neither read nor write
   const blocked = session(db.store, () => {throw new Error('unavailable owner');});
   await blocked.load(); await blocked.save(); await blocked.discard();
   assert.equal(db.reads, 1); assert.equal(db.writes.length, 1); cleared(blocked.getState());
+});
+
+test('explicit old-browser import keeps the server CAS base and writes only on Save', async () => {
+  const db = memory(record(data('Server'), id(7))), editor = session(db.store);
+  await editor.load(); editor.importDraft(record(data('Browser'), id(9)));
+  assert.equal(editor.getState().fields.headline, 'Browser'); assert.equal(editor.getState().dirty, true);
+  assert.notEqual(editor.getState().photo.id, id(3)); // A copied source gets its own private upload identity.
+  assert.equal(db.writes.length, 0); assert.equal(parse(db.record.draft.fields).headline, 'Server');
+  await editor.save(); assert.equal(db.writes[0].expected, id(7));
+  assert.equal(parse(db.record.draft.fields).headline, 'Browser');
+  editor.importDraft(record({...data(), fields: '{'}));
+  assert.equal(editor.getState().fields.headline, 'Browser'); assert.equal(editor.getState().error, 'invalidDraft');
+});
+
+test('changing country or broadening the scope clears the former local center', async () => {
+  const editor = session(memory().store); await editor.load();
+  editor.change('countryCode', 'EE'); editor.change('scope', 'local'); editor.change('centerId', id(4));
+  editor.change('countryCode', 'FI'); assert.equal(editor.getState().fields.centerId, '');
+  assert.equal(editor.getState().fields.scope, 'local');
+  editor.change('centerId', id(5)); editor.change('scope', 'country');
+  assert.equal(editor.getState().fields.centerId, '');
+});
+
+test('an unconfirmed remote save remains blocked with local edits until explicit reload', async () => {
+  const db = memory(record());
+  const editor = session({...db.store, compareAndWrite: async () => {throw new Error('advertising_draft_outcome_unknown');}});
+  await editor.load(); editor.change('headline', 'Keep my work'); await editor.save();
+  assert.equal(editor.getState().phase, 'blocked'); assert.equal(editor.getState().error, 'outcomeUnknown');
+  editor.change('description', 'Additional local work');
+  assert.equal(editor.getState().error, 'outcomeUnknown'); assert.equal(editor.getState().fields.headline, 'Keep my work');
+  await editor.save(); await editor.discard(); assert.equal(db.writes.length, 0);
+  await editor.load(); assert.equal(editor.getState().phase, 'ready'); assert.equal(editor.getState().error, null);
 });

@@ -1,0 +1,79 @@
+{
+  "format": "selqiro-advertising-server-verification-v1",
+  "recorded_on": "2026-12-20 Europe/Tallinn",
+  "installed_base": "ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8",
+  "documented_plan_source": "da3ac229dadd03ab784609bdb13bc6c698bd5eea",
+  "candidate_branch": "work/reklaam-serverisse-20261220",
+  "scope": "Private account-bound advertisement drafts with one private image, revision CAS, explicit browser-draft import, independent display page, and same-country canonical city/locality with 10/25/50 km radius. Public advertising and paid activation remain closed.",
+  "source_checks": {
+    "node_tests": {
+      "passed": 133,
+      "failed": 0,
+      "skipped": 0,
+      "groups": {
+        "advertising_client": 47,
+        "advertising_server": 23,
+        "closed_pricing": 20,
+        "existing_drafts": 43
+      }
+    },
+    "focused_eslint": "PASS",
+    "fresh_build": "PASS",
+    "required_routes_present": [
+      "/v2/news/page",
+      "/v2/page",
+      "/v2/products/page",
+      "/v2/services/page",
+      "/v2/jobs/page",
+      "/v2/messages/page",
+      "/v2/messages/[conversationId]/page",
+      "/v2/my-area/page",
+      "/v2/my-area/advertising/page",
+      "/v2/profile/[slug]/page",
+      "/api/v2/advertising-drafts/[action]/route"
+    ],
+    "image_worker_and_sharp_traced": true,
+    "application_input_drift": []
+  },
+  "native_database": {
+    "engine": "PostgreSQL 17.6",
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "boundary": "Disposable local native database, synthetic account/media/center rows and exact retained function-definition pins. No hosted database call.",
+    "baseline_sha256": "29b9df7b69c3eeb83bd17e8a7d2ed53fc24fcf983979524e8f8da46a570c607c",
+    "installed_sha256": "ef1e8cc4d7f1fc44ae188985713bc5502fecd269ade9e2ca07ef2bfce467bc10"
+  },
+  "release_adapter": {
+    "passed": 11,
+    "failed": 0,
+    "selected_test_files": 13,
+    "retained_runtime_sources": 18,
+    "unchanged_runtime_sources": 15,
+    "display_only_runtime_sources": 3,
+    "display_only_string_changes": 7,
+    "boundary": "Offline isolated tests run the accepted runtime with simulated transport boundaries. The actual candidate archive is separately bound to genuine Git objects and verified source inputs."
+  },
+  "browser": {
+    "status": "NOT_EXECUTED",
+    "executed_cases": 0,
+    "screenshots": 0,
+    "reason": "Compatible Chromium executable unavailable. Client fixture is an isolated UI test adapter and does not prove real API/Auth/Storage or Production rendering."
+  },
+  "boundaries": [
+    "Fresh build used synthetic Supabase configuration.",
+    "No Mac installation, new Vercel Production deployment, live owner/photo API or user-facing mobile/desktop acceptance is claimed.",
+    "Exact candidate commit/tree and archive bytes are bound by the external sealed manifest; this in-commit record does not contain its own commit hash.",
+    "A generated SQL metadata comment changed during the initial run. Final SQL and release gates were rerun with unchanged application/build inputs; original evidence was retained.",
+    "Cleanup is bounded and opportunistic after owner writes, with a 24-hour grace period; no idle-period cron guarantee."
+  ],
+  "verified_source_files": 1155,
+  "application_inputs_manifest_sha256": "e821ca0c8c5bc368e11df54a6b68151b407989af35b3a279767f10cf49ce032e",
+  "logs_sha256": {
+    "selected-tests.log": "6187c716ea0a5220f4bb7439a12cf8c9c357284667aca47f0ea3f4eb89decc86",
+    "focused-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-sql.log": "86e541ce49cd3a624c5477d42cb9e97314239298a1372dfc0524f386674f8ad7",
+    "release-package-tests.log": "f713443e60283d443b887eabeb9cacae8257f7568f0f9e99425ea526bfc0525b",
+    "fresh-build.log": "8b9e0674e0efb52814b5a65381136370b3e60b87701a6564fb33d72a24a5ac85"
+  }
+}

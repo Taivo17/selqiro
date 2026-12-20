@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { prepareListingPhoto } from "../../../entities/listing/model/listingPhotoPreparation";
+import { prepareAdvertisingPhoto } from "./prepareAdvertisingPhoto";
 import { readSelectedImageInfo } from "../../../shared/media/localImageHeader";
 import { EDITABLE_DRAFT_LIMITS, type EditableDraftPhoto } from "../../../shared/drafts/editableDraftStore";
 import type { AdvertisingDraftSession } from "./draftSession";
@@ -33,12 +33,12 @@ export function useAdvertisingPhoto(session: AdvertisingDraftSession, photo: Edi
     try {
       if (file.size < 1 || file.size > EDITABLE_DRAFT_LIMITS.photoBytes
         || (file.type && !["image/jpeg", "image/png", "image/webp"].includes(file.type))) throw new Error("image_rejected");
-      const result = await prepareListingPhoto(file, abort.signal);
-      const info = await readSelectedImageInfo(result.bytes, () => {if (!current()) throw new Error("aborted");});
+      const bytes = await prepareAdvertisingPhoto(file, abort.signal);
+      const info = await readSelectedImageInfo(bytes, () => {if (!current()) throw new Error("aborted");});
       if (!current()) return;
       session.setPhoto(Object.freeze({id: crypto.randomUUID(), name: file.name.slice(0, 1024), type: info.mime,
         lastModified: Number.isSafeInteger(file.lastModified) && file.lastModified >= 0 ? file.lastModified : Date.now(),
-        bytes: new Blob([result.bytes], {type: info.mime})}));
+        bytes: new Blob([bytes], {type: info.mime})}));
       setProcessing(false);
     } catch {if (current()) {setError(true); setProcessing(false);}}
   }

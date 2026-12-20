@@ -1,5 +1,6 @@
-/* Real Chromium + actual advertisement editor/session/IndexedDB/photo hooks.
- * Only actor binding, page shell, language context and Next Link are synthetic. */
+/* Real Chromium + actual advertisement editor/session/photo hooks.
+ * Server storage is replaced with isolated synthetic IndexedDB persistence;
+ * actor binding, page shell, language context and Next Link are synthetic. */
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs/promises");
@@ -9,7 +10,7 @@ const root = path.resolve(__dirname, "../..");
 const output = path.resolve(process.env.SELQIRO_ADVERTISING_BROWSER_OUTPUT || path.join(root, "../evidence"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const proof = {format: "selqiro-advertising-draft-browser-v1", startedAt: new Date().toISOString(), status: "NOT_RUN",
-  boundary: "Actual advertisement editor, preview, session, IndexedDB store, owner lease and photo processing in Chromium. Synthetic authenticated actor and shell. No live auth, server draft persistence, payment, campaign, real upload or production action.",
+  boundary: "Actual advertisement editor, preview, session, owner lease and photo processing in Chromium. Server store replaced by isolated IndexedDB simulation; synthetic authenticated actor and shell. No live auth, server authorization, payment, campaign, real upload or production action.",
   cases: [], failures: [], screenshots: [], inputs: [], externalRequests: [], pageErrors: []};
 
 async function files(dir) {
@@ -23,6 +24,7 @@ async function bundle() {
   const mockSources = {
     "next/link": "import React from 'react';export default function Link({href,children,prefetch,...props}){return <a href={href} {...props}>{children}</a>;}",
     "src/shared/i18n/V2LanguageProvider.tsx": `export {useFixtureTranslation as useV2Translation} from ${JSON.stringify(fixture)};`,
+    "src/features/advertising-draft/model/serverDraftStore.ts": `import {createEditableDraftStore} from ${JSON.stringify(path.join(root, "src/shared/drafts/editableDraftStore.ts"))}; export function createServerAdvertisingDraftStore(owner,lease){return createEditableDraftStore(owner,{namespace:'advertising-create',canAct:()=>lease.current(owner)&&!!lease.getActor(),factory:{open:(name,version)=>indexedDB.open('synthetic-account-'+name,version)}});}`,
   };
   const mocks = new Map();
   for (const [index, [name, content]] of Object.entries(mockSources).entries()) {
@@ -64,7 +66,7 @@ async function ready(page, origin) {
   await page.waitForFunction(() => !document.querySelector('[name="headline"]').disabled);
 }
 async function saved(page) {
-  await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(element => element.textContent.startsWith("Salvestatud selles brauseris"))
+  await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(element => element.textContent.startsWith("Salvestatud sinu kontole"))
     && [...document.querySelectorAll("button")].find(button => button.textContent === "Salvesta mustand")?.disabled);
 }
 async function content(page, headline = "Sinu järgmine hea leid") {
@@ -131,7 +133,7 @@ async function upload(page, file) {
     await page.waitForFunction(() => document.querySelector('[name="headline"]').value === "Sinu järgmine hea leid");
     assert.equal(await field(page, "countryCode").inputValue(), "EE");
     assert.equal(await field(page, "surface").inputValue(), "services");
-    proof.cases.push({name: "Explicit save and real IndexedDB reload restore six draft fields"});
+    proof.cases.push({name: "Explicit save and isolated synthetic account-store reload restore draft fields"});
 
     const sharp = require("sharp");
     const logo = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320"><rect width="640" height="320" fill="#e6f4f0"/><circle cx="320" cy="160" r="100" fill="#006d5b"/><path d="M265 195V125h25l60 70v-70h25v70h-25l-60-70v70Z" fill="#fff"/></svg>');
@@ -164,7 +166,7 @@ async function upload(page, file) {
     await field(page, "headline").fill("Esimeses aknas salvestatud");
     await field(second, "headline").fill("Teise akna salvestamata muudatus");
     await save(page).click(); await saved(page);
-    await save(second).click(); await second.getByRole("alert").filter({hasText: "Mustandit muudeti teises aknas"}).waitFor();
+    await save(second).click(); await second.getByRole("alert").filter({hasText: "Salvestatud mustand on vahepeal muutunud"}).waitFor();
     assert.equal(await field(second, "headline").inputValue(), "Teise akna salvestamata muudatus");
     second.once("dialog", dialog => dialog.accept());
     await second.getByRole("button", {name: "Laadi salvestatud mustand", exact: true}).click();

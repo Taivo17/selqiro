@@ -11,7 +11,7 @@ export type AdvertisingDraftState = Readonly<{
   photo: EditableDraftPhoto | null;
   dirty: boolean;
   savedAt: number | null;
-  error: "loadFailed" | "saveFailed" | "conflict" | "invalidDraft" | null;
+  error: "loadFailed" | "saveFailed" | "imageSaveFailed" | "conflict" | "outcomeUnknown" | "invalidDraft" | null;
 }>;
 type Options = Readonly<{ store: EditableDraftStore; canAct: () => boolean; uuid?: () => string }>;
 const empty = (phase: AdvertisingDraftState["phase"]): AdvertisingDraftState => Object.freeze({
@@ -55,8 +55,8 @@ function bindRecord(value: unknown): EditableDraftRecord | null {
       fields: draft.fields as string, photos: Object.freeze(photos)})});
 }
 
-/** Private same-browser explicit saves only. This class has no publication,
- * payment, ownership-verification or server-side persistence authority. A
+/** Private explicit saves through a bound store. This class has no publication,
+ * payment or ownership-verification authority. A
  * session belongs to one fixed owner context and cannot be revived after loss. */
 export class AdvertisingDraftSession {
   private state = empty("loading");
@@ -126,10 +126,12 @@ export class AdvertisingDraftSession {
     if (!Object.hasOwn(EMPTY_ADVERTISING_DRAFT_FIELDS, field)) return;
     if (this.state.fields[field] === value) return;
     let fields: AdvertisingDraftFields;
-    try {fields = parseAdvertisingDraftFields(serializeAdvertisingDraftFields({...this.state.fields, [field]: value}))!;}
-    catch {this.publish({...this.state, error: this.state.error === "conflict" ? "conflict" : "invalidDraft"}); return;}
+    const resetPlace = field === "countryCode" || field === "scope" && value === "country";
+    try {fields = parseAdvertisingDraftFields(serializeAdvertisingDraftFields({...this.state.fields, [field]: value,
+      ...(resetPlace ? {centerId: ""} : {})}))!;}
+    catch {this.publish({...this.state, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : "invalidDraft"}); return;}
     this.editVersion++;
-    this.publish({...this.state, fields, dirty: true, error: this.state.error === "conflict" ? "conflict" : null});
+    this.publish({...this.state, fields, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
   };
 
   setPhoto = (value: EditableDraftPhoto | null): void => {
@@ -137,11 +139,28 @@ export class AdvertisingDraftSession {
       || this.baseRevision === undefined) return;
     let photo: EditableDraftPhoto | null;
     try {photo = bindPhoto(value);} catch {
-      this.publish({...this.state, error: this.state.error === "conflict" ? "conflict" : "invalidDraft"}); return;
+      this.publish({...this.state, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : "invalidDraft"}); return;
     }
     if (photo === null && this.state.photo === null) return;
     this.editVersion++;
-    this.publish({...this.state, photo, dirty: true, error: this.state.error === "conflict" ? "conflict" : null});
+    this.publish({...this.state, photo, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
+  };
+
+  /** Deliberately copies an old browser draft into the working form. The current
+   * server revision stays authoritative and the browser original is untouched. */
+  importDraft = (value: EditableDraftRecord): void => {
+    if (!this.writable()) return;
+    try {
+      const record = bindRecord(value);
+      if (!record?.draft) throw invalid();
+      const fields = parseAdvertisingDraftFields(record.draft.fields)!;
+      const originalPhoto = record.draft.photos[0];
+      const photoId = originalPhoto ? (this.options.uuid ?? (() => crypto.randomUUID()))() : null;
+      if (photoId !== null && !uuid(photoId)) throw invalid();
+      const photo = originalPhoto ? Object.freeze({...originalPhoto, id: photoId!}) : null;
+      this.editVersion++;
+      this.publish({...this.state, fields, photo, dirty: true, error: null});
+    } catch {this.publish({...this.state, error: "invalidDraft"});}
   };
 
   private writable(): boolean {
@@ -150,7 +169,9 @@ export class AdvertisingDraftSession {
 
   private writeFailed(error: unknown) {
     const conflict = error instanceof Error && error.message === "editable_draft_conflict";
-    this.publish({...this.state, phase: conflict ? "blocked" : "ready", error: conflict ? "conflict" : "saveFailed"});
+    const unknown = error instanceof Error && error.message === "advertising_draft_outcome_unknown";
+    const image = error instanceof Error && error.message === "advertising_image_save_failed";
+    this.publish({...this.state, phase: conflict || unknown ? "blocked" : "ready", error: conflict ? "conflict" : unknown ? "outcomeUnknown" : image ? "imageSaveFailed" : "saveFailed"});
   }
 
   save = async (): Promise<void> => {
@@ -163,6 +184,10 @@ export class AdvertisingDraftSession {
       const photo = bindPhoto(this.state.photo);
       draft = Object.freeze({draftId, contentRevision, fields: serializeAdvertisingDraftFields(this.state.fields),
         photos: Object.freeze(photo ? [photo] : [])});
+      // Private image reservations bind to this ID before the metadata save.
+      // Keep it stable after a known failure so an explicit retry can reuse
+      // the same owned asset instead of orphaning it under another draft.
+      this.draftId = draftId;
     } catch {this.publish({...this.state, error: "saveFailed"}); return;}
     const edited = this.editVersion, operation = ++this.operation, base = this.baseRevision!;
     this.pending = "save"; this.publish({...this.state, phase: "saving", error: null});
@@ -176,6 +201,16 @@ export class AdvertisingDraftSession {
       this.publish({...this.state, phase: "ready", dirty: edited !== this.editVersion, savedAt: record.savedAt, error: null});
     } catch (error) {if (this.current(operation)) this.writeFailed(error);}
     finally {if (operation === this.operation) this.pending = null;}
+  };
+
+  /** Deliberate user retry creates a new upload identity. An older uncertain
+   * image upload is never resent under its existing ID. */
+  retryPhotoSave = async (): Promise<void> => {
+    if (!this.writable() || this.state.error !== "imageSaveFailed" || !this.state.photo) return;
+    const id = (this.options.uuid ?? (() => crypto.randomUUID()))();
+    if (!uuid(id)) return;
+    this.setPhoto({...this.state.photo, id});
+    await this.save();
   };
 
   discard = async (): Promise<void> => {

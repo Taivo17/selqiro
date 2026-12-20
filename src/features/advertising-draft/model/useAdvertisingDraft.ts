@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { createEditableDraftStore } from "../../../shared/drafts/editableDraftStore";
 import { AdvertisingDraftSession } from "./draftSession";
+import { createServerAdvertisingDraftStore } from "./serverDraftStore";
 import type { AdvertisingDraftOwner, AdvertisingDraftOwnerLease } from "./ownerLease";
 
 export function useAdvertisingDraft(owner: AdvertisingDraftOwner, lease: AdvertisingDraftOwnerLease) {
@@ -11,11 +11,9 @@ export function useAdvertisingDraft(owner: AdvertisingDraftOwner, lease: Adverti
   useEffect(() => {
     let live = true;
     // Focus revalidation keeps this owner. An explicit switch revokes the
-    // lease, including pending IndexedDB operations and native image pickers.
+    // lease, including pending server operations and native image pickers.
     const canAct = () => live && lease.current(owner);
-    const session = new AdvertisingDraftSession({store: createEditableDraftStore(owner, {
-      namespace: "advertising-create", canAct,
-    }), canAct});
+    const session = new AdvertisingDraftSession({store: createServerAdvertisingDraftStore(owner, lease), canAct});
     const update = () => {if (live) setBinding({session, state: session.getState()});};
     const unsubscribe = session.subscribe(update);
     update();
