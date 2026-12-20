@@ -1,104 +1,123 @@
-# Selqiro — serverimustandi paigalduskandidaat
+# Selqiro — reklaam telefonis kinnitatud; Minu teadete telefoniparandus
 
-Seis: 20.12.2026 Europe/Tallinn. Paigaldatud commit on
-**ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8**, puu
-`206aa698a8f4f85f54ea7a24268f2fcdf179006b`; ainus vahetu vanem on a88ae1c.
-Sõltumatu remote main lugemine kinnitas sama commit’i.
+Seis: 20.12.2026 Europe/Tallinn. **Productionis on endiselt 6f6c090**.
+Reklaami salvestatud mustandi taastumine päris telefonis on nüüd kasutaja
+kinnituse ja piltidega vastu võetud. Minu teadete telefonipaigutuse parandus
+on eraldi uus kandidaat; selle Maci paigaldus ja Productioni kasutus ei ole
+veel kinnitatud.
 
-## Uus kandidaat: mustand kontole ja kohalik sihtala
+## Paigaldatud lähteversioon ja senine vastuvõtt
 
-Uus tööharu on `work/reklaam-serverisse-20261220`; selle kandidaadi ainus
-vahetu eelkäija on paigaldatud ca488b7. Dokumendiharu da3ac229 kinnitatud
-otsused on kaasa võetud. Seda uut väljalaset ei ole veel Macis paigaldatud
-ega Productionis vastu võetud.
+Paigaldatud commit on **6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b**, puu
+`6dee831b98f83718cf40a4aa29665461b7614930`; ainus vahetu vanem on ca488b7.
+Maci jooks lõppes 20.12.2026 kell 18.13.23 Eesti aja järgi: 133/133 testi,
+handoff, värske Next.js 16.4.6 build ja täpne kontrollitud push. Ühele
+andmebaasi eelkontrollile järgnes üks apply ja eraldi lugemisega järelkontroll.
+Sõltuvusi ei paigaldatud ega Storage’i objekte paigaldajaga muudetud.
 
-Uus fail: **selqiro-reklaam-serverisse-20261220.zip**. Paki lahti
-Downloads-kausta ning käivita tavapärases Terminalis:
+Raport ise ei kinnitanud Vercelit ega brauserit. Eraldi remote main lugemine,
+commit-staatus ja kasutaja pilt kinnitasid **6f6c090 Ready 54s / Production**.
+Esimesed töölauapildid kinnitasid salvestusteate, kohaliku sihtala, pildi
+ning arvuti vormi Telefon-eelvaate. Ajalooline tõend jääb muutmata:
+`docs/continuity/advertising-server-installed-20261220.json`.
+Vastuvõtu dokumendiharu `work/reklaam-serverisse-vastuvott-20261220` ja
+selle commit `a8dd9d570396ec1e2e0c47f1ebe0fdcc8596f4ac` säilivad.
 
-```sh
-python3 -I -B "$HOME/Downloads/selqiro-reklaam-serverisse-20261220/uuenda.py" --publish
-```
+**Lõpetatud selqiro-reklaam-serverisse-20261220.zip pakki ei käivitata selle
+paranduse jaoks uuesti.** Senine ZIP, manifest, väljalaskeharu ja päevikud
+jäävad alles. Ajaloolised 133/133 rakenduse, 29/29 PostgreSQL-i ja 11/11
+adapterikontrolli on seotud oma tõendiga:
+`docs/continuity/proofs/advertising-server-20261220/verification.json`.
 
-Paigaldaja kontrollib uut täpset commit'i, käivitab valitud testid,
-üleandmiskontrolli ja värske build'i. Seejärel kontrollib ta seotud Supabase'i
-projekti lähteseisu, lisab ühe tehinguga reklaamimustandi privaatse osa ja
-kinnitab tulemuse eraldi lugemisega. Alles seejärel saadab ta sama commit'i
-main'i. Seniste pakkumiste sisu, sõltuvusi, DNS-i ega meiliseadeid ei muudeta.
-Ebaselget andmebaasikirjutust ei korrata. Pakett kasutab senist kontrollitud
-DB-väljalaske protokolli; ajalooline `news_verified` nimi tähistab siin
-reklaamimustandi täpse kataloogi kinnitust.
+## Reklaamimustandi taastumine päris telefonis
 
-Kohalikud kontrollid: **133/133 rakenduse testi, 29/29 native PostgreSQL
-katset ja 11/11 paigaldusadapteri kontrolli**. Sihitud ESLint ja värske
-build läbisid. Uue API eraldatud pilditöötlus ning Sharp on buildi jäljes.
-Tõend: `docs/continuity/proofs/advertising-server-20261220/verification.json`.
-Päris brauserikatset ei ole Chromiumi puudumise tõttu tehtud.
+Kasutaja kinnitas, et reklaamimustand on telefonis olemas. Tegeliku telefoni
+piltidel on taastunud reklaamitekst, pilt, sihtlink, riik, näitamise leht,
+kohalik asulavalik ja **25 km** raadius. Telefonis on näha ka mõlemad
+eelvaaterežiimid. See on uus teise seadme kasutustõend, eraldi varasemast
+arvuti vormis avatud Telefon-eelvaatest.
 
-Käsu lõpus saada `SAADA SEE FAIL:` real nimetatud JSON-raport. Kui raportit
-ei teki, saada STOP-rida. Uus pakk, varasem pakk ning nende päevikud on eraldi;
-varasemat lõpetatud reklaamimustandi pakki ei käivitata selleks uuesti.
+Salvestuskinnitus kuvab **18:39**, telefoni olekuriba **19:39**. Need on
+pildil nähtud väärtused; ajavööndi põhjust, täpset salvestushetke ega
+telefonis tehtud uut muutmis-/salvestamistoimingut neist ei järeldata.
+Pildid ei kinnita kustutamist, konflikti käsitlust, brauserimustandi importi,
+meediakoristust ega kontoülese eraldatuse tegelikku katset.
 
-Pärast sama commit'i Ready / Production kinnitamist kontrolli:
-
-1. Minu ala → Reklaam: salvesta tekst ja pilt ning ava leht uuesti.
-2. Ava sama konto ja profiiliga telefonis: serverisse salvestatud tekst ja
-   pilt peavad olema olemas. Salvestamata muudatusi ei sünkroonita.
-3. Vali näitamisleht, „Kohalik piirkond”, asula soovitustest ja 10/25/50 km.
-   Salvesta ning ava uuesti. Riigivahetus peab vana asulavaliku eemaldama.
-4. Kui vana brauserimustand on olemas, too see nähtava nupuga vormi ning
-   salvesta kontole. Vana brauseri koopia peab alles jääma.
-5. Kahe avatud akna puhul salvesta kõigepealt ühes; vanas aknas salvestamine
-   peab näitama konflikti. Sama konto vanade testprofiilide mustandid on eraldi.
-
-Avalikku reklaami, Web Riski/AI-kontrolli, ajastatud reklaamivahetust,
-ostu ega Energy kulu see etapp ei ava. Õiguste- ja katkestuskatsed ning
-kohalik andmebaasikatse ei asenda telefoni/arvuti päris kasutuskatset.
-Täpsed lepingud: `docs/architecture/advertising-draft-20261220.md`,
+Kaheksa pildi kontrollsummad ja üldistatud tähelepanekud on kirjes
+`docs/continuity/advertising-phone-accepted-20261220.json`. Toorpilte,
+reklaami sisu, kaamera failinime ega kasutajatunnuseid sinna ei kopeerita.
+Täpsed mustandilepingud säilivad failides
+`docs/architecture/advertising-draft-20261220.md`,
 `src/server/advertising-drafts/README.md` ja kliendi README.
 
-## Varasema brauserimustandi paigaldus ja Verceli seis on vastu võetud
+## Minu teadete telefonipaigutus — uus kandidaat
 
-Kasutaja Maci jooks lõppes 20.12.2026 kell 14.39.31 Eesti aja järgi.
-Raport kinnitab **93/93 testi**, üleandmiskontrolli, sama sisendiga värsket
-Next.js 16.4.6 build’i ja täpse commit’i kontrollitud push’i. Toimus üks
-fetch, fast-forward, build ja push. Sõltuvusi ei paigaldatud; peatumist ei olnud.
-Pakimanifest, payload’id, sisendite ja build’i sidumine kontrolliti eraldi.
+Telefonipiltidel suruvad samal real asuvad „Muuda teadet” ja „Kustuta”
+teate teksti ning metaandmed väga kitsaks. Eraldi arvutipildil on paigutus
+korrektne. Parandus annab väikesel ekraanil tekstile kogu kaardi siselaiuse
+ja viib toimingud selle alla; laiemas vaates jäävad toimingud teksti kõrvale.
+Muutuvad ainult teatekaardi paigutusklassid. Teadete tekst, õigused, API,
+muutmine, kustutamine ja reklaami serverimustandi käitumine säilivad.
 
-Kasutaja eraldi Verceli pildil on **ca488b7 Ready / Production**.
-Maci raport ise märgib Verceli ning brauseri kontrollimata; kuvatõmmis on
-sellest eraldi tõend. Tegelik reklaamivormi kasutus arvutis ja telefonis
-vajab veel kasutaja kinnitust. Minimeeritud vastuvõtt:
-`docs/continuity/advertising-draft-installed-20261220.json`.
+Kandidaadiharu on **work/teated-telefon-20261220**. Väljastatava kandidaadi
+ainus vahetu vanem peab olema täpne paigaldatud **6f6c090**; kandidaat ja puu
+seotakse manifestiga. Uus pakinimi ja lahtipakkimise juurkaust on
+**selqiro-teated-telefon-20261220**.
 
-`selqiro-reklaami-mustand-20261220.zip` paigaldus on lõpetatud.
-**Seda pakki ei ole vaja uuesti käivitada.** Väljastatud pakk, selle manifest,
-käituskaitsed ja seotud `work/reklaami-mustand-20261220` haru säilivad muutmata.
-Toorraportid, kasutaja pildid, privaatsed teed ja autentimisteave ei kuulu
-avalikesse tööjärjedokumentidesse.
+Uue ZIP-i väljastamise järel paki see Downloads-kausta ja käivita tavalises
+Terminalis pakiga kaasas oleva juhendi käsk:
 
-## Varasem ca488b7: brauserisse salvestatav reklaami koostamine
+```bash
+python3 -I -B "$HOME/Downloads/selqiro-teated-telefon-20261220/uuenda.py" --publish
+```
 
-Minu ala → Reklaam → Koosta reklaam avab `/v2/my-area/advertising`.
-Lisada saab reklaamija nime, pealkirja, kirjelduse, ühe pildi/logo,
-HTTPS-sihtlingi, riigi ja rubriigi. Eelvaatel on arvuti ja telefoni valik.
-Pooliku mustandi võib teadlikult salvestada. Tekst ning pilt säilivad ainult
-sama brauseri samal veebiaadressil; teise seadmesse või uuele domeenile need
-ei sünkroniseeru. See piirang on vormis nähtav.
+Pakis ei ole DB- ega Storage’i paigaldussammu ega uute sõltuvuste paigaldust.
+Paigaldaja nõuab puhast ja täpset lähteseisu, kontrollib seotud commit’i,
+käivitab valitud olemasolevad testid, handoff-kontrolli ning ühe värske build’i.
+Alles kinnitatud kontrollide järel saadetakse sama commit main’i ja loetakse
+tulemus tagasi. Ebaselget build’i või push’i automaatselt ei korrata.
+Lõpus saada `SAADA SEE FAIL:` real nimetatud raport; selle puudumisel STOP-rida.
 
-See etapp ei aktiveeri avalikku reklaami ega Energy kulu. Tasuline hinnakataloog
-on suletud. Olemasolev tasuta TEST-haldus säilib. Andmebaasi, sõltuvusi,
-DNS-i ega meilikonfiguratsiooni paigaldaja ei muutnud.
+### Kontrollide ja vastuvõtu piir
 
-Päris kasutuses kontrolli teksti/pildi salvestamist ja lehe taasavamist,
-arvuti/telefoni eelvaadet ning päise lingist lahkumise hoiatust salvestamata
-muudatuse korral. Brauseri Back/Forward kaitse pole selles etapis täielik;
-enne lahkumist salvesta mustand. Need kasutuskatsed pole build’i põhjal tehtuks
-loetud. Varasem mudeli/store’i test ja kompileerunud brauserifixture ei asenda
-päris brauseri IndexedDB, Authi ega paigutuse kontrolli.
+Kandidaadi **21/21 olemasolevat testi**, sihitud ESLint ja värske
+Next.js 16.4.6 build läbisid. Build kestis 23,04 s; neli oodatud route’i
+olid olemas ja 1090 lähtekoodisisendit jäid muutmata. Uue UI-paigaldusadapteri
+**9/9 kontrolli** läbisid eraldi. Tegeliku sisendiga seotud tulemuse kirje on
+`docs/continuity/proofs/announcement-mobile-20261220/verification.json`.
+Sõltumatu staatiline ristülevaatus kinnitab kolme paigutusklasside muudatuse
+piiratud ulatust. Töötav kohalik brauser puudub; mõõdetud geomeetriat ega
+parandatud telefoni visuaalset vastuvõttu ei väideta.
 
-Leping: `docs/architecture/advertising-draft-20261220.md` ja
-`src/features/advertising-draft/README.md`. Verceli/Zone’i valik ning veel
-loomata postkast: `docs/architecture/hosting-mail-20261220.md`.
+Maci raport, sama commit’i **Ready / Production** ja Minu teadete parandatud
+paigutus päris telefonis kinnitatakse eraldi. Kontrollida tuleb, et pealkiri
+ja avaldamisinfo on loetavad, nupud jäävad kaardi sisse ning arvutis säilib
+tekstist paremal olev toimingurida. Salvestatud reklaami telefonis taastumine
+on eespool juba oma kitsas ulatuses vastu võetud.
+
+## Järgmine reklaamiarendus
+
+Pärast telefonipaigutuse parandust jätkub **konkreetse reklaamiversiooniga
+seotud ülevaatus ja sihtlingi kontroll**. Enne avalikku tasulist reklaami
+tuleb ühendada hind/saadavus/tellimus, Energy päritolu ja arvestus ning
+makse/arve. Web Risk, sisemine AI-kontroll, ajastatud vahetus, avalik näitamine
+ja ostmine ei ole selle parandusega avatud.
+
+## Varasem ca488b7: brauserimustandi vastuvõtt
+
+Varasema `selqiro-reklaami-mustand-20261220.zip` paigaldus lõppes
+20.12.2026 kell 14.39.31 Eesti aja järgi: 93/93 testi, handoff, värske build
+ja täpne push. Eraldi pilt kinnitas ca488b7 Ready / Production.
+Tõend: `docs/continuity/advertising-draft-installed-20261220.json`.
+Ka seda lõpetatud pakki ei käivitata uuesti; selle tööharu ja manifest säilivad.
+
+ca488b7 salvestas teksti ja pildi sama brauseri samale veebiaadressile.
+Praegune 6f6c090 lisab kontole salvestamise ja vana brauserimustandi teadliku
+impordi, säilitades vana kohaliku koopia. Konto ja profiili omandipiir ning
+serveri revisjon kehtivad igale mustanditoimingule. Salvestamata muudatuse
+hoiatus säilib; brauseri SPA Back/Forward kaitse pole täielik, seega tuleb
+enne lahkumist salvestada. Verceli/Zone’i valik ning veel loomata postkast
+on kirjes `docs/architecture/hosting-mail-20261220.md`.
 
 ## Kinnitatud reklaamihinnad ja järgmised nõuded
 
@@ -125,7 +144,7 @@ riskiga investeerimispakkumised. Pettus ja ebaseaduslik pakkumine on keelatud.
 Sisureeglid ja sihtlinkide kontrollid:
 `docs/architecture/advertising-safety-policy-20261220.md`.
 
-**Kohalik mustandivalik valmib selles kandidaadis; avalik sihtimine ja AI-kontroll on järgmised etapid.**
+**Kohalik mustandivalik on paigaldatud; avalik sihtimine ja AI-kontroll on järgmised etapid.**
 Kohalik reklaam lähtuks külastaja kinnitatud otsingukohast ning reklaamija
 valitud asulast ja kaardil nähtavast raadiusest, mitte varjatud GPS/IP-asukohast.
 Järgmises täpsustuses kinnitas kasutaja ülempiiri kuni 50 km raadiuses asula
@@ -162,7 +181,7 @@ ja kontrollitud meediale järgneb ülevaatus ning versioonitud hinna
 saadavus tuleb lõpetada enne tasulist aktiveerimist.
 
 Varasem otsuste dokumendiharu `work/reklaam-stardihinnad-20261220` säilib.
-Uus serverimustandi kandidaat sisaldab neid otsuseid koos eespool
+Paigaldatud serverimustandi väljalase sisaldab neid otsuseid koos eespool
 kirjeldatud rakenduse ja privaatse andmebaasiosa muudatusega.
 
 ## Varasem kujunduse vastuvõtt

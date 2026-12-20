@@ -31,11 +31,11 @@ export default function MyAreaAnnouncementsSection() {
       <p className="text-sm text-neutral-600">{t("readError")}</p><button className={button + " mt-3"} type="button" onClick={list.retry}>{t("retry")}</button>
     </div> : list.anonymous ? <p className="mt-5 text-sm text-neutral-600">{t("signInHint")}</p> : list.page?.items.length === 0 ?
       <p className="mt-5 text-sm text-neutral-600">{t("empty")}</p> : <ul id="my-area-announcement-items" className="mt-5 space-y-3">
-        {list.items.map(post => <li key={post.id} className={"flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[22px] p-4 " + announcementTheme.card}>
-          <div className="min-w-0 flex-1"><p className="line-clamp-2 whitespace-pre-line font-semibold [overflow-wrap:anywhere]">{post.text}</p>
+        {list.items.map(post => <li key={post.id} className={"flex min-w-0 flex-col items-stretch gap-4 rounded-[22px] p-4 sm:flex-row sm:items-center sm:justify-between " + announcementTheme.card}>
+          <div className="min-w-0 sm:flex-1"><p className="line-clamp-2 whitespace-pre-line font-semibold [overflow-wrap:anywhere]">{post.text}</p>
             <p className="mt-2 text-xs text-neutral-500">{t(post.state)} · {new Intl.DateTimeFormat(localeForLanguage(language), {dateStyle: "medium", timeStyle: "short"}).format(new Date(post.firstPublishedAt ?? post.updatedAt))} · {t("photoCount", {count: post.photos.length})}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex min-w-0 flex-wrap gap-2 sm:shrink-0">
             <Link href={"/v2/my-area/announcements/" + post.id} className={button}>{t("edit")}</Link>
             <button type="button" className={announcementDestructiveButton} disabled={!list.canDelete} onClick={() => list.requestDelete(post)}>{management("delete")}</button>
           </div>

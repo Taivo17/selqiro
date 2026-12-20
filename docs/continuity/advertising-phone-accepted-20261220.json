@@ -1,0 +1,98 @@
+{
+  "format": "selqiro-advertising-phone-acceptance-v1",
+  "recorded_on": "2026-12-20 Europe/Tallinn",
+  "installed_release": {
+    "commit": "6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b",
+    "tree": "6dee831b98f83718cf40a4aa29665461b7614930",
+    "installation_acceptance": "docs/continuity/advertising-server-installed-20261220.json",
+    "installation_acceptance_sha256": "3554ff2394c97079ff091bbd3b5d4e77e6a75d9d5a76e22453c0bc1d8cba2374",
+    "previous_documentation_commit": "a8dd9d570396ec1e2e0c47f1ebe0fdcc8596f4ac",
+    "historical_acceptance": "preserved_unchanged"
+  },
+  "acceptance": "saved_advertising_draft_restored_on_actual_phone_confirmed_by_user_and_visible_screenshot_states",
+  "evidence_basis": [
+    "The user confirms the advertising draft is present on the phone and separately reports that My Area announcements render incorrectly on the phone but correctly on desktop.",
+    "Seven actual-phone screenshots show announcement layout and advertising editor states; one desktop screenshot supplies the announcement layout comparison.",
+    "Phone advertising fields and previews visibly correspond to the earlier saved desktop draft. The user's confirmation and the visible fields together support second-device restoration, without claiming a recorded interaction sequence."
+  ],
+  "confirmed_advertising_fields": [
+    "Advertiser and advertisement text",
+    "Private draft image rendered in the preview",
+    "Destination link and displayed destination domain",
+    "Selected country and display page",
+    "Local targeting mode and selected place",
+    "Radius of 25 km"
+  ],
+  "phone_save_acknowledgement": {
+    "visible": true,
+    "displayed_date": "20 December",
+    "displayed_time": "18:39",
+    "phone_status_bar_time": "19:39",
+    "interpretation": "The displayed saved-to-account acknowledgement is visible state. The differing displayed times are recorded as seen; no timezone cause, exact save timestamp or new save action on the phone is inferred."
+  },
+  "announcement_layout_regression": {
+    "phone": "Text and metadata are compressed into a very narrow column while edit and delete controls occupy the same row.",
+    "desktop": "The comparison screenshot shows readable announcement text and metadata with edit and delete controls alongside.",
+    "candidate_fix_status": "separate_ui_only_candidate_not_yet_accepted_on_phone_or_in_production",
+    "candidate_branch": "work/teated-telefon-20261220",
+    "candidate_base_commit": "6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b"
+  },
+  "screenshot_evidence": [
+    {
+      "sha256": "9d5d7ca1cd5d506d82941fa521aabb280ff2c17ba6436134e72578e83e26f0b7",
+      "kind": "phone_announcement_layout",
+      "observation": "Announcement title and metadata are squeezed beside the edit and delete controls."
+    },
+    {
+      "sha256": "5034fda3aecc0e725dd1b25cf370b4a8c9f89a2092c26dd62e0a2d6a315f736e",
+      "kind": "phone_announcement_layout_continued",
+      "observation": "Further announcement cards show the same compression; the advertising entry section is visible below."
+    },
+    {
+      "sha256": "2767e4b2a03fbe8cec5a7edbd1ea8d54be8a31bd29332b86a0a23b84513d8cb6",
+      "kind": "phone_advertising_content",
+      "observation": "Restored advertiser, title, description and destination fields are populated on the phone."
+    },
+    {
+      "sha256": "0e72de031daaa872e2177f1cb4529a84633563ab1618fe8f7ff8e9a0b4ba53eb",
+      "kind": "phone_advertising_targeting",
+      "observation": "Country, display page, local targeting and selected place are visible on the phone."
+    },
+    {
+      "sha256": "a891bbd99b877ad91e5d2096e58ef86ce14e88b761e855273d2b0fb986769481",
+      "kind": "phone_advertising_saved_state",
+      "observation": "Radius 25 km, selected-image controls and saved-to-account acknowledgement at 18:39 are visible; phone status bar shows 19:39."
+    },
+    {
+      "sha256": "e116fb67dfd39a8ff982a1b03beec44aab22b8a8ff0c2514bd326405cbb3d6ad",
+      "kind": "phone_advertising_desktop_preview_mode",
+      "observation": "Desktop preview mode selected in the actual phone browser shows the restored draft image, text and destination domain."
+    },
+    {
+      "sha256": "137aaec6a2309bc0900c271b25941d07f7a2b241329deb42a81ce824ff7fced2",
+      "kind": "phone_advertising_phone_preview_mode",
+      "observation": "Phone preview mode selected in the actual phone browser shows the restored draft image, text and destination domain."
+    },
+    {
+      "sha256": "d8ecb02b9ffd0602daf2590a1d0c84b1d4af77ed038ece342d6c353c158f9aa2",
+      "kind": "desktop_announcement_layout_comparison",
+      "observation": "Desktop announcement cards show readable text and metadata with edit and delete controls alongside."
+    }
+  ],
+  "not_demonstrated_by_this_acceptance": [
+    "A new edit and save action performed on the phone",
+    "Phone or desktop deletion interaction",
+    "Two-window or two-device conflict handling in production",
+    "Legacy browser-draft import in production",
+    "Production media cleanup",
+    "Live cross-account isolation",
+    "A reload or navigation interaction trace",
+    "Installed or visually accepted announcement layout fix"
+  ],
+  "evidence_limits": [
+    "User confirmation and still screenshots establish only the stated restoration and visible states; they are not an automated browser test.",
+    "Historical installation evidence, this production-use acceptance, local candidate verification and the future Mac installation remain separate records.",
+    "Public advertising, moderation and Web Risk/AI integration, timed rotation, purchasing and Energy/payment activation remain closed."
+  ],
+  "privacy": "Only generalized observations and screenshot hashes are retained. No raw image, private advertisement text, image filename, destination address, user or project identifier, local path or authentication material is included."
+}

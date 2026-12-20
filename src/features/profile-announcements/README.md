@@ -58,3 +58,12 @@ text remains complete. The per-card “Show full text” / “Show less” butto
 controls the paragraph with `aria-expanded` and a unique `aria-controls` target.
 Expanding reveals the original text, including its line breaks, without a new
 request or mutation. Photos remain directly below the text and control.
+
+## My Area mobile rows, 20 December 2026
+
+Owner-list cards place the text and metadata above the edit/delete controls
+below the small-screen breakpoint. The text receives the card's full inner
+width; buttons can wrap within their own action group. Wider views retain
+the text-left/actions-right arrangement. The two-line preview, ownership,
+editing and deletion behaviour are unchanged. This corrects the old flex row,
+where the action group could squeeze the zero-basis text column almost away.

@@ -1,28 +1,25 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "20.12.2026 Europe/Tallinn — reklaamimustand kontole ning kohaliku sihtala valik; kohalikud kontrollid läbitud",
-  "checkpoint": "Uus kandidaat lisab privaatse serverimustandi, ühe kontrollitud pildi, vana brauserimustandi teadliku impordi ning riigi/asula ja 10/25/50 km valiku. Näitamisleht on sisuteemast sõltumatu. Paigaldatud alus on endiselt ca488b7; uus Maci paigaldus, Production ja päris kasutus ootavad kinnitust. Avalik reklaam, Web Risk/AI, ajastatud vahetus ja tasuline müük jäävad järgmisteks etappideks.",
+  "recorded_on": "20.12.2026 Europe/Tallinn — reklaamimustand päris telefonis kinnitatud; Minu teadete telefoniparanduse kandidaat",
+  "checkpoint": "Productionis on 6f6c090. Kasutaja kinnitus ja tegeliku telefoni pildid kinnitavad salvestatud reklaamimustandi taastumist. Samad pildid näitavad Minu teadete mobiilipaigutuse viga, arvutipilt on korras. Uus kitsas paigutuskandidaat läbis 21 testi, koodikontrolli ja värske build’i; selle Maci paigaldus, Production ja parandatud telefonivaade on veel eraldi kinnitatavad.",
   "source": {
-    "Paigaldatud alus": "ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8, puu 206aa698a8f4f85f54ea7a24268f2fcdf179006b. Vastuvõtt: advertising-draft-installed-20261220.json.",
-    "Uus tööharu": "work/reklaam-serverisse-20261220; kandidaat on ca488b7 ainus vahetu laps. Dokumendiharu da3ac229 otsused võetakse kaasa. Varasemad harud ja ZIP-id säilivad.",
-    "Rakenduse ulatus": "Privaatne serverimustand ja meedia, omaniku/revisjoni kontroll, v1 brauserimustandi import ning kohalik asulavalik. Uus privaatne SQL-nimeruum ja teenusefunktsioonid; avalikku kampaaniat ega makset pole.",
-    "Tõendi piir": "Automaatne kohalik kontroll, kasutaja Maci paigaldus, Verceli Production ja tegelik UI kinnitatakse eraldi. Varasema ca488b7 93 testi ja Productioni vastuvõtt ei tõenda uut etappi.",
-    "GitHubi luba": "Kasutaja varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Main/Production muutuvad kasutaja Maci paigaldusega."
+    "Paigaldatud lähteversioon": "6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b, puu 6dee831b98f83718cf40a4aa29665461b7614930. Ajalooline advertising-server-installed-20261220.json jääb muutmata.",
+    "Uus kandidaat": "work/teated-telefon-20261220; ainus vanem peab olema täpne 6f6c090. Muutuvad Minu teadete paigutusklassid, juhend ja tööjärg ning lisandub UI-paigaldusadapter. Täpne kandidaat/puu seotakse manifestiga; ZIP selqiro-teated-telefon-20261220.zip.",
+    "Säiliv vastuvõtt": "Dokumendiversioon a8dd9d570396ec1e2e0c47f1ebe0fdcc8596f4ac ja work/reklaam-serverisse-vastuvott-20261220 säilivad. Uus telefonitõend: advertising-phone-accepted-20261220.json; toorpilte ega reklaami sisu ei talletata.",
+    "Tõendi piir": "Kohalik kontroll, Maci raport, Ready / Production ja päris kasutus on eraldi. Telefonis taastunud reklaam ei tõenda uue teadete paranduse paigaldust ega telefoni muutmist/kustutamist, konflikti, importi või koristust.",
+    "GitHubi luba": "Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu kandidaat ei ole main’i ega Productioni paigalduse kinnitus."
   },
   "local_test": [
-    "133/133 rakenduse testi: reklaamiklient 47, reklaamiserver 23, suletud hinnastus 20 ja olemasolevad mustandid 43. Sihitud ESLint ning värske Next.js 16.4.6 build koos tüübikontrolliga läbisid; uue API pilditöötlusfailid ja Sharp on buildi jäljes.",
-    "29/29 native PostgreSQL 17.6 katset kinnitavad omandi, revisjonid, kohalikud keskpunktid, privaatse meedia, koristuse ning kontrollitud SQL-i paigalduse/tagasipööramise. Neli varasemat Authi/asukoha funktsiooni on täpse vastuvõetud kontrollsummaga. Ainult kohalik sünteetiline andmestik.",
-    "11/11 offline paigaldusadapteri kontrolli läbisid. Pakis on 13 valitud rakendustestifaili, senise DB-protokolli 18 käitusallikat: 15 muutmata ja kolmes üksnes 7 nähtavat edenemisteksti. Täpne uus Git commit/puu ning pakibaidid seotakse eraldi manifestiga.",
-    "Lõpliku SQL-kommentaari järel kontrolliti SQL-i ja adapterit uuesti; rakenduse/buildi sisend jäi samaks. Lõpptõendis puudub sisendinihe. Minimeeritud tõend: docs/continuity/proofs/advertising-server-20261220/verification.json.",
-    "Chromium puudub: uusi tegelikke brauserijuhtumeid ega kuvatõmmiseid ei ole. Kohalik fixture ei kinnita päris Authi/Storage’i, Maci paigaldust ega telefoni/arvuti Productioni vaadet."
+    "Uus UI-kandidaat: 21/21 olemasolevat teadete halduse ja teksti avamise testi, sihitud ESLint ning värske Next.js 16.4.6 build läbisid. Build 23,04 s; neli oodatud route’i olemas, 1090 lähtekoodisisendit muutumata. Tõend: docs/continuity/proofs/announcement-mobile-20261220/verification.json.",
+    "Uue UI-paigaldusadapteri 9/9 kontrolli läbisid eraldi. Teadete lähtekoodi ristülevaatus kinnitab ainult kolme paigutusklasside muudatust; API, õigused ja toimingute loogika säilivad.",
+    "Töötavat kohalikku brauserit pole: uut geomeetria- ega visuaalkatset ei väideta. Varasemad serverimustandi 133/29/11 kontrollid säilivad docs/continuity/proofs/advertising-server-20261220/verification.json all ega ole uue UI kandidaadi testitulemus."
   ],
   "production": [
-    "Viimane vastu võetud paigaldus on ca488b7. Maci jooks lõppes 20.12.2026 kell 14.39.31 Eesti aja järgi: complete, 93/93 testi, handoff ja värske build passed, push verified, last_stop null. Üks fetch, fast-forward, build ja push; sõltuvusi ei paigaldatud.",
-    "Sama ca488b7 on kasutaja eraldi pildil Ready / Production; sõltumatu remote main lugemine kinnitab sama commit’i. Raport ise märgib Verceli ja brauseri kontrollimata. Minimeeritud vastuvõtt hoiab need tõendid eraldi.",
-    "Varasem a88ae1c arvuti- ja telefonivaadete kujunduse vastuvõtt ning 5f94056 tasuta TEST-haldus säilivad oma ulatuses. Uue reklaamivormi tegelikku kasutust pole kasutaja veel kinnitanud.",
-    "Reklaami koostamise route ja suletud esiletõstmise hinnastusalus on paigaldatud. Avalikku reklaami, tasulist esiletõstmist, reklaamihinnakirja, ostutellimust ega Energy juurdeostu/kulu ei ole avatud."
+    "6f6c090 on vastu võetud: Maci 133/133 testi, handoff, värske build, üks DB-apply ja eraldi lugemine ning kontrollitud push. Eraldi main/Verceli tõend kinnitas Ready 54s / Production. Vana serverimustandi pakki ei käivitata uuesti.",
+    "Kasutaja kinnitas salvestatud reklaamimustandi olemasolu päris telefonis. Näha on tekst, pilt, link, riik, leht, kohalik asula ja 25 km. Salvestusteade näitab 18:39, telefoni kell 19:39; erinevuse põhjust ega uut telefonis salvestamist ei järeldata. Tõend: advertising-phone-accepted-20261220.json.",
+    "Minu teadete telefonipiltidel suruvad toimingud sisu kitsaks; arvuti võrdluspilt on korras. Uue paigutuskandidaadi Maci raport, sama commit’i Production ja parandatud telefonivaade on veel kinnitamata. Avalik reklaam ning Energy/makse jäävad suletuks."
   ],
-  "next_action": "Paigalda uus selqiro-reklaam-serverisse-20261220.zip HOSTED_PORTAL.md käsuga ja kontrolli Maci raportit, sama commit’i Ready / Production ning teksti/pildi jätkamist teises seadmes. Järgmine arendus on versioonitud ülevaatus ja lingikontroll; hind/saadavus/tellimus, Energy ning makse/arve järgnevad enne avalikku reklaami.",
+  "next_action": "Uue selqiro-teated-telefon-20261220.zip paigaldus käib HOSTED_PORTAL.md juhendi järgi. Kontrolli Maci raportit, sama commit’i Ready / Productionit ja Minu teadete loetavat telefonivaadet. Seejärel jätkub reklaami sisuversiooniga seotud ülevaatus ja sihtlingi kontroll; enne tasulist avamist on vaja ka tellimust, Energy arvestust ning makset/arvet.",
   "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.",
   "archive": {
     "lines": 5573,
@@ -30,14 +27,14 @@
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
   "read_next": [
-    "docs/continuity/HOSTED_PORTAL.md — uue paigalduspaketi käsk ja päris kasutuskatsed; ca488b7 varasem vastuvõtt säilib.",
-    "docs/architecture/advertising-draft-20261220.md, src/server/advertising-drafts/README.md ja src/features/advertising-draft/README.md — serverimustand, pilt, import ning sihtala.",
-    "supabase/releases/advertising-drafts-v1/ ja scripts/releases/advertising_server/ — uus privaatne SQL ning senisel DB-protokollil põhinev paigaldus.",
-    "docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — mustandivalik on rakendatud kandidaadis; avalik sobitamine/vahetus/kontroll on edasiarendus.",
+    "docs/continuity/HOSTED_PORTAL.md, advertising-phone-accepted-20261220.json ja advertising-server-installed-20261220.json — uus pakijuhis ning eraldi telefoni- ja paigaldustõendid.",
+    "src/features/profile-announcements/components/MyAreaAnnouncementsSection.tsx, mooduli README ja docs/continuity/proofs/announcement-mobile-20261220/verification.json — kitsas paigutusparandus ja kontrollid.",
+    "docs/architecture/advertising-draft-20261220.md ning reklaamimustandi serveri/kliendi README-d — paigaldatud privaatne mustand, pilt, import ja sihtala.",
+    "docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — avalik sobitamine, vahetus ja kontroll on edasiarendus.",
     "docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — hinnad, ulatus ja keelud.",
-    "docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja src/server/featured-pricing/README.md — Energy, 4orBuy OÜ, arveldus ning suletud hinnastus.",
-    "docs/architecture/hosting-mail-20261220.md — Vercel ja Zone’i lahendamisel konto/postkast; DNS-i ei muudeta.",
-    "docs/continuity/advertising-draft-installed-20261220.json ja featured-visuals-accepted-20261218.json — varasemad paigaldus- ja kujundustõendid."
+    "docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja src/server/featured-pricing/README.md — Energy, müüja, arveldus ning suletud hinnastus.",
+    "docs/architecture/hosting-mail-20261220.md — Vercel ning lahendamisel Zone’i konto/postkast; DNS-i ei muudeta.",
+    "docs/continuity/advertising-draft-installed-20261220.json ja featured-visuals-accepted-20261218.json — varasemad tõendid säilivad oma ulatuses."
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
@@ -68,7 +65,7 @@
     "Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist."
   ],
   "environment": [
-    "Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus commit luuakse päris remote ca488b7 vanema ning da3ac229 täieliku puu põhjal. Main, vanad tööharud, ZIP-id ja päevikud säilivad.",
-    "Uus privaatne DB-osa paigaldatakse kasutaja seotud Supabase’i projekti senise kontrollitud ühe kirjutuse/eraldi lugemise protokolliga. CLI pin ja sõltuvused säilivad. Toorraporte, kasutaja pilte, privaatseid teid ega autentimisteavet avalikesse dokumentidesse ei kopeerita."
+    "Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus UI-kandidaat tuleb siduda päris 6f6c090 vanema ja täieliku puuga. Senised vastuvõtuharud, valmis ZIP-id ja päevikud säilivad.",
+    "UI-pakil puudub SQL-i, Storage’i või sõltuvuste paigaldussamm. Toorraporte, kasutaja pilte, privaatseid reklaamiandmeid ega autentimisteavet tööjärjekirjesse ei kopeerita."
   ]
 }

@@ -4816,3 +4816,69 @@ selqiro-reklaam-serverisse-20261220.zip; senised pakid säilivad. Avalikku
 reklaami, Web Riski/AI-kontrolli, ajastatud vahetust ega Energy/maksevoogu
 veel ei avata. Järgneb konkreetse sisuversiooni ülevaatus ja lingikontroll.
 Tõend: docs/continuity/proofs/advertising-server-20261220/verification.json.
+
+
+## 20.12.2026 — serverimustandi paigaldus ja töölaua salvestusteade vastu võetud
+
+Maci raport seob täpse väljastatud ZIP-i, manifesti ja sisendid commit’iga
+6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b ning puuga
+6dee831b98f83718cf40a4aa29665461b7614930. Jooks lõppes kell 18.13.23 Tallinn:
+133/133 testi, handoff, värske Next.js 16.4.6 build ja kontrollitud push
+läbisid; peatumist ei olnud. Ühele andmebaasi eelkontrollile järgnes üks
+apply ja eraldi read-only kinnitus. Sõltuvusi ega meediat paigaldaja ei muutnud.
+
+Sõltumatu GitHubi main lugemine kinnitab sama commit’i ja Verceli staatus
+on success. Kasutaja eraldi pildil on 6f6c090 Ready 54s / Production.
+Vormi piltidel on kohalik sihtala, 25 km, pildiga reklaam ning kontole
+salvestamise kinnitus kell 18.36. Hiljem sisestatud link uuendab eelvaate
+domeeni ja arvuti vormis avaneb telefoni eelvaade. Hilisema lingi salvestus,
+mustandi taasavamine, päris telefon ning kahe seadme jätkamine ei ole nende
+piltidega tõendatud. Samuti ei väideta impordi ega kahe akna konflikti päriskatset.
+
+Minimeeritud vastuvõtt on advertising-server-installed-20261220.json.
+Uus vastuvõtuharu muudab ainult dokumente. Väljalaskeharu, valmis ZIP,
+varasemad tõendid ja Productioni kood säilivad; paigaldust, SQL-i, teste
+ega build’i ei korrata. Järgmine arendus on sisuversiooniga seotud ülevaatus
+ja lingikontroll; avalik reklaam, Web Risk/AI, vahetus ning Energy/maksevoog
+jäävad veel suletuks. Mustandi taastumine teises seadmes kinnitatakse eraldi.
+
+
+## 20.12.2026 — reklaamimustand päris telefonis kinnitatud; Minu teadete paigutus
+
+Kasutaja kinnitas, et salvestatud reklaamimustand on telefonis olemas.
+Tegeliku telefoni piltidel on tekst, pilt, sihtlink, riik, näitamise leht,
+kohalik asulavalik ja 25 km raadius. Mõlemad eelvaaterežiimid on telefonis
+nähtavad. Salvestusteade näitab 18:39 ja telefoni olekuriba 19:39; erinevuse
+põhjust ega telefonis tehtud uut muutmis-/salvestamistoimingut sellest ei
+järeldata. Kustutamise, konflikti, vana brauserimustandi impordi ja
+meediakoristuse tegelikku kasutust need pildid ei kinnita.
+
+Uus minimeeritud kirje advertising-phone-accepted-20261220.json seob kaheksa
+pildi kontrollsummad üldistatud tähelepanekutega. Toorpilte, reklaami sisu,
+kaamera failinime ega kasutajatunnuseid kirjes pole. Ajalooline
+advertising-server-installed-20261220.json ning a8dd9d5 vastuvõtudokumendid
+säilivad. Productioni lähteversioon on endiselt 6f6c090; telefonitõend ei
+asenda ega muuda selle Maci paigalduse varasemat tõendit.
+
+Samadel telefonipiltidel suruvad Minu teadete muutmis-/kustutamisnupud
+teksti ja metaandmed väga kitsaks. Eraldi arvutipildil on paigutus korras.
+Uus paranduskandidaat viib väikesel ekraanil toimingud sisu alla ning jätab
+laiemas vaates teksti vasakule ja toimingud paremale. Kolm paigutusklasside
+muudatust ei muuda API-t, omandiõigusi, muutmist ega kustutamist. Sõltumatu
+staatiline ristülevaatus ei leidnud ulatust laiendavat muudatust.
+
+21/21 olemasolevat teadete halduse ja teksti avamise testi, sihitud ESLint
+ning värske Next.js 16.4.6 build läbisid. Build kestis 23,04 s, neli oodatud
+route’i olid olemas ja 1090 lähtekoodisisendit jäid muutmata. Uue
+UI-paigaldusadapteri 9/9 kontrolli läbisid eraldi. Töötav kohalik brauser
+puudub; mõõdetud geomeetriat ega parandatud telefoni visuaalset vastuvõttu
+ei väideta. Tõend:
+docs/continuity/proofs/announcement-mobile-20261220/verification.json.
+
+Uus haru work/teated-telefon-20261220 peab olema paigaldatud 6f6c090 otsene
+laps. Uue paketi nimi on selqiro-teated-telefon-20261220.zip; käsk on
+HOSTED_PORTAL.md-s. SQL-i, Storage’i ega sõltuvuste paigaldussammu ei lisata
+ja vana serverimustandi pakki ei käivitata uuesti. Kandidaadi kohalikud
+kontrollid, uus Maci raport, sama commit’i Production ja parandatud
+telefonivaade on eraldi kinnitused. Seejärel jätkub reklaami sisuversiooniga
+seotud ülevaatus ja lingikontroll; hinnad ning tasulise avamise piirid säilivad.

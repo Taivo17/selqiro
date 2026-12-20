@@ -1,0 +1,151 @@
+{
+  "format": "selqiro-advertising-server-installation-acceptance-v1",
+  "recorded_on": "2026-12-20 Europe/Tallinn",
+  "commit": "6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b",
+  "tree": "6dee831b98f83718cf40a4aa29665461b7614930",
+  "base_commit": "ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8",
+  "installation": "accepted_from_verified_report_and_separate_deployment_evidence",
+  "report_sha256": "47fc19a26a3bb165ecd2b7446a69b8cefe67a5e962fc49d315f6e8e6ef10e760",
+  "installer_zip_sha256": "1ae92f88d295ef63bf61a4536b2e5fa62e8a749c4d28519f1ef89fcd3e660d72",
+  "manifest_sha256": "0a41f7fc7f79785b8065598426b6feadcf77dc475ed88d3b79b9ed291d993cb0",
+  "manifest_and_payload_binding": "verified_against_sealed_zip",
+  "hashed_payload_files": 24,
+  "source_files_reported": 4531,
+  "input_sha256": "88048d739160f56d75b854ff5df28294d5cc3d2af7113eb2054d3a898e59ba90",
+  "input_binding": "tests_handoff_build_and_dependencies_verified",
+  "stage": "complete",
+  "last_stop": null,
+  "started_at_utc": "2026-12-20T16:11:31.604+00:00",
+  "finished_at_utc": "2026-12-20T16:13:23.009+00:00",
+  "tests": {
+    "passed": 133,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "handoff": "passed",
+  "fresh_build": "passed",
+  "next_version": "16.4.6",
+  "commands": {
+    "recorded": 333,
+    "output_and_cleanup_confirmed": true,
+    "accepted_missing_git_config_values": 28
+  },
+  "database": {
+    "status": "verified",
+    "apply_count": 1,
+    "ordered_requests": [
+      {
+        "purpose": "preflight",
+        "read_only": true
+      },
+      {
+        "purpose": "apply",
+        "read_only": false
+      },
+      {
+        "purpose": "verify",
+        "read_only": true
+      }
+    ],
+    "receipts_and_pinned_project_binding": "verified_without_publishing_project_identifier",
+    "distinct_request_nonces": true,
+    "exact_sql_bytes_and_hashes": "verified_against_sealed_templates",
+    "baseline_catalog_sha256": "29b9df7b69c3eeb83bd17e8a7d2ed53fc24fcf983979524e8f8da46a570c607c",
+    "installed_catalog_sha256": "ef1e8cc4d7f1fc44ae188985713bc5502fecd269ade9e2ca07ef2bfce467bc10",
+    "separate_read_only_confirmation_before_push": true,
+    "durable_intent_before_write": "verified"
+  },
+  "dependency_install": "not_performed",
+  "installer_storage_objects": "not_performed",
+  "storage_scope_note": "The installer did not write or delete Storage objects. This does not exclude the installed SQL Storage protection policy or subsequent application image operations.",
+  "push": "verified",
+  "post_push_remote_readback": "exact_candidate",
+  "independent_remote_main_readback": "exact_candidate",
+  "vercel": {
+    "report": "READY_NOT_CHECKED",
+    "separate_evidence": "user_supplied_screenshot_and_independent_commit_status",
+    "displayed_commit": "6f6c090",
+    "displayed_status": "Ready",
+    "displayed_duration": "54s",
+    "displayed_environment": "Production",
+    "independent_commit_status": {
+      "context": "Vercel",
+      "state": "success"
+    }
+  },
+  "browser": {
+    "report": "NOT_CHECKED",
+    "separate_evidence": "user_supplied_still_screenshots",
+    "confirmed": [
+      "Desktop ad-editor fields and image preview rendered",
+      "Local targeting and 25 km selection visible",
+      "Account save acknowledgement displayed at 18:36",
+      "Later destination edit updates preview domain",
+      "Desktop and phone-preview modes shown within desktop browser"
+    ],
+    "not_yet_demonstrated": [
+      "Persistence after reload or re-opening",
+      "Continuation on another physical device",
+      "Actual mobile-browser layout",
+      "Saved state after later destination-link edit",
+      "Legacy browser-draft import in production",
+      "Two-window conflict flow in production",
+      "Production media cleanup",
+      "Live cross-account isolation"
+    ]
+  },
+  "screenshot_evidence": [
+    {
+      "sha256": "4af0143f6010bdc39f2129a067c3c9334a8fe6a96a61d3c90a88ef34e3399270",
+      "observed_local_time": "2026-12-20T18:14:23+02:00",
+      "kind": "vercel_deployment",
+      "observation": "6f6c090; main; Ready 54s; Production"
+    },
+    {
+      "sha256": "56a71eee6ed27ef14c703938aa5d23fb3efb5b887b10b6281f11b68d74280b83",
+      "observed_local_time": "2026-12-20T18:36:41+02:00",
+      "kind": "desktop_editor",
+      "observation": "Text fields and image visible in desktop preview; destination blank"
+    },
+    {
+      "sha256": "2171072c73f40b180fc5d6eeb01a3cbc169fde0dd05fed083ecc2706c8313142",
+      "observed_local_time": "2026-12-20T18:36:55+02:00",
+      "kind": "local_target_fields",
+      "observation": "Country, display page, local-place selection and radius 25 km visible"
+    },
+    {
+      "sha256": "d634f94aaeb806d745cb6059f51d99aa77c9f2d9b57352093a4748f59b50036b",
+      "observed_local_time": "2026-12-20T18:37:10+02:00",
+      "kind": "account_save_acknowledgement",
+      "observation": "Saved to account at 18:36; local 25 km fields and image preview visible"
+    },
+    {
+      "sha256": "1120a83200d7215d8df753229d946c12571a627ce0bf52e6d7580fd5c4b5584c",
+      "observed_local_time": "2026-12-20T18:42:04+02:00",
+      "kind": "destination_preview",
+      "observation": "Entered HTTPS destination updates displayed domain; no saved-state evidence after this edit"
+    },
+    {
+      "sha256": "022d3961ada09a37720a45b1c6360302d594c26b68d1284354e3aa8ac1162103",
+      "observed_local_time": "2026-12-20T18:42:16+02:00",
+      "kind": "phone_preview_on_desktop",
+      "observation": "Phone preview selected inside desktop editor; not an actual second-device or mobile-browser test"
+    }
+  ],
+  "development_checks_separate_from_installer": {
+    "application_tests": 133,
+    "native_postgresql_tests": 29,
+    "release_adapter_tests": 11,
+    "reference": "docs/continuity/proofs/advertising-server-20261220/verification.json"
+  },
+  "audit_limits": [
+    "Report source binding was checked against the sealed release; only the 1392 materialized source files available at audit time were independently compared to candidate Git blob hashes and modes. The complete Mac checkout and build artifacts were not recreated.",
+    "Runtime observations cover matching JavaScript processes for the installer current real user and relevant working directory, not every machine process or hosted runtime.",
+    "Still screenshots establish only the visible states. Phone preview is not evidence of physical-phone use or second-device persistence.",
+    "Public ad publication, timed rotation, AI/Web Risk moderation and payment/Energy activation remain closed."
+  ],
+  "acceptance_change_scope": "documentation_only_on_separate_work_branch; no installer_rerun_database_write_application_rebuild_or_main_change",
+  "privacy": "Only minimized acceptance fields and evidence hashes. No raw report, screenshots, local paths, private advertisement content, project identifiers or authentication material."
+}
