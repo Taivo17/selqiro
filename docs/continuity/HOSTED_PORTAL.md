@@ -77,12 +77,27 @@ Sisureeglid ja sihtlinkide kontrollid:
 **Kohalik sihtimine ja sisemine AI-kontroll on arutlusel olevad ettepanekud.**
 Kohalik reklaam lähtuks külastaja kinnitatud otsingukohast ning reklaamija
 valitud asulast ja kaardil nähtavast raadiusest, mitte varjatud GPS/IP-asukohast.
+Järgmises täpsustuses kinnitas kasutaja ülempiiri kuni 50 km raadiuses asula
+keskpunktist. Väiksemad astmed ja vaikimisi ulatus jäävad ettepanekuks.
 Maakonna/osariigi tervikala nõuab eraldi piiride ja hierarhia tuge.
 Ühes reklaamikohas on kavandatud kohalike ning riiklike/ülemaailmsete reklaamide
 eraldi nähtavusjaotus. Täpsed osakaalud ja kattuvate sihtalade mahu broneerimine
 peavad valmima enne müüki; vana kuni kolme kampaania piir riigi peale ei ole
 kohaliku mudeli alus. Kohalik ja globaalne hind jäävad otsustamata.
 Plaan: `docs/architecture/advertising-local-targeting-20261220.md`.
+
+Ajastatud reklaamivahetuse küsimuse vastus on eraldi kavandis
+`docs/architecture/advertising-rotation-20261220.md`: õiglane esimene valik ja
+soovituslik 15 sekundit nähtavalolekut, Peata/Jätka, hover-/fookuse-/puutepaus
+ning stabiilne reklaamiala. Taimer ei tähenda võrdse tähelepanu garantiid.
+See puudutab `top_ad` reklaami; esiletõstetud rida jääb käsitsi keritavaks.
+Intervall, mõõtmine ja täpne jaotus pole kinnitatud ega rakendatud.
+
+Web Risk Lookupi kavand täpsustab, et Selqiro käivitab URL-kontrollid,
+korduskontrollid ning peatamise. API ei asenda suunamiste leidmist ega
+sihtlehe sisuhinnangut. Lookupi edukas tühi vastus, ohu aeguv vahemälu ja
+teenuseviga on eri olekud; iga reklaamiklikk kontrollib kehtivat kampaaniat
+ja nõutud tulemuse värskust. Ühendust pole veel kasutusele võetud.
 
 AI ettepanek alustab inimese otsustega võrdlemisest; automaatne heakskiit
 avaneks hiljem ainult mõõdetud kvaliteediga piiratud juhtumitele. Kohustuslikud

@@ -1,17 +1,17 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaami näitamisleht ja stardikeelud kinnitatud; kohaliku sihtimise ning sisemise AI-kontrolli ettepanekud
+Seisukirje: 20.12.2026 Europe/Tallinn — kohaliku reklaami kuni 50 km raadius kinnitatud; Web Riski ja ajastatud vahetumise kavand
 
 ## Praegune checkpoint
 
-Privaatne reklaamimustand ca488b7 on paigaldatud ja Ready / Production kinnitatud; päris vormikatse ootab kasutajat. Üleriigilise reklaami 1/7/30 päeva hind 200/800/2000 Energyt ja 30 päeva ülempiir on kinnitatud; esiletõstmisel 100/300/700. Reklaami teema ei piira Kuulutuste/Teenuste/Töö näitamislehe valikut. Poliitilise/vägivaldse reklaami kõrval on stardis keelatud relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. Kohalik sihtimine ning sisemine AI-kontroll on ettepanekud; kohalik ja globaalne hind lahtised. Avalik reklaam ja tasuline müük on suletud; Zone’i konto/postkast pooleli.
+Privaatne reklaamimustand ca488b7 on paigaldatud ja Ready / Production kinnitatud; päris vormikatse ootab kasutajat. Üleriigilise reklaami 1/7/30 päeva hind 200/800/2000 Energyt, 30 päeva ostupiir ja kohaliku reklaami kuni 50 km raadius on kinnitatud; esiletõstmisel 100/300/700. Reklaami teema ei piira näitamislehte; stardikeelud säilivad. Kohaliku sihtimise teostus, sisemine AI, Web Risk ja 15-sekundiline vahetus on kavandid; kohalik/globaalne hind lahtine. Avalik reklaam ja tasuline müük on suletud; Zone’i konto/postkast pooleli.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8, puu 206aa698a8f4f85f54ea7a24268f2fcdf179006b. Ainus vanem a88ae1c. Remote main loeti sõltumatult samaks. Vastuvõtt: docs/continuity/advertising-draft-installed-20261220.json.
-- **Käimasolev tööharu:** work/reklaam-stardihinnad-20261220; jätk dokumentatsioonikinnitusele 0dbbd9b. Väljastatud ZIP-i work/reklaami-mustand-20261220 haru säilib. Main/Production ei muutu.
-- **Töö ulatus:** Ainult dokumendid: sisust sõltumatu näitamisleht, neli kinnitatud stardikeeldu, kohaliku sihtimise ja sisemise AI-kontrolli kavandid. Rakendust, kataloogi, tellimusi, makseid ega saldot ei muudeta. Paigaldatud mustand säilib sama brauseri/sama veebiaadressi piires.
+- **Käimasolev tööharu:** work/reklaam-stardihinnad-20261220; jätk dokumentatsioonikinnitusele 921ee34. Väljastatud ZIP-i work/reklaami-mustand-20261220 haru säilib. Main/Production ei muutu.
+- **Töö ulatus:** Ainult dokumendid: kinnitatud kuni 50 km raadius, Web Risk Lookupi täpne roll ning ajastatud reklaamivahetuse ja õiglase esimese valiku ettepanek. Rakendust, kataloogi, tellimusi, makseid ega saldot ei muudeta.
 - **Tõendi piir:** Paigaldusraporti manifest, sisendid, 93 testi, üleandmine, värske build ja täpne push on kontrollitud; Verceli Ready / Production on eraldi kasutajapildil. Päris vormi, IndexedDB ja Authi kasutust see ei tõenda; Chromiumi katse jäi tegemata.
 - **GitHubi luba:** Kasutaja varasem luba lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamiseks säilib. Main/Production muutuvad kasutaja Maci paigaldusega; juhend HOSTED_PORTAL.md-s.
 
@@ -39,7 +39,7 @@ Proovi Minu ala → Reklaam salvestamist, taasavamist ja eelvaadet. Järgmine ar
 - docs/continuity/HOSTED_PORTAL.md ja docs/continuity/advertising-draft-installed-20261220.json — paigaldus vastu võetud; päris vormikatse veel eraldi.
 - docs/architecture/advertising-launch-prices-20261220.md — kinnitatud 200/800/2000 Energyt, maksimaalselt 30 päeva ja riigihinnad.
 - docs/architecture/advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — ülemaailmne ulatus, kinnitatud keelud ja turvakontrollid.
-- docs/architecture/advertising-local-targeting-20261220.md ja advertising-ai-review-20261220.md — kohalik sihtimine, mahud ja sisemine AI; ettepanekud, mitte paigaldatud funktsioonid.
+- docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — 50 km ülempiir; sihtimise, vahetuse ning AI kavandid.
 - docs/architecture/advertising-draft-20261220.md ja src/features/advertising-draft/README.md — esimese reklaamietapi teekond, kohalik salvestus ja järgmine tellimuse ühendus.
 - docs/architecture/hosting-mail-20261220.md — Vercel, Zone’i domeenikonto ja veel loomata support@selqiro.com.
 - docs/architecture/international-billing-20261219.md ja docs/featured-paid-opening.md — kinnitatud hinnad, 4orBuy OÜ, piiratud Energy ja rahvusvahelise arvelduse lahtised osad.
@@ -74,11 +74,11 @@ Proovi Minu ala → Reklaam salvestamist, taasavamist ja eelvaadet. Järgmine ar
 - Ostetav Energy on ainult Selqiro enda esiletõstmiseks ja reklaamiks. Ostmisel maksustamine on eelistatud üheotstarbelise paketi mudel, mille puhul maksukoht ja käibemaks peavad olema väljastamisel teada. Sama väärtuse kasutus ei loo uut käibemaksu; teenusetulu arvestus jääb eraldi. Paketi tulevaste kasutuste laiendamine ega tasuta grantide väljastamine ei ole selle otsusega kinnitatud.
 - Riigihinnad on esiletõstmise ja reklaami nõue; sihtriik, arveldusriik ning valuuta on eraldi. Uus hind ei muuda vana tellimust ega saldot. Üleriigiline reklaam: 1/7/30 päeva 200/800/2000 Energyt; ülempiir 30 päeva. Kohalik/globaalne hind lahtine. Ühe reklaamikoha kohaliku ja riikliku/globaalse rühma nähtavusjaotus ning kattuvate alade mahud on avamiseelne kavand; vana kuni 3 kampaania riigipiir ei ole kohaliku mudeli alus.
 - Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Tavaline otsing/featured säilivad. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; lingikontroll, ülevaatus ja peatamine on rakendamata.
-- Kohaliku reklaami ettepanek kasutab kinnitatud otsingukoha keskpunkti ja reklaami asula/raadiuse ala samas riigis, mitte kasutaja GPS/IP-d. Maakonna/osariigi keskpunkt ei tõenda kogu haldusala. Ainult riigi vaates kasutatakse riiklikke/globaalseid reklaame. AI esmane hinnang vajab kvaliteeditõendit, riskierandeid ja pistelist inimkontrolli; puuduv/vigane kontroll ei ava avaldamist. AI ei loe privaatseid sõnumeid.
+- Kohalik reklaam: kinnitatud kuni 50 km raadius asulast; teostus lähtub otsingukoha keskpunktist samas riigis, mitte GPS/IP-st. Haldusala keskpunkt pole kogu ala. Riigivaates sobivad riiklikud/globaalsed reklaamid. top_ad vahetuse ettepanek: õiglane esimene valik, 15 s nähtavalolekut ning Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. Taimer ei tõenda tähelepanu. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Puuduv/vigane kontroll ei ava avaldamist.
 
 ## Keskkond
 
-- Allikas on ca488b7 puuga võrreldud materialiseering; sünteetilist Git-ajalugu ei avaldata. Dokumentide commit jätkab tegelikku remote tööharu 0dbbd9b täieliku puu pealt. Väljastatud ZIP ja selle haru säilivad.
+- Allikas on ca488b7 puuga võrreldud materialiseering; sünteetilist Git-ajalugu ei avaldata. Dokumentide commit jätkab tegelikku remote tööharu 921ee34 täieliku puu pealt. Väljastatud ZIP ja selle haru säilivad.
 - Maci paigaldus, Verceli Ready / Production ja päris UI on eraldi tõendid. DB-d, CLI pin’i, sõltuvusi, rolle ega raha ei muudeta. Toorraporte, kasutaja kuvatõmmiseid, privaatseid teid ja autentimisteavet ei kopeerita avalikesse tööjärjedokumentidesse.
 
 ## Ajalugu (mitte praegused käsud)

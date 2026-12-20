@@ -12,8 +12,10 @@ toote, teenuse, töö ega ürituse liiki. Sisureeglid kehtivad kõigil lehtedel.
 
 Üks reklaam, üks leht, üks paigutus ja üks periood on esimese ostu ulatuse
 ettepanek. Mitme lehe ühendpaketi ulatus ja hind pole kinnitatud.
-Kohaliku sihtimise täpne raadius, nähtavuse jaotus ja müügimaht on kavand.
-See dokument ei kinnita nende teostust ega ava reklaamimüüki.
+Kasutaja kinnitas järgmises täpsustuses kohaliku reklaami ulatuse kuni 50 km.
+Senise raadiuse ettepaneku järgi tähendab see kuni 50 km valitud asula
+keskpunktist, mitte 50 km läbimõõduga ala. Väiksemad valikud, nähtavuse jaotus
+ja müügimaht on kavand. See otsus ei kinnita teostust ega ava reklaamimüüki.
 
 ## Reklaamija valik
 
@@ -26,7 +28,9 @@ Riigi valiku juures võiks olla kolm ulatust:
 
 Kohaliku reklaami asula valitakse soovituste hulgast, mitte vabateksti põhjal.
 Kaardil näidatakse kinnitatud keskpunkti ja selle ümber valitud ringi.
-Näiteks 10/25/50 km on võimalik lihtne valik, **mitte kinnitatud raadiused**.
+**Kinnitatud ülempiir on 50 km raadiust.** Näiteks 10/25/50 km on võimalik
+lihtne valik; väiksemad astmed ja vaikimisi valik pole veel kinnitatud.
+Kaardil näidatakse kuni 100 km laiust ringi enne riigipiiriga piiramist.
 Kaardi kõrval selgitatakse, et reklaam järgib külastaja otsingukohta.
 Riigipiiri ületav ringiosa ei kuulu teise riigi nähtavusse.
 
@@ -120,6 +124,11 @@ Arvulised osakaalud ja kampaaniate ülempiirid tuleb määrata enne müüki;
 käesolev kavand neid ei kinnita. Jaotus kirjeldab näitamisvõimalusi, mitte
 kindla näitamiste, klikkide, klientide ega müügitulemuste arvu garantiid.
 
+Kasutaja tõstatas reklaamide ajalise vahetumise, et nähtavus ei sõltuks ainult
+lehevahetusest. [Vahetumise kavand](advertising-rotation-20261220.md) ühendab
+õiglase esimese reklaami valiku ja soovitusliku 15-sekundilise nähtavaloleku
+intervalli. Täpne intervall ja mõõtmine pole kinnitatud ega rakendatud.
+
 ## Saadavus ja kattuvate sihtalade maht
 
 Varasem kuni kolme kampaania piir riigi ja paigutuse kohta oli ettepanek.
@@ -140,7 +149,8 @@ periood on uus nähtav valik ja pakkumine, mitte vaikne ostujärgne muudatus.
 
 ## Muutumatu hinnapakkumine ja ost
 
-Server valideerib riigi, kinnitatud keskpunkti, lubatud raadiuse ja lehe.
+Server valideerib riigi, kinnitatud keskpunkti, lubatud raadiuse (kuni
+50 000 meetrit) ja lehe.
 Brauseri vabatekst, omavolilised koordinaadid või suvaline raadius ei loo
 sihtimisõigust. Saadavus kontrollitakse enne lõplikku pakkumist ning hoitakse
 aeguva reserveeringuga või kinnitatakse ostutehingus uuesti ilma ülemüügita.

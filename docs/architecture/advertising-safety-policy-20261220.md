@@ -94,6 +94,35 @@ suunavad ärilise kasutuse Web Riski juurde. Mainekontroll aitab tuvastada
 teadaolevat õngitsust, pahavara ja teisi toetatud ohte; poliitilist või muud
 Selqiro sisureeglite rikkumist see kontroll iseseisvalt ei tuvasta.
 
+Lookup võrdleb üht etteantud URL-i küsitud ohuloenditega. See ei ole selle
+lehe täielik sisu- või failiskann ega taga, et kogu suunamisahel vaadati läbi.
+Suunamised peab tuvastama eraldi turvaline kontrollija ning saatma vajaduse
+korral algse, vahe- ja lõppaadressi eraldi mainekontrolli. Automatiseerimise
+käivitused ning korduskontrollid ehitab Selqiro; API ühendamine üksi ei alusta
+kõigi kampaaniate pidevat jälgimist.
+
+Edukas tühi Lookup-vastus `{}` tähendab, et küsitud ohuloenditest vastet ei
+leitud. HTTP 404, autentimisviga, timeout, 429/5xx või vigane vastus ei ole
+sama tulemus. Need jätavad kontrolli teadmata/ootel. Google'i ohuvahemälu
+kasutab vastuse `threat.expireTime` tähtaega. Tühjale vastusele ei tagastata
+Lookupis Google'i negatiivset kehtivusaega; `negativeExpireTime` kuulub
+Update API-le. Meie enda viimase eduka kontrolli maksimaalne vanus on
+eraldi riskireegel, mitte Google'i antud „ohutu kuni” lubadus.
+
+Soovituslikud käivitused: kontrolli saatmine ja aktiveerimine, uus link või
+oluline muudatus, aktiivse kampaania ajastatud korduskontroll ning kaebus või
+suunamismuutus. Igal klikil kontrollib Selqiro server kampaania/versiooni
+olekut ja nõutud tulemuste värskust; aegunud või puuduv kontroll uuendatakse
+enne suunamist. Iga näitamine ei käivita Web Riski päringut. Kehtivaid
+ohuleide kasutatakse Google'i vahemälureegli järgi; täpne korduskontrolli
+graafik ja meie värskuspiir tuleb enne avamist määrata.
+
+Lookup-only avalik hind kontrollimise ajal on kuni 100 000 päringut kuus
+tasuta, seejärel 0,50 USD / 1000 päringut. Lookupi ja Update API ühendamisel
+kehtib erinev hinnastus; `threatLists.computeDiff` kasutamine mõjutab seda.
+Esimese ühenduse ettepanek on teadlikult Lookup-only. Teised pilveressursid
+võivad lisada kulu. Hind ja ühendusviis kontrollitakse enne kasutuselevõttu.
+
 Kontrollitava lingi peab saama avalikult esitada. Isiklikku juurdepääsutokenit,
 sisselogimislinki ega tundlikku päringuinfot sisaldavat sihti ei lubata.
 Lookup API saab kontrollitava URL-i teada; teenusepakkujale ei edastata selle
@@ -124,17 +153,21 @@ seetõttu tehakse korduskontroll enne aktiveerimist ja aktiivse perioodi jooksul
 Ka põhjendatud kaebus või avastatud suunamismuutus käivitab uue kontrolli.
 
 Korduskontrolli intervall, tulemuse maksimaalne vanus ja teenusevea käsitlus
-peavad olema enne avamist selged seadistused. Arvestada tuleb ka kontroll-API
-enda vastuse kehtivust. Vana tulemust ei kasutata tähtajatult. Nõutud tulemuse
+peavad olema enne avamist selged seadistused. Google'i ohuleiu tähtaeg ja
+Selqiro eduka mittevastavuse värskuspiir on eraldi. Vana tulemust ei kasutata
+tähtajatult. Nõutud tulemuse
 kehtivuse lõppemisel peatatakse reklaami välisnäitamine ja sihile suunamine,
 kuni kontroll või ülevaatus on tehtud. Teenusekatkestuse hüvitus seotakse
 kokkulepitud täitmisreeglitega, mitte varjatud perioodi lühendamisega.
 
-Kui klikk läbib Selqiro vahelinki, lahendab server reklaami ID järgi aktiivse
-kinnitatud versiooni ning selle sihi. Brauser ei saa anda suvalist edasi
-suunamise URL-i. Peatatud reklaami vahelink ei vii enam sihtlehele. Vahemälu
-kehtivus ja tühistamine peavad võimaldama kiiret peatamist. Vahelink ei lisa
-välislingile kasutaja kontoidentifikaatorit ega Selqiro sessiooniandmeid.
+Kui klikk läbib Selqiro vahelinki, seotakse link serveri väljastuse ja
+külastajale näidatud reklaamiversiooniga. Server kontrollib just selle
+versiooni lubatavust ning turvatulemuste värskust ja lahendab selle kinnitatud
+sihi. Vahepeal muutunud, aegunud või peatatud versiooni asemel ei valita
+vaikimisi uusima reklaami sihti; suunamine peatatakse. Brauser ei saa anda
+suvalist edasi suunamise URL-i. Vahemälu kehtivus ja tühistamine peavad
+võimaldama kiiret peatamist. Vahelink ei lisa välislingile kasutaja
+kontoidentifikaatorit ega Selqiro sessiooniandmeid.
 
 Alguses puuduvad reklaamija HTML, JavaScript ja välised jälgimispikslid.
 Reklaam koosneb portaali kontrollitud tekstist ja ettevalmistatud pildist.
@@ -198,6 +231,9 @@ Kontrollitud 20.12.2026. Tehnilised allikad ei määra Selqiro ärilisi sisureeg
 
 - [Google Safe Browsing kasutus](https://developers.google.com/safe-browsing/reference/Appropriate.Usage).
 - [Google Web Risk ülevaade ja piirangud](https://docs.cloud.google.com/web-risk/docs/overview).
+- [Lookup API vastused ja ühe URL-i kontroll](https://docs.cloud.google.com/web-risk/docs/lookup-api).
+- [Web Riski vahemälu: Lookup ja Update](https://docs.cloud.google.com/web-risk/docs/caching).
+- [Web Riski hinnakiri](https://cloud.google.com/web-risk/pricing).
 - [Google Ads sihtdomeeni vastavuse põhimõtted](https://support.google.com/adspolicy/answer/16428020?hl=en).
 - [OWASP serveripoolsete päringute kaitse](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
 - [OWASP kontrollimata edasisuunamised](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html).

@@ -84,6 +84,12 @@ Müügipiirid, osakaalud ja kohalike sihtalade kattuvuse kontroll tuleb määrat
 enne müügi avamist. Müüa ei tohi piiramatult kampaaniaid ega jätta osa ostudest
 hilisema valikuga nähtavuseta. Kindlat näitamiste või klikkide arvu ei lubata.
 
+Järgmine kasutaja täpsustus kinnitab kohaliku sihtimise ülempiiriks 50 km
+raadiust. [Ajastatud reklaamivahetuse ettepanek](advertising-rotation-20261220.md)
+ühendab õiglase esimese valiku ja 15 sekundit nähtavaloleku aega; intervall
+ja täpne jaotus on veel soovitused. Taimer ei suurenda müüdavat mahtu
+automaatselt ega muuda olemasolevaid hinnanumbreid.
+
 Kui lubatud maht on täis, näidatakse järgmist võimalikku aega või pakutakse
 tasuta ootenimekirja. See ei broneeri vana hinnaga tasulist tulevast perioodi;
 saadavuse tekkimisel koostatakse uus hinnapakkumine. Täis reklaamikohta ei
