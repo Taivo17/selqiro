@@ -4979,3 +4979,30 @@ Valmis varasemad paketid ja päevikud säilivad. Uue paranduse Maci raport,
 sama commit’i Production ja mõlema kujunduse tegelik vaade kinnitatakse
 hiljem. Avalik reklaam, lingikontroll ja tasulised võimalused on endiselt
 suletud; järgmine etapp seob ülevaatuse konkreetse reklaamiversiooniga.
+
+
+## 20.12.2026 — lisatekstita reklaampilt paigaldatud ja nähtavad eelvaated vastu võetud
+
+Maci raport seob paranduse commit’iga deb7820e71bfc4ad396c8c454fd2848cb1753246,
+puu 673f0b8fd4e558e88c196990f23e8512d9ab8717, vanem 8654bc3.
+Jooks lõppes 22.19.02 Tallinn: complete, last_stop null, 14/14 testi,
+handoff, üks värske Next.js 16.4.6 build ja üks kontrollitud push.
+Sõltuvusi ei paigaldatud; seotud UI-paketis pole DB-/Storage-paigaldust.
+Raporti enda Verceli/brauseri väljad jäävad kontrollimata; eraldi main’i
+ning Verceli lugemine ja kasutaja Ready 39s / Production pilt kinnitavad
+sama versiooni. Minimeeritud vastuvõtt on
+advertising-banner-text-installed-20261220.json.
+
+Kasutaja viiel arvutipildil on valmis bänneri arvuti- ja telefonieelvaates
+lisatud pealkiri/kirjeldus kadunud. Pilt ja tekst näitab mõlemat kummaski
+vaates. Nähtav parandustulemus on vastu võetud. Telefonirežiim on arvutis
+valitud eelvaade, mitte tõend füüsilise telefoni kasutusest. Nähtav kontole
+salvestatud kellaaeg22:01 eelneb uuele paigaldusele, seega uut salvestus-,
+reload- või seadmetevahelist sobituse taastumise katset ei väideta.
+
+work/reklaampilt-vastuvott-20261220 lähtub deb7820-st ja muudab ainult
+minimeeritud tõendit ning tööjärge. Väljastatud ZIP-id, tööharud ja päevikud
+säilivad; paigaldust, rakenduse teste ega build’i vastuvõtuks ei korratud.
+Järgmine arendusetapp on konkreetse reklaamiversiooni ülevaatus ja sihtlingi
+kontroll. Avalik reklaam, väliste kontrollide ühendused ning tasulised
+võimalused jäävad järgmisteks etappideks.

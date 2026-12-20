@@ -1,42 +1,42 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — bänner paigaldatud; lisatekstita kujunduse parandus kontrollitud
+Seisukirje: 20.12.2026 Europe/Tallinn — lisatekstita reklaampilt paigaldatud ja nähtavad eelvaated vastu võetud
 
 ## Praegune checkpoint
 
-8654bc3 bänneripaigaldus ja sama commit’i Production on vastu võetud. Kasutaja soovi järgi valmis reklaampildi all eraldi pealkirja/kirjeldust ei kuvata kummaski vaates; nähtav tekst kuulub Pilt ja tekst kujundusele. Uus UI-parandus läbis 14 olemasolevat testi, 9 pakikontrolli, lindi ja ühe värske build’i. Paranduse Maci paigaldus ning uus Production on veel kinnitamata.
+deb7820 reklaampildi parandus on paigaldatud ning sama commit’i Production kinnitatud. Valmis reklaampildi all puudub lisatud pealkiri/kirjeldus nii arvuti- kui telefonieelvaates. Pilt ja tekst näitab mõlemat. Kasutaja ekraanipildid kinnitavad mõlema kujunduse nähtavat tulemust arvutis; telefoni lüliti on eelvaade. Järgmine arendusetapp on konkreetse reklaamiversiooni ülevaatus ja sihtlingi kontroll.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud versioon:** 8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae, puu 134fb9094a16ba43e8591fb062d2d49f7588381d. Maci raport complete, üks kinnitatud SQL-muudatus ja push; eraldi main/Vercel ning Ready 43s / Production pilt. Vastuvõtt: advertising-banner-installed-20261220.json.
-- **Uus kandidaat:** work/reklaampilt-ilma-lisatekstita-20261220 peab olema päris 8654bc3 otsene laps. Täpne uus commit ja puu seotakse paigalduspaki manifestis. Vahepealset vastuvõtu commit’i pole.
-- **Uus pakett:** selqiro-reklaampilt-ilma-lisatekstita-20261220.zip on kasutajaliidese parandus. Andmebaasi, Storage’i ega sõltuvusi ei paigaldata; senised valmis paketid jäävad muutmata.
-- **Tõendi piir:** Kasutaja uued ekraanipildid näitavad arvuti kaudu telefoni eelvaadet. Päris telefoni kasutust ega uue sobituse salvestamist/taastumist need ei tõenda. Uue paranduse tegelik vaade kinnitatakse paigalduse järel.
-- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu loomine ei muuda main’i ega Productioni.
+- **Paigaldatud versioon:** deb7820e71bfc4ad396c8c454fd2848cb1753246, puu 673f0b8fd4e558e88c196990f23e8512d9ab8717; ainus vahetu vanem 8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae. Maci complete-raport, eraldi main/Vercel ja Ready 39s / Production pilt.
+- **Vastuvõtu dokumentatsioon:** work/reklaampilt-vastuvott-20261220 lähtub paigaldatud deb7820-st ning muudab ainult minimeeritud tõendit ja tööjärge. Vastuvõtt: advertising-banner-text-installed-20261220.json.
+- **Lõpetatud pakett:** selqiro-reklaampilt-ilma-lisatekstita-20261220.zip paigaldus on lõpetatud. Väljastatud ZIP, manifest, work/reklaampilt-ilma-lisatekstita-20261220 ja päevikud jäävad muutmata; uut paigalduspaki käivitust pole vaja.
+- **Tõendi piir:** Viis pilti on arvutiekraani jäädvustused. Mõlema telefoni eelvaade on nähtav; füüsilise telefoni kasutust need ei tõenda. Nähtav salvestusaeg 22:01 eelneb paranduse paigaldusele, seega uut salvestamist/taastumist ei järeldata.
+- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Vastuvõtu tööharu ei muuda main’i ega Productioni rakendust.
 
 ## Tegelik kohalik katse
 
-- Uus UI-kandidaat: 14/14 olemasolevat mustandi/kujunduse testi, 9/9 eraldi offline-pakikontrolli, sihitud ESLint ja üks värske Next.js 16.4.6 build läbisid. Build 22,21 s; kaks route’i olemas, 1332 sisendi täielik inventuur muutumata.
-- Sõltumatu staatiline ülevaatus kinnitas lisateksti puudumise bänneris, muutmata kaardieeltöö, alles jääva teksti kujunduse vahetamisel, ühe ekraanilugeja kirjelduse ja pildi veateate. Tõend: proofs/banner-text-20261220/verification.json. Brauseri geomeetriat ega puutetesti ei väideta.
-- Varasemate paigalduste ja bännerikandidaadi kontrollid säilivad oma tõendites; vastuvõtuks neid ei korratud.
+- Paigaldatud UI-kandidaadi olemasolev tõend säilib: 14/14 mustandi/kujunduse testi, 9/9 offline-pakikontrolli, sihitud lint ja üks värske Next.js 16.4.6 build (22,21 s), kaks route’i ning muutumatu 1332 sisendi inventuur. proofs/banner-text-20261220/verification.json.
+- Maci uus raport kinnitab 14/14 testi, handoff’i, ühe värske build’i ja kontrollitud push’i. Vastuvõtuks paigaldajat, rakenduse teste ega build’i ei korrata; dokumentide kooskõla kontrollitakse handoff’i renderdajaga.
+- Varasemate bänneri, serverimustandi ja teadete paigalduste tõendid ning paketid säilivad muutmata.
 
 ## Production / kasutajaliides
 
-- 8654bc3 Maci jooks lõppes 21.19.13 Tallinn: complete, 78/78 testi, handoff, üks värske build, ühe validaatori tehinguline muudatus ja eraldi readback, täpne kontrollitud push. Sõltumatu main/Vercel ning Ready 43s / Production pilt kinnitavad sama versiooni.
-- Arvutis nähtavad mõlemad kujundused, 5:1 bänner ja telefoni 2:1 eelvaade. Telefoni eelvaate all nähtav lisatekst on kasutaja soovil uue kandidaadiga eemaldatud. Uue sobituse päris telefoni vastuvõtt ja kontolt taastumine on veel kontrollimata.
-- 4c5795e Minu teadete telefoniparandus ja 6f6c090 serverimustandi päris telefonis taastumine säilivad varasemates vastuvõtukirjetes.
-- Uue lisatekstita bänneri Maci paigaldus, sama commit’i Production ning vaadete tegelik kontroll on ootel. Avalik reklaam ja Energy/makse jäävad suletuks.
+- deb7820 Maci jooks lõppes 20.12.2026 kell 22.19.02 Tallinn: complete, last_stop null, 14/14 testi, handoff, üks värske Next.js 16.4.6 build ja üks täpne kontrollitud push. Sõltuvusi ei paigaldatud; UI-pakett ei sisalda DB-/Storage-paigaldust.
+- Raporti enda Verceli/brauseri olek jäi kontrollimata. Eraldi main’i ja Verceli lugemine kinnitavad deb7820/success; kasutaja pilt näitab sama commit’i main-harul Ready 39s / Production.
+- Valmis reklaampilt näitab 5:1 arvuti- ja 2:1 telefonieelvaates pilti ning ainult reklaami/avaldaja/domeeni rida. Pilt ja tekst näitab pealkirja/kirjeldust mõlemas eelvaates. See nähtav kuvamisparandus on vastu võetud.
+- Pildid näitavad kontole salvestatud olekut ajaga 22:01, mitte uut parandusejärgset salvestuskatset. Päris telefoni ja uue sobituse seadmetevahelist taastumist ei väideta. Avalik reklaam, linkide avamine ja Energy/makse jäävad järgmisteks etappideks.
 
 ## Üks järgmine töö
 
-Paigalda selqiro-reklaampilt-ilma-lisatekstita-20261220.zip uuenda.py --publish abil, kontrolli raportit ja sama commit’i Ready/Productionit. Valmis reklaampilt peab näitama mõlemas vaates pilti ning ainult reklaami/avaldaja/domeeni rida; Pilt ja tekst peab säilitama nähtava pealkirja ja kirjelduse. Salvesta ja ava telefonis. Seejärel jätkub konkreetse reklaamiversiooni ülevaatus ja sihtlingi kontroll. Lõpetatud vanu pakke ei käivitata uuesti.
+Järgmine arendusetapp: konkreetse salvestatud reklaamiversiooni kontrolli saatmine ja ülevaatuse olekud koos sihtlingi turvakontrolli alusega. Heakskiit peab seostuma teksti, pildi, paigutuse ja sihtlingiga; muutmine vajab uut kontrolli. Väliste kontrollide tegelik ühendamine, avalik näitamine ja makse on eraldi kinnitatavad etapid. Lõpetatud UI-pakki ei korrata; päris telefonivaade ja sobituse taastumine kontrollitakse järgmises tegeliku kasutuse ringis.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md, advertising-banner-installed-20261220.json ja proofs/banner-text-20261220/verification.json — paigaldatud bänner, uus UI-parandus ja tõendi piir.
+- docs/continuity/HOSTED_PORTAL.md ja advertising-banner-text-installed-20261220.json — paigaldatud parandus ning kasutaja nähtavate eelvaadete vastuvõtt. proofs/banner-text-20261220/verification.json säilitab kandidaadi kontrollid.
 - docs/architecture/advertising-banner-20261220.md ning src/features/advertising-draft/README.md — kujunduste tekstieristus, paigutus ja V3; serverileping ei muutu.
 - announcement-mobile-installed-20261220.json, advertising-phone-accepted-20261220.json ja advertising-server-installed-20261220.json kataloogis docs/continuity — varasem vastuvõtt säilib.
 - docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — sobitamine, vahetus ja ülevaatus on edasiarendus.
@@ -75,8 +75,8 @@ Paigalda selqiro-reklaampilt-ilma-lisatekstita-20261220.zip uuenda.py --publish 
 
 ## Keskkond
 
-- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus kandidaat seotakse päris 8654bc3 vanema ning täieliku puuga. Valmis väljalaskeharud, ZIP-id ja päevikud säilivad.
-- Uus kasutajaliidese pakk taaskasutab kontrollitud runtime’i: 13 moodulit muutmata, kahes ainult neli edenemisteksti. DB-/Storage-/sõltuvuste paigaldussammu pole. Toorraporte, kasutaja pilte ega autentimisteavet tööjärjekirjesse ei kopeerita.
+- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Dokumentide vastuvõtuharu lähtub päris deb7820-st ja täielikust puust; järgmine rakenduse muudatus säilitab need vastuvõtudokumendid.
+- Selles vastuvõtus muutub ainult tööjärg: rakendust, SQL-i, pakette ega käivitusloogikat ei muudeta. Toorraporte, kasutaja pilte ega autentimisteavet tööjärjekirjesse ei kopeerita.
 
 ## Ajalugu (mitte praegused käsud)
 
