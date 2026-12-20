@@ -4816,3 +4816,28 @@ selqiro-reklaam-serverisse-20261220.zip; senised pakid säilivad. Avalikku
 reklaami, Web Riski/AI-kontrolli, ajastatud vahetust ega Energy/maksevoogu
 veel ei avata. Järgneb konkreetse sisuversiooni ülevaatus ja lingikontroll.
 Tõend: docs/continuity/proofs/advertising-server-20261220/verification.json.
+
+
+## 20.12.2026 — serverimustandi paigaldus ja töölaua salvestusteade vastu võetud
+
+Maci raport seob täpse väljastatud ZIP-i, manifesti ja sisendid commit’iga
+6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b ning puuga
+6dee831b98f83718cf40a4aa29665461b7614930. Jooks lõppes kell 18.13.23 Tallinn:
+133/133 testi, handoff, värske Next.js 16.4.6 build ja kontrollitud push
+läbisid; peatumist ei olnud. Ühele andmebaasi eelkontrollile järgnes üks
+apply ja eraldi read-only kinnitus. Sõltuvusi ega meediat paigaldaja ei muutnud.
+
+Sõltumatu GitHubi main lugemine kinnitab sama commit’i ja Verceli staatus
+on success. Kasutaja eraldi pildil on 6f6c090 Ready 54s / Production.
+Vormi piltidel on kohalik sihtala, 25 km, pildiga reklaam ning kontole
+salvestamise kinnitus kell 18.36. Hiljem sisestatud link uuendab eelvaate
+domeeni ja arvuti vormis avaneb telefoni eelvaade. Hilisema lingi salvestus,
+mustandi taasavamine, päris telefon ning kahe seadme jätkamine ei ole nende
+piltidega tõendatud. Samuti ei väideta impordi ega kahe akna konflikti päriskatset.
+
+Minimeeritud vastuvõtt on advertising-server-installed-20261220.json.
+Uus vastuvõtuharu muudab ainult dokumente. Väljalaskeharu, valmis ZIP,
+varasemad tõendid ja Productioni kood säilivad; paigaldust, SQL-i, teste
+ega build’i ei korrata. Järgmine arendus on sisuversiooniga seotud ülevaatus
+ja lingikontroll; avalik reklaam, Web Risk/AI, vahetus ning Energy/maksevoog
+jäävad veel suletuks. Mustandi taastumine teises seadmes kinnitatakse eraldi.

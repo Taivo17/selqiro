@@ -1,19 +1,19 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaamimustand kontole ning kohaliku sihtala valik; kohalikud kontrollid läbitud
+Seisukirje: 20.12.2026 Europe/Tallinn — serverimustandi paigaldus, Production ja piiratud töölauakasutus vastu võetud
 
 ## Praegune checkpoint
 
-Uus kandidaat lisab privaatse serverimustandi, ühe kontrollitud pildi, vana brauserimustandi teadliku impordi ning riigi/asula ja 10/25/50 km valiku. Näitamisleht on sisuteemast sõltumatu. Paigaldatud alus on endiselt ca488b7; uus Maci paigaldus, Production ja päris kasutus ootavad kinnitust. Avalik reklaam, Web Risk/AI, ajastatud vahetus ja tasuline müük jäävad järgmisteks etappideks.
+6f6c090 on paigaldatud ja Ready / Productionis. Maci raport kinnitab 133 testi, värsket build’i, üht DB-paigaldust koos eraldi lugemisega ning täpse commit’i push’i. Kasutaja piltidel on kontole salvestamise kinnitus, kohalik sihtala ja arvuti/telefoni eelvaade. Mustandi taasavamine ning jätkamine päris telefonis on veel kinnitamata. Järgneb sisuversiooniga seotud ülevaatus ja lingikontroll.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus:** ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8, puu 206aa698a8f4f85f54ea7a24268f2fcdf179006b. Vastuvõtt: advertising-draft-installed-20261220.json.
-- **Uus tööharu:** work/reklaam-serverisse-20261220; kandidaat on ca488b7 ainus vahetu laps. Dokumendiharu da3ac229 otsused võetakse kaasa. Varasemad harud ja ZIP-id säilivad.
-- **Rakenduse ulatus:** Privaatne serverimustand ja meedia, omaniku/revisjoni kontroll, v1 brauserimustandi import ning kohalik asulavalik. Uus privaatne SQL-nimeruum ja teenusefunktsioonid; avalikku kampaaniat ega makset pole.
-- **Tõendi piir:** Automaatne kohalik kontroll, kasutaja Maci paigaldus, Verceli Production ja tegelik UI kinnitatakse eraldi. Varasema ca488b7 93 testi ja Productioni vastuvõtt ei tõenda uut etappi.
-- **GitHubi luba:** Kasutaja varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Main/Production muutuvad kasutaja Maci paigaldusega.
+- **Paigaldatud versioon:** 6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b, puu 6dee831b98f83718cf40a4aa29665461b7614930; ainus vanem ca488b7. Vastuvõtt: advertising-server-installed-20261220.json.
+- **Vastuvõtuharu:** work/reklaam-serverisse-vastuvott-20261220 lisab ainult minimeeritud tõendi ja tööjärje. Väljalaske work/reklaam-serverisse-20261220 ning selle valmis ZIP jäävad muutmata.
+- **Rakenduse ulatus:** Privaatne serverimustand ja meedia, omaniku/revisjoni kontroll, v1 brauserimustandi import ning kohalik asulavalik on paigaldatud. Avalikku kampaaniat ega makset pole.
+- **Tõendi piir:** Maci raport, sõltumatu remote main/Verceli staatus ja kasutaja pildid on eraldi tõendid. Arvuti vormi Telefon-eelvaade ei tõenda päris telefoni ega teise seadme jätkamist.
+- **GitHubi luba:** Kasutaja varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Vastuvõtu dokumentatsioon ei muuda main’i ega Productioni koodi.
 
 ## Tegelik kohalik katse
 
@@ -21,27 +21,28 @@ Uus kandidaat lisab privaatse serverimustandi, ühe kontrollitud pildi, vana bra
 - 29/29 native PostgreSQL 17.6 katset kinnitavad omandi, revisjonid, kohalikud keskpunktid, privaatse meedia, koristuse ning kontrollitud SQL-i paigalduse/tagasipööramise. Neli varasemat Authi/asukoha funktsiooni on täpse vastuvõetud kontrollsummaga. Ainult kohalik sünteetiline andmestik.
 - 11/11 offline paigaldusadapteri kontrolli läbisid. Pakis on 13 valitud rakendustestifaili, senise DB-protokolli 18 käitusallikat: 15 muutmata ja kolmes üksnes 7 nähtavat edenemisteksti. Täpne uus Git commit/puu ning pakibaidid seotakse eraldi manifestiga.
 - Lõpliku SQL-kommentaari järel kontrolliti SQL-i ja adapterit uuesti; rakenduse/buildi sisend jäi samaks. Lõpptõendis puudub sisendinihe. Minimeeritud tõend: docs/continuity/proofs/advertising-server-20261220/verification.json.
-- Chromium puudub: uusi tegelikke brauserijuhtumeid ega kuvatõmmiseid ei ole. Kohalik fixture ei kinnita päris Authi/Storage’i, Maci paigaldust ega telefoni/arvuti Productioni vaadet.
+- Kohalikus keskkonnas puudus Chromium: uut automaatset päris brauserikatset ei tehtud. Kasutaja hilisemad Productioni pildid kinnitavad ainult nähtavaid vormi- ja eelvaateolekuid; uuesti avamist ega teise seadme jätkamist neist ei järeldata.
 
 ## Production / kasutajaliides
 
-- Viimane vastu võetud paigaldus on ca488b7. Maci jooks lõppes 20.12.2026 kell 14.39.31 Eesti aja järgi: complete, 93/93 testi, handoff ja värske build passed, push verified, last_stop null. Üks fetch, fast-forward, build ja push; sõltuvusi ei paigaldatud.
-- Sama ca488b7 on kasutaja eraldi pildil Ready / Production; sõltumatu remote main lugemine kinnitab sama commit’i. Raport ise märgib Verceli ja brauseri kontrollimata. Minimeeritud vastuvõtt hoiab need tõendid eraldi.
-- Varasem a88ae1c arvuti- ja telefonivaadete kujunduse vastuvõtt ning 5f94056 tasuta TEST-haldus säilivad oma ulatuses. Uue reklaamivormi tegelikku kasutust pole kasutaja veel kinnitanud.
-- Reklaami koostamise route ja suletud esiletõstmise hinnastusalus on paigaldatud. Avalikku reklaami, tasulist esiletõstmist, reklaamihinnakirja, ostutellimust ega Energy juurdeostu/kulu ei ole avatud.
+- 6f6c090 Maci jooks lõppes 20.12.2026 kell 18.13.23 Eesti aja järgi: complete, 133/133 testi, handoff ja värske build passed, push verified, last_stop null. Testid/build ja manifest on sama sisendiga seotud.
+- Andmebaas: üks read-only eelkontroll, üks apply ja eraldi read-only järelkontroll kinnitasid täpse uue kataloogi. database_apply_count=1; sõltuvusi ei paigaldatud. Paigaldaja ei kirjutanud ega kustutanud Storage’i objekte; SQL paigaldas kaitsepoliitika.
+- Sõltumatu GitHubi main lugemine kinnitab 6f6c090 ja Verceli commit-staatus on success. Kasutaja eraldi pildil on 6f6c090 Ready 54s / Production. Raportis endas on Vercel READY_NOT_CHECKED ja browser NOT_CHECKED.
+- Kuus kasutaja pilti kinnitavad töölauavormi, kohaliku sihtala ja 25 km valiku, pildiga eelvaate ning kontole salvestamise kinnituse kell 18.36. Hilisemates piltides uueneb sihtdomeen ning Telefon-eelvaade avaneb. Hilisema lingimuudatuse salvestamist, mustandi taasavamist ega päris telefoni kasutust need ei tõenda.
+- Vastuvõtt: advertising-server-installed-20261220.json. Varasem ca488b7 paigaldus ning a88ae1c kujundus säilivad oma tõenditega. Avalik reklaam, Web Risk/AI, ajastatud vahetus, ostutellimus ja Energy juurdeost/kulu jäävad suletuks.
 
 ## Üks järgmine töö
 
-Paigalda uus selqiro-reklaam-serverisse-20261220.zip HOSTED_PORTAL.md käsuga ja kontrolli Maci raportit, sama commit’i Ready / Production ning teksti/pildi jätkamist teises seadmes. Järgmine arendus on versioonitud ülevaatus ja lingikontroll; hind/saadavus/tellimus, Energy ning makse/arve järgnevad enne avalikku reklaami.
+Järgmine arendus on reklaami konkreetse sisuversiooniga seotud ülevaatus ja sihtlingi kontroll. Kasutuskontrollina ava salvestatud mustand uuesti ning sama konto ja profiiliga päris telefonis; need tulemused jäävad eraldi kinnitatavaks. Lõpetatud serverimustandi pakki ei käivitata uuesti. Hind/saadavus/tellimus, Energy ning makse/arve tuleb ühendada enne avalikku tasulist reklaami.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — uue paigalduspaketi käsk ja päris kasutuskatsed; ca488b7 varasem vastuvõtt säilib.
+- docs/continuity/HOSTED_PORTAL.md ja advertising-server-installed-20261220.json — lõpetatud paigaldus, piltidega kinnitatud ulatus ning allesjäänud kasutuskontroll.
 - docs/architecture/advertising-draft-20261220.md, src/server/advertising-drafts/README.md ja src/features/advertising-draft/README.md — serverimustand, pilt, import ning sihtala.
 - supabase/releases/advertising-drafts-v1/ ja scripts/releases/advertising_server/ — uus privaatne SQL ning senisel DB-protokollil põhinev paigaldus.
-- docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — mustandivalik on rakendatud kandidaadis; avalik sobitamine/vahetus/kontroll on edasiarendus.
+- docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — mustandivalik on paigaldatud; avalik sobitamine/vahetus/kontroll on edasiarendus.
 - docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — hinnad, ulatus ja keelud.
 - docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja src/server/featured-pricing/README.md — Energy, 4orBuy OÜ, arveldus ning suletud hinnastus.
 - docs/architecture/hosting-mail-20261220.md — Vercel ja Zone’i lahendamisel konto/postkast; DNS-i ei muudeta.
@@ -78,8 +79,8 @@ Paigalda uus selqiro-reklaam-serverisse-20261220.zip HOSTED_PORTAL.md käsuga ja
 
 ## Keskkond
 
-- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus commit luuakse päris remote ca488b7 vanema ning da3ac229 täieliku puu põhjal. Main, vanad tööharud, ZIP-id ja päevikud säilivad.
-- Uus privaatne DB-osa paigaldatakse kasutaja seotud Supabase’i projekti senise kontrollitud ühe kirjutuse/eraldi lugemise protokolliga. CLI pin ja sõltuvused säilivad. Toorraporte, kasutaja pilte, privaatseid teid ega autentimisteavet avalikesse dokumentidesse ei kopeerita.
+- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Dokumentide vastuvõtt luuakse päris remote 6f6c090 vanema ning selle täieliku puu põhjal. Main, valmis väljalaskeharud, ZIP-id ja päevikud säilivad.
+- Uus privaatne DB-osa on kasutaja seotud projekti paigaldatud ja eraldi lugemisega kinnitatud. Vastuvõtul SQL-i, teste ega build’i ei korrata. Toorraporte, kasutaja pilte, privaatseid teid ega autentimisteavet avalikesse dokumentidesse ei kopeerita.
 
 ## Ajalugu (mitte praegused käsud)
 

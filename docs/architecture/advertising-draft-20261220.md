@@ -1,8 +1,10 @@
 # Reklaamimustand kontol ja kohaliku sihtala valik
 
-20.12.2026 · Europe/Tallinn. Rakenduse järgmine kandidaat; uue etapi Maci
-paigaldust ja Verceli Productioni pole veel kinnitatud. Senine paigaldatud
-ca488b7 salvestab mustandit brauserisse.
+20.12.2026 · Europe/Tallinn. 6f6c090 Maci paigaldus ja Verceli Ready /
+Production on kinnitatud. Kasutaja pildid kinnitavad kontole salvestamise
+teadet ning arvuti ja telefoni eelvaadet töölauavormis. Mustandi taasavamine
+ja teises seadmes jätkamine vajavad veel päris kasutuse kinnitust. Tõend:
+`docs/continuity/advertising-server-installed-20261220.json`.
 
 ## Kasutaja teekond
 
@@ -86,15 +88,17 @@ pärast konto või profiili kustutamist. Koristus valib üksnes mustandist
 lahti seotud failid pärast ooteaega ja kontrollib kustutuse tulemust.
 Praegune piiratud koristus käivitub omaniku õnnestunud kirjutustoimingute
 järeltööna. Eraldi ajastatud koristust ega tegevusetu portaali tähtaegset
-koristust see kandidaat ei luba.
+koristust see väljalase ei luba.
 
 ## Paigaldus ja kontrollimise piir
 
-Uus `selqiro-reklaam-serverisse-20261220.zip` kasutab paigaldatud ca488b7
-ainsa vahetu eelkäijana. SQL lisab uue privaatse nimeruumi ühe kontrollitud
+Lõpetatud `selqiro-reklaam-serverisse-20261220.zip` seob 6f6c090 commit’i
+ainsa vahetu eelkäijaga ca488b7. SQL lisab uue privaatse nimeruumi ühe kontrollitud
 tehinguga; seniste pakkumiste sisu ei teisendata. Tundmatu või osaline
 andmebaasi lähteseis peatab paigalduse. Eraldi lugemine peab kinnitama
 täpsed paigaldatud objektid ja õigused enne testitud commit'i push'i.
+Maci raport kinnitas ühe paigalduse ja eraldi lugemise. Valmis pakki ei
+käivitata vastuvõtu dokumenteerimiseks uuesti.
 
 SQL on `supabase/releases/advertising-drafts-v1/`, serveri leping failis
 `src/server/advertising-drafts/README.md` ja kliendi leping failis
@@ -106,7 +110,7 @@ portaali kasutus on eraldi tõendid. Ühe läbimine ei kinnita teisi.
 
 ## Järgmised reklaami etapid
 
-See kandidaat valmistab ette püsiva sisuversiooni ning sihtala. Avalik
+See väljalase valmistab ette püsiva sisuversiooni ning sihtala. Avalik
 reklaam, ülevaatuse otsus, Google Web Risk, sisemine AI-kontroll, ajastatud
 reklaamivahetus ja ostu-/maksevoog ei ole selle etapiga avatud.
 
