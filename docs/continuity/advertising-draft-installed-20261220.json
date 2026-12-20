@@ -1,0 +1,45 @@
+{
+  "format": "selqiro-advertising-draft-installation-acceptance-v1",
+  "commit": "ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8",
+  "tree": "206aa698a8f4f85f54ea7a24268f2fcdf179006b",
+  "base_commit": "a88ae1cee063ecf74620248824420716c14cb7fa",
+  "report_sha256": "aa478d729d080442c86a0c17eb0ed5557b3005acc86758961539186af97b87ea",
+  "installer_sha256": "7ff33598655e97e4ea4dcfdc6fa7b1c67daeb3c279c78ff888bc2227405d190f",
+  "manifest_sha256": "3c558db992fa8c30d027b03e9f15a00347e30c8cc4c6a4309d402de129db2e30",
+  "installation": "accepted_from_verified_report",
+  "source_files": 4470,
+  "tests": {
+    "passed": 93,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "handoff": "passed",
+  "fresh_build": "passed",
+  "next_version": "16.4.6",
+  "operations": {
+    "fetch": 1,
+    "fast_forward": 1,
+    "build": 1,
+    "push": 1
+  },
+  "push": "verified",
+  "post_push_main_readback": "exact_candidate",
+  "independent_remote_main_readback": "exact_candidate",
+  "input_binding": "verified",
+  "dependency_install": "not_performed",
+  "finished_at_utc": "2026-12-20T12:39:31.359+00:00",
+  "vercel": {
+    "report": "READY_NOT_CHECKED",
+    "separate_evidence": "user_supplied_screenshot",
+    "displayed_commit": "ca488b7",
+    "displayed_status": "Ready",
+    "displayed_environment": "Production"
+  },
+  "browser": {
+    "report": "NOT_CHECKED",
+    "actual_advertising_editor_use": "not_yet_confirmed"
+  },
+  "privacy": "Only minimized acceptance fields. No raw report, screenshots, local paths, account identifiers or authentication material."
+}

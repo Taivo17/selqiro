@@ -2,6 +2,20 @@
 
 20.11.2026 · tootesoovitus uue kasutajajuhise põhjal, mitte rakendatud reklaami- või maksefunktsioon.
 
+## 20.12.2026 täpsustus
+
+Kasutaja kinnitas nõude, et nii reklaamile kui ka esiletõstmisele peab hiljem
+saama määrata riigipõhised hinnad. Esiletõstmise suletud hinnastusalus toetab
+juba baashinda ja jõustumisajaga riigierandeid. Reklaami hinnakiri ja ostuvoog
+pole rakendatud. Uus numbriline soovitus ning algne jagatud paigutuse mudel
+on kirjes `docs/architecture/advertising-launch-prices-20261220.md`.
+Reklaami 200/800/2000 Energyt ja ühine stardihind avatud riikides on ettepanekud.
+Kinnitatud esiletõstmise 100/300/700 Energyt säilib.
+
+ca488b7 paigaldab Minu ala kohaliku reklaamimustandi ja eelvaate. See nõuab
+olemasolevat sisselogitud omaniku profiili. Allpool kavandatud reklaamimine
+ilma avaliku profiilita jääb tulevase ostuvoo nõudeks, mitte valmis omaduseks.
+
 ## Täpsustatud suund
 
 Reklaami ja esiletõstmise ost peab olema vaikimisi iseteenindus: kasutaja näeb hinda kohe, koostab reklaami, kinnitab tellimuse ja saab selle olekut ise jälgida. **See asendab eelmise kavandi käsitsi reklaamipäringust alustava põhivoo.** Päringuvorm võib jääda abiks erisoovide korral; hinnapakkumise koostamine ega iga tavatellimuse käsitsi kinnitamine ei tohiks olla teenuse tavapärane eeldus.

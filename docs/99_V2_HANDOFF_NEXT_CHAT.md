@@ -1,18 +1,18 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaami privaatne mustand ja eelvaade; Verceli ning Zone’i rollid
+Seisukirje: 20.12.2026 Europe/Tallinn — reklaamimustand paigaldatud; reklaami stardihinna ettepanek ja riigihinnad
 
 ## Praegune checkpoint
 
-Minu alasse on valmis reklaami koostamise esimene tervik: reklaamija nimi, tekst, üks pilt/logo, HTTPS-sihtlink, riik ja rubriik ning arvuti/telefoni eelvaade. Mustand salvestub ainult sama brauseri samal veebiaadressil; piirang on kasutajale nähtav. Avalikku reklaami, makset ega Energy kulu see etapp ei ava. 93/93 sihitud testi, lint ja värske build läbisid; päris brauserikatse jäi puuduva Chromiumi tõttu tegemata. Valmis kood valmistatakse kontrollitud Maci paigalduseks; Productioni viimane vastuvõtt on endiselt a88ae1c. Kasutaja valis rakenduse majutuseks Verceli ja toe postkastiks support@selqiro.com Zone’is; domeenikonto ligipääs ja postkasti loomine on pooleli. Varasemad käibemaksuga Energy hinnad ja rahvusvahelise arvelduse otsused säilivad.
+Reklaami privaatne koostamine ja eelvaade on paigaldatud: ca488b7. Maci raport kinnitab 93/93 testi, üleandmist, värsket build’i ja täpse commit’i push’i; remote main loeti samaks ning kasutaja pilt näitab Ready / Production. Päris arvuti/telefoni reklaamivormi kasutus vajab veel kinnitust. Kasutaja nõuab hilisemat riigipõhist hinnastamist nii reklaamile kui ka esiletõstmisele. Reklaami 1/7/30 päeva 200/800/2000 Energyt ja ühine stardihind kõigil avatud turgudel on ettepanek. Kinnitatud esiletõstmise 100/300/700 Energyt säilib. Tasuline müük on suletud; Zone’i konto ja support@selqiro.com loomine on pooleli.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus:** a88ae1cee063ecf74620248824420716c14cb7fa, puu 441b653994dbbd98d5a62f77ef30e92522d80342. Remote main loeti 20.12 uuesti samaks. Vastuvõtt: docs/continuity/featured-visuals-accepted-20261218.json.
-- **Käimasolev tööharu:** work/reklaami-mustand-20261220. Uue kandidaadi ainus vahetu vanem on paigaldatud a88ae1c; täpse commit’i ja puu seob väljastatava ZIP-i manifest. Täielik puu sisaldab hinnastuse/dokumentide lähteversiooni dac4347caed29a5dfcf0db791861dff201989a6f ning selle etapi muudatusi. Varasem work/esiletostmine-hinnastuse-alus-20261218 säilib.
-- **Töö ulatus:** Uus /v2/my-area/advertising, väikesed reklaami mudeli/hooki/vaate moodulid, Minu ala sissepääs ning eraldi brauseri mustandiandmebaas. Omanik, revisjon, pilt ja lahkumishoiatus on kontrollitud piiratud testides. Serverimustandit, migratsiooni, reklaami aktiveerimist, makset, arvet ega tervitusgranti ei lisata.
-- **Tõendi piir:** 93 Node-kontrolli, sihitud ESLint ja värske sünteetilise seadistusega Next build samade muutumatute rakendussisenditega. 9 paigalduspaki sidumise testi. Brauserifixture kompileerus, kuid native IndexedDB/paigutuse/klikkide katseid ei käivitatud. Mac, päris Auth ja uus Production vajavad eraldi kinnitust.
+- **Paigaldatud alus:** ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8, puu 206aa698a8f4f85f54ea7a24268f2fcdf179006b. Ainus vanem a88ae1c. Remote main loeti sõltumatult samaks. Vastuvõtt: docs/continuity/advertising-draft-installed-20261220.json.
+- **Käimasolev tööharu:** work/reklaam-stardihinnad-20261220: ainult dokumentatsioon ca488b7 alusel. Paigaldatud ZIP-iga seotud work/reklaami-mustand-20261220 ja varasem hinnastuse haru säilivad. Main’i ei uuendata selle hinnasoovitusega.
+- **Töö ulatus:** Paigalduse minimeeritud vastuvõtt ning reklaami hinnasoovitus ja riigihindade nõue. Rakenduse koodi, tootmiskataloogi, tellimusi, makseid ega Energy saldot ei muudeta. /v2/my-area/advertising salvestab endiselt ainult sama brauseri samal veebiaadressil.
+- **Tõendi piir:** Maci raporti pakimanifest, sisendid, 93 testi, üleandmine, värske build ja täpne push on kontrollitud. Verceli Ready / Production on eraldi kasutajapildil. Brauseris salvestamise/taastamise ja päris Auth-voo kasutust see ei tõenda; varasem Chromiumi katse jäi tegemata.
 - **GitHubi luba:** Kasutaja kinnitatud töö ja lähtekoodi, testide ning minimeeritud tööjärje tööharule salvestamise varasem luba säilivad. Main/Production muutuvad kasutaja kontrollitud Maci paigaldusega; juhend on HOSTED_PORTAL.md-s.
 
 ## Tegelik kohalik katse
@@ -23,20 +23,21 @@ Minu alasse on valmis reklaami koostamise esimene tervik: reklaamija nimi, tekst
 
 ## Production / kasutajaliides
 
-- Viimane vastu võetud Production on a88ae1c; hinnastuse etapi alguses värskelt ja sõltumatult loetud remote main vastab samale commit’ile. Maci jooks lõppes 18.12.2026 kell 22.06.17 Eesti aja järgi: stage complete, last_stop null, build passed, push verified.
-- Sama a88ae1c Verceli Ready / Production seis on kinnitatud kasutaja eraldi pildilt. Maci raport üksi ei tõenda Vercelit ega brauserit. Varasemad vastuvõtud säilivad oma tõendifailides.
-- Arvuti- ja telefonipildid kinnitavad kuulutuste, teenuste ja töö ridade tugevamaid toone, kaartide õrna pinda/piirjoont, kuldset nurgatärni ka tavaloendis ning töökaartide joondust. Paigalseisvad pildid ei tõenda klikke, žeste, fookust ega navigeerimise järjestusi.
-- Olemasolev tasuta TEST-haldus säilib varasema 5f94056 vastuvõtu ulatuses. Tasuline esiletõstmine ja reklaam on suletud. Hinnastusaluse ning uue reklaamimustandi Maci paigaldust, sama commit’i Verceli Ready / Production seisundit ega tegelikku kasutust pole veel kinnitatud.
+- Viimane vastu võetud paigaldus on ca488b7. Maci jooks lõppes 20.12.2026 kell 14.39.31 Eesti aja järgi: complete, 93/93 testi, handoff ja värske build passed, push verified, last_stop null. Üks fetch, fast-forward, build ja push; sõltuvusi ei paigaldatud.
+- Sama ca488b7 on kasutaja eraldi pildil Ready / Production; sõltumatu remote main lugemine kinnitab sama commit’i. Raport ise märgib Verceli ja brauseri kontrollimata. Minimeeritud vastuvõtt hoiab need tõendid eraldi.
+- Varasem a88ae1c arvuti- ja telefonivaadete kujunduse vastuvõtt ning 5f94056 tasuta TEST-haldus säilivad oma ulatuses. Uue reklaamivormi tegelikku kasutust pole kasutaja veel kinnitanud.
+- Reklaami koostamise route ja suletud esiletõstmise hinnastusalus on paigaldatud. Avalikku reklaami, tasulist esiletõstmist, reklaamihinnakirja, ostutellimust ega Energy juurdeostu/kulu ei ole avatud.
 
 ## Üks järgmine töö
 
-Paigalda uus reklaamimustandi pakk kasutaja Macis, kontrolli täpset raportit ja sama commit’i Verceli Productioni ning proovi Minu ala → Reklaam salvestamist/taastamist, pilti ja eelvaadet arvutis ning telefonis. Seejärel ühenda privaatne serverimustand ja kontrollitud reklaamimeedia ühise ostu-/kasutustellimuse ning Energy arvestusega. Enne tasulist avamist kinnita reklaami hind/perioodid, maksukoht, arveaadress, toimiv arvelduskontakt, väljamaksekonto, Stripe’i sobivus ja raamatupidamise ühendus. Zone’i ligipääsu järel seadista domeen ja kontrolli toe/Auth-kirju. 300 tervitus-Energyt jääb ettepanekuks.
+Proovi Minu ala → Reklaam teksti/pildi salvestamist, taasavamist ja eelvaadet arvutis ning telefonis. Järgmine arendus on privaatne serverimustand ja kontrollitud reklaamimeedia koos reklaami riigipõhise hinnastuse ning püsiva tellimuse alusega. Reklaami 200/800/2000 Energyt ja jagatud paigutuse tingimused ootavad kasutaja kinnitust. Tasuliseks avamiseks ühenda tellimus, õige rahakott, makse ja arve; kinnita toetatud müügi-/arveldusriigid, tegelik auditoorium ning senise arveldusplaani lahtised andmed. Paigalduspakki pole vaja uuesti käivitada.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md — käimasoleva paki käsk ning Maci, Verceli ja kasutuse eraldi kinnitused.
+- docs/continuity/HOSTED_PORTAL.md ja docs/continuity/advertising-draft-installed-20261220.json — paigaldus vastu võetud; päris vormikatse veel eraldi.
+- docs/architecture/advertising-launch-prices-20261220.md — reklaami 200/800/2000 Energyt on ettepanek; riigihindade nõue, avatud turud ja versioonid.
 - docs/architecture/advertising-draft-20261220.md ja src/features/advertising-draft/README.md — esimese reklaamietapi teekond, kohalik salvestus ja järgmine tellimuse ühendus.
 - tests/advertising-draft/README.md — päris brauserikatse eeldused ja käesoleva kontrolli piir.
 - docs/architecture/hosting-mail-20261220.md — Vercel, Zone’i domeenikonto ja veel loomata support@selqiro.com.
@@ -70,10 +71,11 @@ Paigalda uus reklaamimustandi pakk kasutaja Macis, kontrolli täpset raportit ja
 - Üks sisselogimiskonto → üks valitud eraisiku VÕI ettevõtte avalik profiil; lisaprofiili loomine ei kuulu avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed ei ole avalik profiil. identity_id jääb sisemiseks omandivõtmeks; dokumentide otsus ei tõenda kontoavamise valiku paigaldust.
 - Rahvusvaheline arveldus: üks struktureeritud dokumendialus, kohaldatavad maksureeglid/vormingud ja automaatne raamatupidamise ülekanne. Maksevaluuta ega pakkumise sihtriik ei määra ostja maksustamise riiki. Stripe'i makse, maksuarvutus, deklareerimine ja maksude tasumine on eraldi. 300 tervitus-Energyt on ainult ettepanek; kavandatav ühekordsus käib konto, mitte profiili kohta.
 - Ostetav Energy on ainult Selqiro enda esiletõstmiseks ja reklaamiks. Ostmisel maksustamine on eelistatud üheotstarbelise paketi mudel, mille puhul maksukoht ja käibemaks peavad olema väljastamisel teada. Sama väärtuse kasutus ei loo uut käibemaksu; teenusetulu arvestus jääb eraldi. Paketi tulevaste kasutuste laiendamine ega tasuta grantide väljastamine ei ole selle otsusega kinnitatud.
+- Riigipõhine hinnastamine peab toetama nii esiletõstmist kui ka reklaami. Soovitus on sama toote ühine stardihind avatud turgudel ja hilisem riigierand. Hinna määrab kinnitatud näitamise sihtriik; arveldusriik ja valuuta on eraldi. Riigihind mõjutab uusi tellimusi, mitte varasema tellimuse tingimusi ega Energy saldot. Reklaami 200/800/2000 Energyt ja kuni kolme kampaania jagatud paik on kinnitamata ettepanekud.
 
 ## Keskkond
 
-- Kohalik allikas on dac4347 kontrollitud valikfailide koopia; selle sünteetiline Git-ajalugu ei ole avaldamise alus. GitHubi kandidaadi täielik puu säilitab ülejäänud failid. Paigaldus seotakse tegeliku remote commit’i/puuga ja kasutab muutmata vastu võetud käituskaitseid.
+- Kohalik allikas on ca488b7 puuga võrreldud materialiseering; selle sünteetiline Git-ajalugu pole avaldamise alus. Dokumentide uus tööharu kasutab tegelikku remote ca488b7 commit’i ja täielikku puud. Väljastatud ZIP ning selle seotud haru säilivad muutmata.
 - Maci paigaldus, Verceli Ready / Production ja päris UI on eraldi tõendid. DB-d, CLI pin’i, sõltuvusi, rolle ega raha ei muudeta. Toorraporte, kasutaja kuvatõmmiseid, privaatseid teid ja autentimisteavet ei kopeerita avalikesse tööjärjedokumentidesse.
 
 ## Ajalugu (mitte praegused käsud)

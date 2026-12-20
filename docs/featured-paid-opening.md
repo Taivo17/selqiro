@@ -1,11 +1,13 @@
 # Tasulise esiletõstmise ettevalmistus
 
-19.12.2026 · stardihinnad koos käibemaksuga kinnitatud; tasuline teenus ei ole avatud.
+20.12.2026 · kinnitatud stardihinnad säilivad; riigihindade nõue täpsustatud; tasuline teenus ei ole avatud.
 
 ## Lähteseis
 
 Esiletõstetud rea, Minu ala tasuta TEST-juhtimise ning kaartide toonide ja
-nurgatärni etapid on vastu võetud. Viimane paigaldatud versioon on `a88ae1c`.
+nurgatärni etapid on vastu võetud. Viimane paigaldatud versioon on `ca488b7`,
+mis lisab reklaami privaatse mustandi ja sisaldab suletud hinnastusalust.
+Paigalduse vastuvõtt: `docs/continuity/advertising-draft-installed-20261220.json`.
 Arvuti- ja telefonivaate visuaalne vastuvõtt on eraldi kirjes
 `docs/continuity/featured-visuals-accepted-20261218.json`.
 
@@ -81,6 +83,14 @@ Need on tulevase ostuvoo nõuded. Selles lähtekoodietapis ei lisandu kasutajale
 ostunuppu ega uut maksevaadet.
 
 ## Hinnastuse reeglid
+
+20.12 kasutaja nõuab hilisemat riigipõhist hinnastamist nii esiletõstmisele
+kui ka reklaamile. Selle esiletõstmise aluse baashind ja riigierandid katavad
+nõude juba; reklaamitootele tuleb sama leping veel rakendada. Kinnitatud
+esiletõstmise hindu see ei muuda. Ühise reklaami stardihinna ning eraldi
+200/800/2000 Energy ettepanek on dokumendis
+`docs/architecture/advertising-launch-prices-20261220.md`; need reklaaminumbrid
+on kinnitamata. Riigihinna muutus ei kirjuta ümber vana tellimust ega saldot.
 
 | Küsimus | Reegel |
 | --- | --- |

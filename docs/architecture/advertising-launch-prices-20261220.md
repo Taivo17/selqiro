@@ -1,0 +1,135 @@
+# Reklaami stardihinnad ja riigipõhine hinnastamine
+
+20.12.2026 · Europe/Tallinn · nõuete täpsustus ja uus hinnakirja ettepanek.
+
+## Otsuste staatus
+
+- **Kasutaja nõue:** nii esiletõstmisel (`featured`) kui ka reklaamil (`top_ad`)
+  peab olema võimalik määrata riikidele erinevaid hindu. Ühine stardihind ei
+  tohi seda hiljem takistada.
+- **Varem kinnitatud:** esiletõstmise 1/7/30 päeva paketid maksavad vastavalt
+  100/300/700 Energyt. Energy baasostuhind on 100 Energy / 1 € koos
+  kohaldatava käibemaksuga. Tasuline teenus on endiselt suletud.
+- **Uus ettepanek, kasutaja kinnitust ootav:** alljärgnevad reklaamihinnad,
+  ühine reklaami stardihind avatud turgudel, ühe ostu ulatus, rotatsiooni
+  ülempiir, perioodi algus, automaatse pikenemise puudumine ja tagastusreegel.
+  Dokument ei ava hinnakirja, turgu, makseid ega kampaaniaid.
+
+## Hinnad
+
+| Kestus | Esiletõstmine: kinnitatud | Reklaam: ettepanek | Reklaami Energy baasostuväärtus koos KM-ga |
+| --- | ---: | ---: | ---: |
+| 1 päev | 100 Energy | **200 Energy** | **2 €** |
+| 7 päeva | 300 Energy | **800 Energy** | **8 €** |
+| 30 päeva | 700 Energy | **2 000 Energy** | **20 €** |
+
+Reklaami hinnad on katsetamiseks mõeldud stardiettepanek. Portaali tegelik
+auditoorium ja reklaami väärtus pole veel mõõtmisega tõendatud. Need summad
+ei ole prognoos reklaamija saadavate näitamiste, klikkide või müügi kohta.
+
+Euroväärtus näitab tabeli Energy koguse ostmist baashinnaga. Tervitus- või
+muu tasuta Energy ning tulevased pakiboonused võivad muuta kasutaja tegelikku
+rahalist kulu. Energy kulutamist ei tohi kuvada sama euroväärtuse uue
+rahalise ostuna. Üks konto kasutab ühist Energy saldot; reklaamile ei looda
+eraldi saldot ega riikide kaupa erinevaid Energy ühikuid.
+
+## Reklaamipaketi ulatus — ettepanek
+
+Üks ost hõlmab **üht riiki, üht rubriiki ja üht määratud reklaamikohta**.
+Rubriik on Kuulutused, Teenused või Töö. Mitme riigi või rubriigi ühendpakett
+vajab tulevikus selgelt eristatavaid tellimuseridu ja nähtavat koguhinda.
+
+Reklaamikoht on jagatud. Samal ajal võib samas riigis, rubriigis ja
+reklaamikohas vahelduda **kuni kolm aktiivset kampaaniat**. See ülempiir
+ei luba kindlat näitamiste osakaalu ega klikkide arvu. Kuvamine peab järgima
+kokkulepitud ja kontrollitavat jaotust ning sisu sobivuse reegleid.
+
+Kui lubatud maht on täis, pakutakse järgmist vaba perioodi või ootenimekirja.
+Täis reklaamikohta ei müüda samaks ajaks üle. Ostja näeb enne kinnitamist,
+et tegu on jagatud nähtavusega, ning saab teada algus- ja lõpuaja.
+
+Periood algab pärast reklaami heakskiitmist **tegelikust aktiveerimisest**,
+mitte mustandi loomisest ega kontrolli saatmisest. Tavapärased kontrollid
+toimuvad võimaluse korral automaatselt; erandid võivad vajada ülevaatust.
+Periood ei pikene automaatselt ega kuluta lõpus uut Energyt.
+
+Aktiveerimata jäänud reklaami eest vabastatakse reserveeritud Energy või
+tagastatakse selle tellimuse eest debiteeritud Energy. Kui tehing vajab
+rahalist tagastust, seotakse see tegeliku ostu ja selle tingimustega.
+Tasuta Energy ei muutu väljamakstavaks rahaks. See on tagastuskorra
+ettepanek; lõplikud tingimused vajavad enne müügi avamist kinnitamist.
+
+## Riigid ja tasulise müügi avamine
+
+Ettepanek on kasutada reklaamil alguses sama baashinda **kõigil eraldi
+avatud turgudel**. Riigi olemasolu valikus ega hinnakirja baashind ei ava
+selles riigis tasulist teenust. Suletud või tundmatu turu, toote, perioodi
+või reklaamikoha puhul ostu ei lubata; puuduv seadistus ei tohi anda vaikimisi
+ostuõigust. See kehtib nii `featured` kui ka `top_ad` puhul.
+
+Tasulise reklaami avamise eeldus on tegelik auditoorium vastavas riigis ja
+rubriigis. Registreeritud kontode arv, testkontod ja portaali koguliiklus
+üksi ei tõenda seda. Enne avamist tuleb hinnata päris külastusi, sobivaid
+lehevaatamisi ning kampaaniatele jagatavat mahtu; robot- ja testliiklus
+eristatakse. Puuduvad andmed ei ole alus müügi automaatseks avamiseks.
+
+Eesti on võimalik esimene turg, kuid ka selle avamine vajab samade eelduste
+täitmist. Muid riike saab hoida mustandi või eraldi tasuta katse etapis.
+Reklaamile ei anta garantiid näitamiste, klikkide ega tehingute arvu kohta.
+
+## Riigihindade muutmine ja ostutingimuste säilimine
+
+Mõlemal tootel peab olema versioonitud baashind ning valikuline riigipõhine hind.
+Avatud turul asendab sama versiooni riigihind baashinna; suletud turgu
+baashind ei ava. Hilisem hinnamuutus avaldatakse uue hinnaversioonina ja
+kindla jõustumisajaga. Energy saldo väärtust ühikutes ümber ei arvutata.
+
+Hinnastuse riik on reklaami kinnitatud sihtriik. Esiletõstmisel seotakse see
+pakkumise serveris kontrollitud lubatud turuga; välisreklaamil valitakse
+sihtriik nähtavalt. IP-aadress, seadme asukoht, arveldusriik ega kaardi
+päritolu ei anna õigust valida sama sihtturu jaoks soodsamat hinnakirja.
+
+Serveri kehtiv hinnapakkumine seob toote, sihtriigi, rubriigi/reklaamikoha,
+perioodi, hinnaversiooni ja täpse Energy kulu. Aegunud või muudetud pakkumine
+vajab uut kinnitust. Kinnitatud ost säilitab oma kokkulepitud hinna ja kestuse;
+hilisem hinnakirjamuutus ega hilinenud maksekinnitus ei hinda seda ümber.
+
+**Hinnastuse sihtriik ei ole maksustamise riigi tõend.** Energy ostupaketi
+rahaline hind, ostja arveldusandmed, kohaldatav maks ja maksedokument on
+eraldi arvelduse küsimused. Käesolev ettepanek ei kinnita Energy maksukäsitlust
+ega seda, et üks maksureegel sobib kõigile riikidele.
+
+## Olemasolev teostus ja järgmise otsuse piir
+
+`featured` hinnastuse vundament on olemas: versioonid, riigihinna eelistamine,
+turupiirangud ja hinna eelvaade. Selle tootmiskonfiguratsioon on suletud.
+`top_ad` hinnastust ega riigihindade haldusvaadet ei ole rakendatud.
+Praegune Energy serveriliides lubab ainult ajaloolist AI-tegevuse lepingut.
+Uus ühendus peab võtma summa serveris kinnitatud reklaami/esiletõstmise
+tellimusest, mitte brauserist ega AI-tegevuse varjus. Olemasoleva Energy arvestuse
+reserveeri/kinnita/vabasta põhimõtet saab kasutada õige omandivõtmega;
+vanade proovikontode identiteete ega saldosid ei liideta selle töö käigus.
+Reklaamimustandi riigivalik ja eelvaade ei ole müügiloa ega tellimuse kinnitus.
+
+Enne tasulist avamist on vaja reklaamitingimuste kinnitust, mõõdetavat
+auditooriumi, serveri tellimust ja saadavuse kontrolli, ühekordset Energy
+arvestust, aktiveerimise/tagastamise teekonda ning valmis rahvusvahelist
+arveldust. Selle dokumendi salvestamine ei tõenda nende paigaldust.
+
+## Võrdlustaust
+
+20.12.2026 kontrollitud ametlike hinnakirjade näited: [Soov.ee Täht](https://soov.ee/support/gallery.php)
+0,70 €/päev ja [Osta.ee hinnakiri](https://www.osta.ee/hinnakiri), kus kuni
+499,99 € hinnaklassi eseme avalehel eksponeerimise hind on 3,99 €/päev. Teenuse täpne
+ulatus ja kehtivad tingimused tuleb lugeda vastavast hinnakirjast.
+Nende portaalide auditoorium, reklaamikoht ja toode ei ole Selqiroga
+võrreldavad; need ei tõenda Selqiro hinnataset ega oodatavat tulemust.
+
+## Seotud plaanid ja paigalduse vastuvõtt
+
+- [Riigipõhise hinnastuse ja iseteeninduse plaan](advertising-pricing-self-service-plan.md).
+- [Kinnitatud esiletõstmise hinnad ja tasulise avamise eeldused](../featured-paid-opening.md).
+- [Reklaamimustandi etapp](advertising-draft-20261220.md) ja [rahvusvaheline arveldus](international-billing-20261219.md).
+- [Paigaldusjuhend ja vastuvõtu piirid](../continuity/HOSTED_PORTAL.md) ning [kehtiv tööseis](../continuity/CURRENT_STATE.json).
+- [Reklaamimustandi paigalduse vastuvõtt](../continuity/advertising-draft-installed-20261220.json).
+- [Esiletõstmise kujunduse varasem vastuvõtt](../continuity/featured-visuals-accepted-20261218.json).

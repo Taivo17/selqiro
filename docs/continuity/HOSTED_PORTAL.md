@@ -1,68 +1,76 @@
-# Selqiro — reklaamimustandi paigaldus ja säiliv hinnastusalus
+# Selqiro — reklaamimustand paigaldatud; hinnastuse järgmine etapp
 
-Seis: 20.12.2026 Europe/Tallinn. Viimane vastu võetud Production on
-**a88ae1c**; 20.12 uuesti loetud remote main vastab samale commit'ile.
-Uue väljalaske tööharu on `work/reklaami-mustand-20261220`.
+Seis: 20.12.2026 Europe/Tallinn. Paigaldatud commit on
+**ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8**, puu
+`206aa698a8f4f85f54ea7a24268f2fcdf179006b`; ainus vahetu vanem on a88ae1c.
+Sõltumatu remote main lugemine kinnitas sama commit’i.
 
-## Uus paigaldatav tervik: reklaami mustand ja eelvaade
+## Paigaldus ja Verceli seis on vastu võetud
+
+Kasutaja Maci jooks lõppes 20.12.2026 kell 14.39.31 Eesti aja järgi.
+Raport kinnitab **93/93 testi**, üleandmiskontrolli, sama sisendiga värsket
+Next.js 16.4.6 build’i ja täpse commit’i kontrollitud push’i. Toimus üks
+fetch, fast-forward, build ja push. Sõltuvusi ei paigaldatud; peatumist ei olnud.
+Pakimanifest, payload’id, sisendite ja build’i sidumine kontrolliti eraldi.
+
+Kasutaja eraldi Verceli pildil on **ca488b7 Ready / Production**.
+Maci raport ise märgib Verceli ning brauseri kontrollimata; kuvatõmmis on
+sellest eraldi tõend. Tegelik reklaamivormi kasutus arvutis ja telefonis
+vajab veel kasutaja kinnitust. Minimeeritud vastuvõtt:
+`docs/continuity/advertising-draft-installed-20261220.json`.
+
+`selqiro-reklaami-mustand-20261220.zip` paigaldus on lõpetatud.
+**Seda pakki ei ole vaja uuesti käivitada.** Väljastatud pakk, selle manifest,
+käituskaitsed ja seotud `work/reklaami-mustand-20261220` haru säilivad muutmata.
+Toorraportid, kasutaja pildid, privaatsed teed ja autentimisteave ei kuulu
+avalikesse tööjärjedokumentidesse.
+
+## Paigaldatud reklaami koostamine
 
 Minu ala → Reklaam → Koosta reklaam avab `/v2/my-area/advertising`.
 Lisada saab reklaamija nime, pealkirja, kirjelduse, ühe pildi/logo,
 HTTPS-sihtlingi, riigi ja rubriigi. Eelvaatel on arvuti ja telefoni valik.
-Tekst ning pilt salvestuvad teadliku nupuvajutusega sama brauseri samal
-veebiaadressil. Teise seadmesse või uuele domeenile mustand ei sünkroniseeru;
-piirang on vormis nähtav. Pooliku mustandi võib salvestada.
+Pooliku mustandi võib teadlikult salvestada. Tekst ning pilt säilivad ainult
+sama brauseri samal veebiaadressil; teise seadmesse või uuele domeenile need
+ei sünkroniseeru. See piirang on vormis nähtav.
 
-See etapp ei aktiveeri avalikku reklaami, määra reklaamihinda ega tarbi
-Energyt. Varasem suletud hinnastusalus ja ärilised otsused tulevad
-versiooniga kaasa. Olemasolev tasuta TEST-haldus säilib. Andmebaasi,
-sõltuvusi, domeeni DNS-i ega meilikonfiguratsiooni paigaldaja ei muuda.
+See etapp ei aktiveeri avalikku reklaami ega Energy kulu. Tasuline hinnakataloog
+on suletud. Olemasolev tasuta TEST-haldus säilib. Andmebaasi, sõltuvusi,
+DNS-i ega meilikonfiguratsiooni paigaldaja ei muutnud.
 
-Laadi vestluses väljastatud `selqiro-reklaami-mustand-20261220.zip` alla
-ning paki Downloads-kausta. Tavapärases Terminalis:
-
-```sh
-python3 -I -B "$HOME/Downloads/selqiro-reklaami-mustand-20261220/uuenda.py" --publish
-```
-
-Paigaldaja nõuab puhast paigaldatud `a88ae1c` main-haru. Pakimanifest
-seob uue tööharu täpse commit'i ja täieliku puu. Kandidaadi ainus vahetu
-vanem on a88ae1c; puu sisaldab kontrollitud hinnastuse/dokumentide
-`dac4347caed29a5dfcf0db791861dff201989a6f` sisu koos reklaamietapiga.
-Varasem hinnastuse tööharu säilib. Kohaliku valikfailide koopia sünteetilist
-Git-ajalugu ei avaldata ega kasutata kandidaadi päritolu tõendina.
-
-Rakenduse **93/93 testi**, sihitud ESLint ja värske Next.js 16.4.6 build
-läbisid muutumatute rakendussisenditega. Kontrollis on reklaamimustandi 30,
-suletud hinnastuse 20 ja varasemate mustandite 43 juhtu. Õhukese adapteri
-**9/9 paketisidumise kontrolli** läbisid. Vastuvõetud käituskaitsed säilivad:
-13 moodulit on muutmata ning kahes on ainult neli edenemisteksti asendust.
-Maci paigaldaja kordab manifestis määratud testid, üleandmiskontrolli ja
-värske build'i ning kinnitab täpse lähtekoodi enne sama commit'i main-push'i.
-
-Sünteetiline ehituskeskkond ja mudeli/store'i testifiktuurid ei tõenda
-päris kontoga kasutust. Brauserifixture kompileerus, kuid Chromiumi
-puudumise tõttu brauserijuhtumeid ega kuvatõmmiseid ei tekkinud. Maci
-raport, sama commit'i Verceli Ready / Production ning tegelik
-arvuti-/telefonikatse on veel eraldi kinnitatavad.
-
-Käsu lõpus saada täpselt `SAADA SEE FAIL:` real nimetatud JSON-fail.
-Kui raportit ei teki, saada kuvatud STOP-rida. Varasemad paketid ja päevikud
-säilivad; ebaselge tulemusega toimingut ei korrata pimesi.
-
-Pärast paigaldust proovi teksti ja pildi salvestamist ning lehe uuesti
-avamist; kontrolli arvuti/telefoni eelvaadet ja salvestamata muudatuse
-hoiatust päise lingist lahkumisel. Päris brauseri Back/Forward kaitset
-see etapp ei luba: enne lahkumist salvesta mustand. Seejärel jätkub
-serverimustandi, ühise tellimuse ja Energy arvestuse ühendus.
+Päris kasutuses kontrolli teksti/pildi salvestamist ja lehe taasavamist,
+arvuti/telefoni eelvaadet ning päise lingist lahkumise hoiatust salvestamata
+muudatuse korral. Brauseri Back/Forward kaitse pole selles etapis täielik;
+enne lahkumist salvesta mustand. Need kasutuskatsed pole build’i põhjal tehtuks
+loetud. Varasem mudeli/store’i test ja kompileerunud brauserifixture ei asenda
+päris brauseri IndexedDB, Authi ega paigutuse kontrolli.
 
 Leping: `docs/architecture/advertising-draft-20261220.md` ja
-`src/features/advertising-draft/README.md`. Verceli/Zone'i valik ja veel
-loomata toe postkast: `docs/architecture/hosting-mail-20261220.md`.
-Minimeeritud kontrollkirje:
-`docs/continuity/proofs/advertising-draft-20261220/verification.json`.
+`src/features/advertising-draft/README.md`. Verceli/Zone’i valik ning veel
+loomata postkast: `docs/architecture/hosting-mail-20261220.md`.
 
-## Tegelikult paigaldatud alus
+## Riigihinnad ja reklaami stardiettepanek
+
+Kasutaja nõuab riigipõhiste hindade võimalust mõlemale tootele.
+Esiletõstmise suletud alus juba toetab baashinda, riigierandeid ning jõustumisega
+versioone. Reklaami hinnakiri ja ostuga ühendamine on veel järgmine arendus.
+Soovitus on kõigis avatud müügiriikides alguses sama tootehind; see ei ava
+müüki automaatselt kõigis riikides. Sihtriik, ostja arveldusriik ja valuuta
+on eraldi. Varasem tellimus ja Energy saldo ei muutu uue riigihinnaga.
+
+**Reklaami 1/7/30 päeva 200/800/2000 Energyt on ettepanek, mitte kinnitatud
+hinnakiri.** Sama kehtib jagatud paigutuse täpsete tingimuste kohta.
+Üksikasjad: `docs/architecture/advertising-launch-prices-20261220.md`.
+Kinnitatud esiletõstmise 100/300/700 Energyt säilib. Järgmine tehniline töö
+ühendab privaatse serverimustandi, kontrollitud reklaamimeedia ja versioonitud
+hinna püsiva tellimusega. Päris makse/arve, Energy arvestus ja reklaamikoha
+saadavus tuleb lõpetada enne tasulist aktiveerimist.
+
+Selle hinnastuse arutelu salvestus on ainult dokumentatsioon tööharul
+`work/reklaam-stardihinnad-20261220`; see ei vaja uut paigalduspakki.
+
+## Varasem kujunduse vastuvõtt
+
 
 Commit: `a88ae1cee063ecf74620248824420716c14cb7fa`.
 Puu: `441b653994dbbd98d5a62f77ef30e92522d80342`.
@@ -97,7 +105,7 @@ kompaktse otsingu ning uudiste vastuvõtud säilivad oma ulatuses.
 ## Versiooniga kaasa tulevad kinnitatud hinnad ja tellimuse alus
 
 Kasutaja „jätkame” järel on järgmine kokkulepitud etapp tasulise esiletõstmise
-tervik. Praegune **SOURCE-ONLY** osa on deterministlik versioonitud
+tervik. Paigaldatud, kuid kasutajavooga ühendamata osa on deterministlik versioonitud
 hinnakataloog ning mitteostetav serveri hinnapakkumise **PREVIEW** asukohas
 `src/server/featured-pricing/`. Ühendamise ulatus on kirjeldatud
 `docs/featured-paid-opening.md`; mooduli leping asub
@@ -164,8 +172,8 @@ sisendid on seotud välises kontrollkoondis nimetatud lähtekoodiga.
 rakenduse build'i ega kinnita päris makset või uut Productioni paigaldust.
 
 Hinnastuse eraldiseisvat etappi ei paigaldatud uue Maci pakiga.
-20.12 reklaamimustandi kandidaat sisaldab sama suletud alusmoodulit;
-selle pakikäsk on eespool. Uut Productioni paigaldust ei ole veel kinnitatud.
+20.12 paigaldatud ca488b7 sisaldab sama suletud alusmoodulit. Maci paigalduse
+ja Verceli Ready / Productioni vastuvõtt on eespool; tasulist teenust see ei ava.
 
 Kinnitatud stardihindadega järgneb eraldi püsiva tasulise tellimuse tehing:
 kinnitatud tingimuste, õige profiili Energy arvestuse
