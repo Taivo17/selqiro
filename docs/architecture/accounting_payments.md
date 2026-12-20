@@ -1,5 +1,47 @@
 # Accounting and Payments Architecture
 
+## Current decisions — 19 December 2026
+
+The current international billing requirements and open decisions are recorded in
+[International billing](international-billing-20261219.md). That dated record
+supersedes older launch assumptions below where they conflict.
+
+- The operator and legal seller is 4orBuy OÜ, Estonian registry code 11926396,
+  VAT number EE102375840, registered for VAT since 27 May 2021. The user supplied
+  these details and the e-Business Register company page corroborates them.
+  The international billing record holds the canonical seller details and source;
+  invoice address, billing contact and payment-provider account setup remain open.
+- The user confirmed VAT-inclusive EUR prices: 100 Energy costs 1 EUR in total,
+  and the EUR minimum purchase is 1 EUR. Applicable VAT is included in the price;
+  extracting it must not reduce purchased units. The international billing plan
+  records the fixed-total interpretation and treatment of foreign buyers.
+- The accepted first payment direction is EUR Stripe hosted Checkout with cards
+  and supported wallets. Payments remain closed; this is not an implemented flow.
+- Normal launch has one login account and one chosen individual OR business
+  public profile. A private billing record is not an additional public profile.
+  See [Account lifecycle](account-model-lifecycle-20261122.md).
+- International customer documents, tax handling, bookkeeping transfer and
+  reconciliation must be designed for automation from the first paid release.
+  Country-specific requirements apply when relevant to this seller/transaction;
+  one generic PDF is not a worldwide compliance guarantee.
+- Payment processing, tax calculation, tax registration, filing/remittance and
+  company accounting are separate responsibilities. Stripe Checkout alone does
+  not complete them all.
+
+The user has chosen restricted-purpose purchased Energy for Selqiro's own
+highlighting and advertising only. The preferred model determines VAT at the
+package purchase, subject to verified single-purpose voucher conditions:
+place of supply and VAT treatment must already be known at issue. Redemption
+must not create a second VAT charge on the same value. Revenue recognition
+follows service delivery separately, with automated usage and liability records.
+Paid and promotional grants remain distinguishable. This decision does not
+confirm the final tax classification or open payments.
+
+Advertising implementation follows paid highlighting in the existing sequence.
+Examples involving AI, other capabilities or multiple staff are future scope;
+they do not become eligible uses of the accepted purchased package.
+The approved launch prices are in [Featured paid opening](../featured-paid-opening.md).
+
 ## Purpose
 
 Accounting and Payments Architecture defines how Selqiro handles money, Energy purchases, invoices, receipts, business billing and future accounting integrations.
@@ -94,7 +136,7 @@ Stripe handles:
 - invoices where applicable
 - webhooks
 - refunds
-- tax tools later
+- configured tax tools where required for the markets being opened
 
 Selqiro handles:
 
@@ -148,6 +190,11 @@ The user should not need to start again.
 All business purchases should connect to a billing entity.
 
 Billing entity represents who pays.
+
+It is a private legal/billing record attached to the account's chosen profile.
+It does not create another public identity or add a profile-selection step to
+normal launch checkout. Existing legacy test identities remain intact. Billing
+addresses and tax identifiers must not be copied into public profile fields.
 
 Types:
 - personal
@@ -210,15 +257,20 @@ This is trust-critical.
 Selqiro should support downloadable documents.
 
 Launch target:
-- payment provider receipt or invoice
+- correctly configured invoice/receipt appropriate to the transaction
+- automatic delivery and a downloadable copy in payment history
 - payment history in Selqiro
 - Energy transaction history in Selqiro
+- structured invoice data and an auditable connection to the payment
+- required e-invoice output when applicable to an opened market/customer
 
 Future:
-- structured invoices
-- country-specific invoice formats
-- accounting exports
-- e-invoice support where needed
+- additional optional formats and accounting providers
+
+Choose one authoritative invoice issuer for each transaction. If Stripe issues
+the invoice, accounting imports that invoice rather than generating a second
+sale. A payment receipt and an invoice have different purposes; the configured
+fields, tax treatment and applicable format determine their adequacy.
 
 ---
 
@@ -236,7 +288,7 @@ Instead:
 - store billing country
 - store business tax details
 - support exports
-- add country-specific integrations later
+- enable applicable country-specific outputs before selling into that scope
 
 ---
 
@@ -258,22 +310,18 @@ Recommended approach:
 
 ## Merit accounting
 
-The owner currently uses Merit accounting software.
+Earlier planning identified Merit as the owner's accounting software. The
+current product, integration access and accountant's workflow still need
+confirmation; no working connector is claimed.
 
-Launch does not require full Merit integration.
+The 19 December requirement is to avoid routine manual entry. Prepare a
+structured, reconcilable export or API integration for the chosen system as
+part of the paid rollout. Keep customer charges, applicable taxes, Energy
+liabilities/revenue, provider fees, refunds and bank payouts separate. The
+accountant must be able to trace every aggregate back to original transactions.
 
-Recommended path:
-
-1. Stripe or payment provider handles payment document.
-2. Selqiro stores internal Energy ledger.
-3. Owner can export payment records.
-4. Later, build Merit API integration if payment volume justifies it.
-
-Reason:
-
-Do not delay Launch with complex accounting automation.
-
-Build accounting integration when real transaction volume exists.
+Merit or another accounting adapter does not by itself establish coverage of
+foreign tax registrations and returns. Arrange that coverage separately.
 
 ---
 
@@ -289,7 +337,7 @@ Future accounting providers may include:
 - QuickBooks
 - Xero
 - local country systems
-- Peppol / e-invoice systems later
+- Peppol / e-invoice systems when applicable to an opened market/customer
 
 Architecture should support:
 
@@ -572,26 +620,21 @@ Confirm
 
 ## Launch scope
 
-V2 Launch does not need full accounting automation.
+The marketplace can remain available without opening paid features. When paid
+Energy features open, they require a complete payment, ledger, customer-document
+and accounting-transfer flow for the supported markets. The current source-only
+pricing preparation is not proof of any of those integrations.
 
-Launch should support:
-
-- Energy architecture
-- payment provider decision
-- future billing entity model
-- basic payment records later
-- Energy ledger later
-- invoice/receipt concept
-
-Full Stripe integration may be added after core V2 is stable if needed.
-
-Full Merit integration can come later.
+The dated international billing record defines this boundary. It does not
+require building an accounting system inside Selqiro or supporting every
+optional accounting product at launch.
 
 ---
 
 ## Future scope
 
-Future payment/accounting features:
+Integration roadmap; items needed for an opened paid market are release
+requirements, not permission to postpone them:
 
 - Stripe Checkout
 - Stripe invoices
@@ -652,9 +695,8 @@ Launch should include:
 - receipt or invoice link
 - admin payment visibility
 
-Launch does not need full accounting automation.
-
-But Launch must allow a business to pay for Energy and receive a usable payment document from the payment provider.
+Paid launch must minimize manual accounting work and allow a business to pay
+for Energy and receive a usable document with the required billing/tax details.
 
 ---
 
@@ -682,16 +724,15 @@ Webhook is source of truth.
 
 For Launch, business users should be able to access at least:
 
-- payment receipt or invoice from payment provider
+- an invoice/receipt appropriate to the transaction and its applicable rules
 - payment date
 - payment amount
 - currency
 - Energy amount purchased
-- billing entity if available
+- required private billing details confirmed before document finalization
 
-Full country-specific accounting export can come later.
-
-Merit integration can come later.
+Structured accounting transfer and any applicable e-invoice requirement must
+be addressed for the markets being opened. Further optional adapters can follow.
 
 The launch requirement is:
 

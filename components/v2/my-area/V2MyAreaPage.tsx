@@ -29,6 +29,8 @@ import MyAreaAnnouncementsSection from "../../../src/features/profile-announceme
 import { announcementMessages } from "../../../src/features/profile-announcements/model/messages";
 import { announcementButton } from "../../../src/shared/marketplace/announcementTheme";
 import FeaturedManagementProvider, { FeaturedManagementNotice } from "../../../src/features/featured-management/components/FeaturedManagementProvider";
+import MyAreaAdvertisingCard from "../../../src/features/advertising-draft/components/MyAreaAdvertisingCard";
+import { advertisingDraftMessages } from "../../../src/features/advertising-draft/model/messages";
 
 const actionClass = "inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-bold shadow-sm transition hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 const navClass = "flex min-h-11 items-center rounded-2xl px-4 py-3 text-sm font-bold text-neutral-700 hover:bg-neutral-100 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
@@ -62,6 +64,7 @@ export default function V2MyAreaPage() {
   const {t: profileText} = useV2Translation(profileEditorMessages);
   const {t: accountText} = useV2Translation(accountStateMessages);
   const {t: announcementText} = useV2Translation(announcementMessages);
+  const {t: advertisingText} = useV2Translation(advertisingDraftMessages);
 
   const { identity, actor, loading, anonymous, error, refresh } = useMyAreaIdentity();
   const integrated = v2IntegrationEnabled();
@@ -88,6 +91,7 @@ export default function V2MyAreaPage() {
           <a href="#my-area-services" className={navClass}>{t("services")}</a>
           <a href="#my-area-jobs" className={navClass}>{jobText("myJobs")}</a>
           <a href="#my-area-announcements" className={navClass}>{announcementText("announcements")}</a>
+          <Link href="/v2/my-area/advertising" className={navClass}>{advertisingText("entryTitle")}</Link>
           <a href="#my-area-categories" className={navClass}>{t("store_categories")}</a>
           <a href="#my-area-provider-controls" className={navClass}>{providerText("management")}</a>
           <Link href={messagesHref} className={navClass}>{t("messages")}</Link>
@@ -143,6 +147,7 @@ export default function V2MyAreaPage() {
         <div id="my-area-services" className="min-w-0 scroll-mt-28"><MyAreaServicesSection /></div>
         <MyJobsSection identity={identity} actor={actor} loading={loading} error={error}/>
         <MyAreaAnnouncementsSection />
+        <MyAreaAdvertisingCard />
 
         {integrated ? <ManagedStoreCategorySection actor={actor} loading={loading} error={error} /> : null}
         <ProviderManagementSection />

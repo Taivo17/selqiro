@@ -4741,3 +4741,39 @@ tõendid säilivad. Uue paki käsk on HOSTED_PORTAL.md-s; Maci paigaldus ja
 Productioni värvimuudatus kinnitatakse eraldi. Edasi jätkub esiletõstmine.
 
 Täpne tõend: docs/continuity/proofs/news-colors-20261215/verification.json.
+
+
+## 20.12.2026 — reklaami privaatne mustand ja eelvaade
+
+Zone’i domeenikonto ligipääsu selgitamise ajal valiti järgmiseks
+katsetatavaks tervikuks reklaami koostamine. Rakendus jääb Vercelisse;
+support@selqiro.com on kavandatav Zone’i postkast, mille loomist ega kirju
+pole kinnitatud. Majutuse, domeeni ja e-posti rollid on nüüd eraldi kirjes.
+
+Minu ala reklaamikaart ja külgmenüü avavad uue reklaamimustandi lehe.
+Reklaamija nimi, tekst, HTTPS-sihtlink, riik/rubriik ja üks pilt/logo
+moodustavad salvestatava mustandi. Eelvaatel on arvuti ja telefoni valik
+ning selge reklaamimärgis. Ostetavat perioodi, hinda või aktiveerimist veel
+pole. Sama brauseri ja veebiaadressi piirang on nähtav; mustandit ei lubata
+teise seadmesse ega domeenile sünkroonida.
+
+Mustand kasutab jagatud revisjoni/tombstone lepingut eraldi IndexedDB-s.
+Teise akna konflikt, riknenud kirje, salvestustõrge ja hilinenud
+pilditöötlus ei kinnita valet salvestust ega kirjuta teise omaniku sisu üle.
+Ülevaatuse järel säilib pooleliolev töö sama konto Auth-uuendusel ning
+salvestamata muudatus hoiatab ka päise lingist lahkumisel. Brauseri oma
+SPA Back/Forward käitumist ei muudeta. Enne lahkumist tuleb salvestada.
+
+93/93 testi, sihitud ESLint ja värske Next.js 16.4.6 build koos
+tüübikontrolliga läbisid muutumatu rakendussisendiga. Reklaamil on 30,
+hinnastusel 20 ja olemasolevatel mustanditel 43 sihitud juhtu.
+Brauserifixture kompileerus, kuid Chromium puudus; 0 brauserijuhtu ja
+0 kuvatõmmist ei ole visuaalne vastuvõtt. Päris Auth, native IndexedDB,
+Maci paigaldus ja Verceli Production kinnitatakse eraldi.
+
+Uus õhuke adapter kasutab kontrollitud paigaldusmehhanismi: 13 runtime-
+moodulit muutmata, kahes neli edenemisteksti asendust; 9 sidumistesti
+läbisid. Kandidaadi ainus vanem on paigaldatud a88ae1c ja täielik puu
+sisaldab dac4347 hinnastuse/dokumentide alust ning seda reklaamietappi.
+Varasem hinnastusharu säilib. SQL-i ega sõltuvusi ei lisata, Energy ega
+raha ei liigu. Käsk ja järgmised kasutuskatsed on HOSTED_PORTAL.md-s.

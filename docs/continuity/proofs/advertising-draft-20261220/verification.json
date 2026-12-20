@@ -1,0 +1,78 @@
+{
+  "format": "selqiro-advertising-draft-verification-v1",
+  "recorded_on": "2026-12-20 Europe/Tallinn",
+  "installed_base": "a88ae1cee063ecf74620248824420716c14cb7fa",
+  "pricing_document_source": "dac4347caed29a5dfcf0db791861dff201989a6f",
+  "scope": "Private same-browser, same-origin advertisement draft and preview. No server campaign, payment, invoice, Energy debit or database migration.",
+  "source_checks": {
+    "node_tests": {
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "groups": {
+        "advertising": 30,
+        "closed_pricing": 20,
+        "existing_drafts": 43
+      }
+    },
+    "focused_eslint": "PASS",
+    "fresh_build": "PASS",
+    "application_input_drift": [],
+    "required_routes_present": [
+      "/v2/news/page",
+      "/v2/page",
+      "/v2/products/page",
+      "/v2/services/page",
+      "/v2/jobs/page",
+      "/v2/messages/page",
+      "/v2/messages/[conversationId]/page",
+      "/v2/my-area/page",
+      "/v2/my-area/advertising/page",
+      "/v2/profile/[slug]/page"
+    ]
+  },
+  "package_checks": {
+    "passed": 9,
+    "failed": 0,
+    "basis": "Offline isolated mirror with 19 existing runtime/helper files verified against GitHub blob SHAs. Real Mac installation not performed."
+  },
+  "browser": {
+    "status": "NOT_EXECUTED",
+    "bundle": "compiled",
+    "executed_cases": 0,
+    "screenshots": 0,
+    "reason": "Compatible Chromium executable unavailable; fixture is ready for an environment with Chromium."
+  },
+  "boundaries": [
+    "Model/store tests use synthetic fixtures. Native browser IndexedDB, real Auth and production rendering remain unverified.",
+    "Fresh build uses synthetic Supabase configuration.",
+    "No claim of Mac installation, new Vercel Production deployment or public advertisement delivery.",
+    "Candidate commit/tree and package bytes are bound by the external sealed manifest; this in-commit record does not contain its own commit hash."
+  ],
+  "application_inputs_manifest_sha256": "17fd3533c7f0bc181289584c27d772654a4534020e6a3c053717c55d5cdf88d8",
+  "changed_application_inputs_sha256": {
+    "app/v2/my-area/advertising/page.tsx": "f12978d874e323618d6e8b99bf1e77d83b0e485e47884647f71144f0939483b8",
+    "components/v2/my-area/V2MyAreaPage.tsx": "4470621b861c7490c79b3f7faad0df22ca1a352783b168d8c2642dbff9e9951d",
+    "src/features/advertising-draft/README.md": "9939291bf89e15f4afd475efe3ce40e78bcd570b0ce79add5d306431f895d341",
+    "src/features/advertising-draft/components/AdvertisingDraftEditor.tsx": "a1e6b054c57b59df365e4c94ce4cdbfad67708764ed519e778b20e375fae288a",
+    "src/features/advertising-draft/components/AdvertisingDraftPage.tsx": "701aff620e1418a9c26f8b26a475b178772d83c1c7f6e090660fa4e0b083678f",
+    "src/features/advertising-draft/components/AdvertisingFields.tsx": "697f693f5cff4b3a01af052dccae86eb2f7fa6f7783e01d011432f6e0b61013a",
+    "src/features/advertising-draft/components/AdvertisingPreview.tsx": "c4894b7189dabe58bdc9c2e3a9d38f67adc4de7f68d378bcff15c5a2de74c6e4",
+    "src/features/advertising-draft/components/MyAreaAdvertisingCard.tsx": "bd98a550aa454410a79fc6b6dcf7114b0454209e585590a240d17abba3a4637a",
+    "src/features/advertising-draft/model/creative.ts": "e8164ff66c7603afb596f71703792e46d79acc233e19152fa7d85c51fbdeb955",
+    "src/features/advertising-draft/model/destination.ts": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871",
+    "src/features/advertising-draft/model/draftSession.ts": "5ec99df700784a5c4d1b41206ec6ace262335f0928f652fd7a6cebb2976016ff",
+    "src/features/advertising-draft/model/messages.ts": "1d75ce98dea582036fd7b8f3884e7cd91d90580919c3f363dc1fb2f3a2f0679f",
+    "src/features/advertising-draft/model/ownerLease.ts": "2f6381ea17f8b35d4d3c0dd6a4b48f9949ab24236a264d49829e0c3808882d07",
+    "src/features/advertising-draft/model/useAdvertisingDraft.ts": "0e4570f146679ad9d4cc5662e3fccc7e1d23483b84b7de8eb4b4d94b67d22db0",
+    "src/features/advertising-draft/model/useAdvertisingOwner.ts": "4109199f55b725e977cb86c647fe91c8ba0c1f98bbf7d47fb02414c8e69f93ca",
+    "src/features/advertising-draft/model/useAdvertisingPhoto.ts": "f09af83fa8b6109e31ac814182622d5288c39aac4ac2291101d5c4426b267c78",
+    "src/features/advertising-draft/model/useAdvertisingUnsavedNavigation.ts": "7fb5c8fd5afa83258ad18a876881c98e4902d72e443136f1179b62723ea82cca",
+    "src/shared/drafts/editableDraftStore.ts": "426eec41582a8675c1637ae413641586ce0937da02287c52d19fc29731b4f7c4"
+  },
+  "logs_sha256": {
+    "selected-tests.log": "bfae165fe4f2cf68254cfeb9e77f1f521bbddd4c067cde84ad2e900e403d11d4",
+    "focused-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fresh-build.log": "623c937ad0deea5454ffd95f1d964e0ef0b559357d8ea1035984763aa0a6c913"
+  }
+}

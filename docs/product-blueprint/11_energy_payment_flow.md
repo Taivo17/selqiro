@@ -1,5 +1,39 @@
 # Energy Payment Flow
 
+## Current launch scope — 19 December 2026
+
+Normal launch uses one login account and one chosen individual OR business
+public profile, as decided in
+[Account lifecycle](../architecture/account-model-lifecycle-20261122.md).
+Private billing details do not add another public profile or a profile picker.
+Legacy test identities are preserved.
+
+The accepted initial payment direction is EUR Stripe hosted Checkout with
+cards and supported wallets. The operator and legal seller is the Estonian
+company 4orBuy OÜ, registry code 11926396, VAT number EE102375840. The
+international billing record holds the seller details and register corroboration;
+invoice address, billing contact and payment-provider setup remain open.
+Approved EUR prices include applicable VAT: 100 Energy costs 1 EUR in total,
+and the minimum EUR purchase is 1 EUR. Checkout must not add VAT on top of that
+approved final price or reduce the purchased units when separating included tax.
+[International billing](../architecture/international-billing-20261219.md)
+defines the current automation/document requirements and remaining tax and
+provider decisions. The paid flow is not yet deployed.
+
+[Featured paid opening](../featured-paid-opening.md) is authoritative for
+approved prices and periods. Other package amounts and discounts in this
+blueprint are illustrative, not approved launch commercial terms. AI remains
+closed and other future capabilities are not added by this payment work.
+
+The accepted package scope is only Selqiro's own highlighting and advertising.
+VAT at package purchase is the preferred design when single-purpose voucher
+conditions are met; known use alone is insufficient without known place of supply
+and VAT treatment. The purchase document and tax record are linked to later
+redemptions, which must not create another VAT charge for the same value.
+Service revenue is accounted for separately as the service is delivered.
+Paid and free promotional grants retain separate provenance. Other historical
+capability examples below do not expand this package's permitted use.
+
 ## Purpose
 
 Energy Payment Flow describes how users and businesses buy Energy Credits and use them for paid Selqiro capabilities.
@@ -129,11 +163,15 @@ Example:
 
 If missing Energy is very small, Selqiro may say:
 
-Minimum Energy purchase is 50 Energy.
+The approved EUR minimum purchase is 1 EUR, corresponding to 100 Energy at
+the approved base price. If the missing amount is smaller, show the actual
+purchase amount and resulting balance before payment.
 
 This prevents tiny payment transactions.
 
-The exact threshold should be configurable.
+Keep the threshold configurable and versioned; do not silently change the
+approved launch minimum. Tax-inclusive/exclusive price treatment is still
+an open decision under the international billing record.
 
 ---
 
@@ -222,17 +260,13 @@ Frontend success alone is not enough.
 
 When a business buys Energy, purchase must connect to the correct billing entity.
 
-The user should see which identity or business is paying.
+The user sees the account's chosen public profile and confirms the private
+legal billing details needed for this purchase. Normal launch does not offer
+additional profiles or a choice between multiple profile wallets.
 
-Example:
-
-Acting as:
-Milline Vedu OÜ
-
-Energy wallet:
-Milline Vedu OÜ
-
-This prevents mixing personal and business Energy.
+The invoice uses the legal payer's name and billing address, which may differ
+from the profile's public display name and public location. Legacy test
+identities stay separate; this flow does not merge or delete them.
 
 ---
 
@@ -351,7 +385,8 @@ Energy Payment Flow is locked for launch as:
 2. Selqiro checks required Energy.
 3. If Energy is missing, Selqiro calculates missing Energy.
 4. User can add missing Energy and continue.
-5. User may choose larger package with better unit price.
+5. A larger package may be offered under separately approved pricing; no
+   volume discount is approved by this flow description.
 6. Payment happens through trusted payment provider.
 7. Webhook confirms payment.
 8. Energy is added to wallet.
@@ -395,10 +430,15 @@ Purpose:
 
 Help the user try Selqiro paid features before buying Energy.
 
-Example:
+Illustrative wording:
 
-Uue liituja kingitus
-+100 Energy
+Uue liituja kingitus — +N Energy
+
+The latest suggested amount is 300 Energy, but it has not been approved or
+granted. Earlier 100 Energy examples do not establish an entitlement. The
+proposed welcome benefit is once per login account, not once per public
+profile or private billing record, including legacy test accounts. The
+claim rule and chosen wallet need server enforcement before activation.
 
 This should appear in Energy history.
 

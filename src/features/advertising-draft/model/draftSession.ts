@@ -1,0 +1,199 @@
+import type { EditableDraftData, EditableDraftPhoto, EditableDraftRecord, EditableDraftStore } from "../../../shared/drafts/editableDraftStore";
+import { EDITABLE_DRAFT_LIMITS } from "../../../shared/drafts/editableDraftStore";
+import {
+  EMPTY_ADVERTISING_DRAFT_FIELDS, parseAdvertisingDraftFields, serializeAdvertisingDraftFields,
+  type AdvertisingDraftFields,
+} from "./creative";
+
+export type AdvertisingDraftState = Readonly<{
+  phase: "loading" | "ready" | "saving" | "blocked";
+  fields: AdvertisingDraftFields;
+  photo: EditableDraftPhoto | null;
+  dirty: boolean;
+  savedAt: number | null;
+  error: "loadFailed" | "saveFailed" | "conflict" | "invalidDraft" | null;
+}>;
+type Options = Readonly<{ store: EditableDraftStore; canAct: () => boolean; uuid?: () => string }>;
+const empty = (phase: AdvertisingDraftState["phase"]): AdvertisingDraftState => Object.freeze({
+  phase, fields: EMPTY_ADVERTISING_DRAFT_FIELDS, photo: null, dirty: false, savedAt: null, error: null,
+});
+const invalid = () => new Error("advertising_draft_invalid");
+const uuid = (value: unknown): value is string => typeof value === "string"
+  && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value)
+  && value !== "00000000-0000-0000-0000-000000000000";
+const exact = (value: unknown, keys: readonly string[]): value is Record<string, unknown> => !!value
+  && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === keys.length
+  && Object.keys(value).every(key => keys.includes(key));
+
+function bindPhoto(value: unknown): EditableDraftPhoto | null {
+  if (value === null) return null;
+  if (!exact(value, ["id", "name", "type", "lastModified", "bytes"]) || !uuid(value.id)
+    || typeof value.name !== "string" || value.name.length > 1024
+    || !["image/jpeg", "image/png", "image/webp"].includes(String(value.type))
+    || !Number.isSafeInteger(value.lastModified) || Number(value.lastModified) < 0
+    || !(value.bytes instanceof Blob) || value.bytes.type !== value.type
+    || value.bytes.size < 1 || value.bytes.size > EDITABLE_DRAFT_LIMITS.photoBytes) throw invalid();
+  return Object.freeze({id: value.id, name: value.name, type: value.type as string,
+    lastModified: Number(value.lastModified), bytes: value.bytes});
+}
+
+function bindRecord(value: unknown): EditableDraftRecord | null {
+  if (value === null) return null;
+  if (!exact(value, ["revision", "savedAt", "draft"]) || !uuid(value.revision)
+    || !Number.isSafeInteger(value.savedAt) || Number(value.savedAt) < 0
+    || !Number.isFinite(new Date(Number(value.savedAt)).getTime())) throw invalid();
+  if (value.draft === null) return Object.freeze({revision: value.revision, savedAt: Number(value.savedAt), draft: null});
+  const draft = value.draft;
+  if (!exact(draft, ["draftId", "contentRevision", "fields", "photos"]) || !uuid(draft.draftId)
+    || !uuid(draft.contentRevision) || !parseAdvertisingDraftFields(draft.fields)
+    || !Array.isArray(draft.photos) || draft.photos.length > 1) throw invalid();
+  const photos = draft.photos.map(photo => {
+    const bound = bindPhoto(photo); if (!bound) throw invalid(); return bound;
+  });
+  return Object.freeze({revision: value.revision, savedAt: Number(value.savedAt),
+    draft: Object.freeze({draftId: draft.draftId, contentRevision: draft.contentRevision,
+      fields: draft.fields as string, photos: Object.freeze(photos)})});
+}
+
+/** Private same-browser explicit saves only. This class has no publication,
+ * payment, ownership-verification or server-side persistence authority. A
+ * session belongs to one fixed owner context and cannot be revived after loss. */
+export class AdvertisingDraftSession {
+  private state = empty("loading");
+  private listeners = new Set<() => void>();
+  private baseRevision: string | null | undefined;
+  private draftId: string | null = null;
+  private editVersion = 0;
+  private operation = 0;
+  private pending: "load" | "save" | "discard" | null = null;
+  private revoked = false;
+  private disposed = false;
+
+  constructor(private readonly options: Options) {}
+
+  getState = (): AdvertisingDraftState => {
+    this.checkContext(false); return this.state;
+  };
+
+  subscribe = (listener: () => void): (() => void) => {
+    if (!this.disposed) this.listeners.add(listener);
+    return () => {this.listeners.delete(listener);};
+  };
+
+  private publish(state: AdvertisingDraftState) {
+    this.state = Object.freeze(state);
+    for (const listener of this.listeners) listener();
+  }
+
+  private checkContext(notify = true): boolean {
+    if (this.disposed || this.revoked) return false;
+    let allowed = false;
+    try {allowed = this.options.canAct();} catch { /* Treat unavailable context as revoked. */ }
+    if (allowed) return true;
+    this.revoked = true; this.operation++; this.baseRevision = undefined; this.draftId = null;
+    if (notify) this.publish(empty("blocked")); else this.state = empty("blocked");
+    return false;
+  }
+
+  private current(operation: number): boolean {
+    return this.checkContext() && operation === this.operation;
+  }
+
+  load = async (): Promise<void> => {
+    if (!this.checkContext() || this.pending) return;
+    this.pending = "load"; const operation = ++this.operation;
+    this.baseRevision = undefined; this.draftId = null; this.editVersion++;
+    this.publish(empty("loading"));
+    try {
+      const result = await this.options.store.read();
+      if (!this.current(operation)) return;
+      let record: EditableDraftRecord | null;
+      try {record = bindRecord(result);} catch {
+        this.publish({...empty("blocked"), error: "invalidDraft"}); return;
+      }
+      this.baseRevision = record?.revision ?? null; this.draftId = record?.draft?.draftId ?? null;
+      this.publish({...empty("ready"),
+        fields: record?.draft ? parseAdvertisingDraftFields(record.draft.fields)! : EMPTY_ADVERTISING_DRAFT_FIELDS,
+        photo: record?.draft?.photos[0] ?? null, savedAt: record?.draft ? record.savedAt : null});
+    } catch {
+      if (this.current(operation)) this.publish({...empty("blocked"), error: "loadFailed"});
+    } finally {if (operation === this.operation) this.pending = null;}
+  };
+
+  change = <Field extends keyof AdvertisingDraftFields>(field: Field, value: AdvertisingDraftFields[Field]): void => {
+    if (!this.checkContext() || this.pending === "load" || this.pending === "discard"
+      || this.baseRevision === undefined) return;
+    if (!Object.hasOwn(EMPTY_ADVERTISING_DRAFT_FIELDS, field)) return;
+    if (this.state.fields[field] === value) return;
+    let fields: AdvertisingDraftFields;
+    try {fields = parseAdvertisingDraftFields(serializeAdvertisingDraftFields({...this.state.fields, [field]: value}))!;}
+    catch {this.publish({...this.state, error: this.state.error === "conflict" ? "conflict" : "invalidDraft"}); return;}
+    this.editVersion++;
+    this.publish({...this.state, fields, dirty: true, error: this.state.error === "conflict" ? "conflict" : null});
+  };
+
+  setPhoto = (value: EditableDraftPhoto | null): void => {
+    if (!this.checkContext() || this.pending === "load" || this.pending === "discard"
+      || this.baseRevision === undefined) return;
+    let photo: EditableDraftPhoto | null;
+    try {photo = bindPhoto(value);} catch {
+      this.publish({...this.state, error: this.state.error === "conflict" ? "conflict" : "invalidDraft"}); return;
+    }
+    if (photo === null && this.state.photo === null) return;
+    this.editVersion++;
+    this.publish({...this.state, photo, dirty: true, error: this.state.error === "conflict" ? "conflict" : null});
+  };
+
+  private writable(): boolean {
+    return this.checkContext() && !this.pending && this.baseRevision !== undefined && this.state.phase === "ready";
+  }
+
+  private writeFailed(error: unknown) {
+    const conflict = error instanceof Error && error.message === "editable_draft_conflict";
+    this.publish({...this.state, phase: conflict ? "blocked" : "ready", error: conflict ? "conflict" : "saveFailed"});
+  }
+
+  save = async (): Promise<void> => {
+    if (!this.writable() || !this.state.dirty) return;
+    let draft: EditableDraftData;
+    try {
+      const nextId = this.options.uuid ?? (() => crypto.randomUUID());
+      const draftId = this.draftId ?? nextId(), contentRevision = nextId();
+      if (!uuid(draftId) || !uuid(contentRevision)) throw invalid();
+      const photo = bindPhoto(this.state.photo);
+      draft = Object.freeze({draftId, contentRevision, fields: serializeAdvertisingDraftFields(this.state.fields),
+        photos: Object.freeze(photo ? [photo] : [])});
+    } catch {this.publish({...this.state, error: "saveFailed"}); return;}
+    const edited = this.editVersion, operation = ++this.operation, base = this.baseRevision!;
+    this.pending = "save"; this.publish({...this.state, phase: "saving", error: null});
+    try {
+      const result = await this.options.store.compareAndWrite(base, draft);
+      if (!this.current(operation)) return;
+      const record = bindRecord(result);
+      if (!record?.draft || record.draft.draftId !== draft.draftId
+        || record.draft.contentRevision !== draft.contentRevision || record.draft.fields !== draft.fields) throw invalid();
+      this.baseRevision = record.revision; this.draftId = draft.draftId;
+      this.publish({...this.state, phase: "ready", dirty: edited !== this.editVersion, savedAt: record.savedAt, error: null});
+    } catch (error) {if (this.current(operation)) this.writeFailed(error);}
+    finally {if (operation === this.operation) this.pending = null;}
+  };
+
+  discard = async (): Promise<void> => {
+    if (!this.writable()) return;
+    const operation = ++this.operation, base = this.baseRevision!;
+    this.pending = "discard"; this.publish({...this.state, phase: "saving", error: null});
+    try {
+      const result = await this.options.store.compareAndWrite(base, null);
+      if (!this.current(operation)) return;
+      const record = bindRecord(result); if (!record || record.draft !== null) throw invalid();
+      this.baseRevision = record.revision; this.draftId = null; this.editVersion++;
+      this.publish(empty("ready"));
+    } catch (error) {if (this.current(operation)) this.writeFailed(error);}
+    finally {if (operation === this.operation) this.pending = null;}
+  };
+
+  dispose = (): void => {
+    this.disposed = true; this.operation++; this.baseRevision = undefined; this.draftId = null;
+    this.state = empty("blocked"); this.listeners.clear();
+  };
+}
