@@ -1,43 +1,44 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaamimustand päris telefonis kinnitatud; Minu teadete telefoniparanduse kandidaat
+Seisukirje: 20.12.2026 Europe/Tallinn — Minu teadete telefoniparandus paigaldatud ja nähtav telefonivaade vastu võetud
 
 ## Praegune checkpoint
 
-Productionis on 6f6c090. Kasutaja kinnitus ja tegeliku telefoni pildid kinnitavad salvestatud reklaamimustandi taastumist. Samad pildid näitavad Minu teadete mobiilipaigutuse viga, arvutipilt on korras. Uus kitsas paigutuskandidaat läbis 21 testi, koodikontrolli ja värske build’i; selle Maci paigaldus, Production ja parandatud telefonivaade on veel eraldi kinnitatavad.
+4c5795e on paigaldatud ning eraldi main’i ja Verceli tõendiga Ready / Productionis. Auditeeritud Maci raport kinnitab 21 testi, handoff’i, üht värsket build’i ja kontrollitud push’i. Kasutaja päris telefoni pildil on teate tekst ja metaandmed loetavad ning nupud sisu all kaardi sees. Reklaamimustandi varasem telefonivastuvõtt säilib; järgneb reklaami sisuversiooniga seotud ülevaatus ja sihtlingi kontroll.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud lähteversioon:** 6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b, puu 6dee831b98f83718cf40a4aa29665461b7614930. Ajalooline advertising-server-installed-20261220.json jääb muutmata.
-- **Uus kandidaat:** work/teated-telefon-20261220; ainus vanem peab olema täpne 6f6c090. Muutuvad Minu teadete paigutusklassid, juhend ja tööjärg ning lisandub UI-paigaldusadapter. Täpne kandidaat/puu seotakse manifestiga; ZIP selqiro-teated-telefon-20261220.zip.
-- **Säiliv vastuvõtt:** Dokumendiversioon a8dd9d570396ec1e2e0c47f1ebe0fdcc8596f4ac ja work/reklaam-serverisse-vastuvott-20261220 säilivad. Uus telefonitõend: advertising-phone-accepted-20261220.json; toorpilte ega reklaami sisu ei talletata.
-- **Tõendi piir:** Kohalik kontroll, Maci raport, Ready / Production ja päris kasutus on eraldi. Telefonis taastunud reklaam ei tõenda uue teadete paranduse paigaldust ega telefoni muutmist/kustutamist, konflikti, importi või koristust.
-- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu kandidaat ei ole main’i ega Productioni paigalduse kinnitus.
+- **Paigaldatud versioon:** 4c5795e21837bef8625925d10e3c0a448a5dfe37, puu 42b155eadf764802ff740824a85cd62de8cbed37; ainus vanem 6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b. Vastuvõtt: announcement-mobile-installed-20261220.json.
+- **Vastuvõtuharu:** work/teated-telefon-vastuvott-20261220 lähtub 4c5795e-st ja muudab ainult minimeeritud tõendit ning tööjärge. Vastuvõtuks ei käivitata paigaldust, teste ega build’i uuesti.
+- **Säilivad väljalasked:** work/teated-telefon-20261220, selqiro-teated-telefon-20261220.zip ja päevikud säilivad. Varasem a8dd9d5 dokumendiversioon ning reklaami serveripaigalduse ja päris telefoni tõendid jäävad muutmata.
+- **Tõendi piir:** Maci raporti Verceli ja brauseri olek on kontrollimata; eraldi main’i lugemine, Verceli staatus ja kasutaja pildid täiendavad seda. Uus telefonipilt kinnitab nähtavat paigutust, mitte muutmise/kustutamise toimingut ega kõigi ekraanilaiuste käitumist. Uut parandusejärgset arvutipilti pole.
+- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Vastuvõtu dokumentatsioon ei muuda main’i ega Productioni rakendust.
 
 ## Tegelik kohalik katse
 
-- Uus UI-kandidaat: 21/21 olemasolevat teadete halduse ja teksti avamise testi, sihitud ESLint ning värske Next.js 16.4.6 build läbisid. Build 23,04 s; neli oodatud route’i olemas, 1090 lähtekoodisisendit muutumata. Tõend: docs/continuity/proofs/announcement-mobile-20261220/verification.json.
-- Uue UI-paigaldusadapteri 9/9 kontrolli läbisid eraldi. Teadete lähtekoodi ristülevaatus kinnitab ainult kolme paigutusklasside muudatust; API, õigused ja toimingute loogika säilivad.
-- Töötavat kohalikku brauserit pole: uut geomeetria- ega visuaalkatset ei väideta. Varasemad serverimustandi 133/29/11 kontrollid säilivad docs/continuity/proofs/advertising-server-20261220/verification.json all ega ole uue UI kandidaadi testitulemus.
+- Paigaldatud UI-väljalaske arenduskontrollid: 21/21 olemasolevat teadete halduse ja teksti avamise testi, sihitud ESLint ning värske Next.js 16.4.6 build läbisid. Build 23,04 s; neli oodatud route’i olemas, 1090 lähtekoodisisendit muutumata. Tõend: docs/continuity/proofs/announcement-mobile-20261220/verification.json.
+- UI-paigaldusadapteri 9/9 kontrolli läbisid eraldi. Staatiline ristülevaatus kinnitas ainult kolme paigutusklasside muudatust; API, õigused ja toimingute loogika säilivad. Vastuvõtu dokumenteerimisel neid kontrolle ei korrata.
+- Töötavat kohalikku brauserit pole ja automaatset geomeetriakatset ei tehtud. Kasutaja hilisem tegeliku telefoni pilt on eraldi piiratud visuaalne tõend. Varasemad reklaamiserveri 133/29/11 kontrollid säilivad oma tõendis.
 
 ## Production / kasutajaliides
 
-- 6f6c090 on vastu võetud: Maci 133/133 testi, handoff, värske build, üks DB-apply ja eraldi lugemine ning kontrollitud push. Eraldi main/Verceli tõend kinnitas Ready 54s / Production. Vana serverimustandi pakki ei käivitata uuesti.
-- Kasutaja kinnitas salvestatud reklaamimustandi olemasolu päris telefonis. Näha on tekst, pilt, link, riik, leht, kohalik asula ja 25 km. Salvestusteade näitab 18:39, telefoni kell 19:39; erinevuse põhjust ega uut telefonis salvestamist ei järeldata. Tõend: advertising-phone-accepted-20261220.json.
-- Minu teadete telefonipiltidel suruvad toimingud sisu kitsaks; arvuti võrdluspilt on korras. Uue paigutuskandidaadi Maci raport, sama commit’i Production ja parandatud telefonivaade on veel kinnitamata. Avalik reklaam ning Energy/makse jäävad suletuks.
+- 4c5795e auditeeritud Maci jooks lõppes 20.12.2026 kell 20.16.09 Tallinn: complete, last_stop null, 21/21 testi, handoff, üks värske build ning täpne kontrollitud push. Sõltuvusi ei paigaldatud. Seotud UI-käitusallikates ja käsuajaloos pole DB-/Storage-paigaldussammu; raportis eraldi DB-/Storage-olekut ei esitata.
+- Sõltumatu remote main vastab 4c5795e-le ja Verceli commit-staatus on success. Kasutaja Verceli pildil on sama commit main-harul Ready 25s / Production. Raporti Verceli/brauseri kontrollimata olekut ei kirjutata ümber.
+- Uuel tegeliku telefoni pildil on Minu teadete tekst ja metaandmed loetavad; Muuda teadet ja Kustuta on sisu all kaartide sees. Nähtav paigutus on vastu võetud; klikke, muutmist/kustutamist ega uut arvutivaadet ei väideta. Tõend: announcement-mobile-installed-20261220.json.
+- Varasem 6f6c090 serverimustandi paigaldus ning reklaami teksti, pildi, lingi ja kohaliku 25 km sihtala taastumine telefonis säilivad oma tõendites. Mõlemad lõpetatud paketid jäävad alles; neid ei käivitata vastuvõtuks uuesti. Avalik reklaam ning Energy/makse jäävad suletuks.
 
 ## Üks järgmine töö
 
-Uue selqiro-teated-telefon-20261220.zip paigaldus käib HOSTED_PORTAL.md juhendi järgi. Kontrolli Maci raportit, sama commit’i Ready / Productionit ja Minu teadete loetavat telefonivaadet. Seejärel jätkub reklaami sisuversiooniga seotud ülevaatus ja sihtlingi kontroll; enne tasulist avamist on vaja ka tellimust, Energy arvestust ning makset/arvet.
+Järgmine arendus on konkreetse reklaami sisuversiooniga seotud ülevaatus ja sihtlingi kontroll. Hinnang peab kuuluma kontrollitud sisule ning ebaselge või aegunud tulemus ei tohi avada avaldamist. Enne tasulist reklaami tuleb ühendada ka hind/saadavus/tellimus, Energy arvestus ning makse/arve. Lõpetatud telefoniparanduse pakki ei käivitata uuesti.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md, advertising-phone-accepted-20261220.json ja advertising-server-installed-20261220.json — uus pakijuhis ning eraldi telefoni- ja paigaldustõendid.
+- docs/continuity/HOSTED_PORTAL.md ja announcement-mobile-installed-20261220.json — lõpetatud paigaldus, eraldi Productioni ja nähtava telefonipaigutuse vastuvõtt.
 - src/features/profile-announcements/components/MyAreaAnnouncementsSection.tsx, mooduli README ja docs/continuity/proofs/announcement-mobile-20261220/verification.json — kitsas paigutusparandus ja kontrollid.
-- docs/architecture/advertising-draft-20261220.md ning reklaamimustandi serveri/kliendi README-d — paigaldatud privaatne mustand, pilt, import ja sihtala.
+- docs/continuity/advertising-phone-accepted-20261220.json, advertising-server-installed-20261220.json ning docs/architecture/advertising-draft-20261220.md — varasem serverimustandi ja telefoni vastuvõtt ning leping.
 - docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — avalik sobitamine, vahetus ja kontroll on edasiarendus.
 - docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — hinnad, ulatus ja keelud.
 - docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja src/server/featured-pricing/README.md — Energy, müüja, arveldus ning suletud hinnastus.
@@ -75,8 +76,8 @@ Uue selqiro-teated-telefon-20261220.zip paigaldus käib HOSTED_PORTAL.md juhendi
 
 ## Keskkond
 
-- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus UI-kandidaat tuleb siduda päris 6f6c090 vanema ja täieliku puuga. Senised vastuvõtuharud, valmis ZIP-id ja päevikud säilivad.
-- UI-pakil puudub SQL-i, Storage’i või sõltuvuste paigaldussamm. Toorraporte, kasutaja pilte, privaatseid reklaamiandmeid ega autentimisteavet tööjärjekirjesse ei kopeerita.
+- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Vastuvõtu dokumentatsioon tuleb siduda päris 4c5795e vanema ja täieliku puuga. Valmis väljalaskeharud, ZIP-id ja päevikud säilivad.
+- Vastuvõtt on ainult dokumentatsioon: uut rakenduse build’i ega DB-/Storage-/sõltuvuste paigaldust ei käivitata. Toorraporte, kasutaja pilte, privaatseid sisuandmeid ega autentimisteavet tööjärjekirjesse ei kopeerita.
 
 ## Ajalugu (mitte praegused käsud)
 

@@ -4882,3 +4882,30 @@ ja vana serverimustandi pakki ei käivitata uuesti. Kandidaadi kohalikud
 kontrollid, uus Maci raport, sama commit’i Production ja parandatud
 telefonivaade on eraldi kinnitused. Seejärel jätkub reklaami sisuversiooniga
 seotud ülevaatus ja lingikontroll; hinnad ning tasulise avamise piirid säilivad.
+
+
+## 20.12.2026 — Minu teadete telefoniparandus paigaldatud ja nähtav vaade vastu võetud
+
+Auditeeritud Maci raport on seotud väljastatud ZIP-i, manifesti ja
+commit’iga 4c5795e21837bef8625925d10e3c0a448a5dfe37, puu
+42b155eadf764802ff740824a85cd62de8cbed37. Ainus vahetu vanem on 6f6c090.
+Jooks lõppes 20.12.2026 kell 20.16.09 Tallinn: complete, last_stop null,
+21/21 testi, handoff, üks värske Next.js 16.4.6 build ja kontrollitud push.
+Sõltuvusi ei paigaldatud. Seotud UI-käitusallikates ja käsuajaloos puuduvad
+DB-/Storage-paigaldussammud; raporti olematuid olekuvälju ei tuletata.
+
+Raporti Verceli/brauseri kontrollimata olek säilib. Eraldi remote main’i
+lugemine kinnitas 4c5795e ja Verceli commit-staatus on success. Kasutaja
+Verceli pildil on sama commit main-harul Ready 25s / Production. Uuel
+tegeliku telefoni pildil on teate tekst ja metaandmed loetavad, muutmis- ja
+kustutamisnupud paiknevad sisu all kaardi sees. Nähtav telefonipaigutus on
+vastu võetud; muutmist/kustutamist, kõiki ekraanilaiusi ega uut
+parandusejärgset arvutivaadet selle pildi põhjal ei väideta.
+
+Minimeeritud vastuvõtt on announcement-mobile-installed-20261220.json.
+Uus haru work/teated-telefon-vastuvott-20261220 lähtub 4c5795e-st ning muudab
+ainult tõendit ja tööjärge. Väljalaskeharu work/teated-telefon-20261220,
+valmis ZIP, päevikud ja ajaloolised reklaamitõendid säilivad. Lõpetatud
+paigaldust, teste ega build’i vastuvõtuks ei korrata. Järgneb konkreetse
+reklaamiversiooniga seotud ülevaatus ja sihtlingi kontroll; avalik reklaam,
+Web Risk/AI, ajastatud vahetus ja Energy/maksevoog jäävad suletuks.
