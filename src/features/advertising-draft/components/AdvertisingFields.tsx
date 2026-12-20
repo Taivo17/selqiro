@@ -3,13 +3,13 @@
 import { useId, useMemo } from "react";
 import { COUNTRY_CODES, getLocationCountryName } from "../../../entities/location/model/countries";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
-import { ADVERTISING_DRAFT_LIMITS, type AdvertisingDraftFields } from "../model/creative";
+import { ADVERTISING_DRAFT_LIMITS, type AdvertisingDraftFields, type AdvertisingDraftTextField } from "../model/creative";
 import { advertisingDraftMessages } from "../model/messages";
 import AdvertisingLocalPlace from "./AdvertisingLocalPlace";
 
 type Props = Readonly<{
   fields: AdvertisingDraftFields;
-  onChange: (field: keyof AdvertisingDraftFields, value: string) => void;
+  onChange: (field: AdvertisingDraftTextField, value: string) => void;
   issues: Partial<Record<keyof AdvertisingDraftFields, string>>;
   disabled: boolean;
 }>;
@@ -22,6 +22,7 @@ const helpClass = "mt-2 text-sm leading-6 text-neutral-500";
 export default function AdvertisingFields({ fields, onChange, issues, disabled }: Props) {
   const { language, t } = useV2Translation(advertisingDraftMessages);
   const prefix = useId();
+  const banner = fields.presentation.format === "banner";
   const id = (field: string) => `${prefix}-${field}`;
   const countries = useMemo(() => COUNTRY_CODES.map(code => ({ code, name: getLocationCountryName(code, language) }))
     .sort((a, b) => a.name.localeCompare(b.name, language)), [language]);
@@ -36,7 +37,7 @@ export default function AdvertisingFields({ fields, onChange, issues, disabled }
     </span>;
 
   return (
-    <div className="min-w-0 space-y-8">
+    <div className={banner ? "grid min-w-0 gap-8 lg:grid-cols-2" : "min-w-0 space-y-8"}>
       <section aria-labelledby={id("creative-heading")} className="min-w-0 space-y-5">
         <div>
           <h2 id={id("creative-heading")} className="text-xl font-black text-neutral-950">{t("creativeTitle")}</h2>
@@ -58,25 +59,26 @@ export default function AdvertisingFields({ fields, onChange, issues, disabled }
 
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <label htmlFor={id("headline")} className={labelClass}>{t("headline")}</label>
+            <label htmlFor={id("headline")} className={labelClass}>{t(banner ? "bannerSummary" : "headline")}</label>
             {count("headline")}
           </div>
           <input id={id("headline")} name="headline" value={fields.headline} onChange={event => onChange("headline", event.target.value)}
-            maxLength={ADVERTISING_DRAFT_LIMITS.headline} placeholder={t("headlinePlaceholder")} autoComplete="off"
+            maxLength={ADVERTISING_DRAFT_LIMITS.headline} placeholder={t(banner ? "bannerSummaryPlaceholder" : "headlinePlaceholder")} autoComplete="off"
             disabled={disabled} className={inputClass} aria-required="true" aria-invalid={!!issues.headline}
-            aria-describedby={describedBy("headline", false, true)} />
+            aria-describedby={describedBy("headline", banner, true)} />
+          {banner ? <p id={id("headline-help")} className={helpClass}>{t("bannerSummaryHelp")}</p> : null}
           {issue("headline")}
         </div>
 
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <label htmlFor={id("description")} className={labelClass}>{t("description")}</label>
+            <label htmlFor={id("description")} className={labelClass}>{t(banner ? "bannerDescription" : "description")}</label>
             {count("description")}
           </div>
           <textarea id={id("description")} name="description" value={fields.description}
             onChange={event => onChange("description", event.target.value)} maxLength={ADVERTISING_DRAFT_LIMITS.description}
             placeholder={t("descriptionPlaceholder")} rows={3} disabled={disabled}
-            className={`${inputClass} resize-y`} aria-required="true" aria-invalid={!!issues.description}
+            className={`${inputClass} resize-y`} aria-required={!banner} aria-invalid={!!issues.description}
             aria-describedby={describedBy("description", false, true)} />
           {issue("description")}
         </div>
@@ -93,7 +95,7 @@ export default function AdvertisingFields({ fields, onChange, issues, disabled }
         </div>
       </section>
 
-      <section aria-labelledby={id("audience-heading")} className="min-w-0 border-t border-neutral-100 pt-6">
+      <section aria-labelledby={id("audience-heading")} className={`min-w-0 border-t border-neutral-100 pt-6 ${banner ? "lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8" : ""}`}>
         <h2 id={id("audience-heading")} className="text-xl font-black text-neutral-950">{t("audienceTitle")}</h2>
         <div className="mt-5 grid min-w-0 gap-5 sm:grid-cols-2">
           <div className="min-w-0">

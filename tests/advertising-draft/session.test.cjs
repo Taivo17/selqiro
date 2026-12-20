@@ -249,3 +249,23 @@ test('an unconfirmed remote save remains blocked with local edits until explicit
   await editor.save(); await editor.discard(); assert.equal(db.writes.length, 0);
   await editor.load(); assert.equal(editor.getState().phase, 'ready'); assert.equal(editor.getState().error, null);
 });
+
+test('banner fits survive explicit save and restoration and changing artwork resets both layouts', async () => {
+  const db = memory(), editor = session(db.store); await editor.load(); editor.setPhoto(photo(1));
+  const presentation = {...empty.presentation, desktop: {...empty.presentation.desktop, mode: 'cover', focus_x: 200, zoom: 1300},
+    mobile: {...empty.presentation.mobile, mode: 'cover', focus_y: 900, zoom: 1600}};
+  editor.change('presentation', presentation); assert.equal(editor.getState().dirty, true); await editor.save();
+  const restored = session(db.store); await restored.load(); assert.deepEqual(restored.getState().fields.presentation, presentation);
+  restored.setPhoto(photo(2));
+  assert.deepEqual(restored.getState().fields.presentation, empty.presentation); assert.equal(restored.getState().dirty, true);
+  assert.deepEqual(parse(db.record.draft.fields).presentation, presentation);
+});
+
+test('conflicts retain unsaved layout choices and explicit reload accepts the winning layout', async () => {
+  const db = memory(record()), a = session(db.store), b = session(db.store); await Promise.all([a.load(), b.load()]);
+  const first = {...empty.presentation, desktop: {...empty.presentation.desktop, mode: 'cover', focus_x: 123}};
+  const second = {...empty.presentation, mobile: {...empty.presentation.mobile, mode: 'cover', focus_y: 987}};
+  a.change('presentation', first); b.change('presentation', second); await a.save(); await b.save();
+  assert.equal(b.getState().error, 'conflict'); assert.deepEqual(b.getState().fields.presentation, second);
+  await b.load(); assert.deepEqual(b.getState().fields.presentation, first);
+});

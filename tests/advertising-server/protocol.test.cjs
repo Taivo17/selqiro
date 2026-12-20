@@ -53,3 +53,20 @@ test('read projections do not accept paths, oversized images, malformed stamps o
   assert.throws(()=>readers.parseAdDraftSave({outcome:'published',record}),e=>e.code==='outcome_unknown');
   assert.throws(()=>readers.parseAdDraftSave({outcome:'applied',record:null}),e=>e.code==='outcome_unknown');
 });
+
+test('V3 presentation is accepted on writes and readbacks without rewriting legacy V2 bytes',()=>{
+  const presentation={format:'banner',desktop:{mode:'cover',focus_x:0,focus_y:1000,zoom:2000},
+    mobile:{mode:'contain',focus_x:500,focus_y:500,zoom:1000}};
+  const encoded=JSON.stringify({...JSON.parse(fields()),version:3,presentation});
+  const command=save({draft:{...save().draft,fields:encoded}});
+  assert.equal(p.copyAdDraftSave(command).draft.fields,encoded);
+  const record={revision:N,savedAt:1800000000000,draft:{draftId:J,contentRevision:P,fields:encoded,photo:null}};
+  assert.equal(readers.parseAdDraftRead({record}).record.draft.fields,encoded);
+  assert.equal(p.copyAdDraftSave(save()).draft.fields,fields());
+  for(const payload of [{...JSON.parse(encoded),published:true},{...JSON.parse(encoded),version:4},
+    {...JSON.parse(encoded),presentation:{...presentation,mobile:{...presentation.mobile,zoom:999}}}]) {
+    const malformed=JSON.stringify(payload);
+    assert.throws(()=>p.parseAdDraftFields(malformed),e=>e.code==='input');
+    assert.throws(()=>readers.parseAdDraftRead({record:{...record,draft:{...record.draft,fields:malformed}}}),e=>e.code==='outcome_unknown');
+  }
+});

@@ -1,10 +1,12 @@
 import { isLocationCountry } from "../../../entities/location/model/countries";
 import { ADVERTISING_DESTINATION_MAX_LENGTH, normalizeAdvertisingDestination } from "./destination";
+import {DEFAULT_AD_DRAFT_PRESENTATION, LEGACY_AD_DRAFT_PRESENTATION, parseAdDraftPresentation,
+  type AdDraftPresentation} from "../../../entities/advertising-draft/model/presentation";
 
 export { normalizeAdvertisingDestination } from "./destination";
 export type { AdvertisingDestination } from "./destination";
 
-export type AdvertisingDraftFields = {
+type AdvertisingDraftTextFields = {
   advertiserName: string;
   headline: string;
   description: string;
@@ -15,6 +17,8 @@ export type AdvertisingDraftFields = {
   centerId: string;
   radiusKm: "10" | "25" | "50";
 };
+export type AdvertisingDraftTextField = keyof AdvertisingDraftTextFields;
+export type AdvertisingDraftFields = AdvertisingDraftTextFields & {presentation: AdDraftPresentation};
 
 export const ADVERTISING_DRAFT_LIMITS = Object.freeze({
   advertiserName: 80, headline: 80, description: 180, destinationUrl: ADVERTISING_DESTINATION_MAX_LENGTH,
@@ -22,6 +26,7 @@ export const ADVERTISING_DRAFT_LIMITS = Object.freeze({
 export const EMPTY_ADVERTISING_DRAFT_FIELDS: AdvertisingDraftFields = Object.freeze({
   advertiserName: "", headline: "", description: "", destinationUrl: "", countryCode: "", surface: "",
   scope: "country", centerId: "", radiusKm: "25",
+  presentation: DEFAULT_AD_DRAFT_PRESENTATION,
 });
 
 export type AdvertisingDraftIssue = "advertiserRequired" | "advertiserTooLong"
@@ -29,7 +34,7 @@ export type AdvertisingDraftIssue = "advertiserRequired" | "advertiserTooLong"
   | "destinationInvalid" | "countryRequired" | "surfaceRequired" | "placeRequired";
 export type AdvertisingDraftIssues = Partial<Record<keyof AdvertisingDraftFields, AdvertisingDraftIssue>>;
 
-const keys = Object.keys(EMPTY_ADVERTISING_DRAFT_FIELDS);
+const keys = Object.keys(EMPTY_ADVERTISING_DRAFT_FIELDS).filter(key => key !== "presentation");
 const legacyKeys = keys.filter(key => !["scope", "centerId", "radiusKm"].includes(key));
 const surfaces: readonly string[] = ["products", "services", "jobs", ""];
 const centerId = (value: string) => value === "" || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value)
@@ -38,7 +43,7 @@ const exactObject = (value: unknown, allowed: readonly string[]): value is Recor
   !!value && typeof value === "object" && !Array.isArray(value)
   && Object.keys(value).length === allowed.length && Object.keys(value).every(key => allowed.includes(key));
 
-function bindFields(value: unknown): AdvertisingDraftFields | null {
+function bindFields(value: unknown): AdvertisingDraftTextFields | null {
   if (!exactObject(value, keys) || keys.some(key => typeof value[key] !== "string")) return null;
   for (const [field, limit] of Object.entries(ADVERTISING_DRAFT_LIMITS)) {
     if ((value[field] as string).length > limit) return null;
@@ -58,9 +63,11 @@ function bindFields(value: unknown): AdvertisingDraftFields | null {
 /** Incomplete text and a partly typed URL may be saved. Readiness is a separate
  * preview check, never payment, moderation, ownership or publication authority. */
 export function serializeAdvertisingDraftFields(fields: AdvertisingDraftFields): string {
-  const bound = bindFields(fields);
-  if (!bound) throw new Error("advertising_draft_invalid");
-  return JSON.stringify({version: 2, fields: bound});
+  if (!exactObject(fields, [...keys, "presentation"])) throw new Error("advertising_draft_invalid");
+  const {presentation: value, ...textFields} = fields;
+  const bound = bindFields(textFields), presentation = parseAdDraftPresentation(value);
+  if (!bound || !presentation) throw new Error("advertising_draft_invalid");
+  return JSON.stringify({version: 3, fields: bound, presentation});
 }
 
 export function parseAdvertisingDraftFields(serialized: unknown): AdvertisingDraftFields | null {
@@ -68,10 +75,15 @@ export function parseAdvertisingDraftFields(serialized: unknown): AdvertisingDra
   if (typeof serialized !== "string" || serialized.length > 16000) return null;
   try {
     const value: unknown = JSON.parse(serialized);
+    if (exactObject(value, ["version", "fields", "presentation"]) && value.version === 3) {
+      const fields = bindFields(value.fields), presentation = parseAdDraftPresentation(value.presentation);
+      return fields && presentation ? Object.freeze({...fields, presentation}) : null;
+    }
     if (!exactObject(value, ["version", "fields"])) return null;
-    if (value.version === 1 && exactObject(value.fields, legacyKeys))
-      return bindFields({...value.fields, scope: "country", centerId: "", radiusKm: "25"});
-    return value.version === 2 ? bindFields(value.fields) : null;
+    const fields = value.version === 1 && exactObject(value.fields, legacyKeys)
+      ? bindFields({...value.fields, scope: "country", centerId: "", radiusKm: "25"})
+      : value.version === 2 ? bindFields(value.fields) : null;
+    return fields ? Object.freeze({...fields, presentation: LEGACY_AD_DRAFT_PRESENTATION}) : null;
   } catch {
     return null;
   }
@@ -87,7 +99,7 @@ export function validateAdvertisingDraftFields(fields: AdvertisingDraftFields): 
   else if (advertiser.length > ADVERTISING_DRAFT_LIMITS.advertiserName) issues.advertiserName = "advertiserTooLong";
   if (!headline.trim()) issues.headline = "headlineRequired";
   else if (headline.length > ADVERTISING_DRAFT_LIMITS.headline) issues.headline = "headlineTooLong";
-  if (!description.trim()) issues.description = "descriptionRequired";
+  if (!description.trim() && fields?.presentation?.format !== "banner") issues.description = "descriptionRequired";
   else if (description.length > ADVERTISING_DRAFT_LIMITS.description) issues.description = "descriptionTooLong";
   if (!normalizeAdvertisingDestination(fields?.destinationUrl)) issues.destinationUrl = "destinationInvalid";
   if (!isLocationCountry(fields?.countryCode)) issues.countryCode = "countryRequired";

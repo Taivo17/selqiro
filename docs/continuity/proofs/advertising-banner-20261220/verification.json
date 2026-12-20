@@ -1,0 +1,71 @@
+{
+  "format": "selqiro-advertising-banner-verification-v1",
+  "recorded_on": "20.12.2026 Europe/Tallinn",
+  "source_base": "4c5795e21837bef8625925d10e3c0a448a5dfe37",
+  "candidate_branch": "work/reklaam-banner-20261220",
+  "status": "PASS",
+  "scope": [
+    "Prepared-image and retained image/text draft layouts",
+    "Independent desktop/mobile fitting in strict V3 creative",
+    "V1/V2 restoration and explicit saving",
+    "One guarded existing-validator replacement; historical schema unchanged"
+  ],
+  "checks": [
+    {
+      "name": "selected-tests",
+      "exit_code": 0,
+      "seconds": 2.16,
+      "passed": 78,
+      "log_sha256": "84d861b52017f468dbc46c8e949c9e5255b2c1b1c97a5a4c71756c84e959bf99"
+    },
+    {
+      "name": "focused-eslint",
+      "exit_code": 0,
+      "seconds": 4.11,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-sql",
+      "exit_code": 0,
+      "seconds": 4.07,
+      "passed": 9,
+      "log_sha256": "d60094baec9504fc3bc6e063a1a96cb7f05ebf9e083b9619b09b97a561cdc311"
+    },
+    {
+      "name": "release-package-tests",
+      "exit_code": 0,
+      "seconds": 1.65,
+      "passed": 11,
+      "log_sha256": "78d6a7436099b7d61bc4f012a3a574a0471979bd2e878165f4114e74a71dabbe"
+    },
+    {
+      "name": "fresh-build",
+      "exit_code": 0,
+      "seconds": 19.63,
+      "log_sha256": "93d449303c458333ba03dee2f1e7302f6193ffc17afefc85f92d8d64f0ae5b4c"
+    }
+  ],
+  "input_files": 1363,
+  "input_drift": [],
+  "inputs_sha256": "bcece2b2193f2c4a97e6f5fe9cdfc293d4cdb5551e56ca1bd4c759d6a579c1b2",
+  "source_verification_sha256": "8a1b404b37f0c8873e617716c089e50a75b29d2cb323c5fccdbf69a9f6e8baec",
+  "required_routes": [
+    "/v2/my-area/page",
+    "/v2/my-area/advertising/page",
+    "/api/v2/advertising-drafts/[action]/route",
+    "/v2/products/page",
+    "/v2/services/page",
+    "/v2/jobs/page"
+  ],
+  "required_routes_present": true,
+  "catalog_before": "ef1e8cc4d7f1fc44ae188985713bc5502fecd269ade9e2ca07ef2bfce467bc10",
+  "catalog_after": "a8e65ccde0e5a86d7e2ad85ca672f8c9e0cca6c60cdab58e8b12c1b6f7577e5c",
+  "review": "Independent static review covered stale-photo/session fitting, explicit Apply/Cancel/Save, partial drafts, private blob-only preview and accessible text.",
+  "limits": [
+    "Native SQL used disposable local PostgreSQL 17.6; hosted database was not changed.",
+    "Build used synthetic environment values. No real Auth/Storage acceptance is claimed.",
+    "No working local browser: no geometry, touch interaction or screenshot acceptance is claimed.",
+    "Candidate verification is separate from Mac installation, Vercel Production and user portal acceptance.",
+    "No public ad activation, link navigation, Web Risk/AI, tracking, order, Energy or payment was added."
+  ]
+}

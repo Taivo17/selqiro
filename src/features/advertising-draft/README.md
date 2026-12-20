@@ -13,8 +13,13 @@ Lisaprofiili ega uut rahakotti ei looda.
   lehe tavapakkumiste liigiga kattuma.
 - Sihtriik ja ulatus: kogu riik või valitud linna/asula keskpunktist
   kuni 10, 25 või 50 km. Valik tuleb asukohaotsingu soovitusest.
-- Arvuti- ja telefonieelvaade hoiab kogu pildi nähtaval ning näitab
-  normaliseeritud sihtdomeeni. Näidisnupp ei ava sihtlinki ega mõõda klikke.
+- Uus mustand pakub valmis reklaampildi bännerit; senine pildi ja tekstiga
+  kaart jääb eraldi kujunduseks. Vanad mustandid avanevad senise kaardina.
+- Bänneri arvutivaade on 5 : 1 ja telefonivaade 2 : 1. Mõlemad alustavad
+  tervikpildi kuvamisega. Teadlik ala täitmine lubab eraldi paigutamist,
+  lohistamist ning suurendust; ettevalmistatud teksti loetavust peab kontrollima.
+- Eelvaade näitab normaliseeritud sihtdomeeni. Näidis ei ava sihtlinki ega
+  mõõda klikke. Reklaamija nimi ja märgis jäävad bänneripildist väljapoole.
 - Pooliku mustandi võib teadlikult salvestada. Kohalik ulatus ilma kinnitatud
   kohata jääb poolikuks; eelvaate kontroll näitab puuduva valiku.
 
@@ -52,8 +57,10 @@ vormi. See on kasutaja teadlik tegevus, jätab brauserikoopia alles ja märgib
 vormi salvestamata olekusse. Kontole kirjutatakse alles nupuga „Salvesta
 mustand“ ning olemasoleva serverirevisjoni kontrolliga.
 
-V1 tekstiformaat loetakse kadudeta V2 kujule: ulatus on kogu varasem sihtriik.
-Puuduvat kohalikku ala ei oletata. Teiste kuulutuse-, teenuse- ega töömustri
+V1 tekstiformaadis on ulatus kogu varasem sihtriik. V1 ja V2 taastatakse
+senise kaardina. V3 salvestab üheksast tekstiväljast eraldi `presentation`
+objekti, mis sisaldab kujundust ja arvuti/telefoni paigutust. Vigast lepingut
+ei parandata vaikimisi. Puuduvat kohalikku ala ei oletata. Teiste kuulutuse-, teenuse- ega töömustri
 andmebaase ei muudeta. Brauserikoopia leidmine eeldab sama brauserit ja
 veebiaadressi, kus see varem salvestati.
 
@@ -69,6 +76,13 @@ Serveripilt loetakse autentitud päringuga, mis on seotud mustandi kehtiva
 revisjoniga. Klient kontrollib baitide hulka ja serveri kirjeldatud
 kontrollsummat ning loob eelvaateks ajutise kohaliku object URL-i. Avalikku
 pildi aadressi ei väljastata. Object URL tühistatakse asendamisel ja lahkumisel.
+
+Paigutus kasutab jagatud `coverFit` geomeetriat ja jääb algse normaliseeritud
+pildi suhtes mittedestruktiivseks. Rakenda muudab kohalikku mustandit; kontole
+kirjutab Salvesta mustand. Uus pilt lähtestab mõlema vaate paigutuse, sama
+pildi teadlik salvestuse korduskatse säilitab selle. Ühe pildi kasutamisel
+võib telefonis jääda vaba ruumi; ala täitmine võib pildi servad ära lõigata.
+Täpsustus: [bänneri kujundusleping](../../../docs/architecture/advertising-banner-20261220.md).
 
 Sihtlinki kontrollitakse ainult vormingu järgi. Aktsepteeritakse avaliku
 domeeninimega HTTPS-aadressi; kohalikud aadressid, IP-aadressid, kasutajainfo

@@ -1,48 +1,46 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaamimustand päris telefonis kinnitatud; Minu teadete telefoniparanduse kandidaat
+Seisukirje: 20.12.2026 Europe/Tallinn — valmis reklaampildi ja paigutamise kandidaat kontrollitud
 
 ## Praegune checkpoint
 
-Productionis on 6f6c090. Kasutaja kinnitus ja tegeliku telefoni pildid kinnitavad salvestatud reklaamimustandi taastumist. Samad pildid näitavad Minu teadete mobiilipaigutuse viga, arvutipilt on korras. Uus kitsas paigutuskandidaat läbis 21 testi, koodikontrolli ja värske build’i; selle Maci paigaldus, Production ja parandatud telefonivaade on veel eraldi kinnitatavad.
+Valmis reklaampildi bänneri kandidaat on kontrollitud: uus mustand kasutab laia bännerit, vanad mustandid senist kaarti. Arvuti/telefoni paigutus salvestub eraldi V3 sisuna. 78 rakenduse, 9 native-SQL ja 11 pakikontrolli ning lint ja värske build läbisid. Production on endiselt vastu võetud 4c5795e; uut bänneripakki tuleb veel Macis paigaldada ja portaalis kontrollida.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud lähteversioon:** 6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b, puu 6dee831b98f83718cf40a4aa29665461b7614930. Ajalooline advertising-server-installed-20261220.json jääb muutmata.
-- **Uus kandidaat:** work/teated-telefon-20261220; ainus vanem peab olema täpne 6f6c090. Muutuvad Minu teadete paigutusklassid, juhend ja tööjärg ning lisandub UI-paigaldusadapter. Täpne kandidaat/puu seotakse manifestiga; ZIP selqiro-teated-telefon-20261220.zip.
-- **Säiliv vastuvõtt:** Dokumendiversioon a8dd9d570396ec1e2e0c47f1ebe0fdcc8596f4ac ja work/reklaam-serverisse-vastuvott-20261220 säilivad. Uus telefonitõend: advertising-phone-accepted-20261220.json; toorpilte ega reklaami sisu ei talletata.
-- **Tõendi piir:** Kohalik kontroll, Maci raport, Ready / Production ja päris kasutus on eraldi. Telefonis taastunud reklaam ei tõenda uue teadete paranduse paigaldust ega telefoni muutmist/kustutamist, konflikti, importi või koristust.
-- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu kandidaat ei ole main’i ega Productioni paigalduse kinnitus.
+- **Paigaldatud versioon:** 4c5795e21837bef8625925d10e3c0a448a5dfe37, puu 42b155eadf764802ff740824a85cd62de8cbed37. Minu teadete telefoniparandus on vastu võetud; announcement-mobile-installed-20261220.json säilib.
+- **Uus kandidaat:** work/reklaam-banner-20261220 peab olema päris 4c5795e otsene laps. Täielik puu säilitab 264ccf96c5c3555e2293a4d7e23090618bc1fef0 viie faili vastuvõtudokumendid. Täpne uus commit ja puu seotakse paigalduspaki manifestis.
+- **Uus pakett:** selqiro-reklaam-banner-20261220.zip lisab valmis reklaampildi, eraldi vaadete paigutuse ja ühe olemasoleva SQL-validaatori V2/V3 toe. Vanad paketid, harud ja päevikud jäävad muutmata.
+- **Tõendi piir:** Kontrollitud kandidaat ei tõenda Maci paigaldust ega avaliku portaali tulemust. Uue bänneri visuaalset või puutetesti pole tehtud; päris seadmete vastuvõtt järgneb paigaldusele.
+- **GitHubi luba:** Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu loomine ei muuda main’i ega Productioni.
 
 ## Tegelik kohalik katse
 
-- Uus UI-kandidaat: 21/21 olemasolevat teadete halduse ja teksti avamise testi, sihitud ESLint ning värske Next.js 16.4.6 build läbisid. Build 23,04 s; neli oodatud route’i olemas, 1090 lähtekoodisisendit muutumata. Tõend: docs/continuity/proofs/announcement-mobile-20261220/verification.json.
-- Uue UI-paigaldusadapteri 9/9 kontrolli läbisid eraldi. Teadete lähtekoodi ristülevaatus kinnitab ainult kolme paigutusklasside muudatust; API, õigused ja toimingute loogika säilivad.
-- Töötavat kohalikku brauserit pole: uut geomeetria- ega visuaalkatset ei väideta. Varasemad serverimustandi 133/29/11 kontrollid säilivad docs/continuity/proofs/advertising-server-20261220/verification.json all ega ole uue UI kandidaadi testitulemus.
+- Kandidaat: 78/78 valitud rakenduse testi, 9/9 kohaliku PostgreSQL 17.6 tehingu- ja vormingutesti ning 11/11 offline-pakikontrolli läbisid. Sihitud ESLint ja üks värske Next.js 16.4.6 build läbisid; build 19,63 s. Kuus nõutud route’i olemas, 1363 sisendit muutumata.
+- Sõltumatu staatiline ristülevaatus kinnitas allika/sessioni värskuskaitsed, sobituse Rakenda/Loobu/Salvesta eristuse ning privaatse blob-eelvaate. Tõend: docs/continuity/proofs/advertising-banner-20261220/verification.json. Brauseri geomeetria- ja puutekontrolli ei väideta.
+- Varasemate paigaldatud väljalasete 21/9 ja 133/29/11 kontrollid säilivad oma tõendites; neid ei käivitata vastuvõtuks uuesti.
 
 ## Production / kasutajaliides
 
-- 6f6c090 on vastu võetud: Maci 133/133 testi, handoff, värske build, üks DB-apply ja eraldi lugemine ning kontrollitud push. Eraldi main/Verceli tõend kinnitas Ready 54s / Production. Vana serverimustandi pakki ei käivitata uuesti.
-- Kasutaja kinnitas salvestatud reklaamimustandi olemasolu päris telefonis. Näha on tekst, pilt, link, riik, leht, kohalik asula ja 25 km. Salvestusteade näitab 18:39, telefoni kell 19:39; erinevuse põhjust ega uut telefonis salvestamist ei järeldata. Tõend: advertising-phone-accepted-20261220.json.
-- Minu teadete telefonipiltidel suruvad toimingud sisu kitsaks; arvuti võrdluspilt on korras. Uue paigutuskandidaadi Maci raport, sama commit’i Production ja parandatud telefonivaade on veel kinnitamata. Avalik reklaam ning Energy/makse jäävad suletuks.
+- 4c5795e Maci jooks lõppes complete: 21/21 testi, handoff, üks värske build ja täpne kontrollitud push. Eraldi main’i ja Verceli tõend ning kasutaja Ready/Production pilt kinnitavad sama versiooni. Minu teadete nähtav telefonipaigutus on vastu võetud; nupuklikke ega uut arvutivaadet ei väideta.
+- 6f6c090 serverimustandi paigaldus ja reklaami teksti, pildi, lingi ning kohaliku 25 km ala taastumine päris telefonis säilivad advertising-server-installed-20261220.json ja advertising-phone-accepted-20261220.json kirjetes.
+- Uue bänneri Maci paigaldusraport, hosted-SQL järelkontroll, Verceli sama commit’i Production ja seadmetevaheline paigutuse taastumine puuduvad. Avalik reklaam ning Energy/makse jäävad suletuks.
 
 ## Üks järgmine töö
 
-Uue selqiro-teated-telefon-20261220.zip paigaldus käib HOSTED_PORTAL.md juhendi järgi. Kontrolli Maci raportit, sama commit’i Ready / Productionit ja Minu teadete loetavat telefonivaadet. Seejärel jätkub reklaami sisuversiooniga seotud ülevaatus ja sihtlingi kontroll; enne tasulist avamist on vaja ka tellimust, Energy arvestust ning makset/arvet.
+Paigalda selqiro-reklaam-banner-20261220.zip uuenda.py --publish abil, kontrolli raportit ja sama commit’i Ready/Productionit. Ava vana mustand, vali Valmis reklaampilt, proovi mõlema vaate paigutust, salvesta ning ava telefonis. Seejärel jätkub konkreetse sisu, pildi, paigutuse ja sihtlingiga seotud reklaami ülevaatus. Lõpetatud vanu pakke ei käivitata uuesti.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/HOSTED_PORTAL.md, advertising-phone-accepted-20261220.json ja advertising-server-installed-20261220.json — uus pakijuhis ning eraldi telefoni- ja paigaldustõendid.
-- src/features/profile-announcements/components/MyAreaAnnouncementsSection.tsx, mooduli README ja docs/continuity/proofs/announcement-mobile-20261220/verification.json — kitsas paigutusparandus ja kontrollid.
-- docs/architecture/advertising-draft-20261220.md ning reklaamimustandi serveri/kliendi README-d — paigaldatud privaatne mustand, pilt, import ja sihtala.
-- docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — avalik sobitamine, vahetus ja kontroll on edasiarendus.
+- docs/continuity/HOSTED_PORTAL.md, docs/architecture/advertising-banner-20261220.md ja proofs/advertising-banner-20261220/verification.json — uus pakett, paigutus ja tõendi piir.
+- src/features/advertising-draft/README.md, src/server/advertising-drafts/README.md ning supabase/releases/advertising-banner-v1/ — V3, vanade mustandite tugi ja ühe validaatori kaitstud muudatus.
+- announcement-mobile-installed-20261220.json, advertising-phone-accepted-20261220.json ja advertising-server-installed-20261220.json kataloogis docs/continuity — varasem vastuvõtt säilib.
+- docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — sobitamine, vahetus ja ülevaatus on edasiarendus.
 - docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — hinnad, ulatus ja keelud.
-- docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja src/server/featured-pricing/README.md — Energy, müüja, arveldus ning suletud hinnastus.
-- docs/architecture/hosting-mail-20261220.md — Vercel ning lahendamisel Zone’i konto/postkast; DNS-i ei muudeta.
-- docs/continuity/advertising-draft-installed-20261220.json ja featured-visuals-accepted-20261218.json — varasemad tõendid säilivad oma ulatuses.
+- docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja docs/architecture/hosting-mail-20261220.md — Energy, arveldus ning Vercel/Zone’i plaan.
 
 ## Säilivad piirid
 
@@ -72,11 +70,12 @@ Uue selqiro-teated-telefon-20261220.zip paigaldus käib HOSTED_PORTAL.md juhendi
 - Riigihinnad on esiletõstmise ja reklaami nõue; sihtriik, arveldusriik ning valuuta on eraldi. Uus hind ei muuda vana tellimust ega saldot. Üleriigiline reklaam: 1/7/30 päeva 200/800/2000 Energyt; ülempiir 30 päeva. Kohalik/globaalne hind lahtine. Ühe reklaamikoha kohaliku ja riikliku/globaalse rühma nähtavusjaotus ning kattuvate alade mahud on avamiseelne kavand; vana kuni 3 kampaania riigipiir ei ole kohaliku mudeli alus.
 - Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Tavaline otsing/featured säilivad. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; lingikontroll, ülevaatus ja peatamine on rakendamata.
 - Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist.
+- Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, üks pilt kahe eraldi paigutusega. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Uus pilt lähtestab sobitused, sama üleslaadimise korduskatse säilitab need. V1/V2 taastub kaardina; V3 lisab range presentation-objekti. Privaatne eelvaade linki ei ava; kogu bänneri avalik link ja eraldi telefonipilt on edasiarendus.
 
 ## Keskkond
 
-- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus UI-kandidaat tuleb siduda päris 6f6c090 vanema ja täieliku puuga. Senised vastuvõtuharud, valmis ZIP-id ja päevikud säilivad.
-- UI-pakil puudub SQL-i, Storage’i või sõltuvuste paigaldussamm. Toorraporte, kasutaja pilte, privaatseid reklaamiandmeid ega autentimisteavet tööjärjekirjesse ei kopeerita.
+- Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus kandidaat seotakse päris 4c5795e vanema ning täieliku puuga. Valmis väljalaskeharud, ZIP-id ja päevikud säilivad.
+- Uue paki käivitus lähtub auditeeritud serveripaigaldusest; 15 moodulit muutmata, kolmes ainult edenemistekst. Üks tehinguline validaatorimuudatus ja eraldi lugemine; tabelid, andmed, RPC ja Storage ei muutu. Toorraporte, kasutaja pilte ega autentimisteavet tööjärjekirjesse ei kopeerita.
 
 ## Ajalugu (mitte praegused käsud)
 

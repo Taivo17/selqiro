@@ -4882,3 +4882,65 @@ ja vana serverimustandi pakki ei käivitata uuesti. Kandidaadi kohalikud
 kontrollid, uus Maci raport, sama commit’i Production ja parandatud
 telefonivaade on eraldi kinnitused. Seejärel jätkub reklaami sisuversiooniga
 seotud ülevaatus ja lingikontroll; hinnad ning tasulise avamise piirid säilivad.
+
+
+## 20.12.2026 — Minu teadete telefoniparandus paigaldatud ja nähtav vaade vastu võetud
+
+Auditeeritud Maci raport on seotud väljastatud ZIP-i, manifesti ja
+commit’iga 4c5795e21837bef8625925d10e3c0a448a5dfe37, puu
+42b155eadf764802ff740824a85cd62de8cbed37. Ainus vahetu vanem on 6f6c090.
+Jooks lõppes 20.12.2026 kell 20.16.09 Tallinn: complete, last_stop null,
+21/21 testi, handoff, üks värske Next.js 16.4.6 build ja kontrollitud push.
+Sõltuvusi ei paigaldatud. Seotud UI-käitusallikates ja käsuajaloos puuduvad
+DB-/Storage-paigaldussammud; raporti olematuid olekuvälju ei tuletata.
+
+Raporti Verceli/brauseri kontrollimata olek säilib. Eraldi remote main’i
+lugemine kinnitas 4c5795e ja Verceli commit-staatus on success. Kasutaja
+Verceli pildil on sama commit main-harul Ready 25s / Production. Uuel
+tegeliku telefoni pildil on teate tekst ja metaandmed loetavad, muutmis- ja
+kustutamisnupud paiknevad sisu all kaardi sees. Nähtav telefonipaigutus on
+vastu võetud; muutmist/kustutamist, kõiki ekraanilaiusi ega uut
+parandusejärgset arvutivaadet selle pildi põhjal ei väideta.
+
+Minimeeritud vastuvõtt on announcement-mobile-installed-20261220.json.
+Uus haru work/teated-telefon-vastuvott-20261220 lähtub 4c5795e-st ning muudab
+ainult tõendit ja tööjärge. Väljalaskeharu work/teated-telefon-20261220,
+valmis ZIP, päevikud ja ajaloolised reklaamitõendid säilivad. Lõpetatud
+paigaldust, teste ega build’i vastuvõtuks ei korrata. Järgneb konkreetse
+reklaamiversiooniga seotud ülevaatus ja sihtlingi kontroll; avalik reklaam,
+Web Risk/AI, ajastatud vahetus ja Energy/maksevoog jäävad suletuks.
+
+
+## 20.12.2026 — valmis reklaampildi bänner ja eraldi vaadete paigutus
+
+Kasutaja soovis Auto24 näite põhjal madalamat laia reklaamiriba, valmis
+kujunduse üleslaadimist ja profiilipildiga sarnast paigutamist. Uus kandidaat
+lisab Valmis reklaampilt valiku; senine Pilt ja tekst säilib. Uued mustandid
+alustavad bännerina, vanad V1/V2 mustandid taastuvad kaardina. Arvuti 5:1 ja
+telefoni 2:1 pildialal on eraldi contain/cover, fookus ja suurendus. Vaikimisi
+säilib kogu pilt. Lohistamine, klaviatuur, liugurid ning Rakenda/Loobu on
+piiratud sobitamise vaatega. Pildi vahetamine lähtestab sobitused, sama pildi
+salvestamise korduskatse säilitab need. Põhisõnumi tekst toetab telefoni ja
+ekraanilugeja loetavust; valmis kujunduse peal pole uut kattuvat teksti.
+
+V3 loetakse rangelt ühise kliendi/serveri lepinguga. Sama sisurevisjon seob
+teksti, pildi ja mõlemad paigutused; CAS ja omaniku kontroll säilivad.
+Uus advertising-banner-v1 muudab ainult olemasoleva valid_fields(text)
+funktsiooni V2/V3 tuge. Kataloog enne/pärast ja üks tehinguline muudatus on
+seotud uue paketiga. Ajaloolised SQL-väljalasked, tabelid, andmed, RPC
+allkirjad, Storage’i reeglid ja sõltuvused säilivad.
+
+78/78 valitud rakenduse, 9/9 native-PostgreSQL ning 11/11 offline-pakikontrolli
+läbisid; sihitud ESLint ja üks värske build samuti. Build kestis 19,63 s,
+1363 sisendit ei muutunud ning kuus oodatud route’i on olemas. Sõltumatu
+ristülevaatuse järel loevad paigutuse rakendamine ja kujunduse vahetamine
+värske sessioni, vältides vana pildi sobituse taastamist. Kohalikku toimivat
+brauserit pole ja visuaalset/puutekatset ei väideta. Tõend:
+docs/continuity/proofs/advertising-banner-20261220/verification.json.
+
+work/reklaam-banner-20261220 ja selqiro-reklaam-banner-20261220.zip lähtuvad
+paigaldatud 4c5795e-st ning säilitavad 264ccf9 vastuvõtudokumendid. Maci
+raport, Verceli sama commit’i Production ja päris seadmete paigutuse
+salvestamine/taastumine järgnevad. Eelvaade on jätkuvalt privaatne ja inertne.
+Avaliku bänneri terviklink ning sisu/pildi/paigutuse/linkiga seotud kontroll
+jäävad järgmiseks etapiks koos avaldamise, hinna, Energy ja maksetega.

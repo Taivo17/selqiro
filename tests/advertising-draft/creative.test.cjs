@@ -32,7 +32,8 @@ test('empty and partly typed drafts round-trip exactly without becoming ready', 
   assert.equal(validate(partial).headline, 'headlineRequired');
   assert.equal(validate(partial).countryCode, 'countryRequired');
   assert.equal(validate(partial).surface, 'surfaceRequired');
-  assert.equal(Object.keys(validate(empty)).length, 6);
+  assert.equal(Object.keys(validate(empty)).length, 5);
+  assert.equal(validate({...empty, presentation: {...empty.presentation, format: 'card'}}).description, 'descriptionRequired');
 });
 
 test('persistence refuses wrong versions, extra fields, invalid types and broken JSON', () => {
@@ -104,7 +105,7 @@ test('the draft codec copies data and excludes account, payment, price and activ
   assert.ok(Object.isFrozen(restored));
   assert.ok(Object.isFrozen(empty));
   assert.deepEqual(Object.keys(restored).sort(), Object.keys(empty).sort());
-  assert.deepEqual(Object.keys(JSON.parse(serialize(valid()))).sort(), ['fields', 'version']);
+  assert.deepEqual(Object.keys(JSON.parse(serialize(valid()))).sort(), ['fields', 'presentation', 'version']);
   const target = destination('https://selqiro.com/v2/listing/example');
   assert.ok(Object.isFrozen(target));
   assert.equal(target.kind, 'selqiro'); // Classification is not an ownership/eligibility result.
@@ -115,8 +116,16 @@ test('the draft codec copies data and excludes account, payment, price and activ
 test('legacy browser drafts upgrade to country targeting without losing their text', () => {
   const legacy = {advertiserName: 'Klubi', headline: 'Trenn', description: 'Sport', destinationUrl: 'https://example.com', countryCode: 'EE', surface: 'jobs'};
   const restored = parse(JSON.stringify({version: 1, fields: legacy}));
-  assert.deepEqual(restored, {...legacy, scope: 'country', centerId: '', radiusKm: '25'});
-  assert.equal(JSON.parse(serialize(restored)).version, 2);
+  assert.deepEqual(restored, {...legacy, scope: 'country', centerId: '', radiusKm: '25', presentation: {...empty.presentation, format: 'card'}});
+  assert.equal(JSON.parse(serialize(restored)).version, 3);
+  assert.deepEqual(parse(serialize(restored)), restored);
+});
+
+test('existing server V2 drafts restore as cards and retain their exact country or local audience', () => {
+  const {presentation: omitted, ...fields} = valid({scope: 'local', centerId: '12345678-1234-4234-8234-123456789012'});
+  const restored = parse(JSON.stringify({version: 2, fields}));
+  assert.equal(omitted.format, 'banner');
+  assert.deepEqual(restored, {...fields, presentation: {...empty.presentation, format: 'card'}});
   assert.deepEqual(parse(serialize(restored)), restored);
 });
 

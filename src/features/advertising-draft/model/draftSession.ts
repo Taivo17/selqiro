@@ -4,6 +4,7 @@ import {
   EMPTY_ADVERTISING_DRAFT_FIELDS, parseAdvertisingDraftFields, serializeAdvertisingDraftFields,
   type AdvertisingDraftFields,
 } from "./creative";
+import {DEFAULT_AD_DRAFT_IMAGE_FIT} from "../../../entities/advertising-draft/model/presentation";
 
 export type AdvertisingDraftState = Readonly<{
   phase: "loading" | "ready" | "saving" | "blocked";
@@ -134,7 +135,7 @@ export class AdvertisingDraftSession {
     this.publish({...this.state, fields, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
   };
 
-  setPhoto = (value: EditableDraftPhoto | null): void => {
+  setPhoto = (value: EditableDraftPhoto | null, resetFit = true): void => {
     if (!this.checkContext() || this.pending === "load" || this.pending === "discard"
       || this.baseRevision === undefined) return;
     let photo: EditableDraftPhoto | null;
@@ -143,7 +144,9 @@ export class AdvertisingDraftSession {
     }
     if (photo === null && this.state.photo === null) return;
     this.editVersion++;
-    this.publish({...this.state, photo, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
+    const fields = resetFit ? Object.freeze({...this.state.fields, presentation: Object.freeze({...this.state.fields.presentation,
+      desktop: DEFAULT_AD_DRAFT_IMAGE_FIT, mobile: DEFAULT_AD_DRAFT_IMAGE_FIT})}) : this.state.fields;
+    this.publish({...this.state, fields, photo, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
   };
 
   /** Deliberately copies an old browser draft into the working form. The current
@@ -209,7 +212,7 @@ export class AdvertisingDraftSession {
     if (!this.writable() || this.state.error !== "imageSaveFailed" || !this.state.photo) return;
     const id = (this.options.uuid ?? (() => crypto.randomUUID()))();
     if (!uuid(id)) return;
-    this.setPhoto({...this.state.photo, id});
+    this.setPhoto({...this.state.photo, id}, false);
     await this.save();
   };
 

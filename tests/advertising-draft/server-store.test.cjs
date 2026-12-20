@@ -187,6 +187,8 @@ test('a deliberate image retry uses a new upload ID while retaining the same dra
   let serial = 800;
   const editor = new AdvertisingDraftSession({store: f.store, canAct: () => f.lease.current(f.owner), uuid: () => id(++serial)});
   await editor.load(); editor.change('headline', 'Try image again'); editor.setPhoto(local());
+  const presentation = {...empty.presentation, desktop: {...empty.presentation.desktop, mode: 'cover', focus_x: 99, zoom: 1400}};
+  editor.change('presentation', presentation);
   const original = editor.getState().photo.bytes;
   await editor.save(); assert.equal(editor.getState().error, 'imageSaveFailed');
   await editor.retryPhotoSave();
@@ -194,5 +196,23 @@ test('a deliberate image retry uses a new upload ID while retaining the same dra
   const uploads = f.calls.filter(call => call.action === 'upload');
   assert.equal(uploads.length, 2); assert.equal(uploads[0].input.draftId, uploads[1].input.draftId);
   assert.notEqual(uploads[0].input.photoId, uploads[1].input.photoId);
+  assert.deepEqual(editor.getState().fields.presentation, presentation);
+  assert.deepEqual(JSON.parse(f.stored.draft.fields).presentation, presentation);
   assert.equal(editor.getState().error, null); assert.equal(editor.getState().dirty, false);
+});
+
+test('a lost receipt confirms the exact presentation and keeps newer layout edits dirty', async () => {
+  const waiting = deferred();
+  const f = await fixture({save: async (input, db) => {db.apply(input); await waiting.promise; throw new Error('lost receipt');}});
+  let serial = 990;
+  const editor = new AdvertisingDraftSession({store: f.store, canAct: () => f.lease.current(f.owner), uuid: () => id(++serial)});
+  await editor.load();
+  const before = {...empty.presentation, desktop: {...empty.presentation.desktop, mode: 'cover', focus_x: 150}};
+  const after = {...before, mobile: {...empty.presentation.mobile, mode: 'cover', focus_y: 800, zoom: 1200}};
+  editor.change('presentation', before); const pending = editor.save(); editor.change('presentation', after);
+  waiting.resolve(); await pending;
+  assert.equal(editor.getState().dirty, true); assert.equal(editor.getState().error, null);
+  assert.deepEqual(editor.getState().fields.presentation, after);
+  assert.deepEqual(JSON.parse(f.stored.draft.fields).presentation, before);
+  assert.equal(f.calls.filter(call => call.action === 'save').length, 1);
 });

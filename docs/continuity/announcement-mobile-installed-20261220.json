@@ -1,0 +1,109 @@
+{
+  "format": "selqiro-announcement-mobile-installation-acceptance-v1",
+  "recorded_on": "2026-12-20 Europe/Tallinn",
+  "commit": "4c5795e21837bef8625925d10e3c0a448a5dfe37",
+  "tree": "42b155eadf764802ff740824a85cd62de8cbed37",
+  "base_commit": "6f6c090b248cb5a0ddbee6ed61b1324a24f2a75b",
+  "installation": "accepted_from_verified_report_and_separate_deployment_and_phone_evidence",
+  "report_sha256": "0e775ada5eff0d59ef6be20ad54d774981a2a53ddc4cf96801a1c9a1be8926d6",
+  "installer_zip_sha256": "dcf49a48db4f89f2584528d41f9e427e68875f4ffed3cde15e4c81013b6b8f02",
+  "manifest_sha256": "2ef11ccd49ad5a9dd9c31a3705297138fd22755ed6d11794c687271bd000a17e",
+  "manifest_and_payload_binding": "verified_against_sealed_zip",
+  "zip_members": 18,
+  "hashed_payload_files": 16,
+  "source_files_reported": 4538,
+  "candidate_tree_blob_count": 4538,
+  "input_sha256": "f9c8ae5dfcd573a78570eac4a2d95160e3a8ee9d40e7938bb5a79e97a8c6a7fb",
+  "input_binding": "tests_handoff_build_source_index_dependencies_and_build_output_proof_verified",
+  "source_sha256": "45d85a4deca6c76ae9137383016d9ef5177daf1cacd0431a006b43939454e99b",
+  "index_sha256": "74787a5d292b38b724083ade354a5a6c17af039c867f219e07eadca82dcf1961",
+  "stage": "complete",
+  "last_stop": null,
+  "started_at_utc": "2026-12-20T18:15:13.780+00:00",
+  "finished_at_utc": "2026-12-20T18:16:09.716+00:00",
+  "finished_at_tallinn": "2026-12-20T20:16:09.716000+02:00",
+  "tests": {
+    "tests": 21,
+    "suites": 0,
+    "pass": 21,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "handoff": "passed",
+  "fresh_build": "passed",
+  "next_version": "16.4.6",
+  "build_output_sha256": "742ca30b2f13c7a5340f16166c74e509537c2562f3778783be264bcdcf1a4e21",
+  "commands": {
+    "recorded": 226,
+    "output_and_cleanup_confirmed": true,
+    "accepted_missing_git_config_values": 20,
+    "single_invocations": [
+      "fetch",
+      "merge",
+      "selected_tests",
+      "handoff",
+      "fresh_build",
+      "push"
+    ]
+  },
+  "dependency_install": "not_performed",
+  "database_storage_installation": "No such installation step is present in the sealed UI-only runtime or command history. The report has no explicit database/Storage outcome fields.",
+  "push": "verified",
+  "post_push_remote_readback": "exact_candidate_output_hash_verified",
+  "independent_remote_main_readback": "exact_candidate",
+  "vercel": {
+    "report": "READY_NOT_CHECKED",
+    "separate_evidence": "user_supplied_screenshot_and_independent_commit_status",
+    "displayed_commit": "4c5795e",
+    "displayed_status": "Ready",
+    "displayed_duration": "25s",
+    "displayed_environment": "Production",
+    "displayed_branch": "main",
+    "independent_commit_status": {
+      "context": "Vercel",
+      "state": "success"
+    }
+  },
+  "browser": {
+    "report": "NOT_CHECKED",
+    "separate_evidence": "user_supplied_actual_phone_screenshot",
+    "confirmed": [
+      "Announcement text has usable card width and is readable.",
+      "Publication metadata is readable above the action controls.",
+      "Edit and delete controls are below the text and fit within the two fully visible cards."
+    ],
+    "not_claimed": [
+      "Editing or deletion interaction was not demonstrated.",
+      "The new phone image does not establish every viewport, browser or enlarged text setting.",
+      "No new desktop screenshot after installation was supplied."
+    ]
+  },
+  "screenshot_evidence": [
+    {
+      "sha256": "4f68666ee00baed1d1e2572253d55bfcf787e898b16cfb21c61ab9508f083139",
+      "kind": "vercel_production_deployment",
+      "observation": "4c5795e; main; Ready 25s; Production"
+    },
+    {
+      "sha256": "980719acbc4c22d6bc9d2c406e017f1e9cd91d66f5bb14248a50ab807dc20fca",
+      "kind": "actual_phone_announcement_layout",
+      "visible_phone_clock": "20:22",
+      "observation": "Readable text and metadata; edit/delete controls below the content within the fully visible cards."
+    }
+  ],
+  "separate_previous_evidence": {
+    "source_checks": "docs/continuity/proofs/announcement-mobile-20261220/verification.json",
+    "advertising_phone_restoration": "docs/continuity/advertising-phone-accepted-20261220.json",
+    "advertising_server_installation": "docs/continuity/advertising-server-installed-20261220.json"
+  },
+  "audit_limits": [
+    "This was a read-only audit; no installer, build, database step or push was repeated.",
+    "Source/index and build bindings were verified; the complete Mac filesystem and build artifacts were not recreated.",
+    "Runtime observations concern matching JavaScript processes for the installer current real user and working directory, not every machine process or hosted runtime.",
+    "The earlier advertising restoration acceptance is retained separately; public advertising, moderation integrations, rotation and Energy/payment activation remain closed."
+  ],
+  "acceptance_change_scope": "Minimized evidence and continuity documentation on a separate work branch; completed release ZIP and release branch remain unchanged.",
+  "privacy": "No raw report, screenshots, local paths, private announcement content, user/project identifiers or authentication material."
+}

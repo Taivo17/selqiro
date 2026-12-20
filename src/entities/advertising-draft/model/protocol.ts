@@ -1,6 +1,7 @@
 /** Private draft transport only. No value in this contract authorizes payment,
  * moderation, publication or delivery of an advertisement. */
 import {isLocationCountry} from "../../location/model/countries";
+import {parseAdDraftPresentation} from "./presentation";
 
 export const AD_DRAFT_LIMITS = Object.freeze({uploadBytes: 2 * 1024 * 1024, webBytes: 4 * 1024 * 1024,
   requestBytes: 2_820_000, fieldsChars: 16000, responseBytes: 65536});
@@ -41,8 +42,11 @@ const nullableId = (v: unknown) => v === null || adDraftUuid(v);
 export function parseAdDraftFields(value: unknown) {
   if (typeof value !== "string" || value.length > AD_DRAFT_LIMITS.fieldsChars) return adDraftFail("input");
   let parsed: unknown; try {parsed = JSON.parse(value);} catch {return adDraftFail("input");}
-  const envelope = adDraftRecord(parsed, ["version", "fields"]);
-  if (envelope.version !== 2) return adDraftFail("input");
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return adDraftFail("input");
+  const version = (parsed as Record<string, unknown>).version;
+  const envelope = adDraftRecord(parsed, version === 3 ? ["version", "fields", "presentation"] : ["version", "fields"]);
+  if (envelope.version !== 2 && envelope.version !== 3) return adDraftFail("input");
+  if (envelope.version === 3 && !parseAdDraftPresentation(envelope.presentation)) return adDraftFail("input");
   const f = adDraftRecord(envelope.fields, ["advertiserName", "headline", "description", "destinationUrl", "countryCode", "surface", "scope", "centerId", "radiusKm"]);
   if (Object.values(f).some(v => typeof v !== "string")) return adDraftFail("input");
   for (const [k, max] of Object.entries({advertiserName: 80, headline: 80, description: 180, destinationUrl: 2048}))

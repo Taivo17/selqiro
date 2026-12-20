@@ -37,12 +37,28 @@ this server module never reads, deletes or automatically replaces IndexedDB data
 
 ## Local targeting
 
-Version 2 creative fields retain unfinished text, the chosen display page,
+Version 2 and 3 creative fields retain unfinished text, the chosen display page,
 country/local scope and a 10, 25 or 50 km radius. A supplied local center must be
 an existing immutable `discovery_private.centers` city/locality in the selected
 country. SQL copies its trusted location snapshot. The browser sends no latitude
 or longitude. A missing center remains an incomplete private draft; it does not
 silently become a countrywide or purchasable advertisement.
+
+## Prepared-image banner presentation
+
+Version 3 adds an explicit `presentation` beside the unchanged nine text
+fields: `card|banner` plus independent desktop/mobile contain-or-cover fits.
+The strict shared entity parser checks exact keys, integers and bounds; it does
+not clamp malformed persisted values. Old V2 server drafts remain accepted.
+V1 browser imports and V2 reads restore the previous card appearance; new
+drafts start with a whole-image banner.
+
+The presentation stays in the same byte-exact creative string used by existing
+content revisions, acknowledgements and command hashes. Fit changes do not
+change photo ownership, upload identities or public visibility. The incremental
+`advertising-banner-v1` release replaces only the private `valid_fields(text)`
+validator under catalog guards. Existing tables, RPC signatures, Storage rules,
+asset lifecycle and the historical `advertising-drafts-v1` release are unchanged.
 
 ## Private image lifecycle
 
