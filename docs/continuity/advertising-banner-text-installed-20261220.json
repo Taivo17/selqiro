@@ -1,0 +1,113 @@
+{
+  "format": "selqiro-advertising-banner-text-installed-v1",
+  "recorded_on": "20.12.2026 Europe/Tallinn",
+  "commit": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+  "tree": "673f0b8fd4e558e88c196990f23e8512d9ab8717",
+  "parent": "8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae",
+  "receipt_sha256": "7a015c2f4fc4ccd3bc5863409388b98dfc6835f90d6453c67897ec1d32e2d0d7",
+  "audit_sha256": "fa27a87c423960f8e007860f702306cc7aa327e51584a944508c6d7c72a56445",
+  "issued_package": {
+    "filename": "selqiro-reklaampilt-ilma-lisatekstita-20261220.zip",
+    "bytes": 37869,
+    "sha256": "4d3a72eadceec745caf76787ba6e793340af1e2de57fd0b72074518c13bc15b3",
+    "manifest_sha256": "83417521ac4a46cfef7047f3a41f78e70467b8754cb83eb07d867b30958bacc4",
+    "payloads_verified": 16,
+    "archive_entries": 18,
+    "runtime_sources_verified": 15,
+    "runtime_binding": "13 unchanged source modules and two exact display-only adaptations; bootstrap manifest pin verified",
+    "manifest_matches_report": true
+  },
+  "installation": {
+    "stage": "complete",
+    "push": "verified",
+    "last_stop": null,
+    "started_at_Europe_Tallinn": "2026-12-20T22:18:04.067000+02:00",
+    "finished_at_Europe_Tallinn": "2026-12-20T22:19:02.969000+02:00",
+    "duration_seconds": 58.902,
+    "receipt_vercel": "READY_NOT_CHECKED",
+    "receipt_browser": "NOT_CHECKED"
+  },
+  "checks": {
+    "tests": {
+      "tests": 14,
+      "suites": 0,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed; known output digest independently matched",
+    "fresh_build_attempts": 1,
+    "fresh_build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "dependencies": "not installed; input and build-output dependency fingerprints identical",
+    "database_storage_installation": "no steps in bound UI-only package/runtime and recorded command stages; separate report fields absent"
+  },
+  "source_binding": {
+    "full_tree_entries": 5538,
+    "tracked_files": 4575,
+    "tree_and_commit_objects_reconstructed": 976,
+    "available_blob_paths_independently_verified": 1448,
+    "missing_unrelated_blob_paths": 3127,
+    "prior_validation_input_hashes_matched": 1332,
+    "complete_git_tree_and_index_output_identities_verified": true,
+    "full_source_fingerprint": "recorded by installer; unavailable historical blobs prevent independent complete recomputation",
+    "input_digest_recomputed": true,
+    "build_output_proof_digest_recomputed": true,
+    "raw_mac_index_dependency_and_output_bytes_available": false
+  },
+  "command_summary": {
+    "total": 226,
+    "all_success_and_completion_confirmed": true,
+    "allowed_absent_config_exit_1": 20,
+    "known_git_stdout_records_independently_reconstructed": 222,
+    "one_fetch": 1,
+    "one_fast_forward": 1,
+    "one_push": 1,
+    "post_push_exact_main_digest_verified": true
+  },
+  "external_evidence": {
+    "main": {
+      "commit": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+      "source": "separate GitHub git/ref/heads/main read"
+    },
+    "vercel": {
+      "commit": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+      "context": "Vercel",
+      "state": "success",
+      "source": "separate combined status read"
+    },
+    "deployment_screenshot": "deb7820 / main / Ready 39s / Production",
+    "screenshot_sha256": [
+      "272a0aaa047f31e2cec46e030967d0abeecba16c24d48be8ed460d237b98ad50",
+      "4442643c16e3d5b71f81a27aba1b40b965af12c675fb3b7033519bdb3924304c",
+      "dba1554b57cc9845e2742add360817d800a38f482708e6f961d01e8a1feb482e",
+      "cfa093d49b529a586536c48dbe14bcd0f6dae01fc8a9a227652fd72df38af8e4",
+      "6a48d19ab6769c56580a5c61a746971ee971e868895b87c3e38a2537207b3a42"
+    ],
+    "accepted_visible_behavior": [
+      "Prepared image desktop preview shows artwork with disclosure, advertiser and destination only.",
+      "Prepared image phone preview shows artwork with disclosure, advertiser and destination only; extra headline/description absent.",
+      "Image and text desktop preview visibly retains headline and description.",
+      "Image and text phone preview visibly retains headline and description."
+    ],
+    "saved_status": "Account-saved status22:01 visible; timestamp precedes this update installation."
+  },
+  "acceptance": "Installation and visible desktop/phone-preview distinction accepted; physical-phone and new post-install save/restore test not claimed.",
+  "limits": [
+    "Read-only retrospective audit; installer, tests, build and SQL were not rerun.",
+    "Raw macOS runtime, index, installed dependency bytes and generated build output bytes are not independently accessible here.",
+    "Only locally available candidate bytes and all prior selected inputs were byte-verified; full historical source fingerprint remains a recorded installer assertion, with complete Git tree/index stdout identities independently matched.",
+    "Receipt Vercel/browser fields remain unchecked; separate remote and screenshot checks are distinct evidence.",
+    "Desktop phone-preview screenshots do not prove physical-phone use or save/reload/cross-device restoration after installation. Visible saved time22:01 predates completion22:19.",
+    "All five screenshots are desktop captures. Phone layouts are preview toggles, not physical-phone verification.",
+    "Screenshots do not establish a new post-install save, reload, cross-device restoration or actual link navigation.",
+    "Image/text values remain visible in screenshots; exact interaction chronology cannot be recovered from still images."
+  ],
+  "next": "Version-bound advertisement submission/review and destination safety foundation; public delivery and payments remain later stages.",
+  "documentation_branch": "work/reklaampilt-vastuvott-20261220",
+  "archive_policy": "Issued ZIPs, release branch, historical verification and journals preserved; no replay."
+}

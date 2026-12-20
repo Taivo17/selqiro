@@ -1,0 +1,47 @@
+import "server-only";
+import {copyAdReviewRead, copyAdReviewSubmit, copyAdReviewList, copyAdReviewDetail, copyAdReviewDecision,
+  copyAdReviewPhoto} from "../../entities/advertising-review/model/protocol";
+import {publicationRuntimeConfig, type PublicationRuntimeConfig} from "../listing-publication/journey/integrationRuntime";
+import {AD_DRAFT_HEADERS, adDraftJson, adDraftHttpError, adDraftJsonBody,
+  assertAdDraftEnvironment, withinAdDraftRequest} from "../advertising-drafts/http";
+import {activeAdDraft} from "../advertising-drafts/transport";
+import type {MessageMediaFetch} from "../messaging-media/transport";
+import {createAdReviewService} from "./service";
+
+const commands = {"owner-read": copyAdReviewRead, submit: copyAdReviewSubmit, "admin-list": copyAdReviewList,
+  "admin-detail": copyAdReviewDetail, "admin-decide": copyAdReviewDecision, "admin-photo": copyAdReviewPhoto};
+type Options = Readonly<{fetcher?: MessageMediaFetch; service?: ReturnType<typeof createAdReviewService>;
+  environmentGuard?: typeof assertAdDraftEnvironment; deadlineMs?: number}>;
+export function createAdReviewHandler(config: PublicationRuntimeConfig, options: Options = {}) {
+  const fetcher = options.fetcher ?? fetch, service = options.service ?? createAdReviewService(config, {fetcher});
+  const guard = options.environmentGuard ?? assertAdDraftEnvironment;
+  return async (request: Request, action: string): Promise<Response> => {
+    if (!Object.hasOwn(commands, action)) return adDraftJson({error: "not_found"}, 404);
+    if (request.method !== "POST") return adDraftJson({error: "method"}, 405);
+    if (request.headers.get("origin") !== config.appOrigin || request.headers.get("host") !== new URL(config.appOrigin).host)
+      return adDraftJson({error: "origin"}, 403);
+    const authorization = request.headers.get("authorization") ?? "";
+    if (!/^Bearer [A-Za-z0-9._-]{1,8192}$/.test(authorization)) return adDraftJson({error: "unauthorized"}, 401);
+    try {
+      const result = await withinAdDraftRequest(request, options.deadlineMs ?? 55000, async signal => {
+        const command = commands[action as keyof typeof commands](await adDraftJsonBody(request, 16384, signal));
+        await guard(config, signal, fetcher); activeAdDraft(signal);
+        const token = authorization.slice(7);
+        switch (action) {
+          case "owner-read": return service.ownerRead(token, command, signal);
+          case "submit": return service.submit(token, command, signal);
+          case "admin-list": return service.adminList(token, command, signal);
+          case "admin-detail": return service.adminDetail(token, command, signal);
+          case "admin-decide": return service.adminDecide(token, command, signal);
+          default: return service.adminPhoto(token, command, signal);
+        }
+      });
+      return action === "admin-photo" ? new Response(result as Uint8Array<ArrayBuffer>, {headers: {
+        ...AD_DRAFT_HEADERS, "Content-Type": "image/webp", "Content-Length": String((result as Uint8Array).byteLength)}}) : adDraftJson(result);
+    } catch (error) {return adDraftHttpError(error);}
+  };
+}
+export function publicationAdReviewHandler() {
+  const config = publicationRuntimeConfig();
+  return config ? createAdReviewHandler(config) : null;
+}

@@ -6,6 +6,7 @@ import {
 } from "./creative";
 import {DEFAULT_AD_DRAFT_IMAGE_FIT} from "../../../entities/advertising-draft/model/presentation";
 
+export type AdvertisingSavedVersion = Readonly<{revision: string; draftId: string; contentRevision: string}>;
 export type AdvertisingDraftState = Readonly<{
   phase: "loading" | "ready" | "saving" | "blocked";
   fields: AdvertisingDraftFields;
@@ -63,6 +64,7 @@ export class AdvertisingDraftSession {
   private state = empty("loading");
   private listeners = new Set<() => void>();
   private baseRevision: string | null | undefined;
+  private savedVersion: AdvertisingSavedVersion | null = null;
   private draftId: string | null = null;
   private editVersion = 0;
   private operation = 0;
@@ -74,6 +76,13 @@ export class AdvertisingDraftSession {
 
   getState = (): AdvertisingDraftState => {
     this.checkContext(false); return this.state;
+  };
+
+  /** Exact persisted content only. Local edits, unresolved writes, deleted drafts
+   * and revoked contexts cannot be submitted using this binding. */
+  getSavedVersion = (): AdvertisingSavedVersion | null => {
+    if (!this.checkContext(false) || this.state.phase !== "ready" || this.state.dirty) return null;
+    return this.savedVersion;
   };
 
   subscribe = (listener: () => void): (() => void) => {
@@ -91,7 +100,7 @@ export class AdvertisingDraftSession {
     let allowed = false;
     try {allowed = this.options.canAct();} catch { /* Treat unavailable context as revoked. */ }
     if (allowed) return true;
-    this.revoked = true; this.operation++; this.baseRevision = undefined; this.draftId = null;
+    this.revoked = true; this.operation++; this.baseRevision = undefined; this.savedVersion = null; this.draftId = null;
     if (notify) this.publish(empty("blocked")); else this.state = empty("blocked");
     return false;
   }
@@ -103,7 +112,7 @@ export class AdvertisingDraftSession {
   load = async (): Promise<void> => {
     if (!this.checkContext() || this.pending) return;
     this.pending = "load"; const operation = ++this.operation;
-    this.baseRevision = undefined; this.draftId = null; this.editVersion++;
+    this.baseRevision = undefined; this.savedVersion = null; this.draftId = null; this.editVersion++;
     this.publish(empty("loading"));
     try {
       const result = await this.options.store.read();
@@ -113,6 +122,8 @@ export class AdvertisingDraftSession {
         this.publish({...empty("blocked"), error: "invalidDraft"}); return;
       }
       this.baseRevision = record?.revision ?? null; this.draftId = record?.draft?.draftId ?? null;
+      this.savedVersion = record?.draft ? Object.freeze({revision: record.revision,
+        draftId: record.draft.draftId, contentRevision: record.draft.contentRevision}) : null;
       this.publish({...empty("ready"),
         fields: record?.draft ? parseAdvertisingDraftFields(record.draft.fields)! : EMPTY_ADVERTISING_DRAFT_FIELDS,
         photo: record?.draft?.photos[0] ?? null, savedAt: record?.draft ? record.savedAt : null});
@@ -201,6 +212,7 @@ export class AdvertisingDraftSession {
       if (!record?.draft || record.draft.draftId !== draft.draftId
         || record.draft.contentRevision !== draft.contentRevision || record.draft.fields !== draft.fields) throw invalid();
       this.baseRevision = record.revision; this.draftId = draft.draftId;
+      this.savedVersion = Object.freeze({revision: record.revision, draftId: draft.draftId, contentRevision: draft.contentRevision});
       this.publish({...this.state, phase: "ready", dirty: edited !== this.editVersion, savedAt: record.savedAt, error: null});
     } catch (error) {if (this.current(operation)) this.writeFailed(error);}
     finally {if (operation === this.operation) this.pending = null;}
@@ -224,14 +236,14 @@ export class AdvertisingDraftSession {
       const result = await this.options.store.compareAndWrite(base, null);
       if (!this.current(operation)) return;
       const record = bindRecord(result); if (!record || record.draft !== null) throw invalid();
-      this.baseRevision = record.revision; this.draftId = null; this.editVersion++;
+      this.baseRevision = record.revision; this.savedVersion = null; this.draftId = null; this.editVersion++;
       this.publish(empty("ready"));
     } catch (error) {if (this.current(operation)) this.writeFailed(error);}
     finally {if (operation === this.operation) this.pending = null;}
   };
 
   dispose = (): void => {
-    this.disposed = true; this.operation++; this.baseRevision = undefined; this.draftId = null;
+    this.disposed = true; this.operation++; this.baseRevision = undefined; this.savedVersion = null; this.draftId = null;
     this.state = empty("blocked"); this.listeners.clear();
   };
 }

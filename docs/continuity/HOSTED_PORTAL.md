@@ -1,54 +1,118 @@
-# Selqiro — valmis reklaampilt ilma lisatekstita
+# Selqiro — reklaami käsitsi sisuülevaatuse kandidaat
 
-Seis: 20.12.2026 Europe/Tallinn. Paigaldatud bänneriversioon on **8654bc3**,
-puu `134fb9094a16ba43e8591fb062d2d49f7588381d`. Uus
-`work/reklaampilt-ilma-lisatekstita-20261220` parandab kasutaja soovil
-valmis reklaampildi teksti kuvamist. Kandidaat on kontrollitud; selle
-paranduse Maci paigaldus ja uus Production on veel kinnitamata.
+Seis: 20.12.2026 Europe/Tallinn. Paigaldatud main on endiselt
+**deb7820e71bfc4ad396c8c454fd2848cb1753246**. Uus
+`work/reklaami-kontroll-20261220` lähtub sellest otse ja säilitab allpool
+kirjeldatud bänneriparanduse vastuvõtu. Uue kandidaadi kohalik lõppvärav on
+läbitud; täpne väljalaskecommit seotakse uue paigalduspaki manifestis.
+Maci ning hosted DB paigaldus on veel tegemata.
 
-## Uus paigalduspakk
+## Uue kandidaadi ulatus
 
-Paki selqiro-reklaampilt-ilma-lisatekstita-20261220.zip lahti Downloads-kausta:
+`/v2/my-area/advertising` lubab saata kontrolli ainult tervikliku, kontole
+salvestatud ja serveris kinnitatud praeguse mustandiversiooni. Omanik näeb
+Kontrollimisel, Vajab parandamist või Sisu heaks kiidetud olekut ja halduri
+põhjendust. Uus salvestus muudab vana kontrolli aegunuks. Salvestamata
+muudatused ega kinnitamata vastus ei päri varasemat heakskiitu.
 
-    python3 -I -B "$HOME/Downloads/selqiro-reklaampilt-ilma-lisatekstita-20261220/uuenda.py" --publish
+`/v2/admin/advertising` on päris privaatne käsitsi ülevaatuse leht. Senine
+näidisadmin ei ole selle andmeallikas; iga toiming kontrollib olemasolevat
+aktiivset administraatoriõigust serveris. Järjekord ja privaatne pilt on
+seotud täpse praeguse versiooniga, otsus nõuab põhjendust. Kadunud
+kirjutusvastuse järel tehakse olekulugemine, automaatset kirjutuskordust pole.
 
-Paigaldaja nõuab puhast main-haru paigaldatud 8654bc3 juures. Uus kandidaat
-on selle otsene järglane; täpne commit, puu, testid ja kaks route’i
-on seotud manifestiga. Käivitus teeb 14 olemasolevat mustanditesti,
-tööüleandmise kontrolli ja ühe värske build’i; kinnitatud tulemuse järel
-saadab sama commit’i main’i ning loeb remote’i tagasi. Andmebaasi,
-Storage’i ega sõltuvusi ei paigaldata. Varasemaid lõpetatud pakke ei korrata.
+Uus `advertising-review-v1` SQL-väljalase ei kirjuta ümber seniseid mustandi-,
+profiili- ega Storage’i reegleid. Uusi administraatoreid paigaldus ei lisa.
+Valmis reklaampildi ja Pilt ja tekst eelvaadete senine eristus säilib.
+Arhitektuur: `docs/architecture/advertising-review-20261220.md`.
 
-Lõpus saada SAADA SEE FAIL real nimetatud JSON-raport. Kui raportit ei teki,
-saada täpne STOP-rida. Varasemad ZIP-id, tööharud ja päevikud säilivad.
+## Kohalik lõppvärav ja tõendi piir
 
-## Kaks reklaamikujundust
+Lõppvärav PASS: **116 valitud Node’i testi, 17 native PostgreSQL testi,
+11 offline-paigaldaja testi**, fokuseeritud ESLint ja üks värske
+`npm run build` (20,18 s). Kõik 8 nõutud route’i olid olemas ning 1422
+sisendfaili inventuur püsis kontrolli käigus muutumatu. Täpne tõend:
+`docs/continuity/proofs/advertising-review-20261220/verification.json`.
+Jätkudokumendid kontrollitakse eraldi handoff’i generaatori abil.
 
-**Valmis reklaampilt:** nähtav sõnum on üleslaaditud kujunduse sees.
-Arvuti- ja telefonivaates ei lisata alla eraldi pealkirja ega kirjeldust.
-Väike „Reklaam”, avaldaja ja sihtdomeeni rida säilib. Vormis on lühike
-„Pildi kirjeldus ekraanilugejale”; seda teksti visuaalselt pildi all ei kuvata.
+Need on kohaliku kandidaadi kontrollid. Uue etapi Maci paigaldust,
+hosted DB rakendamist, Productionit ega päris konto brauseri-/telefonikäiku
+siin ei väideta. Järgmine samm on uue paigalduspaki raporti ning
+Productioni eraldi vastuvõtt, sh omaniku saatmine, halduri põhjendusega
+otsus ning muutunud mustandi uus kontroll. Päris telefoni ja pildi sobituse
+seadmetevaheline taastumine vajavad jätkuvalt tegeliku kasutuse kontrolli.
 
-**Pilt ja tekst:** pealkiri ning lühikirjeldus on endiselt nähtavad.
-Kirjelduse väli kuvatakse ainult selles režiimis; kujunduste vahetamisel
-säilib varem sisestatud tekst. Kaardieeltöö, sobitused ja serverileping
-jäävad samaks. Arvuti 5:1 ja telefoni 2:1 kasutavad sama pilti eraldi
-paigutusega; Rakenda sobitus muudab vormi, Salvesta mustand salvestab kontole.
+## Sisu heakskiit ei avalda reklaami
 
-Uue paranduse paigaldamise järel kontrolli mõlemat eelvaate lülitit,
-kujunduste vahetamisel teksti säilimist ning salvestatud mustandit telefonis.
-Eelvaade on privaatne ega ava sihtlinki. Avaliku reklaami terviklink,
-ülevaatus, Web Risk/AI, vahetumine, hinnad, Energy ja maksed on edasine töö.
+Sihtlingi turvakontroll pole veel kasutusel. `linkCheck: not_configured`
+ja `publishable: false` säilivad ka sisulise heakskiidu korral.
+Google Web Risk, AI, sihtlehe päringud/suunamiste järgimine, avalik näitamine,
+kliki edasisuunamine, tasuline periood ning Energy/makse puuduvad.
+Seniseid valmis paigalduspakke ega nende päevikuid ei muudeta ega korrata.
 
-## Uue kandidaadi kontrollid
+---
+
+Alljärgnev on varasemate paigalduste vastuvõtu ajalugu. Selle „järgmine töö”
+lõigud ei asenda ülal kirjeldatud praegust kandidaati ega paigaldusjärge.
+
+# Varasem vastuvõtt — reklaampildi kuvamisparandus paigaldatud
+
+Seis: 20.12.2026 Europe/Tallinn. Paigaldatud versioon on
+**deb7820e71bfc4ad396c8c454fd2848cb1753246**, puu
+`673f0b8fd4e558e88c196990f23e8512d9ab8717`; ainus vahetu vanem on 8654bc3.
+Maci paigaldus, sama commit’i Production ja kasutaja piltidel nähtav
+kahe reklaamikujunduse tekstieristus on vastu võetud.
+
+## Paigaldus ja eraldi Productioni kinnitus
+
+Maci jooks lõppes 20.12.2026 kell 22.19.02 Europe/Tallinn: complete,
+last_stop null, 14/14 testi, handoff, üks värske Next.js 16.4.6 build
+ja üks täpne kontrollitud push. Sõltuvusi ei paigaldatud. Paketi
+kontrollitud UI-käitusloogikas ja käsuajaloos pole DB-/Storage-paigaldust;
+raporti olematuid DB-/Storage-olekuvälju ei tuletata.
+
+Raporti Verceli/brauseri väljad jäävad kontrollimata. Eraldi GitHubi main’i
+lugemine kinnitas deb7820 ja Verceli commit-staatus on success. Kasutaja
+Verceli pildil on **deb7820 / main / Ready 39s / Production**.
+Minimeeritud tõend: `advertising-banner-text-installed-20261220.json`.
+
+`selqiro-reklaampilt-ilma-lisatekstita-20261220.zip` paigaldus on lõpetatud.
+ZIP, manifest, väljalaskeharu ja päevikud säilivad. Vastuvõtu dokumendiharu
+on `work/reklaampilt-vastuvott-20261220`, lähtecommit deb7820. See muudab
+ainult tõendit ja tööjärge; uut rakenduse build’i ega paigaldust ei käivitata.
+
+## Kasutaja piltidel kinnitatud reklaamikujundused
+
+**Valmis reklaampilt:** nähtav sõnum kuulub kujunduse sisse. Arvuti 5:1
+ja telefoni 2:1 eelvaates puuduvad eraldi nähtav pealkiri ning kirjeldus.
+Alles on väike „Reklaam”, avaldaja ja sihtlehe domeeni rida.
+
+**Pilt ja tekst:** pealkiri ja kirjeldus on nähtavad mõlemas eelvaates.
+Lühike peidetud pildikirjeldus valmis reklaampildi jaoks ja teksti säilimine
+kujunduse vahetamisel on olemasolevas lähtekooditõendis. Staatilised
+pildid ei tõenda iseenesest ekraanilugejat ega kõiki kasutaja toiminguid.
+
+Viis uut pilti on tehtud arvutis; „Telefon” on eelvaate lüliti. Seega on
+nähtavad eelvaated vastu võetud, kuid füüsilise telefoni ja seadmetevahelise
+sobituse taastumise testi ei väideta. Kontole salvestatud oleku kellaaeg
+22:01 eelneb paigaldusele; see ei kinnita uut paigaldusejärgset salvestust.
+
+## Säiliv kandidaadi kontroll
 
 14/14 olemasolevat mustandi/kujunduse testi, 9/9 offline-pakikontrolli,
-sihitud ESLint ja üks värske Next.js 16.4.6 build läbisid. Build 22,21 s;
-kaks nõutud route’i olemas ja 1332 sisendi uuesti kogutud inventuur muutumata.
-Sõltumatu staatiline ülevaatus kinnitas teksti kuvamise eristuse, säilivad
-mustandiväärtused, ekraanilugeja kirjelduse ja pildi tõrkeoleku.
-Tõend: `proofs/banner-text-20261220/verification.json`.
-Build kasutas sünteetilist keskkonda; päris seadme visuaalset testi ei väideta.
+sihitud lint ja üks värske Next.js 16.4.6 build (22,21 s) läbisid enne
+väljastamist. Kaks route’i ja 1332 sisendi muutumatu inventuur on seotud
+tõendiga `proofs/banner-text-20261220/verification.json`.
+Vastuvõtuks neid katseid ei korratud. Dokumendid kontrollitakse
+`render_current_handoff.py --check` abil.
+
+## Järgmine töö
+
+Järgneb konkreetse reklaamiversiooni kontrolli saatmise ja ülevaatuse alus.
+Heakskiit peab seostuma teksti, pildi, paigutuse ning sihtlingiga; nende
+muutmine vajab uut kontrolli. Web Risk/AI teenuste ühendamine, avalik
+reklaamikoht, ajastatud vahetumine, hinnad, Energy ja maksed on edasised
+etapid. Reklaami mustand jääb privaatseks ning eelvaade sihtlinki ei ava.
 
 ## Eelmise bänneripaigalduse vastuvõtt
 

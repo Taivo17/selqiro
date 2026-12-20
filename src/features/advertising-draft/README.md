@@ -100,8 +100,13 @@ Perioode, reklaamihindu, makset, Energy kulu ega kampaaniaõigust see moodul
 ei loo. Avalikule otsingule reklaamipäringuid ega ajastatud vahetumist ei lisandu.
 Google Web Risk ja sisemine AI-kontroll vajavad eraldi serveriühendust.
 
-Järgmine tervik: külmutatud versiooni ülevaatamine ja sihtlingi kontroll,
-seejärel hinnapakkumine/saadavus, Energy arvestus ja avalik reklaamikoht.
+Tervikliku salvestatud versiooni saab saata käsitsi sisukontrolli. Omaniku
+olek ja halduri põhjendus on samal lehel; muudatus nõuab uut kontrolli.
+Teostus: `src/features/advertising-review/` ja
+[ülevaatuse leping](../../../docs/architecture/advertising-review-20261220.md).
+Sisuline heakskiit ei ole sihtlingi turvakinnitus ega avaldamisluba.
+Järgnevad väliste kontrollide ühendused, hinnapakkumine/saadavus, Energy
+arvestus ja avalik reklaamikoht.
 Avaldamine peab järgima [reklaami sisureegleid](../../../docs/architecture/advertising-safety-policy-20261220.md).
 
 Kontrollid: `tests/advertising-draft/`; brauserikatse eeldused ja tõendi piir

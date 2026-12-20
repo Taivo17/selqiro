@@ -1,0 +1,87 @@
+{
+  "format": "selqiro-advertising-review-verification-v1",
+  "recorded_on": "20.12.2026 Europe/Tallinn",
+  "source_base": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+  "candidate_branch": "work/reklaami-kontroll-20261220",
+  "status": "PASS",
+  "scope": [
+    "Only a complete confirmed saved draft revision can be submitted for private review.",
+    "Owner sees pending, correction request with reason, content approval, or stale revision.",
+    "Existing active administrators inspect a bounded private queue and current reviewed creative.",
+    "Decisions bind exact saved creative, targeting and private image descriptors; edits invalidate the prior decision.",
+    "Private image access rechecks authority and version after verifying stored bytes.",
+    "Uncertain mutation responses are confirmed by readback without automatic mutation replay.",
+    "An additive private SQL release preserves installed draft/media functions and Storage policies."
+  ],
+  "checks": [
+    {
+      "name": "selected-tests",
+      "exit_code": 0,
+      "seconds": 2.61,
+      "log_sha256": "de673b570b2a8d11ec6842d03738da1ecb6fbe02a9abd32f59cd1f6f94669269",
+      "passed": 116
+    },
+    {
+      "name": "focused-eslint",
+      "exit_code": 0,
+      "seconds": 3.61,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-sql",
+      "exit_code": 0,
+      "seconds": 5.64,
+      "log_sha256": "09fd849f2604f1be0b61275dfbf166a3174e319375ad2118bb8b45f232fc20ab",
+      "passed": 17
+    },
+    {
+      "name": "release-package-tests",
+      "exit_code": 0,
+      "seconds": 1.75,
+      "log_sha256": "bc6e49774fbd7ea17d7c6a11787b4909963ec17984f428a477072b014a65e080",
+      "passed": 11
+    },
+    {
+      "name": "fresh-build",
+      "exit_code": 0,
+      "seconds": 20.18,
+      "log_sha256": "364cf09e78d55ab842d066ded2dc76b3fdfa5ef5c35de4c1f246f23bfd456e7b"
+    }
+  ],
+  "input_files": 1422,
+  "input_drift": [],
+  "inventory": "Eligible source/test/release paths recollected before and after; added, removed and modified paths compared.",
+  "inputs_sha256": "91725481718d92808bb6543b094a3fd299017850cc6b45b61921c4bb8f7cb45e",
+  "source_verification_sha256": "20c68c2a79ba08e30c71e3ed403f02802fa98c154f806c00d6de99526117af20",
+  "required_routes": [
+    "/v2/my-area/page",
+    "/v2/my-area/advertising/page",
+    "/api/v2/advertising-drafts/[action]/route",
+    "/api/v2/advertising-review/[action]/route",
+    "/v2/admin/advertising/page",
+    "/v2/products/page",
+    "/v2/services/page",
+    "/v2/jobs/page"
+  ],
+  "required_routes_present": true,
+  "review": "Independent static review resolved enum type coercion, UTF-16 reason bounds, revision timestamp ties, cross-admin lock cycles, existing-review confirmation and revoked-admin state clearing. Reviewed private access, exact version binding, response parsing and unknown-write handling have no remaining identified blocker.",
+  "database": {
+    "baseline_sha256": "6d11d8c1ebe0e4d13efaaa7879f2dd39438c81d577cee5d8c6a4d68ecb0d2822",
+    "installed_sha256": "d060a6752f8aa9073229e964389be468d7923de1f50fcbda4eb15865c86e62b5",
+    "native_version": "PostgreSQL 17.6",
+    "added_private_tables": 2,
+    "added_service_only_rpcs": 6,
+    "existing_draft_media_functions": "unchanged",
+    "storage_policies": "unchanged",
+    "proof": "supabase/releases/advertising-review-v1/release-native-proof.json"
+  },
+  "limits": [
+    "Verification used a disposable native database and synthetic build environment. No hosted database, real Auth/Storage or physical-device acceptance is claimed.",
+    "No browser layout test was performed.",
+    "Manual content approval always returns publishable:false and linkCheck:not_configured.",
+    "Destination syntax validation does not establish website safety; no destination website is fetched.",
+    "Google Web Risk, AI review, public advertising delivery, click navigation, payment and Energy activation remain unimplemented.",
+    "Existing administrator memberships are required and are not created by this release.",
+    "Candidate verification is separate from the user Mac installation and this new commit in Production."
+  ]
+}

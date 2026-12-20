@@ -13,6 +13,7 @@ import { useAdvertisingUnsavedNavigation } from "../model/useAdvertisingUnsavedN
 import { useBrowserAdvertisingDraft } from "../model/useBrowserAdvertisingDraft";
 import type { AdvertisingDraftOwner, AdvertisingDraftOwnerLease } from "../model/ownerLease";
 import type { AdvertisingDraftSession, AdvertisingDraftState } from "../model/draftSession";
+import AdvertisingOwnerReview from "../../advertising-review/components/AdvertisingOwnerReview";
 import AdvertisingFields from "./AdvertisingFields";
 import AdvertisingPreview from "./AdvertisingPreview";
 import AdvertisingFormatChoice from "./AdvertisingFormatChoice";
@@ -105,6 +106,10 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
               onClick={() => {if (window.confirm(t("discardConfirm"))) {setFitting(null); void session.discard(); setReviewed(false);}}}>{t("discard")}</button> : null}
           </div>
         </div>
+        <AdvertisingOwnerReview owner={owner} lease={lease} ready={ready} draft={session} draftState={state}
+          blocked={!!activeFit || photo.processing} onReload={() => {
+            if (!state.dirty && !activeFit || window.confirm(t("reloadConfirm"))) {setFitting(null); void session.load();}
+          }} />
       </form>
       <div ref={preview} tabIndex={-1} className={`min-w-0 scroll-mt-28 outline-none ${banner ? "" : "lg:sticky lg:top-28"}`}>
         <AdvertisingPreview fields={state.fields} imageUrl={photo.imageUrl} />

@@ -4979,3 +4979,69 @@ Valmis varasemad paketid ja päevikud säilivad. Uue paranduse Maci raport,
 sama commit’i Production ja mõlema kujunduse tegelik vaade kinnitatakse
 hiljem. Avalik reklaam, lingikontroll ja tasulised võimalused on endiselt
 suletud; järgmine etapp seob ülevaatuse konkreetse reklaamiversiooniga.
+
+
+## 20.12.2026 — lisatekstita reklaampilt paigaldatud ja nähtavad eelvaated vastu võetud
+
+Maci raport seob paranduse commit’iga deb7820e71bfc4ad396c8c454fd2848cb1753246,
+puu 673f0b8fd4e558e88c196990f23e8512d9ab8717, vanem 8654bc3.
+Jooks lõppes 22.19.02 Tallinn: complete, last_stop null, 14/14 testi,
+handoff, üks värske Next.js 16.4.6 build ja üks kontrollitud push.
+Sõltuvusi ei paigaldatud; seotud UI-paketis pole DB-/Storage-paigaldust.
+Raporti enda Verceli/brauseri väljad jäävad kontrollimata; eraldi main’i
+ning Verceli lugemine ja kasutaja Ready 39s / Production pilt kinnitavad
+sama versiooni. Minimeeritud vastuvõtt on
+advertising-banner-text-installed-20261220.json.
+
+Kasutaja viiel arvutipildil on valmis bänneri arvuti- ja telefonieelvaates
+lisatud pealkiri/kirjeldus kadunud. Pilt ja tekst näitab mõlemat kummaski
+vaates. Nähtav parandustulemus on vastu võetud. Telefonirežiim on arvutis
+valitud eelvaade, mitte tõend füüsilise telefoni kasutusest. Nähtav kontole
+salvestatud kellaaeg22:01 eelneb uuele paigaldusele, seega uut salvestus-,
+reload- või seadmetevahelist sobituse taastumise katset ei väideta.
+
+work/reklaampilt-vastuvott-20261220 lähtub deb7820-st ja muudab ainult
+minimeeritud tõendit ning tööjärge. Väljastatud ZIP-id, tööharud ja päevikud
+säilivad; paigaldust, rakenduse teste ega build’i vastuvõtuks ei korratud.
+Järgmine arendusetapp on konkreetse reklaamiversiooni ülevaatus ja sihtlingi
+kontroll. Avalik reklaam, väliste kontrollide ühendused ning tasulised
+võimalused jäävad järgmisteks etappideks.
+
+
+## 20.12.2026 — käsitsi reklaamiülevaatuse kandidaat läbis kohaliku lõppvärava
+
+Paigaldatud main jääb deb7820e71bfc4ad396c8c454fd2848cb1753246 juurde.
+Uus work/reklaami-kontroll-20261220 lähtub sellest otse; täpne kandidaat
+seotakse uue ZIP-i manifestis. Maci ja hosted DB paigaldus on veel
+tegemata. Varasema banner-text vastuvõtu dokumentatsioon,
+advertising-banner-text-installed-20261220.json, valmis paketid ja päevikud
+säilivad. Ajaloolist 5573-realise handoff’i arhiivi ei muudeta.
+
+Omanik saab tervikliku ja serveris kinnitatud salvestatud reklaamiversiooni
+kontrolli saata. Olek ning halduri põhjendus on samas privaatses koostajas.
+Salvestamata muudatused ei päri heakskiitu; uus salvestus muudab vana
+ülevaatuse aegunuks. Teise seadme muutus tuleb esmalt uuesti laadida.
+Kadunud vastuse järel kinnitatakse seis lugemisega, kirjutust ei korrata
+automaatselt; omaniku vahetus eemaldab privaatsed andmed.
+
+Päris haldurivaade on /v2/admin/advertising, senine näidisadmin ei ole
+andmeallikas. Server kontrollib olemasolevat aktiivset administraatoriõigust.
+Haldur loeb täpse versiooni andmeid ja autentitud privaatset pilti ning
+annab põhjendusega sisuotsuse. Aegunud loomeandmeid ei tagastata; teist
+pildi säilitavat koopiat ei looda. Uus advertising-review-v1 SQL-väljalase
+jätab varasemad mustandi-, profiili- ja Storage’i reeglid muutmata.
+
+Kohalik lõppvärav PASS: 116 valitud Node’i testi, 17 native PostgreSQL
+testi, 11 offline-paigaldaja testi, fokuseeritud ESLint ja üks värske
+npm run build (20,18 s). Kõik 8 nõutud route’i olid olemas, 1422 sisendfaili
+inventuur püsis kontrolli käigus muutumatu. Tõend on
+docs/continuity/proofs/advertising-review-20261220/verification.json;
+arhitektuur docs/architecture/advertising-review-20261220.md.
+Handoff uuendatakse ainult CURRENT_STATE.json-i generaatoriga.
+
+Google Web Risk ja AI ei ole ühendatud. Sihtlehe päringuid, suunamiste
+järgimist, avalikku reklaami, klikisuunamist ega Energy/makset pole.
+Sisu heakskiit jätab linkCheck=not_configured ning publishable=false.
+Uue etapi Maci/hosted DB paigaldust, Productionit ega päris konto,
+brauseri või telefoni vastuvõttu kohalikust väravast ei järeldata.
+Järgneb kontrollitud väljastamine ja nende eraldi kinnitamine.

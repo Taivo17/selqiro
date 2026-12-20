@@ -1,0 +1,48 @@
+{
+  "format": "selqiro-advertising-review-native-proof-v1",
+  "engine": "PostgreSQL 17.6",
+  "source_base_commit": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+  "baseline_sha256": "6d11d8c1ebe0e4d13efaaa7879f2dd39438c81d577cee5d8c6a4d68ecb0d2822",
+  "installed_sha256": "d060a6752f8aa9073229e964389be468d7923de1f50fcbda4eb15865c86e62b5",
+  "retained_installed_drafts_sha256": "a8e65ccde0e5a86d7e2ad85ca672f8c9e0cca6c60cdab58e8b12c1b6f7577e5c",
+  "tests": {
+    "tests/advertising-review/sql/review.test.mjs": {
+      "passed": 13,
+      "failed": 0
+    },
+    "tests/advertising-review/sql/release.test.mjs": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "total_passed": 17,
+  "scope": [
+    "owner/account/admin authority",
+    "complete saved draft/image submission",
+    "exact command replay and conflicts",
+    "manual-only approval with unresolved external safety",
+    "Unicode reason parity",
+    "changed destination and presentation invalidate review",
+    "private image binding and stale media cleanup",
+    "simultaneous reviewer decisions and owner save",
+    "cross-admin lock ordering",
+    "20-row keyset pagination at equal millisecond timestamps",
+    "non-superuser additive release and independent readback",
+    "repeat apply and catalog drift refusal"
+  ],
+  "hosted_operations": 0,
+  "external_destination_requests": 0,
+  "old_draft_catalog_unchanged": true,
+  "storage_operations": 0,
+  "test_source_sha256": {
+    "tests/advertising-review/sql/capture.mjs": "d18fa86302bf3833d322e2d893b13fe3c9f0f8ca0dc0f5ea43eb65d53843e528",
+    "tests/advertising-review/sql/fixture.mjs": "1e19691cf3b6533f9e856e08a509237de60eea562c38dc84a0df157b9b6fb70b",
+    "tests/advertising-review/sql/release.test.mjs": "56dc350ef834d2657c026e3ab52998ed140f076fd746eea9ab30797d0f1ea82c",
+    "tests/advertising-review/sql/review.test.mjs": "e3452de3f95dbfaa88f33367d61ec03d8c2e01d9df6353cb152bb30b3ae41d3e"
+  },
+  "sql_sha256": {
+    "preflight.sql": "4c246e9b2b7a6765e9f24e0b0235778029139cd68f9763bea8f424926defacdf",
+    "apply.sql": "a692bcef2b3e0c09b899e369bd7a082bcac524e64e023e195befe7a02c0276b5",
+    "verify.sql": "642e67bb99e615d4a5eacca41f063ee119364d3add11d9a0309128a454dbab8d"
+  }
+}
