@@ -44,12 +44,21 @@ Käsitsi e-kirjaga reklaamitellimuste põhivoogu ei taastata.
 ## Avaldamiseelne järgmine nõue
 
 Kasutaja lubab toodete, teenuste, töö ja ürituste reklaami ning välistab
-poliitilise ja vägivaldse reklaami. Kohaliku mustandi HTTPS-kontroll ei tõenda
+poliitilise ja vägivaldse reklaami. Kinnitatud on ka relvade, hasartmängude,
+täiskasvanusisu ja kõrge riskiga investeerimispakkumiste reklaami stardikeeld.
+Reklaami sisu ei pea vastama Kuulutuste, Teenuste või Töö lehe tavapakkumiste
+liigile: see on näitamislehe valik. Kasutajaliidese tulevane täpsem juhis on
+„Vali leht, kus reklaami näidatakse”; praegune valideerimine sisuteemat ei võrdle.
+
+Brauserisse salvestatud mustandi HTTPS-kontroll ei tõenda
 sihtlehe usaldusväärsust. Serverimustandi järgmine etapp peab arvestama
 kindla reklaami/linkide versiooni, sisukontrolli, reklaamija ülevaatuse,
 ohuteadete ja peatamisega. Kavand: `advertising-safety-policy-20261220.md`.
 Kõigi avatud riikide variant on kirjes `advertising-global-scope-20261220.md`.
-Praegune mustand neid avaldamise ega rahvusvahelise ostu võimekusi ei ava.
+Kohaliku sihtimise kavand on `advertising-local-targeting-20261220.md` ja
+sisemise AI-kontrolli ettepanek `advertising-ai-review-20261220.md`.
+Praegusel reklaamimustandil on ainult riik ja näitamisleht; linna, raadiuse,
+AI-kontrolli, avaldamise ega rahvusvahelise ostu võimekusi pole rakendatud.
 
 ## Säilivad varasemad otsused
 
@@ -58,8 +67,9 @@ Praegune mustand neid avaldamise ega rahvusvahelise ostu võimekusi ei ava.
 - Esiletõstetud pakkumine võib olla eraldi reas ja tavaloendis ühe korra
   loomulikus järjekorras. 20.11 vana reklaamiplaani täieliku korduse
   eemaldamise lause ei tühista hiljem vastu võetud avastusvaate käitumist.
-- Esiletõstmine ja reklaam kasutavad ühist Energy arvestust; AI-päringud
-  jäävad avamisel suletuks. Tervitus-Energy ettepanek ei muutu automaatseks grandiks.
+- Esiletõstmine ja reklaam kasutavad ühist Energy arvestust; kliendi tasulised
+  AI-päringud jäävad avamisel suletuks. Sisemine reklaamikontroll on eraldi kavand.
+  Tervitus-Energy ettepanek ei muutu automaatseks grandiks.
 - Tavapärane kuulutamine ja leidmine ei sõltu tasulise võimaluse ostmisest.
 
 Teostuse detailid ja piirid: `src/features/advertising-draft/README.md`.

@@ -22,14 +22,16 @@ Reklaami koostamisel võiks sihtimise valik olla:
 - **Üks riik** — nähtavus valitud ja müügiks avatud turul.
 - **Kõik reklaamile avatud riigid** — nähtavus kinnitatud riikide loendis.
 
-Mõlemal juhul valitakse üks rubriik: **Kuulutused, Teenused või Töö**.
-Üks tellimus hõlmab üht reklaami, üht rubriiki, üht määratud paigutust ning
-üht perioodi. Ülemaailmne ulatus ei tähenda kõiki portaali riigivaliku kirjeid.
+Mõlemal juhul valitakse üks näitamisleht: **Kuulutused, Teenused või Töö**.
+Kasutaja uuema täpsustuse järgi on reklaami sisu ja näitamisleht sõltumatud:
+spordiklubi, söögikoht, kontsert või muu lubatud pakkumine võib valida ükskõik
+millise neist. Varasem soovitus paigutada üritus selle sisule vastavasse
+rubriiki on asendatud. Uut Ürituste navigeerimisrubriiki selleks ei looda.
 
-Üritus on reklaamitava sisu liik; see ei loo neljandat navigeerimisrubriiki.
-Paigutuse ettepanek: kutsekoolitus kuulub Teenuste ja värbamismess Töö rubriiki.
-Üldise kontserdi või muu ürituse paigutamise reegel vajab veel otsust;
-eraldi Ürituste rubriiki see kavand ei lisa.
+Algkavandi üks tellimus hõlmab üht reklaami, üht lehte, üht määratud paigutust
+ning üht perioodi. Kõigi kolme lehe ühendpakett ega selle hind pole kinnitatud.
+Ülemaailmne ulatus ei tähenda kõiki portaali riigivaliku kirjeid. Kolmas võimalik
+ulatus, kohalik reklaam, on [eraldi kavandis](advertising-local-targeting-20261220.md).
 
 Enne kinnitamist näidatakse kaasatud riikide arvu, avatavat riikide loendit,
 paigutuse eelvaadet, jagatud nähtavuse tingimust ja täpset Energy kogukulu.
@@ -67,10 +69,15 @@ Riik peab olema avatud selle toote, rubriigi, perioodi ja reklaami jaoks.
 Tundmatu, suletud või sisureeglite järgi sobimatu turu korral ostu ei lubata.
 Üldhind ega ülemaailmne valik ei ava iseenesest uut turgu.
 
-Varasem **kuni kolme samaaegse kampaania jagatud paigutuse piir** on endiselt
-ettepanek. Selle rakendamisel kasutab ülemaailmne kampaania igas kaasatud
-riigis üht sama reklaamimahu kohta. Ülemaailmsele kampaaniale ei teki
-kohalike reklaamide kõrvale piiramatut lisamahtu.
+Varasem kolme kampaania piir kogu riigi kohta oli ettepanek ning ei ole
+kohaliku reklaami uue kavandi lähtekoht. Üks nähtav reklaamikoht jagab
+näitamisvõimalused kohalike ja laia ulatusega reklaamide rühma vahel.
+Rahvusvahelised ja riiklikud reklaamid kasutavad ühist piiratud laia ulatuse
+mahtu; rahvusvaheline kampaania arvestatakse selles igas kaasatud riigis.
+Rühmade müügipiirid ja nähtavusjaotus vajavad enne avamist määramist.
+Laiema ulatuse ost ei anna automaatset eelist kohaliku reklaami ees ega
+piiramatut lisamahtu. Kohaliku rühma täitumine ühes linnas ei pea sulgema
+eraldi arvestatud laia ulatusega rühma müüki.
 
 Kõigi ostuga lubatud turgude maht peab olema enne kinnitamist olemas ja
 seotud sama tellimusega. Täis või sobimatut riiki ei jäeta ostja teadmata
@@ -109,8 +116,10 @@ reklaami jaoks; hinnamuutus ei hinda saldo ühikuid ümber.
 
 ## Sisureeglid ja teiste vaadete piir
 
-Kasutaja nõutud poliitilise ja vägivaldse reklaami keeld kehtib ka
-ülemaailmsele reklaamile. Pettuse, välislinkide, reklaamija ja reklaamisisu
+Kasutaja nõutud poliitilise ja vägivaldse reklaami keeld ning kinnitatud
+relvade, hasartmängude, täiskasvanusisu ja kõrge riskiga investeerimispakkumiste
+reklaami stardikeeld kehtivad ka rahvusvahelisele reklaamile.
+Pettuse, välislinkide, reklaamija ja reklaamisisu
 kontrollid on kirjeldatud [reklaami turvalisuse kavandis](advertising-safety-policy-20261220.md).
 Sama reklaami sobivus peab olema kontrollitav igal kaasatud turul; ülemaailmne
 valik ei tühista riigi sisupiiranguid ega toote müügipiiranguid.
@@ -126,7 +135,7 @@ selle kavandiga ülemaailmseks tooteks.
 
 ## Seotud dokumendid
 
-- [Kinnitatud kohaliku reklaami hinnad ja varasemad ettepanekud](advertising-launch-prices-20261220.md).
+- [Kinnitatud üleriigilise reklaami hinnad ja varasemad ettepanekud](advertising-launch-prices-20261220.md).
 - [Riigipõhise hinnastuse ja iseteeninduse plaan](advertising-pricing-self-service-plan.md).
 - [Rahvusvahelise arvelduse alus](international-billing-20261219.md).
 - [Tasulise esiletõstmise alus](../featured-paid-opening.md).

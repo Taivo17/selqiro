@@ -5,9 +5,16 @@
 ## Otsuste staatus
 
 Kasutaja suund on lubada seaduslike toodete, teenuste, töö ja ürituste reklaami
-ning keelata poliitiline ja vägivaldne reklaam. Allpool olev täpsem piiritlus,
-täiendavad stardipiirangud, kontrollide töökorraldus ja tagastamise käsitlus
-on ettepanekud. Need tuleb viia avalikesse arusaadavatesse tingimustesse
+ning keelata poliitiline ja vägivaldne reklaam. 20.12 järgmise täpsustusega
+kinnitas kasutaja relvade, hasartmängude, täiskasvanusisu ja kõrge riskiga
+investeerimispakkumiste reklaami stardikeelu. Reklaami sisu ei pea vastama
+valitud Kuulutuste, Teenuste või Töö näitamislehe tavapakkumiste liigile.
+
+Allpool olev täpsem piiritlus, kontrollide töökorraldus ja tagastamise käsitlus
+on ettepanekud. Kasutaja tõstatas sisemise AI-kontrolli ja inimesele erandite
+suunamise; selle kvaliteedinõuded ja automaatse heakskiidu ulatus on
+[eraldi kavandis](advertising-ai-review-20261220.md), mitte juba avatud teenus.
+Reeglid tuleb viia avalikesse arusaadavatesse tingimustesse
 ning siduda tegeliku teostusega enne reklaamimüügi avamist.
 
 Reeglid kehtivad reklaamitekstile, pildile, avaldajale omistatud väidetele,
@@ -35,9 +42,10 @@ Keelatud sisu täpsustamise ettepanek:
   ning vaenu õhutav või inimrühma alandav sisu;
 - ebaseaduslik kaup või teenus, võltskaup ning eksitavad tervise- või tuluväited.
 
-Vähese algse kontrollivõimekuse tõttu soovitame stardis eraldi mitte avada
-relvade, täiskasvanusisu, uimastite, hasartmängude ega kõrge riskiga
-finants-/investeerimispakkumiste reklaami. Kindla kiire kasumi ja põhjendamata
+Stardis ei avata kasutaja kinnitatud piirangu järgi relvade, täiskasvanusisu,
+hasartmängude ega kõrge riskiga investeerimispakkumiste reklaami.
+Ebaseaduslikud kaubad ja teenused on üldreegli järgi keelatud.
+Kindla kiire kasumi ja põhjendamata
 suure tootluse lubadused ei sobi reklaamiks. Reguleeritud valdkondade võimalik
 hilisem avamine vajab riigi-, teenuse- ja kontrollivõimekuse eraldi hinnangut.
 See ei ole kõigi krüptoraha kasutajate või ettevõtete konto sulgemise reegel.
@@ -64,13 +72,18 @@ riskist: ettevõtte andmed, seos sihtdomeeniga ning vajaduse korral täiendav
 identiteedikinnitus. Kõigilt kasutajatelt ei koguta vaikimisi isikudokumenti.
 Makse, e-post ega domeeni omandi tõend ei taga iseenesest pakkumise ausust.
 
-Uue reklaamija esimene reklaam ja uus välisdomeen lähevad alguses inimese
-ülevaatusse. Esimese avaliku versiooni soovitus on vaadata sisuliselt üle ka
-iga uus reklaamisisu ning oluline sisu- või sihtmuudatus. Sama kinnitatud
-sisu ja sihi muutmata pikendus ei vaja automaatselt uut käsitsi kinnitust,
-kuid läbib endiselt kehtivad lingi-, õiguse- ja saadavuskontrollid.
-Kontrollitakse pakkumise, reklaami, avaldaja ja sihtlehe vastavust; pelgalt
-tuttav domeen ei tõenda uue reklaamisisu lubatavust.
+Soovitatud siht on AI abil esmane sisukontroll ning määratud riskijuhtumite
+ja ebakindlate tulemuste inimesele suunamine. Alustatakse võrdlusetapiga,
+kus inimese otsus kinnitab uut sisu; mõõdetud kvaliteedi järel võib avada
+madala riskiga reklaamide automaatse heakskiidu. Varasem kõigi uute reklaamide
+püsiva käsitsi ülevaatuse ettepanek asendub selle etapilise kavandiga.
+
+Uus reklaamija või välisdomeen, puuduv tõend, vastuolu ning määratud
+riskijuhtum jäävad esialgu inimese ülevaatusse ka AI heakskiidu korral.
+Sama kinnitatud sisu ja sihi muutmata pikendus ei vaja automaatselt uut käsitsi
+kinnitust, kuid läbib kehtivad lingi-, õiguse- ja saadavuskontrollid.
+Kontrollitakse pakkumise, reklaami, avaldaja ja sihtlehe vastavust. Näitamislehe
+erinev teema ei ole rikkumine; tuttav domeen üksi ei tõenda uue sisu lubatavust.
 Tavapärased vormingu-, õiguse-, lingi- ja saadavuskontrollid on automaatsed;
 kasutaja koostab reklaami ja jälgib olekut iseteeninduses. Riskantsed erandid
 vajavad ülevaatust. Kõiki kordusoste ei muudeta käsitsi kirjavahetuseks.
@@ -91,9 +104,11 @@ ei lubata. Kontrollteenuse viga, puuduv tulemus või inimese otsuse puudumine
 ei muutu automaatselt heakskiiduks. Ka vastus „teadaolevat ohtu ei leitud”
 ei tähenda, et leht või reklaamija on tõendatult turvaline.
 
-AI võib tulevikus aidata inimesele tähelepanekuid ette valmistada, kuid selle
-plaani järgi ei asenda automaatne AI-otsus vajalikku ülevaatust. Tasuline
-AI-abi ja privaatsete sõnumite lugemine jäävad senise otsuse järgi suletuks.
+AI tulemus ei tühista kohustuslikku lingikontrolli, Selqiro sisukeeldu ega
+määratud inimese ülevaatuse nõuet. Mudeli enda väljendatud kindlus ei tõenda
+täpsust. Automaatsetest lubamistest tehakse pistelist kontrolli ning vigade
+korral saab automaatika peatada. Sisemine reklaamikontroll on eraldi kasutus;
+tasuline kliendi AI-abi ja privaatsete sõnumite lugemine jäävad suletuks.
 
 ## Sihtlink ja kontrollitud muudatused
 
@@ -128,8 +143,10 @@ privaatsusinfo; reklaamitulemuse mõõtmine ei õigusta piiramatut jälgimist.
 
 ## Selqiro kontrollteenuse kaitse
 
-Esimeses versioonis ei ehitata Selqiro rakendusserverisse suvaliste reklaami-
-URL-ide avajat. Süntaksikontroll, Web Risk ja inimese ülevaatus on eraldi kihid.
+Selqiro peamisesse rakendusserverisse ei lisata suvaliste reklaami-URL-ide avajat.
+Süntaksikontroll, Web Risk, AI sisuhinnang ja inimese ülevaatus on eraldi kihid.
+Pelgalt URL-i mudelile andmine ei tõenda lehe avamist. AI sihtlehe hinnang
+vajab tegelikult hangitud ja selle reklaamiversiooniga seotud tõendit.
 Inimene avab kahtlase sihtlehe eraldatud kontrollbrauseris, ilma isikliku
 sisselogimise, makseandmete või failide allalaadimiseta.
 

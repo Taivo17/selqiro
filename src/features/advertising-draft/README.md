@@ -9,8 +9,9 @@ omanikku nagu ülejäänud omanikuvaated. Lisaprofiili ega uut rahakotti ei lood
 ## Selle etapi leping
 
 - Üks mustand brauseri veebiaadressi, konto ja sisemise omaniku kohta.
-- Reklaamija nimi, pealkiri, lühitekst, HTTPS-sihtlink, sihtriik ja rubriik
-  (kuulutused, teenused või töö). Pooliku mustandi võib teadlikult salvestada.
+- Reklaamija nimi, pealkiri, lühitekst, HTTPS-sihtlink, sihtriik ja rubriik ehk
+  näitamisleht (kuulutused, teenused või töö). Pooliku mustandi võib teadlikult
+  salvestada.
 - Üks JPG-, PNG- või WebP-pilt/logo. Valik kasutab olemasolevat piiratud
   brauseri pildiettevalmistust. Kogu pilt jääb eelvaates nähtavaks.
 - Arvuti- ja telefonieelvaade näitab reklaami märgistust, reklaamija nime
@@ -22,6 +23,11 @@ Mustand ei ole reklaamitellimus, hinnapakkumine ega avaldatud reklaam.
 Riigi/rubriigi valik väljendab kavatsust, mitte müügivalmidust või saadavust.
 Perioode, reklaamihindu, makset, Energy kulu ega kampaaniaõigust see moodul
 ei loo. Avalikule otsingule reklaami näitamise päringuid ei lisandu.
+
+20.12 kasutaja kinnitatud otsuse järgi ei pea reklaami sisu vastama valitud
+näitamislehe tavapakkumiste liigile. Näiteks spordiklubi võib valida igaühe
+kolmest lehest; valik ei kinnita mitme lehe ühendpaketti. Tavapakkumiste ja
+esiletõstmise otsingu-, kategooria- ning riigireeglid säilivad.
 
 ## Salvestus ja omanik
 
@@ -66,11 +72,18 @@ metaandmete puhastust ning omanikuõigust; kohalik eelvaade neid ei asenda.
 ## Järgmine tervik
 
 Privaatne serverimustand ja reklaami kontrollitud meedia → jagatud tellimus,
-Energy arvestus ja maksekinnitus → sihtriigi/rubriigi sobivusega avalik
-reklaamikoht ning omaniku peatamise/lõpetamise haldus. Enne ostu peab olema
-teada hind, periood, reklaamikoha jagamise reegel ja tagastamise käsitlus.
+Energy arvestus ja maksekinnitus → serveris kontrollitud sihtala ja valitud
+näitamislehe järgi avalik reklaamikoht ning omaniku peatamise/lõpetamise haldus.
+Enne ostu peab olema teada hind, periood, reklaamikoha jagamise reegel ja
+tagastamise käsitlus.
 Esiletõstmise hinnastusalus jääb seni suletuks. Reklaamija võimalus kasutada
 teenust ilma avaliku profiilita jääb kavandisse, mitte selle etapi tõendiks.
+
+[Kohalik sihtimine](../../../docs/architecture/advertising-local-targeting-20261220.md)
+ja [sisemine AI-kontroll](../../../docs/architecture/advertising-ai-review-20261220.md)
+on uued arutlusel olevad plaanid. Praegune mustand ei sihi piirkondi ega
+kontrolli sisu AI-ga; klientidele tasuline AI-teenus jääb suletuks. Avaldamine
+peab järgima [reklaami sisureegleid](../../../docs/architecture/advertising-safety-policy-20261220.md).
 
 Kontrollid: `tests/advertising-draft/`; brauserikatse eeldused ja tõendi piir
 on selle kausta README-s. Tegelik Auth, Maci paigaldus ja Productioni UI

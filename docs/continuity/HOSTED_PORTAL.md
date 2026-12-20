@@ -64,16 +64,38 @@ Jagatud paigutuse, ettebroneerimise ja pikenemise täpsed reeglid on soovitused.
 Üksikasjad: `docs/architecture/advertising-launch-prices-20261220.md`.
 Kõigi avatud riikide reklaam vajab oma hinda ja turuulatust; kavand on
 `docs/architecture/advertising-global-scope-20261220.md`.
-Poliitiline ja vägivaldne reklaam on kasutaja soovil välistatud. Toodete,
-teenuste, töö ja ürituste reklaami ning sihtlinkide kontrollide kavand asub
+
+**Kasutaja kinnitas reklaami sisu sõltumatuse näitamislehest:** näiteks
+spordiklubi, söögikoht või üritus võib valida Kuulutuste, Teenuste või Töö lehe.
+See ei muuda tavapakkumiste ega esiletõstmise otsingureegleid ega kinnita
+kolme lehe ühendpaketti ühe hinnaga. Poliitilise ja vägivaldse reklaami
+keelule lisanduvad stardis relvad, hasartmängud, täiskasvanusisu ning kõrge
+riskiga investeerimispakkumised. Pettus ja ebaseaduslik pakkumine on keelatud.
+Sisureeglid ja sihtlinkide kontrollid:
 `docs/architecture/advertising-safety-policy-20261220.md`.
-Need kontrollid ja rahvusvaheline reklaam ei ole veel rakendatud.
+
+**Kohalik sihtimine ja sisemine AI-kontroll on arutlusel olevad ettepanekud.**
+Kohalik reklaam lähtuks külastaja kinnitatud otsingukohast ning reklaamija
+valitud asulast ja kaardil nähtavast raadiusest, mitte varjatud GPS/IP-asukohast.
+Maakonna/osariigi tervikala nõuab eraldi piiride ja hierarhia tuge.
+Ühes reklaamikohas on kavandatud kohalike ning riiklike/ülemaailmsete reklaamide
+eraldi nähtavusjaotus. Täpsed osakaalud ja kattuvate sihtalade mahu broneerimine
+peavad valmima enne müüki; vana kuni kolme kampaania piir riigi peale ei ole
+kohaliku mudeli alus. Kohalik ja globaalne hind jäävad otsustamata.
+Plaan: `docs/architecture/advertising-local-targeting-20261220.md`.
+
+AI ettepanek alustab inimese otsustega võrdlemisest; automaatne heakskiit
+avaneks hiljem ainult mõõdetud kvaliteediga piiratud juhtumitele. Kohustuslikud
+riskierandid, sihtlingi kontrollid ja pisteline inimkontroll säilivad.
+Plaan: `docs/architecture/advertising-ai-review-20261220.md`.
+Kliendile pakutav tasuline AI-abi jääb suletuks. Kohalikku sihtimist,
+rahvusvahelist reklaami ega siin kirjeldatud turva-/AI-kontrolle pole rakendatud.
 Kinnitatud esiletõstmise 100/300/700 Energyt säilib. Järgmine tehniline töö
 ühendab privaatse serverimustandi, kontrollitud reklaamimeedia ja versioonitud
 hinna püsiva tellimusega. Päris makse/arve, Energy arvestus ja reklaamikoha
 saadavus tuleb lõpetada enne tasulist aktiveerimist.
 
-Hinnakinnituse ning rahvusvahelise reklaami/turvalisuse kavandite salvestus on ainult dokumentatsioon tööharul
+Nende otsuste ja kavandite salvestus on ainult dokumentatsioon tööharul
 `work/reklaam-stardihinnad-20261220`; see ei vaja uut paigalduspakki.
 
 ## Varasem kujunduse vastuvõtt

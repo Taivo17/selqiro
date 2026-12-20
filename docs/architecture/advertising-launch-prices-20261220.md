@@ -16,11 +16,17 @@
 - **Kasutaja sisusuund:** reklaamida võib seaduslikku toodet, teenust, tööd
   või üritust; poliitilist ja vägivaldset reklaami ei lubata. Täpsed
   sisukriteeriumid ja turvakontrollid on eraldi kavandis.
+- **20.12 järgmine täpsustus:** reklaami sisu ei pea vastama näitamislehe
+  Kuulutused, Teenused või Töö tavapakkumiste liigile. Spordiklubi, söögikoht
+  või üritus võib valida ükskõik millise neist paigutustest. Kasutaja kinnitas
+  lisaks relvade, hasartmängude, täiskasvanusisu ja kõrge riskiga
+  investeerimispakkumiste reklaami stardikeelu.
 - **Täiendavad ettepanekud:** ühine reklaami stardihind avatud turgudel,
-  ühe ostu täpne ulatus, rotatsiooni ülempiir, perioodi algus,
+  ühe ostu täpne ulatus, kohaliku sihtimise ja rotatsiooni mudel, perioodi algus,
   automaatse pikenemise puudumine, tulevase tasulise järjekorra piiramine
-  ja tagastusreegel. Rahvusvahelise reklaami võimalus on arutlusel;
-  selle hinnanumbreid pole kinnitatud.
+  ja tagastusreegel. Kohaliku ning rahvusvahelise reklaami võimalused ja
+  sisemine AI-kontroll on arutlusel; nende täpset teostust ega kohaliku või
+  rahvusvahelise paketi hinnanumbreid pole kinnitatud.
   Dokument ei ava hinnakirja, turgu, makseid ega kampaaniaid.
 
 ## Hinnad
@@ -56,17 +62,27 @@ Need järjekorra ja pikendamise täpsed reeglid on veel ettepanekud.
 
 ## Reklaamipaketi ulatus — ettepanek
 
-Üks ost hõlmab **üht riiki, üht rubriiki ja üht määratud reklaamikohta**.
-Rubriik on Kuulutused, Teenused või Töö. Kõiki reklaamile avatud riike hõlmav ühe rubriigi pakett on eraldi kavand:
+Kinnitatud riigipaketi algkavandis hõlmab üks ost **üht riiki, üht näitamislehte
+ja üht määratud reklaamikohta**. Näitamisleht on Kuulutused, Teenused või Töö;
+see valik ei piira reklaamitava seadusliku pakkumise sisuliiki. Kõiki
+reklaamile avatud riike hõlmav ühe lehe pakett on eraldi kavand:
 [rahvusvaheline reklaam](advertising-global-scope-20261220.md). Sellel oleks
 oma hinnaversioon, ostuga seotud riikide loend ning saadavuse kontroll igas
 riigis. Ülemaailmset hinnanumbrit ei ole kinnitatud. Mitme rubriigi ühendpakett
 jääb eraldi tulevaseks tööks.
 
-Reklaamikoht on jagatud. Samal ajal võib samas riigis, rubriigis ja
-reklaamikohas vahelduda **kuni kolm aktiivset kampaaniat**. See ülempiir
-ei luba kindlat näitamiste osakaalu ega klikkide arvu. Kuvamine peab järgima
-kokkulepitud ja kontrollitavat jaotust ning sisu sobivuse reegleid.
+Kohaliku reklaami võimalus on [asukohapõhise sihtimise kavandis](advertising-local-targeting-20261220.md).
+Selle hinda ei tuletata riigipaketi hinnast automaatselt. Piirkonna, ulatuse,
+lehe ja perioodi hinnad peavad olema eristatavad ning kasutajale enne ostu nähtavad.
+
+Reklaamikoht on jagatud ning korraga kuvatakse üks reklaam. Kohaliku sihtimise
+kavand asendab varasema ettepaneku piirata kogu riiki kolme kampaaniaga.
+Uus ettepanek eristab samas reklaamikohas kohalikke ning laia ulatusega
+(riiklikke ja rahvusvahelisi) kampaaniaid. Mõlemale rühmale antakse sobivate
+reklaamide olemasolul osa näitamisvõimalustest; rühmas toimub õiglane rotatsioon.
+Müügipiirid, osakaalud ja kohalike sihtalade kattuvuse kontroll tuleb määrata
+enne müügi avamist. Müüa ei tohi piiramatult kampaaniaid ega jätta osa ostudest
+hilisema valikuga nähtavuseta. Kindlat näitamiste või klikkide arvu ei lubata.
 
 Kui lubatud maht on täis, näidatakse järgmist võimalikku aega või pakutakse
 tasuta ootenimekirja. See ei broneeri vana hinnaga tasulist tulevast perioodi;
@@ -146,6 +162,7 @@ Enne tasulist avamist on vaja ülejäänud reklaamitingimuste kinnitust, mõõde
 auditooriumi, serveri tellimust ja saadavuse kontrolli, ühekordset Energy
 arvestust, aktiveerimise/tagastamise teekonda ning valmis rahvusvahelist
 arveldust ning [reklaami ja sihtlingi turvakontrolle](advertising-safety-policy-20261220.md).
+Sisemise AI-kontrolli ettepanek on [AI ülevaatuse kavandis](advertising-ai-review-20261220.md).
 Hindade kinnitamine ei tõenda nende ühenduste paigaldust.
 
 ## Võrdlustaust
