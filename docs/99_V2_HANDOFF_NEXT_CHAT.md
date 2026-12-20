@@ -1,17 +1,17 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 20.12.2026 Europe/Tallinn — reklaamimustand paigaldatud; reklaami stardihinna ettepanek ja riigihinnad
+Seisukirje: 20.12.2026 Europe/Tallinn — reklaami hinnad ja 30 päeva piir kinnitatud; rahvusvaheline reklaam ning turvalisuse kavand
 
 ## Praegune checkpoint
 
-Reklaami privaatne koostamine ja eelvaade on paigaldatud: ca488b7. Maci raport kinnitab 93/93 testi, üleandmist, värsket build’i ja täpse commit’i push’i; remote main loeti samaks ning kasutaja pilt näitab Ready / Production. Päris arvuti/telefoni reklaamivormi kasutus vajab veel kinnitust. Kasutaja nõuab hilisemat riigipõhist hinnastamist nii reklaamile kui ka esiletõstmisele. Reklaami 1/7/30 päeva 200/800/2000 Energyt ja ühine stardihind kõigil avatud turgudel on ettepanek. Kinnitatud esiletõstmise 100/300/700 Energyt säilib. Tasuline müük on suletud; Zone’i konto ja support@selqiro.com loomine on pooleli.
+Reklaami privaatne mustand ca488b7 on paigaldatud ja Ready / Production kinnitatud; päris vormikatse ootab kasutajat. Kasutaja kinnitas ühe riigi reklaami 1/7/30 päeva hinnad 200/800/2000 Energyt ning kuni ühekuulise ostu (täpne pakett 30 päeva). Esiletõstmise 100/300/700 Energyt säilib. Riigihinnad on mõlema toote nõue. Kõigi avatud riikide reklaam oma hinnaga on uus kavand, hinnanumber lahtine. Reklaamida võib seaduslikku toodet, teenust, tööd või üritust; poliitiline ja vägivaldne reklaam on välistatud. Lingikontroll, ülevaatus ja peatamine on rakendamata avamiseelsed nõuded. Tasuline müük on suletud; Zone’i konto/postkast on pooleli.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud alus:** ca488b7b37bb7d4e1ad4b68bd37ddebd3853b0d8, puu 206aa698a8f4f85f54ea7a24268f2fcdf179006b. Ainus vanem a88ae1c. Remote main loeti sõltumatult samaks. Vastuvõtt: docs/continuity/advertising-draft-installed-20261220.json.
-- **Käimasolev tööharu:** work/reklaam-stardihinnad-20261220: ainult dokumentatsioon ca488b7 alusel. Paigaldatud ZIP-iga seotud work/reklaami-mustand-20261220 ja varasem hinnastuse haru säilivad. Main’i ei uuendata selle hinnasoovitusega.
-- **Töö ulatus:** Paigalduse minimeeritud vastuvõtt ning reklaami hinnasoovitus ja riigihindade nõue. Rakenduse koodi, tootmiskataloogi, tellimusi, makseid ega Energy saldot ei muudeta. /v2/my-area/advertising salvestab endiselt ainult sama brauseri samal veebiaadressil.
+- **Käimasolev tööharu:** work/reklaam-stardihinnad-20261220; jätk eelmisele dokumentatsioonikinnitusele 2ef4d08. Paigaldatud ZIP-i work/reklaami-mustand-20261220 ja varasem hinnastuse haru säilivad. Main’i selle äriotsuse ja kavanditega ei muudeta.
+- **Töö ulatus:** Ainult dokumentatsioon: kinnitatud reklaamihinnad ja kestus; rahvusvahelise reklaami ning sisureeglite/sihtlingi kontrollide kavandid. Rakenduse koodi, kataloogi, tellimusi, makseid ega saldot ei muudeta. Paigaldatud reklaamimustand on sama brauseri/sama veebiaadressi kohalik mustand.
 - **Tõendi piir:** Maci raporti pakimanifest, sisendid, 93 testi, üleandmine, värske build ja täpne push on kontrollitud. Verceli Ready / Production on eraldi kasutajapildil. Brauseris salvestamise/taastamise ja päris Auth-voo kasutust see ei tõenda; varasem Chromiumi katse jäi tegemata.
 - **GitHubi luba:** Kasutaja kinnitatud töö ja lähtekoodi, testide ning minimeeritud tööjärje tööharule salvestamise varasem luba säilivad. Main/Production muutuvad kasutaja kontrollitud Maci paigaldusega; juhend on HOSTED_PORTAL.md-s.
 
@@ -30,16 +30,16 @@ Reklaami privaatne koostamine ja eelvaade on paigaldatud: ca488b7. Maci raport k
 
 ## Üks järgmine töö
 
-Proovi Minu ala → Reklaam teksti/pildi salvestamist, taasavamist ja eelvaadet arvutis ning telefonis. Järgmine arendus on privaatne serverimustand ja kontrollitud reklaamimeedia koos reklaami riigipõhise hinnastuse ning püsiva tellimuse alusega. Reklaami 200/800/2000 Energyt ja jagatud paigutuse tingimused ootavad kasutaja kinnitust. Tasuliseks avamiseks ühenda tellimus, õige rahakott, makse ja arve; kinnita toetatud müügi-/arveldusriigid, tegelik auditoorium ning senise arveldusplaani lahtised andmed. Paigalduspakki pole vaja uuesti käivitada.
+Päris kasutuses proovi Minu ala → Reklaam salvestamist, taasavamist ja eelvaadet. Järgmine arendus on privaatne serverimustand ja kontrollitud reklaamimeedia koos kindla sisu/linkide versiooni ning ülevaatuse olekutega. Seejärel ühenda riigipõhine hinnapakkumine, tellimus, õige rahakott ja makse/arve. Kinnitatud kohalik hind ei vaja uut otsust. Rahvusvahelise paketi hind/riigiloend ja jagatud paigutuse/pikendamise täpsed reeglid on veel kavand. Enne avalikku reklaami on vaja lingi- ja sisukontrolli, teatamist/peatamist ning valmis arveldust. Paigalduspakki pole vaja uuesti käivitada.
 
 **Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.
 
 ## Loe ainult vajalikku
 
 - docs/continuity/HOSTED_PORTAL.md ja docs/continuity/advertising-draft-installed-20261220.json — paigaldus vastu võetud; päris vormikatse veel eraldi.
-- docs/architecture/advertising-launch-prices-20261220.md — reklaami 200/800/2000 Energyt on ettepanek; riigihindade nõue, avatud turud ja versioonid.
+- docs/architecture/advertising-launch-prices-20261220.md — kinnitatud 200/800/2000 Energyt, maksimaalselt 30 päeva ja riigihinnad.
+- docs/architecture/advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — rahvusvahelise reklaami, sisureeglite ja turvakontrollide kavandid.
 - docs/architecture/advertising-draft-20261220.md ja src/features/advertising-draft/README.md — esimese reklaamietapi teekond, kohalik salvestus ja järgmine tellimuse ühendus.
-- tests/advertising-draft/README.md — päris brauserikatse eeldused ja käesoleva kontrolli piir.
 - docs/architecture/hosting-mail-20261220.md — Vercel, Zone’i domeenikonto ja veel loomata support@selqiro.com.
 - docs/architecture/international-billing-20261219.md ja docs/featured-paid-opening.md — kinnitatud hinnad, 4orBuy OÜ, piiratud Energy ja rahvusvahelise arvelduse lahtised osad.
 - src/server/featured-pricing/README.md — hinnakataloog ja mitteostetav PREVIEW; tasuline tootmispääs suletud.
@@ -56,7 +56,7 @@ Proovi Minu ala → Reklaam teksti/pildi salvestamist, taasavamist ja eelvaadet 
 - Uudised koondab aktiivse profiili enda ja tema jälgitavate profiilide avaliku sisu. Mustandid, teised sama konto profiilid ja kordused ei lisandu vaikimisi. Algne avaldamine, muutmine/pikendamine ja teade pole sama sündmus. Serveri piiratud indekseeritud leheküljed ning 168 tunni perioodid säilivad.
 - Kasutaja kinnitatud esiletõstmise paik on Kuulutuste, Teenuste ja Töö kompaktse otsingu järel enne tavalisi tulemusi. Eraldi rida järgib sama riigi, päringu ja kategooria filtreid. Sama pakkumine jääb tavaloendis ühe korra loomulikku järjekorda ning kannab eristuvat märgist.
 - Esiletõstetud reas kuni 15 kaarti; telefonis üks ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulik külgkerimine, vabatahtlikud nooled ja klaviatuur. Vaata kõiki säilitab filtrid ja külastuse järjestuse. Automaatset liikumist ega püstkerimise ülevõtmist pole.
-- Järjekord: vastu võetud esiletõstmise rida/TEST/kujundus → suletud hinnastusalus → reklaami privaatne koostamine ja eelvaade → ühine tellimus, Energy ning makse/arve → avalik reklaamikoht ja avamiseelne lõpetamine. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne režiim jäävad eraldi töödeks.
+- Järjekord: vastu võetud esiletõstmise rida/TEST/kujundus → suletud hinnastusalus → reklaami privaatne koostamine ja eelvaade → ühine tellimus, Energy ning makse/arve → avalik reklaamikoht ja avamiseelne lõpetamine. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne otsingurežiim jäävad eraldi töödeks.
 - Tavaline osalemine ei sõltu Energy ostust. AI päringuteed jäävad suletuks. Privaatne esiletõstmise õigus ei usalda vanu owner-muudetavaid boost-välju; ainult aktiivse administraatori selge TEST-toiming. Praegune alus ei ava ostu, makset, Energy debiteerimist ega tasulist õigust.
 - 19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt. Baasost 100 Energy / 1 € ja EUR miinimum 1 € on käibemaksuga lõpphinnad; ühikute arv maksuosa eristamisel ei vähene. Sama stardihind era- ja ärikliendile. Müüja 4orBuy OÜ põhiandmed on arveldusplaanis kinnitatud; arvel kasutatav aadress, arvelduskontakt, väljamaksekonto, tehingupõhine maksukäsitlus, turud ning TTL on lahtised. Kataloog/PREVIEW ei ava ostu.
 - Nähtavusvaatlused on diagnostilised: nähtavas vahelehes vähemalt 50% kaardi geomeetrilisest vaatealast ühe katkematu sekundi vältel, filtripaneeli ajal peatatud. Fikseeritud päise/alumise riba kattuvad pikslid pole eraldi lahutatud. See ei tõenda inimese tähelepanu ega ole maksete alus.
@@ -71,7 +71,8 @@ Proovi Minu ala → Reklaam teksti/pildi salvestamist, taasavamist ja eelvaadet 
 - Üks sisselogimiskonto → üks valitud eraisiku VÕI ettevõtte avalik profiil; lisaprofiili loomine ei kuulu avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed ei ole avalik profiil. identity_id jääb sisemiseks omandivõtmeks; dokumentide otsus ei tõenda kontoavamise valiku paigaldust.
 - Rahvusvaheline arveldus: üks struktureeritud dokumendialus, kohaldatavad maksureeglid/vormingud ja automaatne raamatupidamise ülekanne. Maksevaluuta ega pakkumise sihtriik ei määra ostja maksustamise riiki. Stripe'i makse, maksuarvutus, deklareerimine ja maksude tasumine on eraldi. 300 tervitus-Energyt on ainult ettepanek; kavandatav ühekordsus käib konto, mitte profiili kohta.
 - Ostetav Energy on ainult Selqiro enda esiletõstmiseks ja reklaamiks. Ostmisel maksustamine on eelistatud üheotstarbelise paketi mudel, mille puhul maksukoht ja käibemaks peavad olema väljastamisel teada. Sama väärtuse kasutus ei loo uut käibemaksu; teenusetulu arvestus jääb eraldi. Paketi tulevaste kasutuste laiendamine ega tasuta grantide väljastamine ei ole selle otsusega kinnitatud.
-- Riigipõhine hinnastamine peab toetama nii esiletõstmist kui ka reklaami. Soovitus on sama toote ühine stardihind avatud turgudel ja hilisem riigierand. Hinna määrab kinnitatud näitamise sihtriik; arveldusriik ja valuuta on eraldi. Riigihind mõjutab uusi tellimusi, mitte varasema tellimuse tingimusi ega Energy saldot. Reklaami 200/800/2000 Energyt ja kuni kolme kampaania jagatud paik on kinnitamata ettepanekud.
+- Riigipõhine hinnastamine on nii esiletõstmise kui reklaami nõue. Hinna määrab näitamise sihtriik, arveldusriik ja valuuta on eraldi. Riigihind mõjutab uusi tellimusi, mitte varasemaid tingimusi või saldot. Reklaami 1/7/30 päeva 200/800/2000 Energyt ja 30 päeva ülempiir on kinnitatud; kuni kolm jagatud kampaaniat ja ettebroneerimise/pikenemise kord on soovitused.
+- Kõigi avatud riikide reklaam on eraldi kavand ühe rubriigi, fikseeritud riigiloendi/oma hinna ning iga riigi saadavuse kontrolliga; hind lahtine. See ei laienda tavalist otsingut ega esiletõstmist. Poliitiline/vägivaldne reklaam on välistatud; muu seaduslik toode, teenus, töö või üritus peab järgima sisureegleid. Praegune HTTPS-süntaksikontroll ei ole petukaitse. Automaatne ohukontroll, ülevaatus ja peatamine tuleb rakendada enne avalikku reklaami; täielikku turvalisust ei lubata.
 
 ## Keskkond
 

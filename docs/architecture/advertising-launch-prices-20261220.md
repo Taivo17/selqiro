@@ -1,6 +1,6 @@
 # Reklaami stardihinnad ja riigipõhine hinnastamine
 
-20.12.2026 · Europe/Tallinn · nõuete täpsustus ja uus hinnakirja ettepanek.
+20.12.2026 · Europe/Tallinn · ühe riigi reklaamihinnad kinnitatud; ostuperiood kuni 30 päeva.
 
 ## Otsuste staatus
 
@@ -10,20 +10,28 @@
 - **Varem kinnitatud:** esiletõstmise 1/7/30 päeva paketid maksavad vastavalt
   100/300/700 Energyt. Energy baasostuhind on 100 Energy / 1 € koos
   kohaldatava käibemaksuga. Tasuline teenus on endiselt suletud.
-- **Uus ettepanek, kasutaja kinnitust ootav:** alljärgnevad reklaamihinnad,
-  ühine reklaami stardihind avatud turgudel, ühe ostu ulatus, rotatsiooni
-  ülempiir, perioodi algus, automaatse pikenemise puudumine ja tagastusreegel.
+- **20.12 kasutaja kinnitas:** reklaami 1/7/30 päeva hinnad 200/800/2000
+  Energyt. Kasutaja soovib kuni ühekuulist ostu; paketi täpne ülempiir on
+  30 päeva, mitte erineva pikkusega kalendrikuu.
+- **Kasutaja sisusuund:** reklaamida võib seaduslikku toodet, teenust, tööd
+  või üritust; poliitilist ja vägivaldset reklaami ei lubata. Täpsed
+  sisukriteeriumid ja turvakontrollid on eraldi kavandis.
+- **Täiendavad ettepanekud:** ühine reklaami stardihind avatud turgudel,
+  ühe ostu täpne ulatus, rotatsiooni ülempiir, perioodi algus,
+  automaatse pikenemise puudumine, tulevase tasulise järjekorra piiramine
+  ja tagastusreegel. Rahvusvahelise reklaami võimalus on arutlusel;
+  selle hinnanumbreid pole kinnitatud.
   Dokument ei ava hinnakirja, turgu, makseid ega kampaaniaid.
 
 ## Hinnad
 
-| Kestus | Esiletõstmine: kinnitatud | Reklaam: ettepanek | Reklaami Energy baasostuväärtus koos KM-ga |
+| Kestus | Esiletõstmine: kinnitatud | Reklaam: kinnitatud ühe riigi stardihind | Reklaami Energy baasostuväärtus koos KM-ga |
 | --- | ---: | ---: | ---: |
 | 1 päev | 100 Energy | **200 Energy** | **2 €** |
 | 7 päeva | 300 Energy | **800 Energy** | **8 €** |
 | 30 päeva | 700 Energy | **2 000 Energy** | **20 €** |
 
-Reklaami hinnad on katsetamiseks mõeldud stardiettepanek. Portaali tegelik
+Kasutaja võttis need reklaami stardihinnad aluseks. Portaali tegelik
 auditoorium ja reklaami väärtus pole veel mõõtmisega tõendatud. Need summad
 ei ole prognoos reklaamija saadavate näitamiste, klikkide või müügi kohta.
 
@@ -33,20 +41,43 @@ rahalist kulu. Energy kulutamist ei tohi kuvada sama euroväärtuse uue
 rahalise ostuna. Üks konto kasutab ühist Energy saldot; reklaamile ei looda
 eraldi saldot ega riikide kaupa erinevaid Energy ühikuid.
 
+## Kestus ja hinnamuutus
+
+Müügis võivad olla 1, 7 ja 30 päeva paketid. Üks reklaami ost ei tohi
+ületada 30 päeva. Kinnitatud perioodi hinda ega kestust jooksvalt ei muudeta;
+uus hinnaversioon rakendub uutele ostudele. Maksimaalne kestus on äriline
+paindlikkusreegel, mitte põhjendus varasema lepingu ümberhindamiseks.
+
+Et 30-päevast piiri ei saaks vältida järjestikuste tulevikutellimustega,
+soovitame alguses ainult kontrolli järel aktiveeritavat ostu, ilma tasulise
+kuude kaupa ettebroneerimise ja automaatse pikenemiseta. Pikendamisel
+koostatakse uue hinnakirjaga uus pakkumine, mille kasutaja kinnitab.
+Need järjekorra ja pikendamise täpsed reeglid on veel ettepanekud.
+
 ## Reklaamipaketi ulatus — ettepanek
 
 Üks ost hõlmab **üht riiki, üht rubriiki ja üht määratud reklaamikohta**.
-Rubriik on Kuulutused, Teenused või Töö. Mitme riigi või rubriigi ühendpakett
-vajab tulevikus selgelt eristatavaid tellimuseridu ja nähtavat koguhinda.
+Rubriik on Kuulutused, Teenused või Töö. Kõiki reklaamile avatud riike hõlmav ühe rubriigi pakett on eraldi kavand:
+[rahvusvaheline reklaam](advertising-global-scope-20261220.md). Sellel oleks
+oma hinnaversioon, ostuga seotud riikide loend ning saadavuse kontroll igas
+riigis. Ülemaailmset hinnanumbrit ei ole kinnitatud. Mitme rubriigi ühendpakett
+jääb eraldi tulevaseks tööks.
 
 Reklaamikoht on jagatud. Samal ajal võib samas riigis, rubriigis ja
 reklaamikohas vahelduda **kuni kolm aktiivset kampaaniat**. See ülempiir
 ei luba kindlat näitamiste osakaalu ega klikkide arvu. Kuvamine peab järgima
 kokkulepitud ja kontrollitavat jaotust ning sisu sobivuse reegleid.
 
-Kui lubatud maht on täis, pakutakse järgmist vaba perioodi või ootenimekirja.
-Täis reklaamikohta ei müüda samaks ajaks üle. Ostja näeb enne kinnitamist,
-et tegu on jagatud nähtavusega, ning saab teada algus- ja lõpuaja.
+Kui lubatud maht on täis, näidatakse järgmist võimalikku aega või pakutakse
+tasuta ootenimekirja. See ei broneeri vana hinnaga tasulist tulevast perioodi;
+saadavuse tekkimisel koostatakse uus hinnapakkumine. Täis reklaamikohta ei
+müüda samaks ajaks üle. Ostja näeb enne kinnitamist jagatud nähtavuse
+tingimust ning algus- ja lõpuaja.
+
+Reklaami kontrolli saatmine ei lukusta hinda. Lõplik ostupakkumine antakse
+pärast vajalikku heakskiitu ja saadavuse kontrolli ning kehtib piiratud aja.
+Selle täpne kehtivusaeg määratakse enne müügi avamist. Nii ei teki pika
+ülevaatuse ootel varjatud vana hinnaga broneeringut.
 
 Periood algab pärast reklaami heakskiitmist **tegelikust aktiveerimisest**,
 mitte mustandi loomisest ega kontrolli saatmisest. Tavapärased kontrollid
@@ -111,10 +142,11 @@ reserveeri/kinnita/vabasta põhimõtet saab kasutada õige omandivõtmega;
 vanade proovikontode identiteete ega saldosid ei liideta selle töö käigus.
 Reklaamimustandi riigivalik ja eelvaade ei ole müügiloa ega tellimuse kinnitus.
 
-Enne tasulist avamist on vaja reklaamitingimuste kinnitust, mõõdetavat
+Enne tasulist avamist on vaja ülejäänud reklaamitingimuste kinnitust, mõõdetavat
 auditooriumi, serveri tellimust ja saadavuse kontrolli, ühekordset Energy
 arvestust, aktiveerimise/tagastamise teekonda ning valmis rahvusvahelist
-arveldust. Selle dokumendi salvestamine ei tõenda nende paigaldust.
+arveldust ning [reklaami ja sihtlingi turvakontrolle](advertising-safety-policy-20261220.md).
+Hindade kinnitamine ei tõenda nende ühenduste paigaldust.
 
 ## Võrdlustaust
 

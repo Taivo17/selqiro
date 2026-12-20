@@ -49,7 +49,7 @@ Leping: `docs/architecture/advertising-draft-20261220.md` ja
 `src/features/advertising-draft/README.md`. Verceli/Zone’i valik ning veel
 loomata postkast: `docs/architecture/hosting-mail-20261220.md`.
 
-## Riigihinnad ja reklaami stardiettepanek
+## Kinnitatud reklaamihinnad ja järgmised nõuded
 
 Kasutaja nõuab riigipõhiste hindade võimalust mõlemale tootele.
 Esiletõstmise suletud alus juba toetab baashinda, riigierandeid ning jõustumisega
@@ -58,15 +58,22 @@ Soovitus on kõigis avatud müügiriikides alguses sama tootehind; see ei ava
 müüki automaatselt kõigis riikides. Sihtriik, ostja arveldusriik ja valuuta
 on eraldi. Varasem tellimus ja Energy saldo ei muutu uue riigihinnaga.
 
-**Reklaami 1/7/30 päeva 200/800/2000 Energyt on ettepanek, mitte kinnitatud
-hinnakiri.** Sama kehtib jagatud paigutuse täpsete tingimuste kohta.
+**Kasutaja kinnitas ühe riigi reklaamile 1/7/30 päeva hinnad
+200/800/2000 Energyt ja kuni ühekuulise ostuperioodi**; täpne pakett on 30 päeva.
+Jagatud paigutuse, ettebroneerimise ja pikenemise täpsed reeglid on soovitused.
 Üksikasjad: `docs/architecture/advertising-launch-prices-20261220.md`.
+Kõigi avatud riikide reklaam vajab oma hinda ja turuulatust; kavand on
+`docs/architecture/advertising-global-scope-20261220.md`.
+Poliitiline ja vägivaldne reklaam on kasutaja soovil välistatud. Toodete,
+teenuste, töö ja ürituste reklaami ning sihtlinkide kontrollide kavand asub
+`docs/architecture/advertising-safety-policy-20261220.md`.
+Need kontrollid ja rahvusvaheline reklaam ei ole veel rakendatud.
 Kinnitatud esiletõstmise 100/300/700 Energyt säilib. Järgmine tehniline töö
 ühendab privaatse serverimustandi, kontrollitud reklaamimeedia ja versioonitud
 hinna püsiva tellimusega. Päris makse/arve, Energy arvestus ja reklaamikoha
 saadavus tuleb lõpetada enne tasulist aktiveerimist.
 
-Selle hinnastuse arutelu salvestus on ainult dokumentatsioon tööharul
+Hinnakinnituse ning rahvusvahelise reklaami/turvalisuse kavandite salvestus on ainult dokumentatsioon tööharul
 `work/reklaam-stardihinnad-20261220`; see ei vaja uut paigalduspakki.
 
 ## Varasem kujunduse vastuvõtt

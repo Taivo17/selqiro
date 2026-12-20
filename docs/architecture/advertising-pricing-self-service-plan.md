@@ -9,7 +9,13 @@ saama määrata riigipõhised hinnad. Esiletõstmise suletud hinnastusalus toeta
 juba baashinda ja jõustumisajaga riigierandeid. Reklaami hinnakiri ja ostuvoog
 pole rakendatud. Uus numbriline soovitus ning algne jagatud paigutuse mudel
 on kirjes `docs/architecture/advertising-launch-prices-20261220.md`.
-Reklaami 200/800/2000 Energyt ja ühine stardihind avatud riikides on ettepanekud.
+Kasutaja kinnitas 200/800/2000 Energyt 1/7/30 päevaks ning kuni ühekuulise
+ostu piirangu; kasutajaliidese täpne pakett on 30 päeva. Ühine stardihind
+avatud riikides ja jagatud paigutuse täpsed tingimused on soovitused.
+[Kõigi avatud riikide reklaam](advertising-global-scope-20261220.md) on eraldi
+arutlusel olev toode oma tulevase hinnaga. [Reklaami turvalisus ja sisureeglid](advertising-safety-policy-20261220.md)
+kirjeldavad kasutaja poliitilise/vägivaldse reklaami keeldu ning veel rakendamata
+kontrolle enne tasulist avamist.
 Kinnitatud esiletõstmise 100/300/700 Energyt säilib.
 
 ca488b7 paigaldab Minu ala kohaliku reklaamimustandi ja eelvaate. See nõuab
@@ -40,7 +46,7 @@ Riigihinna puudumisel kasutatakse baashinda ainult turul, kus teenus on teadliku
 
 **Hind järgib reklaami sihtriiki.** Eestis asuva teenuse esiletõstmine Eestis kasutab Eesti hinnakirja ka siis, kui reklaamija viibib Soomes. Kasutaja IP-aadress, seadme asukoht või maksekaardi päritolu ei muuda selle sama teenuse hinda. Arveldusriik on sihtriigist eraldi andmeväli; makse lõppsumma ja vajalikud maksuarvestuse valikud tuleb enne makset selgelt esitada.
 
-Selqiro pakkumise puhul tuleb sihtriik siduda pakkumise lubatud turuga. Välisreklaami puhul valib reklaamija sihtriigi nähtavalt. Alguses võib üks tellimus hõlmata üht riiki. Hilisem mitme riigi ost saab olla selgete riigipõhiste tellimuseridadega, mille hinnad liidetakse.
+Selqiro pakkumise puhul tuleb sihtriik siduda pakkumise lubatud turuga. Välisreklaami puhul valib reklaamija sihtriigi nähtavalt. Alguses võib üks tellimus hõlmata üht riiki. Kõigi avatud riikide reklaam on eraldi kavand oma fikseeritud hinnaga; riigipõhised sihtimisread ei tähenda selle paketi puhul kohalike hindade automaatset liitmist. Täpne ulatus, hinnaversioon ja iga riigi saadavus on dokumendis [rahvusvaheline reklaam](advertising-global-scope-20261220.md).
 
 ## Energy ja raha peavad jääma arusaadavaks
 
@@ -72,7 +78,7 @@ Hiljem võib kasutada mõnda ette määratud hinnataset. Üleminek vajaks piisav
 1. Kasutaja vajutab oma pakkumisel „Tõsta esile” või avab „Reklaami Selqiros”.
 2. Olemasoleva pakkumise sisu on eeltäidetud; välisreklaamile lisatakse sihtlink, lühike tekst ja pilt/logo.
 3. Sihtriigi ja paketi valimisel avaneb kohe selle turu hinnakiri koos kogukulu, perioodi ja eelvaatega. Hinna vaatamiseks ei pea kontot looma. Sama avalik hinnakiri on leitav ka eraldi „Hinnakiri” lehelt; pakkumise juurest avades on õige turg ja toode eeltäidetud.
-4. Ostu jaoks kinnitatakse e-post või kasutatakse olemasolevat sisselogimist. Server kontrollib seejärel omanikku, turgu, sisu avaldamiskõlblikkust, reklaamimahu saadavust ja hinnakirja.
+4. Ostu jaoks logib kasutaja sisse ning kinnitab e-posti, kui seda pole juba tehtud. Server kontrollib seejärel omanikku, turgu, sisu avaldamiskõlblikkust, reklaamimahu saadavust ja hinnakirja. Kontrolli saatmine ei lukusta hinda; piiratud kehtivusega lõplik ostupakkumine väljastatakse pärast vajalikku ülevaatust.
 5. Kasutaja kinnitab täpse tellimuse. Piisava Energy korral saab süsteem reserveerida/debiteerida seda olemasoleva arvestuse kaudu; puudujäägi ostmine toimub samas loogilises voos.
 6. Kinnitatud makse ja kontrollide järel reklaam aktiveerub või saab kokkulepitud algusaja. „Minu reklaamid” näitab olekut, algust, lõppu ja arvestust.
 
@@ -94,7 +100,9 @@ Olemasolevad asjakohasuse, blokeerimise, kehtivuse ja sama objekti kordumise vä
 
 Praegu piisab neljast arhitektuuriotsusest: avalik profiil on reklaamija jaoks valikuline; reklaami sihtriik on arveldusriigist eraldi; ost kasutab versioonitud hinnakirja; reklaami täitmine kasutab olemasolevat Energy arvestust ja üheselt seostatavat tellimust. Hinnakirja ja täisostuvoo rakendamine jääb reklaamietappi pärast profiili ning õiguste korrastamist.
 
-See kavand ei määra veel numbrilisi hindu, ei avalda uut hinnakirja, ei loo makseid ega reklaame ning ei kinnita konkreetse makseteenuse või maksuarvestuse valikut.
+Kinnitatud hinnanumbrid asuvad 20.12 stardihindade dokumendis. Käesolev kavand
+ise ei ava hinnakirja, makseid ega reklaame; tasulise tootmispääsu seadistus
+ja rahvusvahelise arvelduse eeldused jäävad eraldi tööks.
 
 
 ## Tehniliste põhimõtete allikad

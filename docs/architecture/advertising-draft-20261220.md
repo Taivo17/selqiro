@@ -29,7 +29,10 @@ Varem kinnitatud piiratud Energy ja rahvusvahelise arvelduse otsused säilivad.
 1. Koostamise ja eelvaate paigaldus ning kasutaja tegelik telefoni/arvuti katse.
 2. Ühine püsiv ostu- ja kasutustellimus ning Energy päritolu/arvestus.
    Reklaami privaatne serverimustand ja kontrollitud failid ühendatakse sama
-   omandimudeliga. Reklaami hind ja perioodid vajavad eraldi otsust.
+   omandimudeliga. Ühe riigi reklaami 1/7/30 päeva hinnad 200/800/2000 Energyt
+   on kasutaja kinnitanud; ostuperioodi ülempiir on 30 päeva. See on äriotsus,
+   mitte praeguse kohaliku mustandi ostuvõimekus. Rahvusvahelise reklaami
+   hind ja täiendavad paigutustingimused jäävad lahtiseks.
 3. Makse/tellimuse kinnituse järel avalik reklaamikoht koos selge sobivuse,
    saadavuse, kestuse ja peatamise loogikaga. Tasulise avamise eeldused
    on `docs/featured-paid-opening.md` ja rahvusvahelise arvelduse plaanis.
@@ -37,6 +40,16 @@ Varem kinnitatud piiratud Energy ja rahvusvahelise arvelduse otsused säilivad.
 Kohalik mustand ei ole alternatiiv serveri tellimusele. Täielik
 iseteenindus ja profiilita reklaamija teekond jäävad lõppeesmärgiks.
 Käsitsi e-kirjaga reklaamitellimuste põhivoogu ei taastata.
+
+## Avaldamiseelne järgmine nõue
+
+Kasutaja lubab toodete, teenuste, töö ja ürituste reklaami ning välistab
+poliitilise ja vägivaldse reklaami. Kohaliku mustandi HTTPS-kontroll ei tõenda
+sihtlehe usaldusväärsust. Serverimustandi järgmine etapp peab arvestama
+kindla reklaami/linkide versiooni, sisukontrolli, reklaamija ülevaatuse,
+ohuteadete ja peatamisega. Kavand: `advertising-safety-policy-20261220.md`.
+Kõigi avatud riikide variant on kirjes `advertising-global-scope-20261220.md`.
+Praegune mustand neid avaldamise ega rahvusvahelise ostu võimekusi ei ava.
 
 ## Säilivad varasemad otsused
 

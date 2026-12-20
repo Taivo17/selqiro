@@ -87,10 +87,11 @@ ostunuppu ega uut maksevaadet.
 20.12 kasutaja nõuab hilisemat riigipõhist hinnastamist nii esiletõstmisele
 kui ka reklaamile. Selle esiletõstmise aluse baashind ja riigierandid katavad
 nõude juba; reklaamitootele tuleb sama leping veel rakendada. Kinnitatud
-esiletõstmise hindu see ei muuda. Ühise reklaami stardihinna ning eraldi
-200/800/2000 Energy ettepanek on dokumendis
-`docs/architecture/advertising-launch-prices-20261220.md`; need reklaaminumbrid
-on kinnitamata. Riigihinna muutus ei kirjuta ümber vana tellimust ega saldot.
+esiletõstmise hindu see ei muuda. Ühise reklaami stardihinna soovitus ja kasutaja kinnitatud
+200/800/2000 Energy hinnad 1/7/30 päevaks on dokumendis
+`docs/architecture/advertising-launch-prices-20261220.md`; reklaami ühe ostu
+ülempiir on 30 päeva. Rahvusvahelise reklaami hind jääb eraldi ettepanekuks.
+Riigihinna muutus ei kirjuta ümber vana tellimust ega saldot.
 
 | Küsimus | Reegel |
 | --- | --- |
