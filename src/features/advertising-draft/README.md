@@ -20,6 +20,10 @@ Lisaprofiili ega uut rahakotti ei looda.
   lohistamist ning suurendust; ettevalmistatud teksti loetavust peab kontrollima.
 - Eelvaade näitab normaliseeritud sihtdomeeni. Näidis ei ava sihtlinki ega
   mõõda klikke. Reklaamija nimi ja märgis jäävad bänneripildist väljapoole.
+- Valmis reklaampilt kannab kogu nähtavat reklaamteksti nii arvutis kui ka
+  telefonis. Pildi all pole lisapealkirja ega kirjeldust; lühike pildikirjeldus
+  on ainult ekraanilugejale. Kirjelduse vormiväli ja nähtav reklaamtekst on
+  kujundusel „Pilt ja tekst”. Valiku vahetamine ei kustuta salvestatud teksti.
 - Pooliku mustandi võib teadlikult salvestada. Kohalik ulatus ilma kinnitatud
   kohata jääb poolikuks; eelvaate kontroll näitab puuduva valiku.
 

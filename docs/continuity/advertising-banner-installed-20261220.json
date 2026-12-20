@@ -1,0 +1,105 @@
+{
+  "format": "selqiro-advertising-banner-installed-v1",
+  "recorded_on": "20.12.2026 Europe/Tallinn",
+  "commit": "8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae",
+  "tree": "134fb9094a16ba43e8591fb062d2d49f7588381d",
+  "parent": "4c5795e21837bef8625925d10e3c0a448a5dfe37",
+  "receipt_sha256": "f800423b7e062f112e7d4ffdddc90f9f87f77937271baa73ca7104fa86a2d5f8",
+  "issued_package": {
+    "filename": "selqiro-reklaam-banner-20261220.zip",
+    "bytes": 62886,
+    "sha256": "164df608bcaa0d606e332c59059732ba1fb1fc0b1356d8483eb27edc069f6c3e",
+    "manifest_sha256": "b7a373d805b87a053e2749df646b7eab9839de0a9d1136febe61626537b16dc9",
+    "payloads_verified": 24,
+    "archive_entries": 26,
+    "runtime_source_binding": "18 accepted source blobs; 15 unchanged and 3 exact display-only adaptations",
+    "manifest_and_entrypoint_match_report": true
+  },
+  "audit_sha256": "aafefd64662d6f7eb7b3caa4c9c753f6b590a6cfd2fb20afc47c883c73422994",
+  "audit_status": "passed",
+  "installation": {
+    "stage": "complete",
+    "push": "verified",
+    "started_at_Europe_Tallinn": "2026-12-20T21:17:21.823000+02:00",
+    "finished_at_Europe_Tallinn": "2026-12-20T21:19:13.724000+02:00",
+    "duration_seconds": 111.901,
+    "receipt_vercel": "READY_NOT_CHECKED",
+    "receipt_browser": "NOT_CHECKED"
+  },
+  "checks": {
+    "tests": {
+      "tests": 78,
+      "suites": 0,
+      "pass": 78,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed; known stdout digest reconstructed",
+    "fresh_build_attempts": 1,
+    "fresh_build": "passed; Next.js 16.4.6",
+    "dependencies": "receipt input/build fingerprint identical; installation not performed",
+    "storage_operations": "not_performed"
+  },
+  "database": {
+    "status": "verified",
+    "request_stages": [
+      "preflight",
+      "apply",
+      "verify"
+    ],
+    "write_count": 1,
+    "nonce_bound_SQL_and_response_hashes_verified": true,
+    "separate_read_only_confirmation": true,
+    "readback_precedes_push": true,
+    "cli_pin_version": "2.117.0",
+    "cli_pin_record_matches_package": true,
+    "mutation_scope": "advertising valid-fields validator replacement; no storage or public/paid activation"
+  },
+  "push": "verified; one push, independent remote-main read matches the candidate",
+  "independent_source_bytes": {
+    "available_paths": 1468,
+    "prior_selected_inputs": 1363,
+    "complete_tree_and_index_output_identities": "verified",
+    "full_4569_file_fingerprint": "recorded by installer; not independently recomputed because unrelated historical blobs are not all locally available"
+  },
+  "external_evidence": {
+    "main": {
+      "commit": "8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae",
+      "source": "GitHub git/ref/heads/main separate read"
+    },
+    "vercel": {
+      "commit": "8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae",
+      "context": "Vercel",
+      "state": "success",
+      "source": "separate combined status read"
+    },
+    "user_deployment_screenshot": "8654bc3 / main / Ready 43s / Production",
+    "screenshot_sha256": [
+      "f0eb138171c85a2b5dd1dda47af36b347bca948619c1e840372d325b29f90b68",
+      "14230b321aa83c4ba026555efba5d887f74c5e0f001fd4c5d397c1e9378604ba",
+      "df550fc6fc5677aed7b897acd4017da5397d1e1effd8b38eb6fe1f9c83f1d0bd",
+      "0b871ae121047a0b900414982e432e1680f6f62205dce514e7a5b0d227e3328b",
+      "4bfae0b14a49c1aef2f2e99b3123142ad73932073be9137ae747ecadafb9e2a0",
+      "6c5fca636c22e325189b319c646fcaf23fd0f20c16191a2530ffe68bdc704fe5",
+      "34143e25e73afa3ac7360061cc78ce9d4410e568a6fae35e2a5a041122af21fe",
+      "f66b0f7966b5ad6981817881dbdd5887de6a9c7fb97815c69f7702d2a5a4f2ed"
+    ],
+    "visible_observations": [
+      "Existing image/text draft is visible in the desktop editor.",
+      "Prepared-image selection opens the wide editor and fitting controls.",
+      "Desktop preview is a 5:1 image strip with disclosure and destination below.",
+      "Phone preview selected on desktop is 2:1 and currently has the extra headline and description that the user requests to remove.",
+      "Phone-fit editor is visibly open in one desktop screenshot; unsaved-change state is visible."
+    ]
+  },
+  "limits": [
+    "Receipt Vercel/browser fields remain unchecked; independent remote and screenshot evidence are distinct.",
+    "Desktop use of the phone-preview toggle is not a physical-phone test.",
+    "Screenshots do not establish saving, reloading or cross-device restoration of the new fit settings.",
+    "Raw macOS runtime, index, installed dependency bytes and generated build output bytes are not independently accessible here.",
+    "No installer, SQL, old application tests or old build were rerun for acceptance."
+  ],
+  "next": "Apply the separately verified prepared-banner text-visibility correction; public advertising and paid activation remain closed."
+}

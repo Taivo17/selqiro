@@ -70,18 +70,18 @@ export default function AdvertisingFields({ fields, onChange, issues, disabled }
           {issue("headline")}
         </div>
 
-        <div>
+        {!banner ? <div>
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <label htmlFor={id("description")} className={labelClass}>{t(banner ? "bannerDescription" : "description")}</label>
+            <label htmlFor={id("description")} className={labelClass}>{t("description")}</label>
             {count("description")}
           </div>
           <textarea id={id("description")} name="description" value={fields.description}
             onChange={event => onChange("description", event.target.value)} maxLength={ADVERTISING_DRAFT_LIMITS.description}
             placeholder={t("descriptionPlaceholder")} rows={3} disabled={disabled}
-            className={`${inputClass} resize-y`} aria-required={!banner} aria-invalid={!!issues.description}
+            className={`${inputClass} resize-y`} aria-required="true" aria-invalid={!!issues.description}
             aria-describedby={describedBy("description", false, true)} />
           {issue("description")}
-        </div>
+        </div> : null}
 
         <div>
           <label htmlFor={id("destinationUrl")} className={`${labelClass} mb-2`}>{t("destinationUrl")}</label>

@@ -16,8 +16,14 @@ Reklaami koostamisel on kaks kujundust:
   Vanad salvestatud mustandid avanevad selle kujundusega.
 
 Mõlema juures jäävad nähtavale reklaami märgis, reklaamija nimi ja sihtdomeen.
-Lühike tekstiline sõnum on vajalik pildi sisule ligipääsuks ning telefoni
-loetavuse toetamiseks. Valmis bänneri lisakirjeldus võib jääda tühjaks.
+Kasutaja täpsustas pärast esimest paigaldust: valmis reklaampildi all ei
+näidata pealkirja ega lisakirjeldust ka telefonis. Reklaamija paigutab kogu
+nähtava pakkumise teksti valmis kujundusse. Lühike pildikirjeldus säilib
+ainult ekraanilugejale ning on mõlemas vaates visuaalselt peidetud.
+Pealkirja ja lühikirjelduse nähtav esitus kuulub „Pilt ja tekst” kujundusele.
+Selle kirjelduse vormiväli on bänneri puhul peidetud; väärtus jääb mustandisse
+alles, et kujunduse tagasivahetamine seda ei kaotaks. Salvestusvorming V3
+ning selle andmebaasivalidaator ei muutu.
 
 ## Mõõdud ja telefon
 

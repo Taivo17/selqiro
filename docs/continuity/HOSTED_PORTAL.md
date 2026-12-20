@@ -1,68 +1,69 @@
-# Selqiro — valmis reklaampildi ja paigutamise kandidaat
+# Selqiro — valmis reklaampilt ilma lisatekstita
 
-Seis: 20.12.2026 Europe/Tallinn. Production on endiselt vastu võetud
-4c5795e. Uus work/reklaam-banner-20261220 kandidaat lisab valmis reklaampildi
-ja eraldi arvuti-/telefonipaigutuse. Kandidaadi kontrollid on läbinud;
-Maci paigaldus ja päris portaali vastuvõtt pole veel toimunud.
+Seis: 20.12.2026 Europe/Tallinn. Paigaldatud bänneriversioon on **8654bc3**,
+puu `134fb9094a16ba43e8591fb062d2d49f7588381d`. Uus
+`work/reklaampilt-ilma-lisatekstita-20261220` parandab kasutaja soovil
+valmis reklaampildi teksti kuvamist. Kandidaat on kontrollitud; selle
+paranduse Maci paigaldus ja uus Production on veel kinnitamata.
 
-## Uus paigalduspakk ja kontroll
+## Uus paigalduspakk
 
-Paki selqiro-reklaam-banner-20261220.zip lahti Downloads-kausta ja käivita:
+Paki selqiro-reklaampilt-ilma-lisatekstita-20261220.zip lahti Downloads-kausta:
 
-    python3 -I -B "$HOME/Downloads/selqiro-reklaam-banner-20261220/uuenda.py" --publish
+    python3 -I -B "$HOME/Downloads/selqiro-reklaampilt-ilma-lisatekstita-20261220/uuenda.py" --publish
 
-Paigaldaja nõuab puhast main-haru paigaldatud 4c5795e juures. Uus kandidaat
-on selle otsene laps ning säilitab 264ccf9 vastuvõtudokumendid. Manifest
-seob täpse commit’i, puu, testid, kuus route’i ja SQL-failid. Käivitus teeb
-valitud kontrollid ja ühe värske build’i, kinnitab vana andmebaasikataloogi,
-muudab ühe tehinguga ainult valid_fields(text) V2/V3 tuge ning loeb tulemuse
-sõltumatult tagasi. Alles kinnitatud tulemuse järel saadetakse sama commit
-main’i. Tabeleid, kasutajaandmeid, RPC allkirju, Storage’i ega sõltuvusi ei
-muudeta. Ebaselget kirjutust, build’i ega push’i automaatselt ei korrata.
+Paigaldaja nõuab puhast main-haru paigaldatud 8654bc3 juures. Uus kandidaat
+on selle otsene järglane; täpne commit, puu, testid ja kaks route’i
+on seotud manifestiga. Käivitus teeb 14 olemasolevat mustanditesti,
+tööüleandmise kontrolli ja ühe värske build’i; kinnitatud tulemuse järel
+saadab sama commit’i main’i ning loeb remote’i tagasi. Andmebaasi,
+Storage’i ega sõltuvusi ei paigaldata. Varasemaid lõpetatud pakke ei korrata.
 
 Lõpus saada SAADA SEE FAIL real nimetatud JSON-raport. Kui raportit ei teki,
-saada täpne STOP-rida. Varasemad lõpetatud paketid ja päevikud jäävad alles.
+saada täpne STOP-rida. Varasemad ZIP-id, tööharud ja päevikud säilivad.
 
-## Bänneri nähtav käitumine
+## Kaks reklaamikujundust
 
-Uue mustandi valik on Valmis reklaampilt; vana V1/V2 mustand avaneb senise
-Pilt ja tekst kujundusega. Reklaamija saab valiku teadlikult muuta.
-Arvuti pildiala on 5:1 (soovitus 1600 × 320), telefoni pildiala 2:1.
-Üks pilt kasutab kaht eraldi paigutust. Kogu pilt on vaikevalik; Täida raam
-lubab lohistamist, suurendust ja asukoha liugureid, kuid võib teksti kärpida.
-Rakenda sobitus muudab vormi, Salvesta mustand talletab selle kontole.
+**Valmis reklaampilt:** nähtav sõnum on üleslaaditud kujunduse sees.
+Arvuti- ja telefonivaates ei lisata alla eraldi pealkirja ega kirjeldust.
+Väike „Reklaam”, avaldaja ja sihtdomeeni rida säilib. Vormis on lühike
+„Pildi kirjeldus ekraanilugejale”; seda teksti visuaalselt pildi all ei kuvata.
 
-Reklaami märgis, reklaamija nimi ja sihtdomeen jäävad pildist eraldi.
-Pildi põhisõnum tekstina on telefonis loetav ning ekraanilugejale kättesaadav.
-Puuduv pilt märgitakse eelvaate kontrollis; pooliku mustandi saab salvestada.
-Vahetatud pilt alustab mõlema vaate sobitamist uuesti. Sama pildi teadlik
-salvestamise korduskatse jätab paigutuse alles. Ajutine rakendamata sobitus
-peatab Salvesta-nupu ja kuulub lahkumishoiatusse. Loobu ei muuda mustandit.
+**Pilt ja tekst:** pealkiri ning lühikirjeldus on endiselt nähtavad.
+Kirjelduse väli kuvatakse ainult selles režiimis; kujunduste vahetamisel
+säilib varem sisestatud tekst. Kaardieeltöö, sobitused ja serverileping
+jäävad samaks. Arvuti 5:1 ja telefoni 2:1 kasutavad sama pilti eraldi
+paigutusega; Rakenda sobitus muudab vormi, Salvesta mustand salvestab kontole.
 
-Paigalduse järel kontrolli oma olemasoleva mustandi avamist, bänneri valikut,
-tervikpildi/raami täitmise ja Loobu/Rakenda käitumist, seejärel salvestamist
-ning teises seadmes taastumist. Arvuti/telefoni lüliti määrab eelvaate suhte
-ka siis, kui vaatad arvutieeltööd telefonis. Laia valmis kujunduse pisike
-tekst võib telefonis jääda raskesti loetavaks; eraldi teine telefonipilt
-pole selles väljalaskes lisatud.
+Uue paranduse paigaldamise järel kontrolli mõlemat eelvaate lülitit,
+kujunduste vahetamisel teksti säilimist ning salvestatud mustandit telefonis.
+Eelvaade on privaatne ega ava sihtlinki. Avaliku reklaami terviklink,
+ülevaatus, Web Risk/AI, vahetumine, hinnad, Energy ja maksed on edasine töö.
 
-## Kandidaadi kontrollid ja piir
+## Uue kandidaadi kontrollid
 
-78/78 rakenduse testi, 9/9 kohaliku PostgreSQL 17.6 testi ja 11/11
-paigalduspaki kontrolli läbisid. Sihitud ESLint ja üks värske Next.js 16.4.6
-build läbisid; build 19,63 sekundit. Kuus nõutud route’i on olemas ja
-1363 sisendit jäid kontrollide jooksul muutmata. Sõltumatu staatiline
-ristülevaatus hõlmas värske pildi/sessioni kaitset, Rakenda/Loobu/Salvesta
-käitumist ning privaatset eelvaadet. Minimeeritud tõend on
-proofs/advertising-banner-20261220/verification.json.
+14/14 olemasolevat mustandi/kujunduse testi, 9/9 offline-pakikontrolli,
+sihitud ESLint ja üks värske Next.js 16.4.6 build läbisid. Build 22,21 s;
+kaks nõutud route’i olemas ja 1332 sisendi uuesti kogutud inventuur muutumata.
+Sõltumatu staatiline ülevaatus kinnitas teksti kuvamise eristuse, säilivad
+mustandiväärtused, ekraanilugeja kirjelduse ja pildi tõrkeoleku.
+Tõend: `proofs/banner-text-20261220/verification.json`.
+Build kasutas sünteetilist keskkonda; päris seadme visuaalset testi ei väideta.
 
-Töötavat kohalikku brauserit pole: geomeetria, puutejuhtimine ja päris
-seadmete visuaalne vastuvõtt tuleb kinnitada portaalis. Native SQL kasutas
-ajutist kohalikku andmebaasi, build sünteetilisi keskkonnaväärtusi.
-Eelvaade jääb privaatseks ega ava sihtlinki. Kogu bänneri avalik link,
-sihtlingi kontroll, sisuhinnang, kampaania, ajastatud vahetus, Energy ja
-makse/arve jätkuvad järgmistes etappides. Kavand:
-docs/architecture/advertising-banner-20261220.md.
+## Eelmise bänneripaigalduse vastuvõtt
+
+8654bc3 Maci jooks lõppes 20.12.2026 kell 21.19.13 Tallinn: complete,
+78/78 testi, handoff, üks värske build, üks validaatori andmebaasitehing
+koos eraldi järelkontrolliga ning täpne kontrollitud push. Paketi ja raporti
+sidumised kontrolliti; sõltuvusi ja Storage’i ei paigaldatud. Raporti enda
+Verceli/brauseri väljad on kontrollimata, kuid eraldi main’i ja Verceli
+lugemine ning kasutaja Ready 43s / Production pilt kinnitavad sama commit’i.
+
+Kasutaja pildid näitavad arvutis mõlemat kujundust ja telefoni eelvaate
+lülitit. Need ei tõenda päris telefoni kontrolli ega uue paigutuse
+salvestamist/taastumist; nähtaval on ka salvestamata muudatusi.
+Minimeeritud vastuvõtt: `advertising-banner-installed-20261220.json`.
+Varasem `selqiro-reklaam-banner-20261220.zip` paigaldus on lõpetatud.
 
 ## Eelmine vastuvõetud avalik versioon: Minu teadete telefoniparandus
 

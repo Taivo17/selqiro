@@ -4944,3 +4944,38 @@ raport, Verceli sama commit’i Production ja päris seadmete paigutuse
 salvestamine/taastumine järgnevad. Eelvaade on jätkuvalt privaatne ja inertne.
 Avaliku bänneri terviklink ning sisu/pildi/paigutuse/linkiga seotud kontroll
 jäävad järgmiseks etapiks koos avaldamise, hinna, Energy ja maksetega.
+
+
+## 20.12.2026 — bänneripaigaldus vastu võetud; valmis pildil lisatekst eemaldatud
+
+8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae bänneripaigaldus on seotud
+väljastatud ZIP-i ja auditeeritud complete-raportiga. 78/78 testi, handoff,
+üks värske build, üks validaatori SQL-tehing koos eraldi readback’iga ja
+üks täpne push lõppesid 21.19.13 Tallinn. Eraldi main/Verceli lugemine
+ning kasutaja Ready 43s / Production pilt kinnitavad sama versiooni.
+Toorraportit ega kasutaja pilte ei avaldata. Minimeeritud vastuvõtt on
+advertising-banner-installed-20261220.json. Arvutis valitud telefoni
+ettevaade ei tõenda päris telefoni kasutust ega uue sobituse taastumist.
+
+Kasutaja täpsustas: valmis reklaampilt peab kandma kogu nähtavat sõnumit
+kujunduse sees. Uus UI-kandidaat eemaldab telefoni bänneri alt pealkirja ja
+kirjelduse; mõlemad vaated näitavad nüüd ainult pilti ning väikest
+reklaami/avaldaja/domeeni rida. Lühike pildikirjeldus jääb ekraanilugejale.
+Nähtav pealkiri ja kirjeldus kuuluvad Pilt ja tekst kujundusele. Kirjelduse
+sisestusväli on bänneris peidetud, olemasolev väärtus säilib vahetamisel.
+Kaardieeltöö, paigutuse loogika, V3, sessioon, server ja SQL ei muutu.
+
+14/14 olemasolevat mustandi/kujunduse testi, 9/9 offline-pakikontrolli,
+sihitud lint ja üks värske Next.js 16.4.6 build läbisid (22,21 s).
+1332 sisendi inventuur koguti iga kord uuesti; muutusi pole, kaks route’i
+olemas. Sõltumatu staatiline ülevaatus läbis. Tõend on
+proofs/banner-text-20261220/verification.json. Brauseri või päris seadme
+visuaalset testi ei väideta.
+
+Uus haru work/reklaampilt-ilma-lisatekstita-20261220 lähtub otse 8654bc3-st.
+selqiro-reklaampilt-ilma-lisatekstita-20261220.zip kasutab kontrollitud
+UI-paigaldaja loogikat; DB-, Storage- ega sõltuvuste paigaldussammu pole.
+Valmis varasemad paketid ja päevikud säilivad. Uue paranduse Maci raport,
+sama commit’i Production ja mõlema kujunduse tegelik vaade kinnitatakse
+hiljem. Avalik reklaam, lingikontroll ja tasulised võimalused on endiselt
+suletud; järgmine etapp seob ülevaatuse konkreetse reklaamiversiooniga.

@@ -1,0 +1,59 @@
+{
+  "format": "selqiro-banner-text-verification-v1",
+  "recorded_on": "20.12.2026 Europe/Tallinn",
+  "source_base": "8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae",
+  "candidate_branch": "work/reklaampilt-ilma-lisatekstita-20261220",
+  "status": "PASS",
+  "scope": [
+    "Prepared artwork has no visible headline/description underneath in either layout.",
+    "One hidden short image description supports screen readers.",
+    "Visible headline and description remain only in the image/text layout.",
+    "Hiding the description field preserves its value when switching formats."
+  ],
+  "checks": [
+    {
+      "name": "selected-tests",
+      "exit_code": 0,
+      "seconds": 0.87,
+      "log_sha256": "37d62394d5de82f27a1f7096e6c74e531c775df361cf089206bbb15097f7dedc",
+      "passed": 14
+    },
+    {
+      "name": "focused-eslint",
+      "exit_code": 0,
+      "seconds": 2.68,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fresh-build",
+      "exit_code": 0,
+      "seconds": 22.21,
+      "log_sha256": "d4ec61cad36607758a200ef37ecf4bb6828a26f658440bf9c0b18e907652b05d"
+    },
+    {
+      "name": "offline-release-adapter",
+      "passed": 9,
+      "exit_code": 0,
+      "evidence_sha256": "34a481254eee4fc0fdcbcc624cad67eb34f33edbc81e127774c144661b905e83",
+      "raw_log_captured": false,
+      "rerun": false
+    }
+  ],
+  "input_files": 1332,
+  "input_drift": [],
+  "inventory": "Eligible source/test/release paths recollected before and after; added, removed and modified paths compared.",
+  "inputs_sha256": "76522a14765ce03a2bbd5f8e53eb3912c474d86a8d50a5683850702c80eb00b1",
+  "source_verification_sha256": "9d90383103b6f9776cb83445ff46ce34ab91a7a963958f8cc5e19ba7752b39b6",
+  "required_routes": [
+    "/v2/my-area/page",
+    "/v2/my-area/advertising/page"
+  ],
+  "required_routes_present": true,
+  "review": "Independent static review passed: no visible banner-copy path, unchanged card preview, retained draft values, one accessible description, shared image-error fallback and bounded hidden-field validation.",
+  "limits": [
+    "Existing tests verify draft/presentation behavior; they do not prove browser layout.",
+    "Build used synthetic environment values. No browser, real Auth/Storage or physical-device acceptance is claimed.",
+    "No database, storage, dependency, public-ad, link-navigation, order, Energy or payment changes.",
+    "Candidate verification is separate from the user Mac installation and this new commit in Production."
+  ]
+}
