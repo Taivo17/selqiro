@@ -1,10 +1,13 @@
 import "server-only";
 import OpenAI from "openai";
-import {parseAdReviewAiAnalysis, parseAdReviewAiComposition, type AdReviewAiAnalysis, type AdReviewAiComposition,
+import {AD_DRAFT_LIMITS} from "../../entities/advertising-draft/model/protocol";
+import {parseAdReviewAiAnalysis, parseAdReviewAiComposition, type AD_REVIEW_AI_IMAGE_VIEWS, type AdReviewAiAnalysis, type AdReviewAiComposition,
   type AdReviewAiInput, type AdReviewAiUsage} from "../../entities/advertising-review-ai/model/protocol";
 import type {AdReviewAiConfig} from "./config";
 import {ANALYSIS_INSTRUCTIONS, COMPOSITION_INSTRUCTIONS, ANALYSIS_SCHEMA, COMPOSITION_SCHEMA} from "./prompts";
-export type AdReviewAiImage = Readonly<{view: "original" | "desktop" | "mobile"; dataUrl: string}>;
+export type AdReviewAiImage = Readonly<{view: typeof AD_REVIEW_AI_IMAGE_VIEWS[number]; dataUrl: string}>;
+const imagePrefix = "data:image/webp;base64,";
+const imageSequences = ["original", "original|mobile_original", "original|desktop|mobile", "original|mobile_original|desktop|mobile"];
 export type AdReviewAiProviderResult<T> = Readonly<{result: T; usage: AdReviewAiUsage}>;
 export type AdReviewAiProvider = Readonly<{
   analyze: (fields: object, images: readonly AdReviewAiImage[], signal?: AbortSignal) => Promise<AdReviewAiProviderResult<AdReviewAiAnalysis>>;
@@ -48,8 +51,11 @@ export function createAdReviewAiProvider(config: AdReviewAiConfig, suppliedClien
   }
   return Object.freeze({
     async analyze(fields, images, signal) {
-      if (images.length < 1 || images.length > 3 || images[0].view !== "original" || JSON.stringify(fields).length > 16000
-        || images.some(image => !/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(image.dataUrl) || image.dataUrl.length > 6000000))
+      if (images.length < 1 || images.length > 4 || !imageSequences.includes(images.map(image => image.view).join("|"))
+        || JSON.stringify(fields).length > 16000
+        || images.some(image => typeof image.dataUrl !== "string" || !/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(image.dataUrl)
+          || image.dataUrl.length > imagePrefix.length + 4 * Math.ceil((image.view === "original" || image.view === "mobile_original" ? AD_DRAFT_LIMITS.webBytes : 1000000) / 3))
+        || images.reduce((sum, image) => sum + image.dataUrl.length, 0) > 14000000)
         throw new AdReviewAiProviderError("invalid_result");
       const content: OpenAI.Responses.ResponseInputContent[] = [{type: "input_text", text: JSON.stringify({advertisement: fields})}];
       for (const image of images) content.push({type: "input_text", text: "IMAGE VIEW: " + image.view},

@@ -10,8 +10,9 @@ const {AdReviewAiProviderError}=load('src/server/advertising-review-ai/provider.
 const config={...base,appOrigin:origin,serviceKey:jwt('service_role')};
 const reverse=value=>Array.isArray(value)?value.map(reverse):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).reverse().map(([k,v])=>[k,reverse(v)])):value;
 function fixture(options={}){
-  const events=[],state={analysis:null,composition:null,revoked:false},web=Buffer.from('verified-private-image');
-  const review=f.review({communicationLanguage:'fi'}),record=f.record();
+  const events=[],state={analysis:null,composition:null,revoked:false},web=Buffer.from('verified-private-image'),phoneWeb=Buffer.from('verified-private-phone-image');
+  const review=f.review({communicationLanguage:'fi'}),initial=f.record();
+  let record=options.phoneImage?{...initial,draft:{...initial.draft,mobilePhoto:f.photo({id:f.V,name:'phone.webp'})}}:initial;
   const transport={authenticate:async(token,user)=>{events.push(['auth',token,user]);if(state.revoked)throw new AdDraftError('unauthorized');return options.wrongUser?f.I:f.U;},
     rpc:async(name,args)=>{
       events.push([name,args]);
@@ -35,14 +36,25 @@ function fixture(options={}){
       }
       throw Error('unexpected RPC '+name);
     }};
+  const readImage=command=>{
+    if(command.photoId===record.draft.photo.id)return web;
+    if(command.photoId===record.draft.mobilePhoto?.id){if(options.missingPhone)throw new AdDraftError('unavailable');return phoneWeb;}
+    throw new AdDraftError('conflict');
+  };
   const reviews={adminDetail:async()=>{events.push(['detail']);return {review,record,identityId:f.I};},
-    adminPhoto:async(token,command)=>{events.push(['photo',command]);return web;},
+    adminPhoto:async(token,command)=>{events.push(['photo',command]);return readImage(command);},
     ownerRead:async()=>{events.push(['ownerRead']);return {review,currentRevision:f.N};}};
-  const drafts={ownerRead:async()=>{events.push(['draftRead']);return {record};},ownerPhoto:async(token,command)=>{events.push(['ownerPhoto',command]);return web;}};
+  const drafts={ownerRead:async()=>{events.push(['draftRead']);return {record};},ownerPhoto:async(token,command)=>{events.push(['ownerPhoto',command]);return readImage(command);}};
   const provider={analyze:async(fields,images)=>{events.push(['provider-analysis',fields,images]);if(options.revokeDuringProvider)state.revoked=true;
     if(options.providerError)throw options.providerError;return {result:f.analysis(options.analysisResult),usage:f.usage()};},
     compose:async input=>{events.push(['provider-compose',input]);return {result:f.composition({...input}),usage:f.usage()};}};
-  const renderImages=async bytes=>{events.push(['render']);assert.deepEqual(bytes,web);return (options.originalOnly?['original']:['original','desktop','mobile']).map(f.image);};
+  const renderImages=async(bytes,fields,photo,signal,mobile)=>{
+    events.push(['render']);assert.deepEqual(bytes,web);assert.equal(photo.id,record.draft.photo.id);assert.equal(fields,record.draft.fields);
+    if(options.phoneImage){assert.deepEqual(mobile.bytes,phoneWeb);assert.deepEqual(mobile.photo,record.draft.mobilePhoto);}
+    else assert.equal(mobile,null);
+    if(options.replacePhoneAfterRender)record={...record,draft:{...record.draft,mobilePhoto:{...record.draft.mobilePhoto,id:f.requestId}}};
+    return ['original',...(options.phoneImage?['mobile_original']:[]),...(options.originalOnly?[]:['desktop','mobile'])].map(f.image);
+  };
   return {events,state,review,service:createAdReviewAiService(config,{transport,reviews,drafts,provider,renderImages,nextId:()=>f.requestId,
     aiConfig:options.disabled?null:f.aiConfig})};
 }
@@ -58,6 +70,30 @@ test('analysis reserves exact version and budget before media/provider work and 
   assert.equal(provider[1].communicationLanguage,'fi');assert.equal(provider[1].destinationUrl,'https://example.com/pakkumine');
   for(const field of ['centerId','identityId','userId','objectPath','sha256','token','photo'])assert.equal(provider[1][field],undefined);
   assert.ok(!names(x).some(n=>/decide|publish|energy|activate/i.test(n)));
+});
+test('admin analysis reads both exact submitted assets before rendering and labels the distinct phone original',async()=>{
+  const x=fixture({phoneImage:true});const result=await x.service.analyze('captured',f.analyze());
+  assert.equal(result.analysis.state,'completed');
+  const reads=x.events.filter(e=>e[0]==='photo').map(e=>e[1]);
+  assert.deepEqual(reads.map(read=>read.photoId),[f.P,f.V]);
+  for(const read of reads){assert.equal(read.reviewId,f.R);assert.equal(read.expectedVersion,f.R);assert.equal(read.expectedIdentityId,f.I);}
+  assert.ok(names(x).lastIndexOf('photo')<names(x).indexOf('render'));
+  assert.ok(names(x).lastIndexOf('detail')<names(x).indexOf('provider-analysis'));
+  const [,fields,images]=x.events.find(e=>e[0]==='provider-analysis');
+  assert.equal(fields.mobileUsesSeparateImage,true);
+  assert.deepEqual(fields.imageViewsPresented,['original','mobile_original','desktop','mobile']);
+  assert.deepEqual(images.map(image=>image.view),fields.imageViewsPresented);
+  for(const field of ['photo','mobilePhoto','photoId','mobilePhotoId','objectPath','sha256','token','identityId'])assert.equal(fields[field],undefined);
+  assert.equal(names(x).filter(name=>name==='provider-analysis').length,1);
+});
+test('a missing selected phone image or a phone replaced during rendering stops before the provider',async()=>{
+  for(const [options,error] of [[{missingPhone:true},'provider_failed'],[{replacePhoneAfterRender:true},'interrupted']]){
+    const x=fixture({phoneImage:true,...options});const result=await x.service.analyze('captured',f.analyze());
+    assert.equal(result.analysis.state,'failed');assert.equal(result.analysis.error,error);assert.equal(result.analysis.result,null);
+    assert.equal(names(x).includes('provider-analysis'),false);
+    if(options.missingPhone)assert.equal(names(x).includes('render'),false);
+    assert.ok(!names(x).some(name=>/decide|publish|energy|activate/i.test(name)));
+  }
 });
 test('disabled provider preserves authenticated manual review without claims or private-image reads',async()=>{
   const x=fixture({disabled:true});const result=await x.service.analyze('captured',f.analyze());
@@ -99,6 +135,14 @@ test('AI cannot claim it inspected a derived view that was not actually supplied
   const x=fixture({originalOnly:true,analysisResult:{verdict:'attention',findings:[finding]}});
   const result=await x.service.analyze('captured',f.analyze());assert.equal(result.analysis.state,'failed');assert.equal(result.analysis.error,'invalid_result');
 });
+test('a phone-original finding is stored only when that original was actually supplied',async()=>{
+  const finding={code:'claim_needs_clarification',view:'mobile_original',evidence:'Telefonipildil on teine hind.',explanationEt:'Hinnad erinevad.',suggestionEt:'Ühtlusta pakkumise hind.'};
+  for(const phoneImage of [false,true]){
+    const x=fixture({phoneImage,analysisResult:{verdict:'attention',findings:[finding]}}),result=await x.service.analyze('captured',f.analyze());
+    assert.equal(result.analysis.state,phoneImage?'completed':'failed');
+    if(phoneImage)assert.deepEqual(result.analysis.result.findings,[finding]);else assert.equal(result.analysis.error,'invalid_result');
+  }
+});
 test('stale finish and lost acknowledgements never trigger another provider call',async()=>{
   const stale=fixture({staleFinish:true});await assert.rejects(stale.service.analyze('captured',f.analyze()),e=>e.code==='conflict');
   assert.equal(stale.state.analysis.result,null);assert.equal(stale.state.analysis.state,'stale');
@@ -125,6 +169,14 @@ test('automatic owner analysis is an internal claim followed by an explicit awai
   assert.ok(task);assert.ok(!names(x).includes('provider-analysis'));
   assert.equal(x.events.find(e=>e[0]==='claim_advertising_review_ai_v1')[1].p_actor_mode,'owner');
   await task.run();assert.equal(x.state.analysis.state,'completed');assert.ok(names(x).includes('ownerPhoto'));assert.ok(!names(x).includes('photo'));
+});
+test('automatic owner analysis reads the two selected photos from the same immutable draft revision',async()=>{
+  const x=fixture({phoneImage:true}),task=await x.service.prepareAutomatic('captured',f.actor,x.review);
+  await task.run();assert.equal(x.state.analysis.state,'completed');
+  const reads=x.events.filter(e=>e[0]==='ownerPhoto').map(e=>e[1]);
+  assert.deepEqual(reads.map(read=>read.photoId),[f.P,f.V]);
+  for(const read of reads){assert.equal(read.revision,f.N);assert.equal(read.expectedIdentityId,f.I);}
+  assert.equal(names(x).includes('photo'),false);assert.equal(names(x).filter(name=>name==='provider-analysis').length,1);
 });
 test('after lifecycle schedules only new submissions and never blocks on unavailable AI preparation',async()=>{
   const scheduled=[],calls=[];const service={prepareAutomatic:async()=>{calls.push('prepare');return {run:async signal=>{calls.push('run');assert.equal(signal.aborted,false);}};}};

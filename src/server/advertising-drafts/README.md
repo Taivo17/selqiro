@@ -60,6 +60,37 @@ change photo ownership, upload identities or public visibility. The incremental
 validator under catalog guards. Existing tables, RPC signatures, Storage rules,
 asset lifecycle and the historical `advertising-drafts-v1` release are unchanged.
 
+## Optional phone image
+
+One main image remains required for submission. A draft can additionally attach
+one phone image from the same account, active identity and draft. Both card and
+banner formats retain the optional role; switching formats does not drop an
+asset. The phone preview uses the main image when the optional image is absent.
+Banner frames remain desktop 5:1 and phone 2:1, with the existing independent
+presentation fits.
+
+Saved draft JSON adds `mobilePhoto` only when a phone asset is attached, so old
+one-image records keep their exact shape. New save commands send
+`mobilePhotoId: <UUID>|null`; explicit null removes the optional role. A legacy
+command which omits `mobilePhotoId` retains an existing phone reference instead
+of silently removing it. Deleting the draft removes both roles. A non-null
+phone reference requires a different, non-null main reference.
+
+The incremental `advertising-mobile-image-v1` database release adds one nullable
+column, its role constraint and reference index, and eleven bounded function
+replacements. Apply that guarded release before deploying clients which send
+the new field. All existing RPC signatures, API permissions, immutable Storage
+keys and private upload limits are retained. Historical release files stay
+unchanged.
+
+Owner and administrator image reads accept either exact attached asset and
+recheck the same draft/review version after reading the bytes. Save locks both
+old and new role selections in deterministic asset order, and cleanup protects
+both attached references. The review snapshot includes a phone descriptor only
+when present, preserving legacy single-image review hashes. Changing either
+asset makes the previous review and any pending AI result stale. Current save
+acknowledgements verify both requested IDs; unknown writes remain readback-only.
+
 ## Private image lifecycle
 
 The existing private bucket `listing-publication-private` is reused only under

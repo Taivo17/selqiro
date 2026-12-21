@@ -22,10 +22,12 @@ export function adDraftRecord(value: unknown, keys: readonly string[], code: AdD
 export type AdDraftActor = Readonly<{expectedUserId: string; expectedIdentityId: string}>;
 export type AdDraftPhoto = Readonly<{id: string; name: string; type: "image/webp"; lastModified: number;
   byteLength: number; width: number; height: number; sha256: string}>;
-export type AdDraftContent = Readonly<{draftId: string; contentRevision: string; fields: string; photo: AdDraftPhoto | null}>;
+export type AdDraftContent = Readonly<{draftId: string; contentRevision: string; fields: string; photo: AdDraftPhoto | null;
+  mobilePhoto?: AdDraftPhoto | null}>;
 export type AdDraftRecord = Readonly<{revision: string; savedAt: number; draft: AdDraftContent | null}>;
 export type AdDraftSave = AdDraftActor & Readonly<{expectedRevision: string | null; nextRevision: string;
-  draft: Readonly<{draftId: string; contentRevision: string; fields: string; photoId: string | null}> | null}>;
+  draft: Readonly<{draftId: string; contentRevision: string; fields: string; photoId: string | null;
+    mobilePhotoId?: string | null}> | null}>;
 export type AdDraftUpload = AdDraftActor & Readonly<{expectedRevision: string | null; draftId: string; photoId: string;
   name: string; lastModified: number; sourceSha256: string; sourceBytes: number;
   sourceMime: "image/jpeg" | "image/png" | "image/webp"; imageBase64: string}>;
@@ -62,11 +64,15 @@ export function copyAdDraftSave(value: unknown): AdDraftSave {
   const r = adDraftRecord(value, [...AD_ACTOR_KEYS, "expectedRevision", "nextRevision", "draft"]), a = actor(r);
   if (!nullableId(r.expectedRevision) || !adDraftUuid(r.nextRevision) || r.nextRevision === r.expectedRevision) return adDraftFail("input");
   if (r.draft === null) return {...a, expectedRevision: r.expectedRevision as string | null, nextRevision: r.nextRevision, draft: null};
-  const d = adDraftRecord(r.draft, ["draftId", "contentRevision", "fields", "photoId"]);
+  const hasMobile = typeof r.draft === "object" && r.draft !== null && Object.hasOwn(r.draft, "mobilePhotoId");
+  const d = adDraftRecord(r.draft, ["draftId", "contentRevision", "fields", "photoId", ...(hasMobile ? ["mobilePhotoId"] : [])]);
   if (!adDraftUuid(d.draftId) || !adDraftUuid(d.contentRevision) || !nullableId(d.photoId)) return adDraftFail("input");
+  if (hasMobile && (!nullableId(d.mobilePhotoId) || (d.mobilePhotoId !== null
+    && (d.photoId === null || d.mobilePhotoId === d.photoId)))) return adDraftFail("input");
   parseAdDraftFields(d.fields);
   return {...a, expectedRevision: r.expectedRevision as string | null, nextRevision: r.nextRevision,
-    draft: {draftId: d.draftId, contentRevision: d.contentRevision, fields: d.fields as string, photoId: d.photoId as string | null}};
+    draft: {draftId: d.draftId, contentRevision: d.contentRevision, fields: d.fields as string, photoId: d.photoId as string | null,
+      ...(hasMobile ? {mobilePhotoId: d.mobilePhotoId as string | null} : {})}};
 }
 export function copyAdDraftUpload(value: unknown): AdDraftUpload {
   const r = adDraftRecord(value, [...AD_ACTOR_KEYS, "expectedRevision", "draftId", "photoId", "name", "lastModified", "sourceSha256", "sourceBytes", "sourceMime", "imageBase64"]), a = actor(r);

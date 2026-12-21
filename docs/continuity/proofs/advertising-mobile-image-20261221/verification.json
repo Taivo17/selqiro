@@ -1,0 +1,115 @@
+{
+  "format": "selqiro-advertising-mobile-image-verification-v1",
+  "recorded_on": "2026-12-21",
+  "status": "passed",
+  "base_commit": "170733a13a095105e0bdb7d586971a7bfe875b70",
+  "candidate_branch": "work/reklaami-telefonipilt-20261221",
+  "scope": "One optional private phone image with main-image fallback; one draft and review version; unchanged 5:1 desktop and 2:1 phone frames.",
+  "node": {
+    "command": [
+      "node",
+      "--test",
+      "tests/advertising-draft/creative.test.cjs",
+      "tests/advertising-draft/presentation.test.cjs",
+      "tests/advertising-draft/session.test.cjs",
+      "tests/advertising-draft/owner-navigation.test.cjs",
+      "tests/advertising-draft/store.test.cjs",
+      "tests/advertising-draft/server-store.test.cjs",
+      "tests/advertising-server/protocol.test.cjs",
+      "tests/advertising-server/server.test.cjs",
+      "tests/advertising-review/protocol.test.cjs",
+      "tests/advertising-review/server.test.cjs",
+      "tests/advertising-review/client.test.cjs",
+      "tests/advertising-review-ai/protocol.test.cjs",
+      "tests/advertising-review-ai/server.test.cjs",
+      "tests/advertising-review-ai/provider.test.cjs",
+      "tests/advertising-review-ai/images.test.cjs",
+      "tests/advertising-review-ai/client.test.cjs",
+      "tests/advertising-mobile-image/protocol.test.cjs",
+      "tests/advertising-mobile-image/server.test.cjs"
+    ],
+    "tests": 220,
+    "passed": 220,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "7c0ec12de36e5ea53b4a4fdc7a956df87e9c90023035739068fe634d58ddf5e1"
+  },
+  "native_sql": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "engine": "PostgreSQL 17.6",
+    "synthetic_data_only": true,
+    "exact_allowlist_verified": true,
+    "legacy_approved_snapshots_retained": true,
+    "baseline_sha256": "11c5ff34886479eee4ccdbad3797c86a4f4bc93ff3ed806c8533cfff883dbfeb",
+    "installed_sha256": "b9880dccdf1b466c5c1ec76aef657a83266d6ce65a5a64d9498bf01e8fd8362f"
+  },
+  "offline_installer": {
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "source_sha256": {
+      "scripts/releases/advertising_mobile_image/package.py": "a766e352433777f0ee8472b1602cce4eec2b7c4780ca0872c98c2b177645c1fd",
+      "scripts/releases/advertising_mobile_image/settings.py": "8cea6334b174939cdf9229d0840dcae233db569cfdc3f3bed50f32dc35161ad1",
+      "tests/advertising-mobile-image-release/package.test.py": "f40e216b609eb05d55f84b957be3315358cbf0830c5d554b58db92e392242d15"
+    },
+    "independent_adapter_review": "passed"
+  },
+  "browser": {
+    "tests": 11,
+    "passed": 11,
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "errors": 0,
+    "external_requests": 0,
+    "proof": "browser.json",
+    "production_css_matches_final_build": true,
+    "root_visual_review": [
+      "owner-optional-control-390.png",
+      "admin-phone-1280.png"
+    ]
+  },
+  "build": {
+    "command": "node node_modules/next/dist/bin/next build",
+    "next_version": "16.4.6",
+    "node_version": "v24.24.0",
+    "exit_code": 0,
+    "seconds": 102.771,
+    "runtime_inputs_count": 999,
+    "runtime_inputs_proof": "runtime-inputs.json",
+    "runtime_source_unchanged": true,
+    "documentation_only_input_change": [
+      "src/features/advertising-review/README.md"
+    ],
+    "log_sha256": "2c7323fd3fb617985d9985dffdafe533d00d0f9dfda7c11dbbd4ae8431d25ace",
+    "required_routes": {
+      "/v2/my-area/page": "app/v2/my-area/page.js",
+      "/v2/my-area/advertising/page": "app/v2/my-area/advertising/page.js",
+      "/v2/admin/advertising/page": "app/v2/admin/advertising/page.js",
+      "/api/v2/advertising-drafts/[action]/route": "app/api/v2/advertising-drafts/[action]/route.js",
+      "/api/v2/advertising-review/[action]/route": "app/api/v2/advertising-review/[action]/route.js",
+      "/api/v2/advertising-review-ai/[action]/route": "app/api/v2/advertising-review-ai/[action]/route.js"
+    }
+  },
+  "lint": {
+    "changed_client_files": "passed",
+    "changed_ai_files": "passed",
+    "shared_protocol_and_draft_service": "passed"
+  },
+  "runtime_authority": "Accepted installer runtime reused; seven display literals changed without control-flow changes. One database apply and independent readback precede the exact main push.",
+  "not_exercised": [
+    "User Mac installation",
+    "Hosted database migration",
+    "Vercel Production deployment",
+    "Physical-device acceptance",
+    "Live AI provider calls"
+  ],
+  "legacy_behavior": "Single-image JSON and snapshot digests unchanged; legacy omitted phone save field preserves an existing phone, explicit null removes it.",
+  "public_advertising": "closed",
+  "paid_activation": "closed",
+  "api_environment_changes": false
+}

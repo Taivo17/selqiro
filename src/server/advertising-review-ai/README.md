@@ -54,8 +54,10 @@ review decision. Responses are private and non-cacheable.
 The existing review API now calls additive v2 wrappers. These preserve the old
 v1 routines and JSON while adding communication-language and reason-bundle
 metadata to new clients. Private media still goes through the existing v1
-photo-binding RPC. Its before/after authorization, object-path derivation, exact
-byte length and SHA-256 integrity checks remain in use.
+photo-binding RPCs, extended by the optional-phone-image release to accept either
+exact submitted photo role. Their before/after authorization, object-path
+derivation, exact byte length and SHA-256 integrity checks remain in use. A second
+image requires its own bound read; it cannot select an unrelated private asset.
 
 ## Communication and moderation reasons
 
@@ -102,28 +104,49 @@ IDs, Storage paths, media digests, authentication tokens, private messages and
 Energy data are excluded. The destination address may be present as text; it is
 never fetched by this module.
 
-For a prepared banner, the image worker supplies:
+For a prepared banner, the image worker supplies these roles in order:
 
-1. The unchanged verified original WebP.
-2. A 1,600 × 320 desktop image using the saved 5:1 fit.
-3. A 720 × 360 phone image using the saved 2:1 fit.
+| Role | Source and shape |
+| --- | --- |
+| `original` | The unchanged verified main WebP. |
+| `mobile_original` | The unchanged verified optional phone WebP, only when selected. |
+| `desktop` | A 1,600 × 320 render of the main image using the saved 5:1 fit. |
+| `mobile` | A 720 × 360 render of the phone image when selected, otherwise the main image, using the saved 2:1 fit. |
+
+An absent phone image keeps the existing three-image input. A selected phone image
+adds one original, for at most four images. Its missing, changed or invalid bytes
+fail the analysis instead of silently substituting the main image. Both originals
+are checked against their own saved descriptors before rendering. The complete
+saved record is read again after rendering and compared before any provider call.
 
 The source crop uses the same shared focus/zoom geometry as the preview. Native
 extraction rounds outward by at most one source pixel, then resizes the bounded
 region. A `contain` view retains the whole picture. Derived transparency is
 composited onto the same neutral `#f5f5f5` background as the browser banner.
-Card advertisements supply
-only the original; the instructions explicitly forbid claiming to inspect an
-unsupplied desktop/phone render. The server also rejects findings that cite an
-image view it did not send. These are image-layout aids, not screenshots of a
-fully rendered browser card.
+Card advertisements supply the main original and, when selected, the phone
+original. The instructions explicitly forbid claiming to inspect an unsupplied
+desktop/phone render. The server also rejects findings that cite an image view it
+did not send, including `mobile_original` when no separate phone image exists.
+These are image-layout aids, not screenshots of a fully rendered browser card.
+
+The advisory policy `selqiro-ad-review-assist-20261221-v2` compares the originals
+with the form text and each other for contradictory offers, prices or essential
+conditions. Different layouts and shorter wording are allowed. Crop findings
+compare each final view with its own source image, so a phone design is not
+mistakenly compared with the desktop design. Language extraction distinguishes
+main-image text, phone-image text and form text.
 
 The native sharp worker runs as an isolated child process without application
-environment variables or credentials. Input is bounded to the existing private
-4 MiB WebP limit, dimensions to 2,048 × 2,048, output to fixed frame sizes and
-bounded bytes, and execution to a six-second process deadline. A timed-out
-process is killed; the local busy lock remains until it actually closes. Decoder
-errors are reduced to a fixed error and never returned or logged verbatim.
+environment variables or credentials. Each source is bounded to the existing
+private 4 MiB WebP limit and dimensions to 2,048 × 2,048. Output uses fixed frame
+sizes with at most 1,000,000 bytes per derived frame. A shared-image banner uses
+one worker; separate images use two sequential workers, each rendering only its
+own view. Both workers share one six-second rendering budget. A timed-out process
+is killed; the local busy lock remains until it actually closes. The provider
+adapter accepts only the one-, two-, three- or four-image role sequence appropriate
+to the supplied originals and frames, with independently bounded original/render
+payloads and at most 14,000,000 data-URL characters in total. Decoder errors are
+reduced to a fixed error and never returned or logged verbatim.
 
 The structured analysis contains original-language extraction, detected language
 codes, an Estonian translation and summary, bounded findings with evidence and
@@ -192,9 +215,12 @@ The Node suites under `tests/advertising-review-ai` use synthetic provider repli
 a synthetic SDK fetch, in-memory authority boundaries and generated image pixels.
 They cover strict schemas, language/reason binding, provider request options,
 malformed/refused/incomplete output, uncertain cost, concurrency/readback behavior,
-bearer revocation, stale versions, automatic applied-only scheduling, image
-geometry and real isolated sharp decoding. No real advertisement was sent to an
-AI provider during those tests.
+bearer revocation, stale versions, automatic applied-only scheduling, two-asset
+owner/admin binding, selected-image read failures, phone changes before provider
+work, image geometry and real isolated sharp decoding. Generated distinct-color
+bitmaps verify that each rendered view uses its corresponding source; separate
+phone hash, length and dimension mismatch tests ensure failure without fallback.
+No real advertisement was sent to an AI provider during those tests.
 
 Native SQL tests and release-catalog checks live under the additive
 `advertising-review-ai-v1` release. They verify database authority, immutable

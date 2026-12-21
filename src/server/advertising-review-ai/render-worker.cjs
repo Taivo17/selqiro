@@ -5,7 +5,8 @@ const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join('|')===keys.slice().sort().join('|');
 async function render(raw){
   if(!exact(raw,['source','width','height','views'])||typeof raw.source!=='string'||!/^[A-Za-z0-9+/]+=*$/.test(raw.source)
-    ||!integer(raw.width,1,2048)||!integer(raw.height,1,2048)||!Array.isArray(raw.views)||raw.views.length!==2)throw 0;
+    ||!integer(raw.width,1,2048)||!integer(raw.height,1,2048)||!Array.isArray(raw.views)||raw.views.length<1||raw.views.length>2
+    ||!['desktop','mobile','desktop|mobile'].includes(raw.views.map(v=>v?.view).join('|')))throw 0;
   const source=Buffer.from(raw.source,'base64');
   if(source.length>4*1024*1024||source.toString('base64')!==raw.source)throw 0;
   const sharp=require('sharp');sharp.cache(false);sharp.concurrency(1);
@@ -13,9 +14,9 @@ async function render(raw){
   const metadata=await sharp(source,options).metadata();
   if(metadata.format!=='webp'||metadata.width!==raw.width||metadata.height!==raw.height||(metadata.pages??1)!==1)throw 0;
   const output=[];
-  for(let index=0;index<2;index++){
-    const v=raw.views[index],width=index===0?1600:720,height=index===0?320:360;
-    if(!exact(v,['view','width','height','crop'])||v.view!==(index===0?'desktop':'mobile')||v.width!==width||v.height!==height)throw 0;
+  for(const v of raw.views){
+    const width=v.view==='desktop'?1600:720,height=v.view==='desktop'?320:360;
+    if(!exact(v,['view','width','height','crop'])||v.width!==width||v.height!==height)throw 0;
     let image=sharp(source,options).timeout({seconds:3});
     if(v.crop!==null){
       const c=v.crop;

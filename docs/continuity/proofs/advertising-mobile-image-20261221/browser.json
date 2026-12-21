@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "passed": 11,
+  "results": [
+    {
+      "name": "320px owner upload, independent preview/fit, save/reopen, main replacement and phone fallback",
+      "passed": true,
+      "milliseconds": 22824,
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "rolesSaved": 2,
+      "phoneFitSurvivedMainReplacement": true,
+      "fallbackRestored": true
+    },
+    {
+      "name": "320px admin waits for the selected phone, displays correct sources and approves only after both decode",
+      "passed": true,
+      "milliseconds": 3775,
+      "geometry": {
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "waitedForBothImages": true,
+      "approvedOnce": true
+    },
+    {
+      "name": "390px owner upload, independent preview/fit, save/reopen, main replacement and phone fallback",
+      "passed": true,
+      "milliseconds": 17262,
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "rolesSaved": 2,
+      "phoneFitSurvivedMainReplacement": true,
+      "fallbackRestored": true
+    },
+    {
+      "name": "390px admin waits for the selected phone, displays correct sources and approves only after both decode",
+      "passed": true,
+      "milliseconds": 2991,
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "waitedForBothImages": true,
+      "approvedOnce": true
+    },
+    {
+      "name": "1280px owner upload, independent preview/fit, save/reopen, main replacement and phone fallback",
+      "passed": true,
+      "milliseconds": 21759,
+      "geometry": {
+        "width": 1280,
+        "scrollWidth": 1280
+      },
+      "rolesSaved": 2,
+      "phoneFitSurvivedMainReplacement": true,
+      "fallbackRestored": true
+    },
+    {
+      "name": "1280px admin waits for the selected phone, displays correct sources and approves only after both decode",
+      "passed": true,
+      "milliseconds": 4563,
+      "geometry": {
+        "width": 1280,
+        "scrollWidth": 1280
+      },
+      "waitedForBothImages": true,
+      "approvedOnce": true
+    },
+    {
+      "name": "legacy one-image review uses main artwork on phone and needs no optional read",
+      "passed": true,
+      "milliseconds": 1045
+    },
+    {
+      "name": "failed selected phone stays empty, blocks approval and a deliberate retry restores only that image",
+      "passed": true,
+      "milliseconds": 2008
+    },
+    {
+      "name": "undecodable phone bytes fail closed after fetch instead of enabling approval",
+      "passed": true,
+      "milliseconds": 798
+    },
+    {
+      "name": "main removal confirms both roles and owner revocation cleans every local image URL",
+      "passed": true,
+      "milliseconds": 3148
+    },
+    {
+      "name": "revocation while the phone is loading cannot display its late private image",
+      "passed": true,
+      "milliseconds": 3149
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    {
+      "name": "owner-phone-320.png",
+      "sha256": "5a2333b8c296b984aaefce9bd13abc0a45bc1fdad481fd8a3570156c11b7f433"
+    },
+    {
+      "name": "admin-phone-320.png",
+      "sha256": "06750a9a1a813b8c062982c539cd05eb2112b79893d060fe4e1cae53897d65f3"
+    },
+    {
+      "name": "owner-phone-390.png",
+      "sha256": "0a74f26bc63853710103decbd89d8a6fca2238866b62fe39c427823d8a2bd60f"
+    },
+    {
+      "name": "owner-optional-control-390.png",
+      "sha256": "c6d3d9f3b11a9d434e6bf297f07563a653521b618402876941f081cf3d922d37"
+    },
+    {
+      "name": "admin-phone-390.png",
+      "sha256": "0b02019f2dbcc83a6d00b5d1a129fa211ab0950ee0dcae93416ecf1382855072"
+    },
+    {
+      "name": "owner-phone-1280.png",
+      "sha256": "689bb60077821e029ce1f112fae4d513dd56d7b16689457a19cf4af9dc23ba3d"
+    },
+    {
+      "name": "admin-phone-1280.png",
+      "sha256": "f269f0f332d42702dae7c9f6e41c811dc481cb417fc83914bce6e83a212247e6"
+    }
+  ],
+  "inputs": {
+    "src/features/advertising-draft/components/AdvertisingDraftEditor.tsx": "db007a7f22247d00d64b10c8acb0f269aabcbdddfe670acf3cc03f306af76ccd",
+    "src/features/advertising-draft/model/ownerLease.ts": "2f6381ea17f8b35d4d3c0dd6a4b48f9949ab24236a264d49829e0c3808882d07",
+    "src/features/advertising-draft/model/creative.ts": "e0c89081c2f0ba53a960415d0906e6319cc0d58bdf1ee5855ab07e9c5ff3475d",
+    "src/features/advertising-review/components/AdvertisingAdminDetail.tsx": "59f282cbac87e4a146fb38bc960ef52c8bcac59ef04ef2c95193a26b70c3dfec",
+    "src/features/advertising-review/model/adminSession.ts": "0e65a8ec7dcc65d8d12fa4a502afb962ea16cc81eb86371147612ddf36d68b47",
+    "src/features/advertising-review/components/AdvertisingOwnerReview.tsx": "d471f35d91aa226e425c744aa7d3de8202206d2c128c5a4570f58f362d302ccc",
+    "src/features/advertising-draft/components/AdvertisingFields.tsx": "fa1e0a017fcb3b388d0e682cc8e463186f94382acbb54f40574af1753c362071",
+    "src/features/advertising-draft/components/AdvertisingPreview.tsx": "1a2580a02cd94bb5cd29b707d461c75ac86f0e928166e064e30515cc24bece92",
+    "src/features/advertising-draft/components/AdvertisingFormatChoice.tsx": "0b7333716fb7ba77d0d0cf039a925292b60ab291789013b6819d81235a651b68",
+    "src/features/advertising-draft/components/AdvertisingDraftMedia.tsx": "0820e8d4927daa2110996a75b63c4c203433f350641decb8f399c89b38a3d8aa",
+    "src/features/advertising-review/components/ReviewStatus.tsx": "c16cababd67931f83db6db6db5cc02bd2192eb12908a080d03b7b9b1229436e7",
+    "src/features/advertising-review/components/ReviewTarget.tsx": "64e8b8cd2a1d239823f08a753afc13f4ec31ddf0b77866790baebe6061f0260e",
+    "src/features/advertising-review/components/AdvertisingReviewAiPanel.tsx": "1d8dbc3d77450358ffa85d6a5c76882f3de2a32831a92018963d9cc6a4bbf574",
+    "src/features/advertising-review/components/AdvertisingReviewReasonEditor.tsx": "5a9aa9f0764d4df7ccdcb495c64c65d9b8d362fd1a1590267a2ebfc791d89910",
+    "src/features/advertising-draft/model/messages.ts": "c31b4dd91cf86865bb7f7ff1a363cae5059242e032aa418730f2591287db0b99",
+    "src/features/advertising-draft/model/useAdvertisingDraft.ts": "5d8a5cc5f60b02bb04f9559decc6f4398a2af65189931ee80d237c3e117ac319",
+    "src/features/advertising-draft/model/useAdvertisingPhoto.ts": "3339dbf6df04f32c6b25e149a9e07ed0a35c25cea4d5d97b775082988f06cd83",
+    "src/features/advertising-draft/model/useAdvertisingUnsavedNavigation.ts": "7fb5c8fd5afa83258ad18a876881c98e4902d72e443136f1179b62723ea82cca",
+    "src/features/advertising-draft/model/useBrowserAdvertisingDraft.ts": "47bb62470a8d953925574356890c92d5efe761cf96c9386f582daca38008b5b8",
+    "src/features/advertising-draft/model/destination.ts": "79fb4da8ab162a01b42f4f903bd02b3c82d31d83c7f949453489a74bd81103a5",
+    "src/features/advertising-review/model/useReviewImage.ts": "40e38474cd024dee5c4af4143113796b2802a536c02f4578bbe132047e426350",
+    "src/features/advertising-review/model/messages.ts": "d468da1bd6f35f588a1b8faa99de2f33030ce9204667deb08f3d14797f0562c0",
+    "src/shared/drafts/editableDraftStore.ts": "426eec41582a8675c1637ae413641586ce0937da02287c52d19fc29731b4f7c4",
+    "lib/i18n/useTranslation.ts": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc",
+    "src/entities/location/model/countries.ts": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0",
+    "src/entities/advertising-draft/model/protocol.ts": "a672e9f665fb5aeaf7a33fbdfdc8a6cd7a268920a313c40ec38f3d905121a94f",
+    "src/entities/advertising-draft/model/presentation.ts": "d69abf13275d910ae9afb4b28a2aca0df9af94c43b9ff1c27f84d66cc4b0599e",
+    "src/entities/advertising-review/model/protocol.ts": "5a54ad59c12575289b9e0ba04a060bf12699a9af1ed55d4272f791b1f540b1b2",
+    "src/features/advertising-draft/components/AdvertisingLocalPlace.tsx": "997555264caaa662f9d41e8d429dcd2b546f6a33e521b649f157b6ca5c98e9d0",
+    "src/features/advertising-draft/components/AdvertisingBannerPreview.tsx": "d04aeb3cb75328a54c4d89d391b0eafa784a8ff84a766acaf673cc94eed8938e",
+    "src/features/advertising-draft/components/AdvertisingPreviewMode.tsx": "987e82e9bc553a7234ffbd3cbe315f6e8d9286eabc474d1ce93750f7c6f13ef0",
+    "src/features/advertising-draft/components/AdvertisingCardPreview.tsx": "5eb20e27fc606b179040cdd11659a3ce85302b4b3aa090b45d3aab63709bca50",
+    "src/features/advertising-draft/components/AdvertisingImageFitEditor.tsx": "1374726fb9695ffa891696b00b5b146005fc862da4ecc1b68fdb2051d2b4224e",
+    "src/features/advertising-review/model/ownerSession.ts": "bc3a56953c39e708dacfc791e6b6477aae649f994bcbb15ca66ab2fb96877d62",
+    "src/features/advertising-review/model/aiMessages.ts": "8273f268dc59383a77d2fc43c9de967ec5b2cb25153ec1f182b4b2d382ff3d12",
+    "src/features/advertising-review/model/reviewLanguages.ts": "a50e4d0dd888c81446ff548500102b32e4d118246d38e4391f581f2b3a95a8c5",
+    "src/features/advertising-review/model/aiLabels.ts": "ae3f82ff2441006bea554d6f0ee1be2413a2069c0a828250bc1d68a344475ed9",
+    "src/features/advertising-review/model/useReviewAssistance.ts": "1de64fca8b4425f4181b1b50b4fce164b8ab5045dd2e45eb92b6f6225b8b7a10",
+    "src/features/advertising-draft/model/draftSession.ts": "69c8f52ae42fdadd8bef52d9c28be136cd5d79c990b1154f5a45d18c7d68ed9e",
+    "src/features/advertising-draft/model/prepareAdvertisingPhoto.ts": "1f1c5fa156c708b2e69cd84f86cf797f79b4b5afead02095fd21b1466b31113a",
+    "src/entities/advertising-draft/model/destination.ts": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871",
+    "src/shared/discovery/useDiscoveryCenter.ts": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599",
+    "src/shared/media/localImageHeader.ts": "f617afff115a4cc61ad61f5984197028006ec83710494f235bd68fe68a6cdff5",
+    "src/entities/advertising-review-ai/model/protocol.ts": "317138842cc961bb21df7b583178fbfb9a7f06b45b34eac931d227b495d01687",
+    "lib/i18n/translations.ts": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b",
+    "src/entities/advertising-review/model/languages.ts": "f77a53cc38411b296578dd40b128f287b0730e6e4d4c82e4690190b20ac64788",
+    "src/entities/location/model/countries.generated.ts": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f",
+    "src/features/advertising-draft/components/AdvertisingBannerImage.tsx": "5b41d7acb8d0543ab277d8dd1f12c857aa4ab21fa05742533f897c85062ee97b",
+    "src/shared/profile-media/coverFit.ts": "f40f1402e6d15001aa9b13c5f7154c0b950e1cee8b03c3a39d3bb74ac71dcb3b",
+    "src/shared/discovery/discoveryLocationClient.ts": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9",
+    "src/shared/location/lookupSession.ts": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7",
+    "src/shared/media/localImageDecode.ts": "f57be2a4c3190501601a1670c47872b6da789aba761b4806f113c32ead47fa0e",
+    "src/features/advertising-review/model/aiSession.ts": "cde0e15df8e342b2064131d1e60d9e3d14b11a8a54e3cd6ab660d1c02c9550b4",
+    "src/features/advertising-review/model/reasonSession.ts": "d03d0e1cdda973d8881509571fa16080a062840a70733c4a01229ad375c56783",
+    "src/entities/advertising-review-ai/model/templates.ts": "3972b211e36ea894b3a13f9a278f080a46479024a094aa76ee5414f6529ae859",
+    "src/entities/advertising-review-ai/model/readers.ts": "eddde57694934a85ca49543ed37e762ef30bb3a80477b685ee4fb73b331bf0e2",
+    "src/entities/listing/model/listingPhotoPreparation.ts": "44c5e104d8f8c6b69436e9d9c8c40681829a8cd43d8e2470eca737196bad98a5",
+    "src/shared/profile-media/ProfileCover.tsx": "cb898e55581a92cfc4dec9d31e4d9f2b2ebf3fe10bb3fbec1a7cc64a475a20ab",
+    "src/shared/discovery/discoveryLocation.ts": "a980c54f198d4746ae256c93b583ab8c2d5c45f2a72121cb25fb970f3fef6b5d",
+    "src/entities/location/model/location.ts": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913",
+    "src/shared/async/awaitBoundedRead.ts": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849",
+    "src/shared/media/photoPreparationTiming.ts": "ccdbfe137af84072adfb20e8f20053143f1fa240d6c42a86bb8f4875208b3272",
+    "src/entities/listing/model/privatePublicationUpload.ts": "60cc96c1cb30083c2a21299f7471c1702487d276e512d45e3434dbb135ebc893",
+    "src/entities/listing/model/publicationFilePreparation.ts": "e97047dd61a1cda3f8dbbaa0c414aed089003d8fcb2b0fbee524292bdadd5223",
+    "src/shared/profile-media/profileImageUrl.ts": "64f4478cdaf8b45c1fe545cdadaed1d439311cef107840f8515525f5431764c0",
+    "src/entities/listing/model/photoPerformance.ts": "0699baf88e3c2fbdfefaf993255dcecc4d91913e3f6321773bef39796113c64f",
+    "src/shared/config/v2Integration.ts": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8",
+    "src/entities/conversation/model/messagingValidation.ts": "0086229b1787ef583876f3d1ab938e3356d830b1ac424ccdb6eabaa5b0d2d7ee",
+    "src/shared/config/hostedPreviewProtocol.ts": "1157911d9c0e130d0874823e56dfb0bb33655890600d7dbf847014040d93d665",
+    "src/entities/conversation/model/listingContact.ts": "f012b599c79e218bf7d685764c98a7276f0f7c459fcf12b578e916a1be12e80c",
+    "src/entities/conversation/model/contactDiagnostic.ts": "42c309d5a0e896bed0d8782871b3b551cf5da680ba0c70961c864a5298cffb0b",
+    "package.json": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b",
+    ".next/static/chunks/0dq843ymnun2v.css": "1d94d4da93e2b240e42946132c1112c7475b8f005610914d624dbfef14692c4f",
+    ".next/static/chunks/0zboc5l82j1r3.css": "618eaaf8bcd1b0f573d5cacc078cc9576c93a77d42d7d6767b6b1cf7df6c57a2"
+  },
+  "boundary": "Actual owner editor, image hooks, session, preview and admin decision UI. Synthetic accounts and isolated IndexedDB boundary; all image transport local. No production authorization, provider AI, real storage or deployment exercised."
+}

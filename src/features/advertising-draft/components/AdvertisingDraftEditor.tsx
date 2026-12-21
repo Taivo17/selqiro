@@ -27,15 +27,18 @@ const button = "inline-flex min-h-11 items-center justify-center rounded-full bo
 function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readonly<{session: AdvertisingDraftSession; state: AdvertisingDraftState}>) {
   const {language, t} = useV2Translation(advertisingDraftMessages);
   const photo = useAdvertisingPhoto(session, state.photo, owner, lease);
+  const mobilePhoto = useAdvertisingPhoto(session, state.mobilePhoto, owner, lease, "mobile");
   const browserDraft = useBrowserAdvertisingDraft(owner, lease);
   const [fitting, setFitting] = useState<FitEdit | null>(null);
   const banner = state.fields.presentation.format === "banner";
-  const activeFit = banner && fitting?.session === session && fitting.image === state.photo ? fitting : null;
+  const fitImage = fitting?.layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo;
+  const activeFit = banner && fitting?.session === session && fitting.image === fitImage ? fitting : null;
   useAdvertisingUnsavedNavigation(state.dirty || !!activeFit, t("leaveConfirm"));
   const [reviewed, setReviewed] = useState(false);
   const [imported, setImported] = useState(false);
   const preview = useRef<HTMLDivElement>(null);
-  const editable = ready && state.phase === "ready" && !photo.processing;
+  const processing = photo.processing || mobilePhoto.processing;
+  const editable = ready && state.phase === "ready" && !processing;
   const issues: Partial<Record<keyof AdvertisingDraftFields, string>> = {};
   if (reviewed) {
     const errors = validateAdvertisingDraftFields(state.fields);
@@ -46,21 +49,27 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
   const savedTime = state.savedAt === null ? null : new Intl.DateTimeFormat(localeForLanguage(language), {
     day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
   }).format(new Date(state.savedAt));
-  const status = state.phase === "saving" ? t("saving") : photo.processing ? t("photoProcessing")
+  const status = state.phase === "saving" ? t("saving") : processing ? t("photoProcessing")
     : state.dirty ? t("unsaved") : savedTime ? t("saved", {time: savedTime}) : t("empty");
   const hasContent = state.dirty || state.savedAt !== null || !!state.photo;
   const missingImage = reviewed && banner && !state.photo;
   const media = <AdvertisingDraftMedia banner={banner} editable={editable} image={state.photo} photo={photo}
+    mobileImage={state.mobilePhoto} mobilePhoto={mobilePhoto}
     missingImage={missingImage} fitting={activeFit} onCancelFit={() => setFitting(null)}
     onStartFit={layout => {
       const live = session.getState();
-      if (editable && photo.imageUrl && live.phase === "ready" && live.photo && live.photo === state.photo
-        && live.fields.presentation.format === "banner") setFitting({session, image: live.photo, layout, value: live.fields.presentation[layout]});
+      const selected = layout === "mobile" && live.mobilePhoto ? live.mobilePhoto : live.photo;
+      const visible = layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo;
+      const imageUrl = layout === "mobile" && state.mobilePhoto ? mobilePhoto.imageUrl : photo.imageUrl;
+      if (editable && imageUrl && live.phase === "ready" && selected && selected === visible
+        && live.fields.presentation.format === "banner") setFitting({session, image: selected, layout, value: live.fields.presentation[layout]});
     }}
-    onChangeFit={value => setFitting(current => current?.session === session && current.image === state.photo && banner ? {...current, value} : null)}
+    onChangeFit={value => setFitting(current => current?.session === session
+      && current.image === (current.layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo) && banner ? {...current, value} : null)}
     onApplyFit={() => {
       const live = session.getState();
-      if (editable && activeFit && live.phase === "ready" && live.photo === activeFit.image
+      if (editable && activeFit && live.phase === "ready"
+        && (activeFit.layout === "mobile" && live.mobilePhoto ? live.mobilePhoto : live.photo) === activeFit.image
         && live.fields.presentation.format === "banner") session.change("presentation", {...live.fields.presentation, [activeFit.layout]: activeFit.value});
       setFitting(null);
     }} />;
@@ -91,7 +100,7 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
           <p role="status" aria-live="polite" className="mt-3 text-sm font-semibold text-neutral-700">{status}</p>
           {state.error ? <div role="alert" className="mt-3 rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">
             <p>{t(state.error)}</p>
-            {state.error === "imageSaveFailed" && state.photo ? <button type="button" className={`${button} mt-3 border-amber-300 bg-white`}
+            {(state.error === "imageSaveFailed" || state.error === "mobileImageSaveFailed") && state.photo ? <button type="button" className={`${button} mt-3 border-amber-300 bg-white`}
               disabled={!editable || !!activeFit} onClick={() => void session.retryPhotoSave()}>{t("retryPhotoSave")}</button> : null}
             {state.phase === "blocked" ? <button type="button" className={`${button} mt-3 border-amber-300 bg-white`}
               disabled={!ready} onClick={() => {if (!state.dirty && !activeFit || window.confirm(t("reloadConfirm"))) {setFitting(null); void session.load();}}}>
@@ -107,12 +116,13 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
           </div>
         </div>
         <AdvertisingOwnerReview owner={owner} lease={lease} ready={ready} draft={session} draftState={state}
-          blocked={!!activeFit || photo.processing} onReload={() => {
+          blocked={!!activeFit || processing} onReload={() => {
             if (!state.dirty && !activeFit || window.confirm(t("reloadConfirm"))) {setFitting(null); void session.load();}
           }} />
       </form>
       <div ref={preview} tabIndex={-1} className={`min-w-0 scroll-mt-28 outline-none ${banner ? "" : "lg:sticky lg:top-28"}`}>
-        <AdvertisingPreview fields={state.fields} imageUrl={photo.imageUrl} />
+        <AdvertisingPreview fields={state.fields} imageUrl={photo.imageUrl}
+          mobileImageUrl={state.mobilePhoto ? mobilePhoto.imageUrl : undefined} />
         {Object.keys(issues).length || missingImage ? <p role="status" className="mt-3 rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t("incompletePreview")}</p> : null}
       </div>
     </div>

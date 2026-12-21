@@ -1,39 +1,50 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "21.12.2026 Europe/Tallinn — sisuülevaatus paigaldatud; nähtavate nuppude ja otsusest sõltuva põhjenduse parandus kontrollitud",
-  "checkpoint": "850fd29 Maci/DB paigaldus ja Production on kinnitatud; omaniku saatmine ning halduri loend/pilt töötasid. Kasutaja täpsustas: heakskiit ei vaja selgitust; parandamiseks saatmine vajab põhjendust. Kontrollitud kandidaat parandab nupud ja otsusereegli UI-s, protokollis ning andmebaasis. Uus heakskiit salvestab NULL-põhjenduse; varasemad kehtivad märkused säilivad. Avalik reklaam ja tasuline aktiveerimine jäävad suletuks.",
+  "recorded_on": "21.12.2026 Europe/Tallinn — reklaami vabatahtlik telefonipilt; paigaldamiseks ettevalmistatud kandidaat",
+  "checkpoint": "170733a AI-abi paigaldus ja kasutaja eesti/soome testid on kinnitatud. Järgmine kandidaat lisab sama privaatse reklaami juurde vabatahtliku telefonipildi. Kandidaadi kohalikud kontrollid ja päris Maci/Productioni paigaldus on eraldi etapid.",
   "source": {
-    "Paigaldatud versioon": "850fd29314faf02558bc3fcfb02a286f958e32b5; puu 37e1d304eb9be2347d6a24c027b634278925701a; ainus vanem deb7820e71bfc4ad396c8c454fd2848cb1753246. Maci raport, värske GitHubi lugemine ja kasutaja Productioni pilt kattuvad.",
-    "Uus kandidaat": "work/reklaami-kontrolli-nupud-20261221 lähtub otse 850fd29-st. Nupud, otsusest sõltuv põhjendus ning guarded advertising-review-decision-v1 SQL-väljalase; täpne kandidaat seotakse uue paki manifestis. Uus pakett sisaldab üht kontrollitud DB apply’d ja sõltumatut järelkontrolli; Storage’i ei muudeta.",
-    "Vastuvõtt": "advertising-review-installed-20261221.json säilitab 850fd29 Maci/DB, GitHub/Verceli ja piltide tõendid. See ajalooline vastuvõtt jääb muutmata. Valmis paketid, manifestid, tööharud ja päevikud säilivad.",
-    "Tõendi piir": "Uue kandidaadi kohalik lõppvärav läbis: proofs/advertising-review-buttons-20261221/verification.json. Täpne commit/puu/SQL seotakse paigalduspaki manifestis; Maci/DB ja Productioni vastuvõtt järgneb paigaldusele.",
-    "GitHubi luba": "Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu ei ole main’i ega Productioni paigalduse kinnitus."
+    "installed_base_commit": "170733a13a095105e0bdb7d586971a7bfe875b70",
+    "candidate_branch": "work/reklaami-telefonipilt-20261221",
+    "candidate_binding": "Tööharu salvestamise ja paigalduspaki koostamise järel seotakse täpsed kandidaatcommit, puu ja SQL manifestiga. Ainuke vahetu vanem on paigaldatud aluscommit.",
+    "release": "supabase/releases/advertising-mobile-image-v1",
+    "installer": "scripts/releases/advertising_mobile_image"
   },
-  "local_test": [
-    "Lõppvärav läbis: 60/60 Node’i, 19/19 native PostgreSQL 17.6, 11/11 offline-paigaldaja ja 26/26 brauserikontrolli; kaheksa TS/TSX faili lint ning värske Next.js 16.4.6 build. Koond: proofs/advertising-review-buttons-20261221/verification.json.",
-    "Brauseris päris React-komponendid ja tootmis-CSS laiustel 320/390/1280 px; testandmed ja transport sünteetilised. Heakskiit tühja põhjendusega, negatiivne põhjendusnõue ning nähtavad nupud kontrollitud. Päris telefon/konto kinnitatakse eraldi.",
-    "Värske build, native PostgreSQL 17.6 ja ettevalmistatud brauserikontrollide lõpptulemused on ootel. Koond: proofs/advertising-review-buttons-20261221/verification.json; enne väljastamist täita.",
-    "850fd29 varasem kohalik värav (116 Node’i, 17 PostgreSQL, 11 paigaldaja testi) ja Maci 116 testi/build on ajaloolised; need ei asenda uue otsusereegli kontrolli."
+  "local_test": {
+    "status": "passed",
+    "proof": "docs/continuity/proofs/advertising-mobile-image-20261221/verification.json",
+    "node_tests_passed": 220,
+    "native_postgresql_tests_passed": 13,
+    "offline_installer_tests_passed": 11,
+    "next_build": "Next.js 16.4.6 build exited 0; runtime inputs unchanged",
+    "browser": "11/11 Chromium cases at 320/390/1280 px; actual components and production CSS, synthetic transport",
+    "browser_tests_passed": 11,
+    "lint": "passed"
+  },
+  "production": {
+    "installed_base_confirmed": true,
+    "phone_image_candidate_installed": false,
+    "candidate_mac_report": "pending",
+    "candidate_ready_production": "pending",
+    "candidate_real_device_test": "pending"
+  },
+  "next_action": [
+    "Salvesta kontrollitud kandidaat kavandatud tööharule ning koosta täpse commit’i ja puuga seotud paigalduspakk.",
+    "Käivita selle kandidaadi uus paigalduspakk ja kontrolli selle täpset raportit.",
+    "Kinnita sama commit Vercelis Ready / Production ning testi ühe pildi taastumist, telefonipildi lisamist, teises seadmes taastumist, mõlemat ülevaatepilti ja telefonipildi eemaldamist."
   ],
-  "production": [
-    "850fd29 Maci jooks lõppes 21.12 kell 12.57.38 Tallinn: complete, last_stop null. DB apply’le järgnes sõltumatu järelkontroll; main-push kontrolliti tagasilugemisega. Raporti Vercel/brauser on kontrollimata.",
-    "Eraldi GitHubi main/puu/vanema lugemine ja Verceli success ning kasutaja Ready 59s / Production pilt kinnitavad 850fd29. Telefonipilt näitab kontrolli saadetud olekut; administraatori pildid näitavad järjekorda ja privaatset reklaamipilti.",
-    "850fd29 piltidel on esmased nupud nähtamatud ja põhjendus tühi; selle versiooni nõue lukustas mõlemad otsused. Lõpetatud otsust ega omaniku tulemust pole päriskasutuses kinnitatud. Uue kasutajaotsuse järgi vajab põhjendust ainult parandamiseks saatmine; parandatud kandidaat pole veel Productionis vastu võetud."
-  ],
-  "next_action": "Paigalda selqiro-reklaami-kontrolli-nupud-20261221.zip ja kinnita uus Maci/DB ning Productioni tulemus. Kontrolli heakskiitu põhjenduseta, parandamiseks saatmist selgitusega ja omaniku olekut. Juba Kontrollimisel reklaami ei saadeta uuesti. Sihtlingi turvakontroll ja tasuline/avalik käitus on järgmised etapid.",
   "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.",
   "archive": {
-    "lines": 5573,
-    "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
-    "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
+    "previous_checkpoint": "git:170733a13a095105e0bdb7d586971a7bfe875b70:docs/continuity/CURRENT_STATE.json",
+    "historical_releases": "Varasemaid paigalduspakke, SQL-väljalaskeid, raporteid ja päevikuid ei muudeta ega käivitata uue töö asemel."
   },
   "read_next": [
-    "docs/continuity/advertising-review-installed-20261221.json ja HOSTED_PORTAL.md — 850fd29 vastuvõtt.",
-    "docs/continuity/proofs/advertising-review-buttons-20261221/verification.json ja browser.json — läbitud kohalik lõppvärav; supabase/releases/advertising-review-decision-v1 — piiratud SQL-muudatus.",
-    "src/features/advertising-review/README.md ja docs/architecture/advertising-review-20261220.md — praegune otsusereegel ning täpse versiooni ülevaatuse alus.",
-    "docs/architecture/advertising-banner-20261220.md ja src/features/advertising-draft/README.md — kujunduste tekstieristus, paigutus ja privaatne mustand.",
-    "docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md, advertising-ai-review-20261220.md ja advertising-safety-policy-20261220.md — sihtimine, vahetus, AI/ohutus.",
-    "docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md, international-billing-20261219.md, hosting-mail-20261220.md ja docs/featured-paid-opening.md — hinnad, arveldus ning avamise järjekord."
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+    "docs/architecture/advertising-mobile-image-20261221.md",
+    "docs/continuity/proofs/advertising-mobile-image-20261221/verification.json",
+    "src/features/advertising-draft/README.md",
+    "src/features/advertising-review/README.md",
+    "src/server/advertising-review-ai/README.md",
+    "supabase/releases/advertising-mobile-image-v1/README.md"
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
@@ -44,16 +55,16 @@
     "Uudised koondab aktiivse profiili enda ja tema jälgitavate profiilide avaliku sisu. Mustandid, teised sama konto profiilid ja kordused ei lisandu vaikimisi. Algne avaldamine, muutmine/pikendamine ja teade pole sama sündmus. Serveri piiratud indekseeritud leheküljed ning 168 tunni perioodid säilivad.",
     "Kasutaja kinnitatud esiletõstmise paik on Kuulutuste, Teenuste ja Töö kompaktse otsingu järel enne tavalisi tulemusi. Eraldi rida järgib sama riigi, päringu ja kategooria filtreid. Sama pakkumine jääb tavaloendis ühe korra loomulikku järjekorda ning kannab eristuvat märgist.",
     "Esiletõstetud reas kuni 15 kaarti; telefonis üks ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulik külgkerimine, vabatahtlikud nooled ja klaviatuur. Vaata kõiki säilitab filtrid ja külastuse järjestuse. Automaatset liikumist ega püstkerimise ülevõtmist pole.",
-    "Järjekord: vastu võetud esiletõstmise rida/TEST/kujundus → suletud hinnastusalus → privaatne reklaamimustand/eelvaade → käsitsi sisuülevaatuse kandidaat → sihtlingi turvakontroll, ühine tellimus, Energy/makse ja avalik reklaamikoht. Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne otsingurežiim jäävad eraldi töödeks.",
-    "Tavaline osalemine ei sõltu Energy ostust. Kliendi AI-abi jääb suletuks; sisemine reklaami AI-kontroll on eraldi ettepanek. Privaatne esiletõstmisõigus ei usalda owner-muudetavaid boost-välju; ainult aktiivse administraatori selge TEST. Praegune alus ei ava ostu, makset, Energy kulu ega tasulist õigust.",
-    "19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt. Baasost 100 Energy / 1 € ja EUR miinimum 1 € on käibemaksuga lõpphinnad; ühikute arv maksuosa eristamisel ei vähene. Sama stardihind era- ja ärikliendile. Müüja 4orBuy OÜ põhiandmed on arveldusplaanis kinnitatud; arvel kasutatav aadress, arvelduskontakt, väljamaksekonto, tehingupõhine maksukäsitlus, turud ning TTL on lahtised. Kataloog/PREVIEW ei ava ostu.",
+    "Järjekord: vastu võetud esiletõstmine ja privaatne reklaamimustand → paigaldatud käsitsi ülevaatus ja AI-abi → vabatahtliku telefonipildi kandidaat → sihtlingi turvakontroll, ühine tellimus, Energy/makse ja avalik reklaamikoht. Muud otsingu ja teenusekoha tööd jäävad eraldi.",
+    "Tavaline osalemine ei sõltu Energy ostust. Kliendile mõeldud tasuline AI-abi jääb suletuks. Reklaami sisemine AI-abi on halduri abiline: inimene teeb lõpliku otsuse. Esiletõstmisõigus ei usalda omaniku muudetavaid boost-välju; ainult aktiivse administraatori selge TEST. Avalik ost, makse, Energy kulu ega tasuline õigus pole avatud.",
+    "19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt. Baasost 100 Energy / 1 € ja EUR miinimum 1 € on käibemaksuga lõpphinnad; ühikute arv maksuosa eristamisel ei vähene. Sama stardihind era- ja ärikliendile. Arveldusandmed ja avamise eeltingimused on eraldi arveldusplaanis; kataloog/PREVIEW ei ava ostu.",
     "Nähtavusvaatlused on diagnostilised: nähtavas vahelehes vähemalt 50% kaardi geomeetrilisest vaatealast ühe katkematu sekundi vältel, filtripaneeli ajal peatatud. Fikseeritud päise/alumise riba kattuvad pikslid pole eraldi lahutatud. See ei tõenda inimese tähelepanu ega ole maksete alus.",
     "V1 kasutajaliides on suletud; V2 vajalikud jagatud API-d ja Auth/konto/identiteedid säilivad. 09.12 otsuse järgi vana testisisu säilitamine pole nõue, kuid see otsingumuudatus sisu ei kustuta. Minu ala kustutamise valib ja kinnitab kasutaja. Konto sulgemine/taastamine jääb eraldi tööks; Auth/konto-oleku tehing tuleb lõpetada enne sisu/profiili lukkude võtmist.",
     "Tehinguliigi teadmata väärtus jääb teadmata kuni omaniku valikuni. Valuuta-, hinna-, rendiühiku-, kinnisvara seisukorra ja hobuste reeglid säilivad; ajaloolisi avaldamiskviitungeid ega sõnumikaarte ei kirjutata ümber.",
     "Pakkumiskaart lisatakse teadliku kontaktiavamise järel järgmisele sõnumile, kasutaja võib ootel kaardi eemaldada. Päis näitab viimati tegelikult jagatud pakkumist. Sama pakkumise uus teadlik avamine võib selle uuesti lisada; automaatset kaarti igale sõnumile ei lisata.",
     "Fotobaitide väline salvestus ja andmebaas pole üks tehing. Koristus nõuab täpset sihti, kehtivat õigust ja värsket puudumise tõendit. Avalike piltide senine 300 s CDN piir ning vaataja blokeeringut arvestav otsing säilivad; teatepildid on private/no-store. Alles oleva pildihooldusjärjekorra klassifikatsioon jääb avamiseelseks eraldi tööks.",
     "Telefoni madal ühine päis, peitumine/taastumine kerimissuunaga, keelevalik menüüs, uudisteridade mittekahanevad kaardid ja kuni nelja rea teate eelvaade säilivad. Sisuliigid on nimetatud: kuulutused kollane, teenused türkiissinine, töö sinine, teated roosa.",
-    "Rakendus jääb Vercelisse, põhidomeen on Zone’is registreeritud selqiro.com ja kavandatav toe postkast support@selqiro.com. DNS-i ega meilikonfiguratsiooni ei muudeta. Konto ligipääs on lahendamisel. Enne väliseid testijaid tuleb kinnitada Auth-kirjad, parooli taastamine ja toe kirjavahetus; kohalik mustand ei kandu domeenivahetusel automaatselt kaasa.",
+    "Rakendus jääb Vercelisse. Domeeni, DNS-i ja meilikonfiguratsiooni see muudatus ei muuda. Enne väliseid testijaid tuleb kinnitada Auth-kirjad, parooli taastamine ja toe kirjavahetus; kohalik mustand ei kandu domeenivahetusel automaatselt kaasa.",
     "Esimene omaniku Esiletõsta-voog on olemasoleva aktiivse administraatori tasuta TEST oma aktiivse profiili pakkumisele. 1/3/7 päeva valitakse teadlikult; need pole tasulise teenuse hinnad ega lubatud müügiperioodid. Paigaldaja ei aktiveeri pakkumisi ega lisa administraatoreid.",
     "Esiletõstetud rea tugevam toon ja kaardi õrn toon on liigipõhised; kuldne tärn on kõigil sama. Kaardimärk on passiivne ja lokaliseeritud ligipääsetava nimega, mitte uus lemmiku- või hinnangutoiming. Minu ala tegevuste tekstid ja kehtivusajad säilivad.",
     "Üks sisselogimiskonto → üks valitud eraisiku VÕI ettevõtte avalik profiil; lisaprofiili loomine ei kuulu avamisse. Vanad mitme identiteediga testkontod säilivad. Eraarveldusandmed ei ole avalik profiil. identity_id jääb sisemiseks omandivõtmeks; dokumentide otsus ei tõenda kontoavamise valiku paigaldust.",
@@ -62,11 +73,8 @@
     "Riigihinnad on esiletõstmise ja reklaami nõue; sihtriik, arveldusriik ning valuuta on eraldi. Uus hind ei muuda vana tellimust ega saldot. Üleriigiline reklaam: 1/7/30 päeva 200/800/2000 Energyt; ülempiir 30 päeva. Kohalik/globaalne hind lahtine. Ühe reklaamikoha kohaliku ja riikliku/globaalse rühma nähtavusjaotus ning kattuvate alade mahud on avamiseelne kavand; vana kuni 3 kampaania riigipiir ei ole kohaliku mudeli alus.",
     "Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; sihtlingi turvakontroll on ühendamata.",
     "Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist.",
-    "Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, üks pilt kahe paigutusega. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab mõlemat. Kujunduse vahetus säilitab teksti. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik terviklink ja teine telefonipilt on edasiarendus.",
+    "Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, põhipilt ning kandidaadis vabatahtlik telefonipilt. Puuduva telefonipildi korral kasutatakse põhipilti. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab teksti ning toetab samu kahte pilti. Kujunduse vahetus säilitab teksti ja pildid. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik näitamine on eraldi töö.",
     "Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. linkCheck=not_configured ja publishable=false jäävad ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib."
   ],
-  "environment": [
-    "Alus on värskelt kinnitatud 850fd29 täielik puu. Uus guarded SQL-väljalase muudab ainult reviews_check1 piirangu ja olemasoleva otsuse RPC. Üks apply ning eraldi järelkontroll; vana paigaldust ei korrata.",
-    "Storage, õigused, versiooniseos, pildi nõue ja avaldamise piirid säilivad. Heakskiit ei vaja selgitust; parandamise põhjendus on pärast trimmi 10–1000 märki. Toorraporte, kasutaja pilte ega privaatseid ligipääsuandmeid ei avaldata."
-  ]
+  "operational_access": "Teenuse ligipääsuandmed ja kasutaja paigaldusraportid jäävad eraldi privaatsesse tööjärge. See fail sisaldab ainult lähtekoodi, kontrollide ja kasutuskäitumise kokkuvõtet."
 }

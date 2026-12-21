@@ -2,14 +2,16 @@ import {AD_ACTOR_KEYS, adDraftFail, adDraftRecord, adDraftUuid, copyAdDraftRead,
   type AdDraftActor} from "../../advertising-draft/model/protocol";
 import {isAdReviewLanguage, type AdReviewLanguage, type AdReviewReasonBundle} from "../../advertising-review/model/languages";
 
-export const AD_REVIEW_AI_POLICY_VERSION = "selqiro-ad-review-assist-20261221-v1";
+export const AD_REVIEW_AI_POLICY_VERSION = "selqiro-ad-review-assist-20261221-v2";
+export const AD_REVIEW_AI_IMAGE_VIEWS = Object.freeze(["original", "mobile_original", "desktop", "mobile"] as const);
+export const AD_REVIEW_AI_FINDING_VIEWS = Object.freeze([...AD_REVIEW_AI_IMAGE_VIEWS, "text"] as const);
 export const AD_REVIEW_AI_POLICY_CODES = Object.freeze(["unreadable_text", "cropped_text", "political", "violence",
   "fraud_or_illegal", "weapons", "gambling", "adult", "high_risk_investment", "claim_needs_clarification"] as const);
 export const AD_REVIEW_AI_REASON_CODES = Object.freeze([...AD_REVIEW_AI_POLICY_CODES, "other"] as const);
 export type AdReviewAiPolicyCode = typeof AD_REVIEW_AI_POLICY_CODES[number];
 export type AdReviewAiReasonCode = typeof AD_REVIEW_AI_REASON_CODES[number];
 export type AdReviewAiSourceLanguage = "et" | "en";
-export type AdReviewAiFinding = Readonly<{code: AdReviewAiPolicyCode; view: "original" | "desktop" | "mobile" | "text";
+export type AdReviewAiFinding = Readonly<{code: AdReviewAiPolicyCode; view: typeof AD_REVIEW_AI_FINDING_VIEWS[number];
   evidence: string; explanationEt: string; suggestionEt: string}>;
 export type AdReviewAiAnalysis = Readonly<{languageCodes: readonly string[]; extractedText: string; translationEt: string;
   summaryEt: string; verdict: "no_issues" | "attention" | "incomplete"; findings: readonly AdReviewAiFinding[];

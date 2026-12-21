@@ -22,6 +22,7 @@ async function fixture(custom = {}) {
     stored = {revision: command.nextRevision, savedAt: 123456, draft: command.draft ? {
       draftId: command.draft.draftId, contentRevision: command.draft.contentRevision, fields: command.draft.fields,
       photo: command.draft.photoId ? descriptors.get(command.draft.photoId) : null,
+      mobilePhoto: command.draft.mobilePhotoId ? descriptors.get(command.draft.mobilePhotoId) : null,
     } : null};
     return stored;
   }
@@ -31,7 +32,7 @@ async function fixture(custom = {}) {
       calls.push({action, input});
       if (custom[action]) return custom[action](input, {apply, get stored() {return stored;}, descriptor, descriptors});
       if (action === 'owner-read') return {record: stored};
-      if (action === 'upload') {descriptors.set(input.photoId, descriptor); return {photo: descriptor};}
+      if (action === 'upload') {const uploaded = {...descriptor, id: input.photoId, name: input.name}; descriptors.set(input.photoId, uploaded); return {photo: uploaded};}
       if (action === 'verify-photo') return {photo: descriptors.get(input.photoId)};
       if (action === 'save') return input.expectedRevision === (stored?.revision ?? null)
         ? {outcome: 'applied', record: apply(input)} : {outcome: 'conflict', record: stored};
@@ -215,4 +216,61 @@ test('a lost receipt confirms the exact presentation and keeps newer layout edit
   assert.deepEqual(editor.getState().fields.presentation, after);
   assert.deepEqual(JSON.parse(f.stored.draft.fields).presentation, before);
   assert.equal(f.calls.filter(call => call.action === 'save').length, 1);
+});
+
+test('two image roles upload once, reopen from private bytes, and explicit phone removal clears the role', async () => {
+  const f = await fixture(), main = local(), mobile = {...local(), id: id(9), name: 'phone.png', bytes: new Blob(['phone-image'], {type: 'image/png'})};
+  const draft = {...data('Two images', main), photos: [main, mobile]};
+  const saved = await f.store.compareAndWrite(null, draft);
+  assert.deepEqual(saved.draft.photos.map(photo => photo.id), [id(8), id(9)]);
+  const save = f.calls.find(call => call.action === 'save').input;
+  assert.equal(save.draft.photoId, id(8)); assert.equal(save.draft.mobilePhotoId, id(9));
+  const restored = await f.store.read();
+  assert.deepEqual(restored.draft.photos.map(photo => photo.id), [id(8), id(9)]);
+  assert.deepEqual(f.calls.filter(call => call.action === 'owner-photo').map(call => call.args[2].id), [id(8), id(9)]);
+  const shared = {...restored.draft, photos: [restored.draft.photos[0]], contentRevision: id(10)};
+  const removed = await f.store.compareAndWrite(saved.revision, shared);
+  assert.equal(removed.draft.photos.length, 1); assert.equal(f.stored.draft.mobilePhoto, null);
+  assert.equal(f.calls.filter(call => call.action === 'save').at(-1).input.draft.mobilePhotoId, null);
+  assert.equal(f.calls.filter(call => call.action === 'upload').length, 2);
+});
+
+test('a missing or wrong phone save receipt never acknowledges the requested two-image version', async () => {
+  const f = await fixture({save: async (input, db) => {
+    const record = db.apply(input); record.draft.mobilePhoto = null;
+    return {outcome: 'applied', record};
+  }});
+  const draft = {...data('Two images'), photos: [local(), {...local(), id: id(9)}]};
+  await assert.rejects(f.store.compareAndWrite(null, draft), /advertising_draft_outcome_unknown/);
+  assert.equal(f.calls.filter(call => call.action === 'save').length, 1);
+  assert.equal(f.calls.at(-1).action, 'owner-read');
+});
+
+test('failure of the phone upload leaves both local images and retries only the phone identity before saving', async () => {
+  let rejected = false;
+  const f = await fixture({upload: async (input, db) => {
+    if (input.photoId === id(9)) {rejected = true; throw new AdDraftError('image_rejected');}
+    const descriptor = {...db.descriptor, id: input.photoId, name: input.name};
+    db.descriptors.set(input.photoId, descriptor); return {photo: descriptor};
+  }});
+  let serial = 500;
+  const editor = new AdvertisingDraftSession({store: f.store, canAct: () => f.lease.current(f.owner), uuid: () => id(++serial)});
+  await editor.load(); editor.setPhoto(local()); editor.setMobilePhoto({...local(), id: id(9), name: 'phone.png'});
+  const fitting = {...empty.presentation, mobile: {...empty.presentation.mobile, mode: 'cover', zoom: 1400}};
+  editor.change('presentation', fitting); const phoneBytes = editor.getState().mobilePhoto.bytes;
+  await editor.save(); assert.equal(rejected, true); assert.equal(editor.getState().error, 'mobileImageSaveFailed');
+  assert.equal(f.calls.filter(call => call.action === 'save').length, 0);
+  assert.equal(editor.getState().photo.id, id(8)); assert.equal(editor.getState().mobilePhoto.id, id(9));
+  await editor.retryPhotoSave();
+  assert.equal(editor.getState().photo.id, id(8)); assert.notEqual(editor.getState().mobilePhoto.id, id(9));
+  assert.equal(editor.getState().mobilePhoto.bytes, phoneBytes); assert.deepEqual(editor.getState().fields.presentation, fitting);
+  assert.deepEqual(f.calls.filter(call => call.action === 'upload').map(call => call.input.photoId), [id(8), id(9), editor.getState().mobilePhoto.id]);
+  assert.equal(editor.getState().error, null); assert.equal(editor.getState().dirty, false);
+});
+
+test('a phone image download failure fails the draft load rather than reinterpreting the main image as the selected phone image', async () => {
+  const f = await fixture();
+  await f.store.compareAndWrite(null, {...data('Saved'), photos: [local(), {...local(), id: id(9)}]});
+  f.transport.photo = async (_actor, _revision, photo) => {if (photo.id === id(9)) throw new Error('unavailable'); return bytes;};
+  await assert.rejects(f.store.read(), /unavailable/);
 });

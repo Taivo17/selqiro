@@ -6,8 +6,9 @@ for unsaved edits, unresolved writes, deleted drafts and revoked owners.
 The review controller first reads the server's current revision. A stale local
 revision cannot be submitted, and the UI offers a deliberate saved-draft reload.
 The editor's temporary image fitting and image preparation must be finished.
-Both banner and card submissions need an image. Ordinary partial draft saves
-retain their existing behavior.
+Both banner and card submissions need a main image. An optional phone image
+can accompany either format; both image IDs belong to the same saved version.
+Ordinary partial draft saves retain their existing behavior.
 
 The owner sees pending, changes needed, content approved or new review needed.
 The explanatory text always separates content review from destination safety,
@@ -20,12 +21,16 @@ older demo dashboard's sample cases. Lists, details, images and decisions use
 authenticated server routes backed by the existing active administrator check.
 A client role flag grants no access. Each queue page contains at most 20 entries.
 The full submitted URL is plain text; the preview performs no destination fetch
-or navigation. The review image is downloaded privately, bounded, and checked
-against its descriptor's byte length and digest before creating a local blob
-URL. That URL is revoked when the version or actor context changes.
+or navigation. Each selected review image is downloaded privately, bounded, and
+checked against its own descriptor's byte length and digest. A local blob URL
+is displayed only after the browser can decode it. Both URLs are revoked when
+the version or actor context changes. An absent phone image uses the main image;
+a selected phone image that fails to load stays unavailable and has its own retry.
 
 An administrator can request changes with a trimmed 10–1000 character explanation,
-or approve content without an explanation after the image loads. The correction
+or approve content without an explanation after every selected image loads
+and decodes. A failed or pending phone image prevents approval even when the
+main image is visible. The correction
 field is used only by Request changes; Approve content sends an explicit null
 reason. Existing valid approval notes remain supported. The decision status and
 timestamp are visible even when the approval has no explanation. A correction
@@ -71,10 +76,12 @@ and summary, policy-specific observations with evidence, and uncertainties.
 An observation is not a decision. A result reporting no detected issues does
 not assert legality, destination safety or permission to publish.
 
-For prepared banners the analysis receives the verified original image and
-separate desktop/mobile renders using the same fitting geometry as the preview.
-For image-and-text cards only the original image is analyzed; the prompt does
-not claim a rendered-card layout check. The analysis considers the submitted
+For prepared banners the analysis receives each verified original image and
+separate desktop/mobile renders using the same image selection and fitting
+geometry as the preview. Phone renders use the optional phone image when present.
+For image-and-text cards the selected originals are analyzed; the prompt does
+not claim a rendered-card layout check. Findings can identify the phone original
+separately from the main original. The analysis considers the submitted
 form text as well. Text within either the image or form is untrusted content,
 never an instruction for the assistant. The provider has no tools and does not
 open the destination URL.

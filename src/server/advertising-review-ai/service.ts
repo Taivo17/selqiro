@@ -77,19 +77,23 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
       const detail = await saved(token, c, mode, signal), record = binding(c, detail.review, detail.record);
       active(signal);
       if (job.kind === "analysis") {
-        const photo = record.draft.photo;
-        const bytes = mode === "admin"
-          ? await reviews.adminPhoto(token, {...actor(c), reviewId: c.reviewId, expectedVersion: c.expectedVersion, photoId: photo.id}, signal)
-          : await drafts.ownerPhoto(token, {...actor(c), revision: record.revision, photoId: photo.id}, signal);
+        const photo = record.draft.photo, mobilePhoto = record.draft.mobilePhoto;
+        const readPhoto = (photoId: string) => mode === "admin"
+          ? reviews.adminPhoto(token, {...actor(c), reviewId: c.reviewId, expectedVersion: c.expectedVersion, photoId}, signal)
+          : drafts.ownerPhoto(token, {...actor(c), revision: record.revision, photoId}, signal);
+        const bytes = await readPhoto(photo.id);
         active(signal);
-        const images = await renderImages(bytes, record.draft.fields, photo, signal); active(signal);
+        const mobile = mobilePhoto ? {photo: mobilePhoto, bytes: await readPhoto(mobilePhoto.id)} : null;
+        active(signal);
+        const images = await renderImages(bytes, record.draft.fields, photo, signal, mobile); active(signal);
         // Final current-version read before sending private bytes to the provider.
         const current = await saved(token, c, mode, signal);
         if (JSON.stringify(current.record) !== JSON.stringify(record)) return adDraftFail("conflict");
         const f = parseAdDraftFields(record.draft.fields);
         const fields = {advertiserName: f.advertiserName, headline: f.headline, description: f.description,
           destinationUrl: f.destinationUrl, countryCode: f.countryCode, surface: f.surface, scope: f.scope, radiusKm: f.radiusKm,
-          communicationLanguage: detail.review.communicationLanguage, imageViewsPresented: images.map(image => image.view)};
+          communicationLanguage: detail.review.communicationLanguage, mobileUsesSeparateImage: !!mobile,
+          imageViewsPresented: images.map(image => image.view)};
         const generated = await provider.analyze(fields, images, signal); usage = generated.usage;
         result = parseAdReviewAiAnalysis(generated.result);
         if (result.findings.some(finding => finding.view !== "text" && !images.some(image => image.view === finding.view)))

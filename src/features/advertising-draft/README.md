@@ -1,6 +1,6 @@
 # Reklaami mustand ja eelvaade
 
-20.12.2026 · konto privaatne reklaamimustand.
+21.12.2026 · konto privaatne reklaamimustand ja vabatahtlik telefonipilt.
 
 `/v2/my-area/advertising` avaneb Minu ala reklaamikaardilt ja külgmenüüst.
 Vaade kasutab olemasolevat kontrollitud kontot ning aktiivset omanikku.
@@ -8,7 +8,9 @@ Lisaprofiili ega uut rahakotti ei looda.
 
 ## Sisu ja näitamise koht
 
-- Reklaamija nimi, pealkiri, lühitekst, HTTPS-sihtlink ja üks pilt või logo.
+- Reklaamija nimi, pealkiri, lühitekst, HTTPS-sihtlink ja põhipilt või logo.
+  Telefonile saab soovi korral lisada eraldi pildi. Kui seda ei ole, kasutatakse
+  telefonis põhipilti. Valik töötab nii valmis bänneri kui ka pildi ja tekstiga kaardi puhul.
 - Näitamise leht: kuulutused, teenused või töö. Reklaami teema ei pea selle
   lehe tavapakkumiste liigiga kattuma.
 - Sihtriik ja ulatus: kogu riik või valitud linna/asula keskpunktist
@@ -38,7 +40,7 @@ lisandub avaldamise etapis; praegune valik on privaatne kavatsus.
 `AdvertisingDraftSession` kasutab `EditableDraftStore` revisjonilepingut.
 Tootmise adapter `createServerAdvertisingDraftStore` kasutab autentitud
 omanikupäringuid. Ühel sisemisel omanikul on üks praegune serverimustand.
-Salvestatud teksti ja privaatset pilti saab samale kontole sisse logides
+Salvestatud teksti ja privaatseid pilte saab samale kontole sisse logides
 jätkata teises seadmes. Salvestamata muudatusi ei nimetata salvestatuks.
 
 Iga kirjutus võrdleb oodatud revisjoni. Kustutamine kirjutab tühistava uue
@@ -52,6 +54,12 @@ kirjutuse kordamist ei ole.
 `ownerLease` säilitab töö sama konto tavalisel uuestikontrollil. Väljalogimine
 ja omanikuvahetus tühistavad konteksti; hilinenud vastused ei ilmu teisele
 omanikule. Server kontrollib õigust eraldi iga päringu ja muutmise juures.
+
+Uus klient saadab alati `mobilePhotoId` väärtuse: pildi ID või `null`, kui
+telefonis kasutatakse põhipilti. Sisemises `EditableDraftData.photos` loendis
+on põhipilt kohal 0 ja vabatahtlik telefonipilt kohal 1. Varasem ühe pildiga
+mustand avaneb muutmata kujul. Kadunud salvestusvastuse kinnitamine kontrollib
+ka mõlema pildi ID-d; teise pildi viga ei saa kinnitada osalist salvestust.
 
 ## Varasem brauserimustand
 
@@ -68,9 +76,10 @@ ei parandata vaikimisi. Puuduvat kohalikku ala ei oletata. Teiste kuulutuse-, te
 andmebaase ei muudeta. Brauserikoopia leidmine eeldab sama brauserit ja
 veebiaadressi, kus see varem salvestati.
 
-## Privaatne pilt ja sihtlink
+## Privaatsed pildid ja sihtlink
 
-Valida saab kuni 25 MB JPG-, PNG- või WebP-pildi. Brauser valmistab saatmiseks
+Põhipildiks ja vabatahtlikuks telefonipildiks saab valida kuni 25 MB JPG-, PNG-
+või WebP-faili. Brauser valmistab kummagi saatmiseks
 kuni 2 MiB pildi, säilitades logo läbipaistvuse. Server valideerib faili ise
 ning talletab puhastatud WebP privaatsesse meediasse. Pildi saatmise tulemus
 on seotud omaniku, mustandi, pildi ID ja lähtefaili kontrollsummaga.
@@ -83,8 +92,14 @@ pildi aadressi ei väljastata. Object URL tühistatakse asendamisel ja lahkumise
 
 Paigutus kasutab jagatud `coverFit` geomeetriat ja jääb algse normaliseeritud
 pildi suhtes mittedestruktiivseks. Rakenda muudab kohalikku mustandit; kontole
-kirjutab Salvesta mustand. Uus pilt lähtestab mõlema vaate paigutuse, sama
-pildi teadlik salvestuse korduskatse säilitab selle. Ühe pildi kasutamisel
+kirjutab Salvesta mustand. Põhipildi vahetamine lähtestab arvutipaigutuse
+ja ühise pildi korral ka telefonipaigutuse. Eraldi telefonipildi vahetamine
+või eemaldamine lähtestab ainult telefonipaigutuse; põhipildi vahetamine
+jätab eraldi telefonipildi ja selle paigutuse alles. Põhipildi eemaldamisel
+küsitakse mõlema pildi eemaldamise kinnitust, kui telefonipilt on lisatud.
+Kujunduse vahetamine säilitab mõlemad pildid. Sama pildi teadlik salvestuse
+korduskatse säilitab paigutuse ja uuendab ainult ebaõnnestunud pildi ID-d.
+Ühe pildi kasutamisel
 võib telefonis jääda vaba ruumi; ala täitmine võib pildi servad ära lõigata.
 Täpsustus: [bänneri kujundusleping](../../../docs/architecture/advertising-banner-20261220.md).
 
@@ -98,7 +113,11 @@ laadita, ümbersuunamisi ei järgita ega OG-andmeid küsita.
 Mustand ei ole reklaamitellimus, hinnapakkumine ega avaldatud reklaam.
 Perioode, reklaamihindu, makset, Energy kulu ega kampaaniaõigust see moodul
 ei loo. Avalikule otsingule reklaamipäringuid ega ajastatud vahetumist ei lisandu.
-Google Web Risk ja sisemine AI-kontroll vajavad eraldi serveriühendust.
+Sihtlingi turvakontroll vajab eraldi serveriühendust. Olemasolev AI abi
+analüüsib kontrolli saadetud versiooni mõlemat pilti ja mõlema vaate paigutust.
+Valitud telefonipildi laadimise viga ei asendata varjatult põhipildiga.
+Haldur saab sisu heaks kiita alles siis, kui kõik valitud pildid on eraldi
+laaditud, kontrollitud ja brauseris dekodeeritavad.
 
 Tervikliku salvestatud versiooni saab saata käsitsi sisukontrolli. Omaniku
 olek ja halduri põhjendus on samal lehel; muudatus nõuab uut kontrolli.

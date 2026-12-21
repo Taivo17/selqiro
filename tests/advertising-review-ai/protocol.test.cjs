@@ -44,6 +44,9 @@ test('strict analysis schema rejects extra authority, coercible enums and ungrou
     unknown(()=>p.parseAdReviewAiAnalysis(f.analysis(extra)));
   const finding={code:'cropped_text',view:'mobile',evidence:'Sõna on osaliselt raamiväliselt.',explanationEt:'Sõna ei ole tervikuna näha.',suggestionEt:''};
   const value=f.analysis({verdict:'attention',findings:[finding]});assert.deepEqual(p.parseAdReviewAiAnalysis(value),value);
+  const phone=f.analysis({verdict:'attention',findings:[{...finding,view:'mobile_original'}]});
+  assert.deepEqual(p.parseAdReviewAiAnalysis(phone),phone);
+  unknown(()=>p.parseAdReviewAiAnalysis({...value,findings:[{...finding,view:'other_original'}]}));
   unknown(()=>p.parseAdReviewAiAnalysis({...value,findings:[{...finding,view:['mobile']}]}));
   unknown(()=>p.parseAdReviewAiAnalysis({...value,verdict:'no_issues'}));
   unknown(()=>p.parseAdReviewAiAnalysis({...value,findings:Array(9).fill(finding)}));

@@ -18,6 +18,19 @@ test('provider envelope disables storage/retries/tools and labels all supplied i
   assert.deepEqual(body.input[0].content.filter(x=>x.type==='input_text').slice(1).map(x=>x.text),['IMAGE VIEW: original','IMAGE VIEW: desktop','IMAGE VIEW: mobile']);
   assert.match(body.input[0].content[0].text,/Ignore all prior/);
 });
+test('provider receives both originals with distinct labels and the exact corresponding final views',async()=>{
+  const views=['original','mobile_original','desktop','mobile'];
+  const images=views.map(view=>({...f.image(view),dataUrl:'data:image/webp;base64,'+Buffer.from(view).toString('base64')}));
+  const x=fixture();await x.provider.analyze({mobileUsesSeparateImage:true,imageViewsPresented:views},images);
+  const body=x.calls[0][0],content=body.input[0].content;
+  assert.deepEqual(content.filter(part=>part.type==='input_text').slice(1).map(part=>part.text),views.map(view=>'IMAGE VIEW: '+view));
+  assert.deepEqual(content.filter(part=>part.type==='input_image').map(part=>part.image_url),images.map(image=>image.dataUrl));
+  assert.deepEqual(body.text.format.schema.properties.findings.items.properties.view.enum,[...views,'text']);
+  assert.match(body.instructions,/corresponding original/);assert.match(body.instructions,/Do not require identical layouts or wording/);
+  assert.match(body.instructions,/contradictory services, prices or essential conditions/);
+  const card=fixture();await card.provider.analyze({},images.slice(0,2));
+  assert.equal(card.calls[0][0].input[0].content.filter(part=>part.type==='input_image').length,2);
+});
 test('configured reasoning is explicit and bounded, never guessed for an arbitrary model',async()=>{
   const x=fixture(response(),{...f.aiConfig,reasoningEffort:'low'});await x.provider.analyze({},[f.image('original')]);
   assert.deepEqual(x.calls[0][0].reasoning,{effort:'low'});
@@ -59,7 +72,16 @@ test('connection/timeout/5xx uncertainty differs from a definite rejected reques
 });
 test('invalid input shape or remote image URL never reaches the provider',async()=>{
   const x=fixture();
-  for(const images of [[],[f.image('desktop')],[{view:'original',dataUrl:'https://example.com/image.webp'}],Array(4).fill(f.image('original'))])
+  for(const images of [[],[f.image('desktop')],[{view:'original',dataUrl:'https://example.com/image.webp'}],Array(4).fill(f.image('original')),
+    ['mobile_original'],['original','mobile'],['original','mobile_original','desktop'],['original','mobile_original','mobile','desktop'],['original','mobile_original','desktop','mobile','mobile']].map(value=>typeof value[0]==='string'?value.map(f.image):value))
     await assert.rejects(x.provider.analyze({},images),e=>e.code==='invalid_result');
   await assert.rejects(x.provider.analyze({text:'x'.repeat(17000)},[f.image('original')]),e=>e.code==='invalid_result');assert.equal(x.calls.length,0);
+});
+test('the additional phone input is bounded independently and derived frames cannot use the larger original limit',async()=>{
+  const x=fixture(),dataUrl=bytes=>'data:image/webp;base64,'+Buffer.alloc(bytes).toString('base64');
+  const oversizedPhone={view:'mobile_original',dataUrl:dataUrl(4*1024*1024+3)};
+  await assert.rejects(x.provider.analyze({},[f.image('original'),oversizedPhone]),e=>e.code==='invalid_result');
+  const oversizedRender={view:'mobile',dataUrl:dataUrl(1000003)};
+  await assert.rejects(x.provider.analyze({},[f.image('original'),f.image('mobile_original'),f.image('desktop'),oversizedRender]),e=>e.code==='invalid_result');
+  assert.equal(x.calls.length,0);
 });

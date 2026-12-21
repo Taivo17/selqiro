@@ -27,7 +27,9 @@ export function createAdDraftService(config: MessageMediaConfig, options: {
         const saved = result.record.draft;
         if (command.draft === null ? saved !== null : !saved || saved.draftId !== command.draft.draftId
           || saved.contentRevision !== command.draft.contentRevision || saved.fields !== command.draft.fields
-          || (saved.photo?.id ?? null) !== command.draft.photoId) return adDraftFail("outcome_unknown");
+          || (saved.photo?.id ?? null) !== command.draft.photoId
+          || (Object.hasOwn(command.draft, "mobilePhotoId")
+            && (saved.mobilePhoto?.id ?? null) !== command.draft.mobilePhotoId)) return adDraftFail("outcome_unknown");
       }
       return result;
     });},

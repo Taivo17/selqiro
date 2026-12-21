@@ -15,7 +15,8 @@ function matches(record: AdDraftRecord | null, command: AdDraftSave) {
   if (command.draft === null) return record.draft === null;
   const actual = record.draft, expected = command.draft;
   return !!actual && actual.draftId === expected.draftId && actual.contentRevision === expected.contentRevision
-    && actual.fields === expected.fields && (actual.photo?.id ?? null) === expected.photoId;
+    && actual.fields === expected.fields && (actual.photo?.id ?? null) === expected.photoId
+    && (actual.mobilePhoto?.id ?? null) === (expected.mobilePhotoId ?? null);
 }
 
 /** One store belongs to one fixed owner lease. All access remains authenticated
@@ -43,21 +44,24 @@ export function createServerAdvertisingDraftStore(owner: AdvertisingDraftOwner, 
   async function editable(record: AdDraftRecord | null, submitted?: EditableDraftData | null): Promise<EditableDraftRecord | null> {
     if (!record) return null;
     if (!record.draft) return Object.freeze({revision: record.revision, savedAt: record.savedAt, draft: null});
-    const draft = record.draft; let photo: EditableDraftPhoto | null = null;
-    if (draft.photo) {
+    const draft = record.draft, editablePhotos: EditableDraftPhoto[] = [];
+    for (const descriptor of [draft.photo, draft.mobilePhoto ?? null]) {
+      if (!descriptor) continue;
       // The visible in-memory image remains available after a verified save.
       // A subsequent read downloads and verifies the server's normalized WebP.
-      const local = submitted?.photos[0];
-      if (local?.id === draft.photo.id) photo = local;
+      const local = submitted?.photos.find(photo => photo.id === descriptor.id);
+      let photo: EditableDraftPhoto;
+      if (local) photo = local;
       else {
-        const actor = check(), bytes = await transport.photo(actor, record.revision, draft.photo); check();
+        const actor = check(), bytes = await transport.photo(actor, record.revision, descriptor); check();
         if (actor.signal.aborted) throw new AdDraftError("context_changed");
-        photo = Object.freeze({id: draft.photo.id, name: draft.photo.name, type: draft.photo.type, lastModified: draft.photo.lastModified, bytes});
+        photo = Object.freeze({id: descriptor.id, name: descriptor.name, type: descriptor.type, lastModified: descriptor.lastModified, bytes});
       }
-      remember(photoKey(draft.draftId, draft.photo.id), {source: photo.bytes, descriptor: draft.photo, sourceHash: "", started: true});
+      remember(photoKey(draft.draftId, descriptor.id), {source: photo.bytes, descriptor, sourceHash: "", started: true});
+      editablePhotos.push(photo);
     }
     return Object.freeze({revision: record.revision, savedAt: record.savedAt,
-      draft: Object.freeze({draftId: draft.draftId, contentRevision: draft.contentRevision, fields: draft.fields, photos: Object.freeze(photo ? [photo] : [])})});
+      draft: Object.freeze({draftId: draft.draftId, contentRevision: draft.contentRevision, fields: draft.fields, photos: Object.freeze(editablePhotos)})});
   }
   async function upload(expectedRevision: string | null, draftId: string, photo: EditableDraftPhoto) {
     const key = photoKey(draftId, photo.id), cached = photos.get(key);
@@ -92,15 +96,16 @@ export function createServerAdvertisingDraftStore(owner: AdvertisingDraftOwner, 
     read: async () => editable(await readMetadata()),
     compareAndWrite: async (expectedRevision: string | null, draft: EditableDraftData | null) => {
       check();
-      if (draft && draft.photos.length > 1) throw new AdDraftError("input");
-      if (draft?.photos[0]) {
-        try {await upload(expectedRevision, draft.draftId, draft.photos[0]);}
+      if (draft && (draft.photos.length > 2 || new Set(draft.photos.map(photo => photo.id)).size !== draft.photos.length)) throw new AdDraftError("input");
+      for (const [index, photo] of draft?.photos.entries() ?? []) {
+        try {await upload(expectedRevision, draft!.draftId, photo);}
         catch (error) {if (error instanceof AdDraftError && error.code === "context_changed") throw error;
           if (error instanceof AdDraftError && error.code === "conflict") throw conflict();
-          throw new Error("advertising_image_save_failed");}
+          throw new Error(index === 1 ? "advertising_mobile_image_save_failed" : "advertising_image_save_failed");}
       }
       const command: AdDraftSave = {...actorFields(owner), expectedRevision, nextRevision: (options.uuid ?? (() => crypto.randomUUID()))(),
-        draft: draft ? {draftId: draft.draftId, contentRevision: draft.contentRevision, fields: draft.fields, photoId: draft.photos[0]?.id ?? null} : null};
+        draft: draft ? {draftId: draft.draftId, contentRevision: draft.contentRevision, fields: draft.fields,
+          photoId: draft.photos[0]?.id ?? null, mobilePhotoId: draft.photos[1]?.id ?? null} : null};
       let record: AdDraftRecord | null;
       try {
         const response = parseAdDraftSave(await json("save", command));

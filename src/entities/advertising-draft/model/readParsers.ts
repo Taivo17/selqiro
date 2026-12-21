@@ -16,11 +16,16 @@ export function parseAdDraftRecord(value: unknown): AdDraftRecord | null {
   if (!adDraftUuid(r.revision) || !Number.isSafeInteger(r.savedAt) || Number(r.savedAt) < 0
     || !Number.isFinite(new Date(Number(r.savedAt)).getTime())) return adDraftFail("outcome_unknown");
   if (r.draft === null) return Object.freeze({revision: r.revision, savedAt: Number(r.savedAt), draft: null});
-  const d = adDraftRecord(r.draft, ["draftId", "contentRevision", "fields", "photo"], "outcome_unknown");
+  const hasMobile = typeof r.draft === "object" && r.draft !== null && Object.hasOwn(r.draft, "mobilePhoto");
+  const d = adDraftRecord(r.draft, ["draftId", "contentRevision", "fields", "photo", ...(hasMobile ? ["mobilePhoto"] : [])], "outcome_unknown");
   if (!adDraftUuid(d.draftId) || !adDraftUuid(d.contentRevision)) return adDraftFail("outcome_unknown");
   try {parseAdDraftFields(d.fields);} catch {return adDraftFail("outcome_unknown");}
+  const photo = d.photo === null ? null : parseAdDraftPhoto(d.photo);
+  const mobilePhoto = !hasMobile || d.mobilePhoto === null ? null : parseAdDraftPhoto(d.mobilePhoto);
+  if (mobilePhoto && (!photo || photo.id === mobilePhoto.id)) return adDraftFail("outcome_unknown");
   return Object.freeze({revision: r.revision, savedAt: Number(r.savedAt), draft: Object.freeze({draftId: d.draftId,
-    contentRevision: d.contentRevision, fields: d.fields as string, photo: d.photo === null ? null : parseAdDraftPhoto(d.photo)})});
+    contentRevision: d.contentRevision, fields: d.fields as string, photo,
+    ...(hasMobile ? {mobilePhoto} : {})})});
 }
 export function parseAdDraftRead(value: unknown) {
   const r = adDraftRecord(value, ["record"], "outcome_unknown");

@@ -21,6 +21,8 @@ type Props = Readonly<{detail: AdReviewDetail; client: AdvertisingReviewClient; 
 export default function AdvertisingAdminDetail({detail, client, owner, lease, ready, session, phase}: Props) {
   const {t} = useV2Translation(advertisingReviewMessages);
   const image = useReviewImage(detail, client, owner, lease, ready);
+  const mobileImage = useReviewImage(detail, client, owner, lease, ready, "mobile");
+  const hasMobileImage = !!detail.record?.draft?.mobilePhoto;
   const [aiClient] = useState(createAdvertisingReviewAiClient);
   const fields = detail.record?.draft ? parseAdvertisingDraftFields(detail.record.draft.fields) : null;
   const decisionReady = ready && phase === "ready" && detail.review.status === "pending" && !!fields;
@@ -33,7 +35,12 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
         <p className="text-sm leading-6 text-amber-950">{t("imageFailed")}</p>
         <button type="button" className={`${reviewButton} mt-3`} disabled={!ready || phase !== "ready"} onClick={image.reload}>{t("retryImage")}</button>
       </div> : null}
-      <AdvertisingPreview fields={fields} imageUrl={image.url} />
+      {mobileImage.loading ? <p role="status" className="text-sm text-neutral-600">{t("mobileImageLoading")}</p> : null}
+      {mobileImage.failed ? <div role="alert" className="rounded-2xl bg-amber-50 p-4">
+        <p className="text-sm leading-6 text-amber-950">{t("mobileImageFailed")}</p>
+        <button type="button" className={`${reviewButton} mt-3`} disabled={!ready || phase !== "ready"} onClick={mobileImage.reload}>{t("retryImage")}</button>
+      </div> : null}
+      <AdvertisingPreview fields={fields} imageUrl={image.url} mobileImageUrl={hasMobileImage ? mobileImage.url : undefined} />
       <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-4">
         <h3 className="text-sm font-bold">{t("contentText")}</h3>
         <p className="mt-2 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{fields.headline}</p>
@@ -50,7 +57,8 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
     {fields && detail.review.status === "pending" ? <>
       <AdvertisingReviewAiPanel review={detail.review} owner={owner} lease={lease} ready={ready} client={aiClient} />
       <AdvertisingReviewReasonEditor review={detail.review} owner={owner} lease={lease} ready={ready} client={aiClient}
-        session={session} decisionReady={decisionReady} imageReady={!!image.url && !image.loading && !image.failed} />
+        session={session} decisionReady={decisionReady} imageReady={!!image.url && !image.loading && !image.failed
+          && (!hasMobileImage || !!mobileImage.url && !mobileImage.loading && !mobileImage.failed)} />
     </> : null}
   </section>;
 }

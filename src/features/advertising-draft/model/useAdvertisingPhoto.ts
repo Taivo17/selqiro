@@ -7,7 +7,7 @@ import type { AdvertisingDraftSession } from "./draftSession";
 import type { AdvertisingDraftOwner, AdvertisingDraftOwnerLease, AdvertisingPhotoPermission } from "./ownerLease";
 
 export function useAdvertisingPhoto(session: AdvertisingDraftSession, photo: EditableDraftPhoto | null,
-  owner: AdvertisingDraftOwner, lease: AdvertisingDraftOwnerLease) {
+  owner: AdvertisingDraftOwner, lease: AdvertisingDraftOwnerLease, role: "main" | "mobile" = "main") {
   const [preview, setPreview] = useState<{photo: EditableDraftPhoto; url: string} | null>(null);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState(false);
@@ -36,15 +36,17 @@ export function useAdvertisingPhoto(session: AdvertisingDraftSession, photo: Edi
       const bytes = await prepareAdvertisingPhoto(file, abort.signal);
       const info = await readSelectedImageInfo(bytes, () => {if (!current()) throw new Error("aborted");});
       if (!current()) return;
-      session.setPhoto(Object.freeze({id: crypto.randomUUID(), name: file.name.slice(0, 1024), type: info.mime,
+      const selected = Object.freeze({id: crypto.randomUUID(), name: file.name.slice(0, 1024), type: info.mime,
         lastModified: Number.isSafeInteger(file.lastModified) && file.lastModified >= 0 ? file.lastModified : Date.now(),
-        bytes: new Blob([bytes], {type: info.mime})}));
+        bytes: new Blob([bytes], {type: info.mime})});
+      if (role === "mobile") session.setMobilePhoto(selected); else session.setPhoto(selected);
       setProcessing(false);
     } catch {if (current()) {setError(true); setProcessing(false);}}
   }
   function remove() {
     sequence.current += 1; controller.current?.abort();
-    setProcessing(false); setError(false); session.setPhoto(null);
+    setProcessing(false); setError(false);
+    if (role === "mobile") session.setMobilePhoto(null); else session.setPhoto(null);
   }
   const imageUrl = photo && preview?.photo === photo ? preview.url : null;
   return {imageUrl, processing, error, captureSelection, select, remove};

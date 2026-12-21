@@ -1,7 +1,7 @@
 'use strict';
 const f=require('../advertising-review/fixtures.cjs');
 const requestId='88888888-8888-4888-8888-888888888888';
-const policy='selqiro-ad-review-assist-20261221-v1';
+const policy='selqiro-ad-review-assist-20261221-v2';
 const aiConfig={apiKey:'synthetic-not-an-api-key-123456',model:'gpt-test-review',timeoutMs:28000,maximumOutputTokens:4096};
 const read=changes=>({...f.actor,reviewId:f.R,expectedVersion:f.R,...changes});
 const analyze=changes=>({...read(),requestId,...changes});

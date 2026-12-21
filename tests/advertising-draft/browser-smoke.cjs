@@ -94,7 +94,7 @@ async function screen(page, filename, fullPage = true) {
   proof.screenshots.push({file: filename, sha256: sha(await fs.readFile(file))});
 }
 async function upload(page, file) {
-  await page.locator('input[type="file"]').setInputFiles(file);
+  await page.locator('input[type="file"]').first().setInputFiles(file);
   await page.getByText(path.basename(file), {exact: true}).waitFor();
   await page.waitForFunction(() => {const image = document.querySelector('img[src^="blob:"]'); return image?.complete && image.naturalWidth > 0;});
 }
@@ -145,7 +145,7 @@ async function upload(page, file) {
     }
     const previousSrc = await page.locator('img[src^="blob:"]').getAttribute("src");
     const invalid = path.join(output, "unsupported.svg"); await fs.writeFile(invalid, logo);
-    await page.locator('input[type="file"]').setInputFiles(invalid);
+    await page.locator('input[type="file"]').first().setInputFiles(invalid);
     await page.getByRole("alert").filter({hasText: "Seda pilti ei saanud avada"}).waitFor();
     assert.equal(await page.locator('img[src^="blob:"]').getAttribute("src"), previousSrc);
     await upload(page, imagePaths[1]); await save(page).click(); await saved(page);

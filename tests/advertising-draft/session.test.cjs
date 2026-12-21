@@ -33,6 +33,7 @@ function session(store, canAct = () => true) {
 }
 function cleared(state) {
   assert.deepEqual(state.fields, empty); assert.equal(state.photo, null);
+  assert.equal(state.mobilePhoto, null);
   assert.equal(state.savedAt, null); assert.equal(state.dirty, false);
 }
 
@@ -154,7 +155,8 @@ test('failed discard leaves the current content intact until a successful tombst
 test('malformed stored content, incompatible images and invalid revisions fail closed without overwrite', async () => {
   const invalidRecords = [
     record({...data(), fields: '{'}), record({...data(), fields: JSON.stringify({version: 99, fields: empty})}),
-    record({...data(), photos: [photo(1), photo(2)]}), record({...data(), photos: [photo(1, 'image/gif')]}),
+    record({...data(), photos: [photo(1), photo(2), photo(3)]}), record({...data(), photos: [photo(1), photo(1)]}),
+    record({...data(), photos: [photo(1, 'image/gif')]}),
     record({...data(), photos: [{...photo(), bytes: new Blob([],{type:'image/png'})}]}),
     record({...data(), photos: [{...photo(), type: 'image/jpeg'}]}),
     record({...data(), draftId: 'invalid'}), record(data(), 'invalid'), {...record(), savedAt: -1},
@@ -268,4 +270,71 @@ test('conflicts retain unsaved layout choices and explicit reload accepts the wi
   a.change('presentation', first); b.change('presentation', second); await a.save(); await b.save();
   assert.equal(b.getState().error, 'conflict'); assert.deepEqual(b.getState().fields.presentation, second);
   await b.load(); assert.deepEqual(b.getState().fields.presentation, first);
+});
+
+test('optional phone artwork saves and restores in its own role; removing it retains the main image', async () => {
+  const db = memory(), editor = session(db.store); await editor.load();
+  editor.setPhoto(photo(11)); editor.setMobilePhoto({...photo(12), name: 'phone.png', bytes: new Blob(['phone-artwork'], {type: 'image/png'})});
+  assert.equal(editor.getSavedVersion(), null); assert.equal(db.writes.length, 0);
+  await editor.save();
+  assert.deepEqual(db.record.draft.photos.map(value => value.id), [id(11), id(12)]);
+  const restored = session(db.store); await restored.load();
+  assert.equal(restored.getState().photo.id, id(11)); assert.equal(restored.getState().mobilePhoto.id, id(12));
+  assert.equal(await restored.getState().mobilePhoto.bytes.text(), 'phone-artwork');
+  assert.ok(restored.getSavedVersion());
+  restored.setMobilePhoto(null); assert.equal(restored.getSavedVersion(), null); await restored.save();
+  const fallback = session(db.store); await fallback.load();
+  assert.equal(fallback.getState().photo.id, id(11)); assert.equal(fallback.getState().mobilePhoto, null);
+  assert.equal(db.record.draft.photos.length, 1);
+});
+
+test('each artwork replacement resets only affected fitting and format changes retain both images', async () => {
+  const editor = session(memory().store); await editor.load(); editor.setPhoto(photo(1)); editor.setMobilePhoto(photo(2));
+  const desktop = {...empty.presentation.desktop, mode: 'cover', focus_x: 100, zoom: 1500};
+  const mobile = {...empty.presentation.mobile, mode: 'cover', focus_y: 800, zoom: 1300};
+  editor.change('presentation', {...empty.presentation, desktop, mobile});
+  editor.setPhoto(photo(3));
+  assert.equal(editor.getState().mobilePhoto.id, id(2));
+  assert.deepEqual(editor.getState().fields.presentation.desktop, empty.presentation.desktop);
+  assert.deepEqual(editor.getState().fields.presentation.mobile, mobile);
+  editor.change('presentation', {...empty.presentation, desktop, mobile}); editor.setMobilePhoto(photo(4));
+  assert.equal(editor.getState().photo.id, id(3));
+  assert.deepEqual(editor.getState().fields.presentation.desktop, desktop);
+  assert.deepEqual(editor.getState().fields.presentation.mobile, empty.presentation.mobile);
+  editor.change('presentation', {...editor.getState().fields.presentation, format: 'card'});
+  assert.equal(editor.getState().mobilePhoto.id, id(4)); assert.equal(editor.getState().photo.id, id(3));
+  editor.change('presentation', {...editor.getState().fields.presentation, format: 'banner'});
+  editor.setPhoto(null);
+  assert.equal(editor.getState().photo, null); assert.equal(editor.getState().mobilePhoto, null);
+  assert.deepEqual(editor.getState().fields.presentation, empty.presentation);
+});
+
+test('a phone-only or duplicate-role image is rejected without replacing the current valid artwork', async () => {
+  const editor = session(memory().store); await editor.load(); editor.setMobilePhoto(photo(2));
+  assert.equal(editor.getState().error, 'invalidDraft'); assert.equal(editor.getState().mobilePhoto, null);
+  editor.setPhoto(photo(1)); editor.setMobilePhoto(photo(2));
+  editor.setMobilePhoto(photo(1));
+  assert.equal(editor.getState().mobilePhoto.id, id(2)); assert.equal(editor.getState().error, 'invalidDraft');
+  editor.setPhoto(photo(2)); assert.equal(editor.getState().photo.id, id(1));
+});
+
+test('a phone replacement during a pending save stays dirty and preserves both the submitted and current role bindings', async () => {
+  const db = memory(), waiting = deferred(); let hold = true;
+  const editor = session({...db.store, compareAndWrite: async (...args) => {
+    const result = await db.store.compareAndWrite(...args); if (hold) await waiting.promise; return result;
+  }});
+  await editor.load(); editor.setPhoto(photo(1)); editor.setMobilePhoto(photo(2)); const pending = editor.save();
+  editor.setMobilePhoto(photo(3)); waiting.resolve(); await pending;
+  assert.deepEqual(db.record.draft.photos.map(value => value.id), [id(1), id(2)]);
+  assert.equal(editor.getState().mobilePhoto.id, id(3)); assert.equal(editor.getState().dirty, true);
+  assert.equal(editor.getSavedVersion(), null); hold = false; await editor.save();
+  assert.deepEqual(db.record.draft.photos.map(value => value.id), [id(1), id(3)]);
+  assert.equal(editor.getState().dirty, false);
+});
+
+test('revoking the owner clears both private artwork slots and prevents later phone selection', async () => {
+  let allowed = true;
+  const editor = session(memory().store, () => allowed); await editor.load();
+  editor.setPhoto(photo(1)); editor.setMobilePhoto(photo(2)); allowed = false;
+  cleared(editor.getState()); allowed = true; editor.setMobilePhoto(photo(3)); cleared(editor.getState());
 });

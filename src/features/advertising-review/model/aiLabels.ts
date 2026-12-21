@@ -6,5 +6,5 @@ export const reviewReasonLabel: Readonly<Record<AdReviewAiReasonCode, Advertisin
   gambling: "categoryGambling", adult: "categoryAdult", high_risk_investment: "categoryInvestment", other: "categoryOther",
 });
 export const reviewViewLabel: Readonly<Record<AdReviewAiFinding["view"], AdvertisingAiMessageKey>> = Object.freeze({
-  original: "viewOriginal", desktop: "viewDesktop", mobile: "viewMobile", text: "viewText",
+  original: "viewOriginal", mobile_original: "viewMobileOriginal", desktop: "viewDesktop", mobile: "viewMobile", text: "viewText",
 });

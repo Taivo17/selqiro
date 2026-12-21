@@ -1,6 +1,6 @@
 import {adDraftFail, adDraftRecord, adDraftUuid} from "../../advertising-draft/model/protocol";
 import {parseAdReviewReasonBundle} from "../../advertising-review/model/languages";
-import {AD_REVIEW_AI_ERRORS, AD_REVIEW_AI_POLICY_CODES, AD_REVIEW_AI_REASON_CODES,
+import {AD_REVIEW_AI_ERRORS, AD_REVIEW_AI_POLICY_CODES, AD_REVIEW_AI_REASON_CODES, AD_REVIEW_AI_FINDING_VIEWS,
   type AdReviewAiAnalysis, type AdReviewAiComposition, type AdReviewAiFinding, type AdReviewAiJob,
   type AdReviewAiRead, type AdReviewAiStoredRead, type AdReviewAiClaim} from "./protocol";
 const fail = () => adDraftFail("outcome_unknown");
@@ -18,7 +18,7 @@ export function parseAdReviewAiAnalysis(value: unknown): AdReviewAiAnalysis {
     || r.verdict === "attention" && r.findings.length === 0 || r.verdict === "incomplete" && r.uncertaintiesEt.length === 0) return fail();
   const findings = r.findings.map(value => {
     const f = adDraftRecord(value, ["code", "view", "evidence", "explanationEt", "suggestionEt"], "outcome_unknown");
-    if (!(AD_REVIEW_AI_POLICY_CODES as readonly unknown[]).includes(f.code) || typeof f.view !== "string" || !["original", "desktop", "mobile", "text"].includes(f.view)
+    if (!(AD_REVIEW_AI_POLICY_CODES as readonly unknown[]).includes(f.code) || !(AD_REVIEW_AI_FINDING_VIEWS as readonly unknown[]).includes(f.view)
       || !text(f.evidence, 400, 1) || !text(f.explanationEt, 600, 1) || !text(f.suggestionEt, 600)) return fail();
     return Object.freeze({code: f.code, view: f.view, evidence: f.evidence, explanationEt: f.explanationEt, suggestionEt: f.suggestionEt}) as AdReviewAiFinding;
   });

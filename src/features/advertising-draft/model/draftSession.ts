@@ -11,13 +11,14 @@ export type AdvertisingDraftState = Readonly<{
   phase: "loading" | "ready" | "saving" | "blocked";
   fields: AdvertisingDraftFields;
   photo: EditableDraftPhoto | null;
+  mobilePhoto: EditableDraftPhoto | null;
   dirty: boolean;
   savedAt: number | null;
-  error: "loadFailed" | "saveFailed" | "imageSaveFailed" | "conflict" | "outcomeUnknown" | "invalidDraft" | null;
+  error: "loadFailed" | "saveFailed" | "imageSaveFailed" | "mobileImageSaveFailed" | "conflict" | "outcomeUnknown" | "invalidDraft" | null;
 }>;
 type Options = Readonly<{ store: EditableDraftStore; canAct: () => boolean; uuid?: () => string }>;
 const empty = (phase: AdvertisingDraftState["phase"]): AdvertisingDraftState => Object.freeze({
-  phase, fields: EMPTY_ADVERTISING_DRAFT_FIELDS, photo: null, dirty: false, savedAt: null, error: null,
+  phase, fields: EMPTY_ADVERTISING_DRAFT_FIELDS, photo: null, mobilePhoto: null, dirty: false, savedAt: null, error: null,
 });
 const invalid = () => new Error("advertising_draft_invalid");
 const uuid = (value: unknown): value is string => typeof value === "string"
@@ -48,10 +49,11 @@ function bindRecord(value: unknown): EditableDraftRecord | null {
   const draft = value.draft;
   if (!exact(draft, ["draftId", "contentRevision", "fields", "photos"]) || !uuid(draft.draftId)
     || !uuid(draft.contentRevision) || !parseAdvertisingDraftFields(draft.fields)
-    || !Array.isArray(draft.photos) || draft.photos.length > 1) throw invalid();
+    || !Array.isArray(draft.photos) || draft.photos.length > 2) throw invalid();
   const photos = draft.photos.map(photo => {
     const bound = bindPhoto(photo); if (!bound) throw invalid(); return bound;
   });
+  if (new Set(photos.map(photo => photo.id)).size !== photos.length) throw invalid();
   return Object.freeze({revision: value.revision, savedAt: Number(value.savedAt),
     draft: Object.freeze({draftId: draft.draftId, contentRevision: draft.contentRevision,
       fields: draft.fields as string, photos: Object.freeze(photos)})});
@@ -126,7 +128,8 @@ export class AdvertisingDraftSession {
         draftId: record.draft.draftId, contentRevision: record.draft.contentRevision}) : null;
       this.publish({...empty("ready"),
         fields: record?.draft ? parseAdvertisingDraftFields(record.draft.fields)! : EMPTY_ADVERTISING_DRAFT_FIELDS,
-        photo: record?.draft?.photos[0] ?? null, savedAt: record?.draft ? record.savedAt : null});
+        photo: record?.draft?.photos[0] ?? null, mobilePhoto: record?.draft?.photos[1] ?? null,
+        savedAt: record?.draft ? record.savedAt : null});
     } catch {
       if (this.current(operation)) this.publish({...empty("blocked"), error: "loadFailed"});
     } finally {if (operation === this.operation) this.pending = null;}
@@ -150,14 +153,32 @@ export class AdvertisingDraftSession {
     if (!this.checkContext() || this.pending === "load" || this.pending === "discard"
       || this.baseRevision === undefined) return;
     let photo: EditableDraftPhoto | null;
-    try {photo = bindPhoto(value);} catch {
+    try {photo = bindPhoto(value); if (photo && photo.id === this.state.mobilePhoto?.id) throw invalid();} catch {
       this.publish({...this.state, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : "invalidDraft"}); return;
     }
     if (photo === null && this.state.photo === null) return;
     this.editVersion++;
     const fields = resetFit ? Object.freeze({...this.state.fields, presentation: Object.freeze({...this.state.fields.presentation,
-      desktop: DEFAULT_AD_DRAFT_IMAGE_FIT, mobile: DEFAULT_AD_DRAFT_IMAGE_FIT})}) : this.state.fields;
-    this.publish({...this.state, fields, photo, dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
+      desktop: DEFAULT_AD_DRAFT_IMAGE_FIT,
+      mobile: photo && this.state.mobilePhoto ? this.state.fields.presentation.mobile : DEFAULT_AD_DRAFT_IMAGE_FIT})}) : this.state.fields;
+    this.publish({...this.state, fields, photo, mobilePhoto: photo ? this.state.mobilePhoto : null,
+      dirty: true, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
+  };
+
+  /** The optional phone image never replaces the primary image's role. */
+  setMobilePhoto = (value: EditableDraftPhoto | null, resetFit = true): void => {
+    if (!this.checkContext() || this.pending === "load" || this.pending === "discard" || this.baseRevision === undefined) return;
+    let mobilePhoto: EditableDraftPhoto | null;
+    try {
+      mobilePhoto = bindPhoto(value);
+      if (mobilePhoto && (!this.state.photo || mobilePhoto.id === this.state.photo.id)) throw invalid();
+    } catch {this.publish({...this.state, error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : "invalidDraft"}); return;}
+    if (!mobilePhoto && !this.state.mobilePhoto) return;
+    this.editVersion++;
+    const fields = resetFit ? Object.freeze({...this.state.fields, presentation: Object.freeze({...this.state.fields.presentation,
+      mobile: DEFAULT_AD_DRAFT_IMAGE_FIT})}) : this.state.fields;
+    this.publish({...this.state, fields, mobilePhoto, dirty: true,
+      error: ["conflict", "outcomeUnknown"].includes(this.state.error ?? "") ? this.state.error : null});
   };
 
   /** Deliberately copies an old browser draft into the working form. The current
@@ -168,12 +189,14 @@ export class AdvertisingDraftSession {
       const record = bindRecord(value);
       if (!record?.draft) throw invalid();
       const fields = parseAdvertisingDraftFields(record.draft.fields)!;
-      const originalPhoto = record.draft.photos[0];
-      const photoId = originalPhoto ? (this.options.uuid ?? (() => crypto.randomUUID()))() : null;
-      if (photoId !== null && !uuid(photoId)) throw invalid();
-      const photo = originalPhoto ? Object.freeze({...originalPhoto, id: photoId!}) : null;
+      const photos = record.draft.photos.map(original => {
+        const id = (this.options.uuid ?? (() => crypto.randomUUID()))();
+        if (!uuid(id)) throw invalid();
+        return Object.freeze({...original, id});
+      });
+      if (new Set(photos.map(photo => photo.id)).size !== photos.length) throw invalid();
       this.editVersion++;
-      this.publish({...this.state, fields, photo, dirty: true, error: null});
+      this.publish({...this.state, fields, photo: photos[0] ?? null, mobilePhoto: photos[1] ?? null, dirty: true, error: null});
     } catch {this.publish({...this.state, error: "invalidDraft"});}
   };
 
@@ -185,7 +208,8 @@ export class AdvertisingDraftSession {
     const conflict = error instanceof Error && error.message === "editable_draft_conflict";
     const unknown = error instanceof Error && error.message === "advertising_draft_outcome_unknown";
     const image = error instanceof Error && error.message === "advertising_image_save_failed";
-    this.publish({...this.state, phase: conflict || unknown ? "blocked" : "ready", error: conflict ? "conflict" : unknown ? "outcomeUnknown" : image ? "imageSaveFailed" : "saveFailed"});
+    const mobileImage = error instanceof Error && error.message === "advertising_mobile_image_save_failed";
+    this.publish({...this.state, phase: conflict || unknown ? "blocked" : "ready", error: conflict ? "conflict" : unknown ? "outcomeUnknown" : image ? "imageSaveFailed" : mobileImage ? "mobileImageSaveFailed" : "saveFailed"});
   }
 
   save = async (): Promise<void> => {
@@ -195,9 +219,10 @@ export class AdvertisingDraftSession {
       const nextId = this.options.uuid ?? (() => crypto.randomUUID());
       const draftId = this.draftId ?? nextId(), contentRevision = nextId();
       if (!uuid(draftId) || !uuid(contentRevision)) throw invalid();
-      const photo = bindPhoto(this.state.photo);
+      const photo = bindPhoto(this.state.photo), mobilePhoto = bindPhoto(this.state.mobilePhoto);
+      if (mobilePhoto && (!photo || photo.id === mobilePhoto.id)) throw invalid();
       draft = Object.freeze({draftId, contentRevision, fields: serializeAdvertisingDraftFields(this.state.fields),
-        photos: Object.freeze(photo ? [photo] : [])});
+        photos: Object.freeze(photo ? mobilePhoto ? [photo, mobilePhoto] : [photo] : [])});
       // Private image reservations bind to this ID before the metadata save.
       // Keep it stable after a known failure so an explicit retry can reuse
       // the same owned asset instead of orphaning it under another draft.
@@ -210,7 +235,9 @@ export class AdvertisingDraftSession {
       if (!this.current(operation)) return;
       const record = bindRecord(result);
       if (!record?.draft || record.draft.draftId !== draft.draftId
-        || record.draft.contentRevision !== draft.contentRevision || record.draft.fields !== draft.fields) throw invalid();
+        || record.draft.contentRevision !== draft.contentRevision || record.draft.fields !== draft.fields
+        || record.draft.photos.length !== draft.photos.length
+        || record.draft.photos.some((photo, index) => photo.id !== draft.photos[index].id)) throw invalid();
       this.baseRevision = record.revision; this.draftId = draft.draftId;
       this.savedVersion = Object.freeze({revision: record.revision, draftId: draft.draftId, contentRevision: draft.contentRevision});
       this.publish({...this.state, phase: "ready", dirty: edited !== this.editVersion, savedAt: record.savedAt, error: null});
@@ -221,10 +248,12 @@ export class AdvertisingDraftSession {
   /** Deliberate user retry creates a new upload identity. An older uncertain
    * image upload is never resent under its existing ID. */
   retryPhotoSave = async (): Promise<void> => {
-    if (!this.writable() || this.state.error !== "imageSaveFailed" || !this.state.photo) return;
+    if (!this.writable() || !["imageSaveFailed", "mobileImageSaveFailed"].includes(this.state.error ?? "")) return;
+    const mobile = this.state.error === "mobileImageSaveFailed", photo = mobile ? this.state.mobilePhoto : this.state.photo;
+    if (!photo) return;
     const id = (this.options.uuid ?? (() => crypto.randomUUID()))();
     if (!uuid(id)) return;
-    this.setPhoto({...this.state.photo, id}, false);
+    if (mobile) this.setMobilePhoto({...photo, id}, false); else this.setPhoto({...photo, id}, false);
     await this.save();
   };
 

@@ -7,7 +7,7 @@ let active=false;
 const MAX_SOURCE=4*1024*1024, MAX_OUTPUT=3*1024*1024;
 const failure=()=>new Error('ad_review_ai_image_unavailable');
 async function render(source,width,height,views,signal) {
-  if(active||signal?.aborted||!Buffer.isBuffer(source)||source.length<12||source.length>MAX_SOURCE
+  if(active||signal?.aborted||!Array.isArray(views)||views.length<1||views.length>2||!Buffer.isBuffer(source)||source.length<12||source.length>MAX_SOURCE
     ||source.toString('ascii',0,4)!=='RIFF'||source.toString('ascii',8,12)!=='WEBP')throw failure();
   active=true;
   return new Promise((resolve,reject)=>{
