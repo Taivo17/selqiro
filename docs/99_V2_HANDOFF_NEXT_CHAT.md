@@ -1,51 +1,45 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 21.12.2026 Europe/Tallinn — vabatahtliku telefonipildi paigalduse jätk; tööjärje skeemi parandus
+Seisukirje: 21.12.2026 Europe/Tallinn — reklaami sihtlingi teadaolevate ohtude kontroll
 
 ## Praegune checkpoint
 
-Paigaldatud alus ja remote main on 170733a. Kasutaja paigaldaja viis kohaliku lähtekoodi kandidaadile 41705d3 ning 220/220 testi läbisid. Töö peatus handoff-kontrollis, sest seisukirje ei vastanud olemasoleva generaatori skeemile. Build, andmebaasimuudatus ja push ei alanud. Parandatud jätkukandidaat lähtub otse 41705d3-st; algne pakk ja päevik säilivad.
+Uus muudatus lisab privaatse reklaami salvestatud sihtlingile Google Web Risk Lookup kontrolli. Sisu ülevaatus ja lingi kontroll on eraldi; avaliku reklaami käivitamine jääb järgmisse etappi. Selle kandidaadi paigaldust ega päris teenuse päringut ei ole selle seisukirjega kinnitatud.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud alus ja remote main:** 170733a13a095105e0bdb7d586971a7bfe875b70 — senine AI-abi versioon.
-- **Kasutaja kohalik lähtekood:** 41705d3b40130d4fdb1295cdad939b21acf232c6 — telefonipildi kandidaat on kohalikus repos, selle paigaldus pole lõpule jõudnud.
-- **Jätkuharu:** work/reklaami-telefonipildi-jatk-20261221
-- **Jätkukandidaadi sidumine:** Ainuke vahetu vanem on 41705d3b40130d4fdb1295cdad939b21acf232c6. Täpne uus commit ja puu seotakse uue paigalduspaki manifestis.
-- **SQL-väljalase:** supabase/releases/advertising-mobile-image-v1 — algset SQL-väljalaset ei muudeta; kasutaja paigaldus ei jõudnud andmebaasikirjutuseni.
-- **Jätkuadapter ja pakk:** scripts/releases/advertising_mobile_image_continue; selqiro-reklaami-telefonipildi-jatk-20261221.zip.
-- **Säiliv algne pakk:** selqiro-reklaami-telefonipilt-20261221.zip ja selle jooksu päevik jäävad muutmata.
+- **Lähtecommit:** 9ae50564df32eb14239a2e6f09f3aedf5c70ee01 — vabatahtliku telefonipildi kood koos tööjärje parandusega.
+- **Tööharu:** work/reklaami-sihtlingi-kontroll-20261221
+- **Kandidaadi sidumine:** Uuel kandidaadil on üks vahetu vanem: lähtecommit. Täpne uus commit ja puu seotakse paigalduspaki manifestis.
+- **SQL-väljalase:** supabase/releases/advertising-link-safety-v1 — lisanduv privaatne kontrollitöö ja piiratud RPC-d.
+- **Paigalduspaki lähtekood:** scripts/releases/advertising_link_safety; selqiro-reklaami-sihtlingi-kontroll-20261221.zip.
 
 ## Tegelik kohalik katse
 
-- Algse telefonipildi kandidaadi arenduskeskkonna tõend: docs/continuity/proofs/advertising-mobile-image-20261221/verification.json. Seal on 220 Node-testi, 13 native PostgreSQL testi, 11 offline-paigaldaja testi, 11 Chromiumi kasutajaliidese katset, ESLint ja Next.js 16.4.6 build; need ei tõenda kasutaja paigalduse lõppu.
-- Kasutaja Maci katses läbisid 220/220 testi. Järgmine samm render_current_handoff.py --check lõppes koodiga 1: Unexpected state format; do not guess missing fields.
-- Peatumise põhjused: environment puudus, lisatud operational_access ei kuulunud skeemi, next_action oli loend, local_test/production olid objektid ning archive meta oli asendatud. Markdown oli kirjutatud generaatorist sõltumatult.
-- Jätkukandidaadis on olemasolev seisukirje skeem ja algne arhiivimetadata taastatud ning Markdown genereeritud muutmata skriptiga. Arenduskeskkonnas läbisid 220/220 rakendustesti, 17/17 jätkupaigaldaja regressioonitesti ning Next.js 16.4.6 build. Kõik 999 runtime-sisendit ja genereeritud CSS säilisid muutmata. Täpne kontrollitõend: docs/continuity/proofs/advertising-mobile-image-continuation-20261221/verification.json. Kasutaja Maci paigalduse tulemus kinnitatakse eraldi.
+- Sünteetiliste vastustega rakendustestid: 275/275; eraldi PostgreSQL katsed: 20/20; paigaldaja katsed: 14/14; Chromiumi kasutajaliidese katsed: 10/10. ESLint ja värske tootmisbuild läbisid. Kontrollitud lähtekood ei muutunud build’i ega brauserikatsete ajal.
+- Testid ei kasutanud päris Google API-võtit ega teinud sihtlehtede või Google’i päringuid. Brauseris katsetati 1440, 390 ja 360 pikslit, tulemuse aegumist, ebaselge päringu järel lugemist ning konto vahetamisel või väljalogimisel privaatse tulemuse eemaldamist. Need tulemused ei kinnita päris teenuse seadistust.
+- Täpne kandidaat, failiräsid ning kontrollitõendid seotakse eraldi paigalduspaki ja privaatse väljalaskeraportiga. Päris paigalduse ja kasutuse tulemus tuleb kinnitada eraldi sama commit’i kohta.
 
 ## Production / kasutajaliides
 
-- 170733a AI-abi paigaldus ja kasutaja eesti/soome kontrollid on varasemalt kinnitatud. Remote main on endiselt sellel versioonil.
-- 41705d3 kasutaja kohalik paigaldus peatus enne buildi, DB rakendamist ja pushi; telefonipildi Productioni paigaldus ei ole kinnitatud.
-- Jätkupaki Maci/DB tulemus, sama uue commit’i Verceli Ready / Production ning telefonis ja arvutis tehtud kasutuskatse vajavad eraldi tõendit.
+- Selle väljalaske paigaldus, Verceli kandidaat ja teenuse tegelik seadistus tuleb kinnitada eraldi sama commit’i kohta. Valmis lähtekood ega testtulemus ei tähenda päris teenusepäringu õnnestumist.
+- Paigaldaja ei lisa Google võtit ega muuda teenuse keskkonnamuutujaid. Puuduva võtme või lubava muutuja korral jääb lingi kontroll seadistamata.
 
 ## Üks järgmine töö
 
-Laadi selqiro-reklaami-telefonipildi-jatk-20261221.zip alla ja paki Downloads-kausta lahti. Säilita algne selqiro-reklaami-telefonipilt-20261221 kaust ning selle päevik. Kasutaja jätkab käsuga `python3 -I -B "$HOME/Downloads/selqiro-reklaami-telefonipildi-jatk-20261221/jatka.py" --publish`. Loe selle jooksu SAADA SEE FAIL real nimetatud täpne raport; seejärel kinnita sama commit’i Ready / Production ja telefonipildi kasutus.
+Paigalda täpse commit’i ning andmebaasilepinguga kandidaat ja kinnita selle Ready / Production. Seejärel lisa ainult Verceli serveriseadetesse GOOGLE_WEB_RISK_API_KEY ning SELQIRO_AD_LINK_CHECK_ENABLED=1 ja koosta uus juurutus. Kinnita piiratud päris kontroll avaliku, mittetundliku näidislingiga. Avalik reklaamikoht, tellimus ja arveldus jäävad eraldi tööks.
 
-**Peatumisel:** Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid. Algse ebaõnnestunud paki ega selle päeviku sisu ei kirjutata ümber; jätk kasutab eraldi pakki ja kontrollitud uut kandidaati.
+**Peatumisel:** Säilita varasemad paketid ja päevikud. Ebaselget andmebaasikirjutust ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Puuduv teenusevõti, tõrge ja aegunud tulemus ei tähenda ohutut linki ega ava reklaami avaldamist. Võtmeid ja toorpaigaldusraporteid ei lisata avalikku lähtekoodi.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/CURRENT_STATE.json — praeguse tööjärje ainus seisukirje.
-- scripts/releases/advertising_mobile_image_continue/README.txt — uue jätkupaki käivitamine ja piirid.
-- docs/architecture/advertising-mobile-image-20261221.md — telefonipildi ulatus ja kasutaja otsus.
-- docs/continuity/proofs/advertising-mobile-image-20261221/verification.json — algse kandidaadi kohalikud kontrollid.
-- docs/continuity/proofs/advertising-mobile-image-continuation-20261221/verification.json — jätkukandidaadi kontrollid ja nende piirid.
-- src/features/advertising-draft/README.md ja src/features/advertising-review/README.md — salvestus, pildid ja ülevaatus.
-- src/server/advertising-review-ai/README.md — piiratud, abistav AI töö.
-- supabase/releases/advertising-mobile-image-v1/README.md — säiliv SQL-väljalase.
+- docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.
+- docs/architecture/advertising-link-safety-20261221.md — selle etapi leping, piirid ja ametlikud allikad.
+- scripts/releases/advertising_link_safety/README.txt — paigaldamine ja seadistuse eeltingimused.
+- src/server/advertising-link-safety/README.md — serverimoodulite vastutus.
+- src/features/advertising-review/README.md — salvestatud sisu ülevaatus ja eraldi lingi tulemus.
+- supabase/releases/advertising-link-safety-v1/README.md — andmebaasileping ja ühe kirjutuse piir.
 
 ## Säilivad piirid
 
@@ -57,7 +51,7 @@ Laadi selqiro-reklaami-telefonipildi-jatk-20261221.zip alla ja paki Downloads-ka
 - Uudised koondab aktiivse profiili enda ja tema jälgitavate profiilide avaliku sisu. Mustandid, teised sama konto profiilid ja kordused ei lisandu vaikimisi. Algne avaldamine, muutmine/pikendamine ja teade pole sama sündmus. Serveri piiratud indekseeritud leheküljed ning 168 tunni perioodid säilivad.
 - Kasutaja kinnitatud esiletõstmise paik on Kuulutuste, Teenuste ja Töö kompaktse otsingu järel enne tavalisi tulemusi. Eraldi rida järgib sama riigi, päringu ja kategooria filtreid. Sama pakkumine jääb tavaloendis ühe korra loomulikku järjekorda ning kannab eristuvat märgist.
 - Esiletõstetud reas kuni 15 kaarti; telefonis üks ja järgmise serv, arvutis kolm või neli ja järgmise serv. Loomulik külgkerimine, vabatahtlikud nooled ja klaviatuur. Vaata kõiki säilitab filtrid ja külastuse järjestuse. Automaatset liikumist ega püstkerimise ülevõtmist pole.
-- Järjekord: vastu võetud esiletõstmine ja privaatne reklaamimustand → paigaldatud käsitsi ülevaatus ja AI-abi → vabatahtliku telefonipildi kandidaat → sihtlingi turvakontroll, ühine tellimus, Energy/makse ja avalik reklaamikoht. Muud otsingu ja teenusekoha tööd jäävad eraldi.
+- Järjekord: esiletõstmine ja privaatne reklaamimustand → käsitsi ülevaatus, AI-abi ja vabatahtlik telefonipilt → sihtlingi teadaolevate ohtude kontroll → ülejäänud lingipoliitika, ühine tellimus, Energy/makse ja avalik reklaamikoht. Muud otsingu ja teenusekoha tööd jäävad eraldi.
 - Tavaline osalemine ei sõltu Energy ostust. Kliendile mõeldud tasuline AI-abi jääb suletuks. Reklaami sisemine AI-abi on halduri abiline: inimene teeb lõpliku otsuse. Esiletõstmisõigus ei usalda omaniku muudetavaid boost-välju; ainult aktiivse administraatori selge TEST. Avalik ost, makse, Energy kulu ega tasuline õigus pole avatud.
 - 19.12 stardihinnad: 1/7/30 päeva = 100/300/700 Energyt. Baasost 100 Energy / 1 € ja EUR miinimum 1 € on käibemaksuga lõpphinnad; ühikute arv maksuosa eristamisel ei vähene. Sama stardihind era- ja ärikliendile. Arveldusandmed ja avamise eeltingimused on eraldi arveldusplaanis; kataloog/PREVIEW ei ava ostu.
 - Nähtavusvaatlused on diagnostilised: nähtavas vahelehes vähemalt 50% kaardi geomeetrilisest vaatealast ühe katkematu sekundi vältel, filtripaneeli ajal peatatud. Fikseeritud päise/alumise riba kattuvad pikslid pole eraldi lahutatud. See ei tõenda inimese tähelepanu ega ole maksete alus.
@@ -73,15 +67,16 @@ Laadi selqiro-reklaami-telefonipildi-jatk-20261221.zip alla ja paki Downloads-ka
 - Rahvusvaheline arveldus: üks struktureeritud dokumendialus, kohaldatavad maksureeglid/vormingud ja automaatne raamatupidamise ülekanne. Maksevaluuta ega pakkumise sihtriik ei määra ostja maksustamise riiki. Stripe'i makse, maksuarvutus, deklareerimine ja maksude tasumine on eraldi. 300 tervitus-Energyt on ainult ettepanek; kavandatav ühekordsus käib konto, mitte profiili kohta.
 - Ostetav Energy on ainult Selqiro enda esiletõstmiseks ja reklaamiks. Ostmisel maksustamine on eelistatud üheotstarbelise paketi mudel, mille puhul maksukoht ja käibemaks peavad olema väljastamisel teada. Sama väärtuse kasutus ei loo uut käibemaksu; teenusetulu arvestus jääb eraldi. Paketi tulevaste kasutuste laiendamine ega tasuta grantide väljastamine ei ole selle otsusega kinnitatud.
 - Riigihinnad on esiletõstmise ja reklaami nõue; sihtriik, arveldusriik ning valuuta on eraldi. Uus hind ei muuda vana tellimust ega saldot. Üleriigiline reklaam: 1/7/30 päeva 200/800/2000 Energyt; ülempiir 30 päeva. Kohalik/globaalne hind lahtine. Ühe reklaamikoha kohaliku ja riikliku/globaalse rühma nähtavusjaotus ning kattuvate alade mahud on avamiseelne kavand; vana kuni 3 kampaania riigipiir ei ole kohaliku mudeli alus.
-- Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; sihtlingi turvakontroll on ühendamata.
+- Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; Lookup kontroll on eraldi versiooniga seotud tõend ning ei hinda sihtlehe tegelikku sisu või suunamisahelat.
 - Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist.
-- Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, põhipilt ning kandidaadis vabatahtlik telefonipilt. Puuduva telefonipildi korral kasutatakse põhipilti. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab teksti ning toetab samu kahte pilti. Kujunduse vahetus säilitab teksti ja pildid. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik näitamine on eraldi töö.
-- Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. linkCheck=not_configured ja publishable=false jäävad ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib.
+- Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, põhipilt ning vabatahtlik telefonipilt. Puuduva telefonipildi korral kasutatakse põhipilti. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab teksti ning toetab samu kahte pilti. Kujunduse vahetus säilitab teksti ja pildid. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik näitamine on eraldi töö.
+- Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. Ajalooline linkCheck=not_configured säilib protokolli ühilduvuseks; eraldi privaatne lingikontroll näitab värsket tulemust. publishable=false jääb ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib.
+- Web Risk Lookup saadab Google’ile ainult avaliku salvestatud sihtlingi. Töö reserveeritakse enne päringut; aegumine, korduskatsed, kvoot ja õigused jõustatakse serveris. Teadaoleva ohu puudumine ei tõenda lehe ohutust. Ühtegi sihtlehte ei avata meie rakendusserveris ning reklaami avaldamist ei lubata selle tulemuse põhjal.
 
 ## Keskkond
 
-- Jätkupakk kasutab olemasolevaid sõltuvusi ja muutmata tööjärjegeneraatorit. Uusi API-võtmeid ega Verceli keskkonnamuutujaid ei lisata.
-- Teenuste ligipääsuandmed ja paigaldusraportite toorandmed ei kuulu avalikku lähtekoodi. Tööjärjes säilib kontrollitav tehniline kokkuvõte.
+- Kasutatakse olemasolevaid sõltuvusi. Serveri Google Web Risk API-võti ja SELQIRO_AD_LINK_CHECK_ENABLED=1 on eraldi seadistus; NEXT_PUBLIC võtit ei lisata. Paigaldaja neid väärtusi ei loe ega kirjuta.
+- Teenuste ligipääsuandmed ja paigaldusraportite toorandmed ei kuulu avalikku lähtekoodi. Privaatne kontrollitõend säilitatakse eraldi.
 
 ## Ajalugu (mitte praegused käsud)
 

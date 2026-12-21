@@ -11,6 +11,9 @@ import {createAdReviewAiService} from "../advertising-review-ai/service";
 import {adReviewAiConfig} from "../advertising-review-ai/config";
 import {createAdReviewAutomatic, type AdReviewAfter, type AdReviewSubmitted} from "../advertising-review-ai/automatic";
 import type {AdReviewSubmit} from "../../entities/advertising-review/model/protocol";
+import {adLinkSafetyConfig} from "../advertising-link-safety/config";
+import {createAdLinkSafetyService} from "../advertising-link-safety/service";
+import {createAdLinkSafetyAutomatic} from "../advertising-link-safety/automatic";
 
 const commands = {"owner-read": copyAdReviewRead, submit: copyAdReviewSubmit, "admin-list": copyAdReviewList,
   "admin-detail": copyAdReviewDetail, "admin-decide": copyAdReviewDecision, "admin-photo": copyAdReviewPhoto};
@@ -53,7 +56,14 @@ export function createAdReviewHandler(config: PublicationRuntimeConfig, options:
 export function publicationAdReviewHandler(schedule?: AdReviewAfter) {
   const config = publicationRuntimeConfig();
   if (!config) return null;
-  const ai = adReviewAiConfig();
-  const onSubmitted = ai && schedule ? createAdReviewAutomatic(createAdReviewAiService(config, {aiConfig: ai}), schedule) : undefined;
+  const ai = adReviewAiConfig(), linkConfig = adLinkSafetyConfig();
+  const tasks: AdReviewSubmitted[] = [];
+  if (schedule && ai) tasks.push(createAdReviewAutomatic(createAdReviewAiService(config, {aiConfig: ai}), schedule));
+  if (schedule && linkConfig) tasks.push(createAdLinkSafetyAutomatic(createAdLinkSafetyService(config, {linkConfig}), schedule));
+  const onSubmitted: AdReviewSubmitted | undefined = tasks.length ? async (...args) => {
+    // These are independent, bounded reservations after a successful submit.
+    // Failure in either helper must not turn a committed submission into a retry.
+    await Promise.allSettled(tasks.map(task => task(...args)));
+  } : undefined;
   return createAdReviewHandler(config, {onSubmitted});
 }

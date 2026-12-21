@@ -5,6 +5,8 @@ import {useV2Translation} from "../../../shared/i18n/V2LanguageProvider";
 import {parseAdvertisingDraftFields} from "../../advertising-draft/model/creative";
 import type {AdvertisingDraftOwner, AdvertisingDraftOwnerLease} from "../../advertising-draft/model/ownerLease";
 import AdvertisingPreview from "../../advertising-draft/components/AdvertisingPreview";
+import AdvertisingLinkSafety from "../../advertising-link-safety/components/AdvertisingLinkSafety";
+import {createAdvertisingLinkSafetyClient} from "../../advertising-link-safety/model/client";
 import {useReviewImage} from "../model/useReviewImage";
 import {advertisingReviewMessages} from "../model/messages";
 import type {AdvertisingReviewClient} from "../model/client";
@@ -24,6 +26,7 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
   const mobileImage = useReviewImage(detail, client, owner, lease, ready, "mobile");
   const hasMobileImage = !!detail.record?.draft?.mobilePhoto;
   const [aiClient] = useState(createAdvertisingReviewAiClient);
+  const [linkClient] = useState(() => createAdvertisingLinkSafetyClient("admin"));
   const fields = detail.record?.draft ? parseAdvertisingDraftFields(detail.record.draft.fields) : null;
   const decisionReady = ready && phase === "ready" && detail.review.status === "pending" && !!fields;
   return <section className="min-w-0 space-y-5 rounded-[28px] border border-neutral-200 bg-white p-5 sm:p-7" aria-labelledby="advertising-review-detail">
@@ -52,6 +55,8 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
         <p className="mt-2 text-xs leading-5 text-neutral-500">{t("destinationHelp")}</p>
       </section>
       <ReviewTarget fields={fields} />
+      {["pending", "approved"].includes(detail.review.status) ? <AdvertisingLinkSafety review={detail.review}
+        owner={owner} lease={lease} ready={ready && phase === "ready"} client={linkClient} /> : null}
     </>}
     <p className="text-sm leading-6 text-neutral-600">{t("linkPending")}</p>
     {fields && detail.review.status === "pending" ? <>

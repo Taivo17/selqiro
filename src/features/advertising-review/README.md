@@ -56,6 +56,20 @@ Behavioral verification: `node --test tests/advertising-review/client.test.cjs`.
 The existing draft session suite covers unchanged save/discard behavior. These
 are Node tests and do not claim a browser or physical-phone visual check.
 
+## Submitted destination reputation
+
+Current pending and approved saved reviews include a separate link-check panel.
+It reads bounded evidence from `/api/v2/advertising-link-safety/[action]`; only an
+explicit check action or a newly applied submission can request Web Risk work.
+Unsaved edits and stale review versions do not display the old result as current.
+Unknown write replies use readback, and any later deliberate retry must satisfy
+the server cooldown. Expired positive warnings are removed by a local timer.
+
+The historical `review.linkCheck` field remains `not_configured` for wire
+compatibility. The new panel's separately authenticated evidence is authoritative
+for this limited reputation check. `publishable` remains false. See
+`docs/architecture/advertising-link-safety-20261221.md` for exact scope and limits.
+
 ## Multilingual review helper
 
 At submission the advertiser selects a communication language. The initial

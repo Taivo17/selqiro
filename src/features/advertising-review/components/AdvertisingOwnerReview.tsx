@@ -5,6 +5,8 @@ import {useV2Translation} from "../../../shared/i18n/V2LanguageProvider";
 import {validateAdvertisingDraftFields} from "../../advertising-draft/model/creative";
 import type {AdvertisingDraftSession, AdvertisingDraftState} from "../../advertising-draft/model/draftSession";
 import type {AdvertisingDraftOwner, AdvertisingDraftOwnerLease} from "../../advertising-draft/model/ownerLease";
+import AdvertisingLinkSafety, {AdvertisingLinkSafetySubmissionNotice} from "../../advertising-link-safety/components/AdvertisingLinkSafety";
+import {createAdvertisingLinkSafetyClient} from "../../advertising-link-safety/model/client";
 import {createAdvertisingReviewClient} from "../model/client";
 import {OwnerAdvertisingReviewSession, reviewMatchesSaved, type OwnerReviewState} from "../model/ownerSession";
 import {advertisingAiMessages} from "../model/aiMessages";
@@ -20,6 +22,7 @@ export default function AdvertisingOwnerReview({owner, lease, ready, draft, draf
   const {t: aiText} = useV2Translation(advertisingAiMessages);
   const languageId = useId();
   const [communicationLanguage, setCommunicationLanguage] = useState<AdReviewLanguage>(language);
+  const [linkClient] = useState(() => createAdvertisingLinkSafetyClient("owner"));
   const permitted = useRef(false);
   useLayoutEffect(() => {permitted.current = ready && !blocked; return () => {permitted.current = false;};}, [ready, blocked]);
   const [binding, setBinding] = useState<{session: OwnerAdvertisingReviewSession; state: OwnerReviewState} | null>(null);
@@ -75,8 +78,12 @@ export default function AdvertisingOwnerReview({owner, lease, ready, draft, draf
       </select>
       <p id={`${languageId}-help`} className="mt-2 text-sm leading-6 text-neutral-600">{aiText("communicationHelp")}</p>
       <p className="mt-3 text-sm leading-6 text-neutral-600">{aiText("privacyHelp")}</p>
+      <AdvertisingLinkSafetySubmissionNotice />
     </div> : <p className="mt-4 text-sm leading-6 text-neutral-600">{currentReview.communicationLanguage
       ? aiText("communicationSaved", {language: reviewLanguageLabel(currentReview.communicationLanguage)}) : aiText("communicationUnknown")}</p>}
+    {currentReview && !draftState.dirty && ["pending", "approved"].includes(currentReview.status) ? <div className="mt-5">
+      <AdvertisingLinkSafety review={currentReview} owner={owner} lease={lease} ready={ready && !blocked} client={linkClient} />
+    </div> : null}
     <p className="mt-4 text-sm leading-6 text-neutral-600">{t("rules")}</p>
     <p className="mt-3 text-sm leading-6 text-neutral-600">{t("linkPending")}</p>
     <p className="mt-1 text-xs leading-5 text-neutral-500">{t("noPurchase")}</p>
