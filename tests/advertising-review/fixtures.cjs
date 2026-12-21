@@ -9,7 +9,7 @@ const fields=changes=>JSON.stringify({version:3,fields:{advertiserName:'Kohalik 
 const photo=changes=>({id:P,name:'pilt.webp',type:'image/webp',lastModified:0,byteLength:4,width:20,height:10,sha256:'a'.repeat(64),...changes});
 const record=changes=>({revision:N,savedAt:1800000000000,draft:{draftId:J,contentRevision:P,fields:fields(),photo:photo()},...changes});
 const review=changes=>({id:R,version:R,draftRevision:N,draftId:J,contentRevision:P,status:'pending',submittedAt:1800000000001,
-  decidedAt:null,reason:null,linkCheck:'not_configured',publishable:false,...changes});
+  decidedAt:null,reason:null,communicationLanguage:null,reasonBundle:null,linkCheck:'not_configured',publishable:false,...changes});
 const submit=changes=>({...actor,revision:N,draftId:J,contentRevision:P,requestId:R,...changes});
 const decision=changes=>({...actor,reviewId:R,expectedVersion:R,decision:'approved',reason:'Reklaami sisu vastab valitud reeglitele.',requestId:V,...changes});
 module.exports={U,I,J,P,N,R,V,actor,fit,fields,photo,record,review,submit,decision};

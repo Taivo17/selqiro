@@ -5,9 +5,10 @@ import {activeAdDraft, createAdDraftTransport, executeAdDraft} from "../advertis
 import {boundedMediaFetch, checkedMediaOrigin, createMediaTransport,
   type MessageMediaConfig, type MessageMediaFetch} from "../messaging-media/transport";
 
-const RPCS = new Set(["get_my_advertising_review_v1", "submit_my_advertising_review_v1", "get_advertising_review_queue_v1",
-  "get_advertising_review_detail_v1", "decide_advertising_review_v1", "get_advertising_review_photo_v1"]);
+const RPCS = new Set(["get_my_advertising_review_v2", "submit_my_advertising_review_v2", "get_advertising_review_queue_v2",
+  "get_advertising_review_detail_v2", "decide_advertising_review_v2", "get_advertising_review_photo_v1"]);
 const FAILURES: Record<string, readonly [string, AdDraftErrorCode]> = {
+  AD_REVIEW_AI_INVALID: ["22023", "input"],
   AD_REVIEW_INVALID: ["22023", "input"], AD_REVIEW_FORBIDDEN: ["42501", "refused"], AD_REVIEW_NOT_FOUND: ["42501", "refused"],
   AD_REVIEW_CONFLICT: ["40001", "conflict"], AD_REVIEW_INCOMPLETE: ["22023", "input"], AD_REVIEW_LIMIT: ["54000", "unavailable"],
   AD_DRAFT_INPUT_INVALID: ["22023", "input"], AD_DRAFT_FORBIDDEN: ["42501", "refused"], AD_DRAFT_SERVICE_REQUIRED: ["42501", "refused"],

@@ -1,11 +1,14 @@
 "use client";
-import {useEffect, useLayoutEffect, useRef, useState} from "react";
+import {useEffect, useId, useLayoutEffect, useRef, useState} from "react";
+import type {AdReviewLanguage} from "../../../entities/advertising-review/model/protocol";
 import {useV2Translation} from "../../../shared/i18n/V2LanguageProvider";
 import {validateAdvertisingDraftFields} from "../../advertising-draft/model/creative";
 import type {AdvertisingDraftSession, AdvertisingDraftState} from "../../advertising-draft/model/draftSession";
 import type {AdvertisingDraftOwner, AdvertisingDraftOwnerLease} from "../../advertising-draft/model/ownerLease";
 import {createAdvertisingReviewClient} from "../model/client";
 import {OwnerAdvertisingReviewSession, reviewMatchesSaved, type OwnerReviewState} from "../model/ownerSession";
+import {advertisingAiMessages} from "../model/aiMessages";
+import {reviewLanguages, reviewLanguageLabel} from "../model/reviewLanguages";
 import {advertisingReviewMessages} from "../model/messages";
 import ReviewStatus, {primaryReviewButton, reviewButton} from "./ReviewStatus";
 
@@ -13,7 +16,10 @@ type Props = Readonly<{owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwne
   draft: AdvertisingDraftSession; draftState: AdvertisingDraftState; blocked: boolean; onReload: () => void}>;
 
 export default function AdvertisingOwnerReview({owner, lease, ready, draft, draftState, blocked, onReload}: Props) {
-  const {t} = useV2Translation(advertisingReviewMessages);
+  const {language, t} = useV2Translation(advertisingReviewMessages);
+  const {t: aiText} = useV2Translation(advertisingAiMessages);
+  const languageId = useId();
+  const [communicationLanguage, setCommunicationLanguage] = useState<AdReviewLanguage>(language);
   const permitted = useRef(false);
   useLayoutEffect(() => {permitted.current = ready && !blocked; return () => {permitted.current = false;};}, [ready, blocked]);
   const [binding, setBinding] = useState<{session: OwnerAdvertisingReviewSession; state: OwnerReviewState} | null>(null);
@@ -60,12 +66,23 @@ export default function AdvertisingOwnerReview({owner, lease, ready, draft, draf
     {state.error ? <p role="alert" className="mt-3 rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t(state.error)}</p> : null}
     {!saved || blocked ? <p className="mt-3 text-sm leading-6 text-neutral-600">{t("saveFirst")}</p>
       : !complete ? <p className="mt-3 text-sm leading-6 text-neutral-600">{t("incomplete")}</p> : null}
+    {!currentReview ? <div className="mt-5 min-w-0">
+      <label htmlFor={languageId} className="block text-sm font-bold">{aiText("communicationLanguage")}</label>
+      <select id={languageId} value={communicationLanguage} disabled={!ready || busy || !!state.review && state.phase === "blocked"}
+        onChange={event => setCommunicationLanguage(event.target.value as AdReviewLanguage)} aria-describedby={`${languageId}-help`}
+        className="mt-2 min-h-11 w-full min-w-0 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-950 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15 disabled:bg-neutral-100 disabled:text-neutral-600">
+        {reviewLanguages.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+      </select>
+      <p id={`${languageId}-help`} className="mt-2 text-sm leading-6 text-neutral-600">{aiText("communicationHelp")}</p>
+      <p className="mt-3 text-sm leading-6 text-neutral-600">{aiText("privacyHelp")}</p>
+    </div> : <p className="mt-4 text-sm leading-6 text-neutral-600">{currentReview.communicationLanguage
+      ? aiText("communicationSaved", {language: reviewLanguageLabel(currentReview.communicationLanguage)}) : aiText("communicationUnknown")}</p>}
     <p className="mt-4 text-sm leading-6 text-neutral-600">{t("rules")}</p>
     <p className="mt-3 text-sm leading-6 text-neutral-600">{t("linkPending")}</p>
     <p className="mt-1 text-xs leading-5 text-neutral-500">{t("noPurchase")}</p>
     <div className="mt-4 flex flex-wrap gap-3">
       {!currentReview ? <button type="button" className={primaryReviewButton}
-        disabled={!canSubmit} onClick={() => void session.submit()}>{t(state.phase === "sending" ? "sending" : state.phase === "checking" ? "checking" : "submit")}</button> : null}
+        disabled={!canSubmit} onClick={() => void session.submit(communicationLanguage)}>{t(state.phase === "sending" ? "sending" : state.phase === "checking" ? "checking" : "submit")}</button> : null}
       <button type="button" className={reviewButton} disabled={!ready || busy} onClick={() => void session.refresh()}>{t("refresh")}</button>
     </div>
   </section>;

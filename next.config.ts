@@ -1,14 +1,24 @@
 import type { NextConfig } from "next";
 
-const publicationImageFiles = [
-  "./src/server/listing-publication/images/sanitize.cjs",
-  "./src/server/listing-publication/images/worker.cjs",
-  "./src/server/listing-publication/images/image-contract.cjs",
+const nativeImageFiles = [
   "./node_modules/sharp/**/*",
   "./node_modules/@img/colour/**/*",
   "./node_modules/@img/sharp-*/**/*",
   "./node_modules/detect-libc/**/*",
   "./node_modules/semver/**/*",
+];
+
+const publicationImageFiles = [
+  "./src/server/listing-publication/images/sanitize.cjs",
+  "./src/server/listing-publication/images/worker.cjs",
+  "./src/server/listing-publication/images/image-contract.cjs",
+  ...nativeImageFiles,
+];
+
+const advertisingReviewAiFiles = [
+  "./src/server/advertising-review-ai/render.cjs",
+  "./src/server/advertising-review-ai/render-worker.cjs",
+  ...nativeImageFiles,
 ];
 
 const nextConfig: NextConfig = {
@@ -22,6 +32,8 @@ const nextConfig: NextConfig = {
     "/api/v2/service-publication/*": publicationImageFiles,
     "/api/v2/announcements/*": publicationImageFiles,
     "/api/v2/advertising-drafts/*": publicationImageFiles,
+    "/api/v2/advertising-review/*": advertisingReviewAiFiles,
+    "/api/v2/advertising-review-ai/*": advertisingReviewAiFiles,
   },
 };
 

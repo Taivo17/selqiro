@@ -1,5 +1,5 @@
 import {AdDraftError} from "../../../entities/advertising-draft/model/protocol";
-import {validAdReviewDecisionReason, type AdReview, type AdReviewDetail, type AdReviewQueue} from "../../../entities/advertising-review/model/protocol";
+import {validAdReviewDecisionReason, type AdReview, type AdReviewDetail, type AdReviewQueue, type AdReviewReasonBundle} from "../../../entities/advertising-review/model/protocol";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 import type {AdvertisingReviewClient, ReviewDecision} from "./client";
 
@@ -9,8 +9,11 @@ export type AdminReviewState = Readonly<{phase: "loading" | "ready" | "opening" 
 type Options = Readonly<{client: Pick<AdvertisingReviewClient, "list" | "detail" | "decide">;
   actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string}>;
 const empty = (): AdminReviewState => Object.freeze({phase: "loading", queue: null, detail: null, error: null});
+export const sameReviewReasonBundle = (left: AdReviewReasonBundle | null | undefined, right: AdReviewReasonBundle | null | undefined) =>
+  !left && !right || !!left && !!right && left.sourceText === right.sourceText && left.sourceLanguage === right.sourceLanguage
+    && left.translatedText === right.translatedText && left.targetLanguage === right.targetLanguage;
 export const decisionMatches = (review: AdReview, command: ReviewDecision) => review.id === command.reviewId
-  && review.version === command.requestId && review.status === command.decision && review.reason === command.reason;
+  && review.version === command.requestId && review.status === command.decision && review.reason === command.reason && sameReviewReasonBundle(review.reasonBundle, command.reasonBundle);
 
 /** A human decision is bound to the exact reviewed revision and request id.
  * Unknown writes are observed through a private detail read, never retried. */
@@ -93,13 +96,13 @@ export class AdminAdvertisingReviewSession {
       this.pending = null; this.publish({phase: "blocked", detail, error: "conflict"});
     } else this.publish({phase: "blocked", detail, error: "outcomeUnknown"});
   }
-  decide = async (decision: ReviewDecision["decision"], reason: string, imageReady: boolean) => {
+  decide = async (decision: ReviewDecision["decision"], reason: string, imageReady: boolean, reasonBundle: AdReviewReasonBundle | null = null) => {
     const actor = this.readyActor(), detail = this.state.detail, trimmed = reason.trim();
     const text = decision === "approved" && !trimmed ? null : trimmed;
     if (!actor || this.pending || this.state.phase !== "ready" || !detail?.record?.draft || detail.review.status !== "pending"
       || !validAdReviewDecisionReason(decision, text) || decision === "approved" && !imageReady) return;
     const command: ReviewDecision = Object.freeze({reviewId: detail.review.id, expectedVersion: detail.review.version,
-      decision, reason: text, requestId: this.options.uuid?.() ?? crypto.randomUUID()});
+      decision, reason: text, reasonBundle: decision === "approved" ? null : reasonBundle, requestId: this.options.uuid?.() ?? crypto.randomUUID()});
     this.pending = command; const operation = ++this.operation;
     this.publish({phase: "deciding", error: null});
     try {

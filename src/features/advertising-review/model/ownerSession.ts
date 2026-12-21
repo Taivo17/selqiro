@@ -1,5 +1,5 @@
 import {AdDraftError} from "../../../entities/advertising-draft/model/protocol";
-import type {AdReview, AdReviewOwnerRead} from "../../../entities/advertising-review/model/protocol";
+import type {AdReview, AdReviewOwnerRead, AdReviewLanguage} from "../../../entities/advertising-review/model/protocol";
 import type {AdvertisingSavedVersion} from "../../advertising-draft/model/draftSession";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 import type {AdvertisingReviewClient, ReviewSubmission} from "./client";
@@ -31,7 +31,12 @@ export class OwnerAdvertisingReviewSession {
   private accept(result: AdReviewOwnerRead) {
     const pending = this.pending;
     if (pending && result.review?.status !== "stale" && result.currentRevision === pending.revision
-      && reviewMatchesSaved(result.review, pending)) this.pending = null;
+      && reviewMatchesSaved(result.review, pending)) {
+      this.pending = null;
+      if ((result.review?.communicationLanguage ?? null) !== pending.communicationLanguage) {
+        this.publish({review: result.review, currentRevision: result.currentRevision, phase: "blocked", error: "conflict"}); return;
+      }
+    }
     // A changed persisted revision cannot be served or approved by the old submission.
     if (pending && result.currentRevision !== pending.revision) this.pending = null;
     this.publish({review: result.review, currentRevision: result.currentRevision,
@@ -51,12 +56,12 @@ export class OwnerAdvertisingReviewSession {
         this.publish({phase: "blocked", error: this.pending ? "outcomeUnknown" : "loadFailed"});
     }
   };
-  submit = async () => {
+  submit = async (communicationLanguage: AdReviewLanguage | null = null) => {
     const actor = this.options.actor(), saved = this.options.saved();
     if (this.disposed || !this.options.current() || !actor || this.pending || this.state.phase !== "ready"
       || !saved || !this.options.canSubmit() || saved.revision !== this.state.currentRevision
       || reviewMatchesSaved(this.state.review, saved) && this.state.review?.status !== "stale") return;
-    const request = Object.freeze({...saved, requestId: this.options.uuid?.() ?? crypto.randomUUID()});
+    const request = Object.freeze({...saved, communicationLanguage, requestId: this.options.uuid?.() ?? crypto.randomUUID()});
     this.pending = request; const operation = ++this.operation;
     this.publish({phase: "sending", error: null});
     try {
@@ -64,6 +69,7 @@ export class OwnerAdvertisingReviewSession {
       if (!this.current(actor, operation)) return;
       if (!reviewMatchesSaved(result.review, request) || result.outcome !== "existing" && result.review.id !== request.requestId)
         throw new AdDraftError("outcome_unknown");
+      if ((result.review.communicationLanguage ?? null) !== request.communicationLanguage) throw new AdDraftError("conflict");
       this.pending = null; this.publish({phase: "ready", review: result.review, currentRevision: request.revision, error: null});
     } catch (error) {
       if (!this.current(actor, operation)) return;

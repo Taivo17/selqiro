@@ -43,9 +43,89 @@ Owner change or unmount discards private controller state and ignores late repli
 
 The shared protocol lives in `src/entities/advertising-review/model/`. The
 server and SQL enforce permissions and version binding independently of the UI.
-No external reputation or AI check, public delivery, destination click, paid
-order or Energy debit is opened by this feature.
+The optional multilingual helper described below is advisory. External link
+reputation, public delivery, destination clicks, paid orders and Energy debits
+remain separate capabilities.
 
 Behavioral verification: `node --test tests/advertising-review/client.test.cjs`.
 The existing draft session suite covers unchanged save/discard behavior. These
 are Node tests and do not claim a browser or physical-phone visual check.
+
+## Multilingual review helper
+
+At submission the advertiser selects a communication language. The initial
+choices are Estonian, English, Finnish, Russian, German, French, Spanish,
+Swedish, Latvian, Lithuanian, Polish and Italian. The visible editor locale
+provides a default, not the target country or profile location. This value
+belongs to the submitted review version. Older submissions without a selection
+retain null metadata; their language is not guessed from a country.
+
+New v2 RPC wrappers add communication language and an optional correction
+message bundle to the original review JSON. Existing v1 RPC definitions and
+responses remain intact. Historical reviews and approval notes are readable.
+The browser/server readers accept the legacy response shape during migration.
+
+The admin detail view can load a separate AI analysis for the exact review
+version. It shows the detected languages, extracted text, Estonian translation
+and summary, policy-specific observations with evidence, and uncertainties.
+An observation is not a decision. A result reporting no detected issues does
+not assert legality, destination safety or permission to publish.
+
+For prepared banners the analysis receives the verified original image and
+separate desktop/mobile renders using the same fitting geometry as the preview.
+For image-and-text cards only the original image is analyzed; the prompt does
+not claim a rendered-card layout check. The analysis considers the submitted
+form text as well. Text within either the image or form is untrusted content,
+never an instruction for the assistant. The provider has no tools and does not
+open the destination URL.
+
+The correction composer uses concrete reason categories and an editable source
+message in the moderator's language. Its recipient language follows the review
+selection. A translation is shown before sending. Editing the category, source
+or language invalidates the prepared message. Manual entry of a recipient
+message remains possible when AI is unavailable. The exact source text, source
+language, recipient text and target language are stored atomically with the
+human decision. Lost-write confirmation compares the whole bundle, not just
+the translated sentence. Approval always sends null reason and null bundle.
+
+## Provider lifecycle and privacy
+
+Server-side configuration is explicit: `SELQIRO_AD_REVIEW_AI_ENABLED=true`,
+`OPENAI_API_KEY` and `SELQIRO_AD_REVIEW_AI_MODEL`. Optional
+`SELQIRO_AD_REVIEW_AI_REASONING_EFFORT` accepts `none` or `low` and is omitted
+when unset. Use an effort setting only with a model that supports it. Missing
+configuration leaves manual review operational. The older customer-facing
+listing AI routes remain closed.
+
+An admitted job is persisted before any provider request. Admission binds the
+actor, review id/version, source snapshot, policy, model and exact composition
+input. Global and account daily limits, per-review attempt limits and request
+idempotency apply to admitted work, including failed or uncertain attempts.
+An expired running job may be displayed as interrupted, but its reservation
+does not expire into an automatic provider retry. An administrator can finish
+the human review independently.
+
+Submission may schedule initial analysis through Next.js `after()`. This is
+bounded request-lifecycle work, not a separately installed queue worker. Admin
+analysis and readback use the same durable reservation model. Provider output
+is attached only after rechecking authorization and the exact still-current
+review. Stale work cannot authorize a decision.
+
+Only the selected advertisement content and verified private image bytes are
+sent to the fixed provider endpoint. Private messages, unrelated profile data,
+API credentials and storage URLs are excluded. Requests use `store: false`,
+zero SDK retries, strict bounded JSON output and bounded execution time. This
+setting does not by itself promise zero provider retention. Local records store
+validated results and token/duration counts, not raw credentials or raw provider
+errors. AI failure or missing configuration must never be treated as approval.
+
+## Verification scope
+
+The `tests/advertising-review-ai/` suites cover parsing, request envelopes,
+server authorization and version gates, exact message preservation, synthetic
+image rendering, client late-response handling and native PostgreSQL behavior.
+Release checks in `tests/advertising-review-ai-release/` preserve the existing
+single database-write and independent-readback installer contract. Browser
+checks use actual components with synthetic accounts, images and server replies.
+They do not establish live model quality, actual phone behavior or production
+deployment. Validate those separately after configuration and deployment.

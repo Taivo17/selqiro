@@ -1,13 +1,13 @@
 import {AdDraftError, AD_DRAFT_LIMITS, type AdDraftPhoto} from "../../../entities/advertising-draft/model/protocol";
 import {parseAdReviewOwnerRead, parseAdReviewQueue, parseAdReviewDetail, parseAdReviewMutation} from "../../../entities/advertising-review/model/readers";
-import type {AdReviewDecision, AdReviewQueue} from "../../../entities/advertising-review/model/protocol";
+import type {AdReviewDecision, AdReviewQueue, AdReviewLanguage} from "../../../entities/advertising-review/model/protocol";
 import {privateUploadHttp, type UploadFetch} from "../../../entities/listing/api/privateUploadHttp";
 import {awaitBoundedRead} from "../../../shared/async/awaitBoundedRead";
 import {advertisingPhotoHash} from "../../advertising-draft/model/serverDraftTransport";
 import type {AdvertisingSavedVersion} from "../../advertising-draft/model/draftSession";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 
-export type ReviewSubmission = AdvertisingSavedVersion & Readonly<{requestId: string}>;
+export type ReviewSubmission = AdvertisingSavedVersion & Readonly<{requestId: string; communicationLanguage: AdReviewLanguage | null}>;
 export type ReviewDecision = Omit<AdReviewDecision, "expectedUserId" | "expectedIdentityId">;
 const base = "/api/v2/advertising-review/";
 const failures = ["input", "unauthorized", "context_changed", "conflict", "refused", "unavailable", "outcome_unknown"] as const;

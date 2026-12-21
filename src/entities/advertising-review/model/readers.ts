@@ -1,13 +1,21 @@
 import {isLocationCountry} from "../../location/model/countries";
 import {adDraftFail, adDraftRecord, adDraftUuid} from "../../advertising-draft/model/protocol";
 import {parseAdDraftRecord} from "../../advertising-draft/model/readParsers";
+import {isAdReviewLanguage, parseAdReviewReasonBundle} from "./languages";
 import {AD_REVIEW_LIMITS, parseAdReviewCursor, validAdReviewReason,
   type AdReview, type AdReviewOwnerRead, type AdReviewDetail, type AdReviewMutation, type AdReviewQueue, type AdReviewQueueItem} from "./protocol";
 
 const stamp = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0 && Number.isFinite(new Date(Number(value)).getTime());
 export function parseAdReview(value: unknown): AdReview {
+  const hasLanguage = !!value && typeof value === "object" && Object.hasOwn(value, "communicationLanguage");
+  const hasBundle = !!value && typeof value === "object" && Object.hasOwn(value, "reasonBundle");
+  if (hasLanguage !== hasBundle) return adDraftFail("outcome_unknown");
   const r = adDraftRecord(value, ["id", "version", "draftRevision", "draftId", "contentRevision", "status", "submittedAt",
-    "decidedAt", "reason", "linkCheck", "publishable"], "outcome_unknown");
+    "decidedAt", "reason", "linkCheck", "publishable", ...(hasLanguage ? ["communicationLanguage", "reasonBundle"] : [])], "outcome_unknown");
+  const language = hasLanguage ? r.communicationLanguage : null;
+  const bundle = hasBundle ? parseAdReviewReasonBundle(r.reasonBundle, "outcome_unknown") : null;
+  if (language !== null && !isAdReviewLanguage(language) || bundle && (r.reason !== bundle.translatedText
+    || !["needs_changes", "stale"].includes(String(r.status)) || language !== null && language !== bundle.targetLanguage)) return adDraftFail("outcome_unknown");
   if (![r.id, r.version, r.draftRevision, r.draftId, r.contentRevision].every(adDraftUuid)
     || typeof r.status !== "string" || !["pending", "needs_changes", "approved", "stale"].includes(r.status) || !stamp(r.submittedAt)
     || r.linkCheck !== "not_configured" || r.publishable !== false) return adDraftFail("outcome_unknown");
@@ -17,7 +25,7 @@ export function parseAdReview(value: unknown): AdReview {
     || !decided && r.version !== r.id
     || r.status === "pending" && decided || ["needs_changes", "approved"].includes(String(r.status)) && !decided)
     return adDraftFail("outcome_unknown");
-  return Object.freeze({...r}) as AdReview;
+  return Object.freeze({...r, communicationLanguage: language, reasonBundle: bundle}) as AdReview;
 }
 export function parseAdReviewOwnerRead(value: unknown): AdReviewOwnerRead {
   const r = adDraftRecord(value, ["review", "currentRevision"], "outcome_unknown");

@@ -17,11 +17,11 @@ function fixture(options={}) {
     readDraft:async(args)=>{events.push(['draft',args]);return {record:options.record===undefined?f.record():options.record};},
     rpc:async(name,args)=>{
       events.push([name,args]);if(options.rpc)return options.rpc(name,args);
-      if(name==='get_my_advertising_review_v1')return {review:f.review(),currentRevision:f.N};
-      if(name==='submit_my_advertising_review_v1')return {outcome:'applied',review:f.review()};
-      if(name==='get_advertising_review_queue_v1')return {items:[],nextCursor:null};
-      if(name==='get_advertising_review_detail_v1')return {review:f.review(),record:f.record(),identityId:f.I};
-      if(name==='decide_advertising_review_v1')return {outcome:'applied',review:f.review({version:f.V,status:'approved',reason:f.decision().reason,decidedAt:1800000000002})};
+      if(name==='get_my_advertising_review_v2')return {review:f.review(),currentRevision:f.N};
+      if(name==='submit_my_advertising_review_v2')return {outcome:'applied',review:f.review()};
+      if(name==='get_advertising_review_queue_v2')return {items:[],nextCursor:null};
+      if(name==='get_advertising_review_detail_v2')return {review:f.review(),record:f.record(),identityId:f.I};
+      if(name==='decide_advertising_review_v2')return {outcome:'applied',review:f.review({version:f.V,status:'approved',reason:f.decision().reason,decidedAt:1800000000002})};
       if(name==='get_advertising_review_photo_v1')return binding();
       throw Error('unexpected RPC '+name);
     },
@@ -33,14 +33,14 @@ const names=x=>x.events.map(e=>e[0]);
 
 test('submit authenticates then checks persisted completeness before one revision-bound mutation',async()=>{
   const x=fixture();assert.equal((await x.service.submit('captured',f.submit())).review.id,f.R);
-  assert.deepEqual(names(x),['auth','draft','submit_my_advertising_review_v1']);
-  assert.deepEqual(x.events[2][1],{p_actor_user_id:f.U,p_identity_id:f.I,p_expected_revision:f.N,p_draft_id:f.J,p_content_revision:f.P,p_request_id:f.R});
+  assert.deepEqual(names(x),['auth','draft','submit_my_advertising_review_v2']);
+  assert.deepEqual(x.events[2][1],{p_actor_user_id:f.U,p_identity_id:f.I,p_expected_revision:f.N,p_draft_id:f.J,p_content_revision:f.P,p_request_id:f.R,p_communication_language:null});
 });
 test('forged owner, incomplete saved creative, changed revision and unsafe URL stop before mutation',async()=>{
   for(const record of [null,f.record({revision:f.V}),f.record({draft:{...f.record().draft,photo:null}}),
     f.record({draft:{...f.record().draft,fields:f.fields({destinationUrl:'https://127.0.0.1'})}})]) {
     const x=fixture({record});await assert.rejects(x.service.submit('captured',f.submit()),e=>['conflict','input'].includes(e.code));
-    assert.ok(!names(x).includes('submit_my_advertising_review_v1'));
+    assert.ok(!names(x).includes('submit_my_advertising_review_v2'));
   }
   const x=fixture({authError:new AdDraftError('context_changed')});await assert.rejects(x.service.submit('captured',f.submit()),e=>e.code==='context_changed');
   assert.deepEqual(names(x),['auth']);
@@ -49,13 +49,13 @@ test('unknown or mismatched submission acknowledgements never trigger another wr
   for(const rpc of [()=>{throw Error('response lost');},()=>({outcome:'applied',review:f.review({id:f.V})}),
     ()=>({outcome:'applied',review:f.review({draftRevision:f.V})})]) {
     const x=fixture({rpc});await assert.rejects(x.service.submit('captured',f.submit()),e=>e.code==='outcome_unknown');
-    assert.equal(names(x).filter(n=>n==='submit_my_advertising_review_v1').length,1);
+    assert.equal(names(x).filter(n=>n==='submit_my_advertising_review_v2').length,1);
   }
 });
 test('administrator operations always use verified actor and database authority, never a browser role',async()=>{
   const x=fixture();await x.service.adminList('captured',{...f.actor,cursor:null});
   await x.service.adminDetail('captured',{...f.actor,reviewId:f.R});await x.service.adminDecide('captured',f.decision());
-  assert.deepEqual(names(x),['auth','get_advertising_review_queue_v1','auth','get_advertising_review_detail_v1','auth','decide_advertising_review_v1']);
+  assert.deepEqual(names(x),['auth','get_advertising_review_queue_v2','auth','get_advertising_review_detail_v2','auth','decide_advertising_review_v2']);
   assert.equal(x.events[5][1].p_actor_user_id,f.U);assert.equal(x.events[5][1].p_expected_version,f.R);
   const denied=fixture({rpc:()=>{throw new AdDraftError('refused');}});
   await assert.rejects(denied.service.adminDetail('captured',{...f.actor,reviewId:f.R}),e=>e.code==='refused');
@@ -65,16 +65,16 @@ test('admin decision acknowledges only its own operation, status and exact reaso
   for(const changes of [{version:f.R},{status:'needs_changes'},{reason:'Different public explanation'}]) {
     const x=fixture({rpc:()=>({outcome:'applied',review:f.review({version:f.V,status:'approved',reason:f.decision().reason,decidedAt:1800000000002,...changes})})});
     await assert.rejects(x.service.adminDecide('captured',f.decision()),e=>e.code==='outcome_unknown');
-    assert.equal(names(x).filter(n=>n==='decide_advertising_review_v1').length,1);
+    assert.equal(names(x).filter(n=>n==='decide_advertising_review_v2').length,1);
   }
 });
 test('reason-free approval is authenticated, forwarded as SQL null and acknowledged exactly',async()=>{
   const x=fixture({rpc:(name,args)=>{
-    assert.equal(name,'decide_advertising_review_v1'); assert.equal(args.p_reason,null);
+    assert.equal(name,'decide_advertising_review_v2'); assert.equal(args.p_reason,null);
     return {outcome:'applied',review:f.review({version:f.V,status:'approved',reason:null,decidedAt:1800000000002})};
   }});
   const result=await x.service.adminDecide('captured',f.decision({reason:null}));
-  assert.deepEqual(names(x),['auth','decide_advertising_review_v1']);
+  assert.deepEqual(names(x),['auth','decide_advertising_review_v2']);
   assert.equal(result.review.reason,null); assert.equal(result.review.publishable,false);
   for(const reason of [null,'','too short']) {
     const invalid=fixture();
@@ -88,7 +88,7 @@ test('reason-free approval is authenticated, forwarded as SQL null and acknowled
 test('a null approval reason cannot be replaced by a fabricated or legacy note in its acknowledgement',async()=>{
   const x=fixture();
   await assert.rejects(x.service.adminDecide('captured',f.decision({reason:null})),e=>e.code==='outcome_unknown');
-  assert.equal(names(x).filter(n=>n==='decide_advertising_review_v1').length,1);
+  assert.equal(names(x).filter(n=>n==='decide_advertising_review_v2').length,1);
 });
 test('private review image is byte-checked and reauthorized after retrieval',async()=>{
   const x=fixture();assert.deepEqual(await x.service.adminPhoto('captured',{...f.actor,reviewId:f.R,expectedVersion:f.R,photoId:f.P}),web);
@@ -108,15 +108,15 @@ test('unbound Storage path, changed review version and corrupt media never leave
 });
 test('transport confines all network access to verified project endpoints and redacts DB errors',async()=>{
   const calls=[],t=createAdReviewTransport(config,async(url,init)=>{calls.push({url,init});return json(url.endsWith('/auth/v1/user')?{id:f.U}:{review:null,currentRevision:null});});
-  assert.equal(await t.authenticate('captured',f.U),f.U);await t.rpc('get_my_advertising_review_v1',{p_actor_user_id:f.U,p_identity_id:f.I});
+  assert.equal(await t.authenticate('captured',f.U),f.U);await t.rpc('get_my_advertising_review_v2',{p_actor_user_id:f.U,p_identity_id:f.I});
   assert.equal(calls[0].init.headers.authorization,'Bearer captured');assert.equal(calls[1].init.headers.authorization,'Bearer '+config.serviceKey);
   assert.equal(calls[1].init.redirect,'error');assert.equal(calls[1].init.cache,'no-store');
   assert.ok(calls.every(c=>c.url.startsWith(config.projectOrigin+'/')));
   await assert.rejects(t.rpc('activate_advertisement',{}),e=>e.code==='unavailable');
   const hidden=createAdReviewTransport(config,async()=>json({code:'42501',message:'private table content'},403));
-  await assert.rejects(hidden.rpc('get_advertising_review_queue_v1',{}),e=>e.code==='outcome_unknown'&&!e.message.includes('private'));
+  await assert.rejects(hidden.rpc('get_advertising_review_queue_v2',{}),e=>e.code==='outcome_unknown'&&!e.message.includes('private'));
   const denied=createAdReviewTransport(config,async()=>json({code:'42501',message:'AD_REVIEW_FORBIDDEN'},403));
-  await assert.rejects(denied.rpc('get_advertising_review_queue_v1',{}),e=>e.code==='refused');
+  await assert.rejects(denied.rpc('get_advertising_review_queue_v2',{}),e=>e.code==='refused');
 });
 function request(value,headers={}) {return new Request(origin+'/api/v2/advertising-review/submit',{method:'POST',headers:{origin,host:new URL(origin).host,
   authorization:'Bearer captured','content-type':'application/json',...headers},body:JSON.stringify(value)});}

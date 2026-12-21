@@ -7,15 +7,20 @@ import {AD_DRAFT_HEADERS, adDraftJson, adDraftHttpError, adDraftJsonBody,
 import {activeAdDraft} from "../advertising-drafts/transport";
 import type {MessageMediaFetch} from "../messaging-media/transport";
 import {createAdReviewService} from "./service";
+import {createAdReviewAiService} from "../advertising-review-ai/service";
+import {adReviewAiConfig} from "../advertising-review-ai/config";
+import {createAdReviewAutomatic, type AdReviewAfter, type AdReviewSubmitted} from "../advertising-review-ai/automatic";
+import type {AdReviewSubmit} from "../../entities/advertising-review/model/protocol";
 
 const commands = {"owner-read": copyAdReviewRead, submit: copyAdReviewSubmit, "admin-list": copyAdReviewList,
   "admin-detail": copyAdReviewDetail, "admin-decide": copyAdReviewDecision, "admin-photo": copyAdReviewPhoto};
 type Options = Readonly<{fetcher?: MessageMediaFetch; service?: ReturnType<typeof createAdReviewService>;
-  environmentGuard?: typeof assertAdDraftEnvironment; deadlineMs?: number}>;
+  environmentGuard?: typeof assertAdDraftEnvironment; deadlineMs?: number; onSubmitted?: AdReviewSubmitted}>;
 export function createAdReviewHandler(config: PublicationRuntimeConfig, options: Options = {}) {
   const fetcher = options.fetcher ?? fetch, service = options.service ?? createAdReviewService(config, {fetcher});
   const guard = options.environmentGuard ?? assertAdDraftEnvironment;
   return async (request: Request, action: string): Promise<Response> => {
+    const requestStartedAt = Date.now();
     if (!Object.hasOwn(commands, action)) return adDraftJson({error: "not_found"}, 404);
     if (request.method !== "POST") return adDraftJson({error: "method"}, 405);
     if (request.headers.get("origin") !== config.appOrigin || request.headers.get("host") !== new URL(config.appOrigin).host)
@@ -29,7 +34,11 @@ export function createAdReviewHandler(config: PublicationRuntimeConfig, options:
         const token = authorization.slice(7);
         switch (action) {
           case "owner-read": return service.ownerRead(token, command, signal);
-          case "submit": return service.submit(token, command, signal);
+          case "submit": {
+            const submitted = await service.submit(token, command, signal);
+            if (options.onSubmitted) await options.onSubmitted(token, command as AdReviewSubmit, submitted, signal, requestStartedAt);
+            return submitted;
+          }
           case "admin-list": return service.adminList(token, command, signal);
           case "admin-detail": return service.adminDetail(token, command, signal);
           case "admin-decide": return service.adminDecide(token, command, signal);
@@ -41,7 +50,10 @@ export function createAdReviewHandler(config: PublicationRuntimeConfig, options:
     } catch (error) {return adDraftHttpError(error);}
   };
 }
-export function publicationAdReviewHandler() {
+export function publicationAdReviewHandler(schedule?: AdReviewAfter) {
   const config = publicationRuntimeConfig();
-  return config ? createAdReviewHandler(config) : null;
+  if (!config) return null;
+  const ai = adReviewAiConfig();
+  const onSubmitted = ai && schedule ? createAdReviewAutomatic(createAdReviewAiService(config, {aiConfig: ai}), schedule) : undefined;
+  return createAdReviewHandler(config, {onSubmitted});
 }
