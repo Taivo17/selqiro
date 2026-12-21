@@ -1,0 +1,137 @@
+{
+  "format": "selqiro-advertising-review-installation-evidence-v1",
+  "recorded_on": "2026-12-21",
+  "report": {
+    "sha256": "8ab9833ff8a56c47bb8413ac0c431e5c6757f856aa733952727e5f5dbb60835a",
+    "bytes": 620739,
+    "format": "selqiro-profile-news-release-v1",
+    "stage": "complete",
+    "last_stop": null,
+    "started_at_utc": "2026-12-21T10:55:46.937+00:00",
+    "finished_at_utc": "2026-12-21T10:57:38.412+00:00",
+    "started_at_europe_tallinn": "2026-12-21T12:55:46.937000+02:00",
+    "finished_at_europe_tallinn": "2026-12-21T12:57:38.412000+02:00"
+  },
+  "source": {
+    "base_commit": "deb7820e71bfc4ad396c8c454fd2848cb1753246",
+    "candidate_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+    "candidate_tree": "37e1d304eb9be2347d6a24c027b634278925701a",
+    "manifest_sha256": "8dac2a5e5ca5df06ab8722cab25db8a39f62f78fef4a2156f5a79c08b0fd78fe",
+    "installed_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+    "installed_tree": "37e1d304eb9be2347d6a24c027b634278925701a",
+    "source_files": 4632,
+    "source_sha256": "ee7cd27a35a435c4ca3e150c56e385e01c5c604d20493b1893d912b4cb24313d"
+  },
+  "checks": {
+    "tests": {
+      "status": "passed",
+      "tests": 116,
+      "suites": 0,
+      "pass": 116,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": {
+      "status": "passed",
+      "generated_handoff": "matches_current_state"
+    },
+    "build": {
+      "status": "passed",
+      "version": "16.4.6",
+      "compiled_successfully": true,
+      "attempt_count": 1
+    },
+    "inputs_sha256": "25f759fda64f125d5f39d20745d648ca5f23eecb83fd97cb6e17aef76f53b714"
+  },
+  "database": {
+    "status": "verified",
+    "apply_count": 1,
+    "apply_response_confirmed": true,
+    "apply_state": "after",
+    "independent_read_only_confirmation": true,
+    "distinct_request_nonce": true,
+    "verification": {
+      "stage": "verify",
+      "state": "after",
+      "recognized": true,
+      "news_verified": true,
+      "authority_verified": true,
+      "baseline_sha256": "6d11d8c1ebe0e4d13efaaa7879f2dd39438c81d577cee5d8c6a4d68ecb0d2822",
+      "installed_sha256": "d060a6752f8aa9073229e964389be468d7923de1f50fcbda4eb15865c86e62b5"
+    },
+    "verified_at_utc": "2026-12-21T10:57:12.897+00:00"
+  },
+  "publication": {
+    "requested": true,
+    "push_status": "verified",
+    "push_count": 1,
+    "push_exit_code": 0,
+    "remote_read_after_push": true,
+    "remote_read_after_push_exit_code": 0,
+    "report_vercel_status": "READY_NOT_CHECKED",
+    "report_browser_status": "NOT_CHECKED"
+  },
+  "scope": {
+    "dependency_install": "not_performed",
+    "storage_action": "not_performed",
+    "related_runtime_observation_statuses": [
+      {
+        "phase": "before_source_install",
+        "status": "no_related_runtime_observed"
+      },
+      {
+        "phase": "before_local_checks",
+        "status": "no_related_runtime_observed"
+      },
+      {
+        "phase": "before_database_release",
+        "status": "no_related_runtime_observed"
+      },
+      {
+        "phase": "before_publish",
+        "status": "no_related_runtime_observed"
+      }
+    ]
+  },
+  "separate_user_screenshot_evidence": {
+    "production_commit_short": "850fd29",
+    "production_status": "Ready",
+    "owner_submission_reached_review": true,
+    "owner_phone_pending_status_visible": true,
+    "admin_queue_item_visible": true,
+    "admin_private_creative_visible": true,
+    "admin_decision_reason_field_empty": true,
+    "send_and_approve_button_labels_invisible": true,
+    "admin_decision_confirmed": false
+  },
+  "limitations": [
+    "The installer report itself does not verify Vercel deployment or browser behavior; those are separately supplied screenshots.",
+    "Screenshots show submission and review rendering, but do not confirm a completed administrator decision.",
+    "Source confirms that the empty required reason disables both decisions; approval also requires the bound review image. A successful real administrator decision remains unverified.",
+    "Content approval, destination-link safety, public display, and paid activation remain distinct; no successful public ad activation is evidenced.",
+    "This receipt excludes raw command output, user paths, private project identifiers, account identifiers, and request nonces."
+  ],
+  "independent_remote_observation": {
+    "observed_on": "2026-12-21",
+    "observer": "current development session; separate from installer report",
+    "repository": "Taivo17/selqiro",
+    "main_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+    "tree": "37e1d304eb9be2347d6a24c027b634278925701a",
+    "parents": [
+      "deb7820e71bfc4ad396c8c454fd2848cb1753246"
+    ],
+    "main_ref_source": "https://api.github.com/repos/Taivo17/selqiro/git/ref/heads/main",
+    "commit_source": "https://api.github.com/repos/Taivo17/selqiro/git/commits/850fd29314faf02558bc3fcfb02a286f958e32b5",
+    "vercel_commit_status": "success",
+    "vercel_status_target": "https://vercel.com/taivos-projects/selqiro/3Ezf3EYG3onddb5MEpSXZP7gk8Xp",
+    "scope": "GitHub ref, commit metadata and Vercel commit status; the Production label is independently supplied by the user screenshot, not inferred from the status target."
+  },
+  "source_confirmed_ui_findings": {
+    "primary_button": "Shared secondary-white background combined with primary dark-background/white-text styling produces the observed white label/background conflict.",
+    "decision_reason": "Both content decisions require a trimmed reason of 10–1000 characters; the empty textarea therefore disables both decisions.",
+    "approval_image": "Content approval additionally requires the bound review image to have loaded.",
+    "repair_scope": "Button styles and reason guidance only; preserve authorization, saved-version binding, image requirement, server/SQL reason validation, and non-public review state."
+  }
+}

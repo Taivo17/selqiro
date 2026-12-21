@@ -5045,3 +5045,66 @@ Sisu heakskiit jätab linkCheck=not_configured ning publishable=false.
 Uue etapi Maci/hosted DB paigaldust, Productionit ega päris konto,
 brauseri või telefoni vastuvõttu kohalikust väravast ei järeldata.
 Järgneb kontrollitud väljastamine ja nende eraldi kinnitamine.
+
+
+## 21.12.2026 — sisuülevaatuse paigaldus kinnitatud; nuppude UI-parandus ettevalmistamisel
+
+850fd29314faf02558bc3fcfb02a286f958e32b5 Maci paigaldus lõppes kell
+12.57.38 Tallinn: complete, last_stop null, 116/116 testi, handoff ja üks
+Next.js 16.4.6 build. Ühele DB apply’le järgnes eraldi ainult lugemisega
+paigalduse/õiguste kinnitus; main-push kontrolliti tagasilugemisega.
+Värske GitHubi main/puu/vanema lugemine ja Verceli success ning kasutaja
+Ready 59s / Production pilt kinnitavad sama versiooni. Raporti Vercel- ja
+brauseriväljad ei ole ise kontrollitõendid. Minimeeritud vastuvõtt on
+`docs/continuity/advertising-review-installed-20261221.json`.
+
+Päris telefonist kontrolli saatmine õnnestus; omaniku Kontrollimisel olek,
+halduri järjekord ja privaatne pildieelvaade on nähtavad. Lõpetatud halduri
+otsust ei ole vastu võetud. Saatmis-/heakskiidunupu valge tekst ja valge
+taust on kuvamisviga. Tühi põhjendus lukustab mõlemad otsused, sest kehtiv
+leping nõuab 10–1000 märki; heakskiit nõuab ka laetud pilti.
+
+Uus `work/reklaami-kontrolli-nupud-20261221` lähtub otse 850fd29-st ning
+parandab nupustiile ja põhjenduse juhist. SQL-i, Storage’i, serveri õigusi,
+versiooniseost ega otsuse nõudeid ei muudeta. Uue UI-paranduse kohalikud
+kontrollid on veel ettevalmistamisel ja lisatakse enne väljastamist
+`docs/continuity/proofs/advertising-review-buttons-20261221/verification.json`-i.
+Maci/Productioni paranduse vastuvõtt ning põhjendusega sisuotsus järgnevad.
+Varasemad paketid ja päevikud, kõik piirid ja handoff’i 5573-realise arhiivi
+baidid säilivad. Avalik reklaam, sihtlingi turvakontroll ja tasulised
+võimalused jäävad eraldi järgmisteks etappideks.
+
+
+## 21.12.2026 — kasutaja täpsustus: põhjendus ainult parandamiseks saatmisel
+
+Kasutaja täpsustas sama parandustöö ajal otsusereeglit: positiivne
+heakskiit ei vaja selgitust, parandamiseks saatmine vajab seda. See otsus
+asendab eelmise sissekande ainult UI-paranduse plaani ja mõlemale otsusele
+kohustusliku põhjenduse nõude. Paigaldatud 850fd29 tõend ja varasema
+versiooni tühja põhjenduse leid jäävad ajalooliselt muutmata.
+
+`work/reklaami-kontrolli-nupud-20261221` rakendab UI-s, protokollis,
+seanssides ja andmebaasis ühtse reegli: uus heakskiit saadab/salvestab
+põhjenduseks NULL; parandamisotsus vajab trimmitud 10–1000 märki. Varem
+salvestatud kehtivad positiivsed märkused säilivad. Nupusildid peavad olema
+loetavad nii aktiivses kui lukustatud olekus. Pildi laadimise, õiguste,
+versiooniseose ja salvestatud sisu nõudeid ei nõrgendata.
+
+Uus guarded `supabase/releases/advertising-review-decision-v1` muudab
+ainult `reviews_check1` piirangut ja olemasolevat otsuse RPC-d. Uus
+DB-teadlik paigalduspakk teeb ühe apply ning eraldi lugemisega kinnituse;
+valmis vanu pakette ega SQL-väljalaskeid ei muudeta. Storage jääb samaks.
+Rakenduse ulatus on kaheksa TS/TSX faili, README ja kolm Node’i testikomplekti.
+
+Lõppvärav läbis: 60/60 Node’i testi, kaheksa TS/TSX faili lint, 19/19
+native PostgreSQL 17.6 testi, 11/11 offline-paki ja 26/26 brauserikontrolli.
+Värske Next.js 16.4.6 build läbis 91,185 sekundiga. Duplikeeritud kliendi
+tüüp parandati ühise protokolli põhjal enne viimast build’i. Brauseris
+kontrolliti päris komponente ja tootmis-CSS-i, sünteetilisi andmeid/transporti,
+laiusi 320/390/1280 px ning nii positiivset kui parandamisotsust.
+Kogu ülejäänud andmebaasikataloog ja ajaloolised väljalasked säilisid.
+Koond on failis
+`docs/continuity/proofs/advertising-review-buttons-20261221/verification.json`.
+Uue paketi Maci/DB ja Productioni vastuvõtt ning päris põhjenduseta heakskiit
+ja põhjendusega parandamisotsus järgnevad. Sihtlingi turvakontroll,
+avalik näitamine ning Energy/makse jäävad eraldi etappideks.

@@ -1,0 +1,850 @@
+{
+  "status": "PASS",
+  "checks": 26,
+  "results": [
+    {
+      "name": "390px owner send readable, usable and single-submit",
+      "passed": true,
+      "milliseconds": 1248,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 36,
+        "right": 178.359375
+      },
+      "baseline": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 1,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 40,
+        "right": 182.359375
+      }
+    },
+    {
+      "name": "390px incomplete owner send remains readable and disabled",
+      "passed": true,
+      "milliseconds": 391,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 36,
+        "right": 178.359375
+      }
+    },
+    {
+      "name": "390px empty correction reason permits approval and explains disabled correction",
+      "passed": true,
+      "milliseconds": 1841,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "descriptions": [
+        "Heakskiit ei vaja põhjendust. Parandamiseks saatmisel kirjuta 10–1000 tähemärgiga, mida on vaja muuta. Reklaamija näeb seda selgitust."
+      ]
+    },
+    {
+      "name": "390px short and whitespace correction reasons cannot enable correction",
+      "passed": true,
+      "milliseconds": 259
+    },
+    {
+      "name": "390px approval needs no reason and records its date",
+      "passed": true,
+      "milliseconds": 513,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "focus": {
+        "width": "2px",
+        "style": "solid"
+      },
+      "decision": "approved",
+      "reason": null,
+      "reviewedDateVisible": true
+    },
+    {
+      "name": "390px failed image blocks approval but allows explained correction",
+      "passed": true,
+      "milliseconds": 854,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": false,
+        "foreground": [
+          10,
+          10,
+          10
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 19.79814571052481,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "decision": "needs_changes",
+      "reason": "Pilt tuleb uuesti laadida."
+    },
+    {
+      "name": "390px loading image keeps approval disabled",
+      "passed": true,
+      "milliseconds": 506
+    },
+    {
+      "name": "390px saving decision disables both labelled buttons",
+      "passed": true,
+      "milliseconds": 761
+    },
+    {
+      "name": "1280px owner send readable, usable and single-submit",
+      "passed": true,
+      "milliseconds": 838,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 116,
+        "right": 258.359375
+      },
+      "baseline": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 1,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 120,
+        "right": 262.359375
+      }
+    },
+    {
+      "name": "1280px incomplete owner send remains readable and disabled",
+      "passed": true,
+      "milliseconds": 488,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 116,
+        "right": 258.359375
+      }
+    },
+    {
+      "name": "1280px empty correction reason permits approval and explains disabled correction",
+      "passed": true,
+      "milliseconds": 996,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 125,
+        "right": 276.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 288.71875,
+        "right": 477.8125
+      },
+      "descriptions": [
+        "Heakskiit ei vaja põhjendust. Parandamiseks saatmisel kirjuta 10–1000 tähemärgiga, mida on vaja muuta. Reklaamija näeb seda selgitust."
+      ]
+    },
+    {
+      "name": "1280px short and whitespace correction reasons cannot enable correction",
+      "passed": true,
+      "milliseconds": 333
+    },
+    {
+      "name": "1280px approval needs no reason and records its date",
+      "passed": true,
+      "milliseconds": 552,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 125,
+        "right": 276.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 288.71875,
+        "right": 477.8125
+      },
+      "focus": {
+        "width": "2px",
+        "style": "solid"
+      },
+      "decision": "approved",
+      "reason": null,
+      "reviewedDateVisible": true
+    },
+    {
+      "name": "1280px failed image blocks approval but allows explained correction",
+      "passed": true,
+      "milliseconds": 1246,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 125,
+        "right": 276.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": false,
+        "foreground": [
+          10,
+          10,
+          10
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 19.79814571052481,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 288.71875,
+        "right": 477.8125
+      },
+      "decision": "needs_changes",
+      "reason": "Pilt tuleb uuesti laadida."
+    },
+    {
+      "name": "1280px loading image keeps approval disabled",
+      "passed": true,
+      "milliseconds": 682
+    },
+    {
+      "name": "1280px saving decision disables both labelled buttons",
+      "passed": true,
+      "milliseconds": 1292
+    },
+    {
+      "name": "320px owner send readable, usable and single-submit",
+      "passed": true,
+      "milliseconds": 731,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 36,
+        "right": 178.359375
+      },
+      "baseline": {
+        "text": "Saada kontrolli",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 1,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 40,
+        "right": 182.359375
+      }
+    },
+    {
+      "name": "320px incomplete owner send remains readable and disabled",
+      "passed": true,
+      "milliseconds": 951,
+      "visible": {
+        "text": "Saada kontrolli",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 142.359375,
+        "textWidth": 100.359375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 36,
+        "right": 178.359375
+      }
+    },
+    {
+      "name": "320px empty correction reason permits approval and explains disabled correction",
+      "passed": true,
+      "milliseconds": 600,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "descriptions": [
+        "Heakskiit ei vaja põhjendust. Parandamiseks saatmisel kirjuta 10–1000 tähemärgiga, mida on vaja muuta. Reklaamija näeb seda selgitust."
+      ]
+    },
+    {
+      "name": "320px short and whitespace correction reasons cannot enable correction",
+      "passed": true,
+      "milliseconds": 285
+    },
+    {
+      "name": "320px approval needs no reason and records its date",
+      "passed": true,
+      "milliseconds": 271,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": false,
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          0,
+          122,
+          85
+        ],
+        "opacity": 1,
+        "contrast": 5.363999913316052,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "focus": {
+        "width": "2px",
+        "style": "solid"
+      },
+      "decision": "approved",
+      "reason": null,
+      "reviewedDateVisible": true
+    },
+    {
+      "name": "320px failed image blocks approval but allows explained correction",
+      "passed": true,
+      "milliseconds": 1018,
+      "approval": {
+        "text": "Kiida sisu heaks",
+        "disabled": true,
+        "foreground": [
+          82,
+          82,
+          82
+        ],
+        "background": [
+          245,
+          245,
+          245
+        ],
+        "opacity": 1,
+        "contrast": 7.16718116046155,
+        "height": 46,
+        "width": 151.71875,
+        "textWidth": 109.71875,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 188.71875
+      },
+      "changes": {
+        "text": "Saada parandamiseks",
+        "disabled": false,
+        "foreground": [
+          10,
+          10,
+          10
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "opacity": 1,
+        "contrast": 19.79814571052481,
+        "height": 46,
+        "width": 189.09375,
+        "textWidth": 147.09375,
+        "textHeight": 16,
+        "outline": "none",
+        "outlineWidth": "3px",
+        "left": 37,
+        "right": 226.09375
+      },
+      "decision": "needs_changes",
+      "reason": "Pilt tuleb uuesti laadida."
+    },
+    {
+      "name": "320px loading image keeps approval disabled",
+      "passed": true,
+      "milliseconds": 565
+    },
+    {
+      "name": "320px saving decision disables both labelled buttons",
+      "passed": true,
+      "milliseconds": 824
+    },
+    {
+      "name": "English approval and correction labels remain readable",
+      "passed": true,
+      "milliseconds": 1151
+    },
+    {
+      "name": "Approval ignores incomplete correction text and stores null",
+      "passed": true,
+      "milliseconds": 480
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "inputs": {
+    "src/features/advertising-review/components/ReviewStatus.tsx": "eadb5d92988f734a3bada8a84b4e468ac8aeb029ff8823e95af74ce303532ed8",
+    "src/features/advertising-review/components/AdvertisingOwnerReview.tsx": "8bc0f5604a82c7835fa5fdc9adc06fe0b7a14ddfb576e0b14beee814e7d0b4ed",
+    "src/features/advertising-review/components/AdvertisingAdminDetail.tsx": "cb0a5f48b96e2eb8d0ee643cd5122c81b77beb2350ccebc20edcd8ff590bff65",
+    "src/features/advertising-review/model/messages.ts": "2a5563f73c71cc8b28dd0acbd76902cd8530df18c1af393c2412823adf1cb103",
+    "src/features/advertising-review/model/adminSession.ts": "809495e6b448751e5dc0ef000b1f115af92aba19f811c000847fc034514197d0",
+    "src/features/advertising-review/model/ownerSession.ts": "481b1a406eb338f0f70cd8932c11c8601b4a1e500bb7cdb930f3cc169c9c8468",
+    "src/entities/advertising-review/model/protocol.ts": "993f061a6448fd2b1a7ee81b57e846fff38d0e5ef93847207dfe87542ba36df4",
+    "src/features/advertising-review/model/client.ts": "6593f7afb237eec464bd79bce916028930aba1aef1a83e78eaa15996108acacf",
+    ".next/static/chunks/3ohfdoqd5k8y5.css": "8acd49a6c333bc8dec9adc4391fc3307b892060207cce51b55bd7563b193bd30",
+    ".next/static/chunks/0zboc5l82j1r3.css": "618eaaf8bcd1b0f573d5cacc078cc9576c93a77d42d7d6767b6b1cf7df6c57a2"
+  },
+  "productionCss": [
+    "static/chunks/3ohfdoqd5k8y5.css",
+    "static/chunks/0zboc5l82j1r3.css"
+  ],
+  "buildId": "-bAwsaF0Mc4d5BIO4of_b",
+  "fixtureBundleSha256": "cd8f7638485cb2ed61e7d7178b90827fffd027174cd21b4e8e3f1aea61843768",
+  "timezone": "Europe/Tallinn",
+  "fixture": "Actual React components, sessions and validators with synthetic transport, account context and translation provider; no live account or server mutation.",
+  "browser": "158.0.8127.0",
+  "browserPackage": "@sparticuz/chromium@158.0.1",
+  "viewportWidths": [
+    390,
+    1280,
+    320
+  ],
+  "sourceUnchangedDuringCheck": true
+}

@@ -68,6 +68,28 @@ test('admin decision acknowledges only its own operation, status and exact reaso
     assert.equal(names(x).filter(n=>n==='decide_advertising_review_v1').length,1);
   }
 });
+test('reason-free approval is authenticated, forwarded as SQL null and acknowledged exactly',async()=>{
+  const x=fixture({rpc:(name,args)=>{
+    assert.equal(name,'decide_advertising_review_v1'); assert.equal(args.p_reason,null);
+    return {outcome:'applied',review:f.review({version:f.V,status:'approved',reason:null,decidedAt:1800000000002})};
+  }});
+  const result=await x.service.adminDecide('captured',f.decision({reason:null}));
+  assert.deepEqual(names(x),['auth','decide_advertising_review_v1']);
+  assert.equal(result.review.reason,null); assert.equal(result.review.publishable,false);
+  for(const reason of [null,'','too short']) {
+    const invalid=fixture();
+    await assert.rejects(invalid.service.adminDecide('captured',f.decision({decision:'needs_changes',reason})),e=>e.code==='input');
+    assert.equal(invalid.events.length,0);
+  }
+  const denied=fixture({authError:new AdDraftError('context_changed')});
+  await assert.rejects(denied.service.adminDecide('captured',f.decision({reason:null})),e=>e.code==='context_changed');
+  assert.deepEqual(names(denied),['auth']);
+});
+test('a null approval reason cannot be replaced by a fabricated or legacy note in its acknowledgement',async()=>{
+  const x=fixture();
+  await assert.rejects(x.service.adminDecide('captured',f.decision({reason:null})),e=>e.code==='outcome_unknown');
+  assert.equal(names(x).filter(n=>n==='decide_advertising_review_v1').length,1);
+});
 test('private review image is byte-checked and reauthorized after retrieval',async()=>{
   const x=fixture();assert.deepEqual(await x.service.adminPhoto('captured',{...f.actor,reviewId:f.R,expectedVersion:f.R,photoId:f.P}),web);
   assert.deepEqual(names(x),['auth','get_advertising_review_photo_v1','object','get_advertising_review_photo_v1']);

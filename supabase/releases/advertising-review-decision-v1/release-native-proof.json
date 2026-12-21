@@ -1,0 +1,56 @@
+{
+  "format": "selqiro-advertising-review-decision-native-proof-v1",
+  "source_base_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+  "scope": "Isolated synthetic native database only; no hosted writes or real ad approval.",
+  "engine": "PostgreSQL 17.6",
+  "test_runtime": {
+    "binary_package": "@embedded-postgres/linux-x64@17.6.0-beta.15",
+    "driver": "pg@8.16.3",
+    "installation": "Scratch runtime outside application dependencies; bundled symlinks hydrated by package script."
+  },
+  "baseline_sha256": "d060a6752f8aa9073229e964389be468d7923de1f50fcbda4eb15865c86e62b5",
+  "installed_sha256": "ffd4c8f3321bbda22e34307bd76126b9ff37e012ae9daacfd24e48115b0f5202",
+  "tests": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 11474.421393,
+    "log_sha256": "ebed4bf9dc579f17d60fe357d8afe0eb7ab50889f1c0a1217296a9a33c06ecfb"
+  },
+  "verified": [
+    "Exact installed review catalog reconstructed and source pins retained",
+    "One decision RPC body and one reviews_check1 constraint are the only catalog differences",
+    "Approval with NULL reason plus owner/admin projection and decision timestamp",
+    "Required correction text including Unicode length and invalid/empty/control cases",
+    "Legacy approval notes accepted and old decision/command rows preserved",
+    "NULL command replay exact; changed note/decision with reused request conflicts",
+    "Browser roles, forged service claims and inactive/non-admin actors refused",
+    "Current revision and exact image bytes enforced",
+    "Concurrent opposing decisions serialize to one successful decision",
+    "Timestamp, length and decided-actor CHECKs retained",
+    "Guarded apply once under non-superuser owner; repeat apply rejected",
+    "Independent connection read-only verifier and distinct nonce",
+    "Unexpected objects or permission drift rejected; no administrator roles created"
+  ],
+  "source_sha256": {
+    "supabase/releases/advertising-review-decision-v1/apply.sql": "0144cb895b24bf9501ebcc4cb59a1bef0873a1ddaa43b791320784a2b8594827",
+    "supabase/releases/advertising-review-decision-v1/build_release.py": "7b11e7c40ee29d5ddfe8823c3270150f93640cc3bffb46a287fdedae17d2a0a8",
+    "supabase/releases/advertising-review-decision-v1/catalog-query.sql": "c565d742905b4fd38a4a38bc17b0b3f26c6c7f62a7ee55aefb6ffd4d2c1bea7e",
+    "supabase/releases/advertising-review-decision-v1/changes.sql": "066a76d13994f0c180041247bd87a1cb174365debea97b86306e1c7b70fce164",
+    "supabase/releases/advertising-review-decision-v1/cli-pin.json": "9b4e2d9968d49ec10338d13d6009840d2bf6d4c4028985704e0f4c076639e7bf",
+    "supabase/releases/advertising-review-decision-v1/execution-prerequisite.sql": "1d852b1907201839d7a28f1879c0187fbcd9d6518d5bcfaf1212ec27ca7ca348",
+    "supabase/releases/advertising-review-decision-v1/expected-contract.json": "38fde1d666b404460e669da8eae7015315edd896de099e74d84817cd69635070",
+    "supabase/releases/advertising-review-decision-v1/preflight.sql": "009b6f0b8426d1808460e80ff1e39c9789390dec581aceb90139f3a2f0e05607",
+    "supabase/releases/advertising-review-decision-v1/verify.sql": "2861f7569ff71af10c624eb6d760889a09824ccb0846911351358826fcee7f40",
+    "tests/advertising-review-decision/sql/capture.mjs": "9a43eb9714754930e7baae89398932ed5df84a71db243cc127ab9757445a3f32",
+    "tests/advertising-review-decision/sql/decision.test.mjs": "76e9ac7e32bb2b5db629366b8c81775282709d7b97a3a33a45c9c0efb35b021d",
+    "tests/advertising-review-decision/sql/fixture.mjs": "5812b2fdf25f49af0f27f2d4b017a5cca3618df0d4d7281f01fece9115fa0236",
+    "tests/advertising-review-decision/sql/release.test.mjs": "fda800f0a7c2330c0730e0b5c05c018b52a2000655419e40b07ef37f15414ad7"
+  },
+  "hosted_operations": 0,
+  "public_delivery": false,
+  "energy_or_payment_changes": false,
+  "external_link_checks": false
+}

@@ -1,0 +1,144 @@
+{
+  "format": "selqiro-advertising-review-buttons-verification-v1",
+  "recorded_on": "2026-12-21 Europe/Tallinn",
+  "status": "PASS_LOCAL_GATES",
+  "source_base_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+  "candidate_branch": "work/reklaami-kontrolli-nupud-20261221",
+  "candidate_binding": "The sealed installer manifest binds the actual GitHub commit/tree whose sole parent is the source base; no self-referential candidate SHA is invented here.",
+  "scope": "Visible review buttons and decision-specific reasons. New approval sends/stores null; corrections require trimmed 10–1000 UTF-16 units. Existing valid approval notes remain supported.",
+  "node": {
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 6688.3245,
+    "suites": [
+      "tests/advertising-review/protocol.test.cjs",
+      "tests/advertising-review/server.test.cjs",
+      "tests/advertising-review/client.test.cjs",
+      "tests/advertising-draft/creative.test.cjs",
+      "tests/advertising-draft/presentation.test.cjs"
+    ],
+    "log_sha256": "6237dceeed25f475d3601dcbe0bb2d0fe039fcbdbd6e3fe5859de812af36e393"
+  },
+  "eslint": {
+    "exit_code": 0,
+    "files": [
+      "src/entities/advertising-review/model/protocol.ts",
+      "src/entities/advertising-review/model/readers.ts",
+      "src/features/advertising-review/model/client.ts",
+      "src/features/advertising-review/model/adminSession.ts",
+      "src/features/advertising-review/model/messages.ts",
+      "src/features/advertising-review/components/ReviewStatus.tsx",
+      "src/features/advertising-review/components/AdvertisingOwnerReview.tsx",
+      "src/features/advertising-review/components/AdvertisingAdminDetail.tsx"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "next_version": "16.4.6",
+    "seconds": 91.185,
+    "build_id": "-bAwsaF0Mc4d5BIO4of_b",
+    "routes": {
+      "/v2/my-area/page": "app/v2/my-area/page.js",
+      "/v2/my-area/advertising/page": "app/v2/my-area/advertising/page.js",
+      "/v2/admin/advertising/page": "app/v2/admin/advertising/page.js",
+      "/api/v2/advertising-review/[action]/route": "app/api/v2/advertising-review/[action]/route.js"
+    },
+    "input_files": 1146,
+    "input_manifest_sha256": "8299f5805a33dc94a9cf1208e3387afeae210745f3e4d4b7c16f7198221e46c5",
+    "inputs_unchanged": true,
+    "environment": "synthetic public Supabase URL/key for module initialization; no production credentials",
+    "log_sha256": "f18d4b3f11d40ab3cd1988d4cf3a5b3d5f60080d01e204c418b32e1b766216d3",
+    "preceding_corrected_failure": "duplicated client decision type still required string; corrected to derive shared protocol type before this fresh build"
+  },
+  "native_sql": {
+    "engine": "PostgreSQL 17.6",
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "baseline_sha256": "d060a6752f8aa9073229e964389be468d7923de1f50fcbda4eb15865c86e62b5",
+    "installed_sha256": "ffd4c8f3321bbda22e34307bd76126b9ff37e012ae9daacfd24e48115b0f5202",
+    "proof": "supabase/releases/advertising-review-decision-v1/release-native-proof.json",
+    "proof_sha256": "8f90a162e10aa1fd9c4c21cb2c52edcb0c0832a2fa387d66cd32166bbf6ae01e",
+    "catalog_changes": [
+      "advertising_review_private.reviews.reviews_check1",
+      "public.decide_advertising_review_v1(uuid,uuid,uuid,uuid,text,text,uuid)"
+    ],
+    "historical_rows_preserved": true,
+    "hosted_database_execution": false
+  },
+  "installer_offline": {
+    "passed": 11,
+    "failed": 0,
+    "test_file": "tests/advertising-review-buttons-release/package.test.py",
+    "test_sha256": "8cd313b89f8a65e543decab8656831851998c65f9bc063bf29e7a119539d29b8",
+    "actual_sealing": "performed after a real GitHub candidate exists; sealed manifest carries actual commit/tree/SQL/runtime bindings",
+    "database_write_limit": 1,
+    "independent_readback_required": true
+  },
+  "browser": {
+    "passed": 26,
+    "failed": 0,
+    "widths": [
+      390,
+      1280,
+      320
+    ],
+    "browser": "158.0.8127.0",
+    "package": "@sparticuz/chromium@158.0.1",
+    "proof": "docs/continuity/proofs/advertising-review-buttons-20261221/browser.json",
+    "proof_sha256": "a95eeb0beea6c5e30bb43adfec94b598b3e0c0b96fa83a45f5ec9db3201c7fda",
+    "primary_text_contrast": 5.364,
+    "disabled_text_contrast": 7.167,
+    "old_conflicting_class_contrast": 1,
+    "scope": "Actual React components, sessions and validators with synthetic transport, account context and translation provider; no live account or server mutation.",
+    "source_and_css_unchanged": true,
+    "physical_phone_test": false,
+    "root_visual_inspection": [
+      "admin-empty-390.png",
+      "admin-empty-1280.png",
+      "owner-mobile.png"
+    ]
+  },
+  "independent_source_review": {
+    "changed_ts_files": 8,
+    "changed_node_test_suites": 3,
+    "blocking_findings": 0
+  },
+  "application_source_sha256": {
+    "src/entities/advertising-review/model/protocol.ts": "993f061a6448fd2b1a7ee81b57e846fff38d0e5ef93847207dfe87542ba36df4",
+    "src/entities/advertising-review/model/readers.ts": "bb4ece51d2940739381b8d18bb6b8b44563af66fec5f1fdbfb5d8a8e89218a0d",
+    "src/features/advertising-review/model/client.ts": "6593f7afb237eec464bd79bce916028930aba1aef1a83e78eaa15996108acacf",
+    "src/features/advertising-review/model/adminSession.ts": "809495e6b448751e5dc0ef000b1f115af92aba19f811c000847fc034514197d0",
+    "src/features/advertising-review/model/messages.ts": "2a5563f73c71cc8b28dd0acbd76902cd8530df18c1af393c2412823adf1cb103",
+    "src/features/advertising-review/components/ReviewStatus.tsx": "eadb5d92988f734a3bada8a84b4e468ac8aeb029ff8823e95af74ce303532ed8",
+    "src/features/advertising-review/components/AdvertisingOwnerReview.tsx": "8bc0f5604a82c7835fa5fdc9adc06fe0b7a14ddfb576e0b14beee814e7d0b4ed",
+    "src/features/advertising-review/components/AdvertisingAdminDetail.tsx": "cb0a5f48b96e2eb8d0ee643cd5122c81b77beb2350ccebc20edcd8ff590bff65"
+  },
+  "test_source_sha256": {
+    "tests/advertising-review/protocol.test.cjs": "9d552f327a8f5b9bfb83f3d89426b426c47075022faabf162d4ac098de99bfcb",
+    "tests/advertising-review/server.test.cjs": "de9078543f80ee028ebd912bc660a2792aa5c51f609cb5db9fbaa6413097bf73",
+    "tests/advertising-review/client.test.cjs": "582f6de8db01de7b88c97c3298ecfef5479d99e1e061ec38372821a062152070",
+    "tests/advertising-draft/creative.test.cjs": "5b53db3dd887d59a86362cf20710991afd626c67ade1585fc3b89d3735ecbf52",
+    "tests/advertising-draft/presentation.test.cjs": "fa01a5f4d8b89db3ead73198d2cea82a3bb9192bef9ad8f04998e79d423be0f9"
+  },
+  "unchanged": {
+    "package_json": true,
+    "package_lock": true,
+    "historical_sql": true,
+    "historical_release_installers": true,
+    "saved_draft_media_catalog": true,
+    "approval_authority_and_revision_binding": true
+  },
+  "limits": {
+    "new_mac_installation": "not_performed",
+    "new_hosted_database_apply": "not_performed",
+    "new_main_push": "not_performed",
+    "new_production_acceptance": "not_performed",
+    "actual_ad_decision": "not_performed",
+    "public_advertising": "closed",
+    "paid_activation": "closed",
+    "destination_safety": "not_configured"
+  }
+}

@@ -1,5 +1,5 @@
 import {AdDraftError} from "../../../entities/advertising-draft/model/protocol";
-import {validAdReviewReason, type AdReview, type AdReviewDetail, type AdReviewQueue} from "../../../entities/advertising-review/model/protocol";
+import {validAdReviewDecisionReason, type AdReview, type AdReviewDetail, type AdReviewQueue} from "../../../entities/advertising-review/model/protocol";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 import type {AdvertisingReviewClient, ReviewDecision} from "./client";
 
@@ -94,9 +94,10 @@ export class AdminAdvertisingReviewSession {
     } else this.publish({phase: "blocked", detail, error: "outcomeUnknown"});
   }
   decide = async (decision: ReviewDecision["decision"], reason: string, imageReady: boolean) => {
-    const actor = this.readyActor(), detail = this.state.detail, text = reason.trim();
+    const actor = this.readyActor(), detail = this.state.detail, trimmed = reason.trim();
+    const text = decision === "approved" && !trimmed ? null : trimmed;
     if (!actor || this.pending || this.state.phase !== "ready" || !detail?.record?.draft || detail.review.status !== "pending"
-      || !validAdReviewReason(text) || !["approved", "needs_changes"].includes(decision) || decision === "approved" && !imageReady) return;
+      || !validAdReviewDecisionReason(decision, text) || decision === "approved" && !imageReady) return;
     const command: ReviewDecision = Object.freeze({reviewId: detail.review.id, expectedVersion: detail.review.version,
       decision, reason: text, requestId: this.options.uuid?.() ?? crypto.randomUUID()});
     this.pending = command; const operation = ++this.operation;

@@ -7,7 +7,7 @@ import type {AdvertisingDraftOwner, AdvertisingDraftOwnerLease} from "../../adve
 import {createAdvertisingReviewClient} from "../model/client";
 import {OwnerAdvertisingReviewSession, reviewMatchesSaved, type OwnerReviewState} from "../model/ownerSession";
 import {advertisingReviewMessages} from "../model/messages";
-import ReviewStatus, {reviewButton} from "./ReviewStatus";
+import ReviewStatus, {primaryReviewButton, reviewButton} from "./ReviewStatus";
 
 type Props = Readonly<{owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease; ready: boolean;
   draft: AdvertisingDraftSession; draftState: AdvertisingDraftState; blocked: boolean; onReload: () => void}>;
@@ -64,7 +64,7 @@ export default function AdvertisingOwnerReview({owner, lease, ready, draft, draf
     <p className="mt-3 text-sm leading-6 text-neutral-600">{t("linkPending")}</p>
     <p className="mt-1 text-xs leading-5 text-neutral-500">{t("noPurchase")}</p>
     <div className="mt-4 flex flex-wrap gap-3">
-      {!currentReview ? <button type="button" className={`${reviewButton} border-emerald-700 bg-emerald-700 text-white`}
+      {!currentReview ? <button type="button" className={primaryReviewButton}
         disabled={!canSubmit} onClick={() => void session.submit()}>{t(state.phase === "sending" ? "sending" : state.phase === "checking" ? "checking" : "submit")}</button> : null}
       <button type="button" className={reviewButton} disabled={!ready || busy} onClick={() => void session.refresh()}>{t("refresh")}</button>
     </div>

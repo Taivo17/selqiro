@@ -1,25 +1,26 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "20.12.2026 Europe/Tallinn — reklaami käsitsi sisuülevaatuse kandidaat, kohalik lõppvärav läbitud",
-  "checkpoint": "Käsitsi reklaamiülevaatus on valmis paigalduskandidaadina: omanik saadab kontrolli täpse salvestatud versiooni, päris administraator otsustab ja põhjendus jõuab omanikuni. Muutunud mustand vajab uut kontrolli. Kohalik lõppvärav on läbitud; work/reklaami-kontroll-20261220 lähtub otse paigaldatud deb7820-st. Uue etapi Maci, hosted DB ja Productioni paigaldus vajab eraldi vastuvõttu. Web Risk, AI, tasuline ja avalik avaldamine puuduvad.",
+  "recorded_on": "21.12.2026 Europe/Tallinn — sisuülevaatus paigaldatud; nähtavate nuppude ja otsusest sõltuva põhjenduse parandus kontrollitud",
+  "checkpoint": "850fd29 Maci/DB paigaldus ja Production on kinnitatud; omaniku saatmine ning halduri loend/pilt töötasid. Kasutaja täpsustas: heakskiit ei vaja selgitust; parandamiseks saatmine vajab põhjendust. Kontrollitud kandidaat parandab nupud ja otsusereegli UI-s, protokollis ning andmebaasis. Uus heakskiit salvestab NULL-põhjenduse; varasemad kehtivad märkused säilivad. Avalik reklaam ja tasuline aktiveerimine jäävad suletuks.",
   "source": {
-    "Paigaldatud versioon": "deb7820e71bfc4ad396c8c454fd2848cb1753246, puu 673f0b8fd4e558e88c196990f23e8512d9ab8717; vanem 8654bc3100a35c5ddd8a76e5c2cbc8eb0db160ae. Maci complete ja sama commit’i Production on varem eraldi kinnitatud.",
-    "Uus kandidaat": "work/reklaami-kontroll-20261220 lähtub otse paigaldatud deb7820 täielikust puust. Lähtekood ja uus advertising-review-v1 SQL-väljalase on kontrollitud; täpne kandidaat seotakse selqiro-reklaami-kontroll-20261220.zip manifestis. Maci ja hosted DB paigaldus on tegemata.",
-    "Säiliv vastuvõtt": "docs/continuity/advertising-banner-text-installed-20261220.json ja work/reklaampilt-vastuvott-20261220 säilivad. Lõpetatud selqiro-reklaampilt-ilma-lisatekstita-20261220.zip, selle manifest, väljalaskeharu ja päevikud jäävad muutmata; vana paigaldajat ei korrata.",
-    "Tõendi piir": "Uue kandidaadi kohalik tõend: docs/continuity/proofs/advertising-review-20261220/verification.json. See ei kinnita päris konto kasutust, hosted DB-d, Maci paigaldust, Productionit ega brauseri/telefoni vaadet.",
-    "GitHubi luba": "Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu avaldamine ei ole main’i ega Productioni paigalduse kinnitus."
+    "Paigaldatud versioon": "850fd29314faf02558bc3fcfb02a286f958e32b5; puu 37e1d304eb9be2347d6a24c027b634278925701a; ainus vanem deb7820e71bfc4ad396c8c454fd2848cb1753246. Maci raport, värske GitHubi lugemine ja kasutaja Productioni pilt kattuvad.",
+    "Uus kandidaat": "work/reklaami-kontrolli-nupud-20261221 lähtub otse 850fd29-st. Nupud, otsusest sõltuv põhjendus ning guarded advertising-review-decision-v1 SQL-väljalase; täpne kandidaat seotakse uue paki manifestis. Uus pakett sisaldab üht kontrollitud DB apply’d ja sõltumatut järelkontrolli; Storage’i ei muudeta.",
+    "Vastuvõtt": "advertising-review-installed-20261221.json säilitab 850fd29 Maci/DB, GitHub/Verceli ja piltide tõendid. See ajalooline vastuvõtt jääb muutmata. Valmis paketid, manifestid, tööharud ja päevikud säilivad.",
+    "Tõendi piir": "Uue kandidaadi kohalik lõppvärav läbis: proofs/advertising-review-buttons-20261221/verification.json. Täpne commit/puu/SQL seotakse paigalduspaki manifestis; Maci/DB ja Productioni vastuvõtt järgneb paigaldusele.",
+    "GitHubi luba": "Varasem lähtekoodi, testide ja minimeeritud tööjärje tööharule salvestamise luba säilib. Tööharu ei ole main’i ega Productioni paigalduse kinnitus."
   },
   "local_test": [
-    "Uue kandidaadi lõppvärav PASS: 116 valitud Node’i testi, 17 native PostgreSQL testi, 11 offline-paigaldaja testi, fokuseeritud ESLint ja üks värske npm run build (20,18 s). Kõik 8 nõutud route’i olid olemas; kontrolli käigus püsis 1422 sisendfaili inventuur muutumatu.",
-    "Täpne ulatus ja tõendi piir: docs/continuity/proofs/advertising-review-20261220/verification.json. Jätkudokumentide kooskõla kontrollitakse render_current_handoff.py --write ning --check abil. Paigaldatud deb7820 varasem kandidaadi tõend säilib proofs/banner-text-20261220/verification.json all.",
-    "Kohalikud testid ei ole hosted DB ega Maci paigaldus. Uue etapi päris konto, halduri õiguse, telefonivaate ja Productioni vastuvõtt on veel tegemata."
+    "Lõppvärav läbis: 60/60 Node’i, 19/19 native PostgreSQL 17.6, 11/11 offline-paigaldaja ja 26/26 brauserikontrolli; kaheksa TS/TSX faili lint ning värske Next.js 16.4.6 build. Koond: proofs/advertising-review-buttons-20261221/verification.json.",
+    "Brauseris päris React-komponendid ja tootmis-CSS laiustel 320/390/1280 px; testandmed ja transport sünteetilised. Heakskiit tühja põhjendusega, negatiivne põhjendusnõue ning nähtavad nupud kontrollitud. Päris telefon/konto kinnitatakse eraldi.",
+    "Värske build, native PostgreSQL 17.6 ja ettevalmistatud brauserikontrollide lõpptulemused on ootel. Koond: proofs/advertising-review-buttons-20261221/verification.json; enne väljastamist täita.",
+    "850fd29 varasem kohalik värav (116 Node’i, 17 PostgreSQL, 11 paigaldaja testi) ja Maci 116 testi/build on ajaloolised; need ei asenda uue otsusereegli kontrolli."
   ],
   "production": [
-    "Paigaldatud main on endiselt deb7820. Varasem Maci jooks lõppes 20.12.2026 kell 22.19.02 Tallinn; eraldi GitHub/Verceli lugemine ja kasutaja Ready 39s / Production pilt kinnitasid sama commit’i. Täpne ajalugu on banner-text vastuvõtu JSON-is.",
-    "Valmis reklaampildi 5:1 arvuti- ja 2:1 telefonieelvaates puudub nähtav lisapealkiri/kirjeldus; reklaami/avaldaja/domeeni rida säilib. Pilt ja tekst näitab pealkirja/kirjeldust. See varasem kuvamisparandus on vastu võetud.",
-    "Varasemad pildid on arvutist, telefoni lüliti on eelvaade; salvestusaeg 22:01 eelnes paigaldusele. Päris telefoni ja uue sobituse seadmetevahelist taastumist ei väideta. Uue sisuülevaatuse paigaldust või avalikku käitust ei ole kinnitatud."
+    "850fd29 Maci jooks lõppes 21.12 kell 12.57.38 Tallinn: complete, last_stop null. DB apply’le järgnes sõltumatu järelkontroll; main-push kontrolliti tagasilugemisega. Raporti Vercel/brauser on kontrollimata.",
+    "Eraldi GitHubi main/puu/vanema lugemine ja Verceli success ning kasutaja Ready 59s / Production pilt kinnitavad 850fd29. Telefonipilt näitab kontrolli saadetud olekut; administraatori pildid näitavad järjekorda ja privaatset reklaamipilti.",
+    "850fd29 piltidel on esmased nupud nähtamatud ja põhjendus tühi; selle versiooni nõue lukustas mõlemad otsused. Lõpetatud otsust ega omaniku tulemust pole päriskasutuses kinnitatud. Uue kasutajaotsuse järgi vajab põhjendust ainult parandamiseks saatmine; parandatud kandidaat pole veel Productionis vastu võetud."
   ],
-  "next_action": "Kinnita selqiro-reklaami-kontroll-20261220.zip Maci ning hosted DB paigalduse raport ja sama commit’i Production. Seejärel päris konto tee: salvestamine → kontrolli saatmine → /v2/admin/advertising käsitsi otsus → omaniku olek/põhjendus. Uus salvestus peab vana otsuse aegunuks muutma. Kontrolli ka telefonivaadet ja sobituse taastumist. Sisu heakskiit ei ava avaldamist; sihtlingi tegelik turvakontroll, AI ning makse/avalik näitamine on järgmised etapid. Enne võimalikku väljastamise jätku loe tööharu ja manifesti tegelikku seisu; valmis paketti ei ehitata pimesi uuesti.",
+  "next_action": "Paigalda selqiro-reklaami-kontrolli-nupud-20261221.zip ja kinnita uus Maci/DB ning Productioni tulemus. Kontrolli heakskiitu põhjenduseta, parandamiseks saatmist selgitusega ja omaniku olekut. Juba Kontrollimisel reklaami ei saadeta uuesti. Sihtlingi turvakontroll ja tasuline/avalik käitus on järgmised etapid.",
   "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.",
   "archive": {
     "lines": 5573,
@@ -27,12 +28,12 @@
     "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
   "read_next": [
-    "docs/architecture/advertising-review-20261220.md, src/features/advertising-review/README.md ja docs/continuity/proofs/advertising-review-20261220/verification.json — uus sisuülevaatus, täpne versioon ning kohalik tõend.",
-    "docs/continuity/HOSTED_PORTAL.md ja docs/continuity/advertising-banner-text-installed-20261220.json — paigaldatud deb7820 vastuvõtt. Varasema kandidaadi tõend: docs/continuity/proofs/banner-text-20261220/verification.json.",
-    "docs/architecture/advertising-banner-20261220.md ning src/features/advertising-draft/README.md — kujunduste tekstieristus, paigutus ja privaatne mustand. Varasemad vastuvõtud säilivad docs/continuity all.",
-    "docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md ja advertising-ai-review-20261220.md — kohalik ulatus, tulevane avalik sobitamine/vahetus ning AI kavand.",
-    "docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md ja advertising-safety-policy-20261220.md — hinnad, ulatus ja keelud.",
-    "docs/architecture/international-billing-20261219.md, docs/featured-paid-opening.md ja docs/architecture/hosting-mail-20261220.md — Energy, arveldus ning Vercel/Zone’i plaan."
+    "docs/continuity/advertising-review-installed-20261221.json ja HOSTED_PORTAL.md — 850fd29 vastuvõtt.",
+    "docs/continuity/proofs/advertising-review-buttons-20261221/verification.json ja browser.json — läbitud kohalik lõppvärav; supabase/releases/advertising-review-decision-v1 — piiratud SQL-muudatus.",
+    "src/features/advertising-review/README.md ja docs/architecture/advertising-review-20261220.md — praegune otsusereegel ning täpse versiooni ülevaatuse alus.",
+    "docs/architecture/advertising-banner-20261220.md ja src/features/advertising-draft/README.md — kujunduste tekstieristus, paigutus ja privaatne mustand.",
+    "docs/architecture/advertising-local-targeting-20261220.md, advertising-rotation-20261220.md, advertising-ai-review-20261220.md ja advertising-safety-policy-20261220.md — sihtimine, vahetus, AI/ohutus.",
+    "docs/architecture/advertising-launch-prices-20261220.md, advertising-global-scope-20261220.md, international-billing-20261219.md, hosting-mail-20261220.md ja docs/featured-paid-opening.md — hinnad, arveldus ning avamise järjekord."
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
@@ -62,10 +63,10 @@
     "Reklaami sisu ei pea vastama näitamislehe teemale; spordiklubi võib valida Kuulutused/Teenused/Töö. Globaalne pakett kasutab fikseeritud avatud riigiloendit ja iga riigi mahtu. Keelatud on poliitiline/vägivaldne reklaam, pettus, ebaseaduslik pakkumine ning stardis relvad, hasartmängud, täiskasvanusisu ja kõrge riskiga investeerimispakkumised. HTTPS-süntaks pole petukaitse; sihtlingi turvakontroll on ühendamata.",
     "Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist.",
     "Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, üks pilt kahe paigutusega. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab mõlemat. Kujunduse vahetus säilitab teksti. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik terviklink ja teine telefonipilt on edasiarendus.",
-    "Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. linkCheck=not_configured ja publishable=false jäävad ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata."
+    "Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. linkCheck=not_configured ja publishable=false jäävad ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib."
   ],
   "environment": [
-    "Töökoopia Git-ajalugu on sünteetiline materialiseering ja seda ei avaldata. Uus päris tööharu lähtub deb7820 täielikust puust ning säilitab bänneriparanduse vastuvõtudokumendid. Täpne väljastatud commit tuleb tööharu ja paketi manifesti sõltumatust kinnitusest.",
-    "Uus etapp lisab privaatse ülevaatuse UI/API ja eraldi SQL-väljalaske. Seniseid mustandi-, profiili- ega Storage’i reegleid ei kirjutata ümber. Hosted DB-d siin ei muudeta. Toorraporte, kasutaja pilte ega autentimisteavet tööjärjekirjesse ei kopeerita."
+    "Alus on värskelt kinnitatud 850fd29 täielik puu. Uus guarded SQL-väljalase muudab ainult reviews_check1 piirangu ja olemasoleva otsuse RPC. Üks apply ning eraldi järelkontroll; vana paigaldust ei korrata.",
+    "Storage, õigused, versiooniseos, pildi nõue ja avaldamise piirid säilivad. Heakskiit ei vaja selgitust; parandamise põhjendus on pärast trimmi 10–1000 märki. Toorraporte, kasutaja pilte ega privaatseid ligipääsuandmeid ei avaldata."
   ]
 }

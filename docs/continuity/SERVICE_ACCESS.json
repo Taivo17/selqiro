@@ -360,5 +360,15 @@
     "stop_precedes_git_and_all_mutations_by_source_review": true,
     "r2_execution_observed": false,
     "correction": "Preserve GIT_ASKPASS; normalize GIT_OPTIONAL_LOCKS and GIT_TERMINAL_PROMPT; reject other GIT_* names and print names only."
+  },
+  "current_checkpoint": {
+    "recorded_on": "2026-12-21 Europe/Tallinn",
+    "authoritative_state": "docs/continuity/CURRENT_STATE.json",
+    "installed_commit": "850fd29314faf02558bc3fcfb02a286f958e32b5",
+    "installation_evidence": "docs/continuity/advertising-review-installed-20261221.json",
+    "status": "Advertising manual-review installation confirmed from Mac report and independent GitHub/Vercel/user evidence; owner submission and admin queue/image visible; completed content decision not yet accepted.",
+    "next_work": "work/reklaami-kontrolli-nupud-20261221: visible primary buttons; new approvals send/store NULL without explanation, corrections require trimmed 10–1000 characters; preserve valid historical positive notes. Guarded additive advertising-review-decision-v1 changes only reviews_check1 plus existing decision RPC, with one apply and independent readback. No Storage changes.",
+    "historical_sections": "All earlier service and CLI observations below retain their original dates and scope. No fresh broad service inventory is claimed.",
+    "validation": "Local gates passed: Node 60/60, native PostgreSQL 17.6 19/19, installer offline 11/11, browser 26/26, ESLint eight changed TS/TSX files, fresh Next.js 16.4.6 build. See proofs/advertising-review-buttons-20261221/verification.json. New Mac/hosted DB and Production acceptance pending."
   }
 }

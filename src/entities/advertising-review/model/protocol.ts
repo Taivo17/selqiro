@@ -22,13 +22,18 @@ export type AdReviewSubmit = AdDraftActor & Readonly<{revision: string; draftId:
 export type AdReviewList = AdDraftActor & Readonly<{cursor: AdReviewCursor | null}>;
 export type AdReviewDetailRequest = AdDraftActor & Readonly<{reviewId: string}>;
 export type AdReviewDecision = AdReviewDetailRequest & Readonly<{expectedVersion: string; decision: "approved" | "needs_changes";
-  reason: string; requestId: string}>;
+  reason: string | null; requestId: string}>;
 export type AdReviewPhotoRequest = AdReviewDetailRequest & Readonly<{expectedVersion: string; photoId: string}>;
 export const copyAdReviewRead = copyAdDraftRead;
 const actor = (r: Record<string, unknown>) => copyAdDraftRead({expectedUserId: r.expectedUserId, expectedIdentityId: r.expectedIdentityId});
 export function validAdReviewReason(value: unknown): value is string {
   return typeof value === "string" && value === value.trim() && value.length >= AD_REVIEW_LIMITS.minimumReason
     && value.length <= AD_REVIEW_LIMITS.reason && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value);
+}
+/** Approval may have no explanation. Existing bounded approval notes remain readable. */
+export function validAdReviewDecisionReason(decision: unknown, reason: unknown): reason is string | null {
+  return decision === "approved" ? reason === null || validAdReviewReason(reason)
+    : decision === "needs_changes" && validAdReviewReason(reason);
 }
 export function parseAdReviewCursor(value: unknown, code: AdDraftErrorCode = "input"): AdReviewCursor | null {
   if (value === null) return null;
@@ -54,7 +59,7 @@ export function copyAdReviewDetail(value: unknown): AdReviewDetailRequest {
 export function copyAdReviewDecision(value: unknown): AdReviewDecision {
   const r = adDraftRecord(value, [...AD_ACTOR_KEYS, "reviewId", "expectedVersion", "decision", "reason", "requestId"]);
   if (![r.reviewId, r.expectedVersion, r.requestId].every(adDraftUuid) || r.expectedVersion === r.requestId
-    || (r.decision !== "approved" && r.decision !== "needs_changes") || !validAdReviewReason(r.reason)) return adDraftFail("input");
+    || !validAdReviewDecisionReason(r.decision, r.reason)) return adDraftFail("input");
   return Object.freeze({...r, ...actor(r)}) as AdReviewDecision;
 }
 export function copyAdReviewPhoto(value: unknown): AdReviewPhotoRequest {

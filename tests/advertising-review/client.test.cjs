@@ -147,12 +147,68 @@ test('admin queue authorization is server-controlled and a refused read reveals 
   await h.session.decide('approved', 'Reviewed the creative.', true); assert.equal(h.writes, 0);
 });
 
-test('admin approval requires current content, an explanation and a displayed verified image', async () => {
+test('admin approval requires current content and a displayed verified image; corrections require an explanation', async () => {
   const h = adminHarness(); await h.session.load(); await h.session.open(id(50));
   await h.session.decide('approved', 'short', true); await h.session.decide('approved', 'Reviewed the creative.', false);
+  await h.session.decide('approved', '', false);
+  await h.session.decide('needs_changes', '', true); await h.session.decide('needs_changes', '   ', true);
+  await h.session.decide('needs_changes', 'short', true);
   assert.equal(h.writes, 0); await h.session.decide('needs_changes', 'Please correct the displayed brand.', false);
   assert.equal(h.writes, 1); assert.equal(h.session.getState().detail.review.status, 'needs_changes');
   assert.equal(h.session.getState().queue.items.length, 0); await h.session.decide('approved', 'Another decision.', true); assert.equal(h.writes, 1);
+});
+
+test('approval without an explanation sends canonical null and the owner can read the resulting status', async () => {
+  let command;
+  const h = adminHarness({decide: async (_actor, sent, result) => {command=sent;return {outcome:'applied',review:result.review};}});
+  await h.session.load(); await h.session.open(id(50)); await h.session.decide('approved', '   ', true);
+  assert.equal(h.writes,1); assert.equal(command.reason,null); assert.equal(command.decision,'approved');
+  const approved=h.session.getState().detail.review;
+  assert.equal(approved.reason,null); assert.equal(approved.decidedAt,2000); assert.equal(approved.publishable,false);
+  const owner=ownerHarness({read:async()=>({review:approved,currentRevision:saved.revision})});
+  await owner.session.refresh();
+  assert.equal(owner.session.getState().review.status,'approved');
+  assert.equal(owner.session.getState().review.reason,null);
+  await owner.session.submit(); assert.equal(owner.writes,0);
+});
+
+test('a lost reason-free approval reply is confirmed by one private read without another decision write', async () => {
+  const h=adminHarness({decide:async()=>{throw new Error('lost null approval reply');}});
+  await h.session.load(); await h.session.open(id(50)); await h.session.decide('approved','',true);
+  assert.equal(h.writes,1); assert.equal(h.reads,2); assert.equal(h.session.getState().phase,'ready');
+  assert.equal(h.session.getState().detail.review.reason,null);
+  await h.session.decide('approved','',true); assert.equal(h.writes,1);
+});
+
+test('a reason-free decision cannot be confirmed by a different stored explanation', async () => {
+  const h=adminHarness({decide:async()=>{throw new Error('lost');}, detail:async(_actor,_id,current)=>current.review.status==='pending'
+    ? current : detail({...current.review,reason:'A different administrator note.'})});
+  await h.session.load(); await h.session.open(id(50)); await h.session.decide('approved','',true);
+  assert.equal(h.writes,1); assert.equal(h.session.getState().error,'conflict');
+});
+
+test('correction explanation is trimmed, saved and visible to the advertiser', async () => {
+  const h=adminHarness(); await h.session.load(); await h.session.open(id(50));
+  await h.session.decide('needs_changes','  Palun tee pildil olev tekst loetavaks.  ',false);
+  const returned=h.session.getState().detail.review;
+  assert.equal(returned.reason,'Palun tee pildil olev tekst loetavaks.');
+  const owner=ownerHarness({read:async()=>({review:returned,currentRevision:saved.revision})});
+  await owner.session.refresh();
+  assert.equal(owner.session.getState().review.status,'needs_changes');
+  assert.equal(owner.session.getState().review.reason,returned.reason);
+});
+
+test('private review transport sends an explicit null approval reason and reads it back', async () => {
+  const ctx=context(),requests=[];
+  const client=createAdvertisingReviewClient(async(url,init)=>{
+    requests.push({url,init}); const sent=JSON.parse(init.body);
+    return new Response(JSON.stringify({outcome:'applied',review:review({status:'approved',version:sent.requestId,reason:null,decidedAt:2000})}),
+      {headers:{'content-type':'application/json'}});
+  });
+  const result=await client.decide(ctx.actor(),{reviewId:id(50),expectedVersion:id(50),decision:'approved',reason:null,requestId:id(60)});
+  assert.equal(requests.length,1); assert.equal(requests[0].url,'/api/v2/advertising-review/admin-decide');
+  assert.equal(JSON.parse(requests[0].init.body).reason,null); assert.equal(result.review.reason,null);
+  assert.equal(result.review.publishable,false); assert.equal(result.review.linkCheck,'not_configured');
 });
 
 test('lost decision replies require the exact request id, status and reason on readback', async () => {

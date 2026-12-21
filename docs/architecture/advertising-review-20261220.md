@@ -1,6 +1,8 @@
 # Reklaami salvestatud versiooni käsitsi ülevaatus
 
-20.12.2026 · Europe/Tallinn · järgmise paigaldatava etapi teostus.
+20.12.2026 · Europe/Tallinn · käsitsi sisuülevaatuse alus.
+Täpsustatud 21.12.2026 kasutaja otsusega: heakskiit ei vaja põhjendust,
+parandamiseks saatmine vajab reklaamijale nähtavat selgitust.
 
 ## Kasutaja tee
 
@@ -12,7 +14,8 @@ Pilt ja tekst kujundus vajab ka lühikirjeldust. Poolikut mustandit saab
 endiselt salvestada, kuid kontrolli saatmine ootab selle lõpetamist.
 
 Omanik näeb olekut **Kontrollimisel**, **Vajab parandamist** või
-**Sisu heaks kiidetud** ning halduri põhjendust. Salvestamata muudatused ei
+**Sisu heaks kiidetud**, otsuse aega ning parandamise korral halduri
+põhjendust. Varasemad kehtivad heakskiidumärkused säilivad. Salvestamata muudatused ei
 päri serveris oleva versiooni otsust. Teises seadmes muutunud mustandi korral
 tuleb laadida praegune salvestatud versioon. Uuesti salvestatud muudatus
 muudab varasema kontrolli aegunuks ja vajab uut kontrolli saatmist.
@@ -35,12 +38,18 @@ kohta ja sihtlinki. Pilti loetakse autentitud erapäringuga; avalikku või
 allkirjastatud pildilinki ei väljastata. Sihtlink on kontrollvaates tekst;
 seda ei avata automaatselt.
 
-Haldur saab sisu heaks kiita või paluda parandust. Mõlemad otsused nõuavad
-reklaamijale nähtavat põhjendust. Heakskiidu nupp ootab pildi edukat
+Haldur saab sisu heaks kiita ilma põhjenduseta või paluda parandust koos
+10–1000 tähemärgi pikkuse reklaamijale nähtava selgitusega. Parandamise
+tekstiväli mõjutab ainult nuppu „Saada parandamiseks”; heakskiit saadab
+põhjenduseks sõnaselge `null`-väärtuse. Heakskiidu nupp ootab pildi edukat
 laadimist. Otsus kontrollib serveris ülevaatuse oodatud versiooni ja
 praegust mustandit. Vahepeal muutunud reklaamile vana otsust ei kirjutata.
 Vastuse kadumisel kinnitatakse halduri otsus ainult sama päringu-ID,
-otsuse, põhjenduse ja ülevaatuse versiooni alusel.
+otsuse, põhjenduse (ka `null`) ja ülevaatuse versiooni alusel.
+
+Esmaste ja teiseste nuppude värvid on eraldi: rohelise taustaga esmase
+nupu valge tekst ei konkureeri enam valge tausta klassiga. Mitteaktiivsete
+nuppude tekst on loetav. Parandamise nupu juures selgitatakse põhjenduse nõuet.
 
 ## Sisuotsus ja sihtlingi turvakontroll
 
@@ -84,6 +93,12 @@ kontrollivad andmebaasis päris kontot ja õigusi. Teenuserolli võti ei lähe
 brauserisse. Halduri pildilugemine kontrollib luba ja sama versiooni nii
 enne kui ka pärast privaatsete baitide laadimist ning võrdleb baite
 salvestatud kirjeldusega. Kõik vastused on `private, no-store`.
+
+21.12 põhjendusreegli väljalase `advertising-review-decision-v1` lähtub
+täpselt paigaldatud `advertising-review-v1` kataloogist. Muutuvad ainult
+`reviews_check1` piirang ning olemasoleva otsuse RPC keha. Varasemaid ridu
+ümber ei kirjutata; kehtiva tekstiga varasemad heakskiidud jäävad toetatuks.
+Otsustaja ja aja nõue, põhjenduse pikkuse kontroll ning õigused säilivad.
 
 Uus väljalase ei kirjuta ümber seniseid mustandi-, profiili- ega
 Storage'i reegleid. Uus SQL rakendub ühe kontrollitud tehinguna ainult

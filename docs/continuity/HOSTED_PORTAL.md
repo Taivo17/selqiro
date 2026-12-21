@@ -1,46 +1,85 @@
-# Selqiro — reklaami käsitsi sisuülevaatuse kandidaat
+# Selqiro — reklaamiülevaatus paigaldatud; nähtavad nupud ja otsuse põhjendus
 
-Seis: 20.12.2026 Europe/Tallinn. Paigaldatud main on endiselt
-**deb7820e71bfc4ad396c8c454fd2848cb1753246**. Uus
-`work/reklaami-kontroll-20261220` lähtub sellest otse ja säilitab allpool
-kirjeldatud bänneriparanduse vastuvõtu. Uue kandidaadi kohalik lõppvärav on
-läbitud; täpne väljalaskecommit seotakse uue paigalduspaki manifestis.
-Maci ning hosted DB paigaldus on veel tegemata.
+Seis: 21.12.2026 Europe/Tallinn. Paigaldatud main on
+**850fd29314faf02558bc3fcfb02a286f958e32b5**, puu
+`37e1d304eb9be2347d6a24c027b634278925701a`, ainus vanem deb7820.
+Maci ja hosted DB paigaldus ning sama versiooni Production on kinnitatud.
+Uus `work/reklaami-kontrolli-nupud-20261221` lähtub sellest otse ja parandab
+esmased nupud ning rakendab kasutaja täpsustatud otsusereegli:
+**heakskiit ei vaja põhjendust; parandamiseks saatmine vajab põhjendust.**
 
-## Uue kandidaadi ulatus
+## Paigaldus ja sõltumatud tõendid
 
-`/v2/my-area/advertising` lubab saata kontrolli ainult tervikliku, kontole
-salvestatud ja serveris kinnitatud praeguse mustandiversiooni. Omanik näeb
-Kontrollimisel, Vajab parandamist või Sisu heaks kiidetud olekut ja halduri
-põhjendust. Uus salvestus muudab vana kontrolli aegunuks. Salvestamata
-muudatused ega kinnitamata vastus ei päri varasemat heakskiitu.
+Maci jooks lõppes **21.12.2026 kell 12.57.38 Eesti aja järgi**: complete,
+last_stop null, **116/116 testi**, handoff ja üks Next.js 16.4.6 build
+läbisid. Ühele andmebaasi apply’le järgnes eraldi ainult lugemise kontroll,
+mis kinnitas paigaldatud lepingu ja õigused. Üks main-push kontrolliti
+sõltumatu tagasilugemisega. Sõltuvusi ega eraldi Storage’i ei paigaldatud.
 
-`/v2/admin/advertising` on päris privaatne käsitsi ülevaatuse leht. Senine
-näidisadmin ei ole selle andmeallikas; iga toiming kontrollib olemasolevat
-aktiivset administraatoriõigust serveris. Järjekord ja privaatne pilt on
-seotud täpse praeguse versiooniga, otsus nõuab põhjendust. Kadunud
-kirjutusvastuse järel tehakse olekulugemine, automaatset kirjutuskordust pole.
+Raporti enda Verceli/brauseri väljad on kontrollimata. Eraldi GitHubi
+main’i, puu ja vanema lugemine ning Verceli commit-staatus success
+kinnitavad sama 850fd29 versiooni. Kasutaja Verceli pildil on
+**850fd29 / main / Ready 59s / Production**. Minimeeritud vastuvõtt
+`docs/continuity/advertising-review-installed-20261221.json` jääb muutmata.
+Valmis `selqiro-reklaami-kontroll-20261220.zip` ja selle päevikud säilivad;
+selle etapi paigaldust ei korrata.
 
-Uus `advertising-review-v1` SQL-väljalase ei kirjuta ümber seniseid mustandi-,
-profiili- ega Storage’i reegleid. Uusi administraatoreid paigaldus ei lisa.
-Valmis reklaampildi ja Pilt ja tekst eelvaadete senine eristus säilib.
-Arhitektuur: `docs/architecture/advertising-review-20261220.md`.
+## Päriskasutuses kinnitatud osa ja kasutaja täpsustus
 
-## Kohalik lõppvärav ja tõendi piir
+Kasutaja sai telefonist salvestatud reklaami kontrolli saata. Järgnev
+telefonipilt näitab olekut Kontrollimisel. Administraatori pildid kinnitavad
+järjekorrakirjet, salvestatud sisu ning privaatset reklaamipilti.
+Need ei kinnita lõpetatud sisuotsust ega selle tulemust omaniku vaates.
 
-Lõppvärav PASS: **116 valitud Node’i testi, 17 native PostgreSQL testi,
-11 offline-paigaldaja testi**, fokuseeritud ESLint ja üks värske
-`npm run build` (20,18 s). Kõik 8 nõutud route’i olid olemas ning 1422
-sisendfaili inventuur püsis kontrolli käigus muutumatu. Täpne tõend:
+850fd29 saatmisnupu ja heakskiidunupu tekst ei ole nähtav: ühisele valgele
+nupustiilile lisatud esmane tumeda tausta / valge teksti kujundus läheb
+konflikti. Pildil on põhjendus tühi; selle paigaldatud versiooni mõlemale
+otsusele kehtiv põhjenduse nõue lukustas nupud. See on ajalooline leid,
+mitte uue kandidaadi soovitud reegel.
+
+Kasutaja täpsustas töö käigus otsuste erinevust. Uus heakskiit saadab ja
+salvestab põhjenduseks **NULL**; selgituse sisestamine ei ole selle eeltingimus.
+Parandamiseks saatmine nõuab pärast tühikute eemaldamist otstest
+**10–1000 märgi pikkust põhjendust**, mida omanik näeb. Varem salvestatud
+kehtivaid heakskiidumärkusi ei kustutata. Pildi laadimise, õiguste ja täpse
+kontrolliversiooni nõuded säilivad. Esmased nupud jäävad loetavaks ka
+lukustatud olekus ning juhis selgitab parandamisotsuse põhjenduse nõuet.
+
+## Muudatuse ulatus ja kontrollitud paigaldus
+
+UI/protokolli/seansi muudatused on kaheksas TS/TSX failis; nende lepingut
+katavad kolm Node’i testikomplekti. Uuendatud README kirjeldab praegust
+otsusereeglit. See etapp sisaldab ka andmebaasimuudatust ning asendab
+varasema ainult kasutajaliidese paranduse plaani.
+
+Uus piiratud `supabase/releases/advertising-review-decision-v1` väljalase
+muudab ainult `reviews_check1` piirangut ja olemasolevat otsuse RPC-d.
+Paigaldaja kontrollib tunnustatud lähte- ja sihtseisu, rakendab ühe apply
+ning kinnitab tulemuse eraldi lugemisega. Seniseid väljalaskeid ei muudeta;
+uusi administraatoreid, Storage’i muudatusi ega reklaami avaldamist ei lisata.
+
+Uue kandidaadi lõppvärav läbis: **60/60 Node’i testi**, kaheksa TS/TSX
+faili ESLint, **19/19 native PostgreSQL 17.6 testi**, **11/11 offline-paki
+kontrolli** ja **26/26 brauserikontrolli**. Värske Next.js 16.4.6 build
+läbis (91,185 s); sisendid olid kontrollide ajal muutmata. Brauseris kasutati
+päris komponente ja tootmis-CSS-i laiustel 320/390/1280 px, sünteetilist
+transporti ja testandmeid. Teksti kontrast on aktiivsel esmasel nupul 5,364:1
+ning lukustatud nupul 7,167:1; vana valge-valgel viga taastati 1:1-na.
+Põhjenduseta heakskiit, parandamise nõutud selgitus ja otsuse aeg on
+kontrollitud. Täpne koond on failis
+`docs/continuity/proofs/advertising-review-buttons-20261221/verification.json`.
+Varasem 850fd29 kontrollitõend jääb oma ajaloolisse faili
 `docs/continuity/proofs/advertising-review-20261220/verification.json`.
-Jätkudokumendid kontrollitakse eraldi handoff’i generaatori abil.
+See ei ole uue otsusereegli testijooks.
 
-Need on kohaliku kandidaadi kontrollid. Uue etapi Maci paigaldust,
-hosted DB rakendamist, Productionit ega päris konto brauseri-/telefonikäiku
-siin ei väideta. Järgmine samm on uue paigalduspaki raporti ning
-Productioni eraldi vastuvõtt, sh omaniku saatmine, halduri põhjendusega
-otsus ning muutunud mustandi uus kontroll. Päris telefoni ja pildi sobituse
-seadmetevaheline taastumine vajavad jätkuvalt tegeliku kasutuse kontrolli.
+## Järgmine vastuvõtt
+
+Uue paketi järel tuleb kinnitada Maci/DB ja Productioni paigaldus ning
+loetavad saatmis- ja otsusenupud. Päriskasutuse kontroll peab hõlmama
+heakskiitu selgituseta, parandamiseks saatmist nõutud põhjendusega ning
+omaniku uuendatud olekut. Uus salvestus peab vana otsuse aegunuks muutma.
+Pildi sobituse seadmetevahelist taastumist ega kõiki halduri tegevusi pole
+veel vastu võetud.
 
 ## Sisu heakskiit ei avalda reklaami
 

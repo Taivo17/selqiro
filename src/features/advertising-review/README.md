@@ -24,8 +24,12 @@ or navigation. The review image is downloaded privately, bounded, and checked
 against its descriptor's byte length and digest before creating a local blob
 URL. That URL is revoked when the version or actor context changes.
 
-An administrator can request changes with an explanation, or approve content
-after the image loads. The explanation is visible to the advertiser. Decisions
+An administrator can request changes with a trimmed 10–1000 character explanation,
+or approve content without an explanation after the image loads. The correction
+field is used only by Request changes; Approve content sends an explicit null
+reason. Existing valid approval notes remain supported. The decision status and
+timestamp are visible even when the approval has no explanation. A correction
+explanation is visible to the advertiser. Decisions
 bind the review id and expected version and receive a separate request id.
 The UI cannot decide an outdated version. A recognized authorization failure
 clears previously loaded queue and detail data.

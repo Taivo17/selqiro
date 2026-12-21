@@ -12,7 +12,8 @@ export function parseAdReview(value: unknown): AdReview {
     || typeof r.status !== "string" || !["pending", "needs_changes", "approved", "stale"].includes(r.status) || !stamp(r.submittedAt)
     || r.linkCheck !== "not_configured" || r.publishable !== false) return adDraftFail("outcome_unknown");
   const decided = r.decidedAt !== null || r.reason !== null;
-  if (decided && (!stamp(r.decidedAt) || Number(r.decidedAt) < Number(r.submittedAt) || !validAdReviewReason(r.reason) || r.version === r.id)
+  const reasonValid = r.reason === null ? r.status === "approved" || r.status === "stale" : validAdReviewReason(r.reason);
+  if (decided && (!stamp(r.decidedAt) || Number(r.decidedAt) < Number(r.submittedAt) || !reasonValid || r.version === r.id)
     || !decided && r.version !== r.id
     || r.status === "pending" && decided || ["needs_changes", "approved"].includes(String(r.status)) && !decided)
     return adDraftFail("outcome_unknown");
