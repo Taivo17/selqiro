@@ -1,50 +1,43 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "21.12.2026 Europe/Tallinn — reklaami vabatahtlik telefonipilt; paigaldamiseks ettevalmistatud kandidaat",
-  "checkpoint": "170733a AI-abi paigaldus ja kasutaja eesti/soome testid on kinnitatud. Järgmine kandidaat lisab sama privaatse reklaami juurde vabatahtliku telefonipildi. Kandidaadi kohalikud kontrollid ja päris Maci/Productioni paigaldus on eraldi etapid.",
+  "recorded_on": "21.12.2026 Europe/Tallinn — vabatahtliku telefonipildi paigalduse jätk; tööjärje skeemi parandus",
+  "checkpoint": "Paigaldatud alus ja remote main on 170733a. Kasutaja paigaldaja viis kohaliku lähtekoodi kandidaadile 41705d3 ning 220/220 testi läbisid. Töö peatus handoff-kontrollis, sest seisukirje ei vastanud olemasoleva generaatori skeemile. Build, andmebaasimuudatus ja push ei alanud. Parandatud jätkukandidaat lähtub otse 41705d3-st; algne pakk ja päevik säilivad.",
   "source": {
-    "installed_base_commit": "170733a13a095105e0bdb7d586971a7bfe875b70",
-    "candidate_branch": "work/reklaami-telefonipilt-20261221",
-    "candidate_binding": "Tööharu salvestamise ja paigalduspaki koostamise järel seotakse täpsed kandidaatcommit, puu ja SQL manifestiga. Ainuke vahetu vanem on paigaldatud aluscommit.",
-    "release": "supabase/releases/advertising-mobile-image-v1",
-    "installer": "scripts/releases/advertising_mobile_image"
+    "Paigaldatud alus ja remote main": "170733a13a095105e0bdb7d586971a7bfe875b70 — senine AI-abi versioon.",
+    "Kasutaja kohalik lähtekood": "41705d3b40130d4fdb1295cdad939b21acf232c6 — telefonipildi kandidaat on kohalikus repos, selle paigaldus pole lõpule jõudnud.",
+    "Jätkuharu": "work/reklaami-telefonipildi-jatk-20261221",
+    "Jätkukandidaadi sidumine": "Ainuke vahetu vanem on 41705d3b40130d4fdb1295cdad939b21acf232c6. Täpne uus commit ja puu seotakse uue paigalduspaki manifestis.",
+    "SQL-väljalase": "supabase/releases/advertising-mobile-image-v1 — algset SQL-väljalaset ei muudeta; kasutaja paigaldus ei jõudnud andmebaasikirjutuseni.",
+    "Jätkuadapter ja pakk": "scripts/releases/advertising_mobile_image_continue; selqiro-reklaami-telefonipildi-jatk-20261221.zip.",
+    "Säiliv algne pakk": "selqiro-reklaami-telefonipilt-20261221.zip ja selle jooksu päevik jäävad muutmata."
   },
-  "local_test": {
-    "status": "passed",
-    "proof": "docs/continuity/proofs/advertising-mobile-image-20261221/verification.json",
-    "node_tests_passed": 220,
-    "native_postgresql_tests_passed": 13,
-    "offline_installer_tests_passed": 11,
-    "next_build": "Next.js 16.4.6 build exited 0; runtime inputs unchanged",
-    "browser": "11/11 Chromium cases at 320/390/1280 px; actual components and production CSS, synthetic transport",
-    "browser_tests_passed": 11,
-    "lint": "passed"
-  },
-  "production": {
-    "installed_base_confirmed": true,
-    "phone_image_candidate_installed": false,
-    "candidate_mac_report": "pending",
-    "candidate_ready_production": "pending",
-    "candidate_real_device_test": "pending"
-  },
-  "next_action": [
-    "Salvesta kontrollitud kandidaat kavandatud tööharule ning koosta täpse commit’i ja puuga seotud paigalduspakk.",
-    "Käivita selle kandidaadi uus paigalduspakk ja kontrolli selle täpset raportit.",
-    "Kinnita sama commit Vercelis Ready / Production ning testi ühe pildi taastumist, telefonipildi lisamist, teises seadmes taastumist, mõlemat ülevaatepilti ja telefonipildi eemaldamist."
+  "local_test": [
+    "Algse telefonipildi kandidaadi arenduskeskkonna tõend: docs/continuity/proofs/advertising-mobile-image-20261221/verification.json. Seal on 220 Node-testi, 13 native PostgreSQL testi, 11 offline-paigaldaja testi, 11 Chromiumi kasutajaliidese katset, ESLint ja Next.js 16.4.6 build; need ei tõenda kasutaja paigalduse lõppu.",
+    "Kasutaja Maci katses läbisid 220/220 testi. Järgmine samm render_current_handoff.py --check lõppes koodiga 1: Unexpected state format; do not guess missing fields.",
+    "Peatumise põhjused: environment puudus, lisatud operational_access ei kuulunud skeemi, next_action oli loend, local_test/production olid objektid ning archive meta oli asendatud. Markdown oli kirjutatud generaatorist sõltumatult.",
+    "Jätkukandidaadis on olemasolev seisukirje skeem ja algne arhiivimetadata taastatud ning Markdown genereeritud muutmata skriptiga. Arenduskeskkonnas läbisid 220/220 rakendustesti, 17/17 jätkupaigaldaja regressioonitesti ning Next.js 16.4.6 build. Kõik 999 runtime-sisendit ja genereeritud CSS säilisid muutmata. Täpne kontrollitõend: docs/continuity/proofs/advertising-mobile-image-continuation-20261221/verification.json. Kasutaja Maci paigalduse tulemus kinnitatakse eraldi."
   ],
-  "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid.",
+  "production": [
+    "170733a AI-abi paigaldus ja kasutaja eesti/soome kontrollid on varasemalt kinnitatud. Remote main on endiselt sellel versioonil.",
+    "41705d3 kasutaja kohalik paigaldus peatus enne buildi, DB rakendamist ja pushi; telefonipildi Productioni paigaldus ei ole kinnitatud.",
+    "Jätkupaki Maci/DB tulemus, sama uue commit’i Verceli Ready / Production ning telefonis ja arvutis tehtud kasutuskatse vajavad eraldi tõendit."
+  ],
+  "next_action": "Laadi selqiro-reklaami-telefonipildi-jatk-20261221.zip alla ja paki Downloads-kausta lahti. Säilita algne selqiro-reklaami-telefonipilt-20261221 kaust ning selle päevik. Kasutaja jätkab käsuga `python3 -I -B \"$HOME/Downloads/selqiro-reklaami-telefonipildi-jatk-20261221/jatka.py\" --publish`. Loe selle jooksu SAADA SEE FAIL real nimetatud täpne raport; seejärel kinnita sama commit’i Ready / Production ja telefonipildi kasutus.",
+  "stop_rule": "Säilita kasutaja failid, valmis paketid ja päevikud. Ebaselget kirjutust, build’i ega push’i ei korrata automaatselt; seisu kinnitamiseks kasutatakse eraldi lugemist. Kui raport tekib, saada selle täpne fail; muidu STOP-rida. Kandidaadi kontrollid, Maci paigaldus ja tegelik Productioni kasutus on eraldi tõendid. Algse ebaõnnestunud paki ega selle päeviku sisu ei kirjutata ümber; jätk kasutab eraldi pakki ja kontrollitud uut kandidaati.",
   "archive": {
-    "previous_checkpoint": "git:170733a13a095105e0bdb7d586971a7bfe875b70:docs/continuity/CURRENT_STATE.json",
-    "historical_releases": "Varasemaid paigalduspakke, SQL-väljalaskeid, raporteid ja päevikuid ei muudeta ega käivitata uue töö asemel."
+    "lines": 5573,
+    "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
+    "sha256": "667e47990a7d3cc20ff53709cb861663b4565cf1d3c830eda88e0d18e60fdb8a"
   },
   "read_next": [
-    "docs/99_V2_HANDOFF_NEXT_CHAT.md",
-    "docs/architecture/advertising-mobile-image-20261221.md",
-    "docs/continuity/proofs/advertising-mobile-image-20261221/verification.json",
-    "src/features/advertising-draft/README.md",
-    "src/features/advertising-review/README.md",
-    "src/server/advertising-review-ai/README.md",
-    "supabase/releases/advertising-mobile-image-v1/README.md"
+    "docs/continuity/CURRENT_STATE.json — praeguse tööjärje ainus seisukirje.",
+    "scripts/releases/advertising_mobile_image_continue/README.txt — uue jätkupaki käivitamine ja piirid.",
+    "docs/architecture/advertising-mobile-image-20261221.md — telefonipildi ulatus ja kasutaja otsus.",
+    "docs/continuity/proofs/advertising-mobile-image-20261221/verification.json — algse kandidaadi kohalikud kontrollid.",
+    "docs/continuity/proofs/advertising-mobile-image-continuation-20261221/verification.json — jätkukandidaadi kontrollid ja nende piirid.",
+    "src/features/advertising-draft/README.md ja src/features/advertising-review/README.md — salvestus, pildid ja ülevaatus.",
+    "src/server/advertising-review-ai/README.md — piiratud, abistav AI töö.",
+    "supabase/releases/advertising-mobile-image-v1/README.md — säiliv SQL-väljalase."
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
@@ -76,5 +69,8 @@
     "Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, põhipilt ning kandidaadis vabatahtlik telefonipilt. Puuduva telefonipildi korral kasutatakse põhipilti. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab teksti ning toetab samu kahte pilti. Kujunduse vahetus säilitab teksti ja pildid. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik näitamine on eraldi töö.",
     "Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. linkCheck=not_configured ja publishable=false jäävad ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib."
   ],
-  "operational_access": "Teenuse ligipääsuandmed ja kasutaja paigaldusraportid jäävad eraldi privaatsesse tööjärge. See fail sisaldab ainult lähtekoodi, kontrollide ja kasutuskäitumise kokkuvõtet."
+  "environment": [
+    "Jätkupakk kasutab olemasolevaid sõltuvusi ja muutmata tööjärjegeneraatorit. Uusi API-võtmeid ega Verceli keskkonnamuutujaid ei lisata.",
+    "Teenuste ligipääsuandmed ja paigaldusraportite toorandmed ei kuulu avalikku lähtekoodi. Tööjärjes säilib kontrollitav tehniline kokkuvõte."
+  ]
 }

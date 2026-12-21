@@ -1,0 +1,155 @@
+{
+  "format": "selqiro-advertising-mobile-image-continuation-verification-v1",
+  "recorded_on": "2026-12-21 Europe/Tallinn",
+  "status": "development_checks_passed_user_installation_pending",
+  "source_parent_commit": "41705d3b40130d4fdb1295cdad939b21acf232c6",
+  "remote_main_before_user_install": "170733a13a095105e0bdb7d586971a7bfe875b70",
+  "candidate_binding": "Exact commit and tree are recorded by the sealed continuation package manifest.",
+  "root_cause": {
+    "stage": "handoff",
+    "source": "The previous candidate CURRENT_STATE schema and manually authored handoff did not match the unchanged existing renderer.",
+    "original_command_exit_code": 1,
+    "original_stdout_bytes": 74,
+    "original_stdout_sha256": "3b4d3aa90eefaef4b617da855d9ea0ef56b9a6a24d5d882d8002468698ee7b93",
+    "reproduced_against_released_commit": true,
+    "user_tests_passed": 220,
+    "user_build_started": false,
+    "user_database_requests": 0,
+    "user_push_attempted": false
+  },
+  "correction": {
+    "unchanged_renderer": true,
+    "renderer_sha256": "4d6df31c1b43ade4dcacba02620e97fc0f2ec1aa1ba0cdf352e0c387c769557e",
+    "generated_handoff_check": "PASS",
+    "current_state_sha256": "18617ea7b087f160b8909c03ea23179865f7fc3b612cd78671ad1602e29b7049",
+    "generated_handoff_sha256": "e28557759c08d36993b2be7a415944f103eb3df374207eac17b3b37579db1d24",
+    "product_boundaries_preserved": 28,
+    "allowed_delta": [
+      "docs/99_V2_HANDOFF_NEXT_CHAT.md",
+      "docs/continuity/CURRENT_STATE.json",
+      "docs/continuity/proofs/advertising-mobile-image-continuation-20261221/verification.json",
+      "scripts/releases/advertising_mobile_image_continue/README.txt",
+      "scripts/releases/advertising_mobile_image_continue/bootstrap.py",
+      "scripts/releases/advertising_mobile_image_continue/package.py",
+      "scripts/releases/advertising_mobile_image_continue/prior.py",
+      "scripts/releases/advertising_mobile_image_continue/settings.py",
+      "scripts/releases/advertising_mobile_image_continue/source.py",
+      "scripts/releases/advertising_mobile_image_continue/workflow.py",
+      "tests/advertising-mobile-image-release/continuation.test.py",
+      "tests/advertising-mobile-image-release/continuation_helpers.py"
+    ]
+  },
+  "application_tests": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/advertising-draft/creative.test.cjs",
+      "tests/advertising-draft/presentation.test.cjs",
+      "tests/advertising-draft/session.test.cjs",
+      "tests/advertising-draft/owner-navigation.test.cjs",
+      "tests/advertising-draft/store.test.cjs",
+      "tests/advertising-draft/server-store.test.cjs",
+      "tests/advertising-server/protocol.test.cjs",
+      "tests/advertising-server/server.test.cjs",
+      "tests/advertising-review/protocol.test.cjs",
+      "tests/advertising-review/server.test.cjs",
+      "tests/advertising-review/client.test.cjs",
+      "tests/advertising-review-ai/protocol.test.cjs",
+      "tests/advertising-review-ai/server.test.cjs",
+      "tests/advertising-review-ai/provider.test.cjs",
+      "tests/advertising-review-ai/images.test.cjs",
+      "tests/advertising-review-ai/client.test.cjs",
+      "tests/advertising-mobile-image/protocol.test.cjs",
+      "tests/advertising-mobile-image/server.test.cjs"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "tests": 220,
+      "pass": 220,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log_sha256": "e4052fd25ed450a4c30af38b05101d4102a1ce7dc7f96ece011b9425615b77a1"
+  },
+  "continuation_regression_tests": {
+    "command": "python3 -B tests/advertising-mobile-image-release/continuation.test.py",
+    "exit_code": 0,
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "log_sha256": "595f7d89b9e232ac7ce0fc630ce7e9d0b8572f771cd10060a1093514ac59488a",
+    "fixtures": "synthetic prior package and journal; real sealed adapter/proof/DB protocol with mocked Git/process/provider/build transports",
+    "covers": [
+      "exact prior handoff stop including accepted git_config exit 1",
+      "immutable old package and journal",
+      "exact child ancestry and finite correction delta",
+      "changed source or dependency rejection",
+      "fresh candidate tests and handoff",
+      "one build and no automatic uncertain build retry",
+      "one apply with independent readback before push",
+      "completed rerun creates no new external effects",
+      "sealer rejects malformed state, manual handoff and changed old runtime/SQL"
+    ]
+  },
+  "fresh_next_build": {
+    "command": [
+      "node",
+      "node_modules/next/dist/bin/next",
+      "build"
+    ],
+    "exit_code": 0,
+    "version": "16.4.6",
+    "seconds": 93.765,
+    "log_sha256": "5de75ea7f95468142c6d219b5c86b4fd8bd8ed96fccc40762c794270d73efe1b",
+    "environment": "synthetic public Supabase placeholders; production credentials not used",
+    "runtime_inputs_unchanged": 999,
+    "required_routes_present": {
+      "/v2/my-area/page": true,
+      "/v2/my-area/advertising/page": true,
+      "/v2/admin/advertising/page": true,
+      "/api/v2/advertising-drafts/[action]/route": true,
+      "/api/v2/advertising-review/[action]/route": true,
+      "/api/v2/advertising-review-ai/[action]/route": true
+    },
+    "css_matches_original_feature_build": true
+  },
+  "original_runtime_and_database": {
+    "runtime_sources_verified": 17,
+    "display_string_substitutions_verified": 7,
+    "database_files_byte_identical": 5,
+    "application_and_existing_test_sources_changed": false,
+    "original_report_validated_in_memory": true,
+    "raw_report_copied_to_repository": false
+  },
+  "source_files_sha256": {
+    "docs/99_V2_HANDOFF_NEXT_CHAT.md": "e28557759c08d36993b2be7a415944f103eb3df374207eac17b3b37579db1d24",
+    "docs/continuity/CURRENT_STATE.json": "18617ea7b087f160b8909c03ea23179865f7fc3b612cd78671ad1602e29b7049",
+    "scripts/releases/advertising_mobile_image_continue/README.txt": "a742d88384eacb17f73d59d933453eb08455e623eaec3577e35de73e31a7993c",
+    "scripts/releases/advertising_mobile_image_continue/bootstrap.py": "1a2951fce5123b52d661c31dfa231592047b4406c7a774541d344c5dccbfdf1c",
+    "scripts/releases/advertising_mobile_image_continue/package.py": "32e5993fc1fc91edd2df94385968d150684edb76a7e23af1f5bfb2ebc8a7bb04",
+    "scripts/releases/advertising_mobile_image_continue/prior.py": "b09e377bdf54bfe7ccd338975740a4556111d91b311a6aee5dad1f93e384855d",
+    "scripts/releases/advertising_mobile_image_continue/settings.py": "e55dca97534df7535df55e56751b96b8852db77ef966b4b407d491157ad96386",
+    "scripts/releases/advertising_mobile_image_continue/source.py": "88943cd48bbc0cb346777d4055f4a97ed4b04173b47abd27a9f7be47476d4e23",
+    "scripts/releases/advertising_mobile_image_continue/workflow.py": "c6824484637d5ab4057a0c4d1ed651d95d3a064fdcf9a89a44a62a07cc9a1113",
+    "tests/advertising-mobile-image-release/continuation.test.py": "58348ee2ca407cb840155824c43fa726d266e52f6058f35cddef2b8d96798282",
+    "tests/advertising-mobile-image-release/continuation_helpers.py": "e6430d015bb45f9fe52f7750623ec9855c516338c4face843ec37b43f4fa5f34"
+  },
+  "delivery_gates": {
+    "committed_handoff_render_required_by_sealer": true,
+    "exact_child_tree_and_delta_required_by_sealer": true,
+    "runtime_SQL_and_prior_report_binding_required_by_sealer": true,
+    "public_branch_and_final_package_receipts": "recorded separately after sealing exact final commit"
+  },
+  "limits": {
+    "mac_execution": "pending user continuation",
+    "live_database_application": "not_performed here",
+    "remote_main_update": "not_performed here",
+    "vercel_ready_production": "pending exact installed commit",
+    "real_device_phone_image_acceptance": "pending",
+    "public_ad_activation": "closed",
+    "paid_ad_activation": "closed"
+  }
+}
