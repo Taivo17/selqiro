@@ -67,12 +67,14 @@
     "previous_client": "At parent 11fb9cf the card component always used object-contain. A still-open old admin tab is a possible explanation, not a confirmed cause.",
     "language": "Communication language is local submission-form state, sent and verified when submitting; it is not part of saved creative fields.",
     "production_data_read": false,
-    "runtime_changes_made": false
+    "runtime_changes_made": false,
+    "approved_detail_navigation": "The current admin page initializes selection in memory and only opens IDs from the pending queue. After approval, a full browser reload clears the selected detail and the approved item is not available in that queue. Do not instruct the user to reopen this approved detail through the pending queue."
   },
   "next_check": [
-    "Reopen the same saved draft and fully reload its page. Inspect both desktop and phone without changing or saving it.",
-    "Fully reload the corresponding review detail and compare both previews with the saved draft.",
-    "If the same saved version still differs after reload, collect both views before making a targeted fix. Do not resubmit or invalidate an approved version merely to inspect it."
+    "First reopen and fully reload only the same saved owner draft. Inspect both desktop and phone without changing, saving, or resubmitting the approved advertisement.",
+    "Compare the reopened owner previews with the earlier owner and review screenshots. This establishes whether the saved fitting still fills the frame.",
+    "For the next deliberately submitted test, fully reload the admin page before opening its pending review, compare both layouts with the saved owner draft, and only then make the review decision.",
+    "A full reload of the already approved admin detail currently loses its in-memory selection; the pending queue cannot reopen it. Do not invalidate the approved version merely to recover that screen."
   ],
   "still_open": [
     "The supplied Web Risk panel remains inconclusive; content approval does not establish destination safety or public publication.",

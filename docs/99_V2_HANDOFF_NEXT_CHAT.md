@@ -30,7 +30,7 @@ Seisukirje: 22.12.2026 Europe/Tallinn — pildisobituse paigaldus ja sisu heaksk
 
 ## Üks järgmine töö
 
-Paigaldust ei korrata. Ava sama salvestatud mustand uuesti ja täisvärskenda nii koostaja kui ka sama ülevaatuse leht. Võrdle arvuti- ja telefonieelvaadet midagi muutmata. Kui sama versioon endiselt erineb, kogu mõlema vaate tõend ja paranda konkreetne viga. Heakskiidetud reklaami pole vaatluseks vaja muuta ega uuesti saata. Web Risk ja CPU/logid jäävad eraldi.
+Paigaldust ei korrata. Ava sama salvestatud mustand uuesti, täisvärskenda ainult koostaja leht ning vaata arvuti- ja telefonieelvaadet midagi muutmata. Võrdle varasemate piltidega. Järgmise teadlikult saadetud katse ajal värskenda halduri leht enne ootel detaili avamist ja võrdle mõlemat vaadet enne heakskiitu. Juba heakskiidetud detail kaob täisvärskendusel valikust ega naase ootel järjekorda; selle vaatamiseks reklaami ei muudeta ega saadeta uuesti. Web Risk ja CPU/logid jäävad eraldi.
 
 **Peatumisel:** Säilita varasemad paketid ja päevikud. See kasutajaliidese pakk ei rakenda SQL-i ega paigalda sõltuvusi. Ebaselge push kinnitatakse eraldi lugemisega. Toorraporteid, võtmeid ega kasutaja reklaamipilte ei lisata lähtekoodi.
 

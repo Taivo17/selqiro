@@ -20,7 +20,7 @@
     "Varasem koostaja näitab salvestamata raamitäitvat sobitust, hilisem ülevaatus kogu pilti. Koodist sobituse kadu ei leitud; vana avatud ülevaatuse vaheleht kasutab alati object-contain. Piltidest pole sama salvestatud versioon ega laetud build tõendatud. Samuti ei tõenda varasem Eesti valik hilisema saadetud versiooni suhtluskeelt.",
     "Web Risk tulemus on endiselt kinnitamata. Uut CPU/logi järelkontrolli pole; neid ei märgita lõpetatuks."
   ],
-  "next_action": "Paigaldust ei korrata. Ava sama salvestatud mustand uuesti ja täisvärskenda nii koostaja kui ka sama ülevaatuse leht. Võrdle arvuti- ja telefonieelvaadet midagi muutmata. Kui sama versioon endiselt erineb, kogu mõlema vaate tõend ja paranda konkreetne viga. Heakskiidetud reklaami pole vaatluseks vaja muuta ega uuesti saata. Web Risk ja CPU/logid jäävad eraldi.",
+  "next_action": "Paigaldust ei korrata. Ava sama salvestatud mustand uuesti, täisvärskenda ainult koostaja leht ning vaata arvuti- ja telefonieelvaadet midagi muutmata. Võrdle varasemate piltidega. Järgmise teadlikult saadetud katse ajal värskenda halduri leht enne ootel detaili avamist ja võrdle mõlemat vaadet enne heakskiitu. Juba heakskiidetud detail kaob täisvärskendusel valikust ega naase ootel järjekorda; selle vaatamiseks reklaami ei muudeta ega saadeta uuesti. Web Risk ja CPU/logid jäävad eraldi.",
   "stop_rule": "Säilita varasemad paketid ja päevikud. See kasutajaliidese pakk ei rakenda SQL-i ega paigalda sõltuvusi. Ebaselge push kinnitatakse eraldi lugemisega. Toorraporteid, võtmeid ega kasutaja reklaamipilte ei lisata lähtekoodi.",
   "archive": {
     "lines": 5573,
