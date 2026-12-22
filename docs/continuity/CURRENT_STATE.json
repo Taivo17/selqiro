@@ -1,13 +1,13 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "22.12.2026 Europe/Tallinn — pildi ja tekstiga reklaami sobitamine",
-  "checkpoint": "Ülevaatuse aegumise parandus 11fb9cf on paigaldusraporti, Ready / Production ekraanipildi ja kasutaja katsega kinnitatud. Valmis on pildi ja tekstiga reklaami eraldi arvuti- ja telefonipildi sobitamine; kohalikud testid, brauserikatsed ja tootmisbuild läbisid. Uue versiooni pärispaigaldus on järgmine samm.",
+  "recorded_on": "22.12.2026 Europe/Tallinn — pildisobituse paigaldus ja sisu heakskiit kinnitatud",
+  "checkpoint": "3370317 paigaldus ja käsitsi sisu heakskiit kell 20:31 on kinnitatud. Salvestatud sobituse vastavus koostaja ja ülevaataja vahel vajab sama versiooni värskelt avatud vaadete võrdlust.",
   "source": {
-    "Lähtecommit": "11fb9cf2f111ce78686b24db0be237225168b98c — kasutaja paigaldusraport, Ready / Production ja töötav sisu ülevaatus.",
-    "Tööharu": "work/reklaami-pildi-sobitamine-20261222",
-    "Kandidaadi sidumine": "Üks vahetu vanem: lähtecommit. Täpne uus commit ja puu seotakse paigalduspaki manifestis.",
-    "Andmebaas": "Uut muudatust pole. Olemasolev V3 presentation sisaldab kaardi sõltumatuid desktop/mobile sobitusi ning kuulub ülevaatuse versiooni.",
-    "Paigalduspaki lähtekood": "scripts/releases/advertising_card_fit; selqiro-reklaami-pildi-sobitamine-20261222.zip."
+    "Paigaldatud commit": "33703174114fd1538df1f6568942acddc037e697; puu 4fec74d96f3e1ab9a1536ec1af3516d0bd19318b; eelmine 11fb9cf.",
+    "Tööharu": "work/reklaami-sobituse-paigalduse-kinnitus-20261222 — ainult tööjärjekirje, rakenduskood muutmata.",
+    "Andmebaas": "Uut muudatust pole. V3 presentation sisaldab mõlema vaate sobitusi ning kuulub ülevaatuse versiooni.",
+    "Paigalduspakk": "scripts/releases/advertising_card_fit; varem antud ZIP on paigaldatud ja jääb muutmata.",
+    "Kinnituse tõend": "docs/continuity/proofs/advertising-card-fit-acceptance-20261222.json"
   },
   "local_test": [
     "Fikseeritud rakendustestid 101/101, paki katsed 9/9 ja Chromiumi käitumiskatsed 14/14 läbisid. ESLint ja värske Next 16.4.6 tootmisbuild läbisid. 1122 rakenduse/config sisendfaili ei muutunud build’i ajal.",
@@ -15,11 +15,12 @@
     "Tõendid: docs/continuity/proofs/advertising-card-fit-20261222/verification.json. Täpse kandidaadi seob paki manifest; senised väljalasked ja andmebaasifailid on muutmata."
   ],
   "production": [
-    "11fb9cf paigaldus lõpetatud: 310 rakendustesti, tööüleandmise kontroll ja build läbisid; üks SQL-paigaldus, sõltumatu lugemise kinnitus ning täpse commit’i push on raportis kinnitatud. Kasutaja ekraanipildil on sama commit Ready / Production.",
-    "Kasutaja kinnitas „kontroll töötab”; saadetud reklaami sisu heakskiit on pildil 22.12 kell 19:09. Pildi ja teksti sobitamise uus kandidaat pole veel kasutaja keskkonda paigaldatud.",
-    "Sihtlingi Web Risk tulemus on kasutaja ekraanipiltidel endiselt kinnitamata. Uut CPU/logi järelkontrolli pole esitatud; neid ei märgita lõpetatuks."
+    "3370317 raport: complete, 101/101 testi, handoff ja build läbisid, push verified. Põhiharu sõltumatu lugemine ning kasutaja Ready / Production pilt kinnitavad sama commit’i.",
+    "Kontrolli saadetud 22.12 kell 20:29, sisu heaks kiidetud 20:31, järjekord seejärel tühi.",
+    "Varasem koostaja näitab salvestamata raamitäitvat sobitust, hilisem ülevaatus kogu pilti. Koodist sobituse kadu ei leitud; vana avatud ülevaatuse vaheleht kasutab alati object-contain. Piltidest pole sama salvestatud versioon ega laetud build tõendatud. Samuti ei tõenda varasem Eesti valik hilisema saadetud versiooni suhtluskeelt.",
+    "Web Risk tulemus on endiselt kinnitamata. Uut CPU/logi järelkontrolli pole; neid ei märgita lõpetatuks."
   ],
-  "next_action": "Paigalda selqiro-reklaami-pildi-sobitamine-20261222.zip ja kinnita sama commit’i Ready / Production. Vali „Pilt ja tekst”, sobita arvuti- ja telefonipilt, salvesta ning ava mustand uuesti. Vaata mõlemad eelvaated üle ja saada muudetud versioon uuesti kontrolli. Päris Web Risk tulemus ja CPU/logi järelkontroll jäävad eraldi kinnitatavateks sammudeks.",
+  "next_action": "Paigaldust ei korrata. Ava sama salvestatud mustand uuesti ja täisvärskenda nii koostaja kui ka sama ülevaatuse leht. Võrdle arvuti- ja telefonieelvaadet midagi muutmata. Kui sama versioon endiselt erineb, kogu mõlema vaate tõend ja paranda konkreetne viga. Heakskiidetud reklaami pole vaatluseks vaja muuta ega uuesti saata. Web Risk ja CPU/logid jäävad eraldi.",
   "stop_rule": "Säilita varasemad paketid ja päevikud. See kasutajaliidese pakk ei rakenda SQL-i ega paigalda sõltuvusi. Ebaselge push kinnitatakse eraldi lugemisega. Toorraporteid, võtmeid ega kasutaja reklaamipilte ei lisata lähtekoodi.",
   "archive": {
     "lines": 5573,
@@ -28,6 +29,7 @@
   },
   "read_next": [
     "docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.",
+    "docs/continuity/proofs/advertising-card-fit-acceptance-20261222.json — paigaldus, kasutuskatse ja kinnitamata sobituse vastavus.",
     "docs/architecture/advertising-card-image-fit-20261222.md — kaardi paigutus, sobitamine, versioon ja ühilduvus.",
     "scripts/releases/advertising_card_fit/README.txt — uue paki paigaldamine ja kasutuskatse.",
     "src/features/advertising-draft/README.md — mustand, pildid, sobitamine ja salvestamine.",

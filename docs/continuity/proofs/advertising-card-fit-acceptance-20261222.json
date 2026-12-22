@@ -1,0 +1,83 @@
+{
+  "format": "selqiro_advertising_card_fit_acceptance_v1",
+  "recorded_on": "2026-12-22 Europe/Tallinn",
+  "scope": "Installation and manual content approval confirmed; saved fit alignment between owner and reviewer remains unconfirmed.",
+  "installed_commit": "33703174114fd1538df1f6568942acddc037e697",
+  "installed_tree": "4fec74d96f3e1ab9a1536ec1af3516d0bd19318b",
+  "base_commit": "11fb9cf2f111ce78686b24db0be237225168b98c",
+  "installer_evidence": {
+    "source": "User-supplied installer report; raw report retained outside source repository.",
+    "report_basename": "selqiro-reklaami-pildi-sobitamine-20261222-raport-20261222-175213Z-0b5c4a43df9f.json",
+    "report_sha256": "54d822a57bffc79a88ecc37544b363fc28c80c7e3fa550e1d052b5c21d074d41",
+    "manifest_sha256": "02a3f83f681f1422408d4864328a49f310f715343adbdfff1af3af8c5bcd463e",
+    "stage": "complete",
+    "started_at": "2026-12-22T17:51:09.750+00:00",
+    "finished_at": "2026-12-22T17:52:13.586+00:00",
+    "push": "verified",
+    "dependency_install": "not_performed",
+    "tests": {
+      "tests": 101,
+      "suites": 0,
+      "pass": 101,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed",
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "last_stop": null,
+    "vercel_report_value": "READY_NOT_CHECKED",
+    "browser_report_value": "NOT_CHECKED"
+  },
+  "independent_repository_read": {
+    "method": "git ls-remote origin refs/heads/main with verified TLS",
+    "observed_sha": "33703174114fd1538df1f6568942acddc037e697"
+  },
+  "user_screenshot_evidence": {
+    "deployment": {
+      "commit_abbreviation": "3370317",
+      "environment": "Production",
+      "status": "Ready",
+      "source": "User screenshot; not a live Vercel API observation."
+    },
+    "manual_review": {
+      "submitted_local": "2026-12-22 20:29",
+      "approved_local": "2026-12-22 20:31",
+      "timezone": "Europe/Tallinn",
+      "observed_status": "Sisu heaks kiidetud",
+      "queue_empty_after_approval": true
+    },
+    "fit_alignment": {
+      "status": "not_yet_confirmed",
+      "observation": "Earlier owner previews appear frame-filled and explicitly show unsaved changes; later review previews show whole images with spare frame space. The screenshots do not prove identical saved versions or loaded client builds."
+    },
+    "communication_language": {
+      "status": "not_yet_confirmed",
+      "observation": "Earlier owner form shows Eesti; later review shows English. The earlier unsaved form does not establish language selected at submission."
+    }
+  },
+  "source_review": {
+    "status": "No demonstrated omission of saved presentation or submitted communication language found in current code.",
+    "save_path": "DraftSession.save and browser/server stores verify exact serialized fields on readback; SQL retains chosen_fields unchanged.",
+    "review_path": "The complete fields string is bound to the review snapshot. Admin parses the stored fields and passes them to the shared AdvertisingPreview, which applies presentation[mode].",
+    "previous_client": "At parent 11fb9cf the card component always used object-contain. A still-open old admin tab is a possible explanation, not a confirmed cause.",
+    "language": "Communication language is local submission-form state, sent and verified when submitting; it is not part of saved creative fields.",
+    "production_data_read": false,
+    "runtime_changes_made": false
+  },
+  "next_check": [
+    "Reopen the same saved draft and fully reload its page. Inspect both desktop and phone without changing or saving it.",
+    "Fully reload the corresponding review detail and compare both previews with the saved draft.",
+    "If the same saved version still differs after reload, collect both views before making a targeted fix. Do not resubmit or invalidate an approved version merely to inspect it."
+  ],
+  "still_open": [
+    "The supplied Web Risk panel remains inconclusive; content approval does not establish destination safety or public publication.",
+    "No new CPU or database-log follow-up evidence was provided.",
+    "Card AI assistance receives original images rather than rendered desktop/mobile crops; screenshot disclosure is consistent with that scope."
+  ],
+  "privacy": "No advertisement images, personal content, credentials, or raw installation report are included in this repository proof."
+}
