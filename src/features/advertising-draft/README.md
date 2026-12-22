@@ -1,6 +1,6 @@
 # Reklaami mustand ja eelvaade
 
-21.12.2026 · konto privaatne reklaamimustand ja vabatahtlik telefonipilt.
+22.12.2026 · konto privaatne reklaamimustand, vabatahtlik telefonipilt ja mõlema kujunduse pildi sobitamine.
 
 `/v2/my-area/advertising` avaneb Minu ala reklaamikaardilt ja külgmenüüst.
 Vaade kasutab olemasolevat kontrollitud kontot ning aktiivset omanikku.
@@ -20,6 +20,11 @@ Lisaprofiili ega uut rahakotti ei looda.
 - Bänneri arvutivaade on 5 : 1 ja telefonivaade 2 : 1. Mõlemad alustavad
   tervikpildi kuvamisega. Teadlik ala täitmine lubab eraldi paigutamist,
   lohistamist ning suurendust; ettevalmistatud teksti loetavust peab kontrollima.
+- Kujundusel „Pilt ja tekst” saab samuti sobitada arvuti- ja telefonipildi
+  eraldi. Arvuti pildiala on 1 : 1, telefoni oma 2 : 1. Tööriist ja eelvaated
+  kasutavad samu suhteid ka kitsas aknas. „Kogu pilt” säilitab terve pildi;
+  „Täida raam” võimaldab nihutada ja suurendada. Valikute rakendamise järel
+  tuleb mustand salvestada ning muudetud versioon uuesti kontrolli saata.
 - Eelvaade näitab normaliseeritud sihtdomeeni. Näidis ei ava sihtlinki ega
   mõõda klikke. Reklaamija nimi ja märgis jäävad bänneripildist väljapoole.
 - Valmis reklaampilt kannab kogu nähtavat reklaamteksti nii arvutis kui ka
@@ -114,7 +119,10 @@ Mustand ei ole reklaamitellimus, hinnapakkumine ega avaldatud reklaam.
 Perioode, reklaamihindu, makset, Energy kulu ega kampaaniaõigust see moodul
 ei loo. Avalikule otsingule reklaamipäringuid ega ajastatud vahetumist ei lisandu.
 Sihtlingi turvakontroll vajab eraldi serveriühendust. Olemasolev AI abi
-analüüsib kontrolli saadetud versiooni mõlemat pilti ja mõlema vaate paigutust.
+analüüsib kontrolli saadetud versiooni põhipilti ja võimalikku telefonipilti.
+Valmis bänneri puhul saab AI ka mõlema vaate paigutused; pildi ja tekstiga
+kaardi puhul ainult algpildid. Kaardi tegelikke lõikeid kontrollib inimene
+arvuti- ja telefonieelvaates.
 Valitud telefonipildi laadimise viga ei asendata varjatult põhipildiga.
 Haldur saab sisu heaks kiita alles siis, kui kõik valitud pildid on eraldi
 laaditud, kontrollitud ja brauseris dekodeeritavad.
@@ -131,3 +139,6 @@ Avaldamine peab järgima [reklaami sisureegleid](../../../docs/architecture/adve
 Kontrollid: `tests/advertising-draft/`; brauserikatse eeldused ja tõendi piir
 on selle kausta README-s. Tegelik Auth, Maci paigaldus ja Productioni UI
 kinnitatakse eraldi.
+
+Kaardi sobitamise leping ja varasemate salvestatud paigutuste ühilduvus:
+[pildi ja tekstiga reklaami sobitamine](../../../docs/architecture/advertising-card-image-fit-20261222.md).

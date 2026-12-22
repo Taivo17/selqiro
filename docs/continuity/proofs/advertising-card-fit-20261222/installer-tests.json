@@ -1,0 +1,8 @@
+{
+  "command": "python3 -I -B tests/advertising-card-fit-release/package.test.py",
+  "exit_code": 0,
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "log_sha256": "e652ceb2118cd63221393b7df2a016bad2e3c72d38bc58a89fab66d0a7f97927"
+}

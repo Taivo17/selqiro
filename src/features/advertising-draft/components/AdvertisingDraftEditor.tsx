@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { localeForLanguage } from "../../../../lib/i18n/useTranslation";
-import type { AdDraftImageFit } from "../../../entities/advertising-draft/model/presentation";
+import type { AdDraftImageFit, AdDraftPresentation } from "../../../entities/advertising-draft/model/presentation";
 import type { EditableDraftPhoto } from "../../../shared/drafts/editableDraftStore";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
 import { validateAdvertisingDraftFields, type AdvertisingDraftFields } from "../model/creative";
@@ -21,7 +21,7 @@ import AdvertisingDraftMedia from "./AdvertisingDraftMedia";
 import type { AdvertisingPreviewLayout } from "./AdvertisingBannerImage";
 
 type OwnerProps = Readonly<{owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease; ready: boolean}>;
-type FitEdit = Readonly<{session: AdvertisingDraftSession; image: EditableDraftPhoto; layout: AdvertisingPreviewLayout; value: AdDraftImageFit}>;
+type FitEdit = Readonly<{session: AdvertisingDraftSession; image: EditableDraftPhoto; layout: AdvertisingPreviewLayout; format: AdDraftPresentation["format"]; value: AdDraftImageFit}>;
 const button = "inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-3 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50";
 
 function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readonly<{session: AdvertisingDraftSession; state: AdvertisingDraftState}>) {
@@ -32,7 +32,8 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
   const [fitting, setFitting] = useState<FitEdit | null>(null);
   const banner = state.fields.presentation.format === "banner";
   const fitImage = fitting?.layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo;
-  const activeFit = banner && fitting?.session === session && fitting.image === fitImage ? fitting : null;
+  const activeFit = fitting?.session === session && fitting.image === fitImage
+    && fitting.format === state.fields.presentation.format ? fitting : null;
   useAdvertisingUnsavedNavigation(state.dirty || !!activeFit, t("leaveConfirm"));
   const [reviewed, setReviewed] = useState(false);
   const [imported, setImported] = useState(false);
@@ -62,15 +63,16 @@ function LoadedEditor({owner, lease, ready, session, state}: OwnerProps & Readon
       const visible = layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo;
       const imageUrl = layout === "mobile" && state.mobilePhoto ? mobilePhoto.imageUrl : photo.imageUrl;
       if (editable && imageUrl && live.phase === "ready" && selected && selected === visible
-        && live.fields.presentation.format === "banner") setFitting({session, image: selected, layout, value: live.fields.presentation[layout]});
+        && live.fields.presentation.format === state.fields.presentation.format) setFitting({session, image: selected, layout, format: live.fields.presentation.format, value: live.fields.presentation[layout]});
     }}
     onChangeFit={value => setFitting(current => current?.session === session
-      && current.image === (current.layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo) && banner ? {...current, value} : null)}
+      && current.image === (current.layout === "mobile" && state.mobilePhoto ? state.mobilePhoto : state.photo)
+      && current.format === state.fields.presentation.format ? {...current, value} : null)}
     onApplyFit={() => {
       const live = session.getState();
       if (editable && activeFit && live.phase === "ready"
         && (activeFit.layout === "mobile" && live.mobilePhoto ? live.mobilePhoto : live.photo) === activeFit.image
-        && live.fields.presentation.format === "banner") session.change("presentation", {...live.fields.presentation, [activeFit.layout]: activeFit.value});
+        && live.fields.presentation.format === activeFit.format) session.change("presentation", {...live.fields.presentation, [activeFit.layout]: activeFit.value});
       setFitting(null);
     }} />;
 

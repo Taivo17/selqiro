@@ -1,0 +1,40 @@
+{
+  "format": "selqiro-review-hardening-acceptance-v1",
+  "recorded_on": "2026-12-22",
+  "accepted_commit": "11fb9cf2f111ce78686b24db0be237225168b98c",
+  "accepted_tree": "13a76ea6e1a77ba525a354134731b0754607ced2",
+  "source_report_sha256": "7cc6f16a1ce9a8825ae02e0ce20901eaa0bcf5ef9b5505d264228f99b13654ca",
+  "installer": {
+    "stage": "complete",
+    "finished_at": "2026-12-22T16:58:10.982+00:00",
+    "tests": {
+      "tests": 310,
+      "suites": 0,
+      "pass": 310,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed",
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "database": "verified",
+    "database_apply_count": 1,
+    "separate_read_only_confirmation": true,
+    "push": "verified"
+  },
+  "production_evidence": {
+    "source": "user screenshot and user statement, not assistant live session",
+    "vercel": "11fb9cf Ready / Production",
+    "user_statement": "kontroll töötab",
+    "review_state": "Content approved; submitted 2026-12-22 19:06 and reviewed 19:09 as shown in user interface"
+  },
+  "open_verification": {
+    "web_risk": "User screenshot still shows previous check without confirmed result. No live provider success claimed.",
+    "cpu": "No new CPU/log evidence was supplied with acceptance."
+  },
+  "privacy": "Only release evidence retained. Raw installer report, private ad content, account details and screenshots are not copied into source."
+}

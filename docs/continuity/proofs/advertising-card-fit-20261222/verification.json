@@ -1,0 +1,72 @@
+{
+  "format": "selqiro-advertising-card-fit-verification-v1",
+  "recorded_on": "2026-12-22",
+  "base_commit": "11fb9cf2f111ce78686b24db0be237225168b98c",
+  "candidate_binding": "Single direct child of base; exact commit and tree are recorded by sealed installer manifest.",
+  "application_tests": {
+    "tests": 101,
+    "passed": 101,
+    "failed": 0,
+    "evidence": "application-tests.json"
+  },
+  "package_tests": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "evidence": "installer-tests.json"
+  },
+  "browser": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "widths": [
+      1280,
+      390,
+      320
+    ],
+    "screenshots": 5,
+    "evidence": "browser.json",
+    "scope": "Actual Estonian editor/session/lease/photo decoding and shared saved-record preview. Synthetic account and isolated IndexedDB persistence; not a full administrator session or live production integration."
+  },
+  "build": {
+    "passed": true,
+    "next": "16.4.6",
+    "inputs": 1122,
+    "input_drift": 0,
+    "required_routes": 3,
+    "evidence": "build.json"
+  },
+  "lint": {
+    "passed": true,
+    "evidence": "lint.json"
+  },
+  "review": {
+    "independent_source_review": "No blocking defect found. Shared blob-only renderer, device geometry, edit binding, existing version semantics and unchanged terminal review lifecycle checked."
+  },
+  "immutable_boundaries": {
+    "database_files": "unchanged",
+    "api_server_files": "unchanged",
+    "package_json_and_lock": "unchanged",
+    "previous_release_files": "unchanged"
+  },
+  "production_status": "Previous review-hardening release11fb9cf accepted; this candidate still requires user installation and matching Vercel Ready / Production.",
+  "prior_acceptance": "accepted-review-hardening.json",
+  "evidence_files": {
+    "accepted-review-hardening.json": "d2a5c496e88d5ad340a7faf4860d7c8359cf8088dc86bab8d0a1d3b76908be7e",
+    "application-tests.json": "8d7908660b42679ee848c191394697fff43a665f25af2c058a2b01941146fe29",
+    "application-tests.log": "56157e47fd502fc996b89ff3c0542a74b6cb1a27caac1835e4b0f62dd6b39729",
+    "browser.json": "07b437707103c1c91b776b4b6b116e158730cc172bbd64ea821b9da5df4688fe",
+    "build-inputs.json": "09bd5a206f446aea22925d89fa28a3b35f15676960009b9f7444075a94bc234f",
+    "build.json": "cc347751cf989dc483f239747cffaa1f42fef6f4b62e1b93a08bcc45668ddbc6",
+    "build.log": "551a14cad53795969c838e75152f3bbd2527afb4bc95ec2a1450a75fc148e354",
+    "card-fit-desktop-1280.png": "1300cfdb88c2352344aa2b87a456cadae19e82ee6f49987dc47c0e9f2d71c43e",
+    "card-fit-mobile-390.png": "382241b63949169d3898dabde167e135d9257807041dae6c79e92a4473c16aea",
+    "card-preview-phone-1280.png": "da594fe8ad35df686c235f71877e7388c0c5b0ec954375ee48957c3249452d68",
+    "card-preview-phone-320.png": "efd4710ed3e2bd0763baff2c530329e54a83913ce788896e673c38617e1e0462",
+    "card-saved-review-phone.png": "d68b4b4b7df38aad4027c063bd5746bb29806ebf5819e3d6808942e6ec18e126",
+    "installer-tests.json": "492c13758ccf37f0601a348b1dc085734348f76d97c7d2829110036b76f390c2",
+    "installer-tests.log": "e652ceb2118cd63221393b7df2a016bad2e3c72d38bc58a89fab66d0a7f97927",
+    "lint.json": "4336fcaf4cc58c18ec9a81c1c82d55c15ed93564d47860ea0f8ccbd19fd4f205",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

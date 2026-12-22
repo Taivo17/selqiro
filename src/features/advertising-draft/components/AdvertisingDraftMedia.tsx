@@ -37,7 +37,7 @@ export default function AdvertisingDraftMedia({banner, editable, image, photo, m
       {image ? <button type="button" className={`${button} border-neutral-200 bg-white text-neutral-600`} disabled={!editable}
         onClick={() => {if (!mobileImage || window.confirm(t("removePhotosConfirm"))) {onCancelFit(); mobilePhoto.remove(); photo.remove();}}}>
         {t(mobileImage ? "removePhotos" : "removePhoto")}</button> : null}
-      {banner && image ? (["desktop", ...(mobileImage ? [] : ["mobile"])] as AdvertisingPreviewLayout[]).map(layout => <button key={layout} type="button"
+      {image ? (["desktop", ...(mobileImage ? [] : ["mobile"])] as AdvertisingPreviewLayout[]).map(layout => <button key={layout} type="button"
         className={`${button} border-emerald-200 bg-emerald-50 text-emerald-950`} disabled={!editable || !photo.imageUrl || !!fitting}
         onClick={() => onStartFit(layout)}>{t(layout === "desktop" ? "fitDesktop" : "fitMobile")}</button>) : null}
     </div>
@@ -63,15 +63,15 @@ export default function AdvertisingDraftMedia({banner, editable, image, photo, m
         </label>
         {mobileImage ? <button type="button" className={`${button} border-neutral-200 bg-white text-neutral-600`} disabled={!editable}
           onClick={() => {onCancelFit(); mobilePhoto.remove();}}>{t("removeMobilePhoto")}</button> : null}
-        {banner && mobileImage ? <button type="button" className={`${button} border-emerald-200 bg-emerald-50 text-emerald-950`}
+        {mobileImage ? <button type="button" className={`${button} border-emerald-200 bg-emerald-50 text-emerald-950`}
           disabled={!editable || !mobilePhoto.imageUrl || !!fitting} onClick={() => onStartFit("mobile")}>{t("fitMobile")}</button> : null}
       </div>
       {mobileImage ? <p className="mt-3 break-all text-xs text-neutral-500">{mobileImage.name}</p> : null}
       {mobilePhoto.processing ? <p role="status" className="mt-3 text-sm text-neutral-600">{t("photoProcessing")}</p> : null}
       {mobilePhoto.error ? <p role="alert" className="mt-3 text-sm text-rose-700">{t("photoError")}</p> : null}
     </div> : null}
-    {banner && fitting && fittedImage && fittedPhoto.imageUrl ? <AdvertisingImageFitEditor key={`${fittedImage.id}:${fittedPhoto.imageUrl}:${fitting.layout}`}
-      imageUrl={fittedPhoto.imageUrl} value={fitting.value} layout={fitting.layout} disabled={!editable}
+    {fitting && fittedImage && fittedPhoto.imageUrl ? <AdvertisingImageFitEditor key={`${fittedImage.id}:${fittedPhoto.imageUrl}:${fitting.layout}`}
+      imageUrl={fittedPhoto.imageUrl} value={fitting.value} layout={fitting.layout} format={banner ? "banner" : "card"} disabled={!editable}
       onChange={onChangeFit} onApply={onApplyFit} onCancel={onCancelFit} /> : null}
   </section>;
 }

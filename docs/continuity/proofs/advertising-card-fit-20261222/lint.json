@@ -1,0 +1,15 @@
+{
+  "command": [
+    "eslint",
+    "src/features/advertising-draft/components/AdvertisingBannerImage.tsx",
+    "src/features/advertising-draft/components/AdvertisingCardPreview.tsx",
+    "src/features/advertising-draft/components/AdvertisingDraftEditor.tsx",
+    "src/features/advertising-draft/components/AdvertisingDraftMedia.tsx",
+    "src/features/advertising-draft/components/AdvertisingImageFitEditor.tsx",
+    "src/features/advertising-draft/components/AdvertisingFittedImage.tsx",
+    "src/features/advertising-draft/model/messages.ts",
+    "src/features/advertising-draft/model/imageFrame.ts"
+  ],
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

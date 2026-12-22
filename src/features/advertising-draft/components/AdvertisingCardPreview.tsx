@@ -2,6 +2,8 @@
 import {useV2Translation} from "../../../shared/i18n/V2LanguageProvider";
 import {normalizeAdvertisingDestination, type AdvertisingDraftFields} from "../model/creative";
 import {advertisingDraftMessages} from "../model/messages";
+import {ADVERTISING_CARD_RATIOS} from "../model/imageFrame";
+import AdvertisingFittedImage from "./AdvertisingFittedImage";
 import type {AdvertisingPreviewLayout} from "./AdvertisingBannerImage";
 
 /** Existing image-and-text card; the sample action remains non-interactive. */
@@ -12,16 +14,15 @@ export default function AdvertisingCardPreview({fields, imageUrl, mode}: {
   const destination = normalizeAdvertisingDestination(fields.destinationUrl);
   const localImage = imageUrl?.startsWith("blob:") ? imageUrl : null;
   return <article className={`min-w-0 overflow-hidden rounded-[24px] border border-neutral-200 bg-white p-4 shadow-sm ${mode === "desktop" ? "@[480px]:flex @[480px]:items-center @[480px]:gap-5" : ""}`}>
-    <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100 ${mode === "desktop" ? "mb-4 aspect-[16/7] w-full @[480px]:mb-0 @[480px]:aspect-square @[480px]:w-28 @[720px]:w-36" : "mb-4 aspect-[16/8] w-full"}`}>
-      {localImage
-        // eslint-disable-next-line @next/next/no-img-element -- Local blob preview; no server or image optimizer request.
-        ? <img src={localImage} alt={t("previewImageAlt")} className="h-full w-full object-contain" />
-        : <div className="flex flex-col items-center gap-2 px-4 text-center text-xs leading-5 text-neutral-400">
+    <div className={`shrink-0 overflow-hidden rounded-2xl bg-neutral-100 ${mode === "desktop" ? "mx-auto mb-4 w-28 @[480px]:mx-0 @[480px]:mb-0 @[720px]:w-36" : "mb-4 w-full"}`}>
+      <AdvertisingFittedImage imageUrl={localImage} fit={fields.presentation[mode]} alt={t("previewImageAlt")}
+        aspectRatio={ADVERTISING_CARD_RATIOS[mode]}
+        fallback={localImage ? t("bannerImageError") : <div className="flex flex-col items-center gap-2 px-4 text-center text-xs leading-5 text-neutral-400">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-7 w-7">
             <rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8" cy="8" r="1.5" /><path d="m4 18 5-6 4 4 3-4 5 6" />
           </svg>
           <span>{t("previewImage")}</span>
-        </div>}
+        </div>} />
     </div>
     <div className="min-w-0 flex-1">
       <div className="mb-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">

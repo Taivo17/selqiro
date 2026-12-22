@@ -1,0 +1,19 @@
+{
+  "command": "npm run build",
+  "exit_code": 0,
+  "next_version": "16.4.6",
+  "compiled_successfully": true,
+  "required_routes": [
+    "/v2/my-area/page",
+    "/v2/my-area/advertising/page",
+    "/v2/admin/advertising/page"
+  ],
+  "prerender_completed": true,
+  "environment": "Synthetic public Supabase URL https://build-only.invalid and dummy anon string only; no live account or credentials.",
+  "input_files": 1122,
+  "input_snapshot_sha256": "09bd5a206f446aea22925d89fa28a3b35f15676960009b9f7444075a94bc234f",
+  "input_drift": [],
+  "log_sha256": "551a14cad53795969c838e75152f3bbd2527afb4bc95ec2a1450a75fc148e354",
+  "raw_log_sha256": "5123a1bdcd5b6040c4452f5c7398a2654a63c7d9cd091d758269d702a5caf05c",
+  "log_normalization": "Progress carriage returns, trailing spaces and final blank lines normalized for source control; raw command log retained in scratch."
+}

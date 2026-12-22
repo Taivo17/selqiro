@@ -1,0 +1,26 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/advertising-draft/creative.test.cjs",
+    "tests/advertising-draft/presentation.test.cjs",
+    "tests/advertising-draft/session.test.cjs",
+    "tests/advertising-draft/server-store.test.cjs",
+    "tests/advertising-mobile-image/protocol.test.cjs",
+    "tests/advertising-review/protocol.test.cjs",
+    "tests/advertising-review/client.test.cjs",
+    "tests/advertising-card-fit/fit.test.cjs"
+  ],
+  "exit_code": 0,
+  "result": {
+    "tests": 101,
+    "suites": 0,
+    "pass": 101,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "log_sha256": "56157e47fd502fc996b89ff3c0542a74b6cb1a27caac1835e4b0f62dd6b39729",
+  "recorded_at_utc": "2026-12-22T17:23:39.435064+00:00"
+}

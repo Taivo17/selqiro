@@ -1,0 +1,14 @@
+test_display_changes_are_exactly_four_literals_and_reversible (__main__.CardFitPackage.test_display_changes_are_exactly_four_literals_and_reversible) ... ok
+test_each_of_eleven_inherited_runtime_sources_remains_guarded (__main__.CardFitPackage.test_each_of_eleven_inherited_runtime_sources_remains_guarded) ... ok
+test_exact_commit_tree_scope_and_all_payload_bytes_are_bound (__main__.CardFitPackage.test_exact_commit_tree_scope_and_all_payload_bytes_are_bound) ... ok
+test_missing_focused_test_invalid_count_or_existing_output_refuses_seal (__main__.CardFitPackage.test_missing_focused_test_invalid_count_or_existing_output_refuses_seal) ... ok
+test_modified_accepted_packager_or_mobile_runtime_cannot_execute (__main__.CardFitPackage.test_modified_accepted_packager_or_mobile_runtime_cannot_execute) ... ok
+test_only_a_single_direct_child_of_installed_main_can_be_sealed (__main__.CardFitPackage.test_only_a_single_direct_child_of_installed_main_can_be_sealed) ... ok
+test_original_bootstrap_rebinds_owner_admin_routes_and_fixed_fit_persistence_review_suites (__main__.CardFitPackage.test_original_bootstrap_rebinds_owner_admin_routes_and_fixed_fit_persistence_review_suites) ... ok
+test_release_identity_tests_and_routes_cannot_drift (__main__.CardFitPackage.test_release_identity_tests_and_routes_cannot_drift) ... ok
+test_unchanged_bootstrap_refuses_tampered_or_symlinked_payload (__main__.CardFitPackage.test_unchanged_bootstrap_refuses_tampered_or_symlinked_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.213s
+
+OK
