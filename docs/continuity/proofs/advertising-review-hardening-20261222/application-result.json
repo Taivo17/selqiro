@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "test_files": [
+    "tests/advertising-draft/creative.test.cjs",
+    "tests/advertising-draft/presentation.test.cjs",
+    "tests/advertising-draft/session.test.cjs",
+    "tests/advertising-draft/owner-navigation.test.cjs",
+    "tests/advertising-draft/store.test.cjs",
+    "tests/advertising-draft/server-store.test.cjs",
+    "tests/advertising-server/protocol.test.cjs",
+    "tests/advertising-server/server.test.cjs",
+    "tests/advertising-review/protocol.test.cjs",
+    "tests/advertising-review/server.test.cjs",
+    "tests/advertising-review/client.test.cjs",
+    "tests/advertising-review-ai/protocol.test.cjs",
+    "tests/advertising-review-ai/server.test.cjs",
+    "tests/advertising-review-ai/provider.test.cjs",
+    "tests/advertising-review-ai/images.test.cjs",
+    "tests/advertising-review-ai/client.test.cjs",
+    "tests/advertising-mobile-image/protocol.test.cjs",
+    "tests/advertising-mobile-image/server.test.cjs",
+    "tests/advertising-link-safety/protocol.test.cjs",
+    "tests/advertising-link-safety/provider.test.cjs",
+    "tests/advertising-link-safety/server.test.cjs",
+    "tests/advertising-link-safety/client.test.cjs",
+    "tests/advertising-review-hardening/server.test.cjs",
+    "tests/advertising-review-hardening/client.test.cjs"
+  ],
+  "elapsed_seconds": 10.73
+}

@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "files": [
+    "src/features/advertising-link-safety/model/session.ts",
+    "src/features/advertising-link-safety/model/useLinkSafety.ts",
+    "src/features/advertising-review/components/AdvertisingAdminDetail.tsx",
+    "src/features/advertising-review/components/AdvertisingAdminPage.tsx",
+    "src/features/advertising-review/components/AdvertisingReviewAiPanel.tsx",
+    "src/features/advertising-review/components/AdvertisingReviewReasonEditor.tsx",
+    "src/features/advertising-review/model/adminSession.ts",
+    "src/features/advertising-review/model/aiSession.ts",
+    "src/features/advertising-review/model/client.ts",
+    "src/features/advertising-review/model/messages.ts",
+    "src/features/advertising-review/model/reasonSession.ts",
+    "src/features/advertising-review/model/useReviewAssistance.ts",
+    "src/features/advertising-review/model/useReviewImage.ts",
+    "src/server/advertising-drafts/transport.ts",
+    "src/server/advertising-link-safety/transport.ts",
+    "src/server/advertising-review-ai/transport.ts",
+    "src/server/advertising-review/transport.ts",
+    "tests/advertising-review-hardening/browser-fixture.tsx"
+  ],
+  "elapsed_seconds": 5.25
+}

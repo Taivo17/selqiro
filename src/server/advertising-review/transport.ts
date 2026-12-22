@@ -10,7 +10,7 @@ const RPCS = new Set(["get_my_advertising_review_v2", "submit_my_advertising_rev
 const FAILURES: Record<string, readonly [string, AdDraftErrorCode]> = {
   AD_REVIEW_AI_INVALID: ["22023", "input"],
   AD_REVIEW_INVALID: ["22023", "input"], AD_REVIEW_FORBIDDEN: ["42501", "refused"], AD_REVIEW_NOT_FOUND: ["42501", "refused"],
-  AD_REVIEW_CONFLICT: ["40001", "conflict"], AD_REVIEW_INCOMPLETE: ["22023", "input"], AD_REVIEW_LIMIT: ["54000", "unavailable"],
+  AD_REVIEW_CONFLICT: ["PT409", "conflict"], AD_REVIEW_INCOMPLETE: ["22023", "input"], AD_REVIEW_LIMIT: ["54000", "unavailable"],
   AD_DRAFT_INPUT_INVALID: ["22023", "input"], AD_DRAFT_FORBIDDEN: ["42501", "refused"], AD_DRAFT_SERVICE_REQUIRED: ["42501", "refused"],
   PROFILE_EDITOR_AUTH_CHANGED: ["42501", "context_changed"], PROFILE_EDITOR_ACTOR_CHANGED: ["42501", "context_changed"],
   PROFILE_EDITOR_FORBIDDEN: ["42501", "refused"],

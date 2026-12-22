@@ -25,7 +25,7 @@ function AdvertisingAdminWorkspace({owner, lease, ready}: OwnerProps) {
     return () => {live = false; unsubscribe(); session.dispose();};
   }, [owner, lease, client]);
   const controller = binding?.session;
-  useEffect(() => {if (ready && controller) void controller.refresh();}, [ready, controller]);
+  useEffect(() => {if (ready && controller) void controller.resume();}, [ready, controller]);
   if (!binding) return <p role="status" className="text-sm text-neutral-500">{t("loading")}</p>;
   const {session, state} = binding;
   const busy = ["loading", "opening", "deciding", "checking"].includes(state.phase);

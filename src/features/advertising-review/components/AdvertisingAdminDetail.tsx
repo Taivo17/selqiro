@@ -22,8 +22,9 @@ type Props = Readonly<{detail: AdReviewDetail; client: AdvertisingReviewClient; 
 
 export default function AdvertisingAdminDetail({detail, client, owner, lease, ready, session, phase}: Props) {
   const {t} = useV2Translation(advertisingReviewMessages);
-  const image = useReviewImage(detail, client, owner, lease, ready);
-  const mobileImage = useReviewImage(detail, client, owner, lease, ready, "mobile");
+  const mediaReady = ready && (phase === "ready" || phase === "deciding");
+  const image = useReviewImage(detail, client, owner, lease, mediaReady, "main", session.invalidate);
+  const mobileImage = useReviewImage(detail, client, owner, lease, mediaReady, "mobile", session.invalidate);
   const hasMobileImage = !!detail.record?.draft?.mobilePhoto;
   const [aiClient] = useState(createAdvertisingReviewAiClient);
   const [linkClient] = useState(() => createAdvertisingLinkSafetyClient("admin"));
@@ -34,13 +35,13 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
     <ReviewStatus review={detail.review} />
     {!fields ? <p role="status" className="rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">{t("noLongerCurrent")}</p> : <>
       {image.loading ? <p role="status" className="text-sm text-neutral-600">{t("imageLoading")}</p> : null}
-      {image.failed ? <div role="alert" className="rounded-2xl bg-amber-50 p-4">
-        <p className="text-sm leading-6 text-amber-950">{t("imageFailed")}</p>
+      {image.failed || image.paused ? <div role="alert" className="rounded-2xl bg-amber-50 p-4">
+        <p className="text-sm leading-6 text-amber-950">{t(image.paused ? "imagePaused" : "imageFailed")}</p>
         <button type="button" className={`${reviewButton} mt-3`} disabled={!ready || phase !== "ready"} onClick={image.reload}>{t("retryImage")}</button>
       </div> : null}
       {mobileImage.loading ? <p role="status" className="text-sm text-neutral-600">{t("mobileImageLoading")}</p> : null}
-      {mobileImage.failed ? <div role="alert" className="rounded-2xl bg-amber-50 p-4">
-        <p className="text-sm leading-6 text-amber-950">{t("mobileImageFailed")}</p>
+      {mobileImage.failed || mobileImage.paused ? <div role="alert" className="rounded-2xl bg-amber-50 p-4">
+        <p className="text-sm leading-6 text-amber-950">{t(mobileImage.paused ? "imagePaused" : "mobileImageFailed")}</p>
         <button type="button" className={`${reviewButton} mt-3`} disabled={!ready || phase !== "ready"} onClick={mobileImage.reload}>{t("retryImage")}</button>
       </div> : null}
       <AdvertisingPreview fields={fields} imageUrl={image.url} mobileImageUrl={hasMobileImage ? mobileImage.url : undefined} />
@@ -56,13 +57,13 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
       </section>
       <ReviewTarget fields={fields} />
       {["pending", "approved"].includes(detail.review.status) ? <AdvertisingLinkSafety review={detail.review}
-        owner={owner} lease={lease} ready={ready && phase === "ready"} client={linkClient} /> : null}
+        owner={owner} lease={lease} ready={ready && phase === "ready"} client={linkClient} onInvalidated={session.invalidate} /> : null}
     </>}
     <p className="text-sm leading-6 text-neutral-600">{t("linkPending")}</p>
     {fields && detail.review.status === "pending" ? <>
-      <AdvertisingReviewAiPanel review={detail.review} owner={owner} lease={lease} ready={ready} client={aiClient} />
+      <AdvertisingReviewAiPanel review={detail.review} owner={owner} lease={lease} ready={ready} client={aiClient} onInvalidated={session.invalidate} />
       <AdvertisingReviewReasonEditor review={detail.review} owner={owner} lease={lease} ready={ready} client={aiClient}
-        session={session} decisionReady={decisionReady} imageReady={!!image.url && !image.loading && !image.failed
+        session={session} onInvalidated={session.invalidate} decisionReady={decisionReady} imageReady={!!image.url && !image.loading && !image.failed
           && (!hasMobileImage || !!mobileImage.url && !mobileImage.loading && !mobileImage.failed)} />
     </> : null}
   </section>;

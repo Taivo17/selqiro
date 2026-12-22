@@ -3,6 +3,7 @@ import {validAdReviewReason, type AdReviewLanguage, type AdReviewReasonBundle} f
 import {adReviewReasonTemplate, type AdReviewAiComposition, type AdReviewAiRead, type AdReviewAiReasonCode} from "../../../entities/advertising-review-ai/model/protocol";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 import type {AdvertisingReviewAiClient, ReviewAiBinding, ReviewAiCompose} from "./aiClient";
+import type {ReviewInvalidation} from "./client";
 
 type SourceLanguage = "et" | "en";
 export type ReviewReasonState = Readonly<{phase: "ready" | "composing" | "checking"; reasonCode: AdReviewAiReasonCode;
@@ -10,7 +11,8 @@ export type ReviewReasonState = Readonly<{phase: "ready" | "composing" | "checki
   confirmed: boolean; pending: boolean; error: "reasonFailed" | "reasonChanged" | "reasonPending" | "aiStale" | null}>;
 type Options = Readonly<{client: Pick<AdvertisingReviewAiClient, "read" | "compose">; binding: ReviewAiBinding;
   sourceLanguage: SourceLanguage; targetLanguage: AdReviewLanguage | null;
-  actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string}>;
+  actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string;
+  onInvalidated?: (failure: ReviewInvalidation) => void}>;
 const initial = (language: SourceLanguage): ReviewReasonState => Object.freeze({phase: "ready", reasonCode: "other",
   sourceText: "", sourceLanguage: language, outgoingText: "", origin: null, confirmed: false, pending: false, error: null});
 const valid = (text: string) => validAdReviewReason(text.trim());
@@ -32,6 +34,10 @@ export class AdvertisingReviewReasonSession {
   private publish(patch: Partial<ReviewReasonState>) {this.state = Object.freeze({...this.state, ...patch}); this.listeners.forEach(fn => fn());}
   private current(actor: ConversationActorContext, operation: number) {
     return !this.disposed && this.options.current() && this.options.actor() === actor && !actor.signal.aborted && operation === this.operation;
+  }
+  private invalidate(actor: ConversationActorContext, error: unknown) {
+    if (error instanceof AdDraftError && ["conflict", "unauthorized", "refused", "context_changed"].includes(error.code))
+      this.options.onInvalidated?.({actor, ...this.options.binding, code: error.code as ReviewInvalidation["code"]});
   }
   private edited(patch: Partial<ReviewReasonState>) {
     if (this.disposed || !this.options.current()) return;
@@ -115,7 +121,8 @@ export class AdvertisingReviewReasonSession {
     } catch (error) {
       if (!this.current(actor, operation)) return;
       if (error instanceof AdDraftError && ["input", "unauthorized", "context_changed", "conflict", "refused"].includes(error.code)) {
-        this.pendingRequest = null; this.publish({phase: "ready", pending: false, error: error.code === "conflict" ? "aiStale" : "reasonFailed"}); return;
+        this.pendingRequest = null; this.publish({phase: "ready", pending: false, error: error.code === "conflict" ? "aiStale" : "reasonFailed"});
+        this.invalidate(actor, error); return;
       }
       await this.readResult(actor, operation);
     } finally {this.finish(actor, operation);}
@@ -132,7 +139,10 @@ export class AdvertisingReviewReasonSession {
       const value = await this.options.client.read(actor, this.options.binding);
       if (this.current(actor, operation)) this.accept(value);
     } catch (error) {
-      if (this.current(actor, operation)) this.publish({phase: "ready", pending: true, error: error instanceof AdDraftError && error.code === "conflict" ? "aiStale" : "reasonPending"});
+      if (this.current(actor, operation)) {
+        this.publish({phase: "ready", pending: true, error: error instanceof AdDraftError && error.code === "conflict" ? "aiStale" : "reasonPending"});
+        this.invalidate(actor, error);
+      }
     }
   }
   private finish(actor: ConversationActorContext, operation: number) {

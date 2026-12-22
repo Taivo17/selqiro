@@ -9,10 +9,11 @@ import {reviewReasonLabel, reviewViewLabel} from "../model/aiLabels";
 import {reviewLanguageLabel} from "../model/reviewLanguages";
 import {useReviewAnalysis} from "../model/useReviewAssistance";
 import type {AdvertisingReviewAiClient} from "../model/aiClient";
+import type {ReviewInvalidation} from "../model/client";
 import {reviewButton} from "./ReviewStatus";
 
 type Props = Readonly<{review: AdReview; owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease;
-  ready: boolean; client: AdvertisingReviewAiClient}>;
+  ready: boolean; client: AdvertisingReviewAiClient; onInvalidated?: (failure: ReviewInvalidation) => void}>;
 const textStyle = "whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]";
 export default function AdvertisingReviewAiPanel(props: Props) {
   const {t} = useV2Translation(advertisingAiMessages), headingId = useId();

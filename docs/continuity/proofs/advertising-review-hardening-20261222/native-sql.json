@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "postgres_version": "17.6",
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "evidence_kind": "Recorded completed tool-result summary; original process stdout was not saved to a file.",
+  "execution_session": 67186,
+  "exit_code": 0,
+  "reported_duration_ms": 21095.467874,
+  "command": "ADVERTISING_NATIVE_PG_RUNTIME=<isolated test runtime>/node_modules node --test tests/advertising-review-hardening/sql/*.test.mjs",
+  "boundary": "Synthetic accounts and data in a temporary loopback PostgreSQL cluster; no hosted database, storage or provider calls.",
+  "coverage": [
+    "Pending and approved review invalidation for saved-field changes, main replacement/removal, phone replacement/removal and draft deletion: 12 cases.",
+    "Current-version authorization, stale commands/upload tombstones and late provider completion/replay: 3 cases.",
+    "Guarded exact catalog replacement, four-schema row preservation, repeat/unknown-catalog refusal and privilege readback: 5 cases."
+  ],
+  "before_catalog_sha256": "e7d8cf348160bf3a68a6760a47ccf1557344eef133319b51b0abf28fbe2a3b8a",
+  "after_catalog_sha256": "f14d41133e26f23ba65f83f0b69a8fa6b2f79a30d2fca495b258c10fd86508f2",
+  "changed_function_definitions": 14,
+  "changed_sqlstate_sites": 22,
+  "independent_review": "Only intentional AD_*_CONFLICT literals changed from 40001 to PT409. Owner roles, grants, RLS, tables, triggers, settings and old release files remained unchanged."
+}

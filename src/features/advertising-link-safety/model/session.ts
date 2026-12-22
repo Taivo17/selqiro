@@ -2,13 +2,15 @@ import {AdDraftError} from "../../../entities/advertising-draft/model/protocol";
 import type {AdLinkSafetyRead} from "../../../entities/advertising-link-safety/model/protocol";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
 import type {AdvertisingLinkSafetyClient, LinkSafetyBinding} from "./client";
+import type {ReviewInvalidation} from "../../advertising-review/model/client";
 
 export const LINK_CHECK_WAIT_MS = 60000;
 export type LinkSafetySessionError = "loadFailed" | "checkFailed" | "unknown" | "stale" | "forbidden";
 export type LinkSafetyState = Readonly<{phase: "loading" | "ready" | "checking"; value: AdLinkSafetyRead | null;
   error: LinkSafetySessionError | null; pending: boolean}>;
 type Options = Readonly<{client: AdvertisingLinkSafetyClient; binding: LinkSafetyBinding;
-  actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string; now?: () => number}>;
+  actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string; now?: () => number;
+  onInvalidated?: (failure: ReviewInvalidation) => void}>;
 const empty = (): LinkSafetyState => Object.freeze({phase: "loading", value: null, error: null, pending: false});
 const denied = (error: unknown) => error instanceof AdDraftError && ["unauthorized", "refused", "context_changed"].includes(error.code);
 const failure = (error: unknown, fallback: LinkSafetySessionError): LinkSafetySessionError => denied(error) ? "forbidden"
@@ -30,6 +32,11 @@ export class AdvertisingLinkSafetySession {
   private publish(patch: Partial<LinkSafetyState>) {this.state = Object.freeze({...this.state, ...patch}); this.listeners.forEach(fn => fn());}
   private current(actor: ConversationActorContext, operation: number) {
     return !this.disposed && this.options.current() && this.options.actor() === actor && !actor.signal.aborted && operation === this.operation;
+  }
+  private invalidate(actor: ConversationActorContext, error: unknown) {
+    if (error instanceof AdDraftError && ["conflict", "unauthorized", "refused", "context_changed"].includes(error.code))
+      this.options.onInvalidated?.({actor, reviewId: this.options.binding.reviewId,
+        expectedVersion: this.options.binding.expectedVersion, code: error.code as ReviewInvalidation["code"]});
   }
   private accept(value: AdLinkSafetyRead, direct = false) {
     const binding = this.options.binding;
@@ -56,8 +63,10 @@ export class AdvertisingLinkSafetySession {
       const value = await this.options.client.read(actor, this.options.binding);
       if (this.current(actor, operation)) this.accept(value);
     } catch (error) {
-      if (this.current(actor, operation)) this.publish({phase: "ready", value: null,
-        error: failure(error, this.pendingRequest ? "unknown" : "loadFailed"), pending: !!this.pendingRequest});
+      if (this.current(actor, operation)) {
+        this.publish({phase: "ready", value: null, error: failure(error, this.pendingRequest ? "unknown" : "loadFailed"), pending: !!this.pendingRequest});
+        this.invalidate(actor, error);
+      }
     } finally {this.finish(actor, operation);}
   };
   check = async () => {
@@ -79,13 +88,15 @@ export class AdvertisingLinkSafetySession {
       if (!this.current(actor, operation)) return;
       if (error instanceof AdDraftError && ["input", "unauthorized", "context_changed", "conflict", "refused"].includes(error.code)) {
         this.pendingRequest = null; this.pendingStartedAt = null;
-        this.publish({phase: "ready", value: null, error: failure(error, "checkFailed"), pending: false}); return;
+        this.publish({phase: "ready", value: null, error: failure(error, "checkFailed"), pending: false}); this.invalidate(actor, error); return;
       }
       try {
         const value = await this.options.client.read(actor, this.options.binding);
         if (this.current(actor, operation)) this.accept(value);
       } catch (readError) {
-        if (this.current(actor, operation)) this.publish({phase: "ready", value: null, pending: true, error: failure(readError, "unknown")});
+        if (this.current(actor, operation)) {
+          this.publish({phase: "ready", value: null, pending: true, error: failure(readError, "unknown")}); this.invalidate(actor, readError);
+        }
       }
     } finally {this.finish(actor, operation);}
   };

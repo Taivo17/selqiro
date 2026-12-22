@@ -124,7 +124,7 @@ test('transport verifies Auth user, pins service credentials and redacts unrecog
   await assert.rejects(t.authenticate('captured',J),e=>e.code==='context_changed');
   const e=createAdDraftTransport(config,async()=>json({code:'42501',message:'secret details'},403));
   await assert.rejects(e.rpc('get_my_advertising_draft_v1',{}),v=>v.code==='outcome_unknown'&&!v.message.includes('secret'));
-  const known=createAdDraftTransport(config,async()=>json({code:'40001',message:'AD_DRAFT_CONFLICT'},409));
+  const known=createAdDraftTransport(config,async()=>json({code:'PT409',message:'AD_DRAFT_CONFLICT'},409));
   await assert.rejects(known.rpc('save_my_advertising_draft_v1',{}),v=>v.code==='conflict');
   await assert.rejects(t.rpc('publish_campaign',{}),v=>v.code==='unavailable');
 });

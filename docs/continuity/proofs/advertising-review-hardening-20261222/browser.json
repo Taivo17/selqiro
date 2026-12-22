@@ -1,0 +1,555 @@
+{
+  "format": "selqiro-advertising-review-hardening-browser-v1",
+  "startedAt": "2026-12-22T16:28:54.948Z",
+  "status": "PASS",
+  "boundary": "Actual administrator page, detail, sessions, private transports, image decoding and blob lifecycle in Chromium. Synthetic authentication/API/media only. No live database, storage, AI, Web Risk, account or publication action.",
+  "cases": [
+    {
+      "name": "Main image conflict retires both photos and all helper/decision panels; late sibling bytes, elapsed time and same-owner auth revalidation cannot retry the obsolete version"
+    },
+    {
+      "name": "Explicit list refresh and selection fetch both images of the new saved review, then permit approval"
+    },
+    {
+      "name": "A same-actor ready cycle revalidates detail and keeps approval disabled until newly fetched bytes decode; revoked URLs cannot become ready again"
+    },
+    {
+      "name": "A deleted or changed phone image prevents approval and revokes an already decoded main image"
+    },
+    {
+      "name": "A generic unavailable phone image stays advisory and retries once only on the explicit image action"
+    },
+    {
+      "name": "Hiding the document revokes both blobs; a visibility event alone does not resume reads, and each image can be deliberately loaded again"
+    },
+    {
+      "name": "Fresh authoritative detail returning a stale review and null record removes previous blobs and all decision/helper controls"
+    },
+    {
+      "name": "A terminal helper response during an already-sent decision hides detail but preserves its pending receipt; exact late success settles once without restoring obsolete media"
+    },
+    {
+      "name": "Lost decision reply after invalidation performs no automatic read or repeated write; one explicit readback confirms the exact receipt and loads current approved media"
+    },
+    {
+      "name": "Logout/unmount aborts both in-flight private image reads and discards late successful bytes"
+    },
+    {
+      "name": "Recognized private-image access denial clears queue/detail and cannot resume through a same-owner context refresh"
+    }
+  ],
+  "failures": [],
+  "inputs": [
+    {
+      "path": "lib/i18n/useTranslation.ts",
+      "sha256": "31bcc1b6d3bce1852f78e0802766c81f2f7965cdfa6bf6846fe020956b90dcdc"
+    },
+    {
+      "path": "src/features/advertising-review/components/AdvertisingAdminPage.tsx",
+      "sha256": "a7b3e5b82e7c61df2d2ea93dbd1425b0d07274089e808ead5f64dd0620f7bcde"
+    },
+    {
+      "path": "src/features/advertising-draft/model/ownerLease.ts",
+      "sha256": "2f6381ea17f8b35d4d3c0dd6a4b48f9949ab24236a264d49829e0c3808882d07"
+    },
+    {
+      "path": "lib/i18n/translations.ts",
+      "sha256": "040d98f0a1bd945f927fbae668306b9e65c6b0e5a3d8e9f9ff449ef2fbf9324b"
+    },
+    {
+      "path": "src/features/advertising-review/components/ReviewStatus.tsx",
+      "sha256": "c16cababd67931f83db6db6db5cc02bd2192eb12908a080d03b7b9b1229436e7"
+    },
+    {
+      "path": "src/features/advertising-review/components/AdvertisingAdminDetail.tsx",
+      "sha256": "d45adc7b21960b2e67b4f38ae9674532a23b9db46e583b6efc70b02cfcd36c1c"
+    },
+    {
+      "path": "src/features/advertising-review/model/adminSession.ts",
+      "sha256": "f0f9470c4d80e49e59201afff7a0a9b99513cb1f9db12475ac7befdcb64b5ce5"
+    },
+    {
+      "path": "src/features/advertising-review/model/client.ts",
+      "sha256": "003dd921774baf0b975750ba3e6c90575d36ffa6597178de4d0c747b1db8d2b0"
+    },
+    {
+      "path": "src/features/advertising-review/model/messages.ts",
+      "sha256": "4071806ada6f65bd073c1495552eb7e26f789500ce70f9c8d7e7d8c14e792dc6"
+    },
+    {
+      "path": "src/entities/location/model/countries.ts",
+      "sha256": "c65dd48294a662bc3dabe9fa29c43a96d4f385ff67619226664dd5f6fa9691f0"
+    },
+    {
+      "path": "src/features/advertising-review/model/aiMessages.ts",
+      "sha256": "8273f268dc59383a77d2fc43c9de967ec5b2cb25153ec1f182b4b2d382ff3d12"
+    },
+    {
+      "path": "src/features/advertising-review/model/reviewLanguages.ts",
+      "sha256": "a50e4d0dd888c81446ff548500102b32e4d118246d38e4391f581f2b3a95a8c5"
+    },
+    {
+      "path": "src/features/advertising-review/components/ReviewTarget.tsx",
+      "sha256": "64e8b8cd2a1d239823f08a753afc13f4ec31ddf0b77866790baebe6061f0260e"
+    },
+    {
+      "path": "src/features/advertising-review/components/AdvertisingReviewAiPanel.tsx",
+      "sha256": "8c0fcdc2b532a82333c50e2f92d65e51e1e2edcd832bd76ff0fc5f9ee4e477b2"
+    },
+    {
+      "path": "src/features/advertising-review/components/AdvertisingReviewReasonEditor.tsx",
+      "sha256": "1e6b190cda76979b9e3d28c16289acb197bbce86a21ca413292db0b9409cb346"
+    },
+    {
+      "path": "src/features/advertising-review/model/useReviewImage.ts",
+      "sha256": "ddc06dbbbe68924730e2c93bb90db9c7ea0b487c4b2ac256a65b852141f3d098"
+    },
+    {
+      "path": "src/features/advertising-review/model/aiClient.ts",
+      "sha256": "4e464204bcf4aef048970ca4b5a3abca4506a5396f0ae424e2ab586ae5a92a62"
+    },
+    {
+      "path": "src/features/advertising-draft/model/creative.ts",
+      "sha256": "e0c89081c2f0ba53a960415d0906e6319cc0d58bdf1ee5855ab07e9c5ff3475d"
+    },
+    {
+      "path": "src/features/advertising-draft/components/AdvertisingPreview.tsx",
+      "sha256": "1a2580a02cd94bb5cd29b707d461c75ac86f0e928166e064e30515cc24bece92"
+    },
+    {
+      "path": "src/features/advertising-draft/model/serverDraftTransport.ts",
+      "sha256": "6194aa2cb3ac2af8b52787924620f366f66943bd520e7568fd71906a1dd76f8b"
+    },
+    {
+      "path": "src/features/advertising-link-safety/components/AdvertisingLinkSafety.tsx",
+      "sha256": "7ef424bb2c0af9fccd49d1f88e13f36d231a666d17ae7aaa771c3da79e868096"
+    },
+    {
+      "path": "src/features/advertising-link-safety/model/client.ts",
+      "sha256": "a7f98bba916b78b56d3a3c474e2e512289d196d85557d45c389205b2416505f3"
+    },
+    {
+      "path": "src/entities/advertising-review/model/protocol.ts",
+      "sha256": "5a54ad59c12575289b9e0ba04a060bf12699a9af1ed55d4272f791b1f540b1b2"
+    },
+    {
+      "path": "src/entities/advertising-review/model/readers.ts",
+      "sha256": "209c331ee74a26223a9182797b561a7d813a0b6424618e95a87cb57847ec5303"
+    },
+    {
+      "path": "src/entities/advertising-draft/model/protocol.ts",
+      "sha256": "a672e9f665fb5aeaf7a33fbdfdc8a6cd7a268920a313c40ec38f3d905121a94f"
+    },
+    {
+      "path": "src/shared/async/awaitBoundedRead.ts",
+      "sha256": "8332ec5ad9063700c182ba6a1a694da5f7b701c54afc476614a8bdb8202a5849"
+    },
+    {
+      "path": "src/entities/listing/api/privateUploadHttp.ts",
+      "sha256": "259365e999248bbff0f724c675e141030d70a082f60e1eb5c9b3d358d6b136ec"
+    },
+    {
+      "path": "src/entities/location/model/countries.generated.ts",
+      "sha256": "a8dc65533bc7adeb7d105b439ce7dc506ce85581aaf9ec10ada01a4f1bf7fe8f"
+    },
+    {
+      "path": "src/features/advertising-review/model/useReviewAssistance.ts",
+      "sha256": "7aea80cee1666c5eb01845b339bae04db228ec3a8e3867f1f71718ba09fd4db3"
+    },
+    {
+      "path": "src/features/advertising-review/model/aiLabels.ts",
+      "sha256": "ae3f82ff2441006bea554d6f0ee1be2413a2069c0a828250bc1d68a344475ed9"
+    },
+    {
+      "path": "src/features/advertising-draft/components/AdvertisingBannerPreview.tsx",
+      "sha256": "d04aeb3cb75328a54c4d89d391b0eafa784a8ff84a766acaf673cc94eed8938e"
+    },
+    {
+      "path": "src/features/advertising-draft/components/AdvertisingCardPreview.tsx",
+      "sha256": "5eb20e27fc606b179040cdd11659a3ce85302b4b3aa090b45d3aab63709bca50"
+    },
+    {
+      "path": "src/features/advertising-draft/components/AdvertisingPreviewMode.tsx",
+      "sha256": "987e82e9bc553a7234ffbd3cbe315f6e8d9286eabc474d1ce93750f7c6f13ef0"
+    },
+    {
+      "path": "src/features/advertising-draft/model/destination.ts",
+      "sha256": "79fb4da8ab162a01b42f4f903bd02b3c82d31d83c7f949453489a74bd81103a5"
+    },
+    {
+      "path": "src/features/advertising-draft/model/messages.ts",
+      "sha256": "c31b4dd91cf86865bb7f7ff1a363cae5059242e032aa418730f2591287db0b99"
+    },
+    {
+      "path": "src/entities/advertising-draft/model/presentation.ts",
+      "sha256": "d69abf13275d910ae9afb4b28a2aca0df9af94c43b9ff1c27f84d66cc4b0599e"
+    },
+    {
+      "path": "src/shared/discovery/useDiscoveryCenter.ts",
+      "sha256": "efbc3f94071d509da3bf23650bd781aa7ce9a9663c7cc34944a8ef11b384b599"
+    },
+    {
+      "path": "src/features/advertising-link-safety/model/messages.ts",
+      "sha256": "d47a3b7b6d641e77ea37fe621206baf3978434c5c26a00723dc4f2c832c1edd8"
+    },
+    {
+      "path": "src/features/advertising-link-safety/model/presentation.ts",
+      "sha256": "ca64e2b05476076de349876023b244999b38e9374091112c7e3ca43df8bfd4e8"
+    },
+    {
+      "path": "src/features/advertising-link-safety/model/useLinkSafety.ts",
+      "sha256": "7b67ec761addd5d2f1f555e145ff3a162f8b1bbe0526c5a148431292f5ac034c"
+    },
+    {
+      "path": "src/entities/advertising-review-ai/model/protocol.ts",
+      "sha256": "317138842cc961bb21df7b583178fbfb9a7f06b45b34eac931d227b495d01687"
+    },
+    {
+      "path": "src/entities/advertising-review/model/languages.ts",
+      "sha256": "f77a53cc38411b296578dd40b128f287b0730e6e4d4c82e4690190b20ac64788"
+    },
+    {
+      "path": "src/entities/advertising-draft/model/readParsers.ts",
+      "sha256": "9aef43c26f196042a900e0f685d0b33d7a72fbd682ad2f5c593437aebac69140"
+    },
+    {
+      "path": "src/entities/advertising-link-safety/model/protocol.ts",
+      "sha256": "ec79d08fc311f0daffb07f43578558255a42d23d0f2fd6b935edb12e921df28d"
+    },
+    {
+      "path": "src/entities/listing/model/privatePublicationUpload.ts",
+      "sha256": "60cc96c1cb30083c2a21299f7471c1702487d276e512d45e3434dbb135ebc893"
+    },
+    {
+      "path": "src/features/advertising-draft/components/AdvertisingBannerImage.tsx",
+      "sha256": "5b41d7acb8d0543ab277d8dd1f12c857aa4ab21fa05742533f897c85062ee97b"
+    },
+    {
+      "path": "src/features/advertising-review/model/aiSession.ts",
+      "sha256": "bbc1a7c0c96cc12fb10d99e32007b682049dc356f879add454376a9aa5bc8605"
+    },
+    {
+      "path": "src/features/advertising-review/model/reasonSession.ts",
+      "sha256": "08a82ed41cffd077d563cdb5d5d2864d5a50b1d0a9247e4f699bb68277d2b8ce"
+    },
+    {
+      "path": "src/entities/advertising-draft/model/destination.ts",
+      "sha256": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocationClient.ts",
+      "sha256": "b0f23cc5c467331b7bb90cef215049e59497edebd6c1395cfe8dc253d0bc24e9"
+    },
+    {
+      "path": "src/shared/profile-media/coverFit.ts",
+      "sha256": "f40f1402e6d15001aa9b13c5f7154c0b950e1cee8b03c3a39d3bb74ac71dcb3b"
+    },
+    {
+      "path": "src/features/advertising-link-safety/model/session.ts",
+      "sha256": "18ffcd6d619e8995ec43d453b109d55ad3a2d4bbc957da74d01ee96c2e5c069b"
+    },
+    {
+      "path": "src/entities/advertising-review-ai/model/readers.ts",
+      "sha256": "eddde57694934a85ca49543ed37e762ef30bb3a80477b685ee4fb73b331bf0e2"
+    },
+    {
+      "path": "src/entities/advertising-review-ai/model/templates.ts",
+      "sha256": "3972b211e36ea894b3a13f9a278f080a46479024a094aa76ee5414f6529ae859"
+    },
+    {
+      "path": "src/shared/profile-media/ProfileCover.tsx",
+      "sha256": "cb898e55581a92cfc4dec9d31e4d9f2b2ebf3fe10bb3fbec1a7cc64a475a20ab"
+    },
+    {
+      "path": "src/shared/config/v2Integration.ts",
+      "sha256": "58b35b9dda018031dd0aec1c66c73a62fd151a3d4d3842edef16f8d74bd2d3e8"
+    },
+    {
+      "path": "src/shared/discovery/discoveryLocation.ts",
+      "sha256": "a980c54f198d4746ae256c93b583ab8c2d5c45f2a72121cb25fb970f3fef6b5d"
+    },
+    {
+      "path": "src/entities/location/model/location.ts",
+      "sha256": "e63d4cb23442d9888e3fb61abc714b9ecf8607e7cfe6f439e94d9c51bd5b2913"
+    },
+    {
+      "path": "src/shared/location/lookupSession.ts",
+      "sha256": "cc9dfba48a56372f760b711b2aa73085ce1a2d81a56eff5dcf60e44a3d0a38d7"
+    },
+    {
+      "path": "src/shared/profile-media/profileImageUrl.ts",
+      "sha256": "64f4478cdaf8b45c1fe545cdadaed1d439311cef107840f8515525f5431764c0"
+    },
+    {
+      "path": "src/shared/config/hostedPreviewProtocol.ts",
+      "sha256": "1157911d9c0e130d0874823e56dfb0bb33655890600d7dbf847014040d93d665"
+    },
+    {
+      "path": "src/entities/conversation/model/messagingValidation.ts",
+      "sha256": "0086229b1787ef583876f3d1ab938e3356d830b1ac424ccdb6eabaa5b0d2d7ee"
+    },
+    {
+      "path": "src/entities/conversation/model/listingContact.ts",
+      "sha256": "f012b599c79e218bf7d685764c98a7276f0f7c459fcf12b578e916a1be12e80c"
+    },
+    {
+      "path": "src/entities/conversation/model/contactDiagnostic.ts",
+      "sha256": "42c309d5a0e896bed0d8782871b3b551cf5da680ba0c70961c864a5298cffb0b"
+    },
+    {
+      "path": "tests/advertising-review-hardening/browser-fixture.tsx",
+      "sha256": "da1b271c09108d943eb27648f038094f8ba15be61c57e49dd214ddc481df347d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a66fbc9ee4bbbb8638c225b7fb316bbf72662afd8ca489fdf16020919712c02b"
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [],
+  "screenshots": [
+    {
+      "file": "review-stale-1280.png",
+      "sha256": "fe37bea5681cab432b4e83c79931cb1aa70593c72f62fb849c6d313304edf5fd",
+      "geometry": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "Refresh status",
+            "width": 139.265625,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh list",
+            "width": 118.25,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Back to first page",
+            "width": 159.484375,
+            "height": 46
+          }
+        ]
+      }
+    },
+    {
+      "file": "review-stale-390.png",
+      "sha256": "631174231749cfe4e8da6676e048f37584ae09edf5175e52ccc080bf6c250a5e",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "Refresh status",
+            "width": 139.265625,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh list",
+            "width": 118.25,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Back to first page",
+            "width": 159.484375,
+            "height": 46
+          }
+        ]
+      }
+    },
+    {
+      "file": "review-fresh-1280.png",
+      "sha256": "110568d75b11cbe96d126b3eeea91e9563124f197604d8bbdfd7606f1e8a9e3c",
+      "geometry": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "Refresh list",
+            "width": 118.25,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Review advertisement",
+            "width": 189.078125,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Back to first page",
+            "width": 159.484375,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Computer",
+            "width": 122.125,
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Phone",
+            "width": 98.78125,
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh result",
+            "width": 136.15625,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh analysis",
+            "width": 153.296875,
+            "height": 46
+          },
+          {
+            "tag": "SELECT",
+            "text": "Text is hard to readImportant content is croppedPolitical advertisingViolent contentMisleading or il",
+            "width": 459,
+            "height": 45
+          },
+          {
+            "tag": "SELECT",
+            "text": "EestiEnglish",
+            "width": 459,
+            "height": 45
+          },
+          {
+            "tag": "TEXTAREA",
+            "text": "",
+            "width": 934,
+            "height": 122
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Approve content",
+            "width": 153.234375,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Request changes",
+            "width": 157.9375,
+            "height": 46
+          }
+        ]
+      }
+    },
+    {
+      "file": "review-fresh-390.png",
+      "sha256": "f502c57c8b06712dc9f8e5f7fe8936750e8ba29fddf15881faa57a5f31f5a11c",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "text": "Refresh list",
+            "width": 118.25,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Review advertisement",
+            "width": 189.078125,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Back to first page",
+            "width": 159.484375,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Computer",
+            "width": 122.125,
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Phone",
+            "width": 98.78125,
+            "height": 44
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh result",
+            "width": 136.15625,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Refresh analysis",
+            "width": 153.296875,
+            "height": 46
+          },
+          {
+            "tag": "SELECT",
+            "text": "Text is hard to readImportant content is croppedPolitical advertisingViolent contentMisleading or il",
+            "width": 316,
+            "height": 45
+          },
+          {
+            "tag": "SELECT",
+            "text": "EestiEnglish",
+            "width": 316,
+            "height": 45
+          },
+          {
+            "tag": "TEXTAREA",
+            "text": "",
+            "width": 316,
+            "height": 122
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Approve content",
+            "width": 153.234375,
+            "height": 46
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Request changes",
+            "width": 157.9375,
+            "height": 46
+          }
+        ]
+      }
+    }
+  ],
+  "bundleStatus": "PASS",
+  "mocks": [
+    "src/shared/i18n/V2LanguageProvider.tsx",
+    "src/features/advertising-draft/model/useAdvertisingOwner.ts",
+    "next/link"
+  ],
+  "css": [
+    {
+      "path": ".next/static/chunks/0q-pmmktu-qu5.css",
+      "sha256": "2482517ba2a1b1bddf3ab85bfff1bc5a476309bf5a7977415f10aac3c49111ef"
+    },
+    {
+      "path": ".next/static/chunks/0zboc5l82j1r3.css",
+      "sha256": "618eaaf8bcd1b0f573d5cacc078cc9576c93a77d42d7d6767b6b1cf7df6c57a2"
+    },
+    {
+      "path": ".next/static/chunks/1jpt9vivit0_r.css",
+      "sha256": "4f8eba9edfcc3cc0eec28cfcc73022a3594c997a4583aa0ab99726f269ee7854"
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "inputDrift": [],
+  "finishedAt": "2026-12-22T16:29:18.882Z"
+}

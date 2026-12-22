@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "routes": {
+    "/v2/my-area/page": "app/v2/my-area/page.js",
+    "/v2/my-area/advertising/page": "app/v2/my-area/advertising/page.js",
+    "/v2/admin/advertising/page": "app/v2/admin/advertising/page.js",
+    "/api/v2/advertising-drafts/[action]/route": "app/api/v2/advertising-drafts/[action]/route.js",
+    "/api/v2/advertising-review/[action]/route": "app/api/v2/advertising-review/[action]/route.js",
+    "/api/v2/advertising-review-ai/[action]/route": "app/api/v2/advertising-review-ai/[action]/route.js",
+    "/api/v2/advertising-link-safety/[action]/route": "app/api/v2/advertising-link-safety/[action]/route.js"
+  }
+}

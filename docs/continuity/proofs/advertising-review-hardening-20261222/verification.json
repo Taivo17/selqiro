@@ -1,0 +1,86 @@
+{
+  "format": "selqiro-advertising-review-hardening-verification-v1",
+  "recorded_on": "2026-12-22 Europe/Tallinn",
+  "status": "PASS_LOCAL_GATES_HOSTED_INSTALL_PENDING",
+  "base_commit": "fb7d78a9ca809661063f0ed7e4cf33693ad234c9",
+  "work_branch": "work/reklaami-ulevaatuse-aegumine-20261222",
+  "candidate_binding": "The final single-parent commit and tree are bound by the sealed installer manifest; this in-tree proof deliberately does not self-reference a commit hash.",
+  "application_tests": {
+    "passed": 310,
+    "failed": 0,
+    "skipped": 0,
+    "test_files": 24,
+    "evidence": "application-tests.tap"
+  },
+  "native_sql": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "native-sql.json",
+    "evidence_kind": "Recorded completed tool-result summary; original process stdout was not saved to a file."
+  },
+  "installer_tests": {
+    "passed": 15,
+    "failed": 0,
+    "evidence": "installer-tests.log",
+    "boundary": "Offline isolated Git/CLI fixtures; no real main push or hosted SQL."
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "version": "158.0.8127.0",
+    "locale": "en",
+    "evidence": "browser.json",
+    "viewports": [
+      1280,
+      390
+    ],
+    "screenshots": 4,
+    "external_requests": 0,
+    "page_errors": 0,
+    "input_drift": [],
+    "visual_review": "Root visually inspected all four full-page stale/fresh desktop/phone-width screenshots; no horizontal overflow or overlapping review controls was observed."
+  },
+  "lint": {
+    "exit_code": 0,
+    "evidence": "lint-result.json"
+  },
+  "build": {
+    "exit_code": 0,
+    "evidence": "build-result.json",
+    "input_evidence": "build-inputs.json",
+    "input_files": 1187,
+    "input_drift": [],
+    "synthetic_public_configuration": true,
+    "required_routes": 7,
+    "route_evidence": "build-routes.json",
+    "log_format": "Terminal progress carriage returns and trailing whitespace normalized for the tracked transcript; command output content and final result are retained."
+  },
+  "remaining_confirmation": [
+    "Run the sealed installer against the existing exact hosted catalog and confirm its independent readback.",
+    "Confirm the same candidate Ready / Production and the real stale/new review flow.",
+    "Inspect a fresh CPU/log interval; this local proof neither identifies every historical CPU consumer nor terminates existing retrying backends.",
+    "A real Google Web Risk configuration and one deliberate public-URL lookup remain separate functional confirmation."
+  ],
+  "references": [
+    "https://supabase.com/kb/troubleshooting/high-cpu-and-infinite-transaction-retries-when-using-custom-error-codes-in-rpc-functions-77326b",
+    "https://docs.postgrest.org/en/stable/references/errors.html"
+  ],
+  "evidence_sha256": {
+    "application-result.json": "25f6ea0c989e03dea892f22c1064bb27b6c75e21631bab630065d4426065fe82",
+    "application-tests.tap": "6aa1ed2e2b7c1592351ad6e20e1c1a1808d2cc6557fe1e842e572ba6979be81d",
+    "browser.json": "56ba19ce4095be1676aa6fb8121ef3a2c909557d76b1a173aa855ee2f945146b",
+    "build-inputs.json": "d1a9df850bea9a3798d0018a1b38da32ac0d78d07ad015203c8c152e8263349a",
+    "build-result.json": "0642e1d27024a556cbec598dfa66baa467eed903e8fbdc36bfcd70011cfc7b6a",
+    "build-routes.json": "b461e00627686367fbc28ce58d082aa1c6dea13a24bc5662c07765a2725e1349",
+    "build.log": "7d79c0fad316fbfb51b05a84cc9b40f7c73fd216140fb5217002840b00dbf4da",
+    "installer-result.json": "62ba4e5fec7577e52db4142205ee7abe092014cddc68a3f20cac87375a4c322a",
+    "installer-tests.log": "81cf359b5edff54cd94b88c1cf8e9695f6ae93723fd4979e2a5846623b6523fa",
+    "lint-result.json": "b7c7e91ffd20553f1b58e6f43a8c7ed041c8bc8c4e74a4e9ee7db8905fdc8049",
+    "native-sql.json": "307a24b0eac34484028261180b4cb6359d408cccb7efa7fe0f05513c10fc668b",
+    "review-fresh-1280.png": "110568d75b11cbe96d126b3eeea91e9563124f197604d8bbdfd7606f1e8a9e3c",
+    "review-fresh-390.png": "f502c57c8b06712dc9f8e5f7fe8936750e8ba29fddf15881faa57a5f31f5a11c",
+    "review-stale-1280.png": "fe37bea5681cab432b4e83c79931cb1aa70593c72f62fb849c6d313304edf5fd",
+    "review-stale-390.png": "631174231749cfe4e8da6676e048f37584ae09edf5175e52ccc080bf6c250a5e"
+  }
+}

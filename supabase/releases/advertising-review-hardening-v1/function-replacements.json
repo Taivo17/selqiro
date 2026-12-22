@@ -1,0 +1,114 @@
+[
+  {
+    "signature": "public.begin_my_advertising_draft_photo_v1(uuid,uuid,uuid,uuid,uuid,text,bigint,text,integer,text)",
+    "before_definition_sha256": "1fd546d44f947ff4a8b29f30b47f2c49424c775000f43fe8dad8cc4446b6fa43",
+    "after_definition_sha256": "5536b21092acab3be75af2f8effe3d34d8abbad88a56a4c4ee7e76336ad6bd1b",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.claim_advertising_link_safety_v1(uuid,uuid,text,uuid,uuid,uuid,text)",
+    "before_definition_sha256": "5096ce8b28b4e82bc0bc2ac502bbc972d74ca5ad4af0b5b017f39f30762924f2",
+    "after_definition_sha256": "4d18761d88484c6959cce31bd4fc341b0f635d20691d9f5e2f088e710873508c",
+    "conflict_sites": 3,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.claim_advertising_review_ai_v1(uuid,uuid,text,uuid,uuid,uuid,text,text,text,jsonb)",
+    "before_definition_sha256": "245516ca27e660d81439c4036f2bf38d72edfc9d02aea2020ea908ad51b45cfc",
+    "after_definition_sha256": "4d8a504b4d47c8655fc8fc8bc9a7dfaaa5c2b3cf1e5cd681d66009ba8586c13f",
+    "conflict_sites": 2,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.decide_advertising_review_v1(uuid,uuid,uuid,uuid,text,text,uuid)",
+    "before_definition_sha256": "48f38d71149ca80c7731bd0d9e85e98b05dec188df181e65509415beef655812",
+    "after_definition_sha256": "dee93839d500820b82a665d4c6e5d6afc1788a722b48dfd4a4c2e5923b13c007",
+    "conflict_sites": 2,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.decide_advertising_review_v2(uuid,uuid,uuid,uuid,text,text,uuid,jsonb)",
+    "before_definition_sha256": "040a36e851412d7261918506573ac94f418b72a72cc8272bdd1ae138cacfe323",
+    "after_definition_sha256": "6c58814f85240e8e95a5471ef4d292e66a817f761c912ad9d690b6316ee30ddd",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.finish_advertising_link_safety_v1(uuid,uuid,text,uuid,uuid,uuid,jsonb,text,integer)",
+    "before_definition_sha256": "f1053f008f54d7fa1b165c98221b2d7145f0142523f0f622157f6fe8e403568d",
+    "after_definition_sha256": "dfbddf20b9ba448bd4790c50891af015374932ce51b6d946d99e51f1a677f364",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.finish_advertising_review_ai_v1(uuid,uuid,text,uuid,uuid,uuid,jsonb,text,jsonb)",
+    "before_definition_sha256": "8e446ddc69475bbb32787689de2f8f5c96c9569a29135a5ec6d88008b2ae5f23",
+    "after_definition_sha256": "55a1cebf7f2e653120f683abe71dad35c21877dc8d57e48e62700cd5b4fa7ade",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.get_advertising_review_photo_v1(uuid,uuid,uuid,uuid,uuid)",
+    "before_definition_sha256": "8650872bb44c56dfae4cfa4ce06eb9318eb972f36d9a57c5691be7dd83c8e7af",
+    "after_definition_sha256": "58feeb4fb8ba83fc187c1852931c9e38342c528e675796f1276199bb4477cf79",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.prepare_advertising_draft_photo_v1(uuid,uuid,uuid,uuid,text,integer,text,integer,integer,integer,uuid)",
+    "before_definition_sha256": "81ecae00aa66d5afff42eb4d727ee178b88853133f746f6728070b5787a30b6d",
+    "after_definition_sha256": "a53519bd0bf44d47d6e672cb42914b945130fec0f39f24e98aab899e326a799d",
+    "conflict_sites": 2,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.read_advertising_link_safety_v1(uuid,uuid,text,uuid,uuid)",
+    "before_definition_sha256": "3d81516d0e6ce05d6872477b174614d70ac4843a145196385cd48e4d28207ab2",
+    "after_definition_sha256": "583b9078b2271ce247c072a33c10509174df5fd2648b39e55badd42f80e139f6",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.read_advertising_review_ai_v1(uuid,uuid,uuid,uuid)",
+    "before_definition_sha256": "fef541c191ce02fcb9988182842ac77366c300eb239b2b5796b3694969d8c87a",
+    "after_definition_sha256": "7477eb848f493dc3e04354bab991bd686e6f6b7759d866a9963b1922060e9d0b",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.save_my_advertising_draft_v1(uuid,uuid,uuid,uuid,jsonb)",
+    "before_definition_sha256": "86fc331e64451744cbeb1bad382145ad8a4b5f924767732747dd1ddbca05bdbe",
+    "after_definition_sha256": "488354476c94b381c705174f06577beb90363dbf168e1e8ae0439119469860fc",
+    "conflict_sites": 1,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.submit_my_advertising_review_v1(uuid,uuid,uuid,uuid,uuid,uuid)",
+    "before_definition_sha256": "132d3b31a1835ead44ca4d04130fdb5067ac06afcd9bb6e0238f1107666c5f6a",
+    "after_definition_sha256": "cc3e2c91410a35cad11070bda3d8e553178cf7f85a50119e4a3431cc69d23ff5",
+    "conflict_sites": 2,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  },
+  {
+    "signature": "public.submit_my_advertising_review_v2(uuid,uuid,uuid,uuid,uuid,uuid,text)",
+    "before_definition_sha256": "c4dc499fe34a22d18b510b508aa9d59103a50b1167dba8dfd20c89118a9e672b",
+    "after_definition_sha256": "1c02f9795914fe6141287e4fb502b2bc5dbbd464fd61989f28d38605df137eac",
+    "conflict_sites": 3,
+    "from_sqlstate": "40001",
+    "to_sqlstate": "PT409"
+  }
+]

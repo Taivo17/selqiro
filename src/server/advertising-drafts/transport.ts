@@ -8,7 +8,7 @@ const RPCS = new Set(["get_my_advertising_draft_v1", "save_my_advertising_draft_
   "get_my_advertising_draft_media_v1", "claim_advertising_draft_cleanup_v1", "finish_advertising_draft_cleanup_v1"]);
 const FAILURES = {
   AD_DRAFT_INPUT_INVALID: ["22023", "input"], AD_DRAFT_FORBIDDEN: ["42501", "refused"],
-  AD_DRAFT_CONFLICT: ["40001", "conflict"], AD_DRAFT_IMAGE_NOT_READY: ["42501", "refused"],
+  AD_DRAFT_CONFLICT: ["PT409", "conflict"], AD_DRAFT_IMAGE_NOT_READY: ["42501", "refused"],
   AD_DRAFT_LIMIT: ["54000", "unavailable"], AD_DRAFT_SERVICE_REQUIRED: ["42501", "refused"],
   PROFILE_EDITOR_AUTH_CHANGED: ["42501", "context_changed"], PROFILE_EDITOR_ACTOR_CHANGED: ["42501", "context_changed"],
   PROFILE_EDITOR_FORBIDDEN: ["42501", "refused"],

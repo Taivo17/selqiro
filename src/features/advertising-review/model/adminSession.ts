@@ -1,14 +1,15 @@
 import {AdDraftError} from "../../../entities/advertising-draft/model/protocol";
 import {validAdReviewDecisionReason, type AdReview, type AdReviewDetail, type AdReviewQueue, type AdReviewReasonBundle} from "../../../entities/advertising-review/model/protocol";
 import type {ConversationActorContext} from "../../listing-conversation/model/useConversationActor";
-import type {AdvertisingReviewClient, ReviewDecision} from "./client";
+import type {AdvertisingReviewClient, ReviewDecision, ReviewInvalidation} from "./client";
 
 export type AdminReviewState = Readonly<{phase: "loading" | "ready" | "opening" | "deciding" | "checking" | "blocked";
   queue: AdReviewQueue | null; detail: AdReviewDetail | null;
-  error: "loadFailed" | "forbidden" | "detailFailed" | "decisionFailed" | "conflict" | "outcomeUnknown" | null}>;
+  error: "loadFailed" | "forbidden" | "detailFailed" | "decisionFailed" | "conflict" | "reviewChanged" | "outcomeUnknown" | null}>;
 type Options = Readonly<{client: Pick<AdvertisingReviewClient, "list" | "detail" | "decide">;
   actor: () => ConversationActorContext | null; current: () => boolean; uuid?: () => string}>;
 const empty = (): AdminReviewState => Object.freeze({phase: "loading", queue: null, detail: null, error: null});
+const denied = (error: unknown) => error instanceof AdDraftError && ["refused", "unauthorized", "context_changed"].includes(error.code);
 export const sameReviewReasonBundle = (left: AdReviewReasonBundle | null | undefined, right: AdReviewReasonBundle | null | undefined) =>
   !left && !right || !!left && !!right && left.sourceText === right.sourceText && left.sourceLanguage === right.sourceLanguage
     && left.translatedText === right.translatedText && left.targetLanguage === right.targetLanguage;
@@ -23,6 +24,7 @@ export class AdminAdvertisingReviewSession {
   private operation = 0;
   private disposed = false;
   private pending: ReviewDecision | null = null;
+  private invalidation: ReviewInvalidation | null = null;
   constructor(private readonly options: Options) {}
   getState = () => this.state;
   subscribe = (fn: () => void) => {this.listeners.add(fn); return () => {this.listeners.delete(fn);};};
@@ -34,9 +36,37 @@ export class AdminAdvertisingReviewSession {
     if (this.disposed || !this.options.current() || ["opening", "deciding", "checking"].includes(this.state.phase)) return null;
     return this.options.actor();
   }
+  /** A child photo/helper learned that this exact selected review is stale or
+   * inaccessible. Retire the entire detail without replaying any old request.
+   * An already-sent decision keeps its request id until its receipt/readback. */
+  invalidate = (failure: ReviewInvalidation) => {
+    const detail = this.state.detail;
+    if (this.disposed || !this.options.current() || this.options.actor() !== failure.actor || failure.actor.signal.aborted) return;
+    const selected = detail?.review.id === failure.reviewId && detail.review.version === failure.expectedVersion;
+    const retired = this.invalidation?.actor === failure.actor && this.invalidation.reviewId === failure.reviewId
+      && this.invalidation.expectedVersion === failure.expectedVersion;
+    if (!selected && !retired) return;
+    // Sibling reads can settle before React unmounts the detail. A later access
+    // denial must still clear the queue; an old conflict cannot weaken a denial.
+    if (retired && (failure.code === "conflict" || this.invalidation?.code !== "conflict")) return;
+    this.invalidation = failure;
+    const pendingReadOrWrite = !!this.pending && ["deciding", "checking"].includes(this.state.phase);
+    if (!pendingReadOrWrite) this.operation++;
+    this.publish({phase: pendingReadOrWrite ? this.state.phase : "blocked", detail: null,
+      queue: failure.code === "conflict" && this.state.queue ? {...this.state.queue,
+        items: this.state.queue.items.filter(item => item.review.id !== failure.reviewId)} : null,
+      error: failure.code === "conflict" ? "reviewChanged" : "forbidden"});
+  };
+  /** Context revalidation may bootstrap an unused view, but a rejected version
+   * always needs a deliberate refresh/open before private media can load again. */
+  resume = async () => {
+    if (this.invalidation || this.state.phase === "blocked") return;
+    await this.refresh();
+  };
   load = async (cursor: AdReviewQueue["nextCursor"] = null) => {
     if (this.pending) {await this.check(); return;}
     const actor = this.readyActor(); if (!actor) return;
+    this.invalidation = null;
     const operation = ++this.operation;
     this.publish({phase: "loading", detail: null, queue: null, error: null});
     try {
@@ -44,12 +74,13 @@ export class AdminAdvertisingReviewSession {
       if (this.current(actor, operation)) this.publish({phase: "ready", queue, error: null});
     } catch (error) {
       if (this.current(actor, operation)) this.publish({phase: "blocked", queue: null, detail: null,
-        error: error instanceof AdDraftError && ["refused", "unauthorized"].includes(error.code) ? "forbidden" : "loadFailed"});
+        error: denied(error) ? "forbidden" : "loadFailed"});
     } finally {this.interrupted(actor, operation);}
   };
   open = async (reviewId: string) => {
     const actor = this.readyActor();
     if (!actor || this.pending || !this.state.queue?.items.some(item => item.review.id === reviewId)) return;
+    this.invalidation = null;
     const operation = ++this.operation; this.publish({phase: "opening", detail: null, error: null});
     try {
       const detail = await this.options.client.detail(actor, reviewId);
@@ -59,7 +90,7 @@ export class AdminAdvertisingReviewSession {
       }
     } catch (error) {
       if (this.current(actor, operation)) {
-        const forbidden = error instanceof AdDraftError && ["refused", "unauthorized"].includes(error.code);
+        const forbidden = denied(error);
         this.publish({phase: "blocked", detail: null, error: forbidden ? "forbidden" : "detailFailed",
           ...(forbidden ? {queue: null} : {})});
       }
@@ -79,22 +110,25 @@ export class AdminAdvertisingReviewSession {
       }
     } catch (error) {
       if (this.current(actor, operation)) {
-        const forbidden = error instanceof AdDraftError && ["refused", "unauthorized"].includes(error.code);
+        const forbidden = denied(error);
         this.publish({phase: "blocked", detail: null, error: forbidden ? "forbidden" : "detailFailed",
           ...(forbidden ? {queue: null} : {})});
       }
     } finally {this.interrupted(actor, operation);}
   };
-  private acceptDecision(detail: AdReviewDetail) {
+  private acceptDecision(detail: AdReviewDetail, explicitReadback = false) {
     const command = this.pending;
     if (!command || detail.review.id !== command.reviewId) throw new AdDraftError("outcome_unknown");
     if (decisionMatches(detail.review, command)) {
       this.pending = null;
-      this.publish({phase: "ready", detail, error: null, queue: this.state.queue ? {...this.state.queue,
+      const invalidation = explicitReadback ? null : this.invalidation;
+      if (explicitReadback) this.invalidation = null;
+      this.publish({phase: invalidation ? "blocked" : "ready", detail: invalidation ? null : detail,
+        error: invalidation ? invalidation.code === "conflict" ? "reviewChanged" : "forbidden" : null, queue: this.state.queue ? {...this.state.queue,
         items: this.state.queue.items.filter(item => item.review.id !== command.reviewId)} : null});
     } else if (detail.review.status !== "pending" || detail.review.version !== command.expectedVersion) {
-      this.pending = null; this.publish({phase: "blocked", detail, error: "conflict"});
-    } else this.publish({phase: "blocked", detail, error: "outcomeUnknown"});
+      this.pending = null; this.publish({phase: "blocked", detail: null, error: "conflict"});
+    } else this.publish({phase: "blocked", detail: this.invalidation ? null : detail, error: "outcomeUnknown"});
   }
   decide = async (decision: ReviewDecision["decision"], reason: string, imageReady: boolean, reasonBundle: AdReviewReasonBundle | null = null) => {
     const actor = this.readyActor(), detail = this.state.detail, trimmed = reason.trim();
@@ -116,8 +150,11 @@ export class AdminAdvertisingReviewSession {
       if (error instanceof AdDraftError && ["input", "refused", "unauthorized", "context_changed", "conflict"].includes(error.code)) {
         this.pending = null;
         this.publish({phase: "blocked", error: error.code === "conflict" ? "conflict"
-          : ["refused", "unauthorized"].includes(error.code) ? "forbidden" : "decisionFailed",
-          ...(["refused", "unauthorized"].includes(error.code) ? {detail: null, queue: null} : {})}); return;
+          : denied(error) ? "forbidden" : "decisionFailed",
+          ...(denied(error) ? {detail: null, queue: null} : error.code === "conflict" ? {detail: null} : {})}); return;
+      }
+      if (this.invalidation) {
+        this.publish({phase: "blocked", detail: null, error: this.invalidation.code === "conflict" ? "outcomeUnknown" : "forbidden"}); return;
       }
       this.publish({phase: "checking", error: null});
       try {
@@ -132,12 +169,12 @@ export class AdminAdvertisingReviewSession {
     const operation = ++this.operation; this.publish({phase: "checking", error: null});
     try {
       const detail = await this.options.client.detail(actor, command.reviewId);
-      if (this.current(actor, operation)) this.acceptDecision(detail);
+      if (this.current(actor, operation)) this.acceptDecision(detail, true);
     } catch (error) {if (this.current(actor, operation)) this.readbackFailed(error);}
     finally {this.interrupted(actor, operation);}
   };
   private readbackFailed(error: unknown) {
-    const forbidden = error instanceof AdDraftError && ["refused", "unauthorized"].includes(error.code);
+    const forbidden = denied(error);
     this.publish({phase: "blocked", error: forbidden ? "forbidden" : "outcomeUnknown",
       ...(forbidden ? {detail: null, queue: null} : {})});
   }
@@ -145,5 +182,5 @@ export class AdminAdvertisingReviewSession {
     if (!this.disposed && this.options.current() && operation === this.operation && !this.current(actor, operation))
       this.publish({phase: "blocked", error: this.pending ? "outcomeUnknown" : "loadFailed"});
   }
-  dispose = () => {this.disposed = true; this.operation++; this.pending = null; this.state = empty(); this.listeners.clear();};
+  dispose = () => {this.disposed = true; this.operation++; this.pending = null; this.invalidation = null; this.state = empty(); this.listeners.clear();};
 }

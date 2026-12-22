@@ -6,6 +6,7 @@ import {useV2Translation} from "../../../shared/i18n/V2LanguageProvider";
 import type {AdvertisingDraftOwner, AdvertisingDraftOwnerLease} from "../../advertising-draft/model/ownerLease";
 import type {AdminAdvertisingReviewSession} from "../model/adminSession";
 import type {AdvertisingReviewAiClient} from "../model/aiClient";
+import type {ReviewInvalidation} from "../model/client";
 import {advertisingAiMessages} from "../model/aiMessages";
 import {reviewReasonLabel} from "../model/aiLabels";
 import {advertisingReviewMessages} from "../model/messages";
@@ -14,7 +15,8 @@ import {useReviewReason} from "../model/useReviewAssistance";
 import {primaryReviewButton, reviewButton} from "./ReviewStatus";
 
 type Props = Readonly<{review: AdReview; owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease;
-  ready: boolean; client: AdvertisingReviewAiClient; session: AdminAdvertisingReviewSession; decisionReady: boolean; imageReady: boolean}>;
+  ready: boolean; client: AdvertisingReviewAiClient; session: AdminAdvertisingReviewSession; decisionReady: boolean; imageReady: boolean;
+  onInvalidated?: (failure: ReviewInvalidation) => void}>;
 const inputStyle = "mt-2 min-h-11 w-full min-w-0 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-950 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 disabled:bg-neutral-100 disabled:text-neutral-600";
 export default function AdvertisingReviewReasonEditor(props: Props) {
   const {language, t} = useV2Translation(advertisingReviewMessages), {t: aiText} = useV2Translation(advertisingAiMessages);

@@ -25,7 +25,20 @@ or navigation. Each selected review image is downloaded privately, bounded, and
 checked against its own descriptor's byte length and digest. A local blob URL
 is displayed only after the browser can decode it. Both URLs are revoked when
 the version or actor context changes. An absent phone image uses the main image;
-a selected phone image that fails to load stays unavailable and has its own retry.
+a selected phone image with a transient load failure stays unavailable and has
+its own explicit retry. A recognized stale/deleted or denied exact-version
+response from either image, analysis, translation or link check retires the whole
+selected detail, cancels sibling image reads and revokes both blobs. The current
+saved review must be deliberately refreshed and opened before new media or
+decisions are available. Generic helper/provider failures remain advisory.
+
+Hidden pages abort image reads and revoke blobs; visibility alone does not retry.
+Fresh validated actor/detail state can reload current media, but terminally
+retired detail remains blocked across same-owner revalidation. A decision already
+sent retains its request id. A late exact receipt settles once without restoring
+obsolete detail; an unknown reply requires explicit readback before another write.
+Concurrent access denial can still remove the remaining queue after an image
+conflict, and an older conflict cannot weaken that denial.
 
 An administrator can request changes with a trimmed 10–1000 character explanation,
 or approve content without an explanation after every selected image loads
@@ -52,9 +65,14 @@ The optional multilingual helper described below is advisory. External link
 reputation, public delivery, destination clicks, paid orders and Energy debits
 remain separate capabilities.
 
-Behavioral verification: `node --test tests/advertising-review/client.test.cjs`.
+Behavioral verification: `node --test tests/advertising-review/client.test.cjs
+tests/advertising-review-hardening/client.test.cjs`.
 The existing draft session suite covers unchanged save/discard behavior. These
 are Node tests and do not claim a browser or physical-phone visual check.
+`tests/advertising-review-hardening/browser-smoke.cjs` separately exercises the
+actual administrator page, photo transport and hooks in Chromium with synthetic
+account/API boundaries and fresh production CSS. It does not access production
+data, authenticate a real user, or call either external provider.
 
 ## Submitted destination reputation
 
