@@ -1,7 +1,7 @@
 {
   "format": "selqiro_advertising_card_fit_acceptance_v1",
   "recorded_on": "2026-12-22 Europe/Tallinn",
-  "scope": "Installation and manual content approval confirmed; saved fit alignment between owner and reviewer remains unconfirmed.",
+  "scope": "Installation, manual content approval, and saved owner desktop/phone fitting confirmed by report and supplied screenshots; fresh reviewer rendering alignment and live link-check result remain open.",
   "installed_commit": "33703174114fd1538df1f6568942acddc037e697",
   "installed_tree": "4fec74d96f3e1ab9a1536ec1af3516d0bd19318b",
   "base_commit": "11fb9cf2f111ce78686b24db0be237225168b98c",
@@ -71,15 +71,28 @@
     "approved_detail_navigation": "The current admin page initializes selection in memory and only opens IDs from the pending queue. After approval, a full browser reload clears the selected detail and the approved item is not available in that queue. Do not instruct the user to reopen this approved detail through the pending queue."
   },
   "next_check": [
-    "First reopen and fully reload only the same saved owner draft. Inspect both desktop and phone without changing, saving, or resubmitting the approved advertisement.",
-    "Compare the reopened owner previews with the earlier owner and review screenshots. This establishes whether the saved fitting still fills the frame.",
-    "For the next deliberately submitted test, fully reload the admin page before opening its pending review, compare both layouts with the saved owner draft, and only then make the review decision.",
-    "A full reload of the already approved admin detail currently loses its in-memory selection; the pending queue cannot reopen it. Do not invalidate the approved version merely to recover that screen."
+    "Saved owner desktop and phone screenshots have now been supplied; do not ask for the same owner fitting check again.",
+    "Use the visible Kontrolli uuesti action once for the current approved saved review. Wait for its result; Värskenda tulemust only reads saved state if needed. No creative edit or resubmission is required.",
+    "If a fresh link check remains inconclusive, inspect the current attempt and bounded provider/server failure category before changing configuration or code.",
+    "For the next deliberately submitted test, reload the admin page before opening its pending review and compare both layouts with the saved owner draft before approving.",
+    "An approved admin detail cannot currently be reopened from the pending queue after a full browser reload. Do not invalidate an approved version merely to recover that screen."
   ],
   "still_open": [
     "The supplied Web Risk panel remains inconclusive; content approval does not establish destination safety or public publication.",
     "No new CPU or database-log follow-up evidence was provided.",
     "Card AI assistance receives original images rather than rendered desktop/mobile crops; screenshot disclosure is consistent with that scope."
   ],
-  "privacy": "No advertisement images, personal content, credentials, or raw installation report are included in this repository proof."
+  "privacy": "No advertisement images, personal content, credentials, or raw installation report are included in this repository proof.",
+  "followup_2101_local": {
+    "source": "User screenshots supplied after the requested saved-owner reopen/reload check; no automated browser refresh observed.",
+    "saved_owner_state": "Salvestatud sinu kontole · 22. dets, 20:28; save action disabled; approved review submitted 20:29 and decided 20:31 is still attached.",
+    "desktop_fit": "Frame-filled image remains visible in the saved owner view.",
+    "phone_fit": "Frame-filled image remains visible in the saved owner phone view.",
+    "separate_phone_image": "Not selected; the UI states that the main image is also used on phone.",
+    "assessment": "Saved owner fitting is supported. Prior unsaved-only explanation no longer suffices to dismiss the older owner/reviewer difference; old admin bundle remains a plausible unconfirmed explanation.",
+    "reviewer_alignment": "The followup admin screenshot shows the link panel, not refreshed desktop/phone previews; alignment is not yet demonstrated.",
+    "link_notice": "The interrupted/inconclusive notice persists and Kontrolli uuesti is visible.",
+    "link_notice_source": "presentation.ts selects interrupted when current bound job is running or unknown and at least 60 seconds old. The current review snapshot cannot reuse an unknown job from another old review. Pending-to-approved retains the same content-bound link evidence.",
+    "link_cause": "Not determined. Runtime interruption, provider timeout/failure, or missing completion may produce this state. Prior AD_REVIEW_CONFLICT is not proven to be the cause."
+  }
 }

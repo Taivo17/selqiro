@@ -1,11 +1,11 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 22.12.2026 Europe/Tallinn — pildisobituse paigaldus ja sisu heakskiit kinnitatud
+Seisukirje: 22.12.2026 Europe/Tallinn — salvestatud pildisobitus kinnitatud, sihtlingi tulemus lahtine
 
 ## Praegune checkpoint
 
-3370317 paigaldus ja käsitsi sisu heakskiit kell 20:31 on kinnitatud. Salvestatud sobituse vastavus koostaja ja ülevaataja vahel vajab sama versiooni värskelt avatud vaadete võrdlust.
+3370317 paigaldus, sisu heakskiit kell 20:31 ning salvestatud omanikuvaate arvuti- ja telefonisobitus on kasutaja tõenditega kinnitatud. Värskelt laetud ülevaataja mõlema sobituse võrdlus jääb lahtiseks. Praeguse kinnitatud reklaami sihtlingi kontrollil pole lõpptulemust.
 
 ## Lähtekood ja tõendi piir
 
@@ -24,13 +24,13 @@ Seisukirje: 22.12.2026 Europe/Tallinn — pildisobituse paigaldus ja sisu heaksk
 ## Production / kasutajaliides
 
 - 3370317 raport: complete, 101/101 testi, handoff ja build läbisid, push verified. Põhiharu sõltumatu lugemine ning kasutaja Ready / Production pilt kinnitavad sama commit’i.
-- Kontrolli saadetud 22.12 kell 20:29, sisu heaks kiidetud 20:31, järjekord seejärel tühi.
-- Varasem koostaja näitab salvestamata raamitäitvat sobitust, hilisem ülevaatus kogu pilti. Koodist sobituse kadu ei leitud; vana avatud ülevaatuse vaheleht kasutab alati object-contain. Piltidest pole sama salvestatud versioon ega laetud build tõendatud. Samuti ei tõenda varasem Eesti valik hilisema saadetud versiooni suhtluskeelt.
-- Web Risk tulemus on endiselt kinnitamata. Uut CPU/logi järelkontrolli pole; neid ei märgita lõpetatuks.
+- Salvestatud 22.12 kell 20:28, kontrolli saadetud 20:29, sisu heaks kiidetud 20:31. Uued 21:01–21:02 omanikuvaate pildid näitavad salvestatud olekut ning alles olevat raamitäitvat arvuti- ja telefonisobitust.
+- Varem erines ülevaataja eelvaade. Koodist sobituse kadu ei leitud; vana avatud vaheleht kasutab alati object-contain. Värskelt laetud ülevaataja mõlema eelvaate tõend puudub. Suhtluskeel on saadetud versioonil English.
+- Sihtlingi kinnitamata teade püsib, Kontrolli uuesti on nähtav. Teade käib praeguse revisjoni vähemalt 60 s vana running/unknown töö kohta; vana teise revisjoni ebaõnnestunud tööd üle ei kanta. Põhjus pole tuvastatud. CPU/logi järelkontroll puudub.
 
 ## Üks järgmine töö
 
-Paigaldust ei korrata. Ava sama salvestatud mustand uuesti, täisvärskenda ainult koostaja leht ning vaata arvuti- ja telefonieelvaadet midagi muutmata. Võrdle varasemate piltidega. Järgmise teadlikult saadetud katse ajal värskenda halduri leht enne ootel detaili avamist ja võrdle mõlemat vaadet enne heakskiitu. Juba heakskiidetud detail kaob täisvärskendusel valikust ega naase ootel järjekorda; selle vaatamiseks reklaami ei muudeta ega saadeta uuesti. Web Risk ja CPU/logid jäävad eraldi.
+Omaniku sobituse järelpildid on saadud; sama katset ei korrata. Praeguse heakskiidetud reklaami juures vajuta Kontrolli uuesti üks kord ja vaata lingikontrolli uut tulemust; Värskenda tulemust ainult loeb olekut. Reklaami pole vaja muuta ega uuesti saata. Kui uus katse samuti ei kinnitu, uuri selle töö vealiiki. Järgmise teadliku testversiooni mõlemat ülevaataja eelvaadet võrreldakse enne heakskiitu, sest kinnitatud detail kaob brauseri täisvärskendusel ootel järjekorrast.
 
 **Peatumisel:** Säilita varasemad paketid ja päevikud. See kasutajaliidese pakk ei rakenda SQL-i ega paigalda sõltuvusi. Ebaselge push kinnitatakse eraldi lugemisega. Toorraporteid, võtmeid ega kasutaja reklaamipilte ei lisata lähtekoodi.
 
