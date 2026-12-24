@@ -1,26 +1,25 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "22.12.2026 Europe/Tallinn — pildi ja tekstiga reklaami sobitamine",
-  "checkpoint": "Ülevaatuse aegumise parandus 11fb9cf on paigaldusraporti, Ready / Production ekraanipildi ja kasutaja katsega kinnitatud. Valmis on pildi ja tekstiga reklaami eraldi arvuti- ja telefonipildi sobitamine; kohalikud testid, brauserikatsed ja tootmisbuild läbisid. Uue versiooni pärispaigaldus on järgmine samm.",
+  "recorded_on": "24.12.2026 Europe/Tallinn — Web Riski päevaloendur ja reklaami sihtaadress",
+  "checkpoint": "Paigaldatud on 3370317. Valmis on eraldi päevane arvestus ja otselingi kontroll enne reklaami ülevaatusele saatmist. Ümbersuunamiste serverireeglid on katsetatud etteantud vastustega. Päris sihtlehti ei avatud.",
   "source": {
-    "Lähtecommit": "11fb9cf2f111ce78686b24db0be237225168b98c — kasutaja paigaldusraport, Ready / Production ja töötav sisu ülevaatus.",
-    "Tööharu": "work/reklaami-pildi-sobitamine-20261222",
-    "Kandidaadi sidumine": "Üks vahetu vanem: lähtecommit. Täpne uus commit ja puu seotakse paigalduspaki manifestis.",
-    "Andmebaas": "Uut muudatust pole. Olemasolev V3 presentation sisaldab kaardi sõltumatuid desktop/mobile sobitusi ning kuulub ülevaatuse versiooni.",
-    "Paigalduspaki lähtekood": "scripts/releases/advertising_card_fit; selqiro-reklaami-pildi-sobitamine-20261222.zip."
+    "Paigaldatud commit": "33703174114fd1538df1f6568942acddc037e697, puu 4fec74d96f3e1ab9a1536ec1af3516d0bd19318b.",
+    "Tööharu": "work/reklaami-paevapiir-20261224. Ainus vanem 3370317. Kaasas on 513719e dokumenteeritud vastuvõtt. Täpne uus commit ja puu on paki manifestis.",
+    "Andmebaas": "advertising-lookup-budget-v1. Kuni 500 välispäringu broneeringut UTC päevas. Loendur ei vähene kustutamisel. 20 piir konto kohta kasutab seniseid tööde andmeid.",
+    "Üleminek": "Algseis hõlmab selle UTC päeva allesolevaid broneeringuid. Varem kustutatuid ei saa taastada. Broneering ei tõenda Google’i arvet."
   },
   "local_test": [
-    "Fikseeritud rakendustestid 101/101, paki katsed 9/9 ja Chromiumi käitumiskatsed 14/14 läbisid. ESLint ja värske Next 16.4.6 tootmisbuild läbisid. 1122 rakenduse/config sisendfaili ei muutunud build’i ajal.",
-    "Brauseris kasutati päris eestikeelset koostajat, sobitamise tööriista, sessiooni, pildivoogu ja salvestatud versiooni ühist eelvaadet. 320/390/1280 pikslil sobituse ja eelvaate suhted kattusid; viis ekraanipilti vaadati üle. Konto ja IndexedDB-pood olid sünteetilised, halduri täielikku sessiooni ega päristeenuseid ei katsetatud. Väliseid päringuid ja lehevigu ei olnud.",
-    "Tõendid: docs/continuity/proofs/advertising-card-fit-20261222/verification.json. Täpse kandidaadi seob paki manifest; senised väljalasked ja andmebaasifailid on muutmata."
+    "190/190 rakendustesti, sealhulgas vormi veateated kahes keeles, ülevaatus, andmete jagamise piirid ja ümbersuunamiste reeglid. TypeScript ja muudetud TS-failide ESLint läbisid.",
+    "17/17 PostgreSQL 17.6 testi. Sama poolelioleva ülevaatuse 1000 kontrollitaotlust andsid ühe loa. 1000 lugemist ei lisanud ühtegi. Viimase koha sai 12 võistlejast üks. Kustutamise, UTC päevavahetuse, ülemineku ja eraldi tagasilugemise katsed läbisid.",
+    "Kohalik Next.js 16.4.6 build hõlmas nelja reklaami API-teekonda ja eraldi testilehte. Chromiumi käivitusfail puudus ja pilvebrauser ei pääsenud testiserverisse. Reacti renderduskatse läbis, brauserikatse on kinnitamata. Sünteetilised andmed, ühtegi päris Lookup-päringut ei tehtud."
   ],
   "production": [
-    "11fb9cf paigaldus lõpetatud: 310 rakendustesti, tööüleandmise kontroll ja build läbisid; üks SQL-paigaldus, sõltumatu lugemise kinnitus ning täpse commit’i push on raportis kinnitatud. Kasutaja ekraanipildil on sama commit Ready / Production.",
-    "Kasutaja kinnitas „kontroll töötab”; saadetud reklaami sisu heakskiit on pildil 22.12 kell 19:09. Pildi ja teksti sobitamise uus kandidaat pole veel kasutaja keskkonda paigaldatud.",
-    "Sihtlingi Web Risk tulemus on kasutaja ekraanipiltidel endiselt kinnitamata. Uut CPU/logi järelkontrolli pole esitatud; neid ei märgita lõpetatuks."
+    "3370317 on GitHubi main ja kasutaja pildil Verceli Ready / Production. Salvestatud „Pilt ja tekst“ sobitused olid omaniku mõlemas vaates alles.",
+    "22.12 hilisem test näitab „Valmis reklaampilt“ eelvaateid 5:1 ja 2:1, õnnestunud lingikontrolli ning sisu heakskiitu. See ei tõenda varasema „Pilt ja tekst“ mõlema lõike vastavust ülevaataja vaates.",
+    "Varasema 403 ainupõhjus, päringute arve, andmebaasi CPU ja logide järelkontroll on kinnitamata. Uus Maci paigaldus, hosted SQL, main-push ja Production vajavad eraldi kinnitust."
   ],
-  "next_action": "Paigalda selqiro-reklaami-pildi-sobitamine-20261222.zip ja kinnita sama commit’i Ready / Production. Vali „Pilt ja tekst”, sobita arvuti- ja telefonipilt, salvesta ning ava mustand uuesti. Vaata mõlemad eelvaated üle ja saada muudetud versioon uuesti kontrolli. Päris Web Risk tulemus ja CPU/logi järelkontroll jäävad eraldi kinnitatavateks sammudeks.",
-  "stop_rule": "Säilita varasemad paketid ja päevikud. See kasutajaliidese pakk ei rakenda SQL-i ega paigalda sõltuvusi. Ebaselge push kinnitatakse eraldi lugemisega. Toorraporteid, võtmeid ega kasutaja reklaamipilte ei lisata lähtekoodi.",
+  "next_action": "Paigalda selqiro-reklaami-paevapiir-20261224.zip selle README ühe käsuga. Kontrolli raportit ja sama commit’i Verceli Ready / Production seisundit. Ava reklaam ja vali „Värskenda tulemust“. Päris sihtlehtede vaatlus vajab seejärel eraldi turvalist võrgukeskkonda.",
+  "stop_rule": "STOP-i korral säilita päevik ja saada just selle jooksu raport või raporti puudumisel STOP-rida. Ära korda ebaselget kirjutust, pushi ega 22.12 päringut. Hoia vanad pakid alles.",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
@@ -28,11 +27,11 @@
   },
   "read_next": [
     "docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.",
-    "docs/architecture/advertising-card-image-fit-20261222.md — kaardi paigutus, sobitamine, versioon ja ühilduvus.",
-    "scripts/releases/advertising_card_fit/README.txt — uue paki paigaldamine ja kasutuskatse.",
-    "src/features/advertising-draft/README.md — mustand, pildid, sobitamine ja salvestamine.",
-    "docs/architecture/advertising-review-hardening-20261222.md — kinnitatud aegumise parandus ja CPU diagnoosi tõendipiir.",
-    "docs/architecture/advertising-link-safety-20261221.md — eraldi Web Risk seadistus ja piirid."
+    "scripts/releases/advertising_lookup_budget/README.txt — Maci paigaldus ja taastamine.",
+    "supabase/releases/advertising-lookup-budget-v1/README.md — UTC päevapiir ja üleminek.",
+    "docs/architecture/advertising-destination-20261224.md — sihtlink, suunamiste reeglid ja puuduva võrgukontrolli piir.",
+    "docs/continuity/proofs/advertising-link-safety-checked-20261224.md — senine kasutuskatse ja kulupiirid.",
+    "docs/continuity/proofs/advertising-card-fit-acceptance-20261222.json — paigaldus ja pildisobitus."
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",
@@ -63,11 +62,11 @@
     "Kohalik reklaam: kuni 50 km asulast; mustandivalikus 10/25/50 km, eeltäide 25 km, sama riigi serveris kinnitatud city/locality keskpunkt. GPS/IP-d ei tuletata; avalik sobitamine ja kaart on edasiarendus. top_ad vahetuse kavand: õiglane esimene valik, 15 s nähtavalolekut, Peata/Jätka ja suhtluspausid; featured jääb käsitsi keritavaks. AI vajab kvaliteeditõendit ja inimkontrolli; Web Risk ei järgi ise suunamisi ega alusta ajastatud jälgimist. Viga ei ava avaldamist.",
     "Valmis reklaampilt: arvuti 5:1 ja telefon 2:1, põhipilt ning vabatahtlik telefonipilt. Puuduva telefonipildi korral kasutatakse põhipilti. Kogu pilt on vaikevalik; Täida raam võib teksti kärpida. Mõlemas vaates puudub eraldi nähtav pealkiri/kirjeldus; lühike kirjeldus on ainult ekraanilugejale. Pilt ja tekst näitab teksti ning toetab samu kahte pilti. Kujunduse vahetus säilitab teksti ja pildid. V1/V2 taastub kaardina, V3 leping säilib. Eelvaade linki ei ava; avalik näitamine on eraldi töö.",
     "Käsitsi ülevaatus kehtib ainult täpsele kontole salvestatud terviklikule mustandile; uus salvestus aegub vana otsuse. Päris aktiivne admin_users õigus kontrollitakse serveris; näidisadmin ei ole andmeallikas. Kadunud kirjutusvastust kinnitatakse lugemisega, mitte automaatse kordusega. Vanast loomefailist/pildist eraldi koopiat ei säilitata. Ajalooline linkCheck=not_configured säilib protokolli ühilduvuseks; eraldi privaatne lingikontroll näitab värsket tulemust. publishable=false jääb ka sisulisel heakskiidul; uut administraatorit, avalikku reklaami ega Energy kulu ei lisata. 21.12 täpsustus: uus heakskiit saadab/salvestab põhjenduseks NULL; parandamiseks saatmine nõuab trimmitud 10–1000 märki. Varasem kehtiv heakskiidumärkus säilib. 22.12: teadaolev aegumine või õiguse kadu eemaldab kogu vana detaili. Uuesti saatmine on teadlik; tahtlik konflikt PT409 ei käivita tehingu kordamist.",
-    "Web Risk Lookup saadab Google’ile ainult avaliku salvestatud sihtlingi. Töö reserveeritakse enne päringut; aegumine, korduskatsed, kvoot ja õigused jõustatakse serveris. Teadaoleva ohu puudumine ei tõenda lehe ohutust. Ühtegi sihtlehte ei avata meie rakendusserveris ning reklaami avaldamist ei lubata selle tulemuse põhjal.",
-    "Pildi ja tekstiga reklaami sobitus: arvuti ruut 1 : 1, telefon 2 : 1, sõltumatud contain/cover/focus/zoom; tööriist ja ühine eelvaade kasutavad samu suhteid igal laiusel. Rakenda muudab kohalikku mustandit, Salvesta muudab sisurevisjoni ja nõuab uut kontrolli. Varem salvestatud fit-väärtused rakenduvad kaardile; kaardi AI hindab algpilte, mitte renderdatud lõikeid."
+    "Web Risk Lookup kontrollib ainult salvestatud avalikku sihtlinki. Uus saatmine võib algatada ühe esmase kontrolli. Värskendamine ja aegumine välispäringut ei käivita. Sama ülevaatuse muutumatu versiooni ohuleiuta tulemus kehtib tund aega. Ohu puudumine nimekirjades ei tõenda lehe ohutust ega anna avaldamisluba.",
+    "Pildi ja tekstiga reklaami sobitus: arvuti ruut 1 : 1, telefon 2 : 1, sõltumatud contain/cover/focus/zoom; tööriist ja ühine eelvaade kasutavad samu suhteid igal laiusel. Rakenda muudab kohalikku mustandit, Salvesta muudab sisurevisjoni ja nõuab uut kontrolli. Varem salvestatud fit-väärtused rakenduvad kaardile; kaardi AI hindab algpilte, mitte renderdatud lõikeid.",
+    "Reklaami sihtlingi kontroll nõuab otsest avalikku HTTPS-aadressi. Kahtlast aadressi ei saadeta välisele teenusele. Katsetes on kuni kolm sama päritoluga HTTP-suunamist ja kuni kümme minutit kehtiv vaatlus. Ahel ega sihtleht ei saa automaatset avamis- või avaldamisluba."
   ],
   "environment": [
-    "Rakenduse sõltuvused säilivad. Kohalik build kasutas ainult sünteetilist avalikku Supabase seadistust. Päris Google võtmeid ega teenuseid kohalikes katsetes ei kasutatud.",
-    "Web Risk serveriseaded GOOGLE_WEB_RISK_API_KEY ja SELQIRO_AD_LINK_CHECK_ENABLED=1 jäävad eraldi; NEXT_PUBLIC võtit ei lisata. Paigaldaja neid ei loe ega kirjuta. Ligipääsuandmed ja toorpaigaldusraportid ei kuulu lähtekoodi."
+    "Web Risk kasutab privaatseid serveriseadeid GOOGLE_WEB_RISK_API_KEY ja SELQIRO_AD_LINK_CHECK_ENABLED=1. 24.12 ei loetud ega muudetud nende väärtusi. Arveldust ja teenuse tegelikku kulu ei kontrollitud Google’i kontol."
   ]
 }

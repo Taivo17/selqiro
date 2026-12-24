@@ -1,0 +1,98 @@
+{
+  "format": "selqiro_advertising_card_fit_acceptance_v1",
+  "recorded_on": "2026-12-22 Europe/Tallinn",
+  "scope": "Installation, manual content approval, and saved owner desktop/phone fitting confirmed by report and supplied screenshots; fresh reviewer rendering alignment and live link-check result remain open.",
+  "installed_commit": "33703174114fd1538df1f6568942acddc037e697",
+  "installed_tree": "4fec74d96f3e1ab9a1536ec1af3516d0bd19318b",
+  "base_commit": "11fb9cf2f111ce78686b24db0be237225168b98c",
+  "installer_evidence": {
+    "source": "User-supplied installer report; raw report retained outside source repository.",
+    "report_basename": "selqiro-reklaami-pildi-sobitamine-20261222-raport-20261222-175213Z-0b5c4a43df9f.json",
+    "report_sha256": "54d822a57bffc79a88ecc37544b363fc28c80c7e3fa550e1d052b5c21d074d41",
+    "manifest_sha256": "02a3f83f681f1422408d4864328a49f310f715343adbdfff1af3af8c5bcd463e",
+    "stage": "complete",
+    "started_at": "2026-12-22T17:51:09.750+00:00",
+    "finished_at": "2026-12-22T17:52:13.586+00:00",
+    "push": "verified",
+    "dependency_install": "not_performed",
+    "tests": {
+      "tests": 101,
+      "suites": 0,
+      "pass": 101,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": "passed",
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "last_stop": null,
+    "vercel_report_value": "READY_NOT_CHECKED",
+    "browser_report_value": "NOT_CHECKED"
+  },
+  "independent_repository_read": {
+    "method": "git ls-remote origin refs/heads/main with verified TLS",
+    "observed_sha": "33703174114fd1538df1f6568942acddc037e697"
+  },
+  "user_screenshot_evidence": {
+    "deployment": {
+      "commit_abbreviation": "3370317",
+      "environment": "Production",
+      "status": "Ready",
+      "source": "User screenshot; not a live Vercel API observation."
+    },
+    "manual_review": {
+      "submitted_local": "2026-12-22 20:29",
+      "approved_local": "2026-12-22 20:31",
+      "timezone": "Europe/Tallinn",
+      "observed_status": "Sisu heaks kiidetud",
+      "queue_empty_after_approval": true
+    },
+    "fit_alignment": {
+      "status": "not_yet_confirmed",
+      "observation": "Earlier owner previews appear frame-filled and explicitly show unsaved changes; later review previews show whole images with spare frame space. The screenshots do not prove identical saved versions or loaded client builds."
+    },
+    "communication_language": {
+      "status": "not_yet_confirmed",
+      "observation": "Earlier owner form shows Eesti; later review shows English. The earlier unsaved form does not establish language selected at submission."
+    }
+  },
+  "source_review": {
+    "status": "No demonstrated omission of saved presentation or submitted communication language found in current code.",
+    "save_path": "DraftSession.save and browser/server stores verify exact serialized fields on readback; SQL retains chosen_fields unchanged.",
+    "review_path": "The complete fields string is bound to the review snapshot. Admin parses the stored fields and passes them to the shared AdvertisingPreview, which applies presentation[mode].",
+    "previous_client": "At parent 11fb9cf the card component always used object-contain. A still-open old admin tab is a possible explanation, not a confirmed cause.",
+    "language": "Communication language is local submission-form state, sent and verified when submitting; it is not part of saved creative fields.",
+    "production_data_read": false,
+    "runtime_changes_made": false,
+    "approved_detail_navigation": "The current admin page initializes selection in memory and only opens IDs from the pending queue. After approval, a full browser reload clears the selected detail and the approved item is not available in that queue. Do not instruct the user to reopen this approved detail through the pending queue."
+  },
+  "next_check": [
+    "Saved owner desktop and phone screenshots have now been supplied; do not ask for the same owner fitting check again.",
+    "Use the visible Kontrolli uuesti action once for the current approved saved review. Wait for its result; Värskenda tulemust only reads saved state if needed. No creative edit or resubmission is required.",
+    "If a fresh link check remains inconclusive, inspect the current attempt and bounded provider/server failure category before changing configuration or code.",
+    "For the next deliberately submitted test, reload the admin page before opening its pending review and compare both layouts with the saved owner draft before approving.",
+    "An approved admin detail cannot currently be reopened from the pending queue after a full browser reload. Do not invalidate an approved version merely to recover that screen."
+  ],
+  "still_open": [
+    "The supplied Web Risk panel remains inconclusive; content approval does not establish destination safety or public publication.",
+    "No new CPU or database-log follow-up evidence was provided.",
+    "Card AI assistance receives original images rather than rendered desktop/mobile crops; screenshot disclosure is consistent with that scope."
+  ],
+  "privacy": "No advertisement images, personal content, credentials, or raw installation report are included in this repository proof.",
+  "followup_2101_local": {
+    "source": "User screenshots supplied after the requested saved-owner reopen/reload check; no automated browser refresh observed.",
+    "saved_owner_state": "Salvestatud sinu kontole · 22. dets, 20:28; save action disabled; approved review submitted 20:29 and decided 20:31 is still attached.",
+    "desktop_fit": "Frame-filled image remains visible in the saved owner view.",
+    "phone_fit": "Frame-filled image remains visible in the saved owner phone view.",
+    "separate_phone_image": "Not selected; the UI states that the main image is also used on phone.",
+    "assessment": "Saved owner fitting is supported. Prior unsaved-only explanation no longer suffices to dismiss the older owner/reviewer difference; old admin bundle remains a plausible unconfirmed explanation.",
+    "reviewer_alignment": "The followup admin screenshot shows the link panel, not refreshed desktop/phone previews; alignment is not yet demonstrated.",
+    "link_notice": "The interrupted/inconclusive notice persists and Kontrolli uuesti is visible.",
+    "link_notice_source": "presentation.ts selects interrupted when current bound job is running or unknown and at least 60 seconds old. The current review snapshot cannot reuse an unknown job from another old review. Pending-to-approved retains the same content-bound link evidence.",
+    "link_cause": "Not determined. Runtime interruption, provider timeout/failure, or missing completion may produce this state. Prior AD_REVIEW_CONFLICT is not proven to be the cause."
+  }
+}

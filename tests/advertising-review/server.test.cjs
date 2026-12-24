@@ -143,3 +143,13 @@ test('HTTP projections and media are private no-store; stalled writes stay unkno
   const stalled=await slow.run(request(f.submit()),'submit');assert.equal(stalled.status,503);assert.deepEqual(await stalled.json(),{error:'outcome_unknown'});
   pending.resolve({outcome:'applied',review:f.review()});
 });
+
+test('saved private and indirect destinations stop before submission RPC',async()=>{
+  for(const destinationUrl of ['https://shop.example.com/?auth=private',
+    'https://shop.example.com/?next=https%3A%2F%2Fother.example.com','https://shop.example.com/%0A']){
+    const record=f.record({draft:{...f.record().draft,fields:f.fields({destinationUrl})}});
+    const x=fixture({record});
+    await assert.rejects(x.service.submit('captured',f.submit()),error=>error.code==='input');
+    assert.deepEqual(names(x),['auth','draft']);
+  }
+});

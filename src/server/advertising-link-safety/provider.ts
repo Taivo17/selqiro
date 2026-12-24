@@ -1,5 +1,5 @@
 import "server-only";
-import {normalizeAdvertisingDestination} from "../../entities/advertising-draft/model/destination";
+import {adLinkSafetyTarget} from "./target";
 import {AD_LINK_SAFETY_NO_MATCH_TTL_MS, AD_LINK_SAFETY_THREAT_TYPES, parseAdLinkSafetyResult,
   type AdLinkSafetyResult} from "../../entities/advertising-link-safety/model/protocol";
 import type {AdLinkSafetyConfig} from "./config";
@@ -75,9 +75,8 @@ export function createAdLinkSafetyProvider(config: AdLinkSafetyConfig,
     throw new AdLinkSafetyProviderError("invalid_result", false);
 
   return Object.freeze({async lookup(url: string, signal?: AbortSignal): Promise<AdLinkSafetyResult> {
-    const destination = normalizeAdvertisingDestination(url);
-    if (!destination || url !== url.trim()) throw new AdLinkSafetyProviderError("invalid_result", false);
-    // Validate with the shared normalizer, but send the exact saved spelling.
+    if (!adLinkSafetyTarget(url)) throw new AdLinkSafetyProviderError("invalid_result", false);
+    // Validate with the shared guard and send the exact saved spelling.
     // The durable cache and admission keys bind this same URI string.
     if (signal?.aborted) throw new AdLinkSafetyProviderError("provider_failed", false);
 

@@ -1,5 +1,6 @@
 import { isLocationCountry } from "../../../entities/location/model/countries";
-import { ADVERTISING_DESTINATION_MAX_LENGTH, normalizeAdvertisingDestination } from "./destination";
+import { ADVERTISING_DESTINATION_MAX_LENGTH } from "./destination";
+import { reviewDestinationTarget } from "../../../entities/advertising-draft/model/reviewDestination";
 import {DEFAULT_AD_DRAFT_PRESENTATION, LEGACY_AD_DRAFT_PRESENTATION, parseAdDraftPresentation,
   type AdDraftPresentation} from "../../../entities/advertising-draft/model/presentation";
 
@@ -101,7 +102,7 @@ export function validateAdvertisingDraftFields(fields: AdvertisingDraftFields): 
   else if (headline.length > ADVERTISING_DRAFT_LIMITS.headline) issues.headline = "headlineTooLong";
   if (!description.trim() && fields?.presentation?.format !== "banner") issues.description = "descriptionRequired";
   else if (description.length > ADVERTISING_DRAFT_LIMITS.description) issues.description = "descriptionTooLong";
-  if (!normalizeAdvertisingDestination(fields?.destinationUrl)) issues.destinationUrl = "destinationInvalid";
+  if (!reviewDestinationTarget(fields?.destinationUrl)) issues.destinationUrl = "destinationInvalid";
   if (!isLocationCountry(fields?.countryCode)) issues.countryCode = "countryRequired";
   if (!fields?.surface || !surfaces.includes(fields.surface)) issues.surface = "surfaceRequired";
   if (fields?.scope === "local" && (!fields.centerId || !centerId(fields.centerId))) issues.centerId = "placeRequired";

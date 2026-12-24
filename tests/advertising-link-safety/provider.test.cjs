@@ -203,3 +203,13 @@ test('a rejected body read fails closed and leaves no locked response body', asy
   await assert.rejects(x.provider.lookup(url), error => error.code === 'provider_failed' && error.message === 'provider_failed');
   await tick(); assert.equal(body.locked, false);
 });
+
+test('provider rejects nested links and private or malformed targets before network activity',async()=>{
+  const {provider,calls}=fixture();
+  for(const suffix of ['?next=//other.example.com', '?destination=https%3A%2F%2Fother.example.com',
+    '?next=javascript%3Avoid(0)', '#access_token=secret', '?Authorization=secret', '/%25ff']){
+    await assert.rejects(provider.lookup('https://shop.example.com/'+suffix),
+      error=>error.code==='invalid_result' && !error.uncertain);
+  }
+  assert.equal(calls.length,0);
+});

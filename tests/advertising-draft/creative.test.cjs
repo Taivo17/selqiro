@@ -143,3 +143,34 @@ test('local target accepts only three bounded radii and an explicit center while
     assert.throws(() => serialize(valid({scope: 'local', ...extra})), /advertising_draft_invalid/);
   }
 });
+
+test('editing preserves a rejected destination and the user can replace it with a direct campaign URL', () => {
+  for (const suffix of ['?password=secret','?url=%2F%2Fother.example.com','?next=+https://other.example.com','#code=secret']) {
+    const draft = valid({destinationUrl:'https://shop.example.com/'+suffix});
+    assert.equal(validate(draft).destinationUrl,'destinationInvalid');
+    assert.deepEqual(parse(serialize(draft)),draft);
+  }
+  assert.deepEqual(validate(valid({destinationUrl:'https://shop.example.com/õli?utm_source=selqiro&id=3'})),{});
+});
+
+test('the real destination field links the localized error and clears it after correction', () => {
+  const {language} = require('../helpers/jobs-public-loader.cjs');
+  const {React,renderToStaticMarkup} = require('../publication-followup-v1/client-render-runtime.cjs');
+  for (const locale of ['et','en']) {
+    const view = loader({'src/shared/i18n/V2LanguageProvider.tsx':language(locale)});
+    const Fields = view('src/features/advertising-draft/components/AdvertisingFields.tsx').default;
+    const messages = view('src/features/advertising-draft/model/messages.ts').advertisingDraftMessages[locale];
+    for (const rejected of [true,false]) {
+      const fields = valid({destinationUrl:'https://shop.example.com/' + (rejected?'?token=private':'?id=3')});
+      const issues = validate(fields);
+      const html = renderToStaticMarkup(React.createElement(Fields,{fields,disabled:false,onChange(){},
+        issues:issues.destinationUrl?{destinationUrl:messages[issues.destinationUrl]}:{}}));
+      const input = html.match(/<input[^>]*name="destinationUrl"[^>]*>/)?.[0];
+      assert.ok(input && input.includes('aria-invalid="'+rejected+'"'));
+      assert.ok(html.includes(messages.destinationHelp));
+      assert.equal(html.includes(messages.destinationInvalid),rejected);
+      assert.equal(input.includes('destinationUrl-issue'),rejected);
+      assert.ok(!html.includes('href="https://shop.example.com/'));
+    }
+  }
+});

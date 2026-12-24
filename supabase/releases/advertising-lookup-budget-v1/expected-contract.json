@@ -1,0 +1,61 @@
+{
+  "format": "selqiro-profile-news-release-contract-v1",
+  "source_base_commit": "33703174114fd1538df1f6568942acddc037e697",
+  "baseline_sha256": "f14d41133e26f23ba65f83f0b69a8fa6b2f79a30d2fca495b258c10fd86508f2",
+  "installed_sha256": "73ab925de5054add0fa1eaaef926bf7cb66153845d3d7b09069d350c9200e1bf",
+  "sql_sha256": {
+    "preflight.sql": "3a693da64d4baf7b399789ff1b2be0040c2e954d54d3762a43b7281dadb190c2",
+    "apply.sql": "dd08f99ea53115f1c1e235cd2e5c72048ea9bcc144b3551e64df75a440ff27f6",
+    "verify.sql": "dff3b268100d416b504f6a176eba1c0068e844ba17ad61376f1fcf48c7b7c99d"
+  },
+  "source_sha256": {
+    "changes.sql": "131e11020b18ee87a24b34dee7f0492a7c5b5ae7db3dfb8d9255c831e037e7e6"
+  },
+  "retained_source_sha256": {
+    "supabase/releases/advertising-review-hardening-v1/expected-contract.json": "662cbb70e718136532307be2f9e743e13ea2b17ed6eb5439a677e8f5235c88ce",
+    "supabase/releases/advertising-review-hardening-v1/cli-pin.json": "9b4e2d9968d49ec10338d13d6009840d2bf6d4c4028985704e0f4c076639e7bf",
+    "supabase/releases/advertising-review-hardening-v1/catalog-query.sql": "0428759bc1b38dc5e6e3c402746631c1c2ccafce648a0ab5aa1188f50d158488",
+    "supabase/releases/advertising-review-hardening-v1/execution-prerequisite.sql": "1e8d16cd3de153a9cc53a789a3bbca09140906b7e0ffd5843fc9fb09dce522f6",
+    "supabase/releases/advertising-review-hardening-v1/after-catalog.json": "746e20945c8a4d75a7f31300d5677efd571fec16ebec4378080bb72980b4df36"
+  },
+  "retained_catalog_sha256": "f14d41133e26f23ba65f83f0b69a8fa6b2f79a30d2fca495b258c10fd86508f2",
+  "receipt_keys": [
+    "format",
+    "run_nonce",
+    "stage",
+    "state",
+    "recognized",
+    "news_verified",
+    "authority_verified",
+    "read_only",
+    "baseline_sha256",
+    "installed_sha256"
+  ],
+  "new_provider_resources": false,
+  "installer_deletes_user_content": false,
+  "public_advertising": "closed",
+  "paid_activation": "closed",
+  "manual_review_only": true,
+  "ai_can_decide": false,
+  "ai_can_publish": false,
+  "link_check_can_publish": false,
+  "storage_change": false,
+  "new_private_tables": 1,
+  "new_service_rpc_count": 0,
+  "changed_functions": [
+    "public.claim_advertising_link_safety_v1(uuid,uuid,text,uuid,uuid,uuid,text)"
+  ],
+  "new_private_functions": [
+    "advertising_link_safety_private.charge_lookup()"
+  ],
+  "new_trigger": "advertising_lookup_budget",
+  "global_limit": 500,
+  "retained_actor_limit": 20,
+  "clock": "UTC",
+  "initial_count": "Existing lookup reservations for the current UTC day",
+  "automatic_retry": false,
+  "exact_version_guards_retained": true,
+  "current_snapshot_guards_retained": true,
+  "catalog_source": "PostgreSQL 17.6 with the exact advertising-review-hardening-v1 catalog query.",
+  "historical_receipt_field": "news_verified denotes this exact advertising release and valid budget state."
+}

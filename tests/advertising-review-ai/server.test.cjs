@@ -12,6 +12,7 @@ const reverse=value=>Array.isArray(value)?value.map(reverse):value&&typeof value
 function fixture(options={}){
   const events=[],state={analysis:null,composition:null,revoked:false},web=Buffer.from('verified-private-image'),phoneWeb=Buffer.from('verified-private-phone-image');
   const review=f.review({communicationLanguage:'fi'}),initial=f.record();
+  if(options.url)initial.draft.fields=f.fields({destinationUrl:options.url});
   let record=options.phoneImage?{...initial,draft:{...initial.draft,mobilePhoto:f.photo({id:f.V,name:'phone.webp'})}}:initial;
   const transport={authenticate:async(token,user)=>{events.push(['auth',token,user]);if(state.revoked)throw new AdDraftError('unauthorized');return options.wrongUser?f.I:f.U;},
     rpc:async(name,args)=>{
@@ -209,4 +210,14 @@ test('AI transport confines service credentials to allowlisted project RPCs and 
   await assert.rejects(transport.rpc('decide_advertising_review_v2',{}),e=>e.code==='unavailable');
   const hidden=createAdReviewAiTransport(config,async()=>new Response(JSON.stringify({message:'private table content',code:'42501'}),{status:403}));
   await assert.rejects(hidden.rpc('read_advertising_review_ai_v1',{}),e=>e.code==='outcome_unknown'&&!e.message.includes('private'));
+});
+
+test('an older saved private destination interrupts analysis before any image or provider read',async()=>{
+  for(const mode of ['owner','admin']){
+    const x=fixture({url:'https://example.com/?session_id=private'});
+    if(mode==='admin')await x.service.analyze('captured',f.analyze());
+    else await (await x.service.prepareAutomatic('captured',f.actor,x.review)).run();
+    assert.equal(x.state.analysis.error,'interrupted');
+    assert.ok(!names(x).some(name=>/photo|render|provider/i.test(name)));
+  }
 });

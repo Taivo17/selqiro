@@ -1,4 +1,5 @@
 import "server-only";
+import {reviewDestinationTarget} from "../../entities/advertising-draft/model/reviewDestination";
 import {randomUUID} from "node:crypto";
 import {AdDraftError, adDraftFail, copyAdDraftRead, parseAdDraftFields, type AdDraftActor, type AdDraftRecord} from "../../entities/advertising-draft/model/protocol";
 import type {AdReview, AdReviewDetail} from "../../entities/advertising-review/model/protocol";
@@ -77,6 +78,9 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
       const detail = await saved(token, c, mode, signal), record = binding(c, detail.review, detail.record);
       active(signal);
       if (job.kind === "analysis") {
+        // Older submissions may predate the current disclosure guard.
+        const f = parseAdDraftFields(record.draft.fields);
+        if (!reviewDestinationTarget(f.destinationUrl)) return adDraftFail("refused");
         const photo = record.draft.photo, mobilePhoto = record.draft.mobilePhoto;
         const readPhoto = (photoId: string) => mode === "admin"
           ? reviews.adminPhoto(token, {...actor(c), reviewId: c.reviewId, expectedVersion: c.expectedVersion, photoId}, signal)
@@ -89,7 +93,6 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
         // Final current-version read before sending private bytes to the provider.
         const current = await saved(token, c, mode, signal);
         if (JSON.stringify(current.record) !== JSON.stringify(record)) return adDraftFail("conflict");
-        const f = parseAdDraftFields(record.draft.fields);
         const fields = {advertiserName: f.advertiserName, headline: f.headline, description: f.description,
           destinationUrl: f.destinationUrl, countryCode: f.countryCode, surface: f.surface, scope: f.scope, radiusKm: f.radiusKm,
           communicationLanguage: detail.review.communicationLanguage, mobileUsesSeparateImage: !!mobile,

@@ -1,3 +1,46 @@
+## 24.12.2026 — Web Riski sõltumatu päevapiir ja reklaami sihtaadress
+
+Kasutaja kinnitas päevase loenduri ja seejärel sihtlehtede ning suunamiste
+turvatöö. Paigaldatud alus on 3370317. Tööharu
+`work/reklaami-paevapiir-20261224` sisaldab ka 513719e üleandmist ja tõendeid.
+
+Üks uus privaatne andmebaasirida loeb kuni 500 välispäringu broneeringut
+UTC päeva kohta. Kustutamine kohta tagasi ei anna. Esmane arvestus katab
+paigalduspäeva allesolevaid töid. Konto 20 piir ja vahemälu säilivad.
+Täpne tööpõhimõte on failis
+`supabase/releases/advertising-lookup-budget-v1/README.md`.
+
+Otselingi reegel rakendub reklaamivormis, serveris ülevaatusele saatmisel,
+Web Riski liideses ja vana ülevaatuse analüüsi eel. Suhteliste suunamiste,
+päritolu, tsüklite, aegumise ja versioonisidumise testid kasutavad etteantud
+vastuseid. Ühtegi sihtlehte ei avata. Vaata
+`docs/architecture/advertising-destination-20261224.md`.
+
+Läbisid 190 rakendustesti, 17 PostgreSQL 17.6 testi ning muudetud TypeScripti
+kontrollid. Sama reklaamiversiooni 1000 taotlust ja 1000 lugemist kulutasid
+ühe koha. Nelja reklaami-API ja testvormi kohalik Next.js build läbis.
+Kohalik Chromium puudus ja eraldi brauser ei ulatunud testiserverini.
+Päris vormi Reacti väljundit kontrolliti mõlemas keeles.
+Maci kontrollid, pilvebaas, main, Production ja brauseris kasutamine vajavad
+eraldi kinnitust. Varasemaid pakke ei muudeta.
+
+## 24.12.2026 — Web Riski kasutuskatse ja korduspäringute piirid
+
+22.12 kasutajapildid kinnitavad arvelduskonto sidumist ja edukat sihtlingi
+kontrolli kell 22.09. Sisu kiideti heaks kell 22.11. Reklaam jäi avaldamata.
+Paigaldatud versioon on 3370317. Omaniku varasema „Pilt ja tekst“ sobituse
+tõend ja hilisema valmis reklaampildi eelvaated puudutavad eri versioone.
+
+40 kliendi, protokolli ja teenuseliidese testi läbisid. Eraldatud PostgreSQLi
+katses sai sama versiooni 1000 taotlusest välispäringu loa üks. Aegunud
+tulemuse lugemine uut tööd ei alustanud. Päevapiirid toimisid ka võistlevate
+päringutega. Ülevaatuse rea füüsiline kustutamine eemaldas seotud arvestuse.
+Eraldi päevase koguarvu ettepanek ja katsete täpne ulatus on kirjas failis
+`docs/continuity/proofs/advertising-link-safety-checked-20261224.md`.
+
+Uuendati tööjärge, genereeritud üleandmist ja logi. Rakendus, põhiharu,
+pilvebaas, teenuste seaded ja varasemad paigalduspakid jäid samaks.
+
 ## 14.12.2026 — Minu ala lühivaated ja kustutamine Productionis vastu võetud
 
 Maci 14.12 kell 10:08:32 Tallinn lõpetatud raport (SHA-256
