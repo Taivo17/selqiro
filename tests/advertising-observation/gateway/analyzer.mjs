@@ -103,5 +103,5 @@ export async function startAnalyzer(directory, signal) {
     await close();
     return null;
   }
-  return Object.freeze({assess, close});
+  return Object.freeze({assess, close, pid:child.pid});
 }

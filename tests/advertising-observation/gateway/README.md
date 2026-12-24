@@ -1,35 +1,50 @@
-# Ühe päringuga võrgulüüsi kohalik katse
+# Ühe päringuga lüüsi tulemüürikatse
 
-24.12.2026 · Jätk eralduskatsele 02b19aa
+24.12.2026 · Jätk kohaliku lüüsi katsele 91b6923
 
-Kontrollitakse, kas kinnitatud otselingi loaga saab teha kuni ühe HTTPS-päringu
-ja anda vastuse sisu võrguühenduseta protsessile. Katses kasutatakse ainult
-kohalikku näidislehte ja ajutist sertifikaati. Avaliku veebi jaoks ühendust
-ei looda. Siin pole paigalduskäsku.
+Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
+annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
+ainult kohalikku näidislehte ja ajutist sertifikaati. See ei muuda arvuti
+üldisi tulemüürireegleid ega ühenda lüüsi portaaliga.
 
-## Töö käik
+## Kuidas lüüs ühenduse saab
 
 1. Katse käivitab näidislehe juhuslikul kohalikul pordil. Iga töö saab uue
-   lüüsiprotsessi. Sellele ei edastata väljastaja andmebaasiühendust.
-2. Lüüs käivitab eraldi HTML-kontrollija. Alles pärast Linuxi filtriga
-   protsessi valmisolekut küsitakse väljastajalt ühekordne luba.
-   Taotlus sisaldab ainult tegevuse nime. Väljastaja valib töö ja vastab
-   selle töö kontrollitud andmetega.
-3. Lüüs kasutab kontrollitud otselingi versiooni. Katses asendab kohalik
-   adapter nimelahenduse ning lubab üksnes näidisteenuse kindla tee ja
-   ajutise sertifikaadi. Katse loeb eraldi ühendused ja päringud.
-4. Õigust kontrollitakse enne aadressi lahendamist, enne ühendust, enne
+   lüüsiprotsessi. Loa väljastaja andmebaasiühendus jääb sellest välja.
+2. Lüüs valmistab ette TLS-i ja eraldi võrguühenduseta HTML-kontrollija.
+   Seejärel rakendab lüüs kõigile enda lõimedele Linuxi süsteemikutsete
+   filtri ja kontrollib keelde. Kui see ei õnnestu, ei küsita luba.
+3. Vahendaja aktsepteerib ainult töö alustamise ja loa lugemise käske.
+   Lüüs ei saa määrata aadressi, porti ega loa tunnust. Vahendaja kontrollib
+   ise töö seost otselingiga ja pärast teist edukat korduslugemist loob
+   ühenduse enda käivitatud näidislehega. Õigus ühendus luua kulub enne
+   ühenduskatset. Ebaselge üleandmine ei käivita korduskatset.
+4. Lüüs kontrollib üleantud ühenduse vastaspoolt. HTTPS-klient saab ühenduse
+   alles pärast sertifikaadi kinnitamist. Puuduv, võõras või korduv üleandmine
+   lõpetab töö. Teist ühendust ega uut nimelahendust ei kasutata.
+5. Õigust kontrollitakse enne aadressi lahendamist, enne ühendust, enne
    HTML-i edastamist ning pärast sisuhinnangu saamist. Loa kadumisel
    jäetakse tulemus kõrvale. Juba saadetud päringut ei saa tagasi võtta.
-5. Ümbersuunamise korral hinnatakse suunda ja peatutakse. Järgmist
-   aadressi ei avata. Tõendita suunamisest, tsüklist ja domeenivahetusest
-   antakse teada eri põhjustega. Asukoha päise väärtus jääb lüüsiprotsessi.
-6. Kontrollijale saadetakse ainult tervikliku HTML-i baidid. Ta ei saa
-   aadressi, päiseid, loa andmeid ega võimalust järgmist päringut tellida.
-   Tagasi võetakse üks lubatud hinnang. Töö lõpptulemus jätab nii avamise
-   kui avaldamise keelatuks.
+6. Ümbersuunamisel lüüs peatub. Kontrollijani jõuavad üksnes tervikliku
+   HTML-i baidid. Tulemus ei luba linki avada ega reklaami avaldada.
 
-## Piirid
+## Mis on tõendatud
+
+- Kaks kohalikku TCP-teenust võtsid kontrollühenduse vastu. Üks neist
+  jäljendas andmebaasi kuulavat porti. Otseühenduse katse sama filtriga
+  eraldi protsessist andis mõlemale veakoodi `EPERM`. Kummalegi ei
+  lisandunud ühtegi ühendust. Päris andmebaasi selleks ei kasutatud.
+- Unix-pesa avamine ja UDP-pordi sidumine andsid samuti `EPERM`. Nende
+  puhul võivad kehtida ka katsekeskkonna enda keelud. Kättesaadavust
+  enne filtrit nõuab katse mõlemalt TCP-teenuselt.
+- Filtriga lüüs sai loa alusel näidislehe vastuse. Kaks samaaegset
+  taotlust ja hilisem kordus tegid ühe loa kohta ühe HTTPS-päringu.
+  Vale sertifikaadi korral jäi HTTP-päringute arv nulliks.
+
+Piirang algab pärast usaldatud käivitust. Filter keelab uute ühenduste
+loomise. Juba üle antud ühenduse kasutust, päringu teed ja päringute arvu
+kontrollib rakendus. Vahendaja jääb usaldatud protsessiks. Katse ei tõenda
+pilvevõrgu eraldust ega üldist kaitset pahatahtliku koodi vastu.
 
 | Mõõdik | Piir |
 | --- | --- |
@@ -42,29 +57,22 @@ ei looda. Siin pole paigalduskäsku.
 
 HTTP mahu ületamisel lõpetatakse töö piiri ületava andmeploki saamisel.
 See ei piira TLS-i kätluse ega juba võrgu puhvrisse jõudnud baitide arvu.
-Lüüsi kohaliku sihi piirang on katseprogrammis. HTML-kontrollija võrgu
-ja failide avamise keeld rakendub Linuxi süsteemikutsete filtriga.
-Päris lüüsi väljuva liikluse piiramine võrgu tasandil vajab eraldi tõendit.
 
 ## Kordamine
 
 Kasuta Linuxi x86-64 keskkonda Node.js 24-ga. Vajalikud on eelmise
-[eralduskatse](../isolation/README.md) eeldused, kohalik OpenSSL ja
-olemasolev ajutise PostgreSQL-i testikeskkond. Käsk hoidla juurkaustas on
+[eralduskatse](../isolation/README.md) eeldused, kohalik OpenSSL,
+C-kompilaator ja ajutine PostgreSQL-i testikeskkond. Käivita hoidla juurkaustas
 
 ```sh
-node --test --test-concurrency=3 tests/advertising-observation/gateway/*.test.mjs tests/advertising-observation/isolation/*.test.mjs tests/advertising-destination/{observe,exchange,directAuthority}.test.cjs
+node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Kõik 80 testi läbisid Node.js 24.24.0-ga. Neist 33 olid uued lüüsi ja
-eraldatud sisukontrolli katsed. 20 varasemat eralduskatset ning 27 loa,
-vaatluse ja HTTPS-i katset kontrollisid muudetud ühiseid mooduleid.
+Kõik 41 testi läbisid Node.js 24.24.0-ga. Järgmises kohalikus katses tuleb
+kontrollida ühe sama päritoluga ümbersuunamise eraldi ohutõendit ja
+ühekordset ühendusluba. Esimese aadressi luba teisele ei laiene.
 
-Kaks samaaegset taotlust ja hilisem kordus tegid ajutise PostgreSQL-i
-ühe loa kohta ühe päringu. Pärast tehingu kinnitamist kadunud vastus ei
-avanud ühendust. Täpselt mahupiirile vastavad näited läbisid kontrolli,
-ühe lisabaidiga näited peatati. Viimases katses erines kahe ühesuguse
-HTML-sisuga vastuse puhul ainult edastusvormingu pikkus.
-
-Järgmises katses tuleb kontrollida, et eraldi võrgureegel piirab ka
-lüüsiprotsessi väljapääsu sõltumatult rakenduse enda aadressikontrollist.
+Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
+[seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),
+[Node.js-i ühenduse üleandmine](https://nodejs.org/api/child_process.html)
+ja [TLS](https://nodejs.org/api/tls.html).

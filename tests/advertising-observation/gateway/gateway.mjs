@@ -4,11 +4,12 @@ import {fork} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
 import {prepareAnalyzer} from './analyzer.mjs';
+import {compileFirewall} from './firewall.mjs';
+import {singleConnection} from './connection.mjs';
 import {startOrigin} from './origin.mjs';
 
 const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
 const load = loader();
-const {currentLease} = load('src/server/advertising-destination/authority.ts');
 const {adDraftUuid} = load('src/entities/advertising-draft/model/protocol.ts');
 const bindingKeys = ['reviewId','reviewVersion','draftRevision','checkId'];
 const reasons = new Set([
@@ -31,13 +32,15 @@ function launch(config, binding, transport, signal) {
     return Promise.resolve(failure('reservation_required'));
   const snapshot = Object.fromEntries(bindingKeys.map(key => [key,binding[key]]));
   const child = fork(join(import.meta.dirname, 'process.mjs'), [], {
-    cwd:config.directory, env:{LANG:'C',TZ:'UTC'}, execArgv:[],
+    cwd:config.directory, env:{LANG:'C',TZ:'UTC'},
+    execArgv:['--jitless','--single-threaded','--min-semi-space-size=16','--max-semi-space-size=16'],
     stdio:['ignore','ignore','ignore','ipc'], serialization:'json',
   });
   return new Promise(resolve => {
     const control = new AbortController();
     const deadline = performance.now() + 10_000;
-    let done = false, busy = false, claimed = false, key = null, reads = 0, answer;
+    const permit = singleConnection(config.port,snapshot,transport,control.signal);
+    let done = false, busy = false, locked = false, claimed = false, answer;
     function stop() {
       if (done) return;
       done = true;
@@ -45,9 +48,17 @@ function launch(config, binding, transport, signal) {
       child.kill('SIGKILL');
     }
     const timer = setTimeout(stop, 10_000);
-    const send = value => {
-      if (!done && child.connected) child.send(value, error => {if (error) stop();});
-      else stop();
+    const send = (value,socket) => {
+      if (!done && child.connected) {
+        try {
+          child.send(value,socket,{keepOpen:false}, error => {
+            if (error) {socket?.destroy();stop();}
+          });
+          return;
+        } catch { /* No retry, even if handle delivery is uncertain. */ }
+      }
+      socket?.destroy();
+      stop();
     };
     signal.addEventListener('abort',stop,{once:true});
     child.once('error',stop);
@@ -59,28 +70,28 @@ function launch(config, binding, transport, signal) {
       done = true;
       resolve(ok && answer ? answer : failure(signal.aborted ? 'interrupted' : 'observation_failed'));
     });
-    child.on('message', async message => {
+    child.on('message', async (message,handle) => {
+      if (handle) {handle.destroy?.();return stop();}
       if (busy || done || answer || performance.now()>=deadline) return stop();
+      if (!locked) {
+        if (message !== 'locked') return stop();
+        locked = true;
+        return;
+      }
       // No target, reservation ID, query text or retry count from the process.
       if (message !== 'take' && message !== 'read') {
         answer = resultOf(message);
         if (!answer || (!claimed && answer.reason !== 'observation_failed')) stop();
         return;
       }
-      const take = message === 'take';
-      if (take ? claimed : !key || ++reads > 4) return stop();
       busy = true;
       claimed = true;
-      let plan = null;
       try {
-        const response = await (take ? transport.take(control.signal) : transport.read(key,control.signal));
-        plan = currentLease(response, Date.now());
-        if (plan?.saved.destinationUrl !== 'https://shop.example.com/offer' || plan.redirects.length) plan = null;
-        if (take && plan) key = plan.reservationId;
-      } catch { /* Lost replies never permit a second claim. */ }
-      busy = false;
-      if (performance.now()>=deadline) return stop();
-      if (!done) send(plan);
+        const {plan,socket} = await permit(message);
+        if (done || performance.now()>=deadline) {socket?.destroy();return stop();}
+        send(plan,socket);
+      } catch {stop();}
+      finally {busy = false;}
     });
     send({...config, binding:snapshot});
   });
@@ -89,7 +100,7 @@ function launch(config, binding, transport, signal) {
 export async function openFixtureGateway() {
   const build = prepareAnalyzer();
   let origin;
-  try {origin = await startOrigin();} catch (error) {build.remove(); throw error;}
+  try {compileFirewall(build.directory);origin = await startOrigin();} catch (error) {build.remove(); throw error;}
   const config = {directory:build.directory, port:origin.port, cert:origin.cert.toString('ascii')};
   const lifetime = new AbortController();
   const running = new Set();
