@@ -1,3 +1,21 @@
+## 24.12.2026 — sihtlehe vaatluslubade mahu- ja sageduspiirid
+
+Tööharu `work/reklaami-vaatluspiirid-20261224` jätkab versiooni b18b799.
+Reklaamija konto, sihtlingi host ja kogu portaal saavad eraldi lühiajalise
+ning libiseva 24 tunni piiri. Esialgsed väärtused ja andmete säilimine on
+kirjas failis `supabase/releases/advertising-observation-v1/README.md`.
+
+35/35 kohaliku PostgreSQL-i testi ja testifailide ESLint läbisid. 12 eri
+reklaamija samaaegsest taotlusest lubati 10. Ühe hosti neljast aadressist
+lubati üks. Sama konto era- ja äriprofiil jagasid ühte kohta. Kustutamine
+arvestust ei vähendanud. Puudulik kirjutus või loa aegumine enne lõppvastust
+pööras tehingu tagasi. Täis hostipiir peatas töö enne DNS-päringut.
+
+Kasutati ajutist andmebaasi, sünteetilisi tulemusi ja matkitud võrku.
+Kasutajaliides ja Web Riski loendur jäid muutmata. 74b7117 on jätkuvalt
+Productionis. Pilvebaasi, Maci ega paigalduspakke ei muudetud. Järgneb
+kontrollija eraldatud käituskeskkonna kohalik katse.
+
 ## 24.12.2026 — aegunud sihtlink ja ühekordne sihtlehe kontrolliluba
 
 Kasutaja kolmel kuvatõmmisel 12.59–13.01 on 22.12 sisu heakskiit alles,

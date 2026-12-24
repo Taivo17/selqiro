@@ -1,6 +1,6 @@
 # Reklaami sihtlehe kontrollija
 
-24.12.2026 · Kontrollija 01a29a9 ja tööharu `work/reklaami-kontrolliluba-20261224`
+24.12.2026 · Kontrollija 01a29a9 ja loa b18b799 jätk tööharus `work/reklaami-vaatluspiirid-20261224`
 
 ## Kasutuselevõtu seis
 
@@ -58,7 +58,8 @@ Moodulid paiknevad kaustas `src/server/advertising-destination/`.
 | Kogu töö koos loa lugemistega | 8 sekundit |
 | Vastuse päised | 16 KiB, kuni 80 päist |
 | Lõppvastuse HTML | 128 KiB |
-| Võimalikud HTTPS-päringud | kuni 4 ühe broneeringu kohta |
+| Ühekordse otselingiloa HTTPS-päringud | kuni 1 |
+| Eraldi tõenditega suunamiste katse | kuni 4 HTTPS-päringut |
 
 HTML-i piir rakendub sisule. See ei mõõda kogu võrguliiklust. Staatiline
 kontroll võib märgistada ohutuid lehti ja jätta märkamata peidetud käitumise.
@@ -68,27 +69,37 @@ saadud teksti ohutu HTML-ina ega anna seda automaatselt AI-le.
 
 ## Ühekordne luba algsele aadressile
 
-Tööharus lisandus `directAuthority.ts` ja privaatne andmebaasikandidaat.
+Versioonis b18b799 lisandusid `directAuthority.ts` ja privaatne andmebaasikandidaat.
 Üks kehtiv Web Riski algne kontroll võimaldab ühe töö. Väljastatud luba
 kehtib kuni 60 sekundit ja lõpeb hiljemalt kontrolli aegumisel. Üldine
 kümneminutiline piir jääb vaatluste ülempiiriks. Luba ei laiene järgmisele
 aadressile. Kohalikus katses sai 12 samaaegsest taotlusest loa üks.
 Eraldi testis peatas DNS-i ajal eemaldatud halduriõigus töö enne HTTPS-i.
 
-Õigused, andmete piirid, katse ja puuduolev teenuseühendus on kirjas failis
+## Vaatluslubade arvestus
+
+Kontrollija saab tööd alustada alles pärast ühekordse loa ja kasutuskirje
+kinnitamist samas tehingus. Reklaamija konto, salvestatud sihtlingi host ja
+portaal jagavad sama arvestust. Igal tasemel kehtib korraga lühike sageduspiir
+ja libisev 24 tunni mahupiir. Ühegi piiri täitumine ei käivita korduskatset.
+Kasutuskirje säilib reklaami kustutamisel. 500 Web Riski päringu piir UTC päevas
+on eraldi.
+
+Täpsed katsepiirid, andmete säilimine ja kontrollid on kirjas failis
 `supabase/releases/advertising-observation-v1/README.md`.
 
 ## Enne päris kasutust
 
-Järgmine arendussamm on vaatluste mahu ja sageduse piiramine. Kontrollijat ei tohi panna portaali üldiste ligipääsudega protsessi.
+Järgmine arendussamm on kontrollija eraldi käituskeskkonna kohalik katse.
+Kontrollijat ei tohi panna portaali üldiste ligipääsudega protsessi.
 Võrgupoliitika peab eraldi välistama sisevõrgud, platvormi teenused, metaandmed
 ja volitamata väljumisteed. Lubatud liiklus vajab mahupiiri. Kontrollijal pole
 vaja Supabase’i, Google’i, AI ega makseteenuse võtmeid.
 
 Kohalikul väljastajal puudub ühendus päris teenusega. Töövahendaja peab
 tuvastama halduri ja töötleja ning kinnitama tehingu enne töö üleandmist.
-Eraldi tuleb piirata vaatlusmahtu konto, sihtkoha ja portaali kohta. Praegune
-500 piir käib Web Riski broneeringute kohta. See ei piira teisi HTTP-päringuid.
+Väljastamise aja põhised piirid ei taga võrgupäringute täpset vahet.
+Võrgukihis tuleb kontrollida tegelikku liiklust ja piirata selle mahtu.
 
 Tundmatu suunamise aadressi turvaline üleandmine vajab eraldi tööd.
 Praegune kontrollija peatub ja jätab aadressi tulemusse lisamata. Vajadusel
@@ -107,8 +118,8 @@ loast ilmajäämist, ülemäärast vastust ja pooleli jäänud ühendust. Ahela 
 peatus esimene töö tõendita suunamisel. Eraldi tõenditega töö jõudis teise
 leheni, tuvastas meta-suunamise ja ei teinud kolmandat päringut.
 
-Katsed ei tõenda tootmiskeskkonna võrgueraldust, püsivat tööde jagamist ega
-päris reklaami ohutust. Seotud reeglid on kirjas failis
+Uue arvestuse katsed kasutasid ajutist PostgreSQL-i ja matkitud võrku.
+Need ei tõenda tootmiskeskkonna võrgueraldust ega päris reklaami ohutust. Seotud reeglid on kirjas failis
 `docs/architecture/advertising-destination-20261224.md`.
 
 ## Tehnilised allikad

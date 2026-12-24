@@ -4,10 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {
-  createNativeDatabase, setup, source, fields, readyDraft, submitV2, decideV2,
+  fields, readyDraft, submitV2, decideV2,
   claimLink, finishLink, noMatch, match, admin, ids, invoke,
 } from '../../advertising-review-hardening/sql/fixture.mjs';
-import {installTestBridge} from './fixture.mjs';
+import {approvedObservation, observationDatabase} from './fixture.mjs';
 
 const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
 const dir = 'src/server/advertising-destination/';
@@ -20,12 +20,8 @@ const activity = db => one(db,`SELECT reservations AS charges,
 
 function scenario(name, run) {
   test(name, {timeout:30000}, async () => {
-    const db = await createNativeDatabase();
+    const db = await observationDatabase();
     try {
-      await setup(db);
-      for (const file of ['advertising-lookup-budget-v1/changes.sql','advertising-observation-v1/candidate.sql'])
-        await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n' + source('supabase/releases/' + file) + '\nCOMMIT;');
-      await installTestBridge(db);
       // A genuine owner lookup before the admin decision. The version changes
       // at approval. Identical reviewed content must not cost a new lookup.
       const draft = await readyDraft(db,{creative:fields({destinationUrl:url})});
@@ -130,3 +126,16 @@ scenario('an active warning on another review of the URL invalidates the respons
   assert.deepEqual(events,direct);
   assert.deepEqual(await activity(db),{charges:2,jobs:2,grants:1});
 });
+
+scenario('a different job has used the host slot, so the worker cannot perform even a DNS lookup',
+ async ({db,worker,events})=>{
+   const args = await approvedObservation(db,'https://SHOP.example.com:443/elsewhere',
+     {user:ids.businessUser,identity:ids.businessIdentity});
+   assert.ok(await invoke(db,'observation_take',args));
+   const run = await worker();
+   assert.deepEqual(await run(),outcome('reservation_required'));
+   assert.deepEqual(events,[]);
+   assert.deepEqual(await activity(db),{charges:2,jobs:2,grants:1});
+   const usage = await one(db,'SELECT count(*)::int AS n FROM advertising_observation_private.usage_events');
+   assert.equal(usage.n,1);
+ });

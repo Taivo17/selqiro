@@ -17,6 +17,57 @@ CREATE TABLE advertising_observation_private.reservations (
 ALTER TABLE advertising_observation_private.reservations ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON advertising_observation_private.reservations FROM PUBLIC, anon, authenticated, service_role;
 
+-- An admission is spent even if the review, job or reservation later disappears.
+-- No foreign keys, raw account identifiers, hosts, paths or query strings.
+CREATE TABLE advertising_observation_private.usage_events (
+ check_key bytea PRIMARY KEY CHECK (octet_length(check_key)=32),
+ owner_key bytea NOT NULL CHECK (octet_length(owner_key)=32),
+ host_key bytea NOT NULL CHECK (octet_length(host_key)=32),
+ issued_at timestamptz NOT NULL CHECK (isfinite(issued_at))
+);
+CREATE TABLE advertising_observation_private.clock_state (
+ singleton boolean PRIMARY KEY CHECK (singleton),
+ salt uuid NOT NULL DEFAULT gen_random_uuid(),
+ last_issued_at timestamptz,
+ event_count integer NOT NULL CHECK (event_count BETWEEN 0 AND 200),
+ CHECK ((event_count=0 AND last_issued_at IS NULL)
+    OR (event_count>0 AND last_issued_at IS NOT NULL AND isfinite(last_issued_at)))
+);
+INSERT INTO advertising_observation_private.clock_state(singleton,event_count) VALUES(true,0);
+ALTER TABLE advertising_observation_private.usage_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE advertising_observation_private.clock_state ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON advertising_observation_private.usage_events, advertising_observation_private.clock_state
+ FROM PUBLIC, anon, authenticated, service_role;
+
+-- Bound the bucket to one DNS host, never to the full URL or a caller's label.
+-- Only ASCII authorities (including A-labels) can be canonicalized here.
+-- Exact target validation by reviewDestinationTarget is still required before I/O.
+CREATE FUNCTION advertising_observation_private.quota_host(p_target text)
+RETURNS text LANGUAGE plpgsql IMMUTABLE STRICT SECURITY INVOKER SET search_path = pg_catalog AS $host$
+DECLARE authority text; host text; label text;
+BEGIN
+ IF lower(left(p_target,8) COLLATE "C") <> 'https://' OR length(p_target)>2048
+    OR p_target COLLATE "C" ~ '[[:cntrl:][:space:]]' OR strpos(p_target,chr(92))>0
+ THEN RETURN NULL; END IF;
+ authority := substring(substr(p_target,9) COLLATE "C" FROM '^[^/?#]+');
+ IF authority IS NULL OR authority COLLATE "C" !~ '^[A-Za-z0-9.-]+(:443)?$' THEN RETURN NULL; END IF;
+ host := lower(split_part(authority,':',1) COLLATE "C");
+ IF length(host)>253 OR host COLLATE "C" !~ '[.]([a-z]{2,63}|xn--[a-z0-9-]{2,59})$'
+    OR host COLLATE "C" ~ '[.](localhost|local|internal|lan|home|test|invalid|onion|arpa)$'
+ THEN RETURN NULL; END IF;
+ FOREACH label IN ARRAY string_to_array(host,'.') LOOP
+   IF length(label) NOT BETWEEN 1 AND 63 OR left(label,1)='-' OR right(label,1)='-'
+   THEN RETURN NULL; END IF;
+ END LOOP;
+ RETURN host;
+END;
+$host$;
+
+CREATE FUNCTION advertising_observation_private.usage_key(p_salt uuid,p_kind text,p_value text)
+RETURNS bytea LANGUAGE sql IMMUTABLE STRICT SECURITY INVOKER SET search_path = pg_catalog AS $key$
+ SELECT sha256(uuid_send(p_salt)||convert_to(p_kind||':'||p_value,'UTF8'))
+$key$;
+
 -- Rebuild the transient payload on every call. p_configured comes from the
 -- trusted service, never from a browser or a worker. No URL parameter.
 CREATE FUNCTION advertising_observation_private.evidence(
@@ -106,21 +157,78 @@ CREATE FUNCTION advertising_observation_private.take(
 RETURNS jsonb LANGUAGE plpgsql VOLATILE SECURITY INVOKER
 SET search_path = pg_catalog SET lock_timeout = '2s' AS $take$
 DECLARE
- payload jsonb; started timestamptz; deadline timestamptz;
+ payload jsonb; started timestamptz; deadline timestamptz; cutoff timestamptz;
  entry advertising_observation_private.reservations%ROWTYPE;
+ guard advertising_observation_private.clock_state%ROWTYPE;
+ advertiser uuid; host text; owner_bucket bytea; host_bucket bytea; job_bucket bytea;
+ usage record; projected jsonb;
 BEGIN
  payload := advertising_observation_private.evidence(p_actor_user_id,p_identity_id,
    p_review_id,p_review_version,p_draft_revision,p_check_id,p_configured);
  IF payload IS NULL THEN RETURN NULL; END IF;
+ -- evidence() retains the review lock. Count the advertiser across all profiles
+ -- and administrators. No budget key is supplied by the worker or browser.
+ SELECT user_id INTO advertiser FROM advertising_review_private.reviews WHERE id=p_review_id;
+ host := advertising_observation_private.quota_host(payload->>'checkedDestinationUrl');
+ IF advertiser IS NULL OR host IS NULL THEN RETURN NULL; END IF;
+
+ -- Serialize *all* scopes last. Use fresh statements and the post-wait clock
+ -- under READ COMMITTED. No network operation is part of this transaction.
+ SELECT * INTO guard FROM advertising_observation_private.clock_state WHERE singleton FOR UPDATE;
+ IF NOT FOUND THEN RETURN NULL; END IF;
  started := date_trunc('milliseconds',clock_timestamp());
  deadline := least(started+interval '60 seconds',
    to_timestamp((payload#>>'{lookup,check,result,expiresAt}')::numeric/1000));
- IF deadline<=started THEN RETURN NULL; END IF;
+ IF deadline<=started OR guard.last_issued_at>started THEN RETURN NULL; END IF;
+ cutoff := started-interval '24 hours';
+ owner_bucket := advertising_observation_private.usage_key(guard.salt,'owner',advertiser::text);
+ host_bucket := advertising_observation_private.usage_key(guard.salt,'host',host);
+ job_bucket := advertising_observation_private.usage_key(guard.salt,'check',p_check_id::text);
+
+ -- One bounded scan of at most 200 receipts. Keep the high-water mark and
+ -- physical count consistent even when older entries have just aged out.
+ SELECT count(*) AS stored, max(issued_at) AS latest,
+   count(*) FILTER (WHERE issued_at>cutoff) AS total_day,
+   count(*) FILTER (WHERE issued_at>started-interval '60 seconds') AS total_minute,
+   count(*) FILTER (WHERE owner_key=owner_bucket AND issued_at>cutoff) AS owner_day,
+   max(issued_at) FILTER (WHERE owner_key=owner_bucket) AS last_owner,
+   count(*) FILTER (WHERE host_key=host_bucket AND issued_at>cutoff) AS host_day,
+   max(issued_at) FILTER (WHERE host_key=host_bucket) AS last_host,
+   count(*) FILTER (WHERE check_key=job_bucket AND issued_at>cutoff) AS repeats
+ INTO usage FROM advertising_observation_private.usage_events;
+ IF usage.stored<>guard.event_count OR usage.latest IS DISTINCT FROM guard.last_issued_at
+    OR usage.repeats>0 OR usage.total_day>=200 OR usage.total_minute>=10
+    OR usage.owner_day>=10 OR usage.last_owner>started-interval '60 seconds'
+    OR usage.host_day>=20 OR usage.last_host>started-interval '5 minutes'
+ THEN RETURN NULL; END IF;
+
  INSERT INTO advertising_observation_private.reservations(check_id,binding,issued_at,expires_at)
  VALUES(p_check_id,advertising_observation_private.binding(p_actor_user_id,p_identity_id,payload),started,deadline)
  ON CONFLICT (check_id) DO NOTHING RETURNING * INTO entry;
  IF NOT FOUND THEN RETURN NULL; END IF;
- RETURN advertising_observation_private.project(payload,entry);
+
+ -- A denial never spends a slot. An error rolls back all three writes.
+ DELETE FROM advertising_observation_private.usage_events WHERE issued_at<=cutoff;
+ INSERT INTO advertising_observation_private.usage_events(check_key,owner_key,host_key,issued_at)
+ VALUES(job_bucket,owner_bucket,host_bucket,started);
+ UPDATE advertising_observation_private.clock_state
+ SET last_issued_at=started, event_count=usage.total_day+1 WHERE singleton;
+ -- Require the actual charge before returning a URL, even if a future
+ -- trigger suppresses a write without raising a database error.
+ IF NOT FOUND OR NOT EXISTS (
+   SELECT 1 FROM advertising_observation_private.clock_state c
+   JOIN advertising_observation_private.usage_events e ON e.check_key=job_bucket
+   WHERE c.singleton AND c.salt=guard.salt AND c.last_issued_at=started
+    AND c.event_count=usage.total_day+1
+    AND c.event_count=(SELECT count(*) FROM advertising_observation_private.usage_events)
+    AND e.issued_at=started AND e.owner_key=owner_bucket AND e.host_key=host_bucket
+ ) THEN RAISE EXCEPTION 'AD_OBSERVATION_UNAVAILABLE' USING ERRCODE='55000'; END IF;
+ -- Expiry can occur during the writes. No response was handed out yet:
+ -- abort this transaction, unlike losing the response after a confirmed commit.
+ projected := advertising_observation_private.project(payload,entry);
+ IF projected IS NULL OR entry.issued_at<>started OR entry.expires_at<>deadline
+ THEN RAISE EXCEPTION 'AD_OBSERVATION_UNAVAILABLE' USING ERRCODE='55000'; END IF;
+ RETURN projected;
 END;
 $take$;
 
@@ -141,6 +249,16 @@ BEGIN
    AND binding=advertising_observation_private.binding(p_actor_user_id,p_identity_id,payload)
  FOR SHARE;
  IF NOT FOUND THEN RETURN NULL; END IF;
+ -- Renewal is impossible. A read needs its original receipt and does not
+ -- consume another slot, even when every applicable window is full.
+ IF NOT EXISTS (
+   SELECT 1 FROM advertising_observation_private.clock_state g
+   JOIN advertising_observation_private.usage_events e
+    ON e.check_key=advertising_observation_private.usage_key(g.salt,'check',p_check_id::text)
+   WHERE g.singleton AND e.issued_at=entry.issued_at AND g.last_issued_at>=entry.issued_at
+     AND g.last_issued_at<=clock_timestamp()
+     AND g.event_count=(SELECT count(*) FROM advertising_observation_private.usage_events)
+ ) THEN RETURN NULL; END IF;
  RETURN advertising_observation_private.project(payload,entry);
 END;
 $read$;

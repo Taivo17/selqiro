@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {
-  createNativeDatabase, setup, source, fields, readyDraft, save, submitV2, decideV2,
+  fields, readyDraft, save, submitV2, decideV2,
   claimLink, finishLink, readLink, noMatch, match, ids, admin, invoke,
 } from '../../advertising-review-hardening/sql/fixture.mjs';
-import {installTestBridge} from './fixture.mjs';
+import {observationDatabase} from './fixture.mjs';
 
 const schema = 'advertising_observation_private';
 const reservations = schema + '.reservations';
@@ -23,12 +23,8 @@ const read = (db, args, reservationId, client = db) => invoke(db,'observation_re
 
 function native(name, run, bridge = true) {
   test(name, {timeout:30000}, async () => {
-    const db = await createNativeDatabase();
+    const db = await observationDatabase({bridge});
     try {
-      await setup(db);
-      for (const file of ['advertising-lookup-budget-v1/changes.sql','advertising-observation-v1/candidate.sql'])
-        await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n' + source('supabase/releases/' + file) + '\nCOMMIT;');
-      if (bridge) await installTestBridge(db);
       await run(db);
     } finally {await db.close();}
   });

@@ -1,35 +1,35 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 24.12.2026 Europe/Tallinn — aegunud sihtlink ja ühekordne kontrolliluba
+Seisukirje: 24.12.2026 Europe/Tallinn — reklaami sihtlehe vaatluslubade piirid
 
 ## Praegune checkpoint
 
-74b7117 on Productionis. Kuva kinnitab, et reklaami sisu heakskiit säilib lingikontrolli aegumisel. Ühekordne sihtlehe kontrolliluba on eraldi tööharus ja läbis kohalikud katsed. Portaal seda veel ei kasuta.
+74b7117 on Productionis. Ühekordsele sihtlehe vaatlusloale lisandusid tööharus reklaamija, hosti ja portaali mahu- ning sageduspiirid. Arvestus läbis kohaliku PostgreSQL-i katsed. Portaal seda veel ei kasuta.
 
 ## Lähtekood ja tõendi piir
 
 - **Paigaldatud commit:** 74b711759bb5ccea4715cbef556b4a432df8e724, puu 593588174d15d6c0b4e6d0097c35daa034ef837a.
 - **Vastuvõtt:** docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json
-- **Tööharu:** work/reklaami-kontrolliluba-20261224 jätkab kontrollija versiooni 01a29a913efd70853a49ed96044250565683a933. Uus advertising-observation-v1 on paigaldamata.
+- **Tööharu:** work/reklaami-vaatluspiirid-20261224 jätkab b18b799e2fce9a52a7a07421bdf841e27ddf92a0. Uus advertising-observation-v1 on paigaldamata.
 - **Andmebaas:** advertising-lookup-budget-v1 on kinnitatud. 500 broneeringut UTC päevas kõigi reklaamide peale kokku. Kustutamine kohta tagasi ei anna. 20 piir konto kohta kasutab seniseid tööde andmeid.
+- **Katsepiirid:** Reklaamija 1 luba minutis ja 10 viimase 24 tunni jooksul, sama host 1 luba 5 minutis ja 20 viimase 24 tunni jooksul, portaal 10 luba minutis ja 200 viimase 24 tunni jooksul. Kõik piirid on libisevad.
 
 ## Tegelik kohalik katse
 
 - Maci 190/190 testi, üleandmiskontroll ja värske Next.js 16.4.6 build läbisid. Kinnitatud on üks SQL-kirjutus ning eraldi ainult lugemisega tagasilugemine. Kõik kolm SQL-käsku vastasid väljastatud paki mallidele.
-- Päevaloenduri varasemas 17/17 PostgreSQLi katses said 1000 kontrollitaotlust kokku ühe loa. 1000 lugemist ei võtnud ühtegi lisakohta. Koormuskatse kasutas sünteetilisi andmeid.
-- 72/72 sihtlehe testi, TypeScript ja ESLint läbisid. 12 samaaegsest PostgreSQL-i taotlusest sai loa üks. Ühe loa aeg on kuni 60 sekundit. DNS-i ajal eemaldatud õigus peatas HTTPS-i. Tõendita suunamine peatus enne järgmist DNS-i. Sünteetilised andmed ja kohalik TLS, väliseid lehti ega Google’it ei kasutatud.
-- 4/4 sihitud klienditesti kinnitasid, et värskendamine ja aegumine ei algata uut kontrolli. Kohalik Next.js build hõlmas reklaamimooduleid ja testilehte. Brauser ei saanud kohaliku testilehega ühendust.
+- b18b799 kontrollija ja ühekordse loa katsed läbisid varem 72/72. Eraldi 4 klienditesti kinnitasid, et värskendamine ja aegumine uut kontrolli ei alusta.
+- Uus arvestus läbis 35/35 isoleeritud PostgreSQL-i testi ja testifailide ESLinti. 12 sõltumatust taotlusest said loa 10, sama hosti neljast üks ja ühe konto kahest profiilist üks. Kustutamine kohta ei vabastanud. Piir peatas kontrollija enne DNS-i. Matkitud võrk, välispäringuid ei tehtud.
 
 ## Production / kasutajaliides
 
 - 74b7117 on põhiharus ja Vercelis Ready / Production. 24.12 kasutaja kolmel pildil olid „Sisu heaks kiidetud“, „Sihtlink vajab uut kontrolli“ ning eraldi kontrolli- ja värskendamisnupud. Nähtav seis sobib. Pildid ei tõenda klikke, võrgupäringute arvu ega kulu.
 - 22.12 õnnestus teadaolevate ohtude kontroll ja sisu heakskiit. Lingikontrolli tulemus on aegunud. Reklaami „Pilt ja tekst“ sobituse vastavus ülevaataja vaates, andmebaasi CPU ja logide järelkontroll on kinnitamata.
-- Päris sihtlehe vaatlust, suunamiste lisakontrolle, avalikku reklaami ja makseid pole avatud. Vajalikud on eraldatud käituskeskkond ja kontrollitud töövahendus.
+- Vaatluslubade SQL-i ei paigaldatud. Päris sihtlehe vaatlust, suunamiste lisakontrolle, avalikku reklaami ja makseid pole avatud. Ühendamata on eraldatud käituskeskkond ja töövahendus.
 
 ## Üks järgmine töö
 
-Lisa sihtlehe vaatluste mahu- ja sageduspiirid konto, sihtkoha ja portaali kohta. Kontrolli neid samaaegsete tööde ja kustutamisega kohalikus katsebaasis.
+Katseta kontrollija käivitamist eraldatud protsessis kohalike näidisandmetega. Veendu, et protsess ei saa portaali saladusi ega võtta ühendust väljaspool lubatud katsekeskkonda.
 
 **Peatumisel:** Ära korda 74b7117 paigaldust ega Lookup-päringut. Uus tööharu pole paigalduskäsk. Ära anna portaali serverile reklaamijate veebilehtede avamise õigust.
 
@@ -37,7 +37,7 @@ Lisa sihtlehe vaatluste mahu- ja sageduspiirid konto, sihtkoha ja portaali kohta
 
 - docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.
 - docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json — eraldi vastuvõtutõendid.
-- supabase/releases/advertising-observation-v1/README.md — ühe töö väljastamine ja kasutuselevõtu piirid.
+- supabase/releases/advertising-observation-v1/README.md — vaatluslubade arvestus, piirid ja kohalikud katsed.
 - docs/architecture/advertising-observation-20261224.md — sihtlehe kontrollija ja järgmise etapi piirid.
 - docs/architecture/advertising-destination-20261224.md — otselingi ja ümbersuunamiste reeglid.
 - supabase/releases/advertising-lookup-budget-v1/README.md — päevane päringupiir.
