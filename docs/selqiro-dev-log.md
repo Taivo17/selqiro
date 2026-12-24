@@ -1,3 +1,26 @@
+## 24.12.2026 — aegunud sihtlink ja ühekordne sihtlehe kontrolliluba
+
+Kasutaja kolmel kuvatõmmisel 12.59–13.01 on 22.12 sisu heakskiit alles,
+sihtlink vajab uut kontrolli ja eelvaade on avaldamata. See lõpetab oodatud
+aegumisteate visuaalse kontrolli. Piltidest ei järeldu klikke ega päringute
+arvu. Päris Google’i korduspäringut polnud selleks vaja.
+
+Reklaamimoodulite kohalik Next.js build läbis. Brauser ei saanud kohaliku
+testilehega ühendust. Eraldi läbisid neli klienditesti, mis hõlmasid
+lugemise ja kontrolli eristamist, aegumist ning kuvatavat teadet.
+
+Tööharu `work/reklaami-kontrolliluba-20261224` jätkab kontrollijat 01a29a9.
+Privaatne SQL ja TypeScripti moodul seovad ühe kuni 60-sekundilise loa
+kehtiva ohuleiuta Web Riski töö, heakskiidetud sisukoopia ning halduriga.
+12 samaaegsest taotlusest õnnestus üks. Kadunud kinnitus ei andnud uut luba.
+Kontrollimata suunamine peatus enne uut ühendust. 72/72 sihitud testi,
+TypeScript ja ESLint läbisid. Katseandmebaasi ja võrgu piirid on failis
+`supabase/releases/advertising-observation-v1/README.md`.
+
+74b7117 jääb Productionisse. Uuel tööl puudub ühendus pilvebaasi ja portaali
+kasutusteega. Vaja on vaatluste mahu- ja sageduspiire ning võrgueraldust.
+Paigalduspakki ega varasemaid tõendeid ei muudetud.
+
 ## 24.12.2026 — päevaloendur Productionis ja sihtlehe kontrollija eraldi katsed
 
 Kinnitatud on 74b7117 täpne paigaldus. Macis läbisid 190/190 testi, üleandmine

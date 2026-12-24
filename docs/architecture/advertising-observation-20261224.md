@@ -1,6 +1,6 @@
 # Reklaami sihtlehe kontrollija
 
-24.12.2026 · Tööharu `work/reklaami-sihtlehe-kontroll-20261224`
+24.12.2026 · Kontrollija 01a29a9 ja tööharu `work/reklaami-kontrolliluba-20261224`
 
 ## Kasutuselevõtu seis
 
@@ -66,21 +66,31 @@ Näiteks võivad kasutajale kuvatav sisu ja serveri kontrollvastus erineda.
 Skripti olemasolu üksi ei tõenda pahatahtlikkust. Selqiro ei kasuta kontrollija
 saadud teksti ohutu HTML-ina ega anna seda automaatselt AI-le.
 
+## Ühekordne luba algsele aadressile
+
+Tööharus lisandus `directAuthority.ts` ja privaatne andmebaasikandidaat.
+Üks kehtiv Web Riski algne kontroll võimaldab ühe töö. Väljastatud luba
+kehtib kuni 60 sekundit ja lõpeb hiljemalt kontrolli aegumisel. Üldine
+kümneminutiline piir jääb vaatluste ülempiiriks. Luba ei laiene järgmisele
+aadressile. Kohalikus katses sai 12 samaaegsest taotlusest loa üks.
+Eraldi testis peatas DNS-i ajal eemaldatud halduriõigus töö enne HTTPS-i.
+
+Õigused, andmete piirid, katse ja puuduolev teenuseühendus on kirjas failis
+`supabase/releases/advertising-observation-v1/README.md`.
+
 ## Enne päris kasutust
 
-Järgmine arendussamm on eraldatud käituskeskkonna ja töö väljastamise lepingu
-kinnitamine. Kontrollijat ei tohi panna portaali üldiste ligipääsudega protsessi.
+Järgmine arendussamm on vaatluste mahu ja sageduse piiramine. Kontrollijat ei tohi panna portaali üldiste ligipääsudega protsessi.
 Võrgupoliitika peab eraldi välistama sisevõrgud, platvormi teenused, metaandmed
 ja volitamata väljumisteed. Lubatud liiklus vajab mahupiiri. Kontrollijal pole
 vaja Supabase’i, Google’i, AI ega makseteenuse võtmeid.
 
-Väljastaja puudub selles tööharus. Tema ülesanne on kontrollida taastatavalt
-ühekordset broneeringut, aegumist, reklaami omaniku õigusi ja sisu kehtivust.
-Ta peab vältima paralleelseid ning korduvaid töid ka mitme protsessi korral.
+Kohalikul väljastajal puudub ühendus päris teenusega. Töövahendaja peab
+tuvastama halduri ja töötleja ning kinnitama tehingu enne töö üleandmist.
 Eraldi tuleb piirata vaatlusmahtu konto, sihtkoha ja portaali kohta. Praegune
 500 piir käib Web Riski broneeringute kohta. See ei piira teisi HTTP-päringuid.
 
-Tundmatu suunamise aadressi turvaline üleandmine jääb järgmiseks etapiks.
+Tundmatu suunamise aadressi turvaline üleandmine vajab eraldi tööd.
 Praegune kontrollija peatub ja jätab aadressi tulemusse lisamata. Vajadusel
 tuleb teha eraldi eelarvestatud ohukontroll enne järgmist ühendust. Kogu
 ahela kontrollimiseks ei tohi algset ohuleiuta tulemust teisele URL-ile laiendada.
