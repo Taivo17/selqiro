@@ -1,0 +1,89 @@
+{
+  "format": "selqiro-advertising-lookup-budget-acceptance-v1",
+  "date": "2026-12-24",
+  "timezone": "Europe/Tallinn",
+  "base_commit": "33703174114fd1538df1f6568942acddc037e697",
+  "commit": "74b711759bb5ccea4715cbef556b4a432df8e724",
+  "tree": "593588174d15d6c0b4e6d0097c35daa034ef837a",
+  "release": {
+    "archive_sha256": "64ec99d1cfb1d8ab75dced214e89ee37d2c54ded4ee97bb07c9e004aeb000e2a",
+    "manifest_sha256": "2376e8dc66900cc05b1f88d2a394a01c124afa6fbd4e00670486d872844f9f19",
+    "matches_issued_package": true
+  },
+  "mac": {
+    "finished_at_utc": "2026-12-24T10:42:36.605+00:00",
+    "stage": "complete",
+    "last_stop": null,
+    "tests": {
+      "tests": 190,
+      "suites": 0,
+      "pass": 190,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "handoff": {
+      "generated_handoff": "matches_current_state"
+    },
+    "build": {
+      "version": "16.4.6",
+      "compiled_successfully": true
+    },
+    "main_push": "verified",
+    "dependency_install": "not_performed",
+    "storage": "not_performed"
+  },
+  "database": {
+    "release": "advertising-lookup-budget-v1",
+    "apply_count": 1,
+    "separate_read_only_confirmation": true,
+    "verified_at_utc": "2026-12-24T10:42:10.178+00:00",
+    "baseline_sha256": "f14d41133e26f23ba65f83f0b69a8fa6b2f79a30d2fca495b258c10fd86508f2",
+    "installed_sha256": "73ab925de5054add0fa1eaaef926bf7cb66153845d3d7b09069d350c9200e1bf",
+    "steps": [
+      {
+        "stage": "preflight",
+        "read_only": true,
+        "status": "response_confirmed",
+        "state": "before",
+        "matches_sealed_template": true
+      },
+      {
+        "stage": "apply",
+        "read_only": false,
+        "status": "response_confirmed",
+        "state": "after",
+        "matches_sealed_template": true
+      },
+      {
+        "stage": "verify",
+        "read_only": true,
+        "status": "response_confirmed",
+        "state": "after",
+        "matches_sealed_template": true
+      }
+    ]
+  },
+  "github": {
+    "main_verified_separately": "74b711759bb5ccea4715cbef556b4a432df8e724"
+  },
+  "vercel": {
+    "source": "User screenshot 2026-12-24 12:44 Europe/Tallinn",
+    "branch": "main",
+    "short_commit": "74b7117",
+    "environment": "Production",
+    "status": "Ready"
+  },
+  "limits": {
+    "portal_reservations_per_utc_day": 500,
+    "actor_limit_based_on_surviving_jobs": 20,
+    "seed": "Surviving Lookup reservations for the current UTC day. Earlier deletions cannot be reconstructed."
+  },
+  "separate_evidence_required": [
+    "Live browser refresh on this revision",
+    "Real invoice and external usage",
+    "External observation runtime and network isolation"
+  ],
+  "privacy": "Only reduced metadata. The raw report, screenshots, identifiers of users, credentials and ad URLs are excluded."
+}

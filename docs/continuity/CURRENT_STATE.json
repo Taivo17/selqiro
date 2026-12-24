@@ -1,25 +1,25 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "24.12.2026 Europe/Tallinn — Web Riski päevaloendur ja reklaami sihtaadress",
-  "checkpoint": "Paigaldatud on 3370317. Valmis on eraldi päevane arvestus ja otselingi kontroll enne reklaami ülevaatusele saatmist. Ümbersuunamiste serverireeglid on katsetatud etteantud vastustega. Päris sihtlehti ei avatud.",
+  "recorded_on": "24.12.2026 Europe/Tallinn — päevaloendur paigaldatud ja sihtlehe kontrollija kohalik katse",
+  "checkpoint": "74b7117 on paigaldatud. Sama versiooni Maci kontrollid, pilvebaas, main ja Verceli Ready / Production on kinnitatud. Sihtlehtede kontrollija on eraldi tööharus. Portaal seda veel ei käivita.",
   "source": {
-    "Paigaldatud commit": "33703174114fd1538df1f6568942acddc037e697, puu 4fec74d96f3e1ab9a1536ec1af3516d0bd19318b.",
-    "Tööharu": "work/reklaami-paevapiir-20261224. Ainus vanem 3370317. Kaasas on 513719e dokumenteeritud vastuvõtt. Täpne uus commit ja puu on paki manifestis.",
-    "Andmebaas": "advertising-lookup-budget-v1. Kuni 500 välispäringu broneeringut UTC päevas. Loendur ei vähene kustutamisel. 20 piir konto kohta kasutab seniseid tööde andmeid.",
-    "Üleminek": "Algseis hõlmab selle UTC päeva allesolevaid broneeringuid. Varem kustutatuid ei saa taastada. Broneering ei tõenda Google’i arvet."
+    "Paigaldatud commit": "74b711759bb5ccea4715cbef556b4a432df8e724, puu 593588174d15d6c0b4e6d0097c35daa034ef837a.",
+    "Vastuvõtt": "docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json",
+    "Tööharu": "work/reklaami-sihtlehe-kontroll-20261224 lähtub otse 74b7117-st. Viimase paigalduspaki sisu ei muutu.",
+    "Andmebaas": "advertising-lookup-budget-v1 on kinnitatud. 500 broneeringut UTC päevas kõigi reklaamide peale kokku. Kustutamine kohta tagasi ei anna. 20 piir konto kohta kasutab seniseid tööde andmeid."
   },
   "local_test": [
-    "190/190 rakendustesti, sealhulgas vormi veateated kahes keeles, ülevaatus, andmete jagamise piirid ja ümbersuunamiste reeglid. TypeScript ja muudetud TS-failide ESLint läbisid.",
-    "17/17 PostgreSQL 17.6 testi. Sama poolelioleva ülevaatuse 1000 kontrollitaotlust andsid ühe loa. 1000 lugemist ei lisanud ühtegi. Viimase koha sai 12 võistlejast üks. Kustutamise, UTC päevavahetuse, ülemineku ja eraldi tagasilugemise katsed läbisid.",
-    "Kohalik Next.js 16.4.6 build hõlmas nelja reklaami API-teekonda ja eraldi testilehte. Chromiumi käivitusfail puudus ja pilvebrauser ei pääsenud testiserverisse. Reacti renderduskatse läbis, brauserikatse on kinnitamata. Sünteetilised andmed, ühtegi päris Lookup-päringut ei tehtud."
+    "Maci 190/190 testi, üleandmiskontroll ja värske Next.js 16.4.6 build läbisid. Kinnitatud on üks SQL-kirjutus ning eraldi ainult lugemisega tagasilugemine. Kõik kolm SQL-käsku vastasid väljastatud paki mallidele.",
+    "Päevaloenduri varasemas 17/17 PostgreSQLi katses said 1000 kontrollitaotlust kokku ühe loa. 1000 lugemist ei võtnud ühtegi lisakohta. Koormuskatse kasutas sünteetilisi andmeid.",
+    "Uuel tööharul läbisid 44/44 sihtlehe testi, TypeScript, ESLint ja kontrollija eraldi kompileerimine. Päris TLS oli ainult kohaliku testiserveriga. DNS, õigus ja ohutõendid olid sünteetilised. Väliseid sihtlehti, Google’it ega pilvebaasi katsetes ei kasutatud."
   ],
   "production": [
-    "3370317 on GitHubi main ja kasutaja pildil Verceli Ready / Production. Salvestatud „Pilt ja tekst“ sobitused olid omaniku mõlemas vaates alles.",
-    "22.12 hilisem test näitab „Valmis reklaampilt“ eelvaateid 5:1 ja 2:1, õnnestunud lingikontrolli ning sisu heakskiitu. See ei tõenda varasema „Pilt ja tekst“ mõlema lõike vastavust ülevaataja vaates.",
-    "Varasema 403 ainupõhjus, päringute arve, andmebaasi CPU ja logide järelkontroll on kinnitamata. Uus Maci paigaldus, hosted SQL, main-push ja Production vajavad eraldi kinnitust."
+    "74b7117 on põhiharus ja Verceli pildil Ready / Production. Uue versiooni „Värskenda tulemust“ kasutuskatse on kinnitamata. Paigaldus ei mõõda Google’i arvet ega taasta varem kustutatud töid.",
+    "22.12 õnnestus teadaolevate ohtude kontroll ja sisu heakskiit. Tulemus on aegunud. Reklaami „Pilt ja tekst“ sobituse vastavus ülevaataja vaates, andmebaasi CPU ja logide järelkontroll on kinnitamata.",
+    "Sihtlehe vaatlust ei käivitata Productionis. Puuduvad eraldatud käituskeskkond, tööde väljastaja ja eri suunamiste püsivad tõendid. Reklaami avamine, avalik näitamine ja maksed jäävad suletuks."
   ],
-  "next_action": "Paigalda selqiro-reklaami-paevapiir-20261224.zip selle README ühe käsuga. Kontrolli raportit ja sama commit’i Verceli Ready / Production seisundit. Ava reklaam ja vali „Värskenda tulemust“. Päris sihtlehtede vaatlus vajab seejärel eraldi turvalist võrgukeskkonda.",
-  "stop_rule": "STOP-i korral säilita päevik ja saada just selle jooksu raport või raporti puudumisel STOP-rida. Ära korda ebaselget kirjutust, pushi ega 22.12 päringut. Hoia vanad pakid alles.",
+  "next_action": "Kinnita paigaldatud versioonis salvestatud reklaami „Sihtlingi turvakontroll“ → „Värskenda tulemust“. Aegunud tulemus sobib. Järgmise arendusetapi eeltingimused on kirjas sihtlehe kontrollija dokumendis.",
+  "stop_rule": "Ära korda 74b7117 paigaldust, SQL-i ega Lookup-päringut. Kontrollija tööharu ei ole uus paigalduskäsk. Ära anna portaali serverile reklaamijate veebilehtede avamise õigust.",
   "archive": {
     "lines": 5573,
     "path": "docs/archive/99_V2_HANDOFF_NEXT_CHAT.before-price-core-20261004-6df0af9.md",
@@ -27,11 +27,11 @@
   },
   "read_next": [
     "docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.",
-    "scripts/releases/advertising_lookup_budget/README.txt — Maci paigaldus ja taastamine.",
-    "supabase/releases/advertising-lookup-budget-v1/README.md — UTC päevapiir ja üleminek.",
-    "docs/architecture/advertising-destination-20261224.md — sihtlink, suunamiste reeglid ja puuduva võrgukontrolli piir.",
-    "docs/continuity/proofs/advertising-link-safety-checked-20261224.md — senine kasutuskatse ja kulupiirid.",
-    "docs/continuity/proofs/advertising-card-fit-acceptance-20261222.json — paigaldus ja pildisobitus."
+    "docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json — eraldi vastuvõtutõendid.",
+    "docs/architecture/advertising-observation-20261224.md — sihtlehe kontrollija ja järgmise etapi piirid.",
+    "docs/architecture/advertising-destination-20261224.md — otselingi ja ümbersuunamiste reeglid.",
+    "supabase/releases/advertising-lookup-budget-v1/README.md — päevane päringupiir.",
+    "docs/continuity/proofs/advertising-link-safety-checked-20261224.md — senine kasutuskatse."
   ],
   "boundaries": [
     "Üldaadress ja logo avavad kohe Kuulutuste tulemused ka tühja märksõnaga; Teenused/Töö on ühe valiku kaugusel. Eraldi otsingu saatmise avaleht ei naase.",

@@ -1,3 +1,25 @@
+## 24.12.2026 — päevaloendur Productionis ja sihtlehe kontrollija eraldi katsed
+
+Kinnitatud on 74b7117 täpne paigaldus. Macis läbisid 190/190 testi, üleandmine
+ja Next.js 16.4.6 build. Pilvebaasi algseis, üks kirjutus ja eraldi tagasilugemine
+vastasid paki räsidele. GitHubi main ja Verceli Ready / Production on sama
+commitiga. Vastuvõtt on failis
+`docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json`.
+Varasema paki kordamist pole vaja. Uue versiooni nupu „Värskenda tulemust“
+kasutuskatse on veel kinnitamata.
+
+Tööharu `work/reklaami-sihtlehe-kontroll-20261224` sisaldab serverimoodulit
+eraldi kontrollitööks. See kasutab igal sammul värsket õiguse kontrolli ja
+mõlema IP-perekonna aadressikontrolli. HTTPS ei järgi suunamisi automaatselt.
+Tõendita suunamine peatub enne uue aadressi DNS-päringut. Ka tavalisest HTML-ist
+ei järeldata reklaami avaldamise õigust.
+
+44/44 testi, TypeScript, ESLint ja kontrollija eraldi kompileerimine läbisid.
+Katsed kasutasid sünteetilisi otsuseid ja kohalikku TLS-serverit. Väliseid
+sihtlehti ei külastatud. Käivitajat, avalikku liidest, uut andmebaasimuudatust
+ega paigalduspakki pole. Rakenduse ühendamise tingimused on failis
+`docs/architecture/advertising-observation-20261224.md`.
+
 ## 24.12.2026 — Web Riski sõltumatu päevapiir ja reklaami sihtaadress
 
 Kasutaja kinnitas päevase loenduri ja seejärel sihtlehtede ning suunamiste

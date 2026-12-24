@@ -33,28 +33,33 @@ function resource(url: URL) {
   return url.href.split("#", 1)[0];
 }
 
+/** The offline trace and the isolated worker apply the same redirect policy.
+ * Resolve only. A successful transition by itself never permits network I/O. */
+export function nextAdRedirect(chain: readonly string[], status: unknown, location: unknown):
+  {next: string} | {reason: Reason} {
+  if (typeof status !== "number" || !redirects.has(status)) return {reason: "unsupported_response"};
+  if (chain.length > MAX_AD_REDIRECTS) return {reason: "too_many_redirects"};
+  const next = resolveAdLocation(new URL(chain[chain.length - 1]), location);
+  if (!next) return {reason: "invalid_location"};
+  if (next.origin !== new URL(chain[0]).origin) return {reason: "origin_changed"};
+  if (chain.some(previous => resource(new URL(previous)) === resource(next))) return {reason: "redirect_loop"};
+  return {next: next.href};
+}
+
 function assessTrace(target: string, responses: unknown): AdDestinationAssessment {
   if (!Array.isArray(responses) || !responses.length) return verdict("trace_required");
   if (responses.length > MAX_AD_REDIRECTS + 1) return verdict("too_many_redirects");
-  let expected = target;
-  const first = new URL(target);
-  const seen = new Set([resource(first)]);
+  const chain = [target];
   for (let i = 0; i < responses.length; i++) {
     const item = adDraftRecord(responses[i], ["url", "status", "location"]);
-    if (item.url !== expected) return verdict("target_mismatch", i);
+    if (item.url !== chain[i]) return verdict("target_mismatch", i);
     if (item.status === 200) {
       if (item.location !== null || i !== responses.length - 1) return verdict("invalid_trace", i);
       return verdict(i ? "redirect_checks_required" : "landing_review_required", i);
     }
-    if (typeof item.status !== "number" || !redirects.has(item.status)) return verdict("unsupported_response", i);
-    if (i === MAX_AD_REDIRECTS) return verdict("too_many_redirects", i);
-    const next = resolveAdLocation(new URL(expected), item.location);
-    if (!next) return verdict("invalid_location", i);
-    if (next.origin !== first.origin) return verdict("origin_changed", i);
-    const key = resource(next);
-    if (seen.has(key)) return verdict("redirect_loop", i);
-    seen.add(key);
-    expected = next.href;
+    const step = nextAdRedirect(chain, item.status, item.location);
+    if ("reason" in step) return verdict(step.reason, i);
+    chain.push(step.next);
   }
   return verdict("trace_required", responses.length);
 }
