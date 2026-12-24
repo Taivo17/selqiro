@@ -1,3 +1,20 @@
+## 24.12.2026 — Web Riski kasutuskatse ja korduspäringute piirid
+
+22.12 kasutajapildid kinnitavad arvelduskonto sidumist ja edukat sihtlingi
+kontrolli kell 22.09. Sisu kiideti heaks kell 22.11. Reklaam jäi avaldamata.
+Paigaldatud versioon on 3370317. Omaniku varasema „Pilt ja tekst“ sobituse
+tõend ja hilisema valmis reklaampildi eelvaated puudutavad eri versioone.
+
+40 kliendi, protokolli ja teenuseliidese testi läbisid. Eraldatud PostgreSQLi
+katses sai sama versiooni 1000 taotlusest välispäringu loa üks. Aegunud
+tulemuse lugemine uut tööd ei alustanud. Päevapiirid toimisid ka võistlevate
+päringutega. Ülevaatuse rea füüsiline kustutamine eemaldas seotud arvestuse.
+Eraldi päevase koguarvu ettepanek ja katsete täpne ulatus on kirjas failis
+`docs/continuity/proofs/advertising-link-safety-checked-20261224.md`.
+
+Uuendati tööjärge, genereeritud üleandmist ja logi. Rakendus, põhiharu,
+pilvebaas, teenuste seaded ja varasemad paigalduspakid jäid samaks.
+
 ## 14.12.2026 — Minu ala lühivaated ja kustutamine Productionis vastu võetud
 
 Maci 14.12 kell 10:08:32 Tallinn lõpetatud raport (SHA-256
