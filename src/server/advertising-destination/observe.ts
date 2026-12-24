@@ -1,6 +1,7 @@
 import "server-only";
 import {currentLease, type ObservationAuthority} from "./authority";
-import {exchangePinnedPage} from "./exchange";
+import {directObservationAuthority, type DirectObservationBinding, type DirectObservationTransport} from "./directAuthority";
+import {exchangePinnedPage, exchangeForAnalyzer, type IsolatedAssessment} from "./exchange";
 import type {assessLandingPage} from "./landing";
 import {resolvePublicAddress} from "./network";
 import {nextAdRedirect, type AdDestinationAssessment} from "./policy";
@@ -17,7 +18,8 @@ function outcome(reason: Reason, redirectCount = 0): Observation {
   return Object.freeze({reason, redirectCount, publishable: false, canNavigate: false});
 }
 
-async function observe(authority: ObservationAuthority, signal: AbortSignal, deadline: number): Promise<Observation> {
+async function observe(authority: ObservationAuthority, signal: AbortSignal, deadline: number,
+  analyzer?: IsolatedAssessment): Promise<Observation> {
   const active = () => !signal.aborted && performance.now() < deadline;
   if (!active()) return outcome("interrupted");
   const raw = await authority.take(signal);
@@ -42,7 +44,10 @@ async function observe(authority: ObservationAuthority, signal: AbortSignal, dea
     const pin = await resolvePublicAddress(new URL(target).hostname, signal);
     if (!pin) return outcome("address_unavailable", index);
     if (!await current()) return outcome("authority_changed", index);
-    const reply = await exchangePinnedPage(target, pin, signal);
+    const reply = analyzer
+      ? await exchangeForAnalyzer(target, pin, signal, async (bytes, stop) =>
+        await current() ? analyzer(bytes, stop) : null)
+      : await exchangePinnedPage(target, pin, signal);
     if (!await current()) return outcome("authority_changed", index);
     if (reply.kind === "rejected") return outcome("response_rejected", index);
     if (reply.kind === "page") {
@@ -60,6 +65,24 @@ async function observe(authority: ObservationAuthority, signal: AbortSignal, dea
  * Even a stalled authority cannot keep this operation alive indefinitely. */
 export async function inspectReservedDestination(authority: ObservationAuthority,
   parent?: AbortSignal): Promise<Observation> {
+  return run(authority, parent);
+}
+
+/** Trusted gateway only. A single closure binds one direct authority, one
+ * attempt and one isolated assessor. No URL or network options from a worker.
+ * Independent processes still need the issuer's atomic take operation. */
+export function createDirectGateway(binding: DirectObservationBinding, transport: DirectObservationTransport,
+  analyzer: IsolatedAssessment) {
+  const authority = directObservationAuthority(binding, transport);
+  let started = false;
+  return async (parent?: AbortSignal): Promise<Observation> => {
+    if (started || typeof analyzer !== "function") return outcome("reservation_required");
+    started = true;
+    return run(authority, parent, analyzer);
+  };
+}
+
+async function run(authority: ObservationAuthority, parent?: AbortSignal, analyzer?: IsolatedAssessment): Promise<Observation> {
   if (parent?.aborted) return outcome("interrupted");
   const control = new AbortController();
   const deadline = performance.now() + MAX_OBSERVATION_MS;
@@ -70,7 +93,7 @@ export async function inspectReservedDestination(authority: ObservationAuthority
     const stopped = new Promise<Observation>(resolve => {
       control.signal.addEventListener("abort", () => resolve(outcome("interrupted")), {once: true});
     });
-    const result = await Promise.race([stopped, observe(authority, control.signal, deadline)]);
+    const result = await Promise.race([stopped, observe(authority, control.signal, deadline, analyzer)]);
     return control.signal.aborted || performance.now() >= deadline ? outcome("interrupted") : result;
   } catch {return outcome("observation_failed");}
   finally {

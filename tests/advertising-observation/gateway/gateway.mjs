@@ -1,0 +1,111 @@
+// The trusted test broker owns the issuer, the temporary origin and nothing
+// resembling a public endpoint. The disposable gateway gets no DB client.
+import {fork} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {join} from 'node:path';
+import {prepareAnalyzer} from './analyzer.mjs';
+import {startOrigin} from './origin.mjs';
+
+const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
+const load = loader();
+const {currentLease} = load('src/server/advertising-destination/authority.ts');
+const {adDraftUuid} = load('src/entities/advertising-draft/model/protocol.ts');
+const bindingKeys = ['reviewId','reviewVersion','draftRevision','checkId'];
+const reasons = new Set([
+  'manual_review_required','active_content','html_redirect','invalid_html',
+  'redirect_checks_required','origin_changed','redirect_loop','invalid_location','unsupported_response',
+  'response_rejected','reservation_required','authority_changed','address_unavailable','interrupted','observation_failed',
+]);
+const failure = reason => ({reason,redirectCount:0,publishable:false,canNavigate:false});
+function resultOf(message) {
+  if (!reasons.has(message?.reason)) return null;
+  const record = failure(message.reason);
+  if (record.reason === 'redirect_checks_required') record.redirectCount = 1;
+  return JSON.stringify(message) === JSON.stringify(record) ? record : null;
+}
+
+function launch(config, binding, transport, signal) {
+  if (signal.aborted) return Promise.resolve(failure('interrupted'));
+  if (!binding || Object.keys(binding).length !== bindingKeys.length ||
+    !bindingKeys.every(key => Object.hasOwn(binding,key) && adDraftUuid(binding[key])))
+    return Promise.resolve(failure('reservation_required'));
+  const snapshot = Object.fromEntries(bindingKeys.map(key => [key,binding[key]]));
+  const child = fork(join(import.meta.dirname, 'process.mjs'), [], {
+    cwd:config.directory, env:{LANG:'C',TZ:'UTC'}, execArgv:[],
+    stdio:['ignore','ignore','ignore','ipc'], serialization:'json',
+  });
+  return new Promise(resolve => {
+    const control = new AbortController();
+    const deadline = performance.now() + 10_000;
+    let done = false, busy = false, claimed = false, key = null, reads = 0, answer;
+    function stop() {
+      if (done) return;
+      done = true;
+      control.abort();
+      child.kill('SIGKILL');
+    }
+    const timer = setTimeout(stop, 10_000);
+    const send = value => {
+      if (!done && child.connected) child.send(value, error => {if (error) stop();});
+      else stop();
+    };
+    signal.addEventListener('abort',stop,{once:true});
+    child.once('error',stop);
+    child.once('close',(code, killed) => {
+      clearTimeout(timer);
+      signal.removeEventListener('abort',stop);
+      control.abort();
+      const ok = !done && !busy && !killed && code === 0 && performance.now()<deadline;
+      done = true;
+      resolve(ok && answer ? answer : failure(signal.aborted ? 'interrupted' : 'observation_failed'));
+    });
+    child.on('message', async message => {
+      if (busy || done || answer || performance.now()>=deadline) return stop();
+      // No target, reservation ID, query text or retry count from the process.
+      if (message !== 'take' && message !== 'read') {
+        answer = resultOf(message);
+        if (!answer || (!claimed && answer.reason !== 'observation_failed')) stop();
+        return;
+      }
+      const take = message === 'take';
+      if (take ? claimed : !key || ++reads > 4) return stop();
+      busy = true;
+      claimed = true;
+      let plan = null;
+      try {
+        const response = await (take ? transport.take(control.signal) : transport.read(key,control.signal));
+        plan = currentLease(response, Date.now());
+        if (plan?.saved.destinationUrl !== 'https://shop.example.com/offer' || plan.redirects.length) plan = null;
+        if (take && plan) key = plan.reservationId;
+      } catch { /* Lost replies never permit a second claim. */ }
+      busy = false;
+      if (performance.now()>=deadline) return stop();
+      if (!done) send(plan);
+    });
+    send({...config, binding:snapshot});
+  });
+}
+
+export async function openFixtureGateway() {
+  const build = prepareAnalyzer();
+  let origin;
+  try {origin = await startOrigin();} catch (error) {build.remove(); throw error;}
+  const config = {directory:build.directory, port:origin.port, cert:origin.cert.toString('ascii')};
+  const lifetime = new AbortController();
+  const running = new Set();
+  return {
+    serve:origin.serve, received:origin.received,
+    get connections() {return origin.connections;},
+    observe(binding,transport,signal) {
+      const current = signal ? AbortSignal.any([signal,lifetime.signal]) : lifetime.signal;
+      const task = launch(config,binding,transport,current);
+      running.add(task);
+      return task.finally(() => running.delete(task));
+    },
+    async close() {
+      lifetime.abort();
+      await Promise.allSettled([...running]);
+      try {await origin.close();} finally {build.remove();}
+    },
+  };
+}

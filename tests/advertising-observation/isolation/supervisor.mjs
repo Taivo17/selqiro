@@ -25,15 +25,8 @@ export function decode(bytes) {
   } catch {return null;}
 }
 
-// Internal harness only. A separate supervisor enforces the deadline even
-// during native initialization, synchronous reads or a blocked event loop.
-// Never forward stderr, environment, handles or errors from the child.
-export function run(directory, bytes, timeout = 4000) {
-  if (!Buffer.isBuffer(bytes) || bytes.length > 64 || !Number.isInteger(timeout) || timeout < 1 || timeout > 4000)
-    throw new Error('invalid_test_input');
-  const job = Buffer.from(bytes);
-  const started = performance.now();
-  const child = spawn(process.execPath, [
+export function spawnOffline(directory) {
+  return spawn(process.execPath, [
     '--permission', '--allow-addons', '--allow-fs-read='+directory,
     '--no-warnings', '--disable-proto=throw', '--disallow-code-generation-from-strings',
     // Fixed tiny jobs. Reserve young-generation space up front so collection
@@ -43,6 +36,17 @@ export function run(directory, bytes, timeout = 4000) {
   ], {
     cwd:directory, env:{LANG:'C',TZ:'UTC'}, stdio:['pipe','pipe','ignore'], shell:false,
   });
+}
+
+// Internal harness only. A separate supervisor enforces the deadline even
+// during native initialization, synchronous reads or a blocked event loop.
+// Never forward stderr, environment, handles or errors from the child.
+export function run(directory, bytes, timeout = 4000) {
+  if (!Buffer.isBuffer(bytes) || bytes.length > 64 || !Number.isInteger(timeout) || timeout < 1 || timeout > 4000)
+    throw new Error('invalid_test_input');
+  const job = Buffer.from(bytes);
+  const started = performance.now();
+  const child = spawnOffline(directory);
   return new Promise(resolve => {
     let output = Buffer.alloc(0);
     let dispatched = false;

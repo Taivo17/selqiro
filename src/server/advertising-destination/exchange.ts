@@ -6,15 +6,21 @@ import {reviewDestinationTarget} from "../../entities/advertising-draft/model/re
 import {selectPublicAddress, type PinnedAddress} from "./network";
 import {assessLandingPage, MAX_LANDING_BYTES} from "./landing";
 
+// Decrypted HTTP bytes, including headers and chunk framing. The TLS
+// handshake and bytes already buffered by the OS are outside this bound.
+const MAX_HTTP_BYTES = 160 * 1024;
 const MAX_HEADERS = 16384;
 const MAX_REQUEST_PATH = 8192;
 export type PageReply =
   | {kind: "redirect"; status: number; location: string}
   | {kind: "page"; assessment: ReturnType<typeof assessLandingPage>}
   | {kind: "rejected"};
+type WireReply = Exclude<PageReply, {kind: "page"}> | {kind: "body"; bytes: Buffer};
+export type IsolatedAssessment = (bytes: Uint8Array, signal: AbortSignal) =>
+  Promise<ReturnType<typeof assessLandingPage> | null>;
 const rejected = Object.freeze({kind: "rejected" as const});
 
-function inspectResponse(response: IncomingMessage, finish: (reply: PageReply) => void) {
+function inspectResponse(response: IncomingMessage, finish: (reply: WireReply) => void) {
   const fail = () => finish(rejected);
   response.on("error", fail);
   response.once("aborted", fail);
@@ -39,13 +45,14 @@ function inspectResponse(response: IncomingMessage, finish: (reply: PageReply) =
     return fail();
   const body = Buffer.alloc(MAX_LANDING_BYTES);
   let size = 0;
+  response.once("close", () => body.fill(0));
   response.on("data", (chunk: Buffer) => {
     if (!Buffer.isBuffer(chunk) || size + chunk.length > MAX_LANDING_BYTES) return fail();
     size += chunk.copy(body, size);
   });
   response.once("end", () => {
     if (!response.complete || response.rawTrailers.length || !size || (length && size !== Number(length[0]))) return fail();
-    try {finish({kind: "page", assessment: assessLandingPage(body.subarray(0, size))});}
+    try {finish({kind: "body", bytes: Buffer.from(body.subarray(0, size))});}
     catch {fail();}
     finally {body.fill(0);}
   });
@@ -54,7 +61,7 @@ function inspectResponse(response: IncomingMessage, finish: (reply: PageReply) =
 /** Worker transport for a single authorized hop. No automatic follow, proxy,
  * shared agent, browser credentials, referrer, persistent cookie jar or retry.
  * Never call this adapter from the portal, including from Next server routes. */
-export async function exchangePinnedPage(target: string, pin: PinnedAddress, signal: AbortSignal): Promise<PageReply> {
+async function receive(target: string, pin: PinnedAddress, signal: AbortSignal): Promise<WireReply> {
   const selected = selectPublicAddress([pin]);
   if (!selected || !reviewDestinationTarget(target) || signal.aborted) return rejected;
   const url = new URL(target);
@@ -65,8 +72,11 @@ export async function exchangePinnedPage(target: string, pin: PinnedAddress, sig
   return new Promise(resolve => {
     let req: ClientRequest | undefined;
     let settled = false;
-    const finish = (result: PageReply) => {
-      if (settled) return;
+    const finish = (result: WireReply) => {
+      if (settled) {
+        if (result.kind === "body") result.bytes.fill(0);
+        return;
+      }
       settled = true;
       clearTimeout(timer);
       signal.removeEventListener("abort", fail);
@@ -90,6 +100,13 @@ export async function exchangePinnedPage(target: string, pin: PinnedAddress, sig
       });
       // Keep every header within the byte limit so duplicates never get truncated.
       req.maxHeadersCount = 0;
+      req.once("socket", socket => {
+        let remaining = MAX_HTTP_BYTES;
+        socket.prependListener("data", (chunk: Buffer) => {
+          if (!Buffer.isBuffer(chunk) || chunk.length > remaining) return fail();
+          remaining -= chunk.length;
+        });
+      });
       req.on("error", fail);
       req.once("information", fail);
       req.once("upgrade", (_response, socket) => {socket.destroy(); fail();});
@@ -104,4 +121,26 @@ export async function exchangePinnedPage(target: string, pin: PinnedAddress, sig
       req.end();
     } catch {fail();}
   });
+}
+
+/** The transport closes before content inspection. A failed isolated handoff
+ * never falls back to running the HTML check in the gateway process. */
+export async function exchangeForAnalyzer(target: string, pin: PinnedAddress, signal: AbortSignal,
+  assess: IsolatedAssessment): Promise<PageReply> {
+  if (typeof assess !== "function") return rejected;
+  const reply = await receive(target, pin, signal);
+  if (reply.kind !== "body") return reply;
+  try {
+    if (signal.aborted) return rejected;
+    const assessment = await assess(reply.bytes, signal);
+    if (signal.aborted || (assessment !== "manual_review_required" && assessment !== "invalid_html"
+      && assessment !== "active_content" && assessment !== "html_redirect")) return rejected;
+    return {kind: "page", assessment};
+  } catch {return rejected;}
+  finally {reply.bytes.fill(0);}
+}
+
+// Existing standalone adapter for the original offline transport exercises.
+export function exchangePinnedPage(target: string, pin: PinnedAddress, signal: AbortSignal): Promise<PageReply> {
+  return exchangeForAnalyzer(target, pin, signal, async bytes => assessLandingPage(bytes));
 }
