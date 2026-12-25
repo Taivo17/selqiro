@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Ümbersuunamisel tuvastatud oht tühistab varasema kinnituse
+25.12.2026 · Sihtlingi blokeering ohu salvestamise tõrke korral
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -110,9 +110,49 @@ mõlema reklaamija varasemad ohuleiuta tulemused kehtivuse. Aadressi
   tagastab kehtetu tulemuse. Uus kinnitus vajab pärast ooteaja lõppu eraldi
   alustatud kontrolli. Väljastaja kontrollib luba iga uue ühenduse eel.
 
-Kui andmebaas jätab muudatuse tegemata, pöördub kogu tehing tagasi.
-Suunamine peatub. Ebaõnnestunud kirjutuse korral võib varasem otselingi
-kinnitus alles jääda. Enne päris teenuse ühendamist vajab see eraldi kaitset.
+## Kui hoiatust ei saa salvestada
+
+Enne matkitud päringut ja enne iga hilisemat tulemuse lugemist salvestab
+väljastaja eraldi tehingus konkreetse sihtaadressi blokeeringu. Kui salvestus
+ei saa kinnitust, jääb vastav päring või lugemine ära. Andmebaasiühendust
+pole vaja päringu ajaks lukku jätta. Teiste aadresside kontroll võib jätkuda.
+
+- `destinationHold.sql` hoiab piirangut oma tabelis. Broneeringu kustutamine,
+  minutiline ooteaeg, UTC päeva vahetus ega väljastaja taaskäivitus ei eemalda
+  blokeeringut. Tabelis ei ole URL-i, kontot ega reklaamiteksti.
+- `holdAuthority.mjs` kasutab ühe katse lõpetamiseks üht juhutunnust.
+  Andmebaasi jääb sellest räsi. Väljastaja loobub tunnusest enne tehingu
+  alustamist. Katkestuse järel ei saa sama vastust uuesti eduna salvestada.
+- Tavapärase lõpetamise korral eemaldatakse ajutine blokeering samas tehingus
+  tulemuse salvestamisega. Kui ohu salvestamine nurjub, jääb varasem
+  blokeering jõusse. Kui andmebaas kinnitas tehingu ja ainult vastus läks
+  kaduma, on vanad tulemused juba tühistatud ja ohu ooteaeg kehtib.
+- Kehtiva blokeeringu ajal kuvab lugemine varasema ohuleiuta tulemuse
+  kehtetuna. Vana töö kordamine, vahemälu, varasem vaatluse luba ja
+  suunamise ühendusluba ei anna õigust jätkata. Otselingi liidesed nõuavad
+  tehingutaset `READ COMMITTED`, et välistada varasema andmebaasivaate kasutus.
+
+### Sõltumatu järelkontroll
+
+Katses peab täpne sihtaadress olema salvestatud mõne kehtiva heakskiidetud
+reklaami otselingina. Ilma sellise aluseta jääb link blokeerituks.
+`independentCheck.sql` lisab ainult ajutisse katsesse kaks toimingut.
+
+1. Pärast vähemalt 60 sekundit võib aktiivne administraator eraldi algatada
+   `observation_recheck` toimingu. Server tuletab aadressi reklaamiversioonist,
+   tühistab vanad kinnitused ja broneerib uue otselingi kontrolli. Sellele
+   kehtivad senised konto, portaali ja teenuse piirid. Ükski taustatöö ega
+   värskendamine seda ei käivita. Ka ooteaja lõpp ei ava linki.
+2. Uus tulemus salvestatakse otselingi tavapärasel viisil. Veel ei saa vana
+   ega uut kinnitust kasutada. Tõrge, hoiatus või puuduv tulemus jätab
+   blokeeringu alles.
+3. `observation_confirm` loeb hilisemas tehingus sama administraatori
+   algatatud kontrolli andmebaasist uuesti. Klient ei saa anda hinnangut.
+   Ainult sama aadressi, reklaamiversiooni ja värske kontrolli kehtiv
+   ohuleiuta tulemus lubab blokeeringu eemaldada. Vanad load ei taastu.
+
+See on ühe näidisaadressi kontroll ajutises PostgreSQL-is. Päris teenus,
+selle võrgupiirid, administraatori kasutajaliides ja paigaldus jäävad eraldi.
 
 ## Teenuse ühine ooteaeg
 
@@ -204,12 +244,12 @@ Tulemuse hilisem kõrvalejätmine üksi ei täida seda nõuet.
 Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 
 ```sh
-node --test --test-concurrency=2 tests/advertising-observation/gateway/{threatEvidence,threatLease,sharedUrl,sharedBackoff,redirect,redirectAuthority,accountProfiles,accountBudget,redirectBudget}.test.mjs
+node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmine kohalik katse peab tagama, et kui hoiatuse salvestamine nurjub
-või selle tulemus jääb ebaselgeks, peatub ka varasema otselingi loa kasutus
-kuni seisundi sõltumatu kontrollini. Uut välispäringut automaatselt ei tehta.
+Järgmise sammuna katseta järelkontrolli aadressil, mis esineb ainult
+ümbersuunamises. Kasuta kontrollitud suunamise tõendit. Administraatorile
+ei anta võimalust sisestada suvalist kontrollitavat URL-i.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

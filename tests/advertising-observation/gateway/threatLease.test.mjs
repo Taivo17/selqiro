@@ -38,8 +38,9 @@ async function setup(t) {
   const parent = root.reservationId;
   const check = await slots.reserve(parent);
   assert.ok(check);
-  assert.equal(await slots.begin(parent,check),true);
   assert.deepEqual(await read(),direct);
+  assert.equal(await slots.begin(parent,check),true);
+  assert.equal(await read(),null);
   assert.deepEqual(await readOther(),root);
   const settle = () => slots.finish(parent,check,'threat',60000,Date.now()+180000);
   return {db,review,read,readOther,root,settle,elapse,direct};
@@ -75,7 +76,7 @@ test('a live direct lease is withdrawn for the exact target and cannot revive af
 });
 
 // Block the shared provider row long enough for both sessions to overlap.
-// The winning transaction may produce a cache hit before a warning commits.
+// The durable hold is already committed before either session starts.
 // Once both finish, neither its copy nor the original can still be clean.
 async function waiting(db,count) {
   const deadline = performance.now()+1500;
@@ -115,8 +116,7 @@ for (const first of ['claim','threat']) {
     for (const answer of answers) if (answer.status==='rejected') throw answer.reason;
     const [claim,threat] = answers.map(answer => answer.value);
     assert.equal(threat,true);
-    assert.ok(['existing','limited'].includes(claim.outcome));
-    if (claim.outcome==='existing') assert.equal(claim.job.source,'cache');
+    assert.deepEqual(claim,{outcome:'limited',job:null});
     const clean = await db.query(`
       SELECT 1 FROM advertising_link_safety_private.jobs WHERE destination_sha256=$1
         AND state='completed' AND result->>'verdict'='no_known_threats'

@@ -15,7 +15,9 @@ async function setup(t,mode) {
   t.after(() => db.close());
   const gateway = await openFixtureGateway();
   t.after(() => gateway.close());
-  const withPrior = ['threat','changed','wrongTarget','foreignWarning','cancel'].includes(mode);
+  const failedHold = ['holdMissing','readHoldMissing'].includes(mode);
+  const failedWarning = ['warningRollback','lateRollback'].includes(mode);
+  const withPrior = failedHold || failedWarning || ['threat','changed','wrongTarget','foreignWarning','cancel'].includes(mode);
   const business = {user:ids.businessUser,identity:ids.businessIdentity};
   const prior = withPrior ? await approvedObservation(db,next,business) : null;
   const args = await approvedObservation(db,first);
@@ -29,6 +31,22 @@ async function setup(t,mode) {
       [targetHash]);
     assert.equal(moved.rowCount,1);
   }
+  if (failedHold || failedWarning) {
+    // Drop exactly one required write, without disconnecting the issuer.
+    const relation = failedHold ? 'advertising_observation_private.destination_hold' :
+      'advertising_link_safety_private.jobs';
+    const action = failedHold ? 'INSERT' : 'UPDATE';
+    const arm = mode==='readHoldMissing' ? 'CREATE SEQUENCE advertising_observation_private.arms;' : '';
+    const condition = mode==='readHoldMissing' ?
+      "IF nextval('advertising_observation_private.arms')=1 THEN RETURN NEW; END IF;" : '';
+    await db.exec(`
+      ${arm}
+      CREATE FUNCTION advertising_observation_private.suppress() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN ${condition} RETURN NULL; END $$;
+      CREATE TRIGGER suppress BEFORE ${action} ON ${relation} FOR EACH ROW
+        EXECUTE FUNCTION advertising_observation_private.suppress();
+    `);
+  }
   const controller = new AbortController();
   const events = [];
   let proof, reads = 0, cancellationSettled = false;
@@ -40,7 +58,7 @@ async function setup(t,mode) {
       if (mode === 'unavailable') throw Object.assign(Error('unavailable'),{retryAfterMs:180000});
       if (mode === 'timeout') return new Promise(() => {});
       proof = {...request,policyVersion:'web-risk-lookup-v1',
-        result:['threat','wrongTarget'].includes(mode) ? threat(Date.now()) : clear(Date.now())};
+        result:['threat','wrongTarget','warningRollback'].includes(mode) ? threat(Date.now()) : clear(Date.now())};
       if (mode === 'wrongTarget') proof.destinationUrl += '?changed';
       if (mode === 'copied') proof.checkId = checkId;
       return proof;
@@ -50,7 +68,7 @@ async function setup(t,mode) {
       reads++;
       if (mode === 'foreignWarning' && reads === 4)
         return {...proof,checkId:fixture.id(909),result:threat(Date.now())};
-      if (mode === 'changed' && reads === 4) return {...proof,result:threat(Date.now())};
+      if (['changed','lateRollback'].includes(mode) && reads === 4) return {...proof,result:threat(Date.now())};
       if (mode === 'revoked' && reads === 4)
         await db.exec('UPDATE advertising_observation_private.fixture_redirect SET revoked=true');
       if (mode === 'parentRevoked' && reads === 4)
@@ -106,6 +124,13 @@ async function setup(t,mode) {
       assert.equal(headers.connection,'close');
     }
     assert.equal(events.length,lookups);
+    if (failedHold) assert.equal(reads,0);
+    if (failedHold || failedWarning) {
+      const holds = await db.query('SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1',[targetHash]);
+      assert.equal(holds.rowCount,Number(failedWarning));
+      const original = await db.query('SELECT state FROM advertising_link_safety_private.jobs WHERE id=$1',[prior[5]]);
+      assert.equal(original.rows[0].state,'completed');
+    }
     assert.equal(cancellationSettled,['cancel','lostAuthority','latePause'].includes(mode));
     const paused = ['wrongTarget','copied','paused','latePause','lostLookup','timeout','unavailable'].includes(mode);
     const state = await db.query(`
@@ -120,9 +145,9 @@ async function setup(t,mode) {
     `);
     assert.equal(rows.length,1);
     const deniedAfterStart = ['lostAuthority','latePause'].includes(mode);
-    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups + Number(deniedAfterStart) + Number(withPrior));
+    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups + Number(deniedAfterStart || mode==='holdMissing') + Number(withPrior));
     if (prior) {
-      const expected = mode==='threat' || mode==='changed';
+      const expected = mode==='threat' || mode==='changed' || failedWarning;
       const review = {id:prior[2],version:prior[3]};
       const {check} = await readLink(db,review,business);
       assert.equal(check.state,expected ? 'stale' : 'completed');
@@ -167,6 +192,10 @@ test('one SQL winner, one independent lookup, one new socket, no cookies or repe
 
 for (const [mode,reason,requests,lookups,grants,count=1] of [
   ['threat','threat_reported',1,1,0],
+  ['holdMissing','redirect_checks_required',1,0,0],
+  ['readHoldMissing','reservation_required',1,1,0],
+  ['warningRollback','redirect_checks_required',1,1,0],
+  ['lateRollback','authority_changed',1,1,1],
   ['wrongTarget','redirect_checks_required',1,1,0],
   ['copied','redirect_checks_required',1,1,0],
   ['full','redirect_checks_required',1,0,0],

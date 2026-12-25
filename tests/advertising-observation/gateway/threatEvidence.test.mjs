@@ -100,6 +100,8 @@ test('a later warning revokes a specific grant once without spending or cancelli
   assert.equal(await slots.warn(parent,fixture.id(101),warnUntil),false);
   assert.equal(await active(),true);
   assert.equal((await read()).result.verdict,'no_known_threats');
+  assert.equal(await slots.beginRead(parent,check),true);
+  assert.equal(await active(),false);
   assert.equal(await slots.warn(parent,check,warnUntil),true);
   assert.equal(await active(),false);
   assert.equal(await slots.warn(parent,check,warnUntil+1),false);
@@ -109,14 +111,13 @@ test('a later warning revokes a specific grant once without spending or cancelli
   assert.deepEqual(await usage(),{used:3,attributed:3});
 });
 
-test('a bound warning after parent deletion still retires old evidence, never a foreign or expired reply',async t => {
-  const {db,slots,read,parent,check,warnUntil,settle,window,usage} = await setup(t);
+test('a bound warning after parent deletion still retires old evidence, never a foreign reply',async t => {
+  const {db,slots,read,parent,warnUntil,settle,window,usage} = await setup(t);
   const before = await window();
   await db.query('DELETE FROM advertising_observation_private.reservations WHERE reservation_id=$1',[parent]);
-  assert.equal(await slots.finish(parent,check,'threat',60000,Date.now()-1),false);
   assert.equal(await slots.finish(parent,fixture.id(201),'threat',60000,warnUntil),false);
   assert.deepEqual(await window(),before);
-  assert.equal((await read()).result.verdict,'no_known_threats');
+  stale(await read());
   assert.equal(await settle(),true);
   stale(await read());
   assert.deepEqual(await window(),{until:String(warnUntil),pending:false,started:false});
@@ -124,7 +125,7 @@ test('a bound warning after parent deletion still retires old evidence, never a 
 });
 
 test('a skipped cache update cannot be reported as a successful settlement',async t => {
-  const {db,settle,window,usage} = await setup(t);
+  const {db,slots,parent,check,settle,read,review,prior,copy,window,usage} = await setup(t);
   const before = await window();
   await db.exec(`
     CREATE FUNCTION advertising_observation_private.skip_copy() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -139,6 +140,14 @@ test('a skipped cache update cannot be reported as a successful settlement',asyn
       AND state='completed' AND result->>'verdict'='no_known_threats'
   `,[targetHash]);
   assert.equal(retained.rowCount,2);
+  stale(await read());
+  assert.equal(await slots.finish(parent,check,'clear'),false);
+  assert.equal(await slots.ready(parent,check),false);
+  stale(await finishLink(db,review,prior,{...admin,result:prior.result}));
+  for (const actor of [business,{...admin,requestId:prior.id},{...business,requestId:copy.id}]) {
+    assert.deepEqual(await claimLink(db,review,actor),{outcome:'limited',job:null});
+  }
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM advertising_link_safety_private.jobs WHERE destination_sha256=$1',[targetHash])).rows[0].n,2);
   assert.deepEqual(await usage(),{used:3,attributed:3});
 });
 
@@ -179,6 +188,7 @@ test('deleting the parent during a reread cannot erase the binding for a verifie
   assert.equal(await slots.finish(parent,check,'clear'),true);
   const grant = await slots.claim(parent,check);
   assert.ok(grant);
+  assert.equal(await slots.beginRead(parent,check),true);
   await db.query('DELETE FROM advertising_observation_private.reservations WHERE reservation_id=$1',[parent]);
   assert.equal(await slots.warn(parent,fixture.id(202),warnUntil),false);
   assert.equal(await slots.warn(parent,check,warnUntil),true);
@@ -192,6 +202,7 @@ test('a late correction cannot cross into a newer lookup window',async t => {
   const {db,slots,read,review,parent,check,warnUntil,elapse} = await setup(t);
   assert.equal(await slots.finish(parent,check,'clear'),true);
   await elapse();
+  assert.equal(await slots.beginRead(parent,check),false);
   assert.equal(await slots.warn(parent,check,warnUntil),false);
   // Remove the previous results so the next request must start a fresh job.
   await db.query('DELETE FROM advertising_link_safety_private.jobs WHERE destination_sha256=$1',[targetHash]);
@@ -200,4 +211,13 @@ test('a late correction cannot cross into a newer lookup window',async t => {
   await finishLink(db,review,fresh.job,{...business,result:noMatch()});
   assert.equal(await slots.warn(parent,check,warnUntil),false);
   assert.equal((await read()).result.verdict,'no_known_threats');
+});
+
+test('expired correction cannot settle or release an armed check',async t => {
+  const {slots,parent,check,read,window} = await setup(t);
+  const before = await window();
+  assert.equal(await slots.finish(parent,check,'threat',60000,Date.now()-1),false);
+  assert.equal(await slots.finish(parent,check,'clear'),false);
+  assert.deepEqual(await window(),before);
+  stale(await read());
 });

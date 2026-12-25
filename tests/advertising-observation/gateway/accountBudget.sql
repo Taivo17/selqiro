@@ -137,8 +137,18 @@ RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog
  SET lock_timeout='2s' SET statement_timeout='10s' AS $claim$
 DECLARE answer jsonb;
 BEGIN
+ IF current_setting('transaction_isolation')<>'read committed'
+ THEN RAISE EXCEPTION 'AD_LINK_SAFETY_UNAVAILABLE' USING ERRCODE='55000'; END IF;
  answer:=advertising_link_safety_private.claim_advertising_link_safety_v1(
    p_actor_user_id,p_identity_id,p_actor_mode,p_review_id,p_expected_version,p_request_id,p_policy_version);
+ -- Also covers request-ID replays, which can return before the URL lock.
+ -- Raise within the subtransaction to undo a new cache row or debit.
+ IF EXISTS (
+   SELECT 1 FROM advertising_link_safety_private.jobs j
+   JOIN advertising_observation_private.destination_hold h USING (destination_sha256)
+   WHERE j.id=(answer#>>'{job,id}')::uuid
+ ) OR advertising_observation_private.mask_held(answer->'job') IS DISTINCT FROM answer->'job'
+ THEN RAISE EXCEPTION 'LOOKUP_URL_LIMIT' USING ERRCODE='P2060'; END IF;
  IF answer->>'outcome'='claimed'
     AND advertising_observation_private.account_receipt('jobs',p_request_id) IS NOT TRUE
  THEN RAISE EXCEPTION 'AD_LINK_SAFETY_UNAVAILABLE' USING ERRCODE='55000'; END IF;

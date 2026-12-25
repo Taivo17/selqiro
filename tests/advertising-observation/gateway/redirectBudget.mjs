@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
-import {lockTarget,startLookup,finishLookup,warnLookup,targetHash} from './redirectProvider.mjs';
+import {holdAuthority} from './holdAuthority.mjs';
+import {lockTarget,lockDestination,targetHash} from './redirectProvider.mjs';
 
 // Disposable fixture only. The caller rechecks review authority and the exact
 // synthetic Lookup result. This table records spending, never the target URL.
@@ -52,26 +53,51 @@ async function reserveSlot(client,parent) {
 async function claimGrant(client,parent,check) {
   const [row] = (await client.query(`
     UPDATE advertising_observation_private.fixture_redirect SET grant_id = gen_random_uuid()
-    WHERE parent_id=$1 AND check_id=$2 AND is_clear AND NOT revoked AND grant_id IS NULL RETURNING grant_id
+    WHERE parent_id=$1 AND check_id=$2 AND is_clear AND NOT revoked AND grant_id IS NULL
+      AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.destination_hold h
+        WHERE h.destination_sha256=fixture_redirect.destination_sha256)
+    RETURNING grant_id
   `,[parent,check])).rows;
   return row?.grant_id ?? null;
 }
 
-export async function redirectBudget(db) {
+async function requireFixture(db) {
   const local = await db.query(`
     SELECT 1 WHERE inet_server_addr() = inet '127.0.0.1' AND inet_server_port() = $1
       AND current_setting('data_directory') ~ '/selqiro-advertising-fixture-[a-zA-Z0-9]+/data$'
   `,[db.port]);
   if (local.rowCount !== 1) throw Error('disposable_fixture_required');
+}
+
+export async function redirectBudget(db) {
+  await requireFixture(db);
   const account = readFileSync(new URL('./accountBudget.sql',import.meta.url),'utf8');
   const windowSql = readFileSync(new URL('./lookupWindow.sql',import.meta.url),'utf8');
+  const hold = readFileSync(new URL('./destinationHold.sql',import.meta.url),'utf8');
+  const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
   }
 
+  return issuer(db);
+}
+
+// A new issuer cannot inherit or re-create a previous settlement ticket.
+// Reopening an existing fixture never reruns schema or accounting setup.
+export async function resumeRedirectBudget(db) {
+  await requireFixture(db);
+  const installed = await db.query(`
+    SELECT 1 WHERE to_regclass('advertising_observation_private.destination_hold') IS NOT NULL
+      AND to_regclass('advertising_observation_private.fixture_redirect') IS NOT NULL
+  `);
+  if (installed.rowCount!==1) throw Error('fixture_not_initialized');
+  return issuer(db);
+}
+
+function issuer(db) {
   // Independent sessions arbitrate through PostgreSQL. No retries, including
   // when COMMIT may have succeeded but its acknowledgement was lost.
   async function attempt(parent,operation,stage) {
@@ -79,6 +105,7 @@ export async function redirectBudget(db) {
     const client = await db.connect();
     try {
       await client.query("BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL lock_timeout='2s'");
+      if (stage==='read' || stage==='grant') await lockDestination(client);
       const admitted = stage!=='admit' || await lockTarget(client);
       const live = async () => stage==='settle' || (await client.query(`
         SELECT 1 FROM advertising_observation_private.reservations
@@ -100,39 +127,40 @@ export async function redirectBudget(db) {
       throw error;
     } finally {await client.end();}
   }
+  const {dispatching,...guarded} = holdAuthority(attempt,validId);
   return Object.freeze({
+    ...guarded,
     async ready(parent,check) {
-      if (![parent,check].every(validId)) return false;
+      if (!dispatching(parent,check)) return false;
       const current = await db.query(`
         WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
         SELECT 1 FROM advertising_observation_private.fixture_redirect f
         JOIN advertising_observation_private.reservations r ON r.reservation_id=f.parent_id
         JOIN advertising_observation_private.lookup_window w USING (destination_sha256)
+        JOIN advertising_observation_private.destination_hold h USING (destination_sha256)
         CROSS JOIN advertising_link_safety_private.provider_state p CROSS JOIN moment
-        WHERE f.parent_id=$1 AND f.check_id=$2 AND NOT f.revoked AND p.singleton AND p.blocked_until<=n
-          AND w.pending=advertising_observation_private.pending_key(f.parent_id,f.check_id)
+        WHERE current_setting('transaction_isolation')='read committed'
+          AND f.parent_id=$1 AND f.check_id=$2 AND NOT f.revoked AND p.singleton AND p.blocked_until<=n
+          AND h.ticket IS NOT NULL AND w.pending=advertising_observation_private.pending_key(f.parent_id,f.check_id)
           AND w.started_at<=n AND w.retry_at>n
           AND r.issued_at<=clock_timestamp() AND r.expires_at>clock_timestamp()
       `,[parent,check]);
-      return current.rowCount === 1;
+      return current.rowCount === 1 && dispatching(parent,check);
     },
     async active(parent,check,grant) {
       if (![parent,check,grant].every(validId)) return false;
       const live = await db.query(`
         SELECT 1 FROM advertising_observation_private.fixture_redirect f
         JOIN advertising_observation_private.reservations r ON r.reservation_id=f.parent_id
-        WHERE parent_id=$1 AND f.check_id=$2 AND grant_id=$3 AND f.is_clear AND NOT f.revoked
+        WHERE current_setting('transaction_isolation')='read committed'
+          AND parent_id=$1 AND f.check_id=$2 AND grant_id=$3 AND f.is_clear AND NOT f.revoked
+          AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.destination_hold h
+                          WHERE h.destination_sha256=f.destination_sha256)
           AND r.issued_at<=clock_timestamp() AND r.expires_at>clock_timestamp()
       `,[parent,check,grant]);
       return live.rowCount === 1;
     },
     reserve:parent => attempt(parent, client => reserveSlot(client,parent),'admit'),
-    begin:async (parent,check) => validId(check) &&
-      await attempt(parent,client => startLookup(client,parent,check),'admit') === true,
-    finish:async (parent,check,outcome,delayMs=60000,expiresAt) => validId(check) &&
-      await attempt(parent,client => finishLookup(client,parent,check,outcome,delayMs,expiresAt),'settle') === true,
-    warn:async (parent,check,expiresAt) => validId(check) &&
-      await attempt(parent,client => warnLookup(client,parent,check,expiresAt),'settle') === true,
-    claim:async (parent,check) => validId(check) ? attempt(parent, client => claimGrant(client,parent,check)) : null,
+    claim:async (parent,check) => validId(check) ? attempt(parent, client => claimGrant(client,parent,check),'grant') : null,
   });
 }

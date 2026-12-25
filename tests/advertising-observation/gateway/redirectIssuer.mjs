@@ -78,7 +78,11 @@ async function authorize(witness,direct,{budget,provider},signal) {
   if (proof.result.verdict === 'threat_detected') return {blocked:true};
 
   async function current(stop,grant) {
-    if (!live(stop)) return false;
+    if (!live(stop) || await budget.beginRead(parentReservationId,checkId)!==true) return false;
+    if (!live(stop)) {
+      await budget.endRead(parentReservationId,checkId);
+      return false;
+    }
     const reply = await provider.read(checkId,stop);
     const latest = readRedirectResult(step,reply,Date.now());
     if (latest?.checkId===checkId && latest.result.verdict==='threat_detected' &&
@@ -86,7 +90,14 @@ async function authorize(witness,direct,{budget,provider},signal) {
       await budget.warn(parentReservationId,checkId,latest.result.expiresAt);
       return false;
     }
-    if (!isDeepStrictEqual(proof,latest) || !await approved(stop))
+    // A foreign check cannot correct this proof. A failed read or a
+    // mismatching result for our own check leaves the hold intact.
+    if (latest && latest.checkId!==checkId) {
+      await budget.endRead(parentReservationId,checkId);
+      return false;
+    }
+    if (!isDeepStrictEqual(proof,latest) || await budget.endRead(parentReservationId,checkId)!==true ||
+        !await approved(stop))
       return false;
     // The parent read can take time. Reconfirm this specific grant last,
     // including revocations committed during that read.
