@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Ühe suunamise katse pärast tulemüürikatset fe35d76
+25.12.2026 · Ühe suunamise katse ja kontopõhine päevapiir
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -44,11 +44,33 @@ Näidisserver kinnitab enda väljastatud suuna ainult kohaliku katse jaoks.
 Päris teenus vajab usaldatud kinnitust enda eraldatud ühenduskihist.
 Lisakontrolli tabel ja loa väljastamine on ainult ajutise andmebaasi katses.
 Tabel säilitab tunnused, aja ning tühistamise oleku. Aadressi sinna ei kirjutata.
-Päevaloenduri ülempiir on 500. Lisakontrolli eraldi kontopõhine arvestus ja
-päris teenuse ühendamine on veel tegemata. Kontrollitakse üht suunamist
+Päris teenust pole ühendatud. Kontrollitakse üht suunamist
 ühe algse töö piires. Töö ega selle katked ei käivita ühtki korduskatset.
 Kogu katsejada ajapiir on 20 sekundit, kummalgi lüüsil kuni 10 sekundit.
 Päringute ja sisu piirid allpool kehtivad igale lüüsile eraldi.
+
+## Kuidas katse arvestab kontrollide arvu
+
+Ühel kontol on UTC päeva jooksul kuni **20 broneeringut**. Kõigi kontode
+peale kokku on piir **500**. Algse aadressi ja suunatud aadressi kontroll
+kasutavad kumbki üht kohta. Mõlema puhul arvestatakse seda kontot, kes
+alustas algset kontrolli. Profiili vahetamine ega hilisem läbivaatus teise
+halduri poolt ei muuda arvestust. Kahe eri profiili 10 + 10 kontrolli järel
+ei pääse sama konto suunamist kontrollima.
+
+- Loendatakse kinnitatud broneeringuid. Välise teenuse päringu tegelik aeg
+  ja maksumus jäävad katse ulatusest välja. Sama toimingu korduslugemine
+  ja vahemälust saadud vastus kohta ei kasuta.
+- Üldloendur ja kontoloendur muutuvad ühes tehingus. Ühe piiri täitumisel
+  jäävad mõlemad muutmata. Kinnitatud töö või loa kustutamine kohta ei taasta.
+- Esmakordsel käivitamisel peavad päeva algsed kontrollitööd katma täpselt
+  üldloenduri kasutuse. Puuduliku ajaloo korral katkeb seadistamine.
+- Päevaloendurites on kontode kaupa eristamiseks iga päev uue juhuväärtusega
+  arvutatud tunnused. Neis ei ole toorest kontotunnust, profiili ega URL-i.
+  Esimene järgmise UTC päeva edukas broneering asendab eelmise päeva andmed.
+
+`accountBudget.sql` töötab selles katses ainult ajutise kohaliku PostgreSQL-iga.
+See jätab portaali ja varem väljastatud paigaldused muutmata.
 
 ## Kuidas lüüs ühenduse saab
 
@@ -119,8 +141,14 @@ nii ühenduste kui ka tegelike GET-päringute arvu. Kui suunamisluba kaob
 viimase algse õiguse lugemise ajal, peab ühendusi jääma täpselt üks.
 Tulemuse hilisem kõrvalejätmine üksi ei täida seda nõuet.
 
-Järgmine kohalik katse peab kinnitama, et lisakontroll arvestab sama
-reklaamija päringupiiri ka eri profiilide ja üheaegsete tööde korral.
+Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
+
+```sh
+node --test --test-concurrency=2 tests/advertising-observation/gateway/{accountBudget,accountProfiles,redirectBudget,redirect}.test.mjs
+```
+
+Järgmisena kontrolli kohalikus katses, et sama aadressi 60-sekundiline
+korduspiir ja teenuse tõrkejärgne ooteaeg kehtiksid ka suunamise sihile.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

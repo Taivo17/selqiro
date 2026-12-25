@@ -34,7 +34,14 @@ async function race(operation) {
 
 test('independent sessions spend the last daily slot once and issue one distinct grant',async t => {
   const {db,verify,reserve,claim,parent,original} = await fixture(t);
-  await db.exec('UPDATE advertising_link_safety_private.lookup_budget SET reservations=499');
+  // 498 other charges plus the original direct job leave one global slot.
+  await db.exec(`
+    INSERT INTO advertising_observation_private.account_usage(bucket,used)
+    SELECT advertising_observation_private.usage_key(salt,'other-accounts',n::text),
+      CASE WHEN n=25 THEN 18 ELSE 20 END
+    FROM advertising_observation_private.account_day CROSS JOIN generate_series(1,25) n;
+    UPDATE advertising_link_safety_private.lookup_budget SET reservations=499;
+  `);
   const check = await race(() => reserve(parent));
   assert.equal(await claim(parent,original),null);
   assert.equal(await claim(parent,randomUUID()),null);

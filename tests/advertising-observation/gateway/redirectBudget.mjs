@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+
 // Disposable fixture only. The caller rechecks review authority and the exact
 // synthetic Lookup result. This table records spending, never the target URL.
 const setup = `
@@ -39,7 +41,8 @@ async function reserveSlot(client,parent) {
     SELECT 1 FROM advertising_link_safety_private.lookup_budget
     WHERE singleton AND utc_day = DATE '1970-01-01' + ($1::bigint / 86400000)::integer
       AND utc_day >= $2::date AND reservations = CASE WHEN utc_day = $2::date THEN $3::integer+1 ELSE 1 END
-  `,[row.created_at,budget.day,budget.used]);
+      AND advertising_observation_private.account_receipt('fixture_redirect',$4)
+  `,[row.created_at,budget.day,budget.used,row.check_id]);
   return receipt.rowCount === 1 ? row.check_id : null;
 }
 
@@ -57,7 +60,13 @@ export async function redirectBudget(db) {
       AND current_setting('data_directory') ~ '/selqiro-advertising-fixture-[a-zA-Z0-9]+/data$'
   `,[db.port]);
   if (local.rowCount !== 1) throw Error('disposable_fixture_required');
-  await db.exec(setup);
+  const account = readFileSync(new URL('./accountBudget.sql',import.meta.url),'utf8');
+  try {
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+'\nCOMMIT;');
+  } catch (error) {
+    await db.exec('ROLLBACK');
+    throw error;
+  }
 
   // Independent sessions arbitrate through PostgreSQL. No retries, including
   // when COMMIT may have succeeded but its acknowledgement was lost.
@@ -80,6 +89,7 @@ export async function redirectBudget(db) {
       return id;
     } catch (error) {
       await client.query('ROLLBACK').catch(() => {});
+      if (error.code === 'P2020' && error.message === 'LOOKUP_ACCOUNT_LIMIT') return null;
       if (error.code === '55000' && error.message === 'AD_LINK_SAFETY_UNAVAILABLE') return null;
       throw error;
     } finally {await client.end();}
