@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Sõltumatu järelkontroll ümbersuunamisel nähtud aadressile
+25.12.2026 · Aegunud ümbersuunamistõendi uuendamine
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -179,9 +179,40 @@ andmebaasi vaatlusloaga. Tavaline broneering sellist tõendit ei loo.
   võib eemaldada blokeeringu ja sellega seotud ajutised kontrollikirjed.
   Vanad kinnitused jäävad kehtetuks. Uus vaatlus nõuab taas tavalisi lube.
 
-Aegunud tõend ei vabasta aadressi. Kui muud kinnitatud alust pole, jääb
-aadress blokeerituks. Katse kasutab ajutist PostgreSQL-i. Päris teenus,
-selle võrgupiirid, administraatori kasutajaliides ja paigaldus jäävad eraldi.
+### Aegunud ümbersuunamistõendi uuendamine
+
+Kui suunamisest on möödas vähemalt kümme minutit, saab haldur katses
+taotleda uut vaatlust toiminguga `renewRedirect`. Siht jääb kogu uuenduse
+ajal blokeerituks. Aja möödumine ei käivita tööd.
+
+1. Sama haldur ja aktiivne profiil peavad tõendama seose sama heakskiidetud
+   reklaamiversiooni, mustandi, algse kontrolli ja suunamisega. Väljastaja
+   taastab varasema seose algse kontrollitöö andmetest. Aegunud tulemus
+   üksi ei anna ühegi päringu õigust. Kui varasem töö puudub või seos on
+   muutunud, jääb siht blokeerituks.
+2. Lähteaadressil peab olema uus kehtiv ohuleiuta otsekontroll. Vana töö
+   vaatlusluba on ära kasutatud. Vahemälukoopia uut luba ei anna. Algse
+   aadressi ohuleiuta tulemuse kehtivusaeg on üks tund. Seega võib kümne
+   minuti vanuse tõendi uuendamiseks olla vaja oodata järgmise lubatud
+   otsekontrollini. Uuendamine ei käivita ise ühtki Google’i päringut.
+3. `redirectRenewal.sql` tarbib ühe tavalise vaatlusloa koos seniste
+   reklaamija, hosti ja portaali piiridega. Eraldi kirje seob loa täpse
+   blokeeringuga. Seda luba ei saa muuta suunamise jätkamise loaks.
+   Lüüs teeb kuni ühe GET-päringu algsele aadressile `/offer`. See ei ava
+   ühendust sihtkohta `/final`. Ühenduse ajal ei hoita andmebaasilukku.
+4. Näidisteenus ja lüüs peavad kinnitama ümbersuunamist samal ühendusel.
+   `redirectRenewal.mjs` nõuab olekut 302 ja täpselt sama sihtaadressi.
+   Muutunud tee, päringuosa või päritolu, mitmeti mõistetav vastus ja
+   puuduv suunamine jätavad tõendi uuendamata. Pärast võrgutööd
+   kontrollitakse veel kord luba, reklaami ja blokeeringut.
+5. Uue tõendi salvestus muudab vana lõpetamistunnuse kehtetuks.
+   Blokeering ja ooteaeg säilivad. Kui tehingu kinnitus kaob, ei korrata
+   vaatlust ega salvestust. Ainult uus sõltumatu järelkontroll ja hilisem
+   ohuleiuta tulemuse tagasilugemine lubavad blokeeringu eemaldada.
+
+Katse kasutab ajutist PostgreSQL-i ja üht kohalikku HTTPS-i näidispaari.
+Päris teenus, selle võrgupiirid, administraatori kasutajaliides ja
+paigaldus jäävad eraldi.
 
 ## Teenuse ühine ooteaeg
 
@@ -276,10 +307,10 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmise sammuna katseta aegunud suunamistõendi uuendamist. Loe uue
-vaatlusloaga ainult kinnitatud lähteaadressi. Võrdle suunamist
-blokeeritud aadressiga. Sihtaadressi ei avata ja blokeeringut ei eemaldata
-enne sõltumatu kontrolli kinnitamist.
+Järgmisena katseta halduri õigustega olekulugemist, mis eristab ooteaega,
+uue otselingikontrolli vajadust, tõendi uuendamist, järelkontrolli ja
+salvestatud tulemuse kinnitamist. Lugemine ei tohi teha võrgupäringut
+reklaamija lehele ega Google’ile, kulutada luba või vabastada aadressi.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

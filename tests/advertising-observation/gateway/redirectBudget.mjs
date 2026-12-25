@@ -1,3 +1,4 @@
+import {enableRenewal} from './redirectRenewal.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {readFileSync} from 'node:fs';
 import {consumeTransition} from './redirectIssuer.mjs';
@@ -36,7 +37,8 @@ async function reserveSlot(client,parent,key) {
   if (!budget) return null;
   const [row] = (await client.query(`
     INSERT INTO advertising_observation_private.fixture_redirect(parent_id,created_at)
-    VALUES ($1,floor(extract(epoch FROM statement_timestamp())*1000)::bigint)
+    SELECT $1::uuid,floor(extract(epoch FROM statement_timestamp())*1000)::bigint
+    WHERE NOT EXISTS (SELECT 1 FROM advertising_observation_private.fixture_renewal WHERE reservation_id=$1)
     ON CONFLICT (parent_id) DO NOTHING RETURNING check_id,created_at
   `,[parent])).rows;
   if (!row) return null;
@@ -84,14 +86,15 @@ export async function redirectBudget(db) {
   const hold = readFileSync(new URL('./destinationHold.sql',import.meta.url),'utf8');
   const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
   const route = routeSchema(readFileSync(new URL('./redirectRecovery.sql',import.meta.url),'utf8'));
+  const renewal = routeSchema(readFileSync(new URL('./redirectRenewal.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+renewal+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
   }
 
-  return issuer(db);
+  return enableRenewal(db,issuer(db));
 }
 
 // A new issuer cannot inherit or re-create a previous settlement ticket.
@@ -102,9 +105,10 @@ export async function resumeRedirectBudget(db) {
     SELECT 1 WHERE to_regclass('advertising_observation_private.destination_hold') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_redirect') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_recheck') IS NOT NULL
+      AND to_regclass('advertising_observation_private.fixture_renewal') IS NOT NULL
   `);
   if (installed.rowCount!==1) throw Error('fixture_not_initialized');
-  return issuer(db);
+  return enableRenewal(db,issuer(db));
 }
 
 function issuer(db) {

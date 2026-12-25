@@ -109,6 +109,35 @@ function launch(config, binding, transport, signal, capture) {
   });
 }
 
+// Keep the renewal writer inside the trusted broker. Neither the issuer's
+// public methods nor the child can submit a replacement witness.
+const renewals = new WeakMap();
+export function registerRenewal(issuer,create) {
+  if (renewals.has(issuer)) throw Error('renewal_already_registered');
+  renewals.set(issuer,create);
+  return issuer;
+}
+
+async function renew(config,origin,command,issuer,signal) {
+  let release,witness;
+  try {
+    if (signal.aborted || !renewals.has(issuer)) return false;
+    const attempt = renewals.get(issuer)(command,signal);
+    const capture = (socket,parent) => {
+      if (release) throw Error('duplicate_witness');
+      release = origin.watch(socket,observed => {
+        witness = Object.freeze({parent,...observed});
+      });
+    };
+    // Always use the direct-only path. No continuation, target provider
+    // or target socket is available even when both observers agree.
+    const first = await launch(config,attempt.binding,attempt,signal,capture);
+    if (signal.aborted || first.reason!=='redirect_checks_required' || !witness) return false;
+    return await attempt.save(witness)===true;
+  } catch {return false;}
+  finally {release?.();}
+}
+
 export async function openFixtureGateway() {
   const build = prepareAnalyzer();
   let origin;
@@ -128,6 +157,12 @@ export async function openFixtureGateway() {
     observeRedirect(binding,transport,checks,signal) {
       const current = signal ? AbortSignal.any([signal,lifetime.signal]) : lifetime.signal;
       const task = observeTransition(launch,origin,config,binding,transport,checks,current);
+      running.add(task);
+      return task.finally(() => running.delete(task));
+    },
+    renewRedirect(command,issuer,signal) {
+      const current = signal ? AbortSignal.any([signal,lifetime.signal]) : lifetime.signal;
+      const task = renew(config,origin,command,issuer,current);
       running.add(task);
       return task.finally(() => running.delete(task));
     },
