@@ -147,6 +147,31 @@ Then continue.
 
 ---
 
+## Rahvusvahelised tehinguahelad
+
+**„Ostan, kui müün” · 25.12.2026 · Pikaajaline arengusuund**
+
+Kasutaja võiks tulevikus siduda oma müügikuulutuse järgmise ostusooviga.
+Selqiro aitaks leida sobivaid ostjaid ja müüjaid ka eri riikides ja
+eri liiki vara puhul.
+
+### Mida arendamisel juba praegu arvestada
+
+- Hoia kuulutus ja ostusoov eraldi. Kasuta nende sidumiseks pakkumise liiki
+  ja püsivat ID-d. Kontrolli õigust tegutseda valitud profiili nimel.
+- Osalemine eeldab kasutaja nõusolekut. Hoia privaatsed ostusoovid ja
+  hinnapiirid avalikest väljadest ja otsingutekstist väljas. Ära kasuta
+  sobitamiseks eravestlusi.
+- Erista vara asukoht kasutaja valitud sihtriikidest. Säilita tavaotsingu
+  riigipiir ning hinna algsumma ja valuuta.
+- Käsitle ettepanekut, osaliste kinnitusi, makset ja omandi üleminekut
+  eraldi. Jäta kasutajale otsustusõigus ja väldi sõltuvust ühest makseteenusest.
+
+Tavakuulutus töötab ka iseseisvalt. Avamise tööjärjekord säilib.
+Tehinguahelate teostus vajab eraldi otsust.
+
+---
+
 ## Phase 1 — V2 shell and navigation
 
 Build the V2 foundation.

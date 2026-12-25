@@ -23,6 +23,11 @@ Salvestatud otsingud, ajutine teenusekoht ja ülemaailmne otsingurežiim jääva
 eraldi arendusteks. Ajutine teenusekoht oli varasemas asukoha nelja etapi
 plaanis, kuid 09.12 uuem otsus paigutas avalehe asukohaotsingu järel.
 
+**25.12.2026 · [Rahvusvahelised tehinguahelad](../31_V2_BUILD_PLAN.md#rahvusvahelised-tehinguahelad)**
+ehk „Ostan, kui müün”. Seotud moodulite arendamisel arvestame juba praegu
+võimalusega siduda müük ja ostusoov üle riigipiiride. Teostus jääb
+avamisjärgseks arenduseks.
+
 ## Viimased kasutajakinnitused
 
 - 15.12: „nüüd on telefonis scrollitav vasakule paremale”. **475cc07** on
