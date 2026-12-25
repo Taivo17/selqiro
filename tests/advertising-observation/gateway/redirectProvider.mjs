@@ -17,6 +17,15 @@ export async function lockDestination(client) {
 
 export async function lockTarget(client) {
   await lockDestination(client);
+  const held = await client.query(`
+    SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1
+  `,[targetHash]);
+  return held.rowCount===0 && await providerAvailable(client);
+}
+
+// The normal path also requires absence of a hold. Recovery instead
+// requires its own bound hold, checked under the same destination lock.
+export async function providerAvailable(client) {
   const guard = await client.query(`
     SELECT 1 FROM advertising_link_safety_private.provider_state
     WHERE singleton FOR UPDATE
@@ -26,8 +35,6 @@ export async function lockTarget(client) {
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
     SELECT 1 FROM advertising_link_safety_private.provider_state, moment
     WHERE singleton AND blocked_until<=n AND NOT EXISTS (
-      SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1
-    ) AND NOT EXISTS (
       SELECT 1 FROM advertising_link_safety_private.jobs
       WHERE policy_version='web-risk-lookup-v1' AND destination_sha256=$1
         AND (state='running' OR (cached_threat->>'expiresAt')::bigint>n
@@ -111,6 +118,17 @@ export async function finishLookup(client,parent,check,outcome,delayMs,expiresAt
   `,[targetHash,outcome==='threat' ? expiresAt : 0,outcome==='clear']);
   if (settled.rowCount !== 1) return false;
   if (outcome==='threat' && !await invalidatePriorClear(client,expiresAt)) return false;
+  await recordAvailability(client,outcome,delayMs,entry.started_at);
+  if (outcome==='clear') {
+    await client.query(`
+        UPDATE advertising_observation_private.fixture_redirect SET is_clear=true
+        WHERE parent_id=$1 AND check_id=$2 AND NOT revoked
+      `,[parent,check]);
+  }
+  return true;
+}
+
+export async function recordAvailability(client,outcome,delayMs,startedAt) {
   if (outcome==='failed') {
     await client.query(`
       SELECT advertising_link_safety_private.backoff(
@@ -120,13 +138,6 @@ export async function finishLookup(client,parent,check,outcome,delayMs,expiresAt
     await client.query(`
       UPDATE advertising_link_safety_private.provider_state SET failures=0,blocked_until=0
       WHERE singleton AND last_failure_at<$1
-    `,[entry.started_at]);
-    if (outcome==='clear') {
-      await client.query(`
-        UPDATE advertising_observation_private.fixture_redirect SET is_clear=true
-        WHERE parent_id=$1 AND check_id=$2 AND NOT revoked
-      `,[parent,check]);
-    }
+    `,[startedAt]);
   }
-  return true;
 }

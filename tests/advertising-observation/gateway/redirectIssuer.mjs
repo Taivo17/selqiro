@@ -12,6 +12,17 @@ const {redirectTarget,readRedirectResult} = load(base+'redirectAuthority.ts');
 const unavailable = Object.freeze({reason:'redirect_checks_required',redirectCount:1,
   publishable:false,canNavigate:false});
 
+// A one-use in-process capability, created only after the trusted observer
+// and direct authority agree. A copied object or a raw reservation cannot
+// create a durable witness for a future independent check.
+const verified = new WeakMap();
+export function consumeTransition(key,parent) {
+  const step = verified.get(key);
+  verified.delete(key);
+  if (!step || step.parent.reservationId!==parent || step.destinationUrl!==redirectUrl) return null;
+  return {source:step.fromCheckId,at:step.observedAt,status:step.status};
+}
+
 // No retries. A timeout must settle even if the synthetic provider ignores
 // cancellation. User cancellation is different from a provider outage.
 async function lookup(step,checkId,budget,provider,signal,approved) {
@@ -70,7 +81,11 @@ async function authorize(witness,direct,{budget,provider},signal) {
   }
 
   if (!await approved(signal)) return null;
-  const checkId = await budget.reserve(parentReservationId);
+  const key = Object.freeze({});
+  verified.set(key,step);
+  let checkId;
+  try {checkId = await budget.reserve(parentReservationId,key);}
+  finally {verified.delete(key);}
   if (!adDraftUuid(checkId) || checkId === fromCheckId || checkId === parentReservationId ||
       !await approved(signal)) return null;
   const proof = await lookup(step,checkId,budget,provider,signal,approved);

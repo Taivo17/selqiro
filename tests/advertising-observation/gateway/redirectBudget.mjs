@@ -1,4 +1,7 @@
+import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {readFileSync} from 'node:fs';
+import {consumeTransition} from './redirectIssuer.mjs';
+import {recheckAuthority,routeSchema} from './redirectRecovery.mjs';
 import {holdAuthority} from './holdAuthority.mjs';
 import {lockTarget,lockDestination,targetHash} from './redirectProvider.mjs';
 
@@ -26,13 +29,10 @@ const setup = `
 const validId = value => typeof value === 'string' &&
   /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value);
 
-async function reserveSlot(client,parent) {
-  // Lock first, then sample the UTC day. The installed trigger charges the
-  // same counter as direct requests and rejects a crossing of UTC midnight.
-  const [budget] = (await client.query(`
-    SELECT utc_day::text AS day, reservations AS used
-    FROM advertising_link_safety_private.lookup_budget WHERE singleton FOR UPDATE
-  `)).rows;
+async function reserveSlot(client,parent,key) {
+  const seen = key===undefined ? null : consumeTransition(key,parent);
+  if (key!==undefined && !seen) return null;
+  const budget = await lockedBudget(client);
   if (!budget) return null;
   const [row] = (await client.query(`
     INSERT INTO advertising_observation_private.fixture_redirect(parent_id,created_at)
@@ -40,14 +40,22 @@ async function reserveSlot(client,parent) {
     ON CONFLICT (parent_id) DO NOTHING RETURNING check_id,created_at
   `,[parent])).rows;
   if (!row) return null;
-  // A disabled or missing trigger must not authorize even a simulated lookup.
-  const receipt = await client.query(`
-    SELECT 1 FROM advertising_link_safety_private.lookup_budget
-    WHERE singleton AND utc_day = DATE '1970-01-01' + ($1::bigint / 86400000)::integer
-      AND utc_day >= $2::date AND reservations = CASE WHEN utc_day = $2::date THEN $3::integer+1 ELSE 1 END
-      AND advertising_observation_private.account_receipt('fixture_redirect',$4)
-  `,[row.created_at,budget.day,budget.used,row.check_id]);
-  return receipt.rowCount === 1 ? row.check_id : null;
+  if (seen) {
+    // Bind the witness to the real PG lease, not to values supplied by the
+    // gateway. Its timestamp must be inside the lease that produced it.
+    const attached = await client.query(`
+      UPDATE advertising_observation_private.fixture_redirect f
+      SET observed_at=$3, response_status=$4,
+          witness=advertising_observation_private.route_seal(r.binding,f.check_id,$3,$4,f.destination_sha256)
+      FROM advertising_observation_private.reservations r
+      WHERE f.parent_id=$1 AND f.check_id=$2 AND r.reservation_id=f.parent_id AND r.check_id=$5
+        AND $3>=floor(extract(epoch FROM r.issued_at)*1000)::bigint
+        AND $3<floor(extract(epoch FROM r.expires_at)*1000)::bigint AND $3<=f.created_at
+      RETURNING f.witness
+    `,[parent,row.check_id,seen.at,seen.status,seen.source]);
+    if (attached.rows[0]?.witness?.length!==32) return null;
+  }
+  return await charged(client,budget,row,'fixture_redirect') ? row.check_id : null;
 }
 
 async function claimGrant(client,parent,check) {
@@ -75,8 +83,9 @@ export async function redirectBudget(db) {
   const windowSql = readFileSync(new URL('./lookupWindow.sql',import.meta.url),'utf8');
   const hold = readFileSync(new URL('./destinationHold.sql',import.meta.url),'utf8');
   const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
+  const route = routeSchema(readFileSync(new URL('./redirectRecovery.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
@@ -92,6 +101,7 @@ export async function resumeRedirectBudget(db) {
   const installed = await db.query(`
     SELECT 1 WHERE to_regclass('advertising_observation_private.destination_hold') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_redirect') IS NOT NULL
+      AND to_regclass('advertising_observation_private.fixture_recheck') IS NOT NULL
   `);
   if (installed.rowCount!==1) throw Error('fixture_not_initialized');
   return issuer(db);
@@ -130,6 +140,7 @@ function issuer(db) {
   const {dispatching,...guarded} = holdAuthority(attempt,validId);
   return Object.freeze({
     ...guarded,
+    ...recheckAuthority(db),
     async ready(parent,check) {
       if (!dispatching(parent,check)) return false;
       const current = await db.query(`
@@ -160,7 +171,7 @@ function issuer(db) {
       `,[parent,check,grant]);
       return live.rowCount === 1;
     },
-    reserve:parent => attempt(parent, client => reserveSlot(client,parent),'admit'),
+    reserve:(parent,key) => attempt(parent, client => reserveSlot(client,parent,key),'admit'),
     claim:async (parent,check) => validId(check) ? attempt(parent, client => claimGrant(client,parent,check),'grant') : null,
   });
 }

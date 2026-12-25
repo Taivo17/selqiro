@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Sihtlingi blokeering ohu salvestamise tõrke korral
+25.12.2026 · Sõltumatu järelkontroll ümbersuunamisel nähtud aadressile
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -57,7 +57,8 @@ peale kokku on piir **500**. Algse aadressi ja suunatud aadressi kontroll
 kasutavad kumbki üht kohta. Mõlema puhul arvestatakse seda kontot, kes
 alustas algset kontrolli. Profiili vahetamine ega hilisem läbivaatus teise
 halduri poolt ei muuda arvestust. Kahe eri profiili 10 + 10 kontrolli järel
-ei pääse sama konto suunamist kontrollima.
+ei pääse sama konto suunamist kontrollima. Eraldi algatatud järelkontroll
+kasutab ühe koha seda algatava administraatori kontolt ja üldloendurist.
 
 - Loendatakse kinnitatud broneeringuid. Välise teenuse päringu tegelik aeg
   ja maksumus jäävad katse ulatusest välja. Sama toimingu korduslugemine
@@ -134,9 +135,8 @@ pole vaja päringu ajaks lukku jätta. Teiste aadresside kontroll võib jätkuda
 
 ### Sõltumatu järelkontroll
 
-Katses peab täpne sihtaadress olema salvestatud mõne kehtiva heakskiidetud
-reklaami otselingina. Ilma sellise aluseta jääb link blokeerituks.
-`independentCheck.sql` lisab ainult ajutisse katsesse kaks toimingut.
+Kui täpne sihtaadress on mõne kehtiva heakskiidetud reklaami otselink,
+kasutab katse faili `independentCheck.sql` kahte toimingut.
 
 1. Pärast vähemalt 60 sekundit võib aktiivne administraator eraldi algatada
    `observation_recheck` toimingu. Server tuletab aadressi reklaamiversioonist,
@@ -151,7 +151,36 @@ reklaami otselingina. Ilma sellise aluseta jääb link blokeerituks.
    Ainult sama aadressi, reklaamiversiooni ja värske kontrolli kehtiv
    ohuleiuta tulemus lubab blokeeringu eemaldada. Vanad load ei taastu.
 
-See on ühe näidisaadressi kontroll ajutises PostgreSQL-is. Päris teenus,
+### Kui aadress esines ainult ümbersuunamises
+
+Kohalikus katses piisab ka varem tõendatud ümbersuunamisest. Väljastaja
+tunneb üht kindlat näidispaari `/offer` → `/final`. Algse HTTPS-vastuse
+ja reklaamiõiguse kontrolli järel saab ainult sama toiming siduda suunamise
+andmebaasi vaatlusloaga. Tavaline broneering sellist tõendit ei loo.
+
+- Enne matkitud päringut või tulemuse lugemist kannab väljastaja tõendi
+  blokeeringu juurde. Seos hõlmab haldurit, aktiivset profiili, reklaami
+  versiooni, algset kontrolli, suunamise kontrolli, aega, olekukoodi ja
+  täpset sihtaadressi. Alles jäävad räsid, vastuse aeg ja olekukood 302.
+  Algse loa kustutamine ei kaota blokeeringut ega tõendit.
+- `redirectRecovery.sql` ja `redirectRecovery.mjs` lubavad samal aktiivsel
+  administraatoril pärast ooteaega algatada toimingu `recheckRedirect`.
+  Vaja on algseid tunnuseid ja uut toimingutunnust. Täisaadressi, otsust
+  ega uut suunda sisestada ei saa. Kontrolli tunnuse loob andmebaas.
+  Vähemalt 10 minutit vana suunamine on aegunud. Kehtima peavad ka algne
+  reklaamiversioon ja selle viimane otselingi kontroll.
+- Üks broneering lubab kuni ühe uue matkitud päringu. Enne saatmist
+  kontrollitakse õigusi, tähtaegu ja ühist teenusepausi uuesti. Tõrge,
+  aegumine, katkestus ja puuduv salvestus jätavad blokeeringu alles.
+  Uus oht pikendab ooteaega vähemalt hoiatuse lõpuni. Puuduvad automaatsed
+  kordused. Lehte ei laadita ja uut vaatlusluba ei looda.
+- `confirmRedirect` loeb hilisemas tehingus sama toimingu värske ohuleiuta
+  tulemuse ning kontrollib uuesti õigusi ja suunamise tõendit. Alles siis
+  võib eemaldada blokeeringu ja sellega seotud ajutised kontrollikirjed.
+  Vanad kinnitused jäävad kehtetuks. Uus vaatlus nõuab taas tavalisi lube.
+
+Aegunud tõend ei vabasta aadressi. Kui muud kinnitatud alust pole, jääb
+aadress blokeerituks. Katse kasutab ajutist PostgreSQL-i. Päris teenus,
 selle võrgupiirid, administraatori kasutajaliides ja paigaldus jäävad eraldi.
 
 ## Teenuse ühine ooteaeg
@@ -247,9 +276,10 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmise sammuna katseta järelkontrolli aadressil, mis esineb ainult
-ümbersuunamises. Kasuta kontrollitud suunamise tõendit. Administraatorile
-ei anta võimalust sisestada suvalist kontrollitavat URL-i.
+Järgmise sammuna katseta aegunud suunamistõendi uuendamist. Loe uue
+vaatlusloaga ainult kinnitatud lähteaadressi. Võrdle suunamist
+blokeeritud aadressiga. Sihtaadressi ei avata ja blokeeringut ei eemaldata
+enne sõltumatu kontrolli kinnitamist.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

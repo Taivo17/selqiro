@@ -66,6 +66,10 @@ BEGIN
  IF TG_RELID='advertising_link_safety_private.jobs'::regclass THEN
    actor:=NEW.actor_user_id;
    operation:=NEW.id;
+ ELSIF TG_RELID='advertising_observation_private.fixture_recheck'::regclass THEN
+   actor:=NEW.actor_user_id;
+   operation:=NEW.check_id;
+   binding:=advertising_observation_private.recheck_key(NEW.check_id);
  ELSIF TG_RELID='advertising_observation_private.fixture_redirect'::regclass THEN
    SELECT j.actor_user_id INTO actor
    FROM advertising_observation_private.reservations r
