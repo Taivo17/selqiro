@@ -50,7 +50,7 @@ async function replaceWitness(client,c,step) {
   if (!before) return false;
   const changed = await client.query(`
     UPDATE advertising_observation_private.destination_hold h
-    SET observed_at=$4,
+    SET observed_at=$4,case_source=$2,
         witness=advertising_observation_private.route_seal(r.binding,$3,$4,302,h.destination_sha256),
         recovery=sha256(convert_to('renewed-v1','UTF8')||uuid_send(r.reservation_id)),
         ticket=NULL,written_in=NULL
@@ -69,6 +69,7 @@ async function replaceWitness(client,c,step) {
     JOIN advertising_observation_private.reservations r ON r.reservation_id=$1 AND r.check_id=$2
     WHERE h.destination_sha256=$5 AND h.observed_at=$4 AND h.response_status=302
       AND h.witness=advertising_observation_private.route_seal(r.binding,$3,$4,302,h.destination_sha256)
+      AND h.case_source=$2 AND h.case_hop=$3
       AND h.recovery=sha256(convert_to('renewed-v1','UTF8')||uuid_send(r.reservation_id))
       AND h.ticket IS NULL AND h.written_in IS NULL AND h.recover_after=$6
       AND r.expires_at>clock_timestamp()

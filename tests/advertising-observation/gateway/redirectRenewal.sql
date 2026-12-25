@@ -14,7 +14,7 @@ CREATE FUNCTION advertising_observation_private.renewal_key(h advertising_observ
 RETURNS bytea LANGUAGE sql IMMUTABLE STRICT SECURITY INVOKER SET search_path=pg_catalog AS $fn$
  SELECT sha256(convert_to(jsonb_build_array('renewal-v1',h.destination_sha256,
    encode(h.ticket,'hex'),encode(h.recovery,'hex'),h.written_in::text,h.recover_after,
-   h.observed_at,h.response_status,encode(h.witness,'hex'))::text,'UTF8'));
+   h.observed_at,h.response_status,encode(h.witness,'hex'),h.case_source,h.case_hop)::text,'UTF8'));
 $fn$;
 REVOKE ALL ON FUNCTION advertising_observation_private.renewal_key(advertising_observation_private.destination_hold)
  FROM PUBLIC,anon,authenticated,service_role;
@@ -58,7 +58,8 @@ BEGIN
  WHERE destination_sha256='__TARGET__' FOR UPDATE;
  IF NOT FOUND OR held.witness IS NULL OR held.response_status IS DISTINCT FROM 302 THEN RETURN NULL; END IF;
  n:=floor(extract(epoch FROM clock_timestamp())*1000)::bigint;
- IF held.observed_at>n-__TRACE_MS__ OR held.recover_after>n
+ IF held.case_source IS DISTINCT FROM previous_id OR held.case_hop IS DISTINCT FROM hop
+    OR held.observed_at>n-__TRACE_MS__ OR held.recover_after>n
     OR previous.finished_at>held.observed_at
     OR (previous.result->>'checkedAt')::bigint>held.observed_at
     OR (previous.result->>'expiresAt')::bigint<=held.observed_at

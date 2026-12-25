@@ -1,4 +1,4 @@
-import {redirectStatus} from './redirectStatus.mjs';
+import {findRedirectCase,redirectStatus} from './redirectStatus.mjs';
 import {enableRenewal} from './redirectRenewal.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {readFileSync} from 'node:fs';
@@ -87,11 +87,12 @@ export async function redirectBudget(db) {
   const hold = readFileSync(new URL('./destinationHold.sql',import.meta.url),'utf8');
   const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
   const route = routeSchema(readFileSync(new URL('./redirectRecovery.sql',import.meta.url),'utf8'));
+  const cases = routeSchema(readFileSync(new URL('./redirectCase.sql',import.meta.url),'utf8'));
   const renewal = routeSchema(readFileSync(new URL('./redirectRenewal.sql',import.meta.url),'utf8'));
   const limits = readFileSync(new URL('./statusLimits.sql',import.meta.url),'utf8');
   const status = routeSchema(readFileSync(new URL('./redirectStatus.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+renewal+limits+status+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+limits+status+cases+renewal+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
@@ -109,6 +110,7 @@ export async function resumeRedirectBudget(db) {
       AND to_regclass('advertising_observation_private.fixture_redirect') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_recheck') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_renewal') IS NOT NULL
+      AND to_regprocedure('public.observation_find_redirect_case(uuid,uuid)') IS NOT NULL
   `);
   if (installed.rowCount!==1) throw Error('fixture_not_initialized');
   return enableRenewal(db,issuer(db));
@@ -149,6 +151,7 @@ function issuer(db) {
     ...guarded,
     ...recheckAuthority(db),
     redirectStatus:input => redirectStatus(db,input),
+    findRedirectCase:input => findRedirectCase(db,input),
     async ready(parent,check) {
       if (!dispatching(parent,check)) return false;
       const current = await db.query(`

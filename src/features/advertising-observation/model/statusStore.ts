@@ -1,21 +1,36 @@
 import {readRedirectStatus, type RedirectStatus} from "../../../entities/advertising-observation/model/redirectStatus";
+import {readRedirectCase, type RedirectCase} from "../../../entities/advertising-observation/model/redirectCase";
 
 export type StatusRead = (signal: AbortSignal) => Promise<unknown>;
-export type StatusState = Readonly<{kind:"loading" | "unavailable" | "stale"}>
-  | Readonly<{kind:"ready"; snapshot:RedirectStatus}>;
+type ReadState<T> = Readonly<{kind:"loading" | "unavailable" | "stale"}>
+  | Readonly<{kind:"ready"; snapshot:T}>;
 
 const loading = Object.freeze({kind:"loading"} as const);
+const idle = Object.freeze({kind:"idle"} as const);
 
-// Owned by one review and active profile. A timer may withdraw stale
-// advice. Only opening the panel or an explicit refresh starts a read.
-export function createStatusStore(read: StatusRead) {
-  let state: StatusState = loading;
+export type StatusState = ReadState<RedirectStatus>;
+export type CaseState = ReadState<RedirectCase> | typeof idle;
+
+export function createStatusStore(read:StatusRead) {
+  return createReader(read,readRedirectStatus,status => status,loading);
+}
+
+export function createCaseStore(read:StatusRead) {
+  return createReader(read,readRedirectCase,record => record.status,idle);
+}
+
+// A timer can only withdraw advice. The ordinary status panel opens with
+// a read, while case discovery always waits for the reviewer's request.
+function createReader<T, Initial extends typeof idle | typeof loading>(
+  read:StatusRead, parse:(raw:unknown) => T | null, statusOf:(value:T) => RedirectStatus, initial:Initial,
+) {
+  let state: ReadState<T> | Initial = initial;
   let active: AbortController | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let mounted = false;
   const listeners = new Set<() => void>();
 
-  function update(next: StatusState) {
+  function update(next: ReadState<T>) {
     state = Object.freeze(next);
     listeners.forEach(listener => listener());
   }
@@ -44,9 +59,10 @@ export function createStatusStore(read: StatusRead) {
       if (active !== operation) return;
       clearTimeout(timer);
       active = null;
-      const snapshot = readRedirectStatus(result);
+      const snapshot = parse(result);
       if (!snapshot) return update({kind:"unavailable"});
-      const until = snapshot.retryAt === null ? 60000 : Math.min(60000, snapshot.retryAt - snapshot.asOf);
+      const {retryAt,asOf} = statusOf(snapshot);
+      const until = retryAt === null ? 60000 : Math.min(60000, retryAt - asOf);
       const remaining = until - (performance.now() - started);
       if (remaining <= 0) return update({kind:"stale"});
       timer = setTimeout(() => update({kind:"stale"}), remaining);
@@ -64,15 +80,15 @@ export function createStatusStore(read: StatusRead) {
       return () => {listeners.delete(listener);};
     },
     snapshot: () => state,
-    initial: () => loading,
+    initial: () => initial,
     refresh,
     mount() {
       mounted = true;
-      void refresh();
+      if (initial.kind==="loading") void refresh();
       return () => {
         mounted = false;
         cancel();
-        state = loading;
+        state = initial;
       };
     },
   };

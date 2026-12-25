@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Blokeeritud sihtlingi olek haldurile
+25.12.2026 · Blokeeritud reklaamijuhtumi leidmine pärast taaskäivitust
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -248,8 +248,50 @@ uuesti kontrollima. Iga vastuse korral jäävad avamine ja avaldamine keelatuks.
 Komponendi kutsuja annab kaasa stabiilse lugemisfunktsiooni ja muudab
 `scopeKey` väärtust konto, profiili, versiooni või suunamise muutumisel.
 Endise vaate hiline vastus uude vaatesse ei jõua. Mooduli katsed ühendavad
-PostgreSQL-i lugemise olekuhalduse ja Reacti vaatega. Portaali haldusleht,
-päris API ja juhtumite valik pole veel ühendatud.
+PostgreSQL-i lugemise olekuhalduse ja Reacti vaatega. Päris API ja portaali
+haldusleht on veel ühendamata.
+
+## Blokeeritud juhtumi leidmine pärast taaskäivitust
+
+Haldur saab katses valida **Leia blokeeritud juhtum**. Otsing algab alles
+nupuvajutusest. Haldur ei pea sisestama reklaami aadressi või koodi.
+Leitud juhtumi juures näeb ta lühikest juhtuminumbrit ja senist olekuvaadet.
+Ühe näidispaari korral saab korraga olla üks selline blokeering.
+See katse ei ava teiste reklaamide otsingut ega juhtumite üldloendit.
+
+- `holdAuthority.mjs` lisab tõendatud suunamise blokeeringule algse
+  kontrolli ja suunamise kontrolli tunnused. Sama tehing loeb mõlemad
+  tagasi enne teenusepäringut. Kui seos jääb salvestamata, päringut ei tehta.
+  Tunnused on privaatsed. Blokeeringu juurde ei lisata aadressi, kontot,
+  profiili ega reklaamiteksti. Broneeringu või kontrollitöö kustutamine
+  ei kustuta blokeeringut.
+- `redirectCase.sql` leiab jäädava seose abil sama reklaami ja kutsub
+  olemasolevat olekukontrolli ühes kirjutuskaitstud päringus. Server annab
+  kaasa ainult sisselogitud kasutaja ja aktiivse profiili. Igal lugemisel
+  kontrollitakse halduri õigusi, reklaamija saadavust, kehtivat versiooni
+  ja algset ümbersuunamistõendit. Teisel halduril ega sama konto teisel
+  profiilil puudub selle juhtumi vaatamise õigus.
+- Puuduv töö, tõendita blokeering, vigane seos, muudetud reklaam ja
+  puuduv ligipääs annavad sama tühja vastuse. Aadress jääb blokeerituks.
+  Vanade seoseta kirjete jaoks ei tuletata õigusi aadressi sarnasuse põhjal.
+- Tõendi uuendamisel vahetub algse kontrolli tunnus samas tehingus uue
+  tõendiga. Suunamise tunnusest tuletatud 12 märgiga number jääb samaks.
+  Seda numbrit näidatakse ainult äratundmiseks. Liides ei võta seda sisendina
+  vastu. Blokeeringu eemaldamisel kaob seos koos sellega.
+- `RedirectCaseFinder` eemaldab andmed uue lugemise alguses, aegumisel
+  ja profiilivahetusel. Kutsuja peab siduma lugemise usaldatud seansiga
+  ning muutma `scopeKey` väärtust seansi või aktiivse profiili vahetusel.
+  Aegumine, lehe avamine ja taaskäivitus ei käivita automaatset otsingut.
+  Leidmine ei taasta varasemat lõpetamisluba, ei kinnita tulemust, ei
+  kuluta kontrollimahtu ega loo ühendust sihtlehe või Google’iga.
+
+`redirectCaseRestart.test.mjs` käivitab järjest eraldi Node’i protsesse
+sama ajutise PostgreSQL-i vastas pärast broneeringu kustutamist. Protsess
+saab ainult kohaliku katsebaasi pordi ja halduri seansi kaks tunnust.
+Katse võrdleb juhtuminumbrit, blokeeringu rida, kulunud mahtu ja ühendusi
+ning kontrollib õiguse äravõtmist. Teised `redirectCase*.test.mjs` katsed
+katavad vigase seose, uuendamise, eraldi kinnitamise, ligipääsu ja Reacti
+vaate. See on rakendusserveri taaskäivituse katse säilinud andmebaasiga.
 
 ## Teenuse ühine ooteaeg
 
@@ -344,9 +386,10 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmisena katseta, kuidas sama õigusega haldur saab ka pärast teenuse
-taaskäivitamist leida sama reklaami blokeeritud juhtumi. Loend ei tohi
-avaldada teiste profiilide juhtumeid ega näidata sihtaadresse.
+Järgmisena katseta, kuidas sama haldur saab leitud juhtumil eraldi
+ja teadlikult alustada lubatud järelkontrolli ka pärast taaskäivitust.
+Server peab toimingu eel uuesti kontrollima sama juhtumit, õigusi,
+kehtivat tõendit ja päringupiire. Tulemuse kinnitamine jääb eraldi.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

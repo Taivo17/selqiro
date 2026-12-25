@@ -18,11 +18,14 @@ async function arm(client,parent,check,ticket,reading) {
   } else if (!await startLookup(client,parent,check)) return false;
   const inserted = await client.query(`
     INSERT INTO advertising_observation_private.destination_hold
-      (destination_sha256,ticket,recover_after,observed_at,response_status,witness)
+      (destination_sha256,ticket,recover_after,observed_at,response_status,witness,case_source,case_hop)
     SELECT f.destination_sha256,sha256(uuid_send($2::uuid)),
       floor(extract(epoch FROM clock_timestamp())*1000)::bigint+60000,
-      f.observed_at,f.response_status,f.witness
+      f.observed_at,f.response_status,f.witness,
+      CASE WHEN f.witness IS NOT NULL THEN r.check_id END,
+      CASE WHEN f.witness IS NOT NULL THEN f.check_id END
     FROM advertising_observation_private.fixture_redirect f
+    JOIN advertising_observation_private.reservations r ON r.reservation_id=f.parent_id
     WHERE f.destination_sha256=$1 AND f.parent_id=$3 AND f.check_id=$4 AND NOT f.revoked
     ON CONFLICT DO NOTHING
   `,[targetHash,ticket,parent,check]);
@@ -30,8 +33,11 @@ async function arm(client,parent,check,ticket,reading) {
   const proof = await client.query(`
     SELECT 1 FROM advertising_observation_private.destination_hold h
     JOIN advertising_observation_private.fixture_redirect f USING (destination_sha256)
+    JOIN advertising_observation_private.reservations r ON r.reservation_id=f.parent_id
     WHERE h.destination_sha256=$1 AND h.ticket=sha256(uuid_send($2::uuid)) AND h.recovery IS NULL
       AND f.parent_id=$3 AND f.check_id=$4 AND h.witness IS NOT DISTINCT FROM f.witness
+      AND ((f.witness IS NULL AND h.case_source IS NULL AND h.case_hop IS NULL) OR
+           (f.witness IS NOT NULL AND h.case_source=r.check_id AND h.case_hop=f.check_id))
       AND h.observed_at IS NOT DISTINCT FROM f.observed_at AND h.response_status IS NOT DISTINCT FROM f.response_status
   `,[targetHash,ticket,parent,check]);
   return proof.rowCount===1;
