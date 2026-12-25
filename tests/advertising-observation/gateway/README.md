@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Otselingi ja ümbersuunamise ühine korduspiir ning tõrkejärgne ooteaeg
+25.12.2026 · Ümbersuunamisel tuvastatud oht tühistab varasema kinnituse
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -85,6 +85,34 @@ korral pikeneb see ühe minutini kontrolli alustamise hetkest.
   Aegunud kirjed eemaldatakse järgmise eduka broneeringu ajal.
 - Üks minut ei lõpeta kehtivat ohuhoiatust. Ka pooleliolev otselingi
   kontroll takistab suunamise uut päringut. Aja möödumine ei käivita tööd.
+
+## Kui suunatud aadressil tuvastatakse oht
+
+Näites võib kahel reklaamijal olla sama otselink `/final`. Kui kolmas
+reklaam suunab aadressilt `/offer` sinna ja kontroll kinnitab ohtu, kaotavad
+mõlema reklaamija varasemad ohuleiuta tulemused kehtivuse. Aadressi
+`/offer` enda kontroll jääb kehtima. Suunamist edasi ei järgita.
+
+- Kontrollitakse täpset sihtaadressi, kontrolli tunnust, seost algse
+  kontrolliga, reeglistiku versiooni ja tulemuse aega. Sama kontrolli hilisem
+  lugemine võib avastada ohu ka pärast ühendusloa väljastamist. Vale aadressi
+  või tunnusega vastus peatab suunamise ega muuda teise kontrolli tulemust.
+- Otselingi kontroll ja ohu salvestamine võtavad sama aadressi ja reeglistiku
+  luku. Ühes tehingus pikeneb ooteaeg vähemalt hoiatuse lõpuni, otselingi
+  algtulemused ja vahemälukoopiad saavad oleku `stale` ning varasemad
+  suunamisload tühistatakse. Olemasolev hoiatus jääb alles. Enne kinnitamist
+  kontrollitakse, et ükski vana ohuleiuta tulemus pole enam kasutatav.
+- Esialgse vastuse seos säilib broneeringu kustutamisel. Ohuleiuta vastuse
+  korral säilib samas minutiaknas ainult üks hilisema paranduse jaoks vajalik
+  räsi. See ei anna ühendusõigust. Tühistamine ei kuluta ega tagasta päeva
+  päringukohta. Korduslugemine ei muuda teenuse tõrkejärgset ooteaega.
+- Ohu aegumine ei taasta vana tulemust. Ka sama toimingu tunnusega päring
+  tagastab kehtetu tulemuse. Uus kinnitus vajab pärast ooteaja lõppu eraldi
+  alustatud kontrolli. Väljastaja kontrollib luba iga uue ühenduse eel.
+
+Kui andmebaas jätab muudatuse tegemata, pöördub kogu tehing tagasi.
+Suunamine peatub. Ebaõnnestunud kirjutuse korral võib varasem otselingi
+kinnitus alles jääda. Enne päris teenuse ühendamist vajab see eraldi kaitset.
 
 ## Teenuse ühine ooteaeg
 
@@ -176,12 +204,12 @@ Tulemuse hilisem kõrvalejätmine üksi ei täida seda nõuet.
 Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 
 ```sh
-node --test --test-concurrency=2 tests/advertising-observation/gateway/{sharedUrl,sharedBackoff,redirect,accountProfiles,accountBudget,redirectBudget}.test.mjs
+node --test --test-concurrency=2 tests/advertising-observation/gateway/{threatEvidence,threatLease,sharedUrl,sharedBackoff,redirect,redirectAuthority,accountProfiles,accountBudget,redirectBudget}.test.mjs
 ```
 
-Järgmisena kontrolli kohaliku näitega, et suunamisel tuvastatud oht peataks
-ka samale aadressile varem antud otselingiloa kasutamise. Praegune korduspiir
-takistab uut päringut. See ei tühista üksi varasemat ohuleiuta tulemust.
+Järgmine kohalik katse peab tagama, et kui hoiatuse salvestamine nurjub
+või selle tulemus jääb ebaselgeks, peatub ka varasema otselingi loa kasutus
+kuni seisundi sõltumatu kontrollini. Uut välispäringut automaatselt ei tehta.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

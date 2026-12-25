@@ -6,7 +6,10 @@ CREATE TABLE advertising_observation_private.lookup_window (
  destination_sha256 text PRIMARY KEY CHECK (destination_sha256 ~ '^[0-9a-f]{64}$'),
  retry_at bigint NOT NULL CHECK (retry_at BETWEEN 1 AND 8640000000000000),
  pending bytea CHECK (octet_length(pending)=32),
- started_at bigint CHECK (started_at IS NULL OR (started_at>=0 AND started_at<retry_at AND pending IS NOT NULL))
+ started_at bigint CHECK (started_at IS NULL OR (started_at>=0 AND started_at<retry_at AND pending IS NOT NULL)),
+ -- Retain the binding only for a one-way correction during the same minute.
+ -- No raw identifiers, result details or new authorization.
+ clear_key bytea CHECK (clear_key IS NULL OR (octet_length(clear_key)=32 AND pending IS NULL AND started_at IS NULL))
 );
 ALTER TABLE advertising_observation_private.lookup_window ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON advertising_observation_private.lookup_window FROM PUBLIC, anon, authenticated, service_role;

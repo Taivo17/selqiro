@@ -15,6 +15,9 @@ Püsivad otsused on `docs/02_AI_MEMORY.md`-s; V2 ulatus ja ehitusviis on
 `docs/30_V2_SCOPE.md` ja `docs/31_V2_BUILD_PLAN.md`. Vanade kuupäevade CURRENT/NEXT
 pealkirjad on ajalugu. Neid ei käsitleta tänaste käivitamiskäskudena.
 
+Kuulutuste, otsingu, hindade, asukoha, profiiliõiguste või maksete muutmisel
+vaata [rahvusvaheliste tehinguahelate arenduspõhimõtteid](31_V2_BUILD_PLAN.md#rahvusvahelised-tehinguahelad).
+
 ## Koostöö ja tõendite piir
 
 - Arendame olemasolevat Selqiro portaali samas hoidlas; V2 on selle uus modulaarne kiht.

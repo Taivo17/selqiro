@@ -171,5 +171,5 @@ test('the private minute window and its helpers are not available to API roles',
   assert.deepEqual(result.rows,[]);
   const columns = await db.query(`SELECT column_name FROM information_schema.columns
     WHERE table_schema='advertising_observation_private' AND table_name='lookup_window' ORDER BY column_name`);
-  assert.deepEqual(columns.rows.map(x => x.column_name),['destination_sha256','pending','retry_at','started_at']);
+  assert.deepEqual(columns.rows.map(x => x.column_name),['clear_key','destination_sha256','pending','retry_at','started_at']);
 });

@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {admin,invoke} from '../../advertising-review-hardening/sql/fixture.mjs';
+import {admin,invoke,ids,readLink} from '../../advertising-review-hardening/sql/fixture.mjs';
 import {approvedObservation,observationDatabase} from '../sql/fixture.mjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
 import {openFixtureGateway} from './gateway.mjs';
+import {targetHash} from './redirectProvider.mjs';
 import {redirectBudget} from './redirectBudget.mjs';
 
 const {first,next,clear,threat} = fixture;
@@ -14,10 +15,20 @@ async function setup(t,mode) {
   t.after(() => db.close());
   const gateway = await openFixtureGateway();
   t.after(() => gateway.close());
+  const withPrior = ['threat','changed','wrongTarget','foreignWarning','cancel'].includes(mode);
+  const business = {user:ids.businessUser,identity:ids.businessIdentity};
+  const prior = withPrior ? await approvedObservation(db,next,business) : null;
   const args = await approvedObservation(db,first);
   const [, , reviewId,reviewVersion,draftRevision,checkId] = args;
   const binding = {reviewId,reviewVersion,draftRevision,checkId};
   const slots = await redirectBudget(db);
+  if (prior) {
+    // Let the synthetic minute pass while the direct evidence is still current.
+    const moved = await db.query(
+      'UPDATE advertising_observation_private.lookup_window SET retry_at=1 WHERE destination_sha256=$1',
+      [targetHash]);
+    assert.equal(moved.rowCount,1);
+  }
   const controller = new AbortController();
   const events = [];
   let proof, reads = 0, cancellationSettled = false;
@@ -29,7 +40,7 @@ async function setup(t,mode) {
       if (mode === 'unavailable') throw Object.assign(Error('unavailable'),{retryAfterMs:180000});
       if (mode === 'timeout') return new Promise(() => {});
       proof = {...request,policyVersion:'web-risk-lookup-v1',
-        result:mode === 'threat' ? threat(Date.now()) : clear(Date.now())};
+        result:['threat','wrongTarget'].includes(mode) ? threat(Date.now()) : clear(Date.now())};
       if (mode === 'wrongTarget') proof.destinationUrl += '?changed';
       if (mode === 'copied') proof.checkId = checkId;
       return proof;
@@ -37,6 +48,8 @@ async function setup(t,mode) {
     async read(key) {
       if (key !== proof?.checkId) return null;
       reads++;
+      if (mode === 'foreignWarning' && reads === 4)
+        return {...proof,checkId:fixture.id(909),result:threat(Date.now())};
       if (mode === 'changed' && reads === 4) return {...proof,result:threat(Date.now())};
       if (mode === 'revoked' && reads === 4)
         await db.exec('UPDATE advertising_observation_private.fixture_redirect SET revoked=true');
@@ -107,7 +120,19 @@ async function setup(t,mode) {
     `);
     assert.equal(rows.length,1);
     const deniedAfterStart = ['lostAuthority','latePause'].includes(mode);
-    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups + Number(deniedAfterStart));
+    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups + Number(deniedAfterStart) + Number(withPrior));
+    if (prior) {
+      const expected = mode==='threat' || mode==='changed';
+      const review = {id:prior[2],version:prior[3]};
+      const {check} = await readLink(db,review,business);
+      assert.equal(check.state,expected ? 'stale' : 'completed');
+      if (expected) {
+        assert.equal(check.result,null);
+        const row = rows[0];
+        assert.equal(await slots.claim(row.parent_id,row.check_id),null);
+        assert.equal(await slots.active(row.parent_id,row.check_id,row.grant_id),false);
+      } else assert.equal(check.result.verdict,'no_known_threats');
+    }
     if (deniedAfterStart) {
       assert.ok(rows[0].check_id);
       assert.equal(await slots.ready(rows[0].parent_id,rows[0].check_id),false);
@@ -154,6 +179,7 @@ for (const [mode,reason,requests,lookups,grants,count=1] of [
   ['cancel','interrupted',1,1,0],
   ['lostGrant','reservation_required',1,1,1],
   ['changed','authority_changed',1,1,1],
+  ['foreignWarning','authority_changed',1,1,1],
   ['revoked','authority_changed',1,1,1],
   ['lateRevocation','authority_changed',1,1,1],
   ['parentRevoked','authority_changed',1,1,1],

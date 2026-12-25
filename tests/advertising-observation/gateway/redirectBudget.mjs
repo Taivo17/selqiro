@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {lockTarget,startLookup,finishLookup,targetHash} from './redirectProvider.mjs';
+import {lockTarget,startLookup,finishLookup,warnLookup,targetHash} from './redirectProvider.mjs';
 
 // Disposable fixture only. The caller rechecks review authority and the exact
 // synthetic Lookup result. This table records spending, never the target URL.
@@ -131,6 +131,8 @@ export async function redirectBudget(db) {
       await attempt(parent,client => startLookup(client,parent,check),'admit') === true,
     finish:async (parent,check,outcome,delayMs=60000,expiresAt) => validId(check) &&
       await attempt(parent,client => finishLookup(client,parent,check,outcome,delayMs,expiresAt),'settle') === true,
+    warn:async (parent,check,expiresAt) => validId(check) &&
+      await attempt(parent,client => warnLookup(client,parent,check,expiresAt),'settle') === true,
     claim:async (parent,check) => validId(check) ? attempt(parent, client => claimGrant(client,parent,check)) : null,
   });
 }
