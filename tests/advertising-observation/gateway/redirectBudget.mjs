@@ -1,3 +1,4 @@
+import {redirectStatus} from './redirectStatus.mjs';
 import {enableRenewal} from './redirectRenewal.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {readFileSync} from 'node:fs';
@@ -87,8 +88,10 @@ export async function redirectBudget(db) {
   const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
   const route = routeSchema(readFileSync(new URL('./redirectRecovery.sql',import.meta.url),'utf8'));
   const renewal = routeSchema(readFileSync(new URL('./redirectRenewal.sql',import.meta.url),'utf8'));
+  const limits = readFileSync(new URL('./statusLimits.sql',import.meta.url),'utf8');
+  const status = routeSchema(readFileSync(new URL('./redirectStatus.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+renewal+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+renewal+limits+status+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
@@ -145,6 +148,7 @@ function issuer(db) {
   return Object.freeze({
     ...guarded,
     ...recheckAuthority(db),
+    redirectStatus:input => redirectStatus(db,input),
     async ready(parent,check) {
       if (!dispatching(parent,check)) return false;
       const current = await db.query(`

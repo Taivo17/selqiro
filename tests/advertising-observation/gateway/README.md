@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Aegunud ümbersuunamistõendi uuendamine
+25.12.2026 · Blokeeritud sihtlingi olek haldurile
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -211,8 +211,45 @@ ajal blokeerituks. Aja möödumine ei käivita tööd.
    ohuleiuta tulemuse tagasilugemine lubavad blokeeringu eemaldada.
 
 Katse kasutab ajutist PostgreSQL-i ja üht kohalikku HTTPS-i näidispaari.
-Päris teenus, selle võrgupiirid, administraatori kasutajaliides ja
-paigaldus jäävad eraldi.
+Päris teenus, selle võrgupiirid ja paigaldus jäävad eraldi.
+
+## Blokeeritud sihtlingi olek haldurile
+
+`redirectStatus` loeb ühe tõendatud juhtumi olekut ajutisest andmebaasist.
+See nõuab teenuserolli ja selle rolli kinnitust, kirjutuskaitstud tehingut
+ning konkreetse halduri, aktiivse profiili, ülevaatuse, versiooni, mustandi,
+algse kontrolli ja ümbersuunamise seost. Server kontrollib iga lugemise
+ajal ka reklaamija saadavust ja reklaami kehtivat heakskiitu. Puuduv
+ligipääs, tundmatu juhtum ja lõppenud blokeering annavad sama tühja
+vastuse. Ükski neist ei kinnita lingi ohutust.
+
+`redirectStatus.sql` määrab järgmise sammu ühe päringu andmetest.
+`statusLimits.sql` arvutab ooteajad senistest loenduritest ja lubadest.
+Vaade ei reserveeri mahtu ega muuda ühtegi loendurit. Ooteaja korral
+näitab see hiliseimat kehtivat tähtaega koos põhjuse ja ajavööndiga.
+Täpseid loendureid, aadresse ja konto või juhtumi tunnuseid vastuses pole.
+
+| Olukord | Mida haldur näeb |
+| --- | --- |
+| Kontroll käib, teenus on pausil või piir on täis | Ooteaeg ja soovitus seejärel olekut värskendada |
+| Tõend on aegunud ja puudub uus sobiv algse lingi kontroll | Pärast ooteaega tuleb kontrollida algset reklaamilinki |
+| Uus algse lingi kontroll kehtib ja vaatlusluba on saadaval | Tõendit saab uuendada algse lingi kaudu |
+| Tõend kehtib ja blokeering vajab uut kontrolli | Sihtaadress vajab sõltumatut järelkontrolli |
+| Järelkontrolli ohuleiuta tulemus on salvestatud | Tulemus vajab eraldi kinnitamist |
+| Luba kulus tulemuseta või otselingi kontroll jäi pooleli | Haldur peab juhtumi üle vaatama |
+
+`RedirectStatusPanel` näitab olekut eesti või inglise keeles. Selle ainus
+nupp värskendab andmeid. Avamine ja värskendamine ei loo ühendust
+reklaamija ega Google’iga. Lugemise ajapiir on 8 sekundit. Vaade eemaldab
+aegunud juhise ooteaja lõpus või hiljemalt minuti möödudes ilma uue
+päringuta. Kõik kirjutustoimingud jäävad eraldi ja peavad oma õigusi
+uuesti kontrollima. Iga vastuse korral jäävad avamine ja avaldamine keelatuks.
+
+Komponendi kutsuja annab kaasa stabiilse lugemisfunktsiooni ja muudab
+`scopeKey` väärtust konto, profiili, versiooni või suunamise muutumisel.
+Endise vaate hiline vastus uude vaatesse ei jõua. Mooduli katsed ühendavad
+PostgreSQL-i lugemise olekuhalduse ja Reacti vaatega. Portaali haldusleht,
+päris API ja juhtumite valik pole veel ühendatud.
 
 ## Teenuse ühine ooteaeg
 
@@ -307,10 +344,9 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmisena katseta halduri õigustega olekulugemist, mis eristab ooteaega,
-uue otselingikontrolli vajadust, tõendi uuendamist, järelkontrolli ja
-salvestatud tulemuse kinnitamist. Lugemine ei tohi teha võrgupäringut
-reklaamija lehele ega Google’ile, kulutada luba või vabastada aadressi.
+Järgmisena katseta, kuidas sama õigusega haldur saab ka pärast teenuse
+taaskäivitamist leida sama reklaami blokeeritud juhtumi. Loend ei tohi
+avaldada teiste profiilide juhtumeid ega näidata sihtaadresse.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),
