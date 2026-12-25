@@ -15,7 +15,7 @@ const host = 'shop.example.com';
 const pin = Object.freeze({address, family:4});
 const failure = {reason:'observation_failed',redirectCount:0,publishable:false,canNavigate:false};
 
-function localGateway({port,cert}) {
+function localGateway({port,cert,witness}) {
   const request = https.request;
   const channel = approvedSocket(port,cert);
   const {forbidden} = channel;
@@ -27,7 +27,7 @@ function localGateway({port,cert}) {
     spent = true;
     if (options.hostname !== address || options.family !== 4 || options.port !== 443 ||
         options.protocol !== 'https:' || options.servername !== host || options.headers?.Host !== host ||
-        options.path !== '/offer' || options.method !== 'GET' || options.socketPath !== undefined ||
+        options.path !== (witness ? '/final' : '/offer') || options.method !== 'GET' || options.socketPath !== undefined ||
         options.agent !== false || options.rejectUnauthorized !== true || options.insecureHTTPParser !== false)
       return forbidden();
     return request({...options, hostname:address, port, agent:channel.agent, lookup:forbidden});
@@ -36,7 +36,8 @@ function localGateway({port,cert}) {
     resolvePublicAddress:async (name,signal) => !signal.aborted && name === host ? pin : null,
     selectPublicAddress:records => records.length === 1 && records[0] === pin ? pin : null,
   }});
-  return {createGateway:load(base+'observe.ts').createDirectGateway, channel};
+  const {createDirectGateway,createRedirectGateway} = load(base+'observe.ts');
+  return {createGateway:witness ? createRedirectGateway : createDirectGateway, channel};
 }
 
 async function ask(command,accept) {
@@ -61,7 +62,7 @@ async function operate(config) {
     if (installFirewall(config.directory,worker.pid) !== true) return failure;
     process.send('locked');
     let reads = 0;
-    const run = createGateway(config.binding, {
+    const run = createGateway(config.witness ?? config.binding, {
       take:() => ask('take'),
       read:() => ask('read', ++reads === 2 ? channel.accept : undefined),
     }, worker.assess);

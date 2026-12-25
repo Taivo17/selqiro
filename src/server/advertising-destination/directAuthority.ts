@@ -37,6 +37,15 @@ async function receive(signal: AbortSignal, send: () => Promise<unknown>): Promi
   finally {signal.removeEventListener("abort", cancel);}
 }
 
+// A continuation must meet the same direct-only constraints as the first hop.
+export function isDirectLease(plan: ObservationLease): boolean {
+  const check = plan.lookup.check;
+  return plan.redirects.length === 0 && check?.source === "lookup"
+    && check.result?.verdict === "no_known_threats"
+    && plan.expiresAt - plan.issuedAt <= MAX_DIRECT_LEASE_MS
+    && plan.expiresAt <= check.result.expiresAt;
+}
+
 /** One direct observation. A trusted issuer outside the worker authenticates
  * the administrator, checks the approved snapshot and arbitrates all workers
  * in the database. The adapter receives no credentials or client URL. */
@@ -51,12 +60,9 @@ export function directObservationAuthority(binding: DirectObservationBinding,
       if (attempted || !expected) return null;
       attempted = true;
       const plan = await receive(signal, () => transport.take(signal));
-      if (!plan || signal.aborted || plan.redirects.length || plan.saved.reviewId !== expected.reviewId
+      if (!plan || signal.aborted || !isDirectLease(plan) || plan.saved.reviewId !== expected.reviewId
         || plan.saved.reviewVersion !== expected.reviewVersion || plan.saved.draftRevision !== expected.draftRevision
-        || plan.lookup.check?.id !== expected.checkId || plan.lookup.check.source !== "lookup"
-        || plan.lookup.check.result?.verdict !== "no_known_threats"
-        || plan.expiresAt - plan.issuedAt > MAX_DIRECT_LEASE_MS
-        || plan.expiresAt > plan.lookup.check.result.expiresAt) return null;
+        || plan.lookup.check?.id !== expected.checkId) return null;
       initial = plan;
       owner = signal;
       return plan;

@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {prepareAnalyzer} from './analyzer.mjs';
 import {compileFirewall} from './firewall.mjs';
 import {singleConnection} from './connection.mjs';
+import {observeTransition} from './redirectIssuer.mjs';
 import {startOrigin} from './origin.mjs';
 
 const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
@@ -18,19 +19,27 @@ const reasons = new Set([
   'response_rejected','reservation_required','authority_changed','address_unavailable','interrupted','observation_failed',
 ]);
 const failure = reason => ({reason,redirectCount:0,publishable:false,canNavigate:false});
-function resultOf(message) {
+function resultOf(message,continuation) {
   if (!reasons.has(message?.reason)) return null;
   const record = failure(message.reason);
-  if (record.reason === 'redirect_checks_required') record.redirectCount = 1;
+  if (continuation && !['reservation_required','interrupted','observation_failed'].includes(record.reason))
+    record.redirectCount = 1;
+  if (record.reason === 'redirect_checks_required') record.redirectCount++;
   return JSON.stringify(message) === JSON.stringify(record) ? record : null;
 }
 
-function launch(config, binding, transport, signal) {
+function launch(config, binding, transport, signal, capture) {
   if (signal.aborted) return Promise.resolve(failure('interrupted'));
   if (!binding || Object.keys(binding).length !== bindingKeys.length ||
     !bindingKeys.every(key => Object.hasOwn(binding,key) && adDraftUuid(binding[key])))
     return Promise.resolve(failure('reservation_required'));
   const snapshot = Object.fromEntries(bindingKeys.map(key => [key,binding[key]]));
+  if (config.witness) {
+    const {saved,lookup} = config.witness.parent;
+    if (snapshot.reviewId !== saved.reviewId || snapshot.reviewVersion !== saved.reviewVersion
+      || snapshot.draftRevision !== saved.draftRevision || snapshot.checkId !== lookup.check?.id)
+      return Promise.resolve(failure('reservation_required'));
+  }
   const child = fork(join(import.meta.dirname, 'process.mjs'), [], {
     cwd:config.directory, env:{LANG:'C',TZ:'UTC'},
     execArgv:['--jitless','--single-threaded','--min-semi-space-size=16','--max-semi-space-size=16'],
@@ -39,7 +48,7 @@ function launch(config, binding, transport, signal) {
   return new Promise(resolve => {
     const control = new AbortController();
     const deadline = performance.now() + 10_000;
-    const permit = singleConnection(config.port,snapshot,transport,control.signal);
+    const permit = singleConnection(config.port,snapshot,transport,control.signal,config.witness);
     let done = false, busy = false, locked = false, claimed = false, answer;
     function stop() {
       if (done) return;
@@ -80,7 +89,7 @@ function launch(config, binding, transport, signal) {
       }
       // No target, reservation ID, query text or retry count from the process.
       if (message !== 'take' && message !== 'read') {
-        answer = resultOf(message);
+        answer = resultOf(message,config.witness);
         if (!answer || (!claimed && answer.reason !== 'observation_failed')) stop();
         return;
       }
@@ -89,6 +98,9 @@ function launch(config, binding, transport, signal) {
       try {
         const {plan,socket} = await permit(message);
         if (done || performance.now()>=deadline) {socket?.destroy();return stop();}
+        if (socket && capture) {
+          try {capture(socket,plan);} catch {socket.destroy();return stop();}
+        }
         send(plan,socket);
       } catch {stop();}
       finally {busy = false;}
@@ -110,6 +122,12 @@ export async function openFixtureGateway() {
     observe(binding,transport,signal) {
       const current = signal ? AbortSignal.any([signal,lifetime.signal]) : lifetime.signal;
       const task = launch(config,binding,transport,current);
+      running.add(task);
+      return task.finally(() => running.delete(task));
+    },
+    observeRedirect(binding,transport,checks,signal) {
+      const current = signal ? AbortSignal.any([signal,lifetime.signal]) : lifetime.signal;
+      const task = observeTransition(launch,origin,config,binding,transport,checks,current);
       running.add(task);
       return task.finally(() => running.delete(task));
     },

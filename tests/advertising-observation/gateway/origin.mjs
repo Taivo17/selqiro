@@ -29,7 +29,8 @@ const page = body => res => {
   res.end(body);
 };
 const redirect = location => res => {
-  res.writeHead(302,{Location:location,'Content-Length':0,'Set-Cookie':'synthetic=1; Secure'});
+  res.setHeader('Location',location);
+  res.writeHead(302,{'Content-Length':0,'Set-Cookie':'synthetic=1; Secure'});
   res.end();
 };
 const limit = 128 * 1024;
@@ -52,6 +53,11 @@ const cases = new Map([
   ['active',page(html('<body><script>void 0</script></body>'))],
   ['meta',page(html('<head><meta http-equiv="refresh" content="0;url=/final"></head>'))],
   ['sameOrigin',redirect('/final')],
+  ['otherPath',redirect('/another')],
+  ['query',redirect('/final?campaign=summer')],
+  ['sensitive',redirect('/final?token=synthetic')],
+  ['third',redirect('/third')],
+  ['back',redirect('/offer')],
   ['crossOrigin',redirect('https://other.example.com/next')],
   ['loop',redirect('/offer#again')],
   ['exact',page(sized(limit))],
@@ -91,12 +97,32 @@ const cases = new Map([
 
 export async function startOrigin() {
   const {key,cert} = identity();
-  let selected = cases.get('plain');
+  let selected = cases.get('plain'), final = cases.get('plain');
+  // Local-only independent witness. Match the exact client TCP port while
+  // both peers are connected. Never infer a redirect from a worker message.
+  const watchers = new Map();
+  function watch(socket,notify) {
+    const port = socket.localPort;
+    if (!port || watchers.has(port)) throw Error('invalid_origin_witness');
+    watchers.set(port,notify);
+    return () => {if (watchers.get(port) === notify) watchers.delete(port);};
+  }
   const received = [], sockets = new Set();
   let connections = 0;
   const server = createServer({cert,key,minVersion:'TLSv1.2'}, (req,res) => {
     received.push({method:req.method,url:req.url,headers:req.headers,sni:req.socket.servername});
-    if (req.method !== 'GET' || req.url !== '/offer') return res.writeHead(404).end();
+    if (req.method !== 'GET') return res.writeHead(405).end();
+    if (req.url === '/final') return final(res);
+    if (req.url !== '/offer') return res.writeHead(404).end();
+    const port = req.socket.remotePort;
+    const notify = watchers.get(port);
+    if (notify) {
+      watchers.delete(port);
+      res.once('finish', () => {
+        const location = res.getHeader('Location');
+        if (typeof location === 'string') notify({observedAt:Date.now(),status:res.statusCode,location});
+      });
+    }
     selected(res);
   });
   server.on('connection', socket => {
@@ -119,9 +145,11 @@ export async function startOrigin() {
     return {
       port:server.address().port, cert, received, close,
       get connections() {return connections;},
-      serve(name) {
-        if (!cases.has(name)) throw new Error('unknown_origin_fixture');
+      watch,
+      serve(name,landing = 'plain') {
+        if (!cases.has(name) || !cases.has(landing)) throw new Error('unknown_origin_fixture');
         selected = cases.get(name);
+        final = cases.get(landing);
       },
     };
   } catch (error) {

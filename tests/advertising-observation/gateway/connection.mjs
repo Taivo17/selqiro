@@ -5,8 +5,9 @@ import {once} from 'node:events';
 import {createRequire} from 'node:module';
 
 const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
-const {directObservationAuthority} = loader()('src/server/advertising-destination/directAuthority.ts');
-const target = 'https://shop.example.com/offer';
+const load = loader();
+const {redirectObservationAuthority} = load('src/server/advertising-destination/redirectAuthority.ts');
+const {directObservationAuthority} = load('src/server/advertising-destination/directAuthority.ts');
 
 async function connectOrigin(port, signal) {
   const socket = createConnection({host:'127.0.0.1',family:4,port,signal});
@@ -27,9 +28,11 @@ async function connectOrigin(port, signal) {
 
 // The issuer arbitrates across processes. This second check protects the
 // broker's own decision to dial even if the gateway mishandles its checks.
-export function singleConnection(port, binding, transport, signal) {
+export function singleConnection(port, binding, transport, signal, witness) {
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('invalid_fixture_port');
-  const authority = directObservationAuthority(binding,transport);
+  const target = witness ? 'https://shop.example.com/final' : 'https://shop.example.com/offer';
+  const authority = witness ? redirectObservationAuthority(witness,transport)
+    : directObservationAuthority(binding,transport);
   let key, claimed = false, busy = false, ended = false, reads = 0;
   let spent = false;
   return async command => {
@@ -41,12 +44,16 @@ export function singleConnection(port, binding, transport, signal) {
     try {
       if (!take) reads++;
       const plan = await (take ? authority.take(signal) : authority.read(key,signal));
-      if (!plan || plan.saved.destinationUrl !== target || signal.aborted) {
+      const destination = witness ? plan?.redirects[0]?.destinationUrl : plan?.saved.destinationUrl;
+      if (!plan || destination !== target || signal.aborted) {
         ended = true;
         return {plan:null};
       }
       if (take) key = plan.reservationId;
-      if (reads !== 2) return {plan};
+      // The child's independent validator also requires the parent receipt.
+      const reply = witness ? {parentReservationId:witness.parent.reservationId,
+        observedAt:witness.observedAt,status:witness.status,plan} : plan;
+      if (reads !== 2) return {plan:reply};
       // The second successful read is the last check before the one dial.
       // No explicit "connect" command exists. Never refund a failed handoff.
       if (spent) throw Error('connection_spent');
@@ -57,7 +64,7 @@ export function singleConnection(port, binding, transport, signal) {
         ended = true;
         return {plan:null};
       }
-      return {plan,socket};
+      return {plan:reply,socket};
     } catch (error) {
       ended = true;
       throw error;

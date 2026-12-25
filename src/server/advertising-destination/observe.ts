@@ -1,6 +1,7 @@
 import "server-only";
 import {currentLease, type ObservationAuthority} from "./authority";
 import {directObservationAuthority, type DirectObservationBinding, type DirectObservationTransport} from "./directAuthority";
+import {redirectObservationAuthority, type RedirectWitness} from "./redirectAuthority";
 import {exchangePinnedPage, exchangeForAnalyzer, type IsolatedAssessment} from "./exchange";
 import type {assessLandingPage} from "./landing";
 import {resolvePublicAddress} from "./network";
@@ -19,7 +20,7 @@ function outcome(reason: Reason, redirectCount = 0): Observation {
 }
 
 async function observe(authority: ObservationAuthority, signal: AbortSignal, deadline: number,
-  analyzer?: IsolatedAssessment): Promise<Observation> {
+  analyzer?: IsolatedAssessment, resume = false): Promise<Observation> {
   const active = () => !signal.aborted && performance.now() < deadline;
   if (!active()) return outcome("interrupted");
   const raw = await authority.take(signal);
@@ -35,6 +36,12 @@ async function observe(authority: ObservationAuthority, signal: AbortSignal, dea
   };
 
   const chain = [saved.destinationUrl];
+  // Only the independently authorized continuation starts at hop one.
+  // Never replay the original request or use this grant for a third page.
+  if (resume) {
+    if (!analyzer || redirects.length !== 1) return outcome("reservation_required");
+    chain.push(redirects[0].destinationUrl);
+  }
   for (;;) {
     const index = chain.length - 1;
     const target = chain[index];
@@ -73,16 +80,25 @@ export async function inspectReservedDestination(authority: ObservationAuthority
  * Independent processes still need the issuer's atomic take operation. */
 export function createDirectGateway(binding: DirectObservationBinding, transport: DirectObservationTransport,
   analyzer: IsolatedAssessment) {
-  const authority = directObservationAuthority(binding, transport);
+  return singleUseGateway(directObservationAuthority(binding, transport), analyzer, false);
+}
+
+/** Separate one-hop continuation for an isolated gateway. No automatic follow. */
+export function createRedirectGateway(witness: RedirectWitness, transport: DirectObservationTransport,
+  analyzer: IsolatedAssessment) {
+  return singleUseGateway(redirectObservationAuthority(witness, transport), analyzer, true);
+}
+
+function singleUseGateway(authority: ObservationAuthority, analyzer: IsolatedAssessment, resume: boolean) {
   let started = false;
   return async (parent?: AbortSignal): Promise<Observation> => {
     if (started || typeof analyzer !== "function") return outcome("reservation_required");
     started = true;
-    return run(authority, parent, analyzer);
+    return run(authority, parent, analyzer, resume);
   };
 }
 
-async function run(authority: ObservationAuthority, parent?: AbortSignal, analyzer?: IsolatedAssessment): Promise<Observation> {
+async function run(authority: ObservationAuthority, parent?: AbortSignal, analyzer?: IsolatedAssessment, resume = false): Promise<Observation> {
   if (parent?.aborted) return outcome("interrupted");
   const control = new AbortController();
   const deadline = performance.now() + MAX_OBSERVATION_MS;
@@ -93,7 +109,7 @@ async function run(authority: ObservationAuthority, parent?: AbortSignal, analyz
     const stopped = new Promise<Observation>(resolve => {
       control.signal.addEventListener("abort", () => resolve(outcome("interrupted")), {once: true});
     });
-    const result = await Promise.race([stopped, observe(authority, control.signal, deadline, analyzer)]);
+    const result = await Promise.race([stopped, observe(authority, control.signal, deadline, analyzer, resume)]);
     return control.signal.aborted || performance.now() >= deadline ? outcome("interrupted") : result;
   } catch {return outcome("observation_failed");}
   finally {

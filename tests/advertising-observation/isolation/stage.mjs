@@ -9,7 +9,7 @@ const here = import.meta.dirname;
 const root = resolve(here, '../../..');
 const base = 'src/server/advertising-destination/';
 const sources = [
-  ...['observe','directAuthority','authority','landing','policy'].map(name => base + name),
+  ...['observe','directAuthority','redirectAuthority','authority','landing','policy'].map(name => base + name),
   'src/entities/advertising-link-safety/model/protocol',
   ...['protocol','presentation','destination','reviewDestination'].map(name => 'src/entities/advertising-draft/model/'+name),
   'src/entities/location/model/countries',
