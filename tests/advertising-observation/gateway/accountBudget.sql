@@ -61,7 +61,7 @@ RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog AS 
 DECLARE
  d date := DATE '1970-01-01' + (NEW.created_at / 86400000)::integer;
  g advertising_observation_private.account_day%ROWTYPE;
- total integer; actor uuid; operation uuid; account_key bytea;
+ total integer; actor uuid; operation uuid; account_key bytea; binding bytea;
 BEGIN
  IF TG_RELID='advertising_link_safety_private.jobs'::regclass THEN
    actor:=NEW.actor_user_id;
@@ -73,6 +73,7 @@ BEGIN
    WHERE r.reservation_id=NEW.parent_id AND j.source='lookup' AND j.state='completed'
      AND r.issued_at<=clock_timestamp() AND r.expires_at>clock_timestamp();
    operation:=NEW.check_id;
+   binding:=advertising_observation_private.pending_key(NEW.parent_id,NEW.check_id);
  END IF;
  SELECT reservations INTO total FROM advertising_link_safety_private.lookup_budget
  WHERE singleton AND utc_day=d FOR UPDATE;
@@ -91,6 +92,7 @@ BEGIN
  INSERT INTO advertising_observation_private.account_usage AS a(bucket,used)
  VALUES(account_key,1) ON CONFLICT(bucket) DO UPDATE SET used=a.used+1 WHERE a.used<20;
  IF NOT FOUND THEN RAISE EXCEPTION 'LOOKUP_ACCOUNT_LIMIT' USING ERRCODE='P2020'; END IF;
+ PERFORM advertising_observation_private.take_window(NEW.destination_sha256,binding);
  UPDATE advertising_observation_private.account_day SET utc_day=d,salt=g.salt,
    receipt=advertising_observation_private.usage_key(g.salt,TG_TABLE_NAME,operation::text)
  WHERE singleton;
@@ -141,7 +143,7 @@ BEGIN
     AND advertising_observation_private.account_receipt('jobs',p_request_id) IS NOT TRUE
  THEN RAISE EXCEPTION 'AD_LINK_SAFETY_UNAVAILABLE' USING ERRCODE='55000'; END IF;
  RETURN answer;
-EXCEPTION WHEN SQLSTATE 'P2020' THEN
+EXCEPTION WHEN SQLSTATE 'P2020' OR SQLSTATE 'P2060' THEN
  -- The failed insert and its global charge have both rolled back.
  RETURN jsonb_build_object('outcome','limited','job',NULL);
 END;

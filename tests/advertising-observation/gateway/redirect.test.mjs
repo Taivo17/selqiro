@@ -20,12 +20,14 @@ async function setup(t,mode) {
   const slots = await redirectBudget(db);
   const controller = new AbortController();
   const events = [];
-  let proof, reads = 0;
+  let proof, reads = 0, cancellationSettled = false;
   const provider = {
     async check(request) {
       events.push({request,connections:gateway.connections,requests:gateway.received.length});
       if (mode === 'cancel') controller.abort();
       if (mode === 'lostLookup') throw Error('lookup_reply_missing');
+      if (mode === 'unavailable') throw Object.assign(Error('unavailable'),{retryAfterMs:180000});
+      if (mode === 'timeout') return new Promise(() => {});
       proof = {...request,policyVersion:'web-risk-lookup-v1',
         result:mode === 'threat' ? threat(Date.now()) : clear(Date.now())};
       if (mode === 'wrongTarget') proof.destinationUrl += '?changed';
@@ -45,12 +47,25 @@ async function setup(t,mode) {
       return proof;
     },
   };
-  const budget = {...slots,async claim(parent,key) {
+  const budget = {...slots,async begin(parent,key) {
+    const started = await slots.begin(parent,key);
+    if (started && mode==='lostAuthority')
+      await db.query('UPDATE public.admin_users SET is_active=false WHERE user_id=$1',[admin.user]);
+    if (started && mode==='latePause') await db.exec(`SELECT advertising_link_safety_private.backoff(
+      floor(extract(epoch FROM clock_timestamp())*1000)::bigint,60000)`);
+    return started;
+  },async finish(...args) {
+    const recorded = await slots.finish(...args);
+    if (args[2]==='interrupted' && recorded) cancellationSettled = true;
+    return recorded;
+  },async claim(parent,key) {
     const grant = await slots.claim(parent,key);
     if (mode === 'lostGrant') throw Error('grant_reply_missing');
     return grant;
   }};
   gateway.serve('sameOrigin',['third','back','active','meta'].includes(mode) ? mode : 'plain');
+  if (mode === 'paused') await db.exec(`SELECT advertising_link_safety_private.backoff(
+    floor(extract(epoch FROM clock_timestamp())*1000)::bigint,60000)`);
   if (mode === 'full') await db.exec('UPDATE advertising_link_safety_private.lookup_budget SET reservations=500');
   const run = async () => {
     const client = await db.connect();
@@ -78,13 +93,26 @@ async function setup(t,mode) {
       assert.equal(headers.connection,'close');
     }
     assert.equal(events.length,lookups);
+    assert.equal(cancellationSettled,['cancel','lostAuthority','latePause'].includes(mode));
+    const paused = ['wrongTarget','copied','paused','latePause','lostLookup','timeout','unavailable'].includes(mode);
+    const state = await db.query(`
+      SELECT failures,(blocked_until-last_failure_at)::int AS delay
+      FROM advertising_link_safety_private.provider_state
+    `);
+    assert.deepEqual(state.rows,[{failures:Number(paused),delay:mode==='unavailable'?180000:paused?60000:0}]);
     const {rows} = await db.query(`
       SELECT reservations AS used, f.check_id, f.grant_id, f.parent_id
       FROM advertising_link_safety_private.lookup_budget
       LEFT JOIN advertising_observation_private.fixture_redirect f ON true
     `);
     assert.equal(rows.length,1);
-    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups);
+    const deniedAfterStart = ['lostAuthority','latePause'].includes(mode);
+    assert.equal(rows[0].used,mode === 'full' ? 500 : 1 + lookups + Number(deniedAfterStart));
+    if (deniedAfterStart) {
+      assert.ok(rows[0].check_id);
+      assert.equal(await slots.ready(rows[0].parent_id,rows[0].check_id),false);
+      assert.equal(await slots.finish(rows[0].parent_id,rows[0].check_id,'clear'),false);
+    }
     assert.equal(Number(Boolean(rows[0].grant_id)),grants);
     if (lookups) {
       const {request,connections,requests:sent} = events[0];
@@ -117,6 +145,11 @@ for (const [mode,reason,requests,lookups,grants,count=1] of [
   ['wrongTarget','redirect_checks_required',1,1,0],
   ['copied','redirect_checks_required',1,1,0],
   ['full','redirect_checks_required',1,0,0],
+  ['paused','redirect_checks_required',1,0,0],
+  ['latePause','redirect_checks_required',1,0,0],
+  ['lostAuthority','redirect_checks_required',1,0,0],
+  ['unavailable','redirect_checks_required',1,1,0],
+  ['timeout','redirect_checks_required',1,1,0],
   ['lostLookup','redirect_checks_required',1,1,0],
   ['cancel','interrupted',1,1,0],
   ['lostGrant','reservation_required',1,1,1],

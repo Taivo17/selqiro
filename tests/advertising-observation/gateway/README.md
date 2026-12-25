@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Ühe suunamise katse ja kontopõhine päevapiir
+25.12.2026 · Otselingi ja ümbersuunamise ühine korduspiir ning tõrkejärgne ooteaeg
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -43,7 +43,8 @@ Päris sihtlehti ega Google’i teenust ei kasutata.
 Näidisserver kinnitab enda väljastatud suuna ainult kohaliku katse jaoks.
 Päris teenus vajab usaldatud kinnitust enda eraldatud ühenduskihist.
 Lisakontrolli tabel ja loa väljastamine on ainult ajutise andmebaasi katses.
-Tabel säilitab tunnused, aja ning tühistamise oleku. Aadressi sinna ei kirjutata.
+Tabelis on tunnused, sihtaadressi räsi, aeg ja kontrolli olek. Täisteksti
+kujul aadressi sinna ei kirjutata.
 Päris teenust pole ühendatud. Kontrollitakse üht suunamist
 ühe algse töö piires. Töö ega selle katked ei käivita ühtki korduskatset.
 Kogu katsejada ajapiir on 20 sekundit, kummalgi lüüsil kuni 10 sekundit.
@@ -69,8 +70,39 @@ ei pääse sama konto suunamist kontrollima.
   arvutatud tunnused. Neis ei ole toorest kontotunnust, profiili ega URL-i.
   Esimene järgmise UTC päeva edukas broneering asendab eelmise päeva andmed.
 
-`accountBudget.sql` töötab selles katses ainult ajutise kohaliku PostgreSQL-iga.
-See jätab portaali ja varem väljastatud paigaldused muutmata.
+## Sama sihtaadressi korduspiir
+
+Otselingi ja suunamise kontrollid kasutavad sama 60-sekundilist ooteaega.
+Piir kehtib täpsele aadressile kõigi kontode peale. Sama veebilehe teine
+tee saab eraldi arvestuse. Ooteaeg algab koha broneerimisel. Suunamise
+korral pikeneb see ühe minutini kontrolli alustamise hetkest.
+
+- Kolmest samaaegsest taotlusest saab koha üks. Teised ei kuluta päeva
+  üldpiiri ega konto piiri. Töö ja loa eemaldamisel säilib ooteaeg.
+- `lookupWindow.sql` arvestab alguses viimase minuti tegelikke broneeringuid
+  ka üle UTC päevapiiri. Vahemälu lugemine aega ei pikenda. Kirjetes on
+  aadressi räsi, tähtajad ja poolelioleva suunamise ajutine seos kontrolliga.
+  Aegunud kirjed eemaldatakse järgmise eduka broneeringu ajal.
+- Üks minut ei lõpeta kehtivat ohuhoiatust. Ka pooleliolev otselingi
+  kontroll takistab suunamise uut päringut. Aja möödumine ei käivita tööd.
+
+## Teenuse ühine ooteaeg
+
+Vahendaja kontrollib teenuse seisundit broneerimisel ja enne matkitud
+päringut. Enne saatmist loeb ta uuesti ka algse loa. Kui vahepeal kaob
+õigus või algab paus, jääb juba broneeritud koht kasutatuks. Uut ühendust
+ei avata. Päringu ajal ei hoita andmebaasi tehingut avatuna.
+
+Kadunud või vigane vastus ja neljasekundiline ajalõpp käivitavad mõlemale
+kontrolliviisile ühise ooteaja. Esimene paus on vähemalt 60 sekundit.
+Korduvatel tõrgetel kahekordistub paus kuni ühe tunnini. Teenuse pikemat
+ootesoovitust arvestatakse sama ülempiiri piires. Kasutaja katkestus ei
+tekita teenusetõrget. Hilinenud edu ei kustuta uuemat tõrget. Sama kontrolli
+lõpetamine kordusena ei pikenda pausi. Tulemuse lugemine jääb võimalikuks.
+
+`redirectBudget.mjs` lubab selle katse üksnes ajutises kohalikus PostgreSQL-is.
+Mõõdetakse broneeringuid ja matkitud kontrollide algust. Täpset välisvõrgu
+liikluse ajastust see ei tõenda. Portaal ja väljastatud paigaldused säilivad.
 
 ## Kuidas lüüs ühenduse saab
 
@@ -144,11 +176,12 @@ Tulemuse hilisem kõrvalejätmine üksi ei täida seda nõuet.
 Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 
 ```sh
-node --test --test-concurrency=2 tests/advertising-observation/gateway/{accountBudget,accountProfiles,redirectBudget,redirect}.test.mjs
+node --test --test-concurrency=2 tests/advertising-observation/gateway/{sharedUrl,sharedBackoff,redirect,accountProfiles,accountBudget,redirectBudget}.test.mjs
 ```
 
-Järgmisena kontrolli kohalikus katses, et sama aadressi 60-sekundiline
-korduspiir ja teenuse tõrkejärgne ooteaeg kehtiksid ka suunamise sihile.
+Järgmisena kontrolli kohaliku näitega, et suunamisel tuvastatud oht peataks
+ka samale aadressile varem antud otselingiloa kasutamise. Praegune korduspiir
+takistab uut päringut. See ei tühista üksi varasemat ohuleiuta tulemust.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

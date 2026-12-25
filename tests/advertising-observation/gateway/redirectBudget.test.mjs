@@ -10,7 +10,7 @@ async function fixture(t) {
   t.after(() => db.close());
   const args = await approvedObservation(db,'https://shop.example.com/offer');
   const root = await invoke(db,'observation_take',args);
-  const {reserve,claim} = await redirectBudget(db);
+  const slots = await redirectBudget(db);
   async function verify(slots,checks,grants) {
     const {rows} = await db.query(`
       SELECT reservations AS slots, (SELECT count(*)::int FROM advertising_link_safety_private.jobs) AS jobs,
@@ -21,7 +21,7 @@ async function fixture(t) {
     assert.deepEqual(rows,[{slots,jobs:1,checks,grants}]);
   }
   await verify(1,0,0);
-  return {db,verify,reserve,claim,parent:root.reservationId,original:root.lookup.check.id};
+  return {db,verify,...slots,parent:root.reservationId,original:root.lookup.check.id};
 }
 
 async function race(operation) {
@@ -33,7 +33,7 @@ async function race(operation) {
 }
 
 test('independent sessions spend the last daily slot once and issue one distinct grant',async t => {
-  const {db,verify,reserve,claim,parent,original} = await fixture(t);
+  const {db,verify,reserve,claim,begin,finish,parent,original} = await fixture(t);
   // 498 other charges plus the original direct job leave one global slot.
   await db.exec(`
     INSERT INTO advertising_observation_private.account_usage(bucket,used)
@@ -47,6 +47,10 @@ test('independent sessions spend the last daily slot once and issue one distinct
   assert.equal(await claim(parent,randomUUID()),null);
   assert.equal(await claim(randomUUID(),check),null);
   await verify(500,1,0);
+  assert.equal(await claim(parent,check),null);
+  assert.equal(await begin(parent,check),true);
+  assert.equal(await claim(parent,check),null);
+  assert.equal(await finish(parent,check,'clear'),true);
   const grant = await race(() => claim(parent,check));
   assert.equal(new Set([parent,original,check,grant]).size,4);
   await verify(500,1,1);
@@ -66,10 +70,12 @@ test('full UTC budget and missing charging trigger both deny without saving a ch
 });
 
 test('discarded replies never refund a lookup or produce a replacement grant',async t => {
-  const {verify,reserve,claim,parent} = await fixture(t);
+  const {verify,reserve,claim,begin,finish,parent} = await fixture(t);
   const check = await reserve(parent);
   await verify(2,1,0);
   assert.equal(await reserve(parent),null);
+  assert.ok(await begin(parent,check));
+  assert.ok(await finish(parent,check,'clear'));
   await claim(parent,check);
   await verify(2,1,1);
   assert.equal(await claim(parent,check),null);
@@ -89,10 +95,12 @@ test('a reservation already expired at first use does not spend a lookup',async 
 
 for (const state of ['expired','deleted']) {
   test(state+' direct reservation cannot authorize a redirect and does not restore a slot',async t => {
-    const {db,verify,reserve,claim,parent} = await fixture(t);
+    const {db,verify,reserve,claim,begin,finish,parent} = await fixture(t);
     assert.equal(await reserve(randomUUID()),null);
     const check = await reserve(parent);
     await verify(2,1,0);
+    assert.ok(await begin(parent,check));
+    assert.ok(await finish(parent,check,'clear'));
     if (state === 'expired') await expire(db);
     else await db.exec('DELETE FROM advertising_observation_private.reservations');
     assert.equal(await claim(parent,check),null);
