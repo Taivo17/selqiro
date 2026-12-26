@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     if: github.repository == 'Taivo17/selqiro'
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -20,16 +20,16 @@ jobs:
         run: |
           npm ci --no-audit --no-fund --ignore-scripts
           npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
-      - name: Run desktop and touch checks with the runner's Chrome
+          node "$RUNNER_TEMP/driver/node_modules/playwright-core/cli.js" install webkit
+      - name: Check offline and recovery in WebKit with iPhone profiles
         run: |
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          export REVIEW_BROWSER="$(command -v google-chrome)"
-          node tests/advertising-observation/review-browser/check.cjs
+          node tests/advertising-observation/review-browser/check.cjs --webkit
       - name: Keep only synthetic images and measurements
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: review-hold-browser
+          name: review-hold-webkit
           path: |
             review-browser-results/*.png
             review-browser-results/results.json

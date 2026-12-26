@@ -9,7 +9,18 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
 const output = path.join(root, 'review-browser-results');
 const hash = data => createHash('sha256').update(data).digest('hex');
-const sizes = [[1440,900],[390,844],[320,640]];
+const useWebKit=process.argv.includes('--webkit');
+
+function testProfiles(devices) {
+  if(useWebKit)return ['iPhone SE','iPhone 13','iPhone 14 Pro Max'].map(name=>{
+    const {defaultBrowserType,...options}=devices[name];
+    assert(defaultBrowserType==='webkit' && options.isMobile && options.hasTouch);
+    return {name,options};
+  });
+  return [[1440,900],[390,844],[320,640]].map(([width,height])=>({
+    name:'Chrome '+width,options:{viewport:{width,height},hasTouch:width<600,isMobile:width<600,deviceScaleFactor:1},
+  }));
+}
 
 async function build(dir) {
   const write = async (name, body) => {
@@ -78,9 +89,16 @@ function localServer({js,css}) {
     if(req.method!=='GET')return res.writeHead(405).end();
     const asset=assets.get(req.url);
     if(asset)return res.writeHead(200,{'Content-Type':asset[0]+'; charset=utf-8'}).end(asset[1]);
-    if(!/^\/hold\/[1-5]$/.test(req.url))return res.writeHead(404).end();
+    if(!/^\/hold\/[1-7]$/.test(req.url))return res.writeHead(404).end();
     const n=Number(req.url.at(-1)), asOf=Date.now();
     if(n===4)return; // Let the real eight-second deadline abort this GET.
+    if(n===6){
+      // Drop the body mid-response while the device itself stays online.
+      res.writeHead(200,{'Content-Type':'application/json','Content-Length':256});
+      res.write('{"blocked":');
+      setTimeout(()=>res.destroy(),80);
+      return;
+    }
     const data={blocked:true,canNavigate:false,publishable:false,asOf};
     const advice=n===2 || n===3 ? {reason:n===2?'unverified':'failed',next:'recheck',gate:null,retryAt:null}
       : {reason:'threat',next:'wait',gate:'window',retryAt:asOf+120000};
@@ -88,13 +106,18 @@ function localServer({js,css}) {
   });
 }
 
-async function check(browser,origin,width,height) {
-  const mobile=width<600;
-  const context=await browser.newContext({viewport:{width,height},hasTouch:mobile,isMobile:mobile,
-    deviceScaleFactor:1,locale:'et-EE',timezoneId:'Europe/Tallinn',serviceWorkers:'block'});
+async function check(browser,origin,{name,options}) {
+  const {viewport:{width,height},isMobile:mobile,deviceScaleFactor}=options;
+  const context=await browser.newContext({...options,locale:'et-EE',timezoneId:'Europe/Tallinn',serviceWorkers:'block'});
   const page=await context.newPage();
   page.setDefaultTimeout(11000);
   const errors=[], requests=[], measurements=[];
+  await page.addInitScript(()=>{
+    window.networkHistory=[];
+    for(const type of ['offline','online'])window.addEventListener(type,event=>{
+      window.networkHistory.push({type,trusted:event.isTrusted,online:navigator.onLine});
+    });
+  });
   page.on('pageerror',error=>{errors.push(error.message);console.error(error.message);});
   page.on('request',req=>{
     const url=new URL(req.url());
@@ -104,10 +127,10 @@ async function check(browser,origin,width,height) {
   });
   const panel=page.locator('section[aria-label="Sihtlingi turvakontroll"]');
   const refresh=panel.getByRole('button',{name:'Värskenda olekut',exact:true});
-  const save=(name)=>page.screenshot({path:path.join(output,width+'-'+name+'.png'),fullPage:true});
+  const save=(name)=>page.screenshot({path:path.join(output,width+'-'+name+'.png'),fullPage:true,scale:'css'});
   const activate=button=>mobile?button.tap():button.click();
-  const unavailable=async()=>{
-    await panel.getByText(/Olekut ei saa kinnitada.*Ära ava linki/).waitFor();
+  const unavailable=async(timeout=3000)=>{
+    await panel.getByText(/Olekut ei saa kinnitada.*Ära ava linki/).waitFor({timeout});
     assert.equal(await panel.locator('dl,time').count(),0);
     assert.equal(await panel.getByText('Blokeeritud',{exact:true}).count(),0);
     assert(await refresh.isEnabled());
@@ -126,7 +149,16 @@ async function check(browser,origin,width,height) {
       const bounds=section.getBoundingClientRect(), doc=document.documentElement;
       const stacked=[...section.querySelectorAll('dt')].map(dt=>
         dt.nextElementSibling.getBoundingClientRect().top>=dt.getBoundingClientRect().bottom-1);
-      return {viewport:doc.clientWidth,pageWidth:doc.scrollWidth,panelWidth:bounds.width,
+      const clocks=[...section.querySelectorAll('time')].map(time=>{
+        const text=time.textContent, offset=text.search(/GMT|UTC/);
+        if(offset<0)return {text,split:null};
+        const range=document.createRange();
+        range.selectNodeContents(time);
+        range.setStart(time.firstChild,offset);
+        const lines=new Set(Array.from(range.getClientRects(),r=>Math.round(r.top)));
+        return {text,split:lines.size>1};
+      });
+      return {clocks,viewport:doc.clientWidth,pageWidth:doc.scrollWidth,panelWidth:bounds.width,
         fits:bounds.left>=0 && bounds.right<=doc.clientWidth+1 && section.scrollWidth<=section.clientWidth+1,
         buttonHeight:b.height,visible:b.top>=0 && b.bottom<=innerHeight && b.left>=0 && b.right<=innerWidth,
         hit:button.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),
@@ -150,18 +182,27 @@ async function check(browser,origin,width,height) {
     if(times)await panel.getByText('Blokeeritud',{exact:true}).waitFor();
   }
   async function disconnectAndReturn(count,saveState) {
+    const start=Date.now();
     await context.setOffline(true);
-    await page.waitForFunction(()=>!navigator.onLine);
+    await page.waitForFunction(()=>!navigator.onLine,null,{timeout:3000});
     await unavailable();
+    const elapsed=Date.now()-start;
+    assert(elapsed<5000,'offline response must precede the eight-second deadline');
+    console.log(width,'offline notice (ms)',elapsed);
     if(saveState)await measure('offline',0);
     await context.setOffline(false);
-    await page.waitForFunction(()=>navigator.onLine);
+    await page.waitForFunction(()=>navigator.onLine,null,{timeout:3000});
     await page.waitForTimeout(300);
     await unavailable();
     assert.equal(await page.evaluate(()=>window.reviewProbe.reads),count);
   }
   try {
     await page.goto(origin);
+    const device=await page.evaluate(()=>({ratio:devicePixelRatio,touch:navigator.maxTouchPoints,
+      iPhone:navigator.userAgent.includes('iPhone'),online:navigator.onLine}));
+    console.log(name,options.viewport,device);
+    assert(device.online && device.ratio===deviceScaleFactor);
+    if(useWebKit)assert(device.iPhone && device.touch>0);
     await activate(page.getByRole('button',{name:'Vaata reklaam üle',exact:true}));
     await panel.getByText(/Järelkontroll tuvastas/).waitFor();
     await page.waitForFunction(()=>Array.from(document.images).some(img=>img.src.startsWith('blob:') && img.naturalWidth===800));
@@ -186,18 +227,32 @@ async function check(browser,origin,width,height) {
     await activate(refresh);
     await panel.getByText(/Järelkontroll tuvastas/).waitFor();
     await measure('after-timeout',2);
+    await activate(refresh);
+    await page.waitForFunction(()=>window.reviewProbe.reads===6);
+    await unavailable();
+    assert(await page.evaluate(()=>navigator.onLine));
+    await measure('interrupted',0);
+    await activate(refresh);
+    await panel.getByText(/Järelkontroll tuvastas/).waitFor();
+    await measure('recovered',2);
+    const events=await page.evaluate(()=>window.networkHistory);
+    assert.deepEqual(events,['offline','online','offline','online'].map(type=>({
+      type,trusted:true,online:type==='online',
+    })));
     const probe=await page.evaluate(()=>{
       const {reads,returned,cancelled,calls}=window.reviewProbe;
       return {reads,returned,cancelled,calls};
     });
-    assert.deepEqual(probe,{reads:5,returned:[1,2,3,5],cancelled:[2,4],calls:['admin-list','admin-detail','admin-photo']});
-    assert.deepEqual(requests.filter(p=>p.startsWith('/hold/')),['/hold/1','/hold/2','/hold/3','/hold/4','/hold/5']);
+    assert.deepEqual(probe,{reads:7,returned:[1,2,3,5,7],cancelled:[2,4],calls:['admin-list','admin-detail','admin-photo']});
+    assert.deepEqual(requests.filter(p=>p.startsWith('/hold/')),Array.from({length:7},(_,i)=>'/hold/'+(i+1)));
     assert.deepEqual(errors,[]);
     console.log('PASS',width,JSON.stringify(probe));
-    return {width,height,measurements,probe,requests};
+    return {name,width,height,device,events,measurements,probe,requests};
   } catch(error) {
     await save('failure').catch(()=>{});
-    console.error(width,requests,errors,await page.locator('body').innerText({timeout:1500}).catch(()=>''));
+    console.error(width,requests,errors,await page.evaluate(()=>({events:window.networkHistory,
+      online:navigator.onLine,cancelled:window.reviewProbe?.cancelled})).catch(()=>null));
+    console.error(await page.locator('body').innerText({timeout:1500}).catch(()=>''));
     throw error;
   } finally {await context.close();}
 }
@@ -215,14 +270,23 @@ async function main() {
   await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
   let browser;
   try {
-    browser=await require('playwright-core').chromium.launch({executablePath:process.env.REVIEW_BROWSER,headless:true});
+    const driver=require('playwright-core');
+    const profiles=testProfiles(driver.devices);
+    const engine=useWebKit?driver.webkit:driver.chromium;
+    browser=await engine.launch({headless:true,...(useWebKit?{}:{executablePath:process.env.REVIEW_BROWSER})});
+    result.engine=engine.name();
     result.browser=browser.version();
-    console.log('Chrome',result.browser);
+    console.log(result.engine,result.browser);
     const origin='http://127.0.0.1:'+server.address().port;
-    const checks=await Promise.allSettled(sizes.map(([w,h])=>check(browser,origin,w,h)));
-    result.views=checks.map((v,i)=>v.status==='fulfilled'?v.value:{width:sizes[i][0],error:v.reason.message});
-    for(const v of checks)if(v.status==='rejected')console.error(v.reason);
-    result.passed=checks.every(v=>v.status==='fulfilled');
+    // One foreground page at a time, including on macOS WebKit.
+    for(const profile of profiles){
+      try {result.views.push(await check(browser,origin,profile));}
+      catch(error){
+        console.error(error);
+        result.views.push({name:profile.name,width:profile.options.viewport.width,error:error.message});
+      }
+    }
+    result.passed=result.views.length===3 && result.views.every(view=>!view.error);
     assert(result.passed,'At least one viewport failed');
   } finally {
     server.close();
