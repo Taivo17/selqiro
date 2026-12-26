@@ -38,6 +38,7 @@ BEGIN
  IF target_hash IS NULL THEN RETURN NULL; END IF;
  SELECT * INTO h FROM advertising_observation_private.destination_hold WHERE destination_sha256=target_hash;
  IF NOT FOUND OR h.witness IS NULL OR h.response_status IS DISTINCT FROM 302 OR h.observed_at>n
+    OR h.case_source IS DISTINCT FROM source_id OR h.case_hop IS DISTINCT FROM hop
  THEN RETURN NULL; END IF;
  SELECT * INTO prior FROM advertising_link_safety_private.jobs
  WHERE id=source_id AND review_id=review AND draft_revision=revision AND snapshot_sha256=r.snapshot_sha256
@@ -72,9 +73,7 @@ BEGIN
  SELECT * INTO w FROM advertising_observation_private.lookup_window WHERE destination_sha256=h.destination_sha256;
  SELECT * INTO a FROM advertising_observation_private.fixture_recheck
  WHERE destination_sha256=h.destination_sha256 AND advertising_observation_private.recheck_key(check_id)=h.recovery;
- SELECT max(greatest((j.cached_threat->>'expiresAt')::bigint,
-   CASE WHEN j.result->>'verdict'='threat_detected' THEN (j.result->>'expiresAt')::bigint END))
- INTO target_until FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256=h.destination_sha256;
+ target_until:=advertising_observation_private.warning_until(target_hash);
  SELECT max(greatest((j.cached_threat->>'expiresAt')::bigint,
    CASE WHEN j.result->>'verdict'='threat_detected' OR (j.review_id=review AND j.draft_revision=r.draft_revision
      AND j.snapshot_sha256=r.snapshot_sha256 AND j.state='completed') THEN (j.result->>'expiresAt')::bigint END))
@@ -101,17 +100,18 @@ BEGIN
  IF running_until IS NOT NULL THEN
    cause:=CASE WHEN running_until>n THEN 'checking' ELSE 'interrupted' END;
  ELSIF EXISTS (SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=origin_hash)
-    OR EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256=origin_hash
-      AND ((j.cached_threat->>'expiresAt')::bigint>n
-        OR (j.result->>'verdict'='threat_detected' AND (j.result->>'expiresAt')::bigint>n))) THEN
+    OR advertising_observation_private.warning_until(origin_hash)>n THEN
    cause:='source_blocked';
  ELSIF EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs j
      WHERE j.destination_sha256=h.destination_sha256 AND sha256(uuid_send(j.id))=h.recovery) THEN
    cause:='direct';
  ELSIF redirect_live AND latest.id=source_id AND source_ok THEN
-   IF a.state='clear' AND a.expires_at>n AND a.finished_at<=n AND a.actor_user_id IS NULL
+   IF a.state='clear' AND a.started_at<target_until THEN
+     cause:='threat';
+     action:='recheck';
+   ELSIF a.state='clear' AND a.expires_at>n AND a.finished_at<=n AND a.actor_user_id IS NULL
       AND h.ticket IS NULL AND h.written_in IS NOT NULL AND w.pending IS NULL AND w.clear_key IS NULL
-      AND coalesce(target_until,0)<=n THEN
+      AND target_until<=n THEN
      cause:='clear_recorded';
      action:='confirm';
    ELSIF a.state='clear' AND a.expires_at>n THEN

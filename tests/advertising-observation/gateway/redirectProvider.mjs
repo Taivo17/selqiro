@@ -34,12 +34,10 @@ export async function providerAvailable(client,destination=targetHash) {
   const allowed = await client.query(`
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
     SELECT 1 FROM advertising_link_safety_private.provider_state, moment
-    WHERE singleton AND blocked_until<=n AND NOT EXISTS (
-      SELECT 1 FROM advertising_link_safety_private.jobs
-      WHERE policy_version='web-risk-lookup-v1' AND destination_sha256=$1
-        AND (state='running' OR (cached_threat->>'expiresAt')::bigint>n
-          OR (result->>'verdict'='threat_detected' AND (result->>'expiresAt')::bigint>n))
-    )
+    WHERE singleton AND blocked_until<=n
+      AND advertising_observation_private.warning_until($1)<=n
+      AND NOT EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs
+        WHERE policy_version='web-risk-lookup-v1' AND destination_sha256=$1 AND state='running')
   `,[destination]);
   return allowed.rowCount === 1;
 }

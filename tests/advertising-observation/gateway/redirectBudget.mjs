@@ -94,7 +94,7 @@ export async function redirectBudget(db) {
   const limits = readFileSync(new URL('./statusLimits.sql',import.meta.url),'utf8');
   const status = routeSchema(readFileSync(new URL('./redirectStatus.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+independent+route+limits+status+cases+renewal+review+receipts+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+route+limits+status+cases+independent+renewal+review+receipts+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
@@ -112,6 +112,8 @@ export async function resumeRedirectBudget(db) {
       AND to_regclass('advertising_observation_private.fixture_redirect') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_recheck') IS NOT NULL
       AND to_regclass('advertising_observation_private.fixture_renewal') IS NOT NULL
+      AND to_regprocedure('advertising_observation_private.warning_until(text)') IS NOT NULL
+      AND to_regprocedure('advertising_observation_private.direct_hold(advertising_observation_private.destination_hold,uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_find_redirect_case(uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_review_redirect_case(uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_confirmation_result(uuid,uuid,uuid)') IS NOT NULL

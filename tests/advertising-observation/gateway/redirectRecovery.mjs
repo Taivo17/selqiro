@@ -54,8 +54,8 @@ async function current(client,c) {
     JOIN advertising_observation_private.destination_hold h
       ON h.destination_sha256=advertising_observation_private.recovery_target(j.destination_sha256)
     WHERE h.destination_sha256=$1 AND j.id=$2 AND j.review_id=$4
-      AND (NOT $5::boolean OR (h.case_source=$2 AND h.case_hop=$3))
-  `,[c.targetHash,c.checkId,c.redirectId,c.reviewId,!!c.action]);
+      AND h.case_source=$2 AND h.case_hop=$3
+  `,[c.targetHash,c.checkId,c.redirectId,c.reviewId]);
   return bound.rowCount===1;
 }
 
@@ -85,7 +85,8 @@ async function reserve(client,c,signal) {
     WHERE h.destination_sha256=$1 AND h.recover_after<=n AND NOT EXISTS (
       SELECT 1 FROM advertising_observation_private.fixture_recheck a
       WHERE a.request_key=sha256(uuid_send($2::uuid)) OR (a.destination_sha256=h.destination_sha256
-        AND a.expires_at>n AND h.recovery=advertising_observation_private.recheck_key(a.check_id))
+        AND a.expires_at>n AND h.recovery=advertising_observation_private.recheck_key(a.check_id)
+        AND (a.state<>'clear' OR a.started_at>=advertising_observation_private.warning_until(h.destination_sha256)))
     ) AND NOT EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs WHERE id=$2)
   `,[c.targetHash,c.requestId]);
   if (allowed.rowCount!==1 || !await providerAvailable(client,c.targetHash) || !await retired(client,c)) return false;
@@ -261,6 +262,7 @@ async function confirm(client,c,signal) {
       AND ($4::bigint IS NULL OR n<$4::bigint)
       AND a.request_key=coalesce(sha256(uuid_send($2::uuid)),$3::bytea)
       AND a.state='clear' AND a.actor_user_id IS NULL
+      AND a.started_at>=advertising_observation_private.warning_until(h.destination_sha256)
       AND a.finished_at<=n AND a.expires_at>n AND h.recovery=advertising_observation_private.recheck_key(a.check_id)
       AND h.ticket IS NULL AND h.written_in IS NOT NULL AND h.written_in<>pg_current_xact_id()
       AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.lookup_window w

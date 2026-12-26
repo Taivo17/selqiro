@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-26.12.2026 · Kahe eri reklaamijuhtumi samaaegne taastamine
+26.12.2026 · Sama sihtaadress kahe reklaami juures
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -133,10 +133,30 @@ pole vaja päringu ajaks lukku jätta. Teiste aadresside kontroll võib jätkuda
   suunamise ühendusluba ei anna õigust jätkata. Otselingi liidesed nõuavad
   tehingutaset `READ COMMITTED`, et välistada varasema andmebaasivaate kasutus.
 
+## Kui kaks reklaami jõuavad samale aadressile
+
+Blokeering kehtib täpsele sihtaadressile. Kui reklaam A suunab aadressile,
+mille reklaam B avab otse, jääb A juhtumi lahendamine A juurde. B ei saa
+seda üle võtta isegi siis, kui mõlema reklaami sisu on heaks kiidetud.
+Võõra juhtumi taotlus peatub enne uue päringu broneerimist.
+
+Kattuva ohu korral jääb olemasolevale blokeeringule alles pikim hoiatuse
+lõpuaeg. Lühem hoiatus, algkirje kustutamine ja taaskäivitus ei ennista
+varasemat puhast tulemust. Poolelioleva katse vana vastus ei saa piirangut
+eemaldada. Pärast ooteaja lõppu saab haldur algatada uue sõltumatu kontrolli
+ja ohuleiuta tulemuse eraldi kinnitada. Automaatset kordust ei ole.
+
+`sharedDestination.test.mjs` kontrollib ka kahte sama algusaadressiga
+reklaami, puudulikku juhtumiseost ja korraga alustatud otselingi kontrolle.
+Hilinenud hoiatus lisatakse katseandmebaasi otse, sest tavapärane teine
+taotlus peatub juba enne teenuse poole pöördumist.
+
 ### Sõltumatu järelkontroll
 
-Kui täpne sihtaadress on mõne kehtiva heakskiidetud reklaami otselink,
-kasutab katse faili `independentCheck.sql` kahte toimingut.
+Otselingi kaudu saab lahendada blokeeringu, millel puuduvad nii
+ümbersuunamistõend kui ka ümbersuunamise juhtumiseosed. Esimene
+`independentCheck.sql` kaudu broneeritud kontroll seob selle ühe heakskiidetud
+reklaami ja versiooniga. Kui kontrollikirje hiljem puudub, jääb link suletuks.
 
 1. Pärast vähemalt 60 sekundit võib aktiivne administraator eraldi algatada
    `observation_recheck` toimingu. Server tuletab aadressi reklaamiversioonist,
@@ -151,7 +171,7 @@ kasutab katse faili `independentCheck.sql` kahte toimingut.
    Ainult sama aadressi, reklaamiversiooni ja värske kontrolli kehtiv
    ohuleiuta tulemus lubab blokeeringu eemaldada. Vanad load ei taastu.
 
-### Kui aadress esines ainult ümbersuunamises
+### Kui blokeering tekkis tõendatud ümbersuunamise kaudu
 
 Kohalikus katses piisab ka varem tõendatud ümbersuunamisest. Väljastaja
 tunneb üht kindlat näidispaari `/offer` → `/final`. Algse HTTPS-vastuse
@@ -410,7 +430,7 @@ järelkontrolli tellida.
   ja õiguste kadumist. Kontrollitakse ka blokeeringu andmebaasirea versiooni,
   vastuste kuuluvust ja muutumatut päringumahtu taastamise ajal.
 
-See on kahe eri sihtkohaga katse. Päris haldusleht ja avaldamine jäävad
+See vaatekatse kasutab eri sihtkohti. Päris haldusleht ja avaldamine jäävad
 ühendamata. Päris Google’i teenust ega reklaamija lehte ei kasutata.
 
 ## Teenuse ühine ooteaeg
@@ -505,10 +525,6 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 ```sh
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
-
-Järgmisena katseta kaht reklaami, mis jõuavad samale sihtaadressile.
-Ühe reklaami kinnitus ei tohi tühistada sama sihtkoha teist lahendamata
-ohuteadet.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),
