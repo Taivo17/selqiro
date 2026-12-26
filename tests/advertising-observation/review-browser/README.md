@@ -1,53 +1,62 @@
-# Halduri reklaamivaate ühenduskatse
+# Reklaami koostamisest otsuse lugemiseni
 
-GitHub Actions käivitab katse ainult haru `work/reklaami-brauserikatse-20261226` uuendamisel.
-Praegune töövoog kasutab macOS-is Playwrighti WebKiti ning iPhone SE, iPhone 13 ja
-iPhone 14 Pro Maxi seadmeprofiile. Katse kasutab iga profiili vaateala, ekraanitihedust
-ja puutesisendit. Tulemused ei kinnita käitumist füüsilisel iPhone’il ega Safari enda kasutajaliideses.
-WebKit võib emuleerimisel teatada riistvaraliste puutepunktide arvuks nulli.
-Katse teeb kõik seitse vajutust Playwrighti `tap`-käsuga, kontrollib nupu sündmusi
-ja salvestab sisendsündmuste liigid. Puutepunktide arvu loetakse eraldi.
-Varasem [Chrome’i katse](https://github.com/Taivo17/selqiro/actions/runs/51940493713)
-käis versioonil `3692131`.
+GitHub Actions käivitab töövoo `.github/workflows/selqiro-review-hold-browser.yml`
+ainult haru `work/reklaami-kasutustee-20261226` uuendamisel. Chrome töötab Ubuntu
+masinas ja Playwrighti WebKit macOS-is. Mõlemad kasutavad näidisandmeid.
 
-## Kontroll
+## Reklaamija ja haldur
 
-1. Ava näidisreklaam. Kontrolli, et foto laadib ning põhjus, ooteaeg ja järgmine samm on nähtaval.
-2. Värskenda. Katkesta ühendus pärast vastuse saabumist enne selle kuvamist.
-   Vana juhis ja aeg peavad kaduma enne kaheksasekundilist tähtaega.
-   Haldur peab nägema juhist linki mitte avada.
-3. Taasta ühendus. Olek jääb kinnitamata, kuni haldur vajutab „Värskenda olekut”.
-   Tagasta katkestatud lugemise hilinenud vastus uuema lugemise ajal. Nähtavale peab jõudma uus põhjus.
-4. Katkesta ühendus ka valmis tulemuse juures. Pärast taastumist jäta järgmine lugemine
-   vastuseta. Oota ära rakenduse kaheksasekundiline tähtaeg ja värskenda käsitsi.
-5. Katkesta järgmine HTTP-vastus poolelt teelt, kui brauser on endiselt võrgus.
-   Haldur peab saama värskendada käsitsi ka selle tõrke järel.
-6. Kontrolli brauseri enda ühendussündmusi, lugemiste täpset järjekorda ja nupu tabatavust.
-   Mõõda vähemalt 44 piksli kõrgust nuppu ning võimalikku külgülevoolu. Registreeri
-   ajavööndi tähise reamurd eraldi loetavuse tähelepanekuna.
+Reklaamija ja haldur tegutsevad eri brauserikontekstides sama reklaami kallal.
+Katses töötavad portaali koostamisvorm, eelvaated, pilditöötlus, ülevaatus ja
+olekuvärskendus. Kohalik HTTP-server hoiab ainult ühe katse andmeid mälus.
+Kasutatakse kaartreklaami ja näidispilti. Töövoog käib Chrome’i arvuti- ja
+telefonivaates ning WebKiti iPhone 13 profiiliga.
 
-## Piirid
+1. Koosta reklaam „Pilt ja tekst“. Kontrolli mõlemat eelvaadet ja veendu, et
+   salvestamata mustandit ei saa kontrolli saata.
+2. Salvesta pildiga mustand ja saada see kontrolli. Haldur avab sama versiooni
+   järjekorrast ning kontrollib pildi ja teksti arvuti- ning telefonivaadet.
+3. Kiida sisu heaks. Telefonikatses katkesta otsuse vastus pärast salvestamist.
+   Veendu, et klient tuvastab tulemuse lugemisega ja otsust teist korda ei saada.
+4. Värskenda reklaamija vaadet ja laadi leht uuesti. Heakskiit, tekst ja pilt peavad
+   säilima. Ülevaatus ei avalda reklaami ega alusta tasulist perioodi.
 
-Katses töötavad rakenduse haldurivaade, pildi lugemine, olekupaneel, selle kontroller,
-portaali Tailwindi stiilid ja paneeli CSS. Kasutatakse portaali põhisisu laiust ja vahekaugusi.
-Päis ja sisselogimine on katsest välja jäetud. Konto, järjekorra vastused, reklaam, foto
-ja blokeeringu andmed on näidised. Kohalik HTTP-server kuulab ainult aadressil 127.0.0.1.
-Ühenduse olekut vahetab Playwright. Pilveandmebaasi, Google’i teenust ega reklaami avaldamist
-katse ei kasuta. Katse ei lisa portaali uut marsruuti.
+## Ühendus ja kellaajad
+
+Eraldi blokeeringukatses kasutatakse haldurivaate katselist lugemisfunktsiooni.
+Chrome’i vaated on 1440, 390 ja 320 pikslit laiad. WebKit kasutab iPhone SE,
+iPhone 13 ning iPhone 14 Pro Maxi profiile. Need on emuleeritud vaated.
+
+Ühendus katkeb lugemise ajal ja pärast tulemuse kuvamist. Varasem juhis ja aeg
+peavad kaduma enne kaheksasekundilist tähtaega. Taasühendumisel ootab vaade
+halduri vajutust. Katse kontrollib ka hilinenud vastust, aegumist ja pooleli
+jäänud HTTP-vastust. Nupp peab jääma tabatavaks ja vähemalt 44 pikslit kõrgeks.
+Brauser mõõdab ajavööndi tähise tekstiridu ja asukohta. Kuupäev ja kellaaeg
+võivad murduda. Ajavööndi tähis peab mahtuma tervikuna ühele reale.
+
+## Eraldi andmebaasikatse
+
+`journeyPersistence.test.mjs` kasutab hoidla olemasolevat ajutist PostgreSQL-i
+keskkonda ning mustandi, otsuste ja sihtlingi oleku tegelikke andmebaasifunktsioone.
+See kontrollib kahe pildi sobituse säilimist, kadunud salvestusvastust, paranduse
+küsimist, uue versiooni esitamist, heakskiitu ja korduvate käskude mõju.
+HTTP, autentimine ja failitalletus on matkitud. See katse käivitatakse brauseritest
+eraldi Linuxis, kus `ADVERTISING_NATIVE_PG_RUNTIME` osutab vastavale testikeskkonnale.
 
 ## Kordamine
 
-Kasuta Node 24, hoidla lukustatud sõltuvusi ja eraldi paigaldatud playwright-core 1.56.1.
-Paigaldussammud on töövoos `.github/workflows/selqiro-review-hold-browser.yml`.
-Käivita hoidla juurkaustas, kui NODE_PATH viitab testidraiveri sõltuvustele.
+Kasuta Node 24, hoidla lukustatud sõltuvusi ja eraldi paigaldatud playwright-core
+1.56.1. Töövoos on täpsed paigaldussammud. Käivita hoidla juurkaustas, kui
+NODE_PATH viitab testidraiveri sõltuvustele.
 
 ```sh
 node tests/advertising-observation/review-browser/check.cjs --bundle
+REVIEW_BROWSER="$(command -v google-chrome)" node tests/advertising-observation/review-browser/check.cjs
 node tests/advertising-observation/review-browser/check.cjs --webkit
+node --test tests/advertising-observation/review-browser/journeyPersistence.test.mjs
 ```
 
-Esimene käsk kontrollib katsevaate ehitamist. Teine teeb WebKiti brauserikatse.
-Kohalik Chrome’i režiim kasutab võtme `--webkit` puudumisel muutujat `REVIEW_BROWSER`,
-mille väärtus on Chrome’i käivitatava faili asukoht.
-Töövoog säilitab näidisvaate PNG-pildid ja mõõtmised failis `results.json` seitse päeva
-GitHub Actionsi väljundis `review-hold-webkit`. Tõrke korral vaata vastava laiuse pilti ja käivituse logi.
+Kuvatõmmised ja mõõtmised säilivad seitse päeva GitHub Actionsi väljundites
+`advertising-journey-chrome` ja `advertising-journey-webkit`. Katsed ei kasuta
+päris kontosid, pilveandmebaasi, Web Riski ega makseteenust. Portaali päist ja
+sisselogimist katses ei avata. Kahte katseserveri aadressi ei lisata portaali.

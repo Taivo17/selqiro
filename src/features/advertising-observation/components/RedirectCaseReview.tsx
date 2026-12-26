@@ -7,6 +7,7 @@ import type {StatusRead} from "../model/statusStore";
 import {statusCopy} from "../model/statusCopy";
 import {RedirectCaseView} from "./RedirectCaseFinder";
 import panel from "./RedirectStatusPanel.module.css";
+import {ReviewTime} from "./ReviewTime";
 import styles from "./RedirectCaseReview.module.css";
 
 const copy = {
@@ -60,10 +61,6 @@ export function RedirectReviewView({state,onFind,onAsk,onCancel,onSubmit,onCheck
     <button type="button" className={styles.primary} onClick={onCheck}>{text.checkResult}</button>
   ) : null;
   if (state.kind==="receipt") {
-    const format = new Intl.DateTimeFormat(language==="et" ? "et-EE" : "en-GB",{
-      day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:"short",
-    });
-    const stamp = (value:number) => <time dateTime={new Date(value).toISOString()}>{format.format(value)}</time>;
     return (
       <section className={panel.panel} lang={language} aria-label={status.title}>
         <div className={panel.header}>
@@ -73,8 +70,8 @@ export function RedirectReviewView({state,onFind,onAsk,onCancel,onSubmit,onCheck
         <div role="status">
           <p className={panel.message}>{text[state.outcome]}</p>
           <dl className={panel.facts}>
-            <div><dt>{text.when}</dt><dd>{stamp(state.confirmedAt)}</dd></div>
-            <div><dt>{status.asOf}</dt><dd>{stamp(state.asOf)}</dd></div>
+            <div><dt>{text.when}</dt><dd><ReviewTime value={state.confirmedAt} language={language}/></dd></div>
+            <div><dt>{status.asOf}</dt><dd><ReviewTime value={state.asOf} language={language}/></dd></div>
           </dl>
         </div>
         <button type="button" className={panel.refresh} onClick={onFind}>{status.refresh}</button>

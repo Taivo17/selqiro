@@ -75,10 +75,10 @@ async function build(dir) {
     '<path fill="#3b8076" d="M0 128L220 36 590 160H0z"/><path fill="#14544f" d="M160 160L640 42 800 131V160Z"/></svg>')).webp().toBuffer();
   const photo={bytes:bytes.toString('base64'),sha256:hash(bytes),width,height};
   const js='window.testPhoto='+JSON.stringify(photo)+';\n'+await fs.readFile(path.join(dir,'app.js'),'utf8');
-  return {js,css:css+'\n'+scoped};
+  return {photo:bytes,js,css:css+'\n'+scoped};
 }
 
-function localServer({js,css}) {
+function localServer({js,css},scenario) {
   const html='<!doctype html><html lang="et"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
     '<link rel="icon" href="data:,"><link rel="stylesheet" href="/view.css"><title>Selqiro · vaatekatse</title>'+
     '<body class="bg-[#f8f8f6] text-black antialiased"><div id="root"></div><script src="/app.js"></script></body></html>';
@@ -86,8 +86,9 @@ function localServer({js,css}) {
   return createServer((req,res)=>{
     res.setHeader('Cache-Control','no-store');
     res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'self'");
+    if(scenario && req.url.startsWith('/api/'))return scenario.handle(req,res);
     if(req.method!=='GET')return res.writeHead(405).end();
-    const asset=assets.get(req.url);
+    const asset=assets.get(scenario && ['/owner','/admin'].includes(req.url)?'/':req.url);
     if(asset)return res.writeHead(200,{'Content-Type':asset[0]+'; charset=utf-8'}).end(asset[1]);
     if(!/^\/hold\/[1-7]$/.test(req.url))return res.writeHead(404).end();
     const n=Number(req.url.at(-1)), asOf=Date.now();
@@ -154,13 +155,13 @@ async function check(browser,origin,{name,options}) {
       const stacked=[...section.querySelectorAll('dt')].map(dt=>
         dt.nextElementSibling.getBoundingClientRect().top>=dt.getBoundingClientRect().bottom-1);
       const clocks=[...section.querySelectorAll('time')].map(time=>{
-        const text=time.textContent, offset=text.search(/GMT|UTC/);
-        if(offset<0)return {text,split:null};
+        const zone=time.querySelector('span');
+        if(!zone?.textContent)return {missing:true};
         const range=document.createRange();
-        range.selectNodeContents(time);
-        range.setStart(time.firstChild,offset);
+        range.selectNodeContents(zone);
         const lines=new Set(Array.from(range.getClientRects(),r=>Math.round(r.top)));
-        return {text,split:lines.size>1};
+        return {text:time.textContent,zone:zone.textContent,lines:lines.size,
+          fits:zone.getBoundingClientRect().right<=bounds.right};
       });
       return {clocks,viewport:doc.clientWidth,pageWidth:doc.scrollWidth,panelWidth:bounds.width,
         fits:bounds.left>=0 && bounds.right<=doc.clientWidth+1 && section.scrollWidth<=section.clientWidth+1,
@@ -173,6 +174,8 @@ async function check(browser,origin,{name,options}) {
     measurements.push({state,...metrics});
     await save(state);
     assert.equal(metrics.viewport,width);
+    assert.equal(metrics.clocks.length,times);
+    assert(metrics.clocks.every(c=>c.lines===1 && c.fits),'missing, split or clipped time zone');
     assert(metrics.pageWidth<=width+1 && metrics.fits,'horizontal overflow');
     assert(metrics.hit && metrics.visible && metrics.buttonHeight>=44,'unusable refresh control');
     assert.equal(metrics.layout,mobile?'column':'row');
@@ -294,7 +297,17 @@ async function main() {
         result.views.push({name:profile.name,width:profile.options.viewport.width,error:error.message});
       }
     }
-    result.passed=result.views.length===3 && result.views.every(view=>!view.error);
+    const {runJourney}=require('./journey.cjs');
+    result.journeys=[];
+    for(const profile of profiles.filter(p=>[1440,390].includes(p.options.viewport.width))){
+      try {result.journeys.push(await runJourney({browser,profile,assets,localServer,output}));}
+      catch(error){
+        console.error(error);
+        result.journeys.push({name:profile.name,error:error.message});
+      }
+    }
+    result.passed=result.views.length===3 && result.journeys.length===(useWebKit?1:2)
+      && [...result.views,...result.journeys].every(view=>!view.error);
     assert(result.passed,'At least one viewport failed');
   } finally {
     server.close();

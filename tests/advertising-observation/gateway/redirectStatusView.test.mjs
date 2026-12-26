@@ -155,3 +155,20 @@ test('earlier of the stated wait and one minute hides advice and never polls',as
   t.mock.timers.tick(300000);
   assert.equal(calls,2);
 });
+
+test('only the localized time zone is kept together, including summer and fractional offsets',()=>{
+  const {ReviewTime}=load(root+'components/ReviewTime.tsx');
+  for(const language of ['et','en'])for(const zone of ['Europe/Tallinn','Asia/Kathmandu','UTC']){
+    for(const value of [Date.UTC(2026,0,9,22),Date.UTC(2026,6,9,21)]){
+      const parts=new Intl.DateTimeFormat(language==='et'?'et-EE':'en-GB',{
+        day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',
+        timeZone:zone,timeZoneName:'short',
+      }).formatToParts(value);
+      const html=renderToStaticMarkup(React.createElement(ReviewTime,{value,language,zone}));
+      assert.ok(html.includes(new Date(value).toISOString()));
+      assert.equal(html.replace(/<[^>]+>/g,''),parts.map(p=>p.value).join(''));
+      assert.deepEqual([...html.matchAll(/<span[^>]*>([^<]*)<\/span>/g)].map(m=>m[1]),
+        [parts.find(p=>p.type==='timeZoneName').value]);
+    }
+  }
+});

@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import {getCatalogTranslation,type MessageCatalog,type TranslationParams} from "../../../lib/i18n/useTranslation";
 import {AdvertisingDraftOwnerLease} from "../../../src/features/advertising-draft/model/ownerLease";
 import type {ReviewHoldRead} from "../../../src/features/advertising-observation/model/reviewHold";
+import AdvertisingDraftPage from "../../../src/features/advertising-draft/components/AdvertisingDraftPage";
 import AdvertisingAdminPage from "../../../src/features/advertising-review/components/AdvertisingAdminPage";
 
 type Photo = {bytes:string;sha256:string;width:number;height:number};
@@ -13,8 +14,10 @@ declare global {
   }
 }
 const id=(n:number)=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0");
-const actor={expectedUserId:id(1),expectedIdentityId:id(2),generation:1,
-  accessToken:"synthetic",signal:new AbortController().signal};
+const ownerPage=location.pathname==="/owner";
+const journey=ownerPage || location.pathname==="/admin";
+const actor={expectedUserId:id(ownerPage?19:1),expectedIdentityId:id(ownerPage?20:2),generation:1,
+  accessToken:ownerPage?"synthetic-owner":"synthetic-admin",signal:new AbortController().signal};
 const lease=new AdvertisingDraftOwnerLease();
 const context={owner:lease.bind(actor),lease,ready:true,anonymous:false,error:null,refresh:()=>{}};
 export function useFixtureOwner(){return context;}
@@ -42,7 +45,7 @@ window.reviewProbe=probe;
 
 // Only the read under test goes over the loopback connection. No account data is transmitted.
 const localRead=window.fetch.bind(window);
-window.fetch=async (input,init)=>{
+if(!journey)window.fetch=async (input,init)=>{
   const path=String(input);
   const base="/api/v2/advertising-review/";
   const action=path.startsWith(base)?path.slice(base.length):"unexpected";
@@ -72,6 +75,6 @@ const readHold:ReviewHoldRead=async (who,selected,signal)=>{
 };
 createRoot(document.getElementById("root")!).render(
   <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-6 sm:px-5 sm:pt-8 pb-8">
-    <AdvertisingAdminPage readHold={readHold}/>
+    {ownerPage ? <AdvertisingDraftPage/> : <AdvertisingAdminPage readHold={journey?undefined:readHold}/>}
   </main>
 );

@@ -3,17 +3,10 @@
 import {useEffect, useMemo, useSyncExternalStore} from "react";
 import {statusCopy} from "../model/statusCopy";
 import {createStatusStore, type StatusRead, type StatusState} from "../model/statusStore";
+import {ReviewTime} from "./ReviewTime";
 import styles from "./RedirectStatusPanel.module.css";
 
 type Language = keyof typeof statusCopy;
-
-function Stamp({value,language,zone}:{value:number;language:Language;zone?:string}) {
-  const format = new Intl.DateTimeFormat(language === "et" ? "et-EE" : "en-GB", {
-    day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",
-    timeZone:zone,timeZoneName:"short",
-  });
-  return <time dateTime={new Date(value).toISOString()}>{format.format(value)}</time>;
-}
 
 export function RedirectStatusView({state,onRefresh,language="et",zone}:{
   state:StatusState; onRefresh:() => void; language?:Language; zone?:string;
@@ -43,7 +36,7 @@ export function RedirectStatusView({state,onRefresh,language="et",zone}:{
             {state.snapshot.gate && state.snapshot.retryAt && (
               <div>
                 <dt>{text.when}</dt>
-                <dd><strong><Stamp value={state.snapshot.retryAt} language={language} zone={zone}/></strong>
+                <dd><strong><ReviewTime value={state.snapshot.retryAt} language={language} zone={zone}/></strong>
                   <span className={styles.note}>{text.gate[state.snapshot.gate]}</span></dd>
               </div>
             )}
@@ -61,7 +54,7 @@ export function RedirectStatusView({state,onRefresh,language="et",zone}:{
             <path d="M20 5v6h-6m6 0a8 8 0 1 0-1.6 6.1" />
           </svg>{text.refresh}
         </button>
-        {state.kind==="ready" && <small>{text.asOf} <Stamp value={state.snapshot.asOf} language={language} zone={zone}/></small>}
+        {state.kind==="ready" && <small>{text.asOf} <ReviewTime value={state.snapshot.asOf} language={language} zone={zone}/></small>}
       </div>
       <p className={styles.info}>{text.info}</p>
     </section>
