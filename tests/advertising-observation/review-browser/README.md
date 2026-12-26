@@ -4,6 +4,9 @@ GitHub Actions käivitab katse ainult haru `work/reklaami-brauserikatse-20261226
 Praegune töövoog kasutab macOS-is Playwrighti WebKiti ning iPhone SE, iPhone 13 ja
 iPhone 14 Pro Maxi seadmeprofiile. Katse kasutab iga profiili vaateala, ekraanitihedust
 ja puutesisendit. Tulemused ei kinnita käitumist füüsilisel iPhone’il ega Safari enda kasutajaliideses.
+WebKit võib emuleerimisel teatada riistvaraliste puutepunktide arvuks nulli.
+Katse teeb kõik seitse vajutust Playwrighti `tap`-käsuga, kontrollib nupu sündmusi
+ja salvestab sisendsündmuste liigid. Puutepunktide arvu loetakse eraldi.
 Varasem [Chrome’i katse](https://github.com/Taivo17/selqiro/actions/runs/51940493713)
 käis versioonil `3692131`.
 

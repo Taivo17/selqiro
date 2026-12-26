@@ -114,6 +114,10 @@ async function check(browser,origin,{name,options}) {
   const errors=[], requests=[], measurements=[];
   await page.addInitScript(()=>{
     window.networkHistory=[];
+    window.inputHistory=[];
+    for(const type of ['touchstart','pointerdown','click'])window.addEventListener(type,event=>{
+      if(event.target.closest?.('button'))window.inputHistory.push({type,trusted:event.isTrusted,pointer:event.pointerType||null});
+    },{capture:true,passive:true});
     for(const type of ['offline','online'])window.addEventListener(type,event=>{
       window.networkHistory.push({type,trusted:event.isTrusted,online:navigator.onLine});
     });
@@ -202,7 +206,9 @@ async function check(browser,origin,{name,options}) {
       iPhone:navigator.userAgent.includes('iPhone'),online:navigator.onLine}));
     console.log(name,options.viewport,device);
     assert(device.online && device.ratio===deviceScaleFactor);
-    if(useWebKit)assert(device.iPhone && device.touch>0);
+    // macOS WebKit can report zero hardware touch points in a mobile context.
+    // Exercise every control via Playwright tap and verify the resulting trusted activations.
+    if(useWebKit)assert(device.iPhone && options.isMobile && options.hasTouch);
     await activate(page.getByRole('button',{name:'Vaata reklaam üle',exact:true}));
     await panel.getByText(/Järelkontroll tuvastas/).waitFor();
     await page.waitForFunction(()=>Array.from(document.images).some(img=>img.src.startsWith('blob:') && img.naturalWidth===800));
@@ -235,6 +241,8 @@ async function check(browser,origin,{name,options}) {
     await activate(refresh);
     await panel.getByText(/Järelkontroll tuvastas/).waitFor();
     await measure('recovered',2);
+    const inputs=await page.evaluate(()=>window.inputHistory);
+    if(useWebKit)assert.equal(inputs.filter(e=>e.type==='click' && e.trusted).length,7);
     const events=await page.evaluate(()=>window.networkHistory);
     assert.deepEqual(events,['offline','online','offline','online'].map(type=>({
       type,trusted:true,online:type==='online',
@@ -247,10 +255,10 @@ async function check(browser,origin,{name,options}) {
     assert.deepEqual(requests.filter(p=>p.startsWith('/hold/')),Array.from({length:7},(_,i)=>'/hold/'+(i+1)));
     assert.deepEqual(errors,[]);
     console.log('PASS',width,JSON.stringify(probe));
-    return {name,width,height,device,events,measurements,probe,requests};
+    return {name,width,height,device,inputs,events,measurements,probe,requests};
   } catch(error) {
     await save('failure').catch(()=>{});
-    console.error(width,requests,errors,await page.evaluate(()=>({events:window.networkHistory,
+    console.error(width,requests,errors,await page.evaluate(()=>({events:window.networkHistory,inputs:window.inputHistory,
       online:navigator.onLine,cancelled:window.reviewProbe?.cancelled})).catch(()=>null));
     console.error(await page.locator('body').innerText({timeout:1500}).catch(()=>''));
     throw error;
