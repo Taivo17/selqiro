@@ -1,0 +1,68 @@
+name: Saved advertisement guidance
+on:
+  push:
+    branches: [work/reklaami-juhise-katse-20261226]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'Taivo17/selqiro'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            engine: chrome
+          - os: macos-15
+            engine: webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      CANDIDATE_SHA: 41d7acb6b7c8f3cdb6b590757eaa4fa2f7a1d54d
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify and check out the exact candidate before adding the test fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- . ':!tests/advertising-review/rollout-browser' ':!.github/workflows/selqiro-owner-guidance.yml'
+          git switch --detach "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "82cf0aa32df524faafd226d169ca079427d6df95"
+          test ! -e src/features/advertising-observation
+          test ! -e tests/advertising-review/rollout-browser
+          git archive "$GITHUB_SHA" -- tests/advertising-review/rollout-browser | tar -xf -
+          git diff --exit-code HEAD -- src app lib
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install locked app dependencies and a separate test driver
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+      - name: Install WebKit for iPhone emulation
+        if: matrix.engine == 'webkit'
+        run: node "$RUNNER_TEMP/driver/node_modules/playwright-core/cli.js" install webkit
+      - name: Check the saved instruction and the two-session correction flow
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          if [ "${{ matrix.engine }}" = "webkit" ]; then
+            node tests/advertising-review/rollout-browser/check.cjs --webkit
+          else
+            export REVIEW_BROWSER="$(command -v google-chrome)"
+            node tests/advertising-review/rollout-browser/check.cjs
+          fi
+      - name: Keep only synthetic images and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: owner-guidance-${{ matrix.engine }}
+          path: |
+            review-browser-results/*.png
+            review-browser-results/results.json
+          retention-days: 7
+          if-no-files-found: warn
