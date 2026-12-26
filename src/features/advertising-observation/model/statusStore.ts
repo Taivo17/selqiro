@@ -63,7 +63,9 @@ function createReader<T, Initial extends typeof idle | typeof loading>(
       if (!snapshot) return update({kind:"unavailable"});
       const {retryAt,asOf} = statusOf(snapshot);
       const until = retryAt === null ? 60000 : Math.min(60000, retryAt - asOf);
-      const remaining = until - (performance.now() - started);
+      const elapsed = performance.now() - started;
+      if (elapsed >= 8000) return update({kind:"unavailable"});
+      const remaining = until - elapsed;
       if (remaining <= 0) return update({kind:"stale"});
       timer = setTimeout(() => update({kind:"stale"}), remaining);
       update({kind:"ready",snapshot});
@@ -82,6 +84,11 @@ function createReader<T, Initial extends typeof idle | typeof loading>(
     snapshot: () => state,
     initial: () => initial,
     refresh,
+    disconnect() {
+      if (!mounted) return;
+      cancel();
+      update({kind:"unavailable"});
+    },
     mount() {
       mounted = true;
       if (initial.kind==="loading") void refresh();

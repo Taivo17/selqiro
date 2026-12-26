@@ -10,9 +10,11 @@ import {AdminAdvertisingReviewSession, type AdminReviewState} from "../model/adm
 import {advertisingReviewMessages} from "../model/messages";
 import {reviewButton, reviewDate} from "./ReviewStatus";
 import AdvertisingAdminDetail from "./AdvertisingAdminDetail";
+import type {ReviewHoldRead} from "../../advertising-observation/model/reviewHold";
 
-type OwnerProps = Readonly<{owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease; ready: boolean}>;
-function AdvertisingAdminWorkspace({owner, lease, ready}: OwnerProps) {
+type Trial = Readonly<{readHold?: ReviewHoldRead}>;
+type OwnerProps = Trial & Readonly<{owner: AdvertisingDraftOwner; lease: AdvertisingDraftOwnerLease; ready: boolean}>;
+function AdvertisingAdminWorkspace({owner, lease, ready, readHold}: OwnerProps) {
   const {language, t} = useV2Translation(advertisingReviewMessages);
   const [client] = useState(createAdvertisingReviewClient);
   const [binding, setBinding] = useState<{session: AdminAdvertisingReviewSession; state: AdminReviewState} | null>(null);
@@ -61,14 +63,14 @@ function AdvertisingAdminWorkspace({owner, lease, ready}: OwnerProps) {
       </div>
     </section> : null}
     {state.detail ? <AdvertisingAdminDetail key={`${state.detail.review.id}:${state.detail.review.version}`}
-      detail={state.detail} session={session} phase={state.phase} client={client} owner={owner} lease={lease} ready={ready} />
+      detail={state.detail} readHold={readHold} session={session} phase={state.phase} client={client} owner={owner} lease={lease} ready={ready} />
       : state.phase === "ready" ? <p className="text-sm leading-6 text-neutral-600">{t("choose")}</p> : null}
   </div>;
 }
 
 /** Account context is a UI boundary. Every list, image and decision also needs
  * the existing active administrator authorization on the server and in SQL. */
-export default function AdvertisingAdminPage() {
+export default function AdvertisingAdminPage({readHold}: Trial = {}) {
   const {t} = useV2Translation(advertisingReviewMessages), context = useAdvertisingOwner();
   return <div className="min-w-0 space-y-6">
     <header className="max-w-3xl">
@@ -84,7 +86,7 @@ export default function AdvertisingAdminPage() {
       {!context.ready ? <p role="status" className="text-sm text-neutral-500">{t(context.error ? "loadFailed" : "loading")}</p> : null}
       {context.error ? <button type="button" className={reviewButton} onClick={context.refresh}>{t("refresh")}</button> : null}
       <div hidden={!context.ready} inert={!context.ready}>
-        <AdvertisingAdminWorkspace key={`${context.owner.key}:${context.owner.generation}`} owner={context.owner} lease={context.lease} ready={context.ready} />
+        <AdvertisingAdminWorkspace key={`${context.owner.key}:${context.owner.generation}`} owner={context.owner} lease={context.lease} ready={context.ready} readHold={readHold} />
       </div>
     </> : context.error ? <div role="alert"><p className="text-sm text-neutral-600">{t("loadFailed")}</p>
       <button type="button" className={`${reviewButton} mt-3`} onClick={context.refresh}>{t("refresh")}</button></div>

@@ -16,12 +16,14 @@ import ReviewTarget from "./ReviewTarget";
 import AdvertisingReviewAiPanel from "./AdvertisingReviewAiPanel";
 import AdvertisingReviewReasonEditor from "./AdvertisingReviewReasonEditor";
 import {createAdvertisingReviewAiClient} from "../model/aiClient";
+import {ReviewHoldPanel} from "../../advertising-observation/components/ReviewHoldPanel";
+import type {ReviewHoldRead} from "../../advertising-observation/model/reviewHold";
 
-type Props = Readonly<{detail: AdReviewDetail; client: AdvertisingReviewClient; owner: AdvertisingDraftOwner;
+type Props = Readonly<{readHold?: ReviewHoldRead; detail: AdReviewDetail; client: AdvertisingReviewClient; owner: AdvertisingDraftOwner;
   lease: AdvertisingDraftOwnerLease; ready: boolean; session: AdminAdvertisingReviewSession; phase: AdminReviewState["phase"]}>;
 
-export default function AdvertisingAdminDetail({detail, client, owner, lease, ready, session, phase}: Props) {
-  const {t} = useV2Translation(advertisingReviewMessages);
+export default function AdvertisingAdminDetail({detail, client, owner, lease, ready, session, phase, readHold}: Props) {
+  const {language, t} = useV2Translation(advertisingReviewMessages);
   const mediaReady = ready && (phase === "ready" || phase === "deciding");
   const image = useReviewImage(detail, client, owner, lease, mediaReady, "main", session.invalidate);
   const mobileImage = useReviewImage(detail, client, owner, lease, mediaReady, "mobile", session.invalidate);
@@ -56,7 +58,10 @@ export default function AdvertisingAdminDetail({detail, client, owner, lease, re
         <p className="mt-2 text-xs leading-5 text-neutral-500">{t("destinationHelp")}</p>
       </section>
       <ReviewTarget fields={fields} />
-      {["pending", "approved"].includes(detail.review.status) ? <AdvertisingLinkSafety review={detail.review}
+      {readHold && detail.review.status === "approved" ? (
+        <ReviewHoldPanel detail={detail} owner={owner} lease={lease} language={language} read={readHold}
+          ready={ready && phase === "ready"} onInvalidated={session.invalidate} />
+      ) : ["pending", "approved"].includes(detail.review.status) ? <AdvertisingLinkSafety review={detail.review}
         owner={owner} lease={lease} ready={ready && phase === "ready"} client={linkClient} onInvalidated={session.invalidate} /> : null}
     </>}
     <p className="text-sm leading-6 text-neutral-600">{t("linkPending")}</p>

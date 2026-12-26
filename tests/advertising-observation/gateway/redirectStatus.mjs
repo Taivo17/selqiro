@@ -45,6 +45,20 @@ export function findRedirectCase(db,input) {
   return read(db,input,actor,'SELECT public.observation_find_redirect_case($1,$2) AS snapshot',readRedirectCase);
 }
 
+// The server supplies the authenticated principal. Only the exact selected
+// version crosses the trial view boundary. Never return the case label.
+export async function readReviewHold(db,session,selection) {
+  try {
+    const keys = ['reviewId','reviewVersion','draftRevision'];
+    if (Reflect.ownKeys(session).length!==2 || Reflect.ownKeys(selection).length!==3) return null;
+    const principal = adDraftRecord(structuredClone(session),actor);
+    const selected = adDraftRecord(structuredClone(selection),keys);
+    const record = await read(db,{...principal,...selected},[...actor,...keys],
+      'SELECT public.observation_read_review_hold($1,$2,$3,$4,$5) AS snapshot',readRedirectCase);
+    return record ? Object.freeze({...selected,status:record.status}) : null;
+  } catch {return null;}
+}
+
 export function recoveryHandles(db,input) {
   return read(db,input,actor,'SELECT public.observation_recovery_cases($1,$2) AS snapshot',items => {
     if (!Array.isArray(items) || items.length>2) return null;

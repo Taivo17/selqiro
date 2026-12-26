@@ -1,11 +1,41 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-26.12.2026 · Sama sihtaadress kahe reklaami juures
+26.12.2026 · Blokeeritud sihtlink halduri reklaamivaates
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
 ainult kohalikku näidislehte ja ajutist sertifikaati. See ei muuda arvuti
 üldisi tulemüürireegleid ega ühenda lüüsi portaaliga.
+
+## Blokeeritud sihtlink halduri reklaamivaates
+
+Proovikeskkonnas kuvab halduri valitud heakskiidetud reklaam ühe turvapaneeli.
+Haldur näeb blokeeringu põhjust, vajadusel ooteaja lõppu ja järgmist sammu.
+Paneeli ainus nupp **Värskenda olekut** loeb salvestatud seisu. Sisu
+heakskiit ei tõenda sihtlingi ohutust.
+
+- `AdvertisingAdminPage` annab ainult proovivaates detailile kaasa
+  `readHold` lugemisfunktsiooni. Kehtima peavad aktiivne halduriprofiil,
+  reklaami versioon ja sama salvestatud mustand. Tavaline haldurileht
+  ja omanikuvaade kasutavad endist lingikontrolli. Avalikku marsruuti,
+  päris teenuseühendust ega uut haldurinuppu ei lisatud.
+- `readReviewHold` saab halduri ja profiili usaldatud katseseansist.
+  `reviewHold.sql` otsib valitud ülevaatuse ja versiooni kaudu üles selle
+  algse kontrolli. Samale aadressile viiv teine reklaam ei kvalifitseeru.
+  Üks kirjutuskaitstud lugemine kontrollib õigusi ja suunamistõendit.
+  Vaade saab tagasi valiku tunnused ja oleku. Juhtumi viide, aadress ja
+  muutmisõigus ei kuulu olekuvastusesse.
+- Ühenduse katkemisel, kaheksasekundilise tähtaja ületamisel või sobimatu
+  vastuse korral kaovad vana põhjus ja juhis. Puuduv juhtum ei tõenda
+  blokeeringu eemaldamist. Pärast ühenduse taastumist vajutab haldur
+  **Värskenda olekut**. Hilinenud vastus ei asenda uuema lugemise tulemust.
+  Lugemine ei ava linki, ei kinnita tulemust ega kasuta Web Riski päringumahtu.
+
+`reviewHold.test.mjs` kontrollib ajutises PostgreSQL-is õigusi ja seoseid.
+`reviewHoldView.test.mjs` kasutab ka tegelikku Reacti haldurilehte ja selle
+nuppe mälus loodud dokumendis. Järjekord, sisselogimine ja fototeenus on
+matkitud. Detail ja blokeering pärinevad ajutisest andmebaasist.
+Brauseri kujundus ja päris konto kasutustee vajavad eraldi kontrolli.
 
 ## Üks eraldi kontrollitud ümbersuunamine
 

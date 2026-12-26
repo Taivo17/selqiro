@@ -1,4 +1,4 @@
-import {findRedirectCase,redirectStatus} from './redirectStatus.mjs';
+import {findRedirectCase,redirectStatus,readReviewHold} from './redirectStatus.mjs';
 import {enableRenewal} from './redirectRenewal.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {readFileSync} from 'node:fs';
@@ -87,6 +87,7 @@ export async function redirectBudget(db) {
   const hold = readFileSync(new URL('./destinationHold.sql',import.meta.url),'utf8');
   const independent = readFileSync(new URL('./independentCheck.sql',import.meta.url),'utf8');
   const route = routeSchema(readFileSync(new URL('./redirectRecovery.sql',import.meta.url),'utf8'));
+  const reviewHold = readFileSync(new URL('./reviewHold.sql',import.meta.url),'utf8');
   const cases = routeSchema(readFileSync(new URL('./redirectCase.sql',import.meta.url),'utf8'));
   const renewal = routeSchema(readFileSync(new URL('./redirectRenewal.sql',import.meta.url),'utf8'));
   const review = routeSchema(readFileSync(new URL('./redirectReview.sql',import.meta.url),'utf8'));
@@ -94,7 +95,7 @@ export async function redirectBudget(db) {
   const limits = readFileSync(new URL('./statusLimits.sql',import.meta.url),'utf8');
   const status = routeSchema(readFileSync(new URL('./redirectStatus.sql',import.meta.url),'utf8'));
   try {
-    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+route+limits+status+cases+independent+renewal+review+receipts+'\nCOMMIT;');
+    await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n'+setup+account+windowSql+hold+route+limits+status+cases+reviewHold+independent+renewal+review+receipts+'\nCOMMIT;');
   } catch (error) {
     await db.exec('ROLLBACK');
     throw error;
@@ -115,6 +116,7 @@ export async function resumeRedirectBudget(db) {
       AND to_regprocedure('advertising_observation_private.warning_until(text)') IS NOT NULL
       AND to_regprocedure('advertising_observation_private.direct_hold(advertising_observation_private.destination_hold,uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_find_redirect_case(uuid,uuid)') IS NOT NULL
+      AND to_regprocedure('public.observation_read_review_hold(uuid,uuid,uuid,uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_review_redirect_case(uuid,uuid)') IS NOT NULL
       AND to_regprocedure('public.observation_confirmation_result(uuid,uuid,uuid)') IS NOT NULL
   `);
@@ -158,6 +160,7 @@ function issuer(db) {
     ...recheckAuthority(db),
     redirectStatus:input => redirectStatus(db,input),
     findRedirectCase:input => findRedirectCase(db,input),
+    readReviewHold:(session,selection) => readReviewHold(db,session,selection),
     async ready(parent,check) {
       if (!dispatching(parent,check)) return false;
       const current = await db.query(`
