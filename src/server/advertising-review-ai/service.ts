@@ -1,9 +1,11 @@
 import "server-only";
 import {reviewDestinationTarget} from "../../entities/advertising-draft/model/reviewDestination";
 import {randomUUID} from "node:crypto";
-import {AdDraftError, adDraftFail, copyAdDraftRead, parseAdDraftFields, type AdDraftActor, type AdDraftRecord} from "../../entities/advertising-draft/model/protocol";
+import {AdDraftError, adDraftFail, copyAdDraftRead, parseAdDraftEnvelope, type AdDraftActor, type AdDraftRecord} from "../../entities/advertising-draft/model/protocol";
+import {reviewText} from "../../entities/advertising-review/model/content";
 import type {AdReview, AdReviewDetail} from "../../entities/advertising-review/model/protocol";
-import {AD_REVIEW_AI_POLICY_VERSION, adReviewReasonTemplate, copyAdReviewAiRead, copyAdReviewAiAnalyze, copyAdReviewAiCompose,
+import {AD_REVIEW_AI_POLICY_VERSION, AD_REVIEW_AI_COMPOSITION_POLICY_VERSION,
+  adReviewReasonTemplate, copyAdReviewAiRead, copyAdReviewAiAnalyze, copyAdReviewAiCompose,
   parseAdReviewAiStoredRead, parseAdReviewAiClaim, parseAdReviewAiJob, parseAdReviewAiAnalysis, parseAdReviewAiComposition,
   type AdReviewAiReadRequest, type AdReviewAiAnalyze, type AdReviewAiCompose, type AdReviewAiInput, type AdReviewAiJob,
   type AdReviewAiRead, type AdReviewAiUsage, type AdReviewAiError} from "../../entities/advertising-review-ai/model/protocol";
@@ -45,16 +47,21 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
   async function read(c: AdReviewAiReadRequest, signal?: AbortSignal): Promise<AdReviewAiRead> {
     const stored = parseAdReviewAiStoredRead(await transport.rpc("read_advertising_review_ai_v1", args(c), signal)); active(signal);
     if (stored.reviewId !== c.reviewId || stored.reviewVersion !== c.expectedVersion) return adDraftFail("outcome_unknown");
-    return Object.freeze({...stored, configured: !!provider});
+    // Older summaries can include a private card description or confuse ad
+    // delivery with service coverage. A read never schedules a replacement.
+    const job = stored.analysis;
+    const analysis = job?.state === "completed" && job.policyVersion !== AD_REVIEW_AI_POLICY_VERSION ? null : job;
+    return Object.freeze({...stored, analysis, configured: !!provider});
   }
   async function claim(c: AdReviewAiAnalyze, mode: Mode, kind: AdReviewAiJob["kind"], input: AdReviewAiInput | null, signal?: AbortSignal) {
     if (!ai || !provider) return null;
+    const policy = kind === "analysis" ? AD_REVIEW_AI_POLICY_VERSION : AD_REVIEW_AI_COMPOSITION_POLICY_VERSION;
     const claimed = parseAdReviewAiClaim(await transport.rpc("claim_advertising_review_ai_v1", {...args(c),
-      p_actor_mode: mode, p_request_id: c.requestId, p_kind: kind, p_policy_version: AD_REVIEW_AI_POLICY_VERSION,
+      p_actor_mode: mode, p_request_id: c.requestId, p_kind: kind, p_policy_version: policy,
       p_model: ai.model, p_input: input}, signal)); active(signal);
     const job = claimed.job;
     if (job && (job.reviewId !== c.reviewId || job.reviewVersion !== c.expectedVersion || job.kind !== kind)
-      || claimed.outcome === "claimed" && (!job || job.id !== c.requestId || job.model !== ai.model || job.policyVersion !== AD_REVIEW_AI_POLICY_VERSION))
+      || claimed.outcome === "claimed" && (!job || job.id !== c.requestId || job.model !== ai.model || job.policyVersion !== policy))
       return adDraftFail("outcome_unknown");
     if (claimed.outcome === "limited") return adDraftFail("unavailable");
     return claimed.outcome === "claimed" ? job : null;
@@ -79,7 +86,7 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
       active(signal);
       if (job.kind === "analysis") {
         // Older submissions may predate the current disclosure guard.
-        const f = parseAdDraftFields(record.draft.fields);
+        const {fields: f, presentation} = parseAdDraftEnvelope(record.draft.fields);
         if (!reviewDestinationTarget(f.destinationUrl)) return adDraftFail("refused");
         const photo = record.draft.photo, mobilePhoto = record.draft.mobilePhoto;
         const readPhoto = (photoId: string) => mode === "admin"
@@ -93,8 +100,7 @@ export function createAdReviewAiService(config: MessageMediaConfig, options: Opt
         // Final current-version read before sending private bytes to the provider.
         const current = await saved(token, c, mode, signal);
         if (JSON.stringify(current.record) !== JSON.stringify(record)) return adDraftFail("conflict");
-        const fields = {advertiserName: f.advertiserName, headline: f.headline, description: f.description,
-          destinationUrl: f.destinationUrl, countryCode: f.countryCode, surface: f.surface, scope: f.scope, radiusKm: f.radiusKm,
+        const fields = {...reviewText(presentation.format, f), advertiserName: f.advertiserName, destinationUrl: f.destinationUrl,
           communicationLanguage: detail.review.communicationLanguage, mobileUsesSeparateImage: !!mobile,
           imageViewsPresented: images.map(image => image.view)};
         const generated = await provider.analyze(fields, images, signal); usage = generated.usage;

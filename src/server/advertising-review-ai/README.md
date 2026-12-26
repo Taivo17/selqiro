@@ -98,11 +98,26 @@ and changes no review status.
 
 ## Analysis inputs and output
 
-The provider receives only the saved advertisement's public-facing form fields,
-its selected communication language, and verified private image bytes. Actor
-IDs, Storage paths, media digests, authentication tokens, private messages and
-Energy data are excluded. The destination address may be present as text; it is
-never fetched by this module.
+The server selects the creative for both automatic and manual analysis.
+The admin response and the AI input use the same format rules.
+
+| Saved format | Text for the reviewer and analysis |
+| --- | --- |
+| Banner | The artwork carries the visible message. The headline field supplies a separately labelled screen-reader description (`imageDescription`). The saved card description stays in the owner's draft. |
+| Image and text, including legacy v2 cards | The headline and short description are displayed copy. |
+
+The browser receives an empty inactive description in the banner detail.
+The saved record stays intact for switching formats and for the complete
+before/after version comparison. The admin still sees targeting separately.
+Country, surface, scope, center and radius are omitted from the analysis input.
+The summary may attribute a service area to an offer only when the artwork
+or displayed card text explicitly says so. A distance written in the creative
+itself remains available, regardless of the chosen advertising radius.
+
+The provider also receives the advertiser name, destination as text, selected
+communication language, image roles and verified images. Actor IDs, Storage
+paths, media digests, authentication tokens, private messages and Energy data
+are excluded. This module never fetches the destination.
 
 For a prepared banner, the image worker supplies these roles in order:
 
@@ -129,7 +144,13 @@ desktop/phone render. The server also rejects findings that cite an image view i
 did not send, including `mobile_original` when no separate phone image exists.
 These are image-layout aids, not screenshots of a fully rendered browser card.
 
-The advisory policy `selqiro-ad-review-assist-20261221-v2` compares the originals
+Analysis uses `selqiro-ad-review-assist-20261226-v3`. A read hides completed
+older analyses that could repeat inactive text or misstate the radius. It
+preserves running and interrupted reservations and starts no replacement job.
+Composition retains `selqiro-ad-review-assist-20261221-v2`. Human decisions
+and stored drafts are unchanged.
+
+The analysis compares the originals
 with the form text and each other for contradictory offers, prices or essential
 conditions. Different layouts and shorter wording are allowed. Crop findings
 compare each final view with its own source image, so a phone design is not

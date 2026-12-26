@@ -2,7 +2,9 @@ import {AD_ACTOR_KEYS, adDraftFail, adDraftRecord, adDraftUuid, copyAdDraftRead,
   type AdDraftActor} from "../../advertising-draft/model/protocol";
 import {isAdReviewLanguage, type AdReviewLanguage, type AdReviewReasonBundle} from "../../advertising-review/model/languages";
 
-export const AD_REVIEW_AI_POLICY_VERSION = "selqiro-ad-review-assist-20261221-v2";
+export const AD_REVIEW_AI_POLICY_VERSION = "selqiro-ad-review-assist-20261226-v3";
+// Translation inputs and instructions are unchanged. Keep existing reservations.
+export const AD_REVIEW_AI_COMPOSITION_POLICY_VERSION = "selqiro-ad-review-assist-20261221-v2";
 export const AD_REVIEW_AI_IMAGE_VIEWS = Object.freeze(["original", "mobile_original", "desktop", "mobile"] as const);
 export const AD_REVIEW_AI_FINDING_VIEWS = Object.freeze([...AD_REVIEW_AI_IMAGE_VIEWS, "text"] as const);
 export const AD_REVIEW_AI_POLICY_CODES = Object.freeze(["unreadable_text", "cropped_text", "political", "violence",

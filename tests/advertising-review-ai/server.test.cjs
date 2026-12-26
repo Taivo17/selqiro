@@ -12,6 +12,7 @@ const reverse=value=>Array.isArray(value)?value.map(reverse):value&&typeof value
 function fixture(options={}){
   const events=[],state={analysis:null,composition:null,revoked:false},web=Buffer.from('verified-private-image'),phoneWeb=Buffer.from('verified-private-phone-image');
   const review=f.review({communicationLanguage:'fi'}),initial=f.record();
+  if(options.fields)initial.draft.fields=options.fields;
   if(options.url)initial.draft.fields=f.fields({destinationUrl:options.url});
   let record=options.phoneImage?{...initial,draft:{...initial.draft,mobilePhoto:f.photo({id:f.V,name:'phone.webp'})}}:initial;
   const transport={authenticate:async(token,user)=>{events.push(['auth',token,user]);if(state.revoked)throw new AdDraftError('unauthorized');return options.wrongUser?f.I:f.U;},
@@ -53,6 +54,7 @@ function fixture(options={}){
     events.push(['render']);assert.deepEqual(bytes,web);assert.equal(photo.id,record.draft.photo.id);assert.equal(fields,record.draft.fields);
     if(options.phoneImage){assert.deepEqual(mobile.bytes,phoneWeb);assert.deepEqual(mobile.photo,record.draft.mobilePhoto);}
     else assert.equal(mobile,null);
+    if(options.replaceInactiveTextAfterRender)record={...record,draft:{...record.draft,fields:f.fields({description:'changed'})}};
     if(options.replacePhoneAfterRender)record={...record,draft:{...record.draft,mobilePhoto:{...record.draft.mobilePhoto,id:f.requestId}}};
     return ['original',...(options.phoneImage?['mobile_original']:[]),...(options.originalOnly?[]:['desktop','mobile'])].map(f.image);
   };
@@ -219,5 +221,61 @@ test('an older saved private destination interrupts analysis before any image or
     else await (await x.service.prepareAutomatic('captured',f.actor,x.review)).run();
     assert.equal(x.state.analysis.error,'interrupted');
     assert.ok(!names(x).some(name=>/photo|render|provider/i.test(name)));
+  }
+});
+
+test('automatic and admin analysis use the selected creative only, regardless of targeting',async()=>{
+  for(const mode of ['owner','admin'])for(const format of ['banner','card','legacy']){
+    const payloads=[];
+    for(const radiusKm of ['10','25','50',null]){
+      const description='Transport within 37 km',headline='Transport';
+      const target=radiusKm?{scope:'local',centerId:f.V,radiusKm}:{scope:'country',centerId:'',radiusKm:'25'};
+      const saved=JSON.parse(f.fields({...target,headline,description}));
+      if(format==='legacy'){saved.version=2;delete saved.presentation;}
+      else saved.presentation.format=format;
+      const x=fixture({fields:JSON.stringify(saved),originalOnly:format!=='banner'});
+      if(mode==='admin')await x.service.analyze('captured',f.analyze());
+      else await (await x.service.prepareAutomatic('captured',f.actor,x.review)).run();
+      assert.equal(x.state.analysis.state,'completed');
+      assert.notEqual(x.state.analysis.policyVersion,f.policy);
+      const calls=x.events.filter(([name])=>name==='provider-analysis');
+      assert.equal(calls.length,1);
+      const [,fields,images]=calls[0];
+      const text=format==='banner'?{format:'banner',imageDescription:headline}:{format:'card',headline,description};
+      assert.deepEqual(fields,{...text,advertiserName:saved.fields.advertiserName,destinationUrl:saved.fields.destinationUrl,
+        communicationLanguage:'fi',mobileUsesSeparateImage:false,imageViewsPresented:images.map(image=>image.view)});
+      if(format==='banner')assert(!JSON.stringify(fields).includes(description));
+      payloads.push(JSON.stringify(fields));
+    }
+    assert.equal(new Set(payloads).size,1);
+  }
+});
+test('a change even to inactive draft text invalidates an in-flight full-snapshot comparison',async()=>{
+  for(const mode of ['owner','admin']){
+    const x=fixture({replaceInactiveTextAfterRender:true});
+    if(mode==='admin')await x.service.analyze('captured',f.analyze());
+    else await (await x.service.prepareAutomatic('captured',f.actor,x.review)).run();
+    assert.equal(x.state.analysis.error,'interrupted');
+    assert(!names(x).includes('provider-analysis'));
+  }
+});
+test('obsolete completed analysis is withheld on read without affecting translations or reserving work',async()=>{
+  const x=fixture();
+  const translated=await x.service.compose('captured',f.compose({requestId:f.V}));
+  assert.equal(translated.composition.policyVersion,f.policy);
+  x.state.analysis=f.job({state:'completed',finishedAt:1800000000011,result:f.analysis({summaryEt:'Old private copy'})});
+  x.events.length=0;
+  const read=await x.service.read('captured',f.read());
+  assert.equal(read.analysis,null);
+  assert(!JSON.stringify(read).includes('Old private copy'));
+  assert.deepEqual(read.composition,translated.composition);
+  assert.deepEqual(names(x),['auth','read_advertising_review_ai_v1']);
+});
+test('a policy change never clears a running or interrupted reservation',async()=>{
+  for(const changes of [{},{state:'failed',error:'interrupted'}]){
+    const x=fixture();x.state.analysis=f.job(changes);
+    const read=await x.service.read('captured',f.read());
+    assert.deepEqual(read.analysis,x.state.analysis);
+    assert.deepEqual(names(x),['auth','read_advertising_review_ai_v1']);
   }
 });

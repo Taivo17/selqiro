@@ -153,3 +153,34 @@ test('saved private and indirect destinations stop before submission RPC',async(
     assert.deepEqual(names(x),['auth','draft']);
   }
 });
+
+test('admin HTTP detail excludes only inactive text and leaves the stored draft, targeting and version intact',async()=>{
+  for(const format of ['banner','card','legacy']){
+    const saved=JSON.parse(f.fields({scope:'local',centerId:f.V,radiusKm:'25',description:'Private card copy'}));
+    if(format==='legacy'){saved.version=2;delete saved.presentation;}
+    else saved.presentation.format=format;
+    const record=f.record();
+    record.draft.fields=JSON.stringify(saved);
+    const detail={review:f.review(),identityId:f.I,record},before=JSON.stringify(detail);
+    const service={adminDetail:async()=>detail};
+    const response=await handler({service}).run(request({...f.actor,reviewId:f.R}),'admin-detail');
+    assert.equal(response.status,200);
+    const raw=await response.text();
+    assert.equal(raw.includes('Private card copy'),format!=='banner');
+    const {parseAdReviewDetail}=load('src/entities/advertising-review/model/readers.ts');
+    const projected=parseAdReviewDetail(JSON.parse(raw));
+    assert.equal(JSON.stringify(detail),before);
+    assert.deepEqual(projected.review,detail.review);
+    const expected=structuredClone(saved);
+    if(format==='banner')expected.fields.description='';
+    assert.deepEqual(JSON.parse(projected.record.draft.fields),expected);
+    assert.deepEqual(projected.record.draft.photo,record.draft.photo);
+    assert.equal(projected.record.revision,record.revision);
+  }
+});
+test('stale admin detail stays empty when no current creative is available',async()=>{
+  const detail={review:f.review({status:'stale'}),identityId:f.I,record:null};
+  const h=handler({service:{adminDetail:async()=>detail}});
+  const response=await h.run(request({...f.actor,reviewId:f.R}),'admin-detail');
+  assert.equal(response.status,200);assert.deepEqual(await response.json(),detail);
+});

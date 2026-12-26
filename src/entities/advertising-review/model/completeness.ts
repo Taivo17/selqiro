@@ -1,4 +1,4 @@
-import {parseAdDraftFields, type AdDraftRecord} from "../../advertising-draft/model/protocol";
+import {parseAdDraftEnvelope, type AdDraftRecord} from "../../advertising-draft/model/protocol";
 import {reviewDestinationTarget} from "../../advertising-draft/model/reviewDestination";
 
 /** Completeness and disclosure checks only, never a reputation check or publication
@@ -6,9 +6,8 @@ import {reviewDestinationTarget} from "../../advertising-draft/model/reviewDesti
 export function adReviewSubmissionReady(record: AdDraftRecord | null): boolean {
   if (!record?.draft?.photo) return false;
   try {
-    const fields = parseAdDraftFields(record.draft.fields);
-    const encoded = JSON.parse(record.draft.fields);
-    const banner = encoded.version === 3 && encoded.presentation.format === "banner";
+    const {fields, presentation} = parseAdDraftEnvelope(record.draft.fields);
+    const banner = presentation.format === "banner";
     return !!fields.advertiserName.trim() && !!fields.headline.trim() && (banner || !!fields.description.trim())
       && !!reviewDestinationTarget(fields.destinationUrl) && !!fields.countryCode && !!fields.surface
       && (fields.scope !== "local" || !!fields.centerId);

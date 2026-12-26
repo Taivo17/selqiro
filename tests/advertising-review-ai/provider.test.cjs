@@ -85,3 +85,12 @@ test('the additional phone input is bounded independently and derived frames can
   await assert.rejects(x.provider.analyze({},[f.image('original'),f.image('mobile_original'),f.image('desktop'),oversizedRender]),e=>e.code==='invalid_result');
   assert.equal(x.calls.length,0);
 });
+
+test('analysis instructions separate visible copy, accessibility text and audience targeting',async()=>{
+  const x=fixture();
+  await x.provider.analyze({format:'banner',imageDescription:'Transport'},['original','desktop','mobile'].map(f.image));
+  const {instructions}=x.calls[0][0];
+  assert.match(instructions,/imageDescription as a screen-reader description/);
+  assert.match(instructions,/Never infer service coverage/);
+  assert.match(instructions,/explicitly offered in the visible artwork or displayed card text/);
+});

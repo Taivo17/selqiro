@@ -1,7 +1,7 @@
 /** Private draft transport only. No value in this contract authorizes payment,
  * moderation, publication or delivery of an advertisement. */
 import {isLocationCountry} from "../../location/model/countries";
-import {parseAdDraftPresentation} from "./presentation";
+import {LEGACY_AD_DRAFT_PRESENTATION, parseAdDraftPresentation} from "./presentation";
 
 export const AD_DRAFT_LIMITS = Object.freeze({uploadBytes: 2 * 1024 * 1024, webBytes: 4 * 1024 * 1024,
   requestBytes: 2_820_000, fieldsChars: 16000, responseBytes: 65536});
@@ -41,14 +41,15 @@ function actor(r: Record<string, unknown>): AdDraftActor {
   return {expectedUserId: r.expectedUserId, expectedIdentityId: r.expectedIdentityId};
 }
 const nullableId = (v: unknown) => v === null || adDraftUuid(v);
-export function parseAdDraftFields(value: unknown) {
+export function parseAdDraftEnvelope(value: unknown) {
   if (typeof value !== "string" || value.length > AD_DRAFT_LIMITS.fieldsChars) return adDraftFail("input");
   let parsed: unknown; try {parsed = JSON.parse(value);} catch {return adDraftFail("input");}
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return adDraftFail("input");
   const version = (parsed as Record<string, unknown>).version;
   const envelope = adDraftRecord(parsed, version === 3 ? ["version", "fields", "presentation"] : ["version", "fields"]);
   if (envelope.version !== 2 && envelope.version !== 3) return adDraftFail("input");
-  if (envelope.version === 3 && !parseAdDraftPresentation(envelope.presentation)) return adDraftFail("input");
+  const presentation = envelope.version === 3 ? parseAdDraftPresentation(envelope.presentation) : LEGACY_AD_DRAFT_PRESENTATION;
+  if (!presentation) return adDraftFail("input");
   const f = adDraftRecord(envelope.fields, ["advertiserName", "headline", "description", "destinationUrl", "countryCode", "surface", "scope", "centerId", "radiusKm"]);
   if (Object.values(f).some(v => typeof v !== "string")) return adDraftFail("input");
   for (const [k, max] of Object.entries({advertiserName: 80, headline: 80, description: 180, destinationUrl: 2048}))
@@ -57,7 +58,11 @@ export function parseAdDraftFields(value: unknown) {
     || !["country", "local"].includes(String(f.scope)) || !["10", "25", "50"].includes(String(f.radiusKm))
     || (f.centerId !== "" && !adDraftUuid(f.centerId)) || (f.scope === "country" && f.centerId !== "")
     || (f.centerId !== "" && f.countryCode === "")) return adDraftFail("input");
-  return f as Record<"advertiserName" | "headline" | "description" | "destinationUrl" | "countryCode" | "surface" | "scope" | "centerId" | "radiusKm", string>;
+  const fields = f as Record<"advertiserName" | "headline" | "description" | "destinationUrl" | "countryCode" | "surface" | "scope" | "centerId" | "radiusKm", string>;
+  return {version: envelope.version, fields, presentation} as const;
+}
+export function parseAdDraftFields(value: unknown) {
+  return parseAdDraftEnvelope(value).fields;
 }
 export function copyAdDraftRead(value: unknown): AdDraftActor {return actor(adDraftRecord(value, AD_ACTOR_KEYS));}
 export function copyAdDraftSave(value: unknown): AdDraftSave {

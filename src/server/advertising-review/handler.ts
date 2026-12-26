@@ -1,4 +1,5 @@
 import "server-only";
+import {adminReviewDetail} from "../../entities/advertising-review/model/content";
 import {copyAdReviewRead, copyAdReviewSubmit, copyAdReviewList, copyAdReviewDetail, copyAdReviewDecision,
   copyAdReviewPhoto} from "../../entities/advertising-review/model/protocol";
 import {publicationRuntimeConfig, type PublicationRuntimeConfig} from "../listing-publication/journey/integrationRuntime";
@@ -43,7 +44,7 @@ export function createAdReviewHandler(config: PublicationRuntimeConfig, options:
             return submitted;
           }
           case "admin-list": return service.adminList(token, command, signal);
-          case "admin-detail": return service.adminDetail(token, command, signal);
+          case "admin-detail": return adminReviewDetail(await service.adminDetail(token, command, signal));
           case "admin-decide": return service.adminDecide(token, command, signal);
           default: return service.adminPhoto(token, command, signal);
         }
