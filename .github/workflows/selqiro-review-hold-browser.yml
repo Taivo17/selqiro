@@ -1,0 +1,37 @@
+name: Review hold browser check
+on:
+  push:
+    branches: [work/reklaami-brauserikatse-20261226]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install locked app dependencies and a separate test driver
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+      - name: Run desktop and touch checks with the runner's Chrome
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export REVIEW_BROWSER="$(command -v google-chrome)"
+          node tests/advertising-observation/review-browser/check.cjs
+      - name: Keep only synthetic images and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-hold-browser
+          path: |
+            review-browser-results/*.png
+            review-browser-results/results.json
+          retention-days: 7
+          if-no-files-found: warn
