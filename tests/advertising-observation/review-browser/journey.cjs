@@ -47,7 +47,7 @@ const {createScenario}=require('./journeyServer.cjs');
 async function runJourney({browser,profile,assets,localServer,output}) {
   const {name,options}=profile;
   const {width}=options.viewport;
-  const scenario=createScenario({loseDecision:options.isMobile});
+  const scenario=createScenario({drop:width===320?'body':width===390?'headers':null});
   const server=localServer(assets,scenario);
   await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
@@ -61,6 +61,14 @@ async function runJourney({browser,profile,assets,localServer,output}) {
     page.on('request',req=>{
       const url=new URL(req.url());
       if(!['blob:','data:'].includes(url.protocol) && url.origin!==origin)errors.push('unexpected external request');
+    });
+    if(role==='admin')await page.addInitScript(()=>{
+      const send=window.fetch.bind(window);
+      window.decisionAttempts=0;
+      window.fetch=(input,init)=>{
+        if(String(input).endsWith('/advertising-review/admin-decide'))window.decisionAttempts++;
+        return send(input,init);
+      };
     });
     await page.goto(origin+'/'+role);
     return page;
@@ -119,7 +127,9 @@ async function runJourney({browser,profile,assets,localServer,output}) {
     await owner.locator('article img[src^="blob:"]').evaluate(image=>image.decode());
     await shot(owner,'readback');
     assert.deepEqual(errors,[]);
-    const result=scenario.verify();
+    const attempts=await admin.evaluate(()=>window.decisionAttempts);
+    assert.equal(attempts,1,'one decision fetch per approval');
+    const result={attempts,...scenario.verify()};
     assert(result.approvedVersionMatches);
     console.log('JOURNEY PASS',name,JSON.stringify(result));
     return {name,width,...result};

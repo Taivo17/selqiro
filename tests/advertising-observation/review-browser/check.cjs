@@ -299,14 +299,14 @@ async function main() {
     }
     const {runJourney}=require('./journey.cjs');
     result.journeys=[];
-    for(const profile of profiles.filter(p=>[1440,390].includes(p.options.viewport.width))){
+    for(const profile of profiles.filter(p=>[1440,390,320].includes(p.options.viewport.width))){
       try {result.journeys.push(await runJourney({browser,profile,assets,localServer,output}));}
       catch(error){
         console.error(error);
         result.journeys.push({name:profile.name,error:error.message});
       }
     }
-    result.passed=result.views.length===3 && result.journeys.length===(useWebKit?1:2)
+    result.passed=result.views.length===3 && result.journeys.length===(useWebKit?2:3)
       && [...result.views,...result.journeys].every(view=>!view.error);
     assert(result.passed,'At least one viewport failed');
   } finally {

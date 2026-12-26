@@ -5,8 +5,9 @@ const {createHash}=require('node:crypto');
 const sharp=require('sharp');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 
-function createScenario({loseDecision}) {
+function createScenario({drop}) {
   const calls=[],errors=[];
+  let command=null, applied=0, replays=0;
   let photo=null,bytes=null,record=null,review=null;
   async function handle(req,res) {
     try {
@@ -87,13 +88,29 @@ function createScenario({loseDecision}) {
           return send({configured:false,reviewId:body.reviewId,reviewVersion:body.expectedVersion,draftRevision:review.draftRevision,
             check:null,scope:'submitted_url_only',publishable:false});
         case 'review/admin-decide':
+          // A reused connection can carry an automatic retransmission when
+          // the response disappears before the headers. Match the entire command.
+          if(command){
+            assert.equal(drop,'headers');
+            assert.deepEqual(body,command);
+            assert.equal(++replays,1);
+            return send({outcome:'replayed',review});
+          }
           assert.equal(body.reviewId,review.id);
           assert.equal(body.expectedVersion,review.version);
           assert.equal(review.status,'pending');
           assert.equal(body.decision,'approved');
           assert.equal(body.reason,null);
           review={...review,status:'approved',version:body.requestId,decidedAt:Date.now()};
-          if(loseDecision)return res.destroy(); // The decision is stored but its response never arrives.
+          command=body;
+          applied++;
+          if(drop==='headers')return res.destroy();
+          if(drop==='body'){
+            res.writeHead(200,{'Content-Type':'application/json','Content-Length':256});
+            res.write('{"outcome":');
+            setTimeout(()=>res.destroy(),80);
+            return;
+          }
           return send({outcome:'applied',review});
         default:assert.fail('Unplanned operation: '+action);
       }
@@ -106,13 +123,18 @@ function createScenario({loseDecision}) {
   function verify(){
     assert.deepEqual(errors,[]);
     const count=action=>calls.filter(c=>c===action).length;
-    for(const action of ['drafts/upload','drafts/save','review/submit','review/admin-decide'])assert.equal(count(action),1,action);
-    assert.equal(count('review/admin-detail'),loseDecision?2:1);
+    for(const action of ['drafts/upload','drafts/save','review/submit'])assert.equal(count(action),1,action);
+    assert.equal(applied,1);
+    assert.equal(count('review/admin-decide'),1+replays);
+    const readbacks=count('review/admin-detail')-1;
+    assert.equal(readbacks,drop && !replays?1:0);
+    if(readbacks)assert(calls.lastIndexOf('review/admin-detail')>calls.indexOf('review/admin-decide'));
     assert(calls.includes('review/admin-photo') && calls.includes('drafts/owner-photo'));
     assert(calls.lastIndexOf('review/owner-read')>calls.indexOf('review/admin-decide'));
     assert.equal(review.status,'approved');
     assert.equal(review.publishable,false);
-    return {calls,loseDecision,approvedVersionMatches:review.draftRevision===record.revision,publishable:review.publishable};
+    assert.equal(review.version,command.requestId);
+    return {calls,drop,applied,replays,readbacks,approvedVersionMatches:review.draftRevision===record.revision,publishable:review.publishable};
   }
   return {handle,verify,calls};
 }

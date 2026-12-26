@@ -9,15 +9,19 @@ masinas ja Playwrighti WebKit macOS-is. Mõlemad kasutavad näidisandmeid.
 Reklaamija ja haldur tegutsevad eri brauserikontekstides sama reklaami kallal.
 Katses töötavad portaali koostamisvorm, eelvaated, pilditöötlus, ülevaatus ja
 olekuvärskendus. Kohalik HTTP-server hoiab ainult ühe katse andmeid mälus.
-Kasutatakse kaartreklaami ja näidispilti. Töövoog käib Chrome’i arvuti- ja
-telefonivaates ning WebKiti iPhone 13 profiiliga.
+Kasutatakse vormingut „Pilt ja tekst“ ning näidispilti. Töövoog käib Chrome’i arvuti- ja
+telefonivaates ning WebKiti iPhone SE ja iPhone 13 profiilidega.
 
 1. Koosta reklaam „Pilt ja tekst“. Kontrolli mõlemat eelvaadet ja veendu, et
    salvestamata mustandit ei saa kontrolli saata.
 2. Salvesta pildiga mustand ja saada see kontrolli. Haldur avab sama versiooni
    järjekorrast ning kontrollib pildi ja teksti arvuti- ning telefonivaadet.
-3. Kiida sisu heaks. Telefonikatses katkesta otsuse vastus pärast salvestamist.
-   Veendu, et klient tuvastab tulemuse lugemisega ja otsust teist korda ei saada.
+3. Kiida sisu heaks. Katkesta telefoni vaates vastus pärast otsuse salvestamist.
+   320 px katses katkevad andmed vastuse keskel. Klient peab otsuse tagasi lugema.
+   390 px katses katkeb ühendus enne vastuse päiseid. Kui brauser edastab sama
+   käsu uuesti, peab see vastama täielikult esimesele käsule ja tagastama sama otsuse.
+   Mõlemal juhul peab rakendus algatama täpselt ühe otsusepäringu ja server
+   salvestama täpselt ühe otsuse.
 4. Värskenda reklaamija vaadet ja laadi leht uuesti. Heakskiit, tekst ja pilt peavad
    säilima. Ülevaatus ei avalda reklaami ega alusta tasulist perioodi.
 
