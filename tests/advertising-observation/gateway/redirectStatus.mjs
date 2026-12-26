@@ -5,6 +5,7 @@ const {adDraftRecord,adDraftUuid} = load('src/entities/advertising-draft/model/p
 const {readRedirectStatus} = load('src/entities/advertising-observation/model/redirectStatus.ts');
 const {readRedirectCase} = load('src/entities/advertising-observation/model/redirectCase.ts');
 const {readCaseReview} = load('src/entities/advertising-observation/model/redirectReview.ts');
+const {isOperationId,readConfirmationResult} = load('src/entities/advertising-observation/model/confirmation.ts');
 const actor = ['user','identity'];
 const context = [...actor,'reviewId','reviewVersion','draftRevision','checkId','redirectId'];
 
@@ -42,4 +43,18 @@ export function findRedirectCase(db,input) {
 
 export function reviewRedirectCase(db,input) {
   return read(db,input,actor,'SELECT public.observation_review_redirect_case($1,$2) AS snapshot',readCaseReview);
+}
+
+// Separate read path. No confirmation proof, target or provider is accepted.
+export async function confirmationResult(db,session,input) {
+  try {
+    if (!session || typeof session!=='object' || Reflect.ownKeys(session).length!==2 ||
+        !input || typeof input!=='object' || Reflect.ownKeys(input).length!==1) return null;
+    const principal = adDraftRecord(structuredClone(session),actor);
+    const {operationId} = adDraftRecord(structuredClone(input),['operationId']);
+    if (!isOperationId(operationId)) return null;
+    return await read(db,{...principal,operationId},[...actor,'operationId'],
+      'SELECT public.observation_confirmation_result($1,$2,$3) AS snapshot',
+      value => readConfirmationResult(value,operationId));
+  } catch {return null;}
 }

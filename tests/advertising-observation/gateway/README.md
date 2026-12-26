@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-26.12.2026 · Taastatud juhtumi järelkontroll ja eraldi kinnitamine
+26.12.2026 · Kinnituse kontroll pärast ühenduse katkemist
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -297,7 +297,7 @@ vaate. See on rakendusserveri taaskäivituse katse säilinud andmebaasiga.
 
 Kohaliku katse **Leia blokeeritud juhtum** avab õigustega haldurile ühe
 tõendatud ümbersuunamise. Ainult lugemiseks mõeldud vaade jääb alles.
-Uue `RedirectCaseReview` vaate kasutamiseks seob kutsuja `read` ja `run`
+Uue `RedirectCaseReview` vaate kasutamiseks seob kutsuja `read`, `run` ja `check`
 usaldatud seansiga ning vahetab seansi või profiili muutudes `scopeKey`.
 Katse kasutab ajutist PostgreSQL-i ja matkib välise kontrolliteenuse vastust.
 Vaade ei ole portaali halduslehele ega avalikule API-le ühendatud.
@@ -333,6 +333,44 @@ vastuseid. Taaskäivituskatses teeb iga sammu uus Node’i protsess.
 Lisaks seansile saab ta valitud toimingu ja vajadusel lühiajalise tunnuse.
 Säilinud andmebaasist leiab haldur endiselt blokeeritud juhtumi ka
 pärast õnnestunud järelkontrolli ja enne eraldi kinnitamist.
+
+## Kui blokeeringu eemaldamise vastus ei jõua haldurini
+
+Haldur valib **Kontrolli kinnituse tulemust**. See nupp küsib ühe
+teadlikult algatatud kinnituse kohta ainult salvestatud andmeid.
+**Värskenda olekut** loeb aktiivset juhtumit. Kumbki käsk ei pöördu
+Google’i poole, ei ava aadressi, ei broneeri päringut ega korda eemaldamist.
+Vaate avamine, ajalõpp ja ühenduse taastumine ei algata kumbagi käsku.
+
+- **Kinnitus jõustus** tähendab, et just selle toimingu tõend on olemas.
+  Vaates on kinnitamise ja andmete lugemise aeg. See ei tõenda praegust
+  ohutust ega anna avaldamisluba.
+- Kui aadressil on vahepeal **uus blokeering**, kuvatakse see koos varasema
+  kinnitusega. Uus blokeering säilib ja selle üksikasju ei väljastata.
+- **Kinnituse jõustumist ei õnnestunud tõendada** jätab tulemuse lahtiseks.
+  Puuduv juhtum, õiguse kadumine, vale või aegunud tunnus, katkestatud
+  lugemine ja puuduva tõendiga kirjutus ei anna eduteadet.
+
+Vaade tekitab enne käsitsi kinnitamist uue juhusliku UUID. `run` edastab
+selle kinnitamisel muutmata kujul väljastajale `confirmCase` neljanda
+argumendina. `check` kutsub ainult `confirmationResult` lugemist ja annab
+seansile lisaks üksnes selle UUID. Vahelehes säilib poolelioleva toimingu
+jaoks ainult tunnus ja selle aegumisaeg. Sama vahelehe uuesti laadimisel
+saab haldur jätkata, kui kutsuja annab sama seansi, profiili ja reklaami
+kohta püsiva läbipaistmatu `scopeKey` (64 väikest kuueteistkümnendmärki).
+Salvestusruumi keelu või muu võtmekuju puhul säilib võimalus avatud vaate
+mälus. Eduka vastuse järel eemaldatakse ootel kirje. Uus käsitsi algatatud
+kinnitus asendab samas vaates eelmise ootel tunnuse.
+
+`confirmation.sql` kuulub ainult ajutisse lüüsikatsesse. Kinnituskirje
+kirjutamine, selle tagasilugemine ja blokeeringu eemaldamine toimuvad
+ühes tehingus. Ühegi sammu nurjumisel ei kinnitata tehingut. Tõend on
+seotud toimingu, algse halduri, aktiivse profiili ja kinnitatud versiooniga.
+See ei sisalda toorest toimingutunnust, aadressi ega eemaldamist lubavat
+käsku. Algne haldur peab olema ka lugemisel õigustatud ja reklaam kehtiv.
+Ligipääs lõpeb 24 tunni möödumisel. Aegunud tõendid koristab järgmine
+edukas kinnitamine. Ülevaatuse kustutamine eemaldab seotud kirjed kohe.
+Lugemine ei pikenda säilimist ega käivita koristust.
 
 ## Teenuse ühine ooteaeg
 
@@ -427,10 +465,9 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmisena katseta, kuidas sama haldur saab kadunud kinnitamisvastuse
-korral kontrollida üksnes lugemisega, kas just see kinnitus jõustus.
-Puuduv juhtum ei tõenda kinnitamist. Blokeeringu uut seisu ei tohi
-vana toimingu vastuse põhjal muuta.
+Järgmisena katseta kahe eri reklaamijuhtumi samaaegset taastamist.
+Mõlema toimingutunnus ja tulemus peavad jääma õige juhtumi juurde ka siis,
+kui vastused saabuvad vastupidises järjekorras.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

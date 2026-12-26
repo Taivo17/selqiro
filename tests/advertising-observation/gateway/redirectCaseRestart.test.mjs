@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {Socket} from 'node:net';
@@ -10,7 +11,7 @@ const require = createRequire(import.meta.url);
 // This mode runs in a fresh JS process with no original issuer, observation
 // handle or request. Only the local disposable database survives the restart.
 async function serveOnce() {
-  const {port,user,identity,operation,action} = JSON.parse(readFileSync(0,'utf8'));
+  const {port,user,identity,operation,action,operationId} = JSON.parse(readFileSync(0,'utf8'));
   assert.ok(Number.isInteger(port) && port>0 && port<=65535);
   const connectSocket = Socket.prototype.connect;
   let unexpected = 0;
@@ -36,7 +37,11 @@ async function serveOnce() {
     let result;
     if (operation==='find') result = await issuer.findRedirectCase(actor);
     else if (operation==='review') result = await issuer.reviewRedirectCase(actor);
-    else if (operation==='confirm') result = await issuer.confirmCase(actor,action);
+    else if (operation==='confirm') result = await issuer.confirmCase(actor,action,undefined,operationId);
+    else if (operation==='result') {
+      assert.equal(action,undefined);
+      result = await issuer.confirmationResult(actor,{operationId});
+    }
     else {
       assert.equal(operation,'recheck');
       const fixture = require('../../advertising-destination/lease-fixture.cjs');
@@ -55,12 +60,12 @@ async function serveOnce() {
 
 // Resolve the driver loaded by createNativeDatabase without duplicating its
 // environment-specific install path. Never inherit credentials or app state.
-function restarted(port,{user,identity},operation='find',action) {
+function restarted(port,{user,identity},operation='find',action,operationId) {
   const drivers = Object.keys(require.cache).filter(path => path.endsWith('/pg/lib/index.js'));
   assert.equal(drivers.length,1);
   const modules = dirname(dirname(dirname(drivers[0])));
   const output = execFileSync(process.execPath,[import.meta.filename,'--fresh-reader'],{
-    env:{NODE_PATH:modules},input:JSON.stringify({port,user,identity,operation,action}),
+    env:{NODE_PATH:modules},input:JSON.stringify({port,user,identity,operation,action,operationId}),
     encoding:'utf8',timeout:12000,maxBuffer:16384,
   });
   return JSON.parse(output);
@@ -113,13 +118,16 @@ if (process.argv[2]==='--fresh-reader') {
       await verify(db,gateway,command,2,true);
     });
 
-  test('fresh processes can recheck and separately confirm a recovered hold without reusing either proof',
-    {timeout:60000},async t => {
+  test('fresh processes can recheck, confirm once and recover only the exact committed operation',
+    {timeout:75000},async t => {
       const {db,gateway,command} = await observe(t,false);
       await elapse(db);
-      // Each child exits before the next step. Only the trusted session and
-      // the selected action cross the boundary, never the URL or job IDs.
-      const run = (operation,action) => restarted(db.port,admin,operation,action);
+      // Each child exits before the next step. A receipt reader gets only
+      // the trusted session and the client's operation ID, never a proof.
+      const run = (operation,action,id) => restarted(db.port,admin,operation,action,id);
+      const receipt = id => run('result',undefined,id);
+      const operationId = randomUUID();
+      const other = randomUUID();
       const start = run('review');
       assert.equal(start.record.status.blocked,true);
       assert.equal(start.action.kind,'recheck');
@@ -134,13 +142,24 @@ if (process.argv[2]==='--fresh-reader') {
       assert.equal(pending.record.status.publishable,false);
       assert.equal(pending.action.kind,'confirm');
       assert.deepEqual(run('recheck',start.action),{ok:false,calls:0});
-      assert.equal(run('confirm',start.action),false);
+      assert.equal(run('confirm',start.action,other),false);
+      assert.equal(receipt(operationId),null);
       await verify(db,gateway,command,3,true);
 
-      assert.equal(run('confirm',pending.action),true);
+      assert.equal(run('confirm',pending.action,operationId),true);
       await verify(db,gateway,command,3,false);
-      assert.equal(run('confirm',pending.action),false);
+      const recorded = receipt(operationId);
+      assert.ok(Number.isSafeInteger(recorded.confirmedAt) && recorded.confirmedAt>=pending.action.issuedAt);
+      assert.ok(Number.isSafeInteger(recorded.asOf) && recorded.asOf>=recorded.confirmedAt);
+      assert.deepEqual(recorded,{operationId,outcome:'removed',confirmedAt:recorded.confirmedAt,asOf:recorded.asOf});
+      // An attempted replay with a different operation ID cannot claim
+      // success based on a case disappearing or consume the real receipt.
+      assert.equal(run('confirm',pending.action,other),false);
       assert.equal(run('review'),null);
+      assert.equal(receipt(other),null);
+      const again = receipt(operationId);
+      assert.ok(again.asOf>recorded.asOf);
+      assert.deepEqual(again,{...recorded,asOf:again.asOf});
       await verify(db,gateway,command,3,false);
     });
 }

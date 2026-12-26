@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {targetHash} from './redirectProvider.mjs';
 import helpers from '../../helpers/jobs-public-loader.cjs';
 import runtime from '../../publication-followup-v1/client-render-runtime.cjs';
 import {admin} from '../../advertising-review-hardening/sql/fixture.mjs';
@@ -17,7 +19,7 @@ const bounded = {timeout:30000};
 function view(store) {
   const state = store.snapshot();
   const html = renderToStaticMarkup(React.createElement(RedirectReviewView,
-    {state,onFind:store.refresh,onAsk:store.ask,onCancel:store.cancel,onSubmit:store.submit}));
+    {state,onCheck:store.checkResult,onFind:store.refresh,onAsk:store.ask,onCancel:store.cancel,onSubmit:store.submit}));
   assert.doesNotMatch(html,/https?:|href=|[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-|\/final|\/offer/i);
   return html;
 }
@@ -60,10 +62,13 @@ async function setup(t,mode='clear',lose=null) {
   const store = createReviewStore(async () => {
     operations.push('read');
     return slots.reviewRedirectCase(admin);
-  },(action,signal) => {
+  },(action,signal,operationId) => {
     operations.push(action.kind);
     return action.kind==='recheck' ? slots.recheckCase(admin,action,provider,signal)
-      : slots.confirmCase(admin,action,signal);
+      : slots.confirmCase(admin,action,signal,operationId);
+  },selector => {
+    operations.push('receipt');
+    return slots.confirmationResult(admin,selector);
   });
   t.after(store.mount());
   assert.deepEqual(operations,[]);
@@ -161,6 +166,15 @@ test('a lost confirmation reply stays uncertain even if the case is no longer vi
   assert.equal(store.snapshot().kind,'unavailable');
   assert.doesNotMatch(view(store),/blokeering eemaldati/);
   assert.deepEqual(operations,['read','recheck','read','confirm','read']);
+  assert.match(view(store),/Kontrolli kinnituse tulemust/);
+  const old = store.snapshot();
+  await Promise.all([store.checkResult(old),store.checkResult(old)]);
+  assert.equal(store.snapshot().kind,'receipt');
+  assert.equal(store.snapshot().outcome,'removed');
+  assert.match(view(store),/Kinnitus jõustus/);
+  await store.submit();
+  assert.deepEqual(operations,['read','recheck','read','confirm','read','receipt']);
+  assert.equal(connection.lost(),1);
   assert.equal(calls.length,1);
   await verify(db,gateway,command,3,false);
 });
@@ -202,4 +216,84 @@ test('cancellation before confirmation commit rolls the removal back',bounded,as
   assert.equal(calls.length,1);
   assert.equal((await slots.reviewRedirectCase(admin)).action.kind,'confirm');
   await verify(db,gateway,command,3,true);
+});
+
+test('a later block survives inspection of the earlier committed removal',bounded,async t => {
+  const {db,command,gateway,store,operations,calls,connection} =
+    await setup(t,'clear','DELETE FROM advertising_observation_private.destination_hold h');
+  await store.submit();
+  store.ask();
+  await store.submit();
+  assert.equal(connection.lost(),1);
+  assert.equal(store.snapshot().kind,'uncertain');
+  await verify(db,gateway,command,3,false);
+  // A new warning with no releasable evidence must never inherit a decision.
+  const row = await db.query(`
+    INSERT INTO advertising_observation_private.destination_hold(destination_sha256,ticket,recover_after)
+    VALUES($1,sha256(uuid_send(gen_random_uuid())),1) RETURNING xmin::text AS written,ticket
+  `,[targetHash]);
+  await store.checkResult();
+  assert.equal(store.snapshot().kind,'receipt');
+  assert.equal(store.snapshot().outcome,'reblocked');
+  assert.match(view(store),/uus blokeering/);
+  assert.doesNotMatch(view(store),/Kinnita ja eemalda|Kinnita tulemus|Alusta järelkontrolli/);
+  store.ask();
+  await store.submit();
+  assert.equal(connection.lost(),1);
+  assert.deepEqual(operations,['read','recheck','read','confirm','receipt']);
+  const after = await db.query('SELECT xmin::text AS written,ticket FROM advertising_observation_private.destination_hold');
+  assert.deepEqual(after.rows,row.rows);
+  assert.equal(calls.length,1);
+  await verify(db,gateway,command,3,true);
+});
+
+test('missing receipt rolls removal back and manual result reads never retry it',bounded,async t => {
+  const {db,command,gateway,store,operations,calls} = await setup(t);
+  await store.submit();
+  await db.exec(`
+    CREATE SEQUENCE advertising_observation_private.removal_attempts;
+    CREATE FUNCTION advertising_observation_private.drop_receipt() RETURNS trigger LANGUAGE plpgsql AS
+      $$ BEGIN
+        PERFORM nextval('advertising_observation_private.removal_attempts');
+        RETURN NULL;
+      END $$;
+    CREATE TRIGGER drop_receipt BEFORE INSERT ON advertising_observation_private.confirmation_receipt
+      FOR EACH ROW EXECUTE FUNCTION advertising_observation_private.drop_receipt();
+  `);
+  store.ask();
+  await store.submit();
+  assert.equal(store.snapshot().kind,'uncertain');
+  for (let n=0;n<2;n++) {
+    await store.checkResult();
+    assert.equal(store.snapshot().kind,'unknown');
+    assert.doesNotMatch(view(store),/Kinnitus jõustus|blokeering eemaldati/);
+  }
+  assert.deepEqual(operations,['read','recheck','read','confirm','receipt','receipt']);
+  const after = await db.query(`
+    SELECT last_value::int AS attempts,is_called,
+      (SELECT count(*)::int FROM advertising_observation_private.confirmation_receipt) AS receipts
+    FROM advertising_observation_private.removal_attempts
+  `);
+  assert.deepEqual(after.rows,[{attempts:1,is_called:true,receipts:0}]);
+  assert.equal(calls.length,1);
+  await verify(db,gateway,command,3,true);
+});
+
+test('only the winning confirmation can be verified when two attempts overlap',bounded,async t => {
+  const {db,command,gateway,store,slots,calls} = await setup(t);
+  await store.submit();
+  const {action} = await slots.reviewRedirectCase(admin);
+  for (const bad of [false,null,{},'bad',admin.user,command.checkId]) {
+    assert.equal(await slots.confirmCase(admin,action,undefined,bad),false);
+  }
+  const ids = [randomUUID(),randomUUID()];
+  const confirmed = await Promise.all(ids.map(id => slots.confirmCase(admin,action,undefined,id)));
+  assert.equal(confirmed.filter(Boolean).length,1);
+  for (const [i,operationId] of ids.entries()) {
+    const receipt = await slots.confirmationResult(admin,{operationId});
+    if (confirmed[i]) assert.equal(receipt?.outcome,'removed');
+    else assert.equal(receipt,null);
+  }
+  assert.equal(calls.length,1);
+  await verify(db,gateway,command,3,false);
 });

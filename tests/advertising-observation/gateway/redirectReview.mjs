@@ -2,12 +2,13 @@
 // identifiers, action result, destination or provider data from the UI.
 import {randomUUID} from 'node:crypto';
 import helpers from '../../helpers/jobs-public-loader.cjs';
-import {reviewRedirectCase} from './redirectStatus.mjs';
+import {confirmationResult,reviewRedirectCase} from './redirectStatus.mjs';
 import {targetHash} from './redirectProvider.mjs';
 
 const load = helpers.loader();
 const {readCaseAction} = load('src/entities/advertising-observation/model/redirectReview.ts');
 
+const {isOperationId} = load('src/entities/advertising-observation/model/confirmation.ts');
 const lifetime = 60000;
 
 export function actionDeadline(c) {
@@ -68,11 +69,13 @@ export function reviewAuthority(db,recheck,confirm) {
         return !!c && !signal.aborted && await recheck(c,provider,signal);
       } catch {return false;}
     },
-    async confirmCase(actor,input,signal=new AbortController().signal) {
+    confirmationResult:(actor,input) => confirmationResult(db,actor,input),
+    async confirmCase(actor,input,signal=new AbortController().signal,operationId=randomUUID()) {
       try {
-        if (!(signal instanceof AbortSignal) || signal.aborted) return false;
+        if (!(signal instanceof AbortSignal) || signal.aborted || !isOperationId(operationId)) return false;
         const c = await resolve(db,actor,input,'confirm');
-        return !!c && !signal.aborted && await confirm(c,signal);
+        return !!c && !Object.values(c).includes(operationId) && !signal.aborted &&
+          await confirm(Object.freeze({...c,operationId}),signal);
       } catch {return false;}
     },
   };

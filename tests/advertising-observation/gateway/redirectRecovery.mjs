@@ -12,6 +12,7 @@ const {adDraftRecord,adDraftUuid} = load('src/entities/advertising-draft/model/p
 const {parseAdLinkSafetyResult,AD_LINK_SAFETY_POLICY_VERSION} =
   load('src/entities/advertising-link-safety/model/protocol.ts');
 const {MAX_TRACE_AGE_MS,nextAdRedirect} = load('src/server/advertising-destination/policy.ts');
+const {CONFIRMATION_WINDOW_MS} = load('src/entities/advertising-observation/model/confirmation.ts');
 const sourceKeys = ['user','identity','reviewId','reviewVersion','draftRevision','checkId','redirectId'];
 const keys = [...sourceKeys,'requestId'];
 
@@ -21,7 +22,8 @@ export function routeSchema(sql) {
     throw Error('unexpected_fixture_route');
   const source = createHash('sha256').update(fixture.first,'utf8').digest('hex');
   return sql.replaceAll('__SOURCE__',source).replaceAll('__TARGET__',targetHash)
-    .replaceAll('__TRACE_MS__',String(MAX_TRACE_AGE_MS));
+    .replaceAll('__TRACE_MS__',String(MAX_TRACE_AGE_MS))
+    .replaceAll('__RECEIPT_MS__',String(CONFIRMATION_WINDOW_MS));
 }
 
 function command(input) {
@@ -206,6 +208,33 @@ async function settle(client,id,started,{state,expiry,delay}) {
   return true;
 }
 
+// Only a successful manual case confirmation produces a receipt. It must
+// survive readback before the same transaction can commit the removal.
+async function recordConfirmation(client,c) {
+  const values = [c.operationId,c.user,c.identity,c.reviewId,c.reviewVersion,c.draftRevision];
+  await client.query(`
+    DELETE FROM advertising_observation_private.confirmation_receipt
+    WHERE confirmed_at<=floor(extract(epoch FROM statement_timestamp())*1000)::bigint-$1::bigint
+  `,[CONFIRMATION_WINDOW_MS]);
+  const inserted = await client.query(`
+    INSERT INTO advertising_observation_private.confirmation_receipt
+      (operation_key,reviewer_key,review_id,review_version,draft_revision,confirmed_at)
+    VALUES (sha256(uuid_send($1)),sha256(uuid_send($1)||uuid_send($2)||uuid_send($3)),
+      $4,$5,$6,floor(extract(epoch FROM statement_timestamp())*1000)::bigint)
+    ON CONFLICT DO NOTHING
+  `,values);
+  if (inserted.rowCount!==1) return false;
+  const persisted = await client.query(`
+    SELECT 1 FROM advertising_observation_private.confirmation_receipt
+    WHERE operation_key=sha256(uuid_send($1))
+      AND reviewer_key=sha256(uuid_send($1)||uuid_send($2)||uuid_send($3))
+      AND review_id=$4 AND review_version=$5 AND draft_revision=$6
+      AND confirmed_at BETWEEN floor(extract(epoch FROM transaction_timestamp())*1000)::bigint
+        AND floor(extract(epoch FROM statement_timestamp())*1000)::bigint
+  `,values);
+  return persisted.rowCount===1;
+}
+
 async function confirm(client,c,signal) {
   if (!await providerAvailable(client) || !await retired(client) || !await current(client,c)) return false;
   if (!await lockedAction(client,c,'confirm') || signal.aborted) return false;
@@ -222,7 +251,8 @@ async function confirm(client,c,signal) {
       AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.lookup_window w
         WHERE w.destination_sha256=h.destination_sha256 AND (w.pending IS NOT NULL OR w.clear_key IS NOT NULL))
   `,[targetHash,c.requestId,c.receipt ?? null,actionDeadline(c)]);
-  if (removed.rowCount!==1) return false;
+  if (removed.rowCount!==1 || signal.aborted) return false;
+  if (c.action && !await recordConfirmation(client,c)) return false;
   const remaining = await client.query(`
     SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1
     UNION ALL SELECT 1 FROM advertising_observation_private.fixture_recheck WHERE destination_sha256=$1
