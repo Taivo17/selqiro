@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 // This mode runs in a fresh JS process with no original issuer, observation
 // handle or request. Only the local disposable database survives the restart.
 async function serveOnce() {
-  const {port,user,identity} = JSON.parse(readFileSync(0,'utf8'));
+  const {port,user,identity,operation,action} = JSON.parse(readFileSync(0,'utf8'));
   assert.ok(Number.isInteger(port) && port>0 && port<=65535);
   const connectSocket = Socket.prototype.connect;
   let unexpected = 0;
@@ -32,7 +32,22 @@ async function serveOnce() {
   const session = await connect();
   try {
     const issuer = await resumeRedirectBudget({port,connect,query:(...args) => session.query(...args)});
-    const result = await issuer.findRedirectCase({user,identity});
+    const actor = {user,identity};
+    let result;
+    if (operation==='find') result = await issuer.findRedirectCase(actor);
+    else if (operation==='review') result = await issuer.reviewRedirectCase(actor);
+    else if (operation==='confirm') result = await issuer.confirmCase(actor,action);
+    else {
+      assert.equal(operation,'recheck');
+      const fixture = require('../../advertising-destination/lease-fixture.cjs');
+      let calls = 0;
+      const ok = await issuer.recheckCase(actor,action,{async check(request) {
+        calls++;
+        assert.equal(request.destinationUrl,fixture.next);
+        return {...request,policyVersion:'web-risk-lookup-v1',result:fixture.clear(Date.now())};
+      }});
+      result = {ok,calls};
+    }
     assert.equal(unexpected,0);
     process.stdout.write(JSON.stringify(result));
   } finally {await session.end();}
@@ -40,12 +55,12 @@ async function serveOnce() {
 
 // Resolve the driver loaded by createNativeDatabase without duplicating its
 // environment-specific install path. Never inherit credentials or app state.
-function restarted(port,{user,identity}) {
+function restarted(port,{user,identity},operation='find',action) {
   const drivers = Object.keys(require.cache).filter(path => path.endsWith('/pg/lib/index.js'));
   assert.equal(drivers.length,1);
   const modules = dirname(dirname(dirname(drivers[0])));
   const output = execFileSync(process.execPath,[import.meta.filename,'--fresh-reader'],{
-    env:{NODE_PATH:modules},input:JSON.stringify({port,user,identity}),
+    env:{NODE_PATH:modules},input:JSON.stringify({port,user,identity,operation,action}),
     encoding:'utf8',timeout:12000,maxBuffer:16384,
   });
   return JSON.parse(output);
@@ -70,7 +85,7 @@ if (process.argv[2]==='--fresh-reader') {
   await serveOnce();
 } else {
   const {test} = await import('node:test');
-  const {observe,verify} = await import('./redirectRecoveryFixture.mjs');
+  const {observe,elapse,verify} = await import('./redirectRecoveryFixture.mjs');
   const {admin} = await import('../../advertising-review-hardening/sql/fixture.mjs');
 
   test('a restarted service rediscovers the same hold with only the active reviewer session',
@@ -96,5 +111,36 @@ if (process.argv[2]==='--fresh-reader') {
       assert.equal(restarted(db.port,admin),null);
       assert.deepEqual(await persisted(db),before);
       await verify(db,gateway,command,2,true);
+    });
+
+  test('fresh processes can recheck and separately confirm a recovered hold without reusing either proof',
+    {timeout:60000},async t => {
+      const {db,gateway,command} = await observe(t,false);
+      await elapse(db);
+      // Each child exits before the next step. Only the trusted session and
+      // the selected action cross the boundary, never the URL or job IDs.
+      const run = (operation,action) => restarted(db.port,admin,operation,action);
+      const start = run('review');
+      assert.equal(start.record.status.blocked,true);
+      assert.equal(start.action.kind,'recheck');
+      await verify(db,gateway,command,2,true);
+
+      assert.deepEqual(run('recheck',start.action),{ok:true,calls:1});
+      await verify(db,gateway,command,3,true);
+      const pending = run('review');
+      assert.equal(pending.record.reference,start.record.reference);
+      assert.equal(pending.record.status.blocked,true);
+      assert.equal(pending.record.status.canNavigate,false);
+      assert.equal(pending.record.status.publishable,false);
+      assert.equal(pending.action.kind,'confirm');
+      assert.deepEqual(run('recheck',start.action),{ok:false,calls:0});
+      assert.equal(run('confirm',start.action),false);
+      await verify(db,gateway,command,3,true);
+
+      assert.equal(run('confirm',pending.action),true);
+      await verify(db,gateway,command,3,false);
+      assert.equal(run('confirm',pending.action),false);
+      assert.equal(run('review'),null);
+      await verify(db,gateway,command,3,false);
     });
 }

@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-25.12.2026 · Blokeeritud reklaamijuhtumi leidmine pärast taaskäivitust
+26.12.2026 · Taastatud juhtumi järelkontroll ja eraldi kinnitamine
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -286,12 +286,53 @@ See katse ei ava teiste reklaamide otsingut ega juhtumite üldloendit.
   kuluta kontrollimahtu ega loo ühendust sihtlehe või Google’iga.
 
 `redirectCaseRestart.test.mjs` käivitab järjest eraldi Node’i protsesse
-sama ajutise PostgreSQL-i vastas pärast broneeringu kustutamist. Protsess
-saab ainult kohaliku katsebaasi pordi ja halduri seansi kaks tunnust.
+sama ajutise PostgreSQL-i vastas pärast broneeringu kustutamist. Otsinguks
+piisab kohaliku katsebaasi pordist ja halduri seansi kahest tunnusest.
 Katse võrdleb juhtuminumbrit, blokeeringu rida, kulunud mahtu ja ühendusi
 ning kontrollib õiguse äravõtmist. Teised `redirectCase*.test.mjs` katsed
 katavad vigase seose, uuendamise, eraldi kinnitamise, ligipääsu ja Reacti
 vaate. See on rakendusserveri taaskäivituse katse säilinud andmebaasiga.
+
+## Järelkontroll taastatud juhtumist
+
+Kohaliku katse **Leia blokeeritud juhtum** avab õigustega haldurile ühe
+tõendatud ümbersuunamise. Ainult lugemiseks mõeldud vaade jääb alles.
+Uue `RedirectCaseReview` vaate kasutamiseks seob kutsuja `read` ja `run`
+usaldatud seansiga ning vahetab seansi või profiili muutudes `scopeKey`.
+Katse kasutab ajutist PostgreSQL-i ja matkib välise kontrolliteenuse vastust.
+Vaade ei ole portaali halduslehele ega avalikule API-le ühendatud.
+
+1. **Alusta järelkontrolli** avab küsimuse koos päevase kulu selgitusega.
+   **Loobu** jätab päringu tegemata. Nõusolekul kontrollib vahendaja
+   õigusi, reklaami versiooni ja suunamistõendit uuesti. Lubatud katse
+   broneerib ühe koha konto ja portaali päevamahus. Ükski samm ei ava
+   sihtlehte. Topeltklõps ega paralleelne algatus ei korda päringut.
+2. Järelkontrolli vastuse järel loeb vaade sama juhtumi olekut ühe korra.
+   Ka ohuleiuta tulemuse korral on aadress endiselt blokeeritud. Oht,
+   katkestus, vale vastus või salvestuse nurjumine ei anna kinnitamisõigust.
+   Ooteaeg ja aegunud tõend ei käivita automaatset uut kontrolli.
+3. **Kinnita tulemus** on võimalik ainult värskelt loetud, andmebaasis
+   kinnistunud ja jätkuvalt kehtiva ohuleiuta tulemuse korral.
+   **Kinnita ja eemalda blokeering** nõuab uut teadlikku valikut.
+   Eraldi tehing kontrollib uuesti õigusi ja täpset tulemust ning loeb
+   muudatuse tagasi. See ei kuluta päringut, ava linki ega avalda reklaami.
+   Kinnituse vastuse kadumisel näitab vaade ebakindlust. Kadunud juhtum
+   ei tõenda, et just see kinnitus jõustus. Kirjutust ei korrata.
+
+`redirectReview.sql` loeb õiguse ja oleku samast kirjutuskaitstud
+hetkeseisust. Juhtuminumber on ainult äratundmiseks. Kuni 60 sekundit
+kehtiv toimingu tunnus seob valiku halduri, profiili, blokeeringu seisu
+ja sammuga. Kinnitamine seostub ka täpse järelkontrolli kirjega.
+Tunnus ei anna ligipääsu. Vahendaja leiab seosed serveris ja kontrollib
+nende kehtivust uuesti lukustatud tehingus. Vaade ei vali aadressi,
+tööd ega kontrolliteenust. Tunnust ei panda vaate teksti ega püsimällu.
+
+`redirectReview*.test.mjs` ühendab vaate, olekuhalduse ja andmebaasi
+ning katsetab ka õiguste muutumist, konkureerivaid algatusi ja kadunud
+vastuseid. Taaskäivituskatses teeb iga sammu uus Node’i protsess.
+Lisaks seansile saab ta valitud toimingu ja vajadusel lühiajalise tunnuse.
+Säilinud andmebaasist leiab haldur endiselt blokeeritud juhtumi ka
+pärast õnnestunud järelkontrolli ja enne eraldi kinnitamist.
 
 ## Teenuse ühine ooteaeg
 
@@ -386,10 +427,10 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmisena katseta, kuidas sama haldur saab leitud juhtumil eraldi
-ja teadlikult alustada lubatud järelkontrolli ka pärast taaskäivitust.
-Server peab toimingu eel uuesti kontrollima sama juhtumit, õigusi,
-kehtivat tõendit ja päringupiire. Tulemuse kinnitamine jääb eraldi.
+Järgmisena katseta, kuidas sama haldur saab kadunud kinnitamisvastuse
+korral kontrollida üksnes lugemisega, kas just see kinnitus jõustus.
+Puuduv juhtum ei tõenda kinnitamist. Blokeeringu uut seisu ei tohi
+vana toimingu vastuse põhjal muuta.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

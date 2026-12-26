@@ -1,0 +1,20 @@
+.question {margin: 20px 0 0; font-size: 18px; line-height: 1.35; letter-spacing: -.025em;}
+.controls {display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px;}
+.primary {
+  cursor: pointer;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 20px;
+  border: 1px solid #006a50;
+  border-radius: 30px;
+  background: #006a50;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.primary:hover {background: #00533f;}
+.primary:focus-visible {outline: 3px solid #007555; outline-offset: 3px;}
+@media (max-width: 480px) {.controls > button {width: 100%; justify-content: center;}}

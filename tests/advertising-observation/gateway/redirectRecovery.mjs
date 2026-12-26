@@ -3,6 +3,7 @@
 import {createHash} from 'node:crypto';
 import helpers from '../../helpers/jobs-public-loader.cjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
+import {actionDeadline,lockedAction,reviewAuthority} from './redirectReview.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {redirectUrl,targetHash,lockDestination,providerAvailable,recordAvailability} from './redirectProvider.mjs';
 
@@ -36,7 +37,13 @@ async function current(client,c) {
   const checked = await client.query(
     'SELECT public.observation_redirect_source($1,$2,$3,$4,$5,$6,$7) AS ok',sourceKeys.map(key => c[key]));
   await client.query('SET LOCAL ROLE NONE');
-  return checked.rows[0]?.ok===true;
+  if (checked.rows[0]?.ok!==true) return false;
+  if (!c.action) return true;
+  const bound = await client.query(`
+    SELECT 1 FROM advertising_observation_private.destination_hold
+    WHERE destination_sha256=$1 AND case_source=$2 AND case_hop=$3
+  `,[targetHash,c.checkId,c.redirectId]);
+  return bound.rowCount===1;
 }
 
 async function transaction(db,c,operation) {
@@ -58,7 +65,7 @@ async function retired(client) {
   return result.rows[0]?.ok===true;
 }
 
-async function reserve(client,c) {
+async function reserve(client,c,signal) {
   const allowed = await client.query(`
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
     SELECT 1 FROM advertising_observation_private.destination_hold h,moment
@@ -70,7 +77,7 @@ async function reserve(client,c) {
   `,[targetHash,c.requestId]);
   if (allowed.rowCount!==1 || !await providerAvailable(client) || !await retired(client)) return false;
   const budget = await lockedBudget(client);
-  if (!budget) return false;
+  if (!budget || !await lockedAction(client,c,'recheck') || signal.aborted) return false;
   const [row] = (await client.query(`
     INSERT INTO advertising_observation_private.fixture_recheck
       (destination_sha256,request_key,actor_user_id,created_at)
@@ -132,7 +139,7 @@ async function ready(client,c,id,started) {
       AND a.started_at=$3 AND w.started_at=$3 AND h.written_in IS NULL
       AND w.pending=h.recovery AND w.pending=advertising_observation_private.recheck_key(a.check_id)
   `,[id,c.requestId,started,c.checkId,MAX_TRACE_AGE_MS])).rows;
-  return row && Number(row.deadline);
+  return row && Math.min(Number(row.deadline),actionDeadline(c) ?? Infinity);
 }
 
 async function lookup(c,id,started,until,provider,signal) {
@@ -199,48 +206,53 @@ async function settle(client,id,started,{state,expiry,delay}) {
   return true;
 }
 
-async function confirm(client,c) {
+async function confirm(client,c,signal) {
   if (!await providerAvailable(client) || !await retired(client) || !await current(client,c)) return false;
+  if (!await lockedAction(client,c,'confirm') || signal.aborted) return false;
   const removed = await client.query(`
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
     DELETE FROM advertising_observation_private.destination_hold h
     USING advertising_observation_private.fixture_recheck a,moment
     WHERE h.destination_sha256=$1 AND a.destination_sha256=h.destination_sha256
-      AND a.request_key=sha256(uuid_send($2::uuid)) AND a.state='clear' AND a.actor_user_id IS NULL
+      AND ($4::bigint IS NULL OR n<$4::bigint)
+      AND a.request_key=coalesce(sha256(uuid_send($2::uuid)),$3::bytea)
+      AND a.state='clear' AND a.actor_user_id IS NULL
       AND a.finished_at<=n AND a.expires_at>n AND h.recovery=advertising_observation_private.recheck_key(a.check_id)
       AND h.ticket IS NULL AND h.written_in IS NOT NULL AND h.written_in<>pg_current_xact_id()
       AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.lookup_window w
         WHERE w.destination_sha256=h.destination_sha256 AND (w.pending IS NOT NULL OR w.clear_key IS NOT NULL))
-  `,[targetHash,c.requestId]);
+  `,[targetHash,c.requestId,c.receipt ?? null,actionDeadline(c)]);
   if (removed.rowCount!==1) return false;
   const remaining = await client.query(`
     SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1
     UNION ALL SELECT 1 FROM advertising_observation_private.fixture_recheck WHERE destination_sha256=$1
   `,[targetHash]);
-  return remaining.rowCount===0;
+  return remaining.rowCount===0 && !signal.aborted;
 }
 
 export function recheckAuthority(db) {
+  async function recheck(c,provider,signal) {
+    if (typeof provider?.check!=='function' || !(signal instanceof AbortSignal) || signal.aborted) return false;
+    const id = await transaction(db,c,client => !signal.aborted && reserve(client,c,signal));
+    if (!id || signal.aborted) return false;
+    const started = await transaction(db,c,client => !signal.aborted && start(client,c,id));
+    if (!started) return false;
+    const until = await transaction(db,c,client => !signal.aborted && ready(client,c,id,started));
+    const outcome = await lookup(c,id,started,until,provider,signal);
+    const saved = await transaction(db,null,client => settle(client,id,started,outcome));
+    return saved===true && outcome.state==='clear';
+  }
+
+  const complete = (c,signal) => transaction(db,c,client => confirm(client,c,signal));
   return {
+    ...reviewAuthority(db,recheck,complete),
     async recheckRedirect(input,provider,signal=new AbortController().signal) {
-      try {
-        const c = command(input);
-        if (typeof provider?.check!=='function' || !(signal instanceof AbortSignal) || signal.aborted) return false;
-        const id = await transaction(db,c,client => !signal.aborted && reserve(client,c));
-        if (!id || signal.aborted) return false;
-        const started = await transaction(db,c,client => !signal.aborted && start(client,c,id));
-        if (!started) return false;
-        const until = await transaction(db,c,client => !signal.aborted && ready(client,c,id,started));
-        const outcome = await lookup(c,id,started,until,provider,signal);
-        const saved = await transaction(db,null,client => settle(client,id,started,outcome));
-        return saved===true && outcome.state==='clear';
-      } catch {return false;}
+      try {return await recheck(command(input),provider,signal);}
+      catch {return false;}
     },
     async confirmRedirect(input) {
-      try {
-        const c = command(input);
-        return await transaction(db,c,client => confirm(client,c))===true;
-      } catch {return false;}
+      try {return await complete(command(input),new AbortController().signal)===true;}
+      catch {return false;}
     },
   };
 }

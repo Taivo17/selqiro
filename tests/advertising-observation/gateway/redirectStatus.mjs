@@ -4,10 +4,11 @@ const load = helpers.loader();
 const {adDraftRecord,adDraftUuid} = load('src/entities/advertising-draft/model/protocol.ts');
 const {readRedirectStatus} = load('src/entities/advertising-observation/model/redirectStatus.ts');
 const {readRedirectCase} = load('src/entities/advertising-observation/model/redirectCase.ts');
+const {readCaseReview} = load('src/entities/advertising-observation/model/redirectReview.ts');
 const actor = ['user','identity'];
 const context = [...actor,'reviewId','reviewVersion','draftRevision','checkId','redirectId'];
 
-// Trusted test issuer only. Both reads use the same transaction boundary.
+// Trusted test issuer only. All reads use the same transaction boundary.
 // The authenticated session supplies actor and identity, never the browser.
 async function read(db,input,keys,sql,parse) {
   let client;
@@ -37,4 +38,8 @@ export function redirectStatus(db,input) {
 
 export function findRedirectCase(db,input) {
   return read(db,input,actor,'SELECT public.observation_find_redirect_case($1,$2) AS snapshot',readRedirectCase);
+}
+
+export function reviewRedirectCase(db,input) {
+  return read(db,input,actor,'SELECT public.observation_review_redirect_case($1,$2) AS snapshot',readCaseReview);
 }
