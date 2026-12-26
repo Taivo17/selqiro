@@ -25,6 +25,27 @@ telefonivaates ning WebKiti iPhone SE ja iPhone 13 profiilidega.
 4. Värskenda reklaamija vaadet ja laadi leht uuesti. Heakskiit, tekst ja pilt peavad
    säilima. Ülevaatus ei avalda reklaami ega alusta tasulist perioodi.
 
+## Parandusring
+
+Iga ekraanilaiusega tehakse lisaks eraldi katse uue näidisreklaamiga.
+Reklaamija ja haldur kasutavad kumbki oma seanssi kogu katse vältel.
+
+1. Haldur ei saa saata reklaami tagasi puuduva ega liiga lühikese selgitusega.
+   Ta palub täpsustada hoolduse kestust. Otsustatud versioon kaob järjekorrast.
+2. Reklaamija näeb sama põhjendust oleku värskendamisel ja pärast lehe uuesti
+   laadimist. Ta muudab lühikirjelduseks „Hooldus kestab 60 minutit.“
+   Muudatuse saab kontrolli saata pärast salvestamist. Pilti uuesti ei laadita.
+3. Haldur värskendab järjekorda ja leiab ühe uue versiooni. Ta kontrollib
+   parandatud kirjeldust arvuti ja telefoni eelvaates. Varasem põhjendus ei
+   kandu uue versiooni otsusevormi.
+4. Haldur kiidab parandatud versiooni heaks. Reklaamija värskendab olekut
+   ja avab lehe uuesti. Säilivad heakskiit, muudetud tekst ja algne pilt.
+
+320 ja 390 piksli laiuses vaates katkestatakse lõpliku heakskiidu vastus
+samamoodi kui esimese katse puhul. Kontrollitakse kummagi otsuse seost
+õige versiooniga ning ühte rakenduse päringut otsuse kohta. Tulemused on
+faili `results.json` väljal `corrections` ja piltidel `*-correction-*.png`.
+
 ## Ühendus ja kellaajad
 
 Eraldi blokeeringukatses kasutatakse haldurivaate katselist lugemisfunktsiooni.

@@ -5,9 +5,10 @@ const {createHash}=require('node:crypto');
 const sharp=require('sharp');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 
-function createScenario({drop}) {
+function createScenario({drop,correction}) {
   const calls=[],errors=[];
-  let command=null, applied=0, replays=0;
+  const decisions=[];
+  let command=null, replays=0;
   let photo=null,bytes=null,record=null,review=null;
   async function handle(req,res) {
     try {
@@ -42,13 +43,25 @@ function createScenario({drop}) {
           return send({photo});
         }
         case 'drafts/save':{
-          assert(photo && !record && body.expectedRevision===null);
+          assert(photo);
+          assert.equal(body.expectedRevision,record?.revision??null);
           const {draftId,contentRevision,fields,photoId,mobilePhotoId}=body.draft;
           assert.equal(photoId,photo.id);
           assert.equal(mobilePhotoId,null);
           const input=JSON.parse(fields);
           assert.equal(input.presentation.format,'card');
           assert.equal(input.fields.destinationUrl,'https://example.com/hooldus/');
+          if(record){
+            assert(correction && review?.status==='needs_changes');
+            assert.equal(draftId,record.draft.draftId);
+            assert.notEqual(body.nextRevision,record.revision);
+            assert.notEqual(contentRevision,record.draft.contentRevision);
+            const before=JSON.parse(record.draft.fields);
+            assert.notEqual(before.fields.description,correction.description);
+            before.fields.description=correction.description;
+            assert.deepEqual(input,before,'only the requested description should change');
+            review={...review,status:'stale'};
+          }
           record={revision:body.nextRevision,savedAt:Date.now(),draft:{draftId,contentRevision,fields,photo,mobilePhoto:null}};
           return send({outcome:'applied',record});
         }
@@ -57,7 +70,11 @@ function createScenario({drop}) {
           return sendPhoto();
         case 'review/owner-read':return send({currentRevision:record?.revision??null,review});
         case 'review/submit':{
-          assert(!review);
+          if(review){
+            assert(correction && review.status==='stale');
+            assert.notEqual(body.requestId,review.id);
+            assert.notEqual(body.requestId,review.version);
+          }
           assert.equal(body.revision,record.revision);
           assert.equal(body.draftId,record.draft.draftId);
           assert.equal(body.contentRevision,record.draft.contentRevision);
@@ -74,7 +91,7 @@ function createScenario({drop}) {
         }
         case 'review/admin-detail':
           assert.equal(body.reviewId,review.id);
-          return send({review,identityId:id(20),record});
+          return send({review,identityId:id(20),record:review.status==='stale'?null:record});
         case 'review/admin-photo':
           assert.equal(body.reviewId,review.id);
           assert.equal(body.expectedVersion,review.version);
@@ -99,11 +116,19 @@ function createScenario({drop}) {
           assert.equal(body.reviewId,review.id);
           assert.equal(body.expectedVersion,review.version);
           assert.equal(review.status,'pending');
-          assert.equal(body.decision,'approved');
-          assert.equal(body.reason,null);
-          review={...review,status:'approved',version:body.requestId,decidedAt:Date.now()};
+          assert.equal(review.draftRevision,record.revision);
+          assert.equal(review.contentRevision,record.draft.contentRevision);
+          const requestChange=correction && decisions.length===0;
+          assert.equal(body.decision,requestChange?'needs_changes':'approved');
+          assert.equal(body.reason,requestChange?correction.reason:null);
+          assert.deepEqual(body.reasonBundle??null,requestChange?{
+            sourceText:correction.reason,sourceLanguage:'et',translatedText:correction.reason,targetLanguage:'et',
+          }:null);
+          review={...review,status:body.decision,reason:body.reason,reasonBundle:body.reasonBundle??null,
+            version:body.requestId,decidedAt:Date.now()};
+          decisions.push(review);
+          if(requestChange)return send({outcome:'applied',review});
           command=body;
-          applied++;
           if(drop==='headers')return res.destroy();
           if(drop==='body'){
             res.writeHead(200,{'Content-Type':'application/json','Content-Length':256});
@@ -123,18 +148,24 @@ function createScenario({drop}) {
   function verify(){
     assert.deepEqual(errors,[]);
     const count=action=>calls.filter(c=>c===action).length;
-    for(const action of ['drafts/upload','drafts/save','review/submit'])assert.equal(count(action),1,action);
-    assert.equal(applied,1);
-    assert.equal(count('review/admin-decide'),1+replays);
-    const readbacks=count('review/admin-detail')-1;
+    const applied=decisions.length, expected=correction?2:1;
+    assert.equal(count('drafts/upload'),1,'the photo must be reused');
+    for(const action of ['drafts/save','review/submit'])assert.equal(count(action),expected,action);
+    const statuses=decisions.map(d=>d.status);
+    assert.deepEqual(statuses,correction?['needs_changes','approved']:['approved']);
+    assert.equal(new Set(decisions.flatMap(d=>[d.id,d.version])).size,expected*2);
+    assert.equal(new Set(decisions.map(d=>d.draftRevision)).size,expected);
+    assert.equal(count('review/admin-decide'),expected+replays);
+    const readbacks=count('review/admin-detail')-expected;
     assert.equal(readbacks,drop && !replays?1:0);
-    if(readbacks)assert(calls.lastIndexOf('review/admin-detail')>calls.indexOf('review/admin-decide'));
+    if(readbacks)assert(calls.lastIndexOf('review/admin-detail')>calls.lastIndexOf('review/admin-decide'));
     assert(calls.includes('review/admin-photo') && calls.includes('drafts/owner-photo'));
-    assert(calls.lastIndexOf('review/owner-read')>calls.indexOf('review/admin-decide'));
+    assert(calls.lastIndexOf('review/owner-read')>calls.lastIndexOf('review/admin-decide'));
     assert.equal(review.status,'approved');
     assert.equal(review.publishable,false);
     assert.equal(review.version,command.requestId);
-    return {calls,drop,applied,replays,readbacks,approvedVersionMatches:review.draftRevision===record.revision,publishable:review.publishable};
+    return {calls,drop,applied,statuses,replays,readbacks,publishable:review.publishable,
+      approvedVersionMatches:review.draftRevision===record.revision && review.contentRevision===record.draft.contentRevision};
   }
   return {handle,verify,calls};
 }

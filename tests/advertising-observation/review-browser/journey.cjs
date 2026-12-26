@@ -6,14 +6,14 @@ async function compose(page,photo,activate) {
   const form=page.locator('form');
   const review=form.locator('section[aria-labelledby="advertising-owner-review-heading"]');
   const submit=button(review,'Saada kontrolli');
-  const preview=page.getByRole('region',{name:'Eelvaade',exact:true});
+  const preview=previewOf(page);
   const title='Jalgrataste talvine hooldus';
   await page.getByRole('heading',{name:'Reklaami koostamine',exact:true}).waitFor();
   await form.getByText('Mustandit ei ole veel salvestatud.',{exact:true}).waitFor();
   await activate(form.getByRole('radio',{name:/^Pilt ja tekst/}));
   await form.getByLabel('Reklaamija nimi',{exact:true}).fill('Näidistöökoda');
   await form.getByLabel('Pealkiri',{exact:true}).fill(title);
-  await form.getByLabel('Lühikirjeldus',{exact:true}).fill('Broneeri sobiv hooldusaeg.');
+  await form.getByLabel('Lühikirjeldus',{exact:true}).fill(original);
   await form.getByLabel('Sihtlink',{exact:true}).fill('https://example.com/hooldus/');
   await form.getByLabel('Sihtriik',{exact:true}).selectOption('EE');
   await form.getByLabel('Näitamise leht',{exact:true}).selectOption('services');
@@ -28,9 +28,7 @@ async function compose(page,photo,activate) {
     const option=button(preview,mode);
     if(await option.getAttribute('aria-pressed')!=='true')await activate(option);
     assert.equal(await option.getAttribute('aria-pressed'),'true');
-    const img=preview.locator('article img[src^="blob:"]');
-    await img.waitFor();
-    await img.evaluate(image=>image.decode());
+    await decode(page);
   }
   assert(await submit.isDisabled(),'An unsaved draft must not be submitted');
   await activate(button(form,'Salvesta mustand'));
@@ -44,10 +42,19 @@ async function compose(page,photo,activate) {
 const path=require('node:path');
 const {createScenario}=require('./journeyServer.cjs');
 
-async function runJourney({browser,profile,assets,localServer,output}) {
+const original='Broneeri sobiv hooldusaeg.';
+const change={reason:'Palun täpsusta, kui kaua hooldus kestab.',description:'Hooldus kestab 60 minutit.'};
+const previewOf=page=>page.getByRole('region',{name:'Eelvaade',exact:true});
+const decode=async page=>{
+  const image=previewOf(page).locator('article img[src^="blob:"]');
+  await image.waitFor();
+  await image.evaluate(img=>img.decode());
+};
+
+async function runJourney({browser,profile,assets,localServer,output,revise=false}) {
   const {name,options}=profile;
   const {width}=options.viewport;
-  const scenario=createScenario({drop:width===320?'body':width===390?'headers':null});
+  const scenario=createScenario({correction:revise?change:null,drop:width===320?'body':width===390?'headers':null});
   const server=localServer(assets,scenario);
   await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port;
@@ -78,7 +85,7 @@ async function runJourney({browser,profile,assets,localServer,output}) {
   const text=(root,value)=>root.getByText(value,{exact:true}).waitFor();
   const shot=async(page,stage)=>{
     const size=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
-    await page.screenshot({fullPage:true,scale:'css',path:path.join(output,width+'-journey-'+stage+'.png')});
+    await page.screenshot({fullPage:true,scale:'css',path:path.join(output,width+(revise?'-correction-':'-journey-')+stage+'.png')});
     assert(size.page<=width+1 && size.viewport===width,'horizontal overflow: '+stage+' '+JSON.stringify(size));
   };
   let current;
@@ -90,27 +97,96 @@ async function runJourney({browser,profile,assets,localServer,output}) {
     await shot(owner,'submitted');
 
     const admin=current=await visit('admin');
-    await activate(button(admin,'Vaata reklaam üle'));
-    await text(admin,'Kontrollimisel');
-    await text(admin,'Sihtlingi turvakontroll pole praegu saadaval.');
-    const preview=admin.getByRole('region',{name:'Eelvaade',exact:true});
-    await text(preview,'Jalgrataste talvine hooldus');
-    await text(preview,'Näidistöökoda');
-    assert.equal(await preview.locator('a').count(),0);
-    for(const mode of ['Telefon','Arvuti']){
-      const option=button(preview,mode);
-      if(await option.getAttribute('aria-pressed')!=='true')await activate(option);
-      assert.equal(await option.getAttribute('aria-pressed'),'true');
-      const img=preview.locator('article img[src^="blob:"]');
-      await img.waitFor();
-      await img.evaluate(image=>image.decode());
+    const queue=admin.getByRole('region',{name:'Ootavad ülevaatust',exact:true});
+    const detail=admin.getByRole('region',{name:'Kontrolli saadetud versioon',exact:true});
+    const preview=previewOf(admin);
+    const reason=detail.getByLabel('Parandamiseks saatmise põhjus',{exact:true});
+    const sendBack=button(detail,'Saada parandamiseks');
+    const submit=button(review,'Saada kontrolli');
+    const description=owner.getByLabel('Lühikirjeldus',{exact:true});
+    const empty='Sellel lehel ei ole kontrolli ootavaid reklaame.';
+    const absent=async(root,value)=>assert.equal(await root.getByText(value,{exact:true}).count(),0,value);
+    async function openSubmission(expected){
+      const open=button(queue,'Vaata reklaam üle');
+      await open.waitFor();
+      assert.equal(await open.count(),1);
+      await activate(open);
+      await text(detail,'Kontrollimisel');
+      await text(detail,'Sihtlingi turvakontroll pole praegu saadaval.');
+      await text(preview,'Jalgrataste talvine hooldus');
+      await text(preview,'Näidistöökoda');
+      assert.equal(await preview.locator('a').count(),0);
+      assert.equal(await reason.inputValue(),'');
+      assert(await sendBack.isDisabled());
+      await absent(detail,change.reason);
+      for(const mode of ['Telefon','Arvuti']){
+        const option=button(preview,mode);
+        if(await option.getAttribute('aria-pressed')!=='true')await activate(option);
+        assert.equal(await option.getAttribute('aria-pressed'),'true');
+        await text(preview,expected);
+        await decode(admin);
+      }
     }
+    await openSubmission(original);
     await shot(admin,'pending');
+    if(revise){
+      await reason.fill('Täpsusta');
+      assert(await sendBack.isDisabled(),'short reasons must not enable a decision');
+      await reason.fill(change.reason);
+      await activate(sendBack);
+      await text(detail,'Vajab parandamist');
+      await text(detail,change.reason);
+      await text(queue,empty);
+      assert.equal(await sendBack.count(),0);
+      assert.equal(await button(detail,'Kiida sisu heaks').count(),0);
+      await decode(admin);
+      await shot(admin,'returned');
+
+      current=owner;
+      await owner.bringToFront();
+      await activate(button(review,'Värskenda olekut'));
+      await text(review,'Vajab parandamist');
+      await text(review,change.reason);
+      await owner.reload();
+      await text(review,'Vajab parandamist');
+      await text(review,'Ülevaataja põhjendus');
+      await text(review,change.reason);
+      assert.equal(await submit.count(),0);
+      assert.equal(await description.inputValue(),original);
+      await decode(owner);
+      await shot(owner,'reason');
+
+      await description.fill(change.description);
+      await text(review,'Muudatused kontrolli saatmata');
+      assert(await submit.isDisabled(),'unsaved changes cannot be submitted');
+      await text(previewOf(owner),change.description);
+      await activate(button(owner,'Salvesta mustand'));
+      await text(review,'Vajab uut kontrolli');
+      await absent(review,change.reason);
+      await shot(owner,'saved');
+      await activate(submit);
+      await text(review,'Kontrollimisel');
+      await text(review,'Sihtlingi turvakontroll pole praegu saadaval.');
+      await absent(review,change.reason);
+      assert.equal(await submit.count(),0);
+      await shot(owner,'resubmitted');
+
+      current=admin;
+      await admin.bringToFront();
+      await activate(button(queue,'Värskenda loendit'));
+      await openSubmission(change.description);
+      await absent(detail,original);
+      await shot(admin,'revised');
+    }
     await activate(button(admin,'Kiida sisu heaks'));
     await text(admin,'Sisu heaks kiidetud');
-    await text(admin,'Sellel lehel ei ole kontrolli ootavaid reklaame.');
+    await text(queue,empty);
     assert.equal(await button(admin,'Kiida sisu heaks').count(),0);
     await text(admin,'Sihtlingi turvakontroll pole praegu saadaval.');
+    const expected=revise?change.description:original;
+    await text(preview,expected);
+    await absent(detail,change.reason);
+    await decode(admin);
     await shot(admin,'approved');
 
     current=owner;
@@ -124,14 +200,17 @@ async function runJourney({browser,profile,assets,localServer,output}) {
     await text(review,'Ülevaatus ei kuluta Energiat ega alusta tasulist reklaamiperioodi.');
     assert.equal(await button(review,'Saada kontrolli').count(),0);
     assert.equal(await owner.getByLabel('Pealkiri',{exact:true}).inputValue(),'Jalgrataste talvine hooldus');
-    await owner.locator('article img[src^="blob:"]').evaluate(image=>image.decode());
+    assert.equal(await description.inputValue(),expected);
+    await text(previewOf(owner),expected);
+    await absent(review,change.reason);
+    await decode(owner);
     await shot(owner,'readback');
     assert.deepEqual(errors,[]);
     const attempts=await admin.evaluate(()=>window.decisionAttempts);
-    assert.equal(attempts,1,'one decision fetch per approval');
+    assert.equal(attempts,revise?2:1,'one fetch per deliberate decision');
     const result={attempts,...scenario.verify()};
     assert(result.approvedVersionMatches);
-    console.log('JOURNEY PASS',name,JSON.stringify(result));
+    console.log(revise?'CORRECTION PASS':'JOURNEY PASS',name,JSON.stringify(result));
     return {name,width,...result};
   } catch(error) {
     console.error(name,scenario.calls,errors);
