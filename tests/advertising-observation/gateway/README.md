@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-26.12.2026 · Kinnituse kontroll pärast ühenduse katkemist
+26.12.2026 · Kahe eri reklaamijuhtumi samaaegne taastamine
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -372,6 +372,47 @@ Ligipääs lõpeb 24 tunni möödumisel. Aegunud tõendid koristab järgmine
 edukas kinnitamine. Ülevaatuse kustutamine eemaldab seotud kirjed kohe.
 Lugemine ei pikenda säilimist ega käivita koristust.
 
+## Kahe reklaamijuhtumi samaaegne taastamine
+
+Kui kahe kinnituse ajal katkes ühendus, saab haldur valida
+**Kontrolli mõlemat kinnitust**. Mõlemad lugemised algavad kohe.
+Varem vastuse saanud juhtum näitab oma tulemust ka siis, kui teine
+alles ootab. Iga tulemust saab endiselt kontrollida eraldi.
+Ühise nupuga ei saa kinnitada, blokeeringut eemaldada ega uut
+järelkontrolli tellida.
+
+- Ajutises PostgreSQL-is on kaks eri reklaamija heakskiidetud reklaami
+  ja kaks eri sihtaadressi. `pairedFixture.mjs` seob mõlemad sünteetilised
+  302-tõendid tegelike katsebroneeringutega. Teine suund lisandub ainult
+  taastamiskatsesse. Kohalik HTTPS-lüüs ja tõendi uuendamine kasutavad
+  endiselt ainult esimest suunda.
+- `recoveryCases` saab vahendajalt aktiivse seansi lugemise funktsiooni
+  ja matkitud kontrolliteenuse. Ühe kirjutuskaitstud päringuga saab
+  haldur kuni kaks tunnuse ja kuvatava numbri paari. Iga suuna puhul
+  eelistatakse ligipääsetavat aktiivset juhtumit. Eemaldatud blokeeringu
+  korral saab sama haldur kehtiva tõendi põhjal sama tunnuse taastada
+  kuni 24 tunni jooksul. Toimingutunnust, tulemust ega käsku see päring
+  ei tagasta.
+- Server seob läbipaistmatu võtme halduri, aktiivse profiili, ülevaatuse,
+  reklaamiversiooni, suunamise ja sihtkoha räsiga. Iga uus toiming nõuab
+  kehtivat ligipääsu. Kinnitus kontrollib lukustatud blokeeringut ja
+  sama järelkontrolli tõendit. Korduv toimingutunnus pöörab teise
+  eemaldamise tagasi. Ühe juhtumi tulemus ei tõenda teise eemaldamist.
+- `RedirectCasePair` kasutab kaht eraldi olekuhaldurit ja sama vahelehe
+  kaht eraldi kirjet. Kutsuja säilitab iga juhtumi lugemis- ja
+  tegevusfunktsioonid kaartide ümbertõstmisel ning vahetab need koos
+  seansiga. Vastus peab kandma õiget juhtumivõtit. Kinnituse ja selle
+  tulemuse puhul peab vastama ka toimingutunnus. Puuduv või võõras
+  tõend jätab tulemuse lahtiseks. Lugemine ei tühjenda naabri kirjet.
+- `pairedRecovery*.test.mjs` kontrollib muu hulgas mõlema kinnituse
+  vastuse kadumist, vaate ja vahendaja taasloomist, vastupidist järjekorda,
+  uut blokeeringut teisel aadressil, samal ajal sama tunnusega kinnitamist
+  ja õiguste kadumist. Kontrollitakse ka blokeeringu andmebaasirea versiooni,
+  vastuste kuuluvust ja muutumatut päringumahtu taastamise ajal.
+
+See on kahe eri sihtkohaga katse. Päris haldusleht ja avaldamine jäävad
+ühendamata. Päris Google’i teenust ega reklaamija lehte ei kasutata.
+
 ## Teenuse ühine ooteaeg
 
 Vahendaja kontrollib teenuse seisundit broneerimisel ja enne matkitud
@@ -465,9 +506,9 @@ Kontode, päevapiiride ja ümbersuunamiste sihitud katsed käivituvad Bashis nii
 node --test --test-concurrency=2 tests/advertising-observation/gateway/*.test.mjs
 ```
 
-Järgmisena katseta kahe eri reklaamijuhtumi samaaegset taastamist.
-Mõlema toimingutunnus ja tulemus peavad jääma õige juhtumi juurde ka siis,
-kui vastused saabuvad vastupidises järjekorras.
+Järgmisena katseta kaht reklaami, mis jõuavad samale sihtaadressile.
+Ühe reklaami kinnitus ei tohi tühistada sama sihtkoha teist lahendamata
+ohuteadet.
 
 Tehnilist tausta annavad [Linuxi filtrite juhend](https://docs.kernel.org/userspace-api/seccomp_filter.html),
 [seccomp ja TSYNC](https://man7.org/linux/man-pages/man2/seccomp.2.html),

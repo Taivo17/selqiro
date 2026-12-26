@@ -1,9 +1,10 @@
-// Test issuer for the single, known HTTPS redirect. A recheck is never
+// Disposable issuer for known fixture routes. A recheck is never
 // a navigation, a second socket grant, a direct ad lookup or a cache hit.
 import {createHash} from 'node:crypto';
 import helpers from '../../helpers/jobs-public-loader.cjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
 import {actionDeadline,lockedAction,reviewAuthority} from './redirectReview.mjs';
+import {recoveryCases} from './pairedRecovery.mjs';
 import {lockedBudget,charged} from './chargeReceipt.mjs';
 import {redirectUrl,targetHash,lockDestination,providerAvailable,recordAvailability} from './redirectProvider.mjs';
 
@@ -16,12 +17,18 @@ const {CONFIRMATION_WINDOW_MS} = load('src/entities/advertising-observation/mode
 const sourceKeys = ['user','identity','reviewId','reviewVersion','draftRevision','checkId','redirectId'];
 const keys = [...sourceKeys,'requestId'];
 
+const hash = url => createHash('sha256').update(url,'utf8').digest('hex');
+const otherOrigin = 'https://store.example.com/offer';
+const otherUrl = 'https://store.example.com/final';
+const otherHash = hash(otherUrl);
+
 export function routeSchema(sql) {
   if (nextAdRedirect([fixture.first],302,'/final').next!==redirectUrl ||
+      nextAdRedirect([otherOrigin],302,'/final').next!==otherUrl ||
       AD_LINK_SAFETY_POLICY_VERSION!=='web-risk-lookup-v1' || !Number.isSafeInteger(MAX_TRACE_AGE_MS))
     throw Error('unexpected_fixture_route');
-  const source = createHash('sha256').update(fixture.first,'utf8').digest('hex');
-  return sql.replaceAll('__SOURCE__',source).replaceAll('__TARGET__',targetHash)
+  return sql.replaceAll('__SOURCE__',hash(fixture.first)).replaceAll('__TARGET__',targetHash)
+    .replaceAll('__OTHER_SOURCE__',hash(otherOrigin)).replaceAll('__OTHER_TARGET__',otherHash)
     .replaceAll('__TRACE_MS__',String(MAX_TRACE_AGE_MS))
     .replaceAll('__RECEIPT_MS__',String(CONFIRMATION_WINDOW_MS));
 }
@@ -30,7 +37,7 @@ function command(input) {
   const c = Object.freeze(adDraftRecord(structuredClone(input),keys));
   if (!Object.values(c).every(adDraftUuid) || new Set(Object.values(c)).size!==keys.length)
     throw Error('invalid_recheck');
-  return c;
+  return Object.freeze({...c,targetHash});
 }
 
 async function current(client,c) {
@@ -40,20 +47,24 @@ async function current(client,c) {
     'SELECT public.observation_redirect_source($1,$2,$3,$4,$5,$6,$7) AS ok',sourceKeys.map(key => c[key]));
   await client.query('SET LOCAL ROLE NONE');
   if (checked.rows[0]?.ok!==true) return false;
-  if (!c.action) return true;
+  // Match the exact destination locked by SQL, even for the older
+  // command API which is restricted to the original fixture route.
   const bound = await client.query(`
-    SELECT 1 FROM advertising_observation_private.destination_hold
-    WHERE destination_sha256=$1 AND case_source=$2 AND case_hop=$3
-  `,[targetHash,c.checkId,c.redirectId]);
+    SELECT 1 FROM advertising_link_safety_private.jobs j
+    JOIN advertising_observation_private.destination_hold h
+      ON h.destination_sha256=advertising_observation_private.recovery_target(j.destination_sha256)
+    WHERE h.destination_sha256=$1 AND j.id=$2 AND j.review_id=$4
+      AND (NOT $5::boolean OR (h.case_source=$2 AND h.case_hop=$3))
+  `,[c.targetHash,c.checkId,c.redirectId,c.reviewId,!!c.action]);
   return bound.rowCount===1;
 }
 
-async function transaction(db,c,operation) {
+async function transaction(db,c,operation,settling=false) {
   const client = await db.connect();
   try {
     await client.query("BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='10s'");
-    if (!c) await lockDestination(client);
-    const value = (!c || await current(client,c)) && await operation(client);
+    if (settling) await lockDestination(client,c.targetHash);
+    const value = (settling || await current(client,c)) && await operation(client);
     await client.query(value ? 'COMMIT' : 'ROLLBACK');
     return value;
   } catch {
@@ -62,8 +73,8 @@ async function transaction(db,c,operation) {
   } finally {await client.end();}
 }
 
-async function retired(client) {
-  const result = await client.query('SELECT advertising_observation_private.retire_clear($1) AS ok',[targetHash]);
+async function retired(client,c) {
+  const result = await client.query('SELECT advertising_observation_private.retire_clear($1) AS ok',[c.targetHash]);
   return result.rows[0]?.ok===true;
 }
 
@@ -76,8 +87,8 @@ async function reserve(client,c,signal) {
       WHERE a.request_key=sha256(uuid_send($2::uuid)) OR (a.destination_sha256=h.destination_sha256
         AND a.expires_at>n AND h.recovery=advertising_observation_private.recheck_key(a.check_id))
     ) AND NOT EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs WHERE id=$2)
-  `,[targetHash,c.requestId]);
-  if (allowed.rowCount!==1 || !await providerAvailable(client) || !await retired(client)) return false;
+  `,[c.targetHash,c.requestId]);
+  if (allowed.rowCount!==1 || !await providerAvailable(client,c.targetHash) || !await retired(client,c)) return false;
   const budget = await lockedBudget(client);
   if (!budget || !await lockedAction(client,c,'recheck') || signal.aborted) return false;
   const [row] = (await client.query(`
@@ -85,7 +96,7 @@ async function reserve(client,c,signal) {
       (destination_sha256,request_key,actor_user_id,created_at)
     VALUES ($1,sha256(uuid_send($2::uuid)),$3,floor(extract(epoch FROM clock_timestamp())*1000)::bigint)
     RETURNING check_id,created_at
-  `,[targetHash,c.requestId,c.user])).rows;
+  `,[c.targetHash,c.requestId,c.user])).rows;
   if (!row || !adDraftUuid(row.check_id) || Object.values(c).includes(row.check_id) ||
       !await charged(client,budget,row,'fixture_recheck')) return false;
   // Attribute the debit inside this transaction without retaining the actor.
@@ -102,12 +113,12 @@ async function reserve(client,c,signal) {
       AND w.pending=advertising_observation_private.recheck_key($2) AND w.started_at IS NULL
       AND w.retry_at>floor(extract(epoch FROM clock_timestamp())*1000)::bigint
     RETURNING h.recovery=w.pending AND h.ticket IS NULL AND h.written_in IS NULL AS ok
-  `,[targetHash,row.check_id]);
+  `,[c.targetHash,row.check_id]);
   return bound.rows[0]?.ok===true && row.check_id;
 }
 
 async function start(client,c,id) {
-  if (!await providerAvailable(client)) return false;
+  if (!await providerAvailable(client,c.targetHash)) return false;
   const started = await client.query(`
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
     UPDATE advertising_observation_private.lookup_window w SET started_at=n,retry_at=n+60000
@@ -116,7 +127,7 @@ async function start(client,c,id) {
       AND h.recovery=w.pending AND w.pending=advertising_observation_private.recheck_key($2)
       AND w.started_at IS NULL AND w.retry_at>n AND h.written_in IS NULL
     RETURNING w.started_at
-  `,[targetHash,id]);
+  `,[c.targetHash,id]);
   const time = started.rows[0]?.started_at;
   if (!time) return false;
   const running = await client.query(`
@@ -130,7 +141,7 @@ async function start(client,c,id) {
 // Re-read after the start commit. A delayed acknowledgement, a new pause
 // or a revoked source must not cause a dispatch against a stale claim.
 async function ready(client,c,id,started) {
-  if (!await providerAvailable(client)) return false;
+  if (!await providerAvailable(client,c.targetHash)) return false;
   const [row] = (await client.query(`
     SELECT least(w.retry_at,h.observed_at+$5::bigint,(j.result->>'expiresAt')::bigint) AS deadline
     FROM advertising_observation_private.fixture_recheck a
@@ -148,7 +159,9 @@ async function lookup(c,id,started,until,provider,signal) {
   const sentAt = Date.now();
   if (!Number.isSafeInteger(until) || sentAt<started || sentAt>=until || signal.aborted)
     return {state:'interrupted',expiry:null,delay:0};
-  const request = Object.freeze({checkId:id,fromCheckId:c.checkId,destinationUrl:redirectUrl});
+  const destinationUrl = c.targetHash===targetHash ? redirectUrl : c.targetHash===otherHash ? otherUrl : null;
+  if (!destinationUrl) return {state:'interrupted',expiry:null,delay:0};
+  const request = Object.freeze({checkId:id,fromCheckId:c.checkId,destinationUrl});
   const stop = AbortSignal.any([signal,AbortSignal.timeout(4000)]);
   const cancelled = Promise.withResolvers();
   const abort = () => cancelled.resolve(null);
@@ -161,7 +174,7 @@ async function lookup(c,id,started,until,provider,signal) {
       const proof = adDraftRecord(structuredClone(raw),['checkId','fromCheckId','destinationUrl','policyVersion','result']);
       const result = parseAdLinkSafetyResult(proof.result);
       const now = Date.now();
-      if (proof.checkId===id && proof.fromCheckId===c.checkId && proof.destinationUrl===redirectUrl &&
+      if (proof.checkId===id && proof.fromCheckId===c.checkId && proof.destinationUrl===destinationUrl &&
           proof.policyVersion===AD_LINK_SAFETY_POLICY_VERSION && result.checkedAt>=sentAt &&
           result.checkedAt<=now && result.expiresAt>now && !stop.aborted && performance.now()<deadline)
         return {state:result.verdict==='threat_detected' ? 'threat' : 'clear',expiry:result.expiresAt,delay};
@@ -177,7 +190,7 @@ async function lookup(c,id,started,until,provider,signal) {
 
 // Settle even if authority has changed while the provider was working.
 // Recording a warning must not depend on continued admin availability.
-async function settle(client,id,started,{state,expiry,delay}) {
+async function settle(client,c,id,started,{state,expiry,delay}) {
   const guard = await client.query('SELECT 1 FROM advertising_link_safety_private.provider_state WHERE singleton FOR UPDATE');
   if (guard.rowCount!==1) return false;
   const window = await client.query(`
@@ -186,7 +199,7 @@ async function settle(client,id,started,{state,expiry,delay}) {
     WHERE destination_sha256=$1 AND pending=advertising_observation_private.recheck_key($2)
       AND started_at=$3 AND retry_at>floor(extract(epoch FROM clock_timestamp())*1000)::bigint
     RETURNING retry_at
-  `,[targetHash,id,started,state==='threat' ? expiry : 0]);
+  `,[c.targetHash,id,started,state==='threat' ? expiry : 0]);
   if (window.rowCount!==1) return false;
   const stored = await client.query(`
     UPDATE advertising_observation_private.fixture_recheck
@@ -202,7 +215,7 @@ async function settle(client,id,started,{state,expiry,delay}) {
     WHERE destination_sha256=$1 AND recovery=advertising_observation_private.recheck_key($2)
       AND written_in IS NULL AND ticket IS NULL
     RETURNING recover_after>=$3 AND (written_in IS NOT NULL)=$4 AS ok
-  `,[targetHash,id,window.rows[0].retry_at,state==='clear']);
+  `,[c.targetHash,id,window.rows[0].retry_at,state==='clear']);
   if (held.rows[0]?.ok!==true) return false;
   await recordAvailability(client,state,delay,started);
   return true;
@@ -211,16 +224,17 @@ async function settle(client,id,started,{state,expiry,delay}) {
 // Only a successful manual case confirmation produces a receipt. It must
 // survive readback before the same transaction can commit the removal.
 async function recordConfirmation(client,c) {
-  const values = [c.operationId,c.user,c.identity,c.reviewId,c.reviewVersion,c.draftRevision];
+  const values = [c.operationId,c.user,c.identity,c.reviewId,c.reviewVersion,c.draftRevision,
+    c.targetHash,c.redirectId,c.caseKey];
   await client.query(`
     DELETE FROM advertising_observation_private.confirmation_receipt
     WHERE confirmed_at<=floor(extract(epoch FROM statement_timestamp())*1000)::bigint-$1::bigint
   `,[CONFIRMATION_WINDOW_MS]);
   const inserted = await client.query(`
     INSERT INTO advertising_observation_private.confirmation_receipt
-      (operation_key,reviewer_key,review_id,review_version,draft_revision,confirmed_at)
+      (operation_key,reviewer_key,review_id,review_version,draft_revision,destination_sha256,incident_key,scope_key,confirmed_at)
     VALUES (sha256(uuid_send($1)),sha256(uuid_send($1)||uuid_send($2)||uuid_send($3)),
-      $4,$5,$6,floor(extract(epoch FROM statement_timestamp())*1000)::bigint)
+      $4,$5,$6,$7,advertising_observation_private.incident($8),$9,floor(extract(epoch FROM statement_timestamp())*1000)::bigint)
     ON CONFLICT DO NOTHING
   `,values);
   if (inserted.rowCount!==1) return false;
@@ -229,6 +243,7 @@ async function recordConfirmation(client,c) {
     WHERE operation_key=sha256(uuid_send($1))
       AND reviewer_key=sha256(uuid_send($1)||uuid_send($2)||uuid_send($3))
       AND review_id=$4 AND review_version=$5 AND draft_revision=$6
+      AND destination_sha256=$7 AND incident_key=advertising_observation_private.incident($8) AND scope_key=$9
       AND confirmed_at BETWEEN floor(extract(epoch FROM transaction_timestamp())*1000)::bigint
         AND floor(extract(epoch FROM statement_timestamp())*1000)::bigint
   `,values);
@@ -236,7 +251,7 @@ async function recordConfirmation(client,c) {
 }
 
 async function confirm(client,c,signal) {
-  if (!await providerAvailable(client) || !await retired(client) || !await current(client,c)) return false;
+  if (!await providerAvailable(client,c.targetHash) || !await retired(client,c) || !await current(client,c)) return false;
   if (!await lockedAction(client,c,'confirm') || signal.aborted) return false;
   const removed = await client.query(`
     WITH moment AS (SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint AS n)
@@ -250,13 +265,13 @@ async function confirm(client,c,signal) {
       AND h.ticket IS NULL AND h.written_in IS NOT NULL AND h.written_in<>pg_current_xact_id()
       AND NOT EXISTS (SELECT 1 FROM advertising_observation_private.lookup_window w
         WHERE w.destination_sha256=h.destination_sha256 AND (w.pending IS NOT NULL OR w.clear_key IS NOT NULL))
-  `,[targetHash,c.requestId,c.receipt ?? null,actionDeadline(c)]);
+  `,[c.targetHash,c.requestId,c.receipt ?? null,actionDeadline(c)]);
   if (removed.rowCount!==1 || signal.aborted) return false;
   if (c.action && !await recordConfirmation(client,c)) return false;
   const remaining = await client.query(`
     SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1
     UNION ALL SELECT 1 FROM advertising_observation_private.fixture_recheck WHERE destination_sha256=$1
-  `,[targetHash]);
+  `,[c.targetHash]);
   return remaining.rowCount===0 && !signal.aborted;
 }
 
@@ -269,13 +284,15 @@ export function recheckAuthority(db) {
     if (!started) return false;
     const until = await transaction(db,c,client => !signal.aborted && ready(client,c,id,started));
     const outcome = await lookup(c,id,started,until,provider,signal);
-    const saved = await transaction(db,null,client => settle(client,id,started,outcome));
+    const saved = await transaction(db,c,client => settle(client,c,id,started,outcome),true);
     return saved===true && outcome.state==='clear';
   }
 
   const complete = (c,signal) => transaction(db,c,client => confirm(client,c,signal));
   return {
     ...reviewAuthority(db,recheck,complete),
+    recoveryCases:(session,provider) => recoveryCases(db,session,provider,
+      scope => reviewAuthority(db,recheck,complete,scope)),
     async recheckRedirect(input,provider,signal=new AbortController().signal) {
       try {return await recheck(command(input),provider,signal);}
       catch {return false;}

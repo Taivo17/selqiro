@@ -8,11 +8,37 @@ ALTER TABLE advertising_observation_private.destination_hold
    (advertising_drafts_private.valid_id(case_source) AND
     advertising_drafts_private.valid_id(case_hop) AND case_source<>case_hop));
 
--- One supported origin and redirect in this trial. The caller supplies only
--- the authenticated account and its expected active identity. No directory,
--- arbitrary lookups, new authorization grants or mutation privileges.
-CREATE FUNCTION public.observation_find_redirect_case(actor uuid,ident uuid)
-RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+-- Keep the display label separate from the opaque case key. Neither
+-- identifies a user to the browser or serves as authorization.
+CREATE FUNCTION advertising_observation_private.incident(hop uuid)
+RETURNS bytea LANGUAGE sql IMMUTABLE STRICT SECURITY INVOKER SET search_path=pg_catalog AS $fn$
+ SELECT sha256(convert_to('case-display-v1','UTF8')||uuid_send(hop));
+$fn$;
+CREATE FUNCTION advertising_observation_private.case_key(
+ actor uuid,ident uuid,r advertising_review_private.reviews,incident bytea,target_hash text)
+RETURNS text LANGUAGE sql IMMUTABLE STRICT SECURITY INVOKER SET search_path=pg_catalog AS $fn$
+ SELECT encode(sha256(convert_to('case-scope-v1','UTF8')||uuid_send(actor)||uuid_send(ident)||
+   uuid_send(r.id)||uuid_send(r.version)||uuid_send(r.draft_revision)||incident||decode(target_hash,'hex')),'hex');
+$fn$;
+
+-- Recompute the binding on the current hold. No case is selected by
+-- position, a display label or an operation identifier.
+CREATE FUNCTION advertising_observation_private.held_key(
+ actor uuid,ident uuid,h advertising_observation_private.destination_hold)
+RETURNS text LANGUAGE sql STABLE STRICT SECURITY INVOKER SET search_path=pg_catalog AS $fn$
+ SELECT advertising_observation_private.case_key(actor,ident,r,
+   advertising_observation_private.incident(h.case_hop),h.destination_sha256)
+ FROM advertising_link_safety_private.jobs j
+ JOIN advertising_review_private.reviews r ON r.id=j.review_id AND r.draft_revision=j.draft_revision
+ WHERE j.id=h.case_source AND advertising_observation_private.recovery_target(j.destination_sha256)=h.destination_sha256;
+$fn$;
+REVOKE ALL ON FUNCTION advertising_observation_private.incident(uuid),
+ advertising_observation_private.case_key(uuid,uuid,advertising_review_private.reviews,bytea,text),
+ advertising_observation_private.held_key(uuid,uuid,advertising_observation_private.destination_hold)
+ FROM PUBLIC,anon,authenticated,service_role;
+
+CREATE FUNCTION advertising_observation_private.find_at(actor uuid,ident uuid,target_hash text)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path=pg_catalog AS $fn$
 DECLARE
  ref uuid;
  snapshot jsonb;
@@ -33,16 +59,23 @@ BEGIN
  FROM advertising_observation_private.destination_hold h
  JOIN advertising_link_safety_private.jobs j ON j.id=h.case_source
  JOIN advertising_review_private.reviews r ON r.id=j.review_id
- WHERE h.destination_sha256='__TARGET__' AND h.witness IS NOT NULL AND h.case_hop IS NOT NULL
-   AND j.destination_sha256='__SOURCE__' AND r.draft_revision=j.draft_revision;
+ WHERE h.destination_sha256=target_hash AND h.witness IS NOT NULL AND h.case_hop IS NOT NULL
+   AND advertising_observation_private.recovery_target(j.destination_sha256)=target_hash AND r.draft_revision=j.draft_revision;
  IF NOT FOUND OR snapshot IS NULL OR snapshot->'blocked' IS DISTINCT FROM 'true'::jsonb
     OR snapshot->'canNavigate' IS DISTINCT FROM 'false'::jsonb
     OR snapshot->'publishable' IS DISTINCT FROM 'false'::jsonb
  THEN RETURN NULL; END IF;
  -- Stable across renewal. A display label only, never accepted as input.
- RETURN jsonb_build_object('reference',upper(left(encode(sha256(
-    convert_to('case-display-v1','UTF8')||uuid_send(ref)),'hex'),12)), 'status',snapshot);
+ RETURN jsonb_build_object('reference',upper(left(encode(
+   advertising_observation_private.incident(ref),'hex'),12)), 'status',snapshot);
 END;
+$fn$;
+REVOKE ALL ON FUNCTION advertising_observation_private.find_at(uuid,uuid,text) FROM PUBLIC,anon,authenticated,service_role;
+
+-- Preserve the original single-case API. Never fall through to a sibling.
+CREATE FUNCTION public.observation_find_redirect_case(actor uuid,ident uuid)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+ SELECT advertising_observation_private.find_at(actor,ident,'__TARGET__');
 $fn$;
 REVOKE ALL ON FUNCTION public.observation_find_redirect_case(uuid,uuid) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.observation_find_redirect_case(uuid,uuid) TO service_role;

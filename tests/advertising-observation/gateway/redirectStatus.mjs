@@ -11,13 +11,17 @@ const context = [...actor,'reviewId','reviewVersion','draftRevision','checkId','
 
 // Trusted test issuer only. All reads use the same transaction boundary.
 // The authenticated session supplies actor and identity, never the browser.
-async function read(db,input,keys,sql,parse) {
+async function read(db,input,keys,sql,parse,scope) {
   let client;
   try {
     if (!input || typeof input!=='object' || Reflect.ownKeys(input).length!==keys.length) return null;
     const c = adDraftRecord(structuredClone(input),keys);
     const args = keys.map(key => c[key]);
     if (!args.every(adDraftUuid) || new Set(args).size!==keys.length) return null;
+    if (scope!==undefined) {
+      if (typeof scope!=='string' || !/^[0-9a-f]{64}$/.test(scope)) return null;
+      args.push(scope);
+    }
     client = await db.connect();
     await client.query("BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY; SET LOCAL statement_timeout='4s'");
     await client.query("SET LOCAL ROLE service_role; SET LOCAL request.jwt.claim.role='service_role'");
@@ -41,12 +45,30 @@ export function findRedirectCase(db,input) {
   return read(db,input,actor,'SELECT public.observation_find_redirect_case($1,$2) AS snapshot',readRedirectCase);
 }
 
-export function reviewRedirectCase(db,input) {
+export function recoveryHandles(db,input) {
+  return read(db,input,actor,'SELECT public.observation_recovery_cases($1,$2) AS snapshot',items => {
+    if (!Array.isArray(items) || items.length>2) return null;
+    const seen = new Set();
+    return items.map(item => {
+      const {caseKey,reference} = adDraftRecord(item,['caseKey','reference']);
+      if (typeof caseKey!=='string' || !/^[0-9a-f]{64}$/.test(caseKey) ||
+          typeof reference!=='string' || !/^[0-9A-F]{12}$/.test(reference) ||
+          seen.has(caseKey) || seen.has(reference)) throw Error('unbound_case');
+      seen.add(caseKey);
+      seen.add(reference);
+      return Object.freeze({caseKey,reference});
+    });
+  });
+}
+
+export function reviewRedirectCase(db,input,scope) {
+  if (scope!==undefined) return read(db,input,actor,
+    'SELECT public.observation_scoped_review($1,$2,$3) AS snapshot',readCaseReview,scope);
   return read(db,input,actor,'SELECT public.observation_review_redirect_case($1,$2) AS snapshot',readCaseReview);
 }
 
 // Separate read path. No confirmation proof, target or provider is accepted.
-export async function confirmationResult(db,session,input) {
+export async function confirmationResult(db,session,input,scope) {
   try {
     if (!session || typeof session!=='object' || Reflect.ownKeys(session).length!==2 ||
         !input || typeof input!=='object' || Reflect.ownKeys(input).length!==1) return null;
@@ -54,7 +76,8 @@ export async function confirmationResult(db,session,input) {
     const {operationId} = adDraftRecord(structuredClone(input),['operationId']);
     if (!isOperationId(operationId)) return null;
     return await read(db,{...principal,operationId},[...actor,'operationId'],
-      'SELECT public.observation_confirmation_result($1,$2,$3) AS snapshot',
-      value => readConfirmationResult(value,operationId));
+      scope===undefined ? 'SELECT public.observation_confirmation_result($1,$2,$3) AS snapshot' :
+        'SELECT public.observation_scoped_result($1,$2,$3,$4) AS snapshot',
+      value => readConfirmationResult(value,operationId),scope);
   } catch {return null;}
 }

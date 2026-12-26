@@ -8,11 +8,11 @@ export const targetHash = createHash('sha256').update(redirectUrl,'utf8').digest
 
 // Use the same URL lock name and lock order as the direct claim. These are
 // short transactions. No network request is performed while holding a lock.
-export async function lockDestination(client) {
+export async function lockDestination(client,destination=targetHash) {
   await client.query(`
     SELECT pg_advisory_xact_lock(hashtextextended(
       'advertising-link-safety-url:'||$1::text||':web-risk-lookup-v1',0))
-  `,[targetHash]);
+  `,[destination]);
 }
 
 export async function lockTarget(client) {
@@ -25,7 +25,7 @@ export async function lockTarget(client) {
 
 // The normal path also requires absence of a hold. Recovery instead
 // requires its own bound hold, checked under the same destination lock.
-export async function providerAvailable(client) {
+export async function providerAvailable(client,destination=targetHash) {
   const guard = await client.query(`
     SELECT 1 FROM advertising_link_safety_private.provider_state
     WHERE singleton FOR UPDATE
@@ -40,7 +40,7 @@ export async function providerAvailable(client) {
         AND (state='running' OR (cached_threat->>'expiresAt')::bigint>n
           OR (result->>'verdict'='threat_detected' AND (result->>'expiresAt')::bigint>n))
     )
-  `,[targetHash]);
+  `,[destination]);
   return allowed.rowCount === 1;
 }
 

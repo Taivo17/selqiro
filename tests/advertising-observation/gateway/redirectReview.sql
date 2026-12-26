@@ -18,24 +18,45 @@ REVOKE ALL ON FUNCTION advertising_observation_private.case_proof(
 
 -- Discovery still uses its existing read-only role, actor, review and
 -- witness checks. A read does not reserve anything, even when a step exists.
-CREATE FUNCTION public.observation_review_redirect_case(actor uuid,ident uuid)
-RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+CREATE FUNCTION advertising_observation_private.review_at(actor uuid,ident uuid,target_hash text)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path=pg_catalog AS $fn$
 DECLARE
  found_case jsonb; proposed jsonb; kind text; issued bigint; proof text;
 BEGIN
- found_case:=public.observation_find_redirect_case(actor,ident);
+ found_case:=advertising_observation_private.find_at(actor,ident,target_hash);
  IF found_case IS NULL THEN RETURN NULL; END IF;
  kind:=found_case#>>'{status,next}';
  IF kind IN ('recheck','confirm') THEN
    issued:=(found_case#>>'{status,asOf}')::bigint;
    SELECT advertising_observation_private.case_proof(actor,ident,h,kind,issued)
      INTO proof FROM advertising_observation_private.destination_hold h
-     WHERE h.destination_sha256='__TARGET__';
+     WHERE h.destination_sha256=target_hash;
    IF proof IS NULL THEN RETURN NULL; END IF;
    proposed:=jsonb_build_object('kind',kind,'issuedAt',issued,'proof',proof);
  END IF;
  RETURN jsonb_build_object('record',found_case,'action',proposed);
 END;
+$fn$;
+REVOKE ALL ON FUNCTION advertising_observation_private.review_at(uuid,uuid,text) FROM PUBLIC,anon,authenticated,service_role;
+
+CREATE FUNCTION public.observation_scoped_review(actor uuid,ident uuid,scope text)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+DECLARE target_hash text;
+BEGIN
+ PERFORM advertising_drafts_private.require_service();
+ SELECT h.destination_sha256 INTO target_hash FROM advertising_observation_private.destination_hold h
+ WHERE h.destination_sha256 IN ('__TARGET__','__OTHER_TARGET__')
+   AND advertising_observation_private.held_key(actor,ident,h)=scope;
+ IF NOT FOUND THEN RETURN NULL; END IF;
+ RETURN advertising_observation_private.review_at(actor,ident,target_hash);
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.observation_scoped_review(uuid,uuid,text) FROM PUBLIC,anon,authenticated,service_role;
+GRANT EXECUTE ON FUNCTION public.observation_scoped_review(uuid,uuid,text) TO service_role;
+
+CREATE FUNCTION public.observation_review_redirect_case(actor uuid,ident uuid)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+ SELECT advertising_observation_private.review_at(actor,ident,'__TARGET__');
 $fn$;
 REVOKE ALL ON FUNCTION public.observation_review_redirect_case(uuid,uuid) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.observation_review_redirect_case(uuid,uuid) TO service_role;

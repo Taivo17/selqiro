@@ -11,6 +11,7 @@ DECLARE
  h advertising_observation_private.destination_hold%ROWTYPE;
  w advertising_observation_private.lookup_window%ROWTYPE;
  a advertising_observation_private.fixture_recheck%ROWTYPE;
+ origin_hash text; target_hash text;
  payload jsonb; url_text text; cause text; action text; gate text;
  source_until bigint; target_until bigint; observation_until bigint; provider_until bigint;
  daily_until bigint; running_until bigint; waiting_until bigint; redirect_live boolean; source_ok boolean;
@@ -31,14 +32,16 @@ BEGIN
  WHERE id=review AND version=expected AND draft_revision=revision AND status='approved';
  IF NOT FOUND OR advertising_review_private.owner_available(r.user_id,r.identity_id) IS NOT TRUE
     OR advertising_review_private.is_current(r) IS NOT TRUE
-    OR advertising_link_safety_private.destination(r) IS DISTINCT FROM '__SOURCE__'
  THEN RETURN NULL; END IF;
- SELECT * INTO h FROM advertising_observation_private.destination_hold WHERE destination_sha256='__TARGET__';
+ origin_hash:=advertising_link_safety_private.destination(r);
+ target_hash:=advertising_observation_private.recovery_target(origin_hash);
+ IF target_hash IS NULL THEN RETURN NULL; END IF;
+ SELECT * INTO h FROM advertising_observation_private.destination_hold WHERE destination_sha256=target_hash;
  IF NOT FOUND OR h.witness IS NULL OR h.response_status IS DISTINCT FROM 302 OR h.observed_at>n
  THEN RETURN NULL; END IF;
  SELECT * INTO prior FROM advertising_link_safety_private.jobs
  WHERE id=source_id AND review_id=review AND draft_revision=revision AND snapshot_sha256=r.snapshot_sha256
-   AND destination_sha256='__SOURCE__' AND policy_version='web-risk-lookup-v1'
+   AND destination_sha256=origin_hash AND policy_version='web-risk-lookup-v1'
    AND source='lookup' AND state='completed' AND cached_threat IS NULL AND finished_at<=h.observed_at
    AND result->>'verdict'='no_known_threats' AND advertising_link_safety_private.result_ok(result)
    AND (result->>'checkedAt')::bigint<=h.observed_at AND (result->>'expiresAt')::bigint>h.observed_at;
@@ -57,12 +60,12 @@ BEGIN
 
  SELECT * INTO latest FROM advertising_link_safety_private.jobs
  WHERE review_id=review AND draft_revision=r.draft_revision AND snapshot_sha256=r.snapshot_sha256
-   AND destination_sha256='__SOURCE__' AND policy_version='web-risk-lookup-v1'
+   AND destination_sha256=origin_hash AND policy_version='web-risk-lookup-v1'
  ORDER BY created_at DESC,id DESC LIMIT 1;
  IF NOT FOUND OR latest.created_at>n OR EXISTS (
    SELECT 1 FROM advertising_link_safety_private.jobs j WHERE j.review_id=review
    AND j.draft_revision=r.draft_revision AND j.snapshot_sha256=r.snapshot_sha256
-   AND j.destination_sha256='__SOURCE__' AND j.created_at=latest.created_at AND j.id<>latest.id
+   AND j.destination_sha256=origin_hash AND j.created_at=latest.created_at AND j.id<>latest.id
  ) THEN RETURN NULL; END IF;
  SELECT blocked_until INTO provider_until FROM advertising_link_safety_private.provider_state WHERE singleton;
  IF NOT FOUND THEN RETURN NULL; END IF;
@@ -75,7 +78,7 @@ BEGIN
  SELECT max(greatest((j.cached_threat->>'expiresAt')::bigint,
    CASE WHEN j.result->>'verdict'='threat_detected' OR (j.review_id=review AND j.draft_revision=r.draft_revision
      AND j.snapshot_sha256=r.snapshot_sha256 AND j.state='completed') THEN (j.result->>'expiresAt')::bigint END))
- INTO source_until FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256='__SOURCE__';
+ INTO source_until FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256=origin_hash;
 
  redirect_live:=h.observed_at>n-__TRACE_MS__;
  source_ok:=latest.source='lookup' AND latest.state='completed' AND latest.cached_threat IS NULL
@@ -94,11 +97,11 @@ BEGIN
    ELSE 'unverified' END;
  action:='review';
  SELECT max(j.created_at+60000) INTO running_until FROM advertising_link_safety_private.jobs j
- WHERE j.destination_sha256 IN ('__SOURCE__','__TARGET__') AND j.state='running';
+ WHERE j.destination_sha256 IN (origin_hash,target_hash) AND j.state='running';
  IF running_until IS NOT NULL THEN
    cause:=CASE WHEN running_until>n THEN 'checking' ELSE 'interrupted' END;
- ELSIF EXISTS (SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256='__SOURCE__')
-    OR EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256='__SOURCE__'
+ ELSIF EXISTS (SELECT 1 FROM advertising_observation_private.destination_hold WHERE destination_sha256=origin_hash)
+    OR EXISTS (SELECT 1 FROM advertising_link_safety_private.jobs j WHERE j.destination_sha256=origin_hash
       AND ((j.cached_threat->>'expiresAt')::bigint>n
         OR (j.result->>'verdict'='threat_detected' AND (j.result->>'expiresAt')::bigint>n))) THEN
    cause:='source_blocked';
@@ -132,7 +135,7 @@ BEGIN
  END IF;
  IF action='check_source' THEN
    SELECT greatest(source_until,max(retry_at)) INTO source_until FROM advertising_observation_private.lookup_window
-     WHERE destination_sha256='__SOURCE__';
+     WHERE destination_sha256=origin_hash;
  ELSE source_until:=NULL; END IF;
  IF action='confirm' THEN
    -- Confirmation consumes no new lookup. Its normal one-minute dispatch
