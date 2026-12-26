@@ -60,7 +60,7 @@ export default function AdvertisingOwnerReview({owner, lease, ready, draft, draf
         : draftState.dirty ? <><p className="font-bold">{t("unsaved")}</p><p className="mt-2 text-sm leading-6 text-neutral-600">{t("unsavedHelp")}</p></>
           : currentReview ? <ReviewStatus review={currentReview} />
             : <><p className="font-bold">{t(state.review ? "stale" : "none")}</p>
-              {state.review ? <p className="mt-2 text-sm leading-6 text-neutral-600">{t("staleHelp")}</p> : null}</>}
+              {state.review && canSubmit ? <p className="mt-2 text-sm leading-6 text-neutral-600">{t("staleHelp")}</p> : null}</>}
     </div>
     {changedElsewhere ? <div role="alert" className="mt-3 rounded-2xl bg-amber-50 p-4">
       <p className="text-sm leading-6 text-amber-950">{t("changedElsewhere")}</p>
