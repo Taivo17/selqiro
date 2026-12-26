@@ -21,8 +21,10 @@ const actor={expectedUserId:id(ownerPage?19:1),expectedIdentityId:id(ownerPage?2
 const lease=new AdvertisingDraftOwnerLease();
 const context={owner:lease.bind(actor),lease,ready:true,anonymous:false,error:null,refresh:()=>{}};
 export function useFixtureOwner(){return context;}
+const language=location.hash==="#en" ? "en" : "et";
+document.documentElement.lang=language;
 export function useFixtureTranslation<K extends string>(catalog:MessageCatalog<K>){
-  return {language:"et" as const,t:(key:K,params?:TranslationParams)=>getCatalogTranslation("et",catalog,key,params)};
+  return {language,t:(key:K,params?:TranslationParams)=>getCatalogTranslation(language,catalog,key,params)};
 }
 
 const {bytes,sha256,width,height}=window.testPhoto;

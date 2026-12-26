@@ -41,6 +41,13 @@ Reklaamija ja haldur kasutavad kumbki oma seanssi kogu katse vältel.
 4. Haldur kiidab parandatud versiooni heaks. Reklaamija värskendab olekut
    ja avab lehe uuesti. Säilivad heakskiit, muudetud tekst ja algne pilt.
 
+Salvestatud muudatuse juhist kontrollitakse eesti ja inglise keeles.
+Sama reklaamija teine vaade jääb enne muudatust avatuks. Vana versiooni
+puhul tuleb laadida salvestatud mustand. Uue versiooni saatmise juhis ilmub
+alles siis, kui „Saada kontrolli“ on kasutatav. Uue salvestamata muudatuse
+tegemisel kaob juhis ja saatmine on keelatud. Katsevaate `#en` valib ainult
+kasutajaliidese keele. See ei muuda ülevaatuse suhtluskeelt.
+
 320 ja 390 piksli laiuses vaates katkestatakse lõpliku heakskiidu vastus
 samamoodi kui esimese katse puhul. Kontrollitakse kummagi otsuse seost
 õige versiooniga ning ühte rakenduse päringut otsuse kohta. Tulemused on

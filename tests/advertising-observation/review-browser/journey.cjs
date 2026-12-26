@@ -156,19 +156,57 @@ async function runJourney({browser,profile,assets,localServer,output,revise=fals
       await decode(owner);
       await shot(owner,'reason');
 
+      // Keep another view of the same draft open while its owner saves a correction.
+      const savedEt='Muudatused on salvestatud. Saada uus versioon kontrolli.';
+      const savedEn='Your changes have been saved. Send the new version for review.';
+      const english=current=await visit('owner#en');
+      const enReview=english.getByRole('region',{name:'Advertisement review',exact:true});
+      const enSubmit=button(enReview,'Send for review');
+      await text(enReview,'Changes needed');
+      await absent(enReview,savedEn);
+      current=owner;
+      await owner.bringToFront();
       await description.fill(change.description);
       await text(review,'Muudatused kontrolli saatmata');
       assert(await submit.isDisabled(),'unsaved changes cannot be submitted');
+      await absent(review,savedEt);
       await text(previewOf(owner),change.description);
       await activate(button(owner,'Salvesta mustand'));
       await text(review,'Vajab uut kontrolli');
       await absent(review,change.reason);
+      await text(review,savedEt);
+      assert(await button(owner,'Salvesta mustand').isDisabled());
+      assert(await submit.isEnabled());
       await shot(owner,'saved');
+
+      current=english;
+      await english.bringToFront();
+      await activate(button(enReview,'Refresh status'));
+      const reload=button(enReview,'Load saved draft');
+      await reload.waitFor();
+      await absent(enReview,savedEn);
+      assert(await enSubmit.isDisabled());
+      await activate(reload);
+      await text(enReview,savedEn);
+      assert(await button(english,'Save draft').isDisabled());
+      assert(await enSubmit.isEnabled());
+      const enDescription=english.getByLabel('Short description',{exact:true});
+      assert.equal(await enDescription.inputValue(),change.description);
+      await shot(english,'saved-en');
+      await enDescription.fill(original);
+      await text(enReview,'Changes not submitted');
+      await absent(enReview,savedEn);
+      assert(await enSubmit.isDisabled());
+      await english.close();
+
+      current=owner;
+      await owner.bringToFront();
       await activate(submit);
       await text(review,'Kontrollimisel');
       await text(review,'Sihtlingi turvakontroll pole praegu saadaval.');
       await absent(review,change.reason);
       assert.equal(await submit.count(),0);
+      await absent(review,savedEt);
       await shot(owner,'resubmitted');
 
       current=admin;
