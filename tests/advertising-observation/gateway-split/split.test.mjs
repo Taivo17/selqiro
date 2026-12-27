@@ -13,6 +13,7 @@ import {admin,invoke} from '../../advertising-review-hardening/sql/fixture.mjs';
 import {approvedObservation,observationDatabase} from '../sql/fixture.mjs';
 import {prepareAnalyzer} from '../gateway/analyzer.mjs';
 import {compileFirewall} from '../gateway/firewall.mjs';
+import {runRedirect,redirectModes} from './redirect-probe.mjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
 
 const loopback='127.0.0.1';
@@ -45,7 +46,7 @@ function compileGuard(directory) {
 function start(name,directory,children) {
   const child=fork(join(import.meta.dirname,name),[],{
     cwd:directory,env,execArgv:name==='broker.mjs'?lockedArgs:[],
-    stdio:['ignore','ignore','ignore','ipc'],timeout:25_000,killSignal:'SIGKILL',
+    stdio:['ignore','ignore','ignore','ipc'],timeout:name==='origin-child.mjs'?65_000:25_000,killSignal:'SIGKILL',
   });
   const closed=once(child,'close');
   children.set(child,closed);
@@ -119,12 +120,13 @@ async function originCount(child,finish=false) {
 
 // No user-selected IDs, target, SQL, method parameters or handles on IPC.
 // Use the original private reservation on the driver's existing connection.
-async function issue(db,args,setup,children,mode) {
+async function issue(db,args,setup,children,mode,leg) {
   const {child,closed}=start('broker.mjs',setup.directory,children);
   const [ready,handle]=await once(child,'message',until(7000));
   assert.ok(!handle && ready==='waiting');
   const inheritedClientSockets=checkInheritance(child);
   const actions=[];
+  let atDial, armed=false;
   let busy=false, result, failed=false, reservation, reads=0;
   const reject=()=>{failed=true;child.kill('SIGKILL');};
   child.on('message',async (message,handle)=>{
@@ -133,6 +135,17 @@ async function issue(db,args,setup,children,mode) {
     if (actions.length===0) {
       if (message!=='both-protected') return reject();
       actions.push(message);
+      return;
+    }
+    if (message && typeof message==='object' && Object.hasOwn(message,'localPort')) {
+      if (!leg?.arm || armed || reads!==2 || !atDial || Object.keys(message).length!==1) return reject();
+      busy=true;
+      try {
+        await leg.arm(message,atDial);
+        armed=true;
+        child.send('armed',err=>{if(err) reject();});
+      } catch {reject();}
+      finally {busy=false;}
       return;
     }
     if (message!=='take' && message!=='read') {
@@ -144,14 +157,16 @@ async function issue(db,args,setup,children,mode) {
     try {
       let lease;
       if (message==='take' && actions.length===1) {
-        lease=await invoke(db,'observation_take',args);
-        reservation=lease?.reservationId;
+        lease=leg ? await leg.transport.take(leg.signal) : await invoke(db,'observation_take',args);
+        reservation=leg?.witness ? lease?.plan?.reservationId : lease?.reservationId;
       } else if (message==='read' && reservation && ++reads<=4) {
         if (mode==='revoked' && reads===2) {
           const change=await db.query('UPDATE public.admin_users SET is_active=false WHERE user_id=$1',[admin.user]);
           assert.equal(change.rowCount,1);
         }
-        lease=await invoke(db,'observation_read',[...args,reservation]);
+        lease=leg ? await leg.transport.read(reservation,leg.signal)
+          : await invoke(db,'observation_read',[...args,reservation]);
+        if (leg?.arm && reads===2) atDial=lease;
       } else return reject();
       actions.push(message);
       if (!child.connected) return reject();
@@ -160,21 +175,25 @@ async function issue(db,args,setup,children,mode) {
     finally {busy=false;}
   });
   const {directory,...input}=setup;
+  if (leg) Object.assign(input,{watch:Boolean(leg.arm),witness:leg.witness});
   child.send(input);
   const ended=await closed;
   assert.deepEqual(ended,[0,null],'broker exit '+(ended[0]??'signal')+' after '+actions.join(','));
   assert.ok(!failed && !busy);
   const [reason,count]={
     direct:['manual_review_required',4], replay:['reservation_required',0],
-    revoked:['authority_changed',2],
+    revoked:['authority_changed',2], offer:['redirect_checks_required',3],
+    late:['authority_changed',2], landing:['manual_review_required',4],
   }[mode];
   assert.deepEqual(actions,['both-protected','take',...Array(count).fill('read')]);
-  const expected={spent:mode==='direct',reply:{reason,redirectCount:0,canNavigate:false,publishable:false}};
+  assert.equal(armed,Boolean(leg?.arm));
+  const spent=['direct','offer','landing'].includes(mode);
+  const expected={spent,reply:{reason,redirectCount:leg?1:0,canNavigate:false,publishable:false}};
   assert.ok(isDeepStrictEqual(result,expected),'incorrect or overbroad broker result');
-  return {reads,reason,inheritedClientSockets};
+  return leg ? result.reply : {reads,reason,inheritedClientSockets};
 }
 
-async function scenario(revoked) {
+async function scenario(revoked,redirect) {
   const build=prepareAnalyzer();
   const children=new Map(), sites=[];
   let db;
@@ -200,7 +219,20 @@ async function scenario(revoked) {
     assert.equal(new X509Certificate(site.cert).checkHost('shop.example.com'),'shop.example.com');
     const setup={directory,...site,binding,probes:[db.socketPath,...sites.map(s=>s.port)]};
 
-    await control(db,sites,file,value);
+    const positive=()=>control(db,sites,file,value);
+    if (redirect) {
+      const probe=await runRedirect({
+        db,args,setup,child,mode:redirect,positive,sites,
+        startLeg:(mode,leg)=>issue(db,args,setup,children,mode,leg),
+        snapshot:()=>originCount(child),
+      });
+      const totals=await originCount(child,true);
+      assert.deepEqual(await closed,[0,null]);
+      assert.deepEqual(totals,probe.origin);
+      ensureOffline();
+      return probe;
+    }
+    await positive();
     const baseline=db.accepted();
     const counts=()=>[db.accepted()-baseline,...sites.map(s=>s.hits-1)];
     const modes=revoked?['revoked']:['direct','replay'];
@@ -243,6 +275,13 @@ for (const revoked of [false,true]) {
     'isolated broker and replay together cause exactly one authorized GET', {timeout:55_000},async()=>{
     const result=await scenario(revoked);
     console.log('Split results',JSON.stringify(result));
+  });
+}
+
+for (const mode of redirectModes) {
+  test('private socket, protected 302 redirect: '+mode,{timeout:90_000},async()=>{
+    const result=await scenario(false,mode);
+    console.log('Redirect results',JSON.stringify(result));
   });
 }
 

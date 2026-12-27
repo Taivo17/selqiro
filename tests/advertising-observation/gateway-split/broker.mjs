@@ -36,7 +36,8 @@ function unreadable() {
   catch (e) {return e.code==='EPERM';}
 }
 
-async function run({port,cert,binding,probes}) {
+async function run({port,cert,binding,probes,watch=false,witness}) {
+  if (typeof watch!=='boolean' || (watch && witness)) fail();
   if ([5432,6543].includes(port) || !Array.isArray(probes) || probes.length!==3 ||
       typeof probes[0]!=='string' || !/^\/tmp\/selqiro-advertising-fixture-[A-Za-z0-9]{6}\/\.s\.PGSQL\.5432$/.test(probes[0]) ||
       new Set([port,...probes.slice(1)]).size!==3 ||
@@ -93,11 +94,19 @@ async function run({port,cert,binding,probes}) {
           socket.remoteAddress!=='127.0.0.1' || socket.destroyed || signal.aborted) fail();
       socket.on('error',()=>socket.destroy());
       socket.pause();
+      if (watch) {
+        // Wait until the independent origin is observing this specific peer.
+        // Never send a URL, a socket or credentials to the issuer.
+        const armed=once(process,'message',{signal:AbortSignal.any([signal,AbortSignal.timeout(3000)])});
+        process.send({localPort:socket.localPort});
+        const [confirmation,handle]=await armed;
+        if (handle || confirmation!=='armed' || signal.aborted) fail();
+      }
       return socket;
     },
   };
   const transport={take:()=>ask('take'),read:()=>ask('read')};
-  const reply=await launch({directory:dir,port,cert},binding,transport,
+  const reply=await launch({directory:dir,port,cert,witness},binding,transport,
     AbortSignal.timeout(11_000),undefined,isolated);
   if (!ready) fail();
   if (!spent) helper.send('end');

@@ -73,6 +73,22 @@ async function claimGrant(client,parent,check) {
 }
 
 async function requireFixture(db) {
+  // Accept only this fixture's local Unix socket, never a generic pathname
+  // or an ambiguous endpoint. The original TCP checks remain independent.
+  if (Object.hasOwn(db,'socketPath')) {
+    if (Object.hasOwn(db,'port') || typeof db.socketPath!=='string' ||
+        !/^\/tmp\/selqiro-advertising-fixture-[A-Za-z0-9]{6}\/\.s\.PGSQL\.5432$/.test(db.socketPath))
+      throw Error('disposable_fixture_required');
+    const local = await db.query(`
+      SELECT 1 WHERE inet_server_addr() IS NULL AND inet_client_addr() IS NULL
+        AND current_setting('listen_addresses')=''
+        AND current_setting('port')='5432'
+        AND current_setting('unix_socket_directories')=$1
+        AND current_setting('data_directory')=($1 || '/data')
+    `,[db.socketPath.slice(0,db.socketPath.lastIndexOf('/'))]);
+    if (local.rowCount !== 1) throw Error('disposable_fixture_required');
+    return;
+  }
   const local = await db.query(`
     SELECT 1 WHERE inet_server_addr() = inet '127.0.0.1' AND inet_server_port() = $1
       AND current_setting('data_directory') ~ '/selqiro-advertising-fixture-[a-zA-Z0-9]+/data$'

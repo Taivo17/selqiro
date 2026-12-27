@@ -49,20 +49,42 @@ export async function createNativeDatabase({countConnections=false,privateSocket
   const log=directory+'/server.log';
   const flags=countConnections?' -c log_connections=on -c log_line_prefix=fixture-':'';
   const endpoint=privateSocket?"-h '' -k "+directory+" -c unix_socket_permissions=0700":"-k '' -h 127.0.0.1";
-  command('pg_ctl',['-D',directory+'/data','-l',log,'-o',endpoint+' -p '+port+flags,'-w','start']);started=true;
-  if(privateSocket){
-   const dir=fs.lstatSync(directory),socket=fs.lstatSync(socketPath);
-   assert.ok(dir.isDirectory() && socket.isSocket(),'expected private Unix socket');
-   for(const entry of [dir,socket]){
-    assert.equal(entry.uid,process.getuid());
-    assert.equal(entry.mode & 0o777,0o700);
+  const start=()=>{
+   command('pg_ctl',['-D',directory+'/data','-l',log,'-o',endpoint+' -p '+port+flags,'-w','start']);started=true;
+   if(privateSocket){
+    const dir=fs.lstatSync(directory),socket=fs.lstatSync(socketPath);
+    assert.ok(dir.isDirectory() && socket.isSocket(),'expected private Unix socket');
+    for(const entry of [dir,socket]){
+     assert.equal(entry.uid,process.getuid());
+     assert.equal(entry.mode & 0o777,0o700);
+    }
    }
-  }
+  };
+  start();
   // Keep the immutable bootstrap identity separate so tests can model the
   // hosted postgres role without superuser policy-management authority.
   const bootstrap=await connect('bootstrap');
   await bootstrap.query('CREATE ROLE postgres LOGIN SUPERUSER CREATEDB CREATEROLE BYPASSRLS; ALTER DATABASE postgres OWNER TO postgres;');
-  const client=await connect();
+  let client=await connect();
+  // Only for the private fixture. Stop every client and the postmaster itself.
+  // Reopen the same data directory without replaying setup or issuing a grant.
+  const instance=async()=>{
+   const {rows:[row]}=await client.query(`SELECT system_identifier::text AS cluster,
+     pg_postmaster_start_time()::text AS boot FROM pg_control_system()`);
+   assert.ok(row.cluster && row.boot);
+   return row;
+  };
+  const restart=async()=>{
+   assert.ok(privateSocket && started);
+   const before=await instance();
+   await Promise.all(clients.splice(0).map(c=>c.end()));
+   command('pg_ctl',['-D',directory+'/data','-m','fast','-w','stop']);started=false;
+   assert.ok(!fs.existsSync(socketPath) && !fs.existsSync(directory+'/data/postmaster.pid'));
+   start();
+   client=await connect();
+   const after=await instance();
+   assert.ok(after.cluster===before.cluster && after.boot!==before.boot,'same cluster must have a new boot');
+  };
   // PostgreSQL 17 logs Unix connections without a port. Count arrivals
   // before authentication on both transports. Never expose the private log.
   const accepted=()=>fs.readFileSync(log,'utf8').match(/^fixture-LOG:\s+connection received: host=/gm)?.length ?? 0;
@@ -70,7 +92,7 @@ export async function createNativeDatabase({countConnections=false,privateSocket
   return {
    query:(sql,args=[])=>client.query(sql,args),
    exec:async sql=>{const result=await client.query(sql);return Array.isArray(result)?result:[result];},
-   connect,close,...(privateSocket?{socketPath}:{port}),
+   connect,close,...(privateSocket?{socketPath,restart}:{port}),
    ...(countConnections?{accepted}:{}),
   };
  }catch(error){await close();throw error;}
