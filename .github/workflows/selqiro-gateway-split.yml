@@ -1,0 +1,23 @@
+name: Private socket and one-port gateway
+on:
+  push:
+    branches: [work/reklaami-turvaluusi-konteiner-20261227]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 10
+      - name: Verify the selected commit and run offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          bash tests/advertising-observation/gateway-split/container.sh

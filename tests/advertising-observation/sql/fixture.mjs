@@ -7,8 +7,8 @@ import {
   claimLink, finishLink, noMatch, admin,
 } from '../../advertising-review-hardening/sql/fixture.mjs';
 
-export async function observationDatabase({bridge=true}={}) {
-  const db = await createNativeDatabase();
+export async function observationDatabase({bridge=true,countConnections=false,privateSocket=false}={}) {
+  const db = await createNativeDatabase({countConnections,privateSocket});
   try {
     await setup(db);
     for (const file of ['advertising-lookup-budget-v1/changes.sql','advertising-observation-v1/candidate.sql'])

@@ -1,7 +1,6 @@
 // Fixed local origin only. The gateway never supplies a destination, port
 // or reservation identifier. The broker owns both the choice and the socket.
-import {createConnection} from 'node:net';
-import {once} from 'node:events';
+import {connectOrigin} from './loopback.mjs';
 import {createRequire} from 'node:module';
 
 const {loader} = createRequire(import.meta.url)('../../helpers/jobs-public-loader.cjs');
@@ -9,26 +8,9 @@ const load = loader();
 const {redirectObservationAuthority} = load('src/server/advertising-destination/redirectAuthority.ts');
 const {directObservationAuthority} = load('src/server/advertising-destination/directAuthority.ts');
 
-async function connectOrigin(port, signal) {
-  const socket = createConnection({host:'127.0.0.1',family:4,port,signal});
-  // The promise listener is removed on abort or successful connect. Keep
-  // a reset or late abort during IPC transfer local to this one socket.
-  socket.on('error', () => socket.destroy());
-  socket.pause();
-  try {
-    await once(socket,'connect',{signal});
-    if (socket.remoteAddress !== '127.0.0.1' || socket.remotePort !== port || signal.aborted)
-      throw Error('wrong_local_peer');
-    return socket;
-  } catch (error) {
-    socket.destroy();
-    throw error;
-  }
-}
-
 // The issuer arbitrates across processes. This second check protects the
 // broker's own decision to dial even if the gateway mishandles its checks.
-export function singleConnection(port, binding, transport, signal, witness) {
+export function singleConnection(port, binding, transport, signal, witness, dial = connectOrigin) {
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('invalid_fixture_port');
   const target = witness ? 'https://shop.example.com/final' : 'https://shop.example.com/offer';
   const authority = witness ? redirectObservationAuthority(witness,transport)
@@ -58,7 +40,7 @@ export function singleConnection(port, binding, transport, signal, witness) {
       // No explicit "connect" command exists. Never refund a failed handoff.
       if (spent) throw Error('connection_spent');
       spent = true;
-      const socket = await connectOrigin(port,signal);
+      const socket = await dial(port,signal);
       if (signal.aborted || Date.now() >= plan.expiresAt) {
         socket.destroy();
         ended = true;

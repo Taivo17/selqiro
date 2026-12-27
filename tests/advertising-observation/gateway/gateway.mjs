@@ -28,7 +28,7 @@ function resultOf(message,continuation) {
   return JSON.stringify(message) === JSON.stringify(record) ? record : null;
 }
 
-function launch(config, binding, transport, signal, capture) {
+export function launch(config, binding, transport, signal, capture, isolated) {
   if (signal.aborted) return Promise.resolve(failure('interrupted'));
   if (!binding || Object.keys(binding).length !== bindingKeys.length ||
     !bindingKeys.every(key => Object.hasOwn(binding,key) && adDraftUuid(binding[key])))
@@ -48,7 +48,7 @@ function launch(config, binding, transport, signal, capture) {
   return new Promise(resolve => {
     const control = new AbortController();
     const deadline = performance.now() + 10_000;
-    const permit = singleConnection(config.port,snapshot,transport,control.signal,config.witness);
+    const permit = singleConnection(config.port,snapshot,transport,control.signal,config.witness,isolated?.dial);
     let done = false, busy = false, locked = false, claimed = false, answer;
     function stop() {
       if (done) return;
@@ -105,7 +105,13 @@ function launch(config, binding, transport, signal, capture) {
       } catch {stop();}
       finally {busy = false;}
     });
-    send({...config, binding:snapshot});
+    // The isolated broker must be locked before any job data leaves it.
+    if (isolated) {
+      Promise.resolve().then(() => isolated.lock(child)).then(ok => {
+        if (ok !== true || signal.aborted) return stop();
+        send({...config, binding:snapshot});
+      }).catch(stop);
+    } else send({...config, binding:snapshot});
   });
 }
 

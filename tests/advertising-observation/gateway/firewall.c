@@ -26,16 +26,29 @@
 #define SIMPLE(call) EQ(SYS_##call, 0, 1), ALLOW
 #define NO_EXEC LOAD(args[2]), BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, PROT_EXEC, 0, 1), DENY
 
+#ifdef SELQIRO_SPLIT_BROKER
+// A separate test artifact. The normal gateway never accepts extra fds.
+static void restrict_calls(uint32_t analyzer, uint32_t worker, uint32_t opener) {
+#else
 static void restrict_calls(uint32_t analyzer) {
+#endif
     // All argument comparisons are for int parameters, low word first.
     // Unknown calls, including x32 variants, are denied. In particular there
-    // is no socket, connect, bind, listen, accept, sendmsg, io_uring, pidfd,
+    // is no socket, connect, bind, listen, accept, io_uring, pidfd,
     // open, executable mapping, clone or exec permission.
     struct sock_filter rules[] = {
         LOAD(arch), EQ(AUDIT_ARCH_X86_64, 1, 0),
         BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
         LOAD(nr),
+#ifdef SELQIRO_SPLIT_BROKER
+        // Node uses recvmsg even for ordinary IPC without a handle.
+        EQ(SYS_recvmsg, 0, 6), LOAD(args[0]), EQ(3, 2, 0),
+        EQ(worker, 1, 0), EQ(opener, 0, 1), ALLOW, DENY,
+        // Only the disposable gateway can receive the transferred socket.
+        EQ(SYS_sendmsg, 0, 4), LOAD(args[0]), EQ(worker, 0, 1), ALLOW, DENY,
+#else
         EQ(SYS_recvmsg, 0, 4), LOAD(args[0]), EQ(3, 0, 1), ALLOW, DENY,
+#endif
         // Only termination of the already running inspector is allowed.
         EQ(SYS_kill, 0, 7), LOAD(args[0]), EQ(0, 4, 0), EQ(analyzer, 0, 3),
         LOAD(args[1]), EQ(SIGKILL, 0, 1), ALLOW, DENY,
@@ -96,6 +109,17 @@ extern int napi_get_value_uint32(napi_env, napi_value, uint32_t *);
 extern int napi_get_boolean(napi_env, _Bool, napi_value *);
 
 static napi_value install(napi_env env, napi_callback_info info) {
+#ifdef SELQIRO_SPLIT_BROKER
+    size_t count = 3;
+    napi_value args[3], result;
+    uint32_t child, worker, opener;
+    if (napi_get_cb_info(env, info, &count, args, NULL, NULL) != 0 || count != 3 ||
+        napi_get_value_uint32(env, args[0], &child) != 0 || child < 2 || child > INT32_MAX ||
+        napi_get_value_uint32(env, args[1], &worker) != 0 || worker < 4 || worker > INT32_MAX ||
+        napi_get_value_uint32(env, args[2], &opener) != 0 || opener < 4 || opener > INT32_MAX ||
+        worker == opener || napi_get_boolean(env, 1, &result) != 0) _exit(70);
+    restrict_calls(child, worker, opener);
+#else
     size_t count = 1;
     napi_value pid, result;
     uint32_t analyzer;
@@ -103,6 +127,7 @@ static napi_value install(napi_env env, napi_callback_info info) {
         napi_get_value_uint32(env, pid, &analyzer) != 0 || analyzer == 1 || analyzer > INT32_MAX ||
         napi_get_boolean(env, 1, &result) != 0) _exit(70);
     restrict_calls(analyzer);
+#endif
     verify_denials();
     return result;
 }

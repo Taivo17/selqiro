@@ -1,16 +1,18 @@
-// Test-only process firewall. Never load the native module into the broker,
-// the local origin or the application. No host-wide policy is changed.
+// Compile separate gateway and split-broker filters for disposable test processes.
+// No host-wide policy changes. Neither artifact is loaded by the application.
 import {spawnSync} from 'node:child_process';
 import {openSync,closeSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
 
-export function compileFirewall(directory) {
+export function compileFirewall(directory,{broker=false}={}) {
   if (process.platform !== 'linux' || process.arch !== 'x64' || !process.versions.node.startsWith('24.'))
     throw Error('unsupported_gateway_runtime');
   const result = spawnSync('/usr/bin/cc', [
     '-std=c11','-O2','-Wall','-Wextra','-Werror','-fPIC','-shared',
-    '-Wl,-z,now,-z,relro,-z,noexecstack',join(import.meta.dirname,'firewall.c'),'-o','gateway-firewall.node',
+    '-Wl,-z,now,-z,relro,-z,noexecstack',
+    ...(broker ? ['-DSELQIRO_SPLIT_BROKER'] : []),
+    join(import.meta.dirname,'firewall.c'),'-o',broker ? 'broker-firewall.node' : 'gateway-firewall.node',
   ], {
     cwd:directory,env:{PATH:'/usr/bin:/bin',LANG:'C',TMPDIR:directory},
     stdio:'ignore',timeout:15000,killSignal:'SIGKILL',
