@@ -90,7 +90,7 @@ if (process.argv[2]==='--fresh-reader') {
   await serveOnce();
 } else {
   const {test} = await import('node:test');
-  const {observe,elapse,verify} = await import('./redirectRecoveryFixture.mjs');
+  const {observe,elapse,verify,policyVersion} = await import('./redirectRecoveryFixture.mjs');
   const {admin} = await import('../../advertising-review-hardening/sql/fixture.mjs');
 
   test('a restarted service rediscovers the same hold with only the active reviewer session',
@@ -118,10 +118,35 @@ if (process.argv[2]==='--fresh-reader') {
       await verify(db,gateway,command,2,true);
     });
 
-  test('fresh processes can recheck, confirm once and recover only the exact committed operation',
+  for (const [scenario,late,saveWarning] of [
+    ['failed warning write',false,false],
+    ['saved immediate warning',false,true],
+    ['saved late warning',true,true],
+  ]) test(scenario+': restart, independent recheck, separate confirmation and receipt',
     {timeout:75000},async t => {
-      const {db,gateway,command} = await observe(t,false);
+      const {db,gateway,command,warningUntil} = await observe(t,late,{saveWarning});
+      const before = await persisted(db);
+      const found = restarted(db.port,admin);
+      assert.equal(found.status.blocked,true);
+      assert.equal(found.status.canNavigate,false);
+      assert.equal(found.status.publishable,false);
+      assert.equal(found.status.next,'wait');
+      assert.equal(restarted(db.port,{...admin,identity:randomUUID()}),null);
+      assert.deepEqual(await persisted(db),before);
       await elapse(db);
+      if (saveWarning) {
+        // Even removing the whole lookup window must not erase a longer warning.
+        const waiting = restarted(db.port,admin,'review');
+        assert.equal(waiting.record.reference,found.reference);
+        assert.equal(waiting.record.status.reason,'threat');
+        assert.equal(waiting.record.status.retryAt,warningUntil);
+        assert.equal(waiting.record.status.next,'wait');
+        assert.equal(waiting.action,null);
+        const expired = await db.query(
+          'UPDATE advertising_observation_private.destination_hold SET warning_until=1 WHERE warning_until=$1',
+          [warningUntil]);
+        assert.equal(expired.rowCount,1);
+      }
       // Each child exits before the next step. A receipt reader gets only
       // the trusted session and the client's operation ID, never a proof.
       const run = (operation,action,id) => restarted(db.port,admin,operation,action,id);
@@ -129,7 +154,12 @@ if (process.argv[2]==='--fresh-reader') {
       const operationId = randomUUID();
       const other = randomUUID();
       const start = run('review');
+      assert.equal(start.record.reference,found.reference);
       assert.equal(start.record.status.blocked,true);
+      assert.equal(start.record.status.canNavigate,false);
+      assert.equal(start.record.status.publishable,false);
+      assert.equal(run('confirm',start.action,other),false);
+      assert.equal(start.record.status.reason,saveWarning ? 'threat' : 'unverified');
       assert.equal(start.action.kind,'recheck');
       await verify(db,gateway,command,2,true);
 
@@ -162,4 +192,37 @@ if (process.argv[2]==='--fresh-reader') {
       assert.deepEqual(again,{...recorded,asOf:again.asOf});
       await verify(db,gateway,command,3,false);
     });
+
+  for (const result of ['threat','failed']) {
+    test('a saved warning stays blocked after restart and independent '+result+' result',
+      {timeout:45000},async t => {
+        const {resumeRedirectBudget} = await import('./redirectBudget.mjs');
+        const fixture = require('../../advertising-destination/lease-fixture.cjs');
+        const {db,gateway,command,warningUntil} = await observe(t,true,{saveWarning:true});
+        await elapse(db);
+        const expired = await db.query(
+          'UPDATE advertising_observation_private.destination_hold SET warning_until=1 WHERE warning_until=$1',
+          [warningUntil]);
+        assert.equal(expired.rowCount,1);
+        const start = restarted(db.port,admin,'review');
+        assert.equal(start.action.kind,'recheck');
+        const issuer = await resumeRedirectBudget(db);
+        let calls = 0;
+        assert.equal(await issuer.recheckCase(admin,start.action,{async check(request) {
+          calls++;
+          if (result==='failed') throw Error('provider_unavailable');
+          return {...request,policyVersion,result:fixture.threat(Date.now())};
+        }}),false);
+        assert.equal(calls,1);
+        const pending = restarted(db.port,admin,'review');
+        assert.equal(pending.record.reference,start.record.reference);
+        assert.equal(pending.record.status.reason,result);
+        assert.equal(pending.record.status.blocked,true);
+        assert.equal(pending.record.status.canNavigate,false);
+        assert.equal(pending.record.status.publishable,false);
+        assert.equal(pending.action,null);
+        assert.equal(restarted(db.port,admin,'confirm',start.action,randomUUID()),false);
+        await verify(db,gateway,command,3,true);
+      });
+  }
 }

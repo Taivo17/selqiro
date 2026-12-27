@@ -1,6 +1,6 @@
 # Reklaami sihtlingi kontroll kohaliku HTTPS-lüüsiga
 
-26.12.2026 · Blokeeritud sihtlink halduri reklaamivaates
+27.12.2026 · Salvestatud ohuga juhtumi taastamine
 
 Linux piirab lüüsiprotsessi enda õigust ühendusi luua. Lubatud HTTPS-päringuks
 annab eraldi protsess talle üle ühe juba avatud TCP-ühenduse. Katse kasutab
@@ -137,9 +137,17 @@ mõlema reklaamija varasemad ohuleiuta tulemused kehtivuse. Aadressi
   korral säilib samas minutiaknas ainult üks hilisema paranduse jaoks vajalik
   räsi. See ei anna ühendusõigust. Tühistamine ei kuluta ega tagasta päeva
   päringukohta. Korduslugemine ei muuda teenuse tõrkejärgset ooteaega.
-- Ohu aegumine ei taasta vana tulemust. Ka sama toimingu tunnusega päring
-  tagastab kehtetu tulemuse. Uus kinnitus vajab pärast ooteaja lõppu eraldi
-  alustatud kontrolli. Väljastaja kontrollib luba iga uue ühenduse eel.
+- Ohu salvestamisel jääb alles sama blokeering koos algse kontrolli ja
+  tõendatud ümbersuunamise seosega. See kehtib nii kohe tuvastatud ohu
+  kui ka varem ohuleiuta vastuse hilisema paranduse korral. Haldur leiab
+  juhtumi pärast taaskäivitust ka siis, kui vaatlusluba on kustutatud.
+- Hoiatuse ja ooteaja lõppedes saab haldur algatada sõltumatu järelkontrolli.
+  Ohu põhjus jääb seni nähtavaks. Tõrge või uus oht jätab lingi suletuks.
+  Ka ohuleiuta tulemus vajab halduri eraldi kinnitust. Kinnitamine ei
+  taasta vanu lube, avalda reklaami ega ava sihtlehte.
+- `redirectCaseRestart.test.mjs` käivitab lugemiseks ja kinnitamiseks uued
+  protsessid. Katse kontrollib sama juhtumi viidet, õigusi, päringute arvu
+  ja kinnituse tagasilugemist. Ajapiire muudetakse ainult katsebaasis.
 
 ## Kui hoiatust ei saa salvestada
 
@@ -154,10 +162,10 @@ pole vaja päringu ajaks lukku jätta. Teiste aadresside kontroll võib jätkuda
 - `holdAuthority.mjs` kasutab ühe katse lõpetamiseks üht juhutunnust.
   Andmebaasi jääb sellest räsi. Väljastaja loobub tunnusest enne tehingu
   alustamist. Katkestuse järel ei saa sama vastust uuesti eduna salvestada.
-- Tavapärase lõpetamise korral eemaldatakse ajutine blokeering samas tehingus
-  tulemuse salvestamisega. Kui ohu salvestamine nurjub, jääb varasem
-  blokeering jõusse. Kui andmebaas kinnitas tehingu ja ainult vastus läks
-  kaduma, on vanad tulemused juba tühistatud ja ohu ooteaeg kehtib.
+- Ohu korral vahetub lõpetamistunnus. Enne tehingu kinnitamist kontrollib
+  väljastaja, et juhtumi seos säilis ja kumbki ooteaeg ei lühenenud.
+  Salvestustõrke korral säilib eelnevalt loodud blokeering. Kui kaob ainult
+  kinnitusvastus, jäävad jõusse nii blokeering kui ka vanade lubade tühistus.
 - Kehtiva blokeeringu ajal kuvab lugemine varasema ohuleiuta tulemuse
   kehtetuna. Vana töö kordamine, vahemälu, varasem vaatluse luba ja
   suunamise ühendusluba ei anna õigust jätkata. Otselingi liidesed nõuavad

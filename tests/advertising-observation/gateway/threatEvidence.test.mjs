@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ids,U,invoke,claimLink,finishLink,noMatch,readLink} from '../../advertising-review-hardening/sql/fixture.mjs';
+import {admin as reviewer,ids,U,invoke,claimLink,finishLink,noMatch,readLink} from '../../advertising-review-hardening/sql/fixture.mjs';
 import {approvedObservation,observationDatabase} from '../sql/fixture.mjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
 import {redirectBudget} from './redirectBudget.mjs';
@@ -55,11 +55,15 @@ function stale(job) {
   assert.equal(job.result,null);
 }
 
-test('replays of both sources stay stale after expiry, only a fresh explicit lookup can restore evidence',async t => {
+test('a saved warning blocks ordinary claims after expiry and old receipts stay stale after recovery',async t => {
   const {db,slots,read,review,prior,copy,parent,check,warnUntil,settle,elapse,usage,window,reread} = await setup(t);
-  const replay = async () => {
-    stale((await claimLink(db,review,{...admin,requestId:prior.id})).job);
-    stale((await claimLink(db,review,{...business,requestId:copy.id})).job);
+  const limited = {outcome:'limited',job:null};
+  const replay = async (held=true) => {
+    for (const actor of [{...admin,requestId:prior.id},{...business,requestId:copy.id}]) {
+      const result = await claimLink(db,review,actor);
+      if (held) assert.deepEqual(result,limited);
+      else stale(result.job);
+    }
     stale(await finishLink(db,review,prior,{...admin,result:prior.result}));
   };
   assert.equal(await settle(),true);
@@ -74,12 +78,24 @@ test('replays of both sources stay stale after expiry, only a fresh explicit loo
   await elapse();
   stale(await read());
   await replay();
-  const fresh = await claimLink(db,review,business);
+  // This low-level reservation has no route witness. Only the direct
+  // review's independent recovery can discharge it after the warning.
+  const elapsed = await db.query(`
+    UPDATE advertising_observation_private.destination_hold SET recover_after=1,warning_until=1
+    WHERE destination_sha256=$1 AND warning_until=$2 AND recover_after>=$2
+  `,[targetHash,warnUntil]);
+  assert.equal(elapsed.rowCount,1);
+  assert.deepEqual(await claimLink(db,review,business),limited);
+  const scope = [reviewer.user,reviewer.identity,review.id,review.version];
+  const fresh = await invoke(db,'observation_recheck',[...scope,U(999)]);
   assert.equal(fresh.outcome,'claimed');
   assert.equal(fresh.job.source,'lookup');
   assert.equal(fresh.job.state,'running');
-  await finishLink(db,review,fresh.job,{...business,result:noMatch()});
-  await replay();
+  stale(await finishLink(db,review,fresh.job,{...admin,result:noMatch()}));
+  stale(await read());
+  assert.deepEqual(await claimLink(db,review,business),limited);
+  assert.equal(await invoke(db,'observation_confirm',[...scope,fresh.job.id]),true);
+  await replay(false);
   assert.equal((await read()).id,fresh.job.id);
   assert.equal((await read()).result.verdict,'no_known_threats');
   assert.deepEqual(await usage(),{used:4,attributed:4});
@@ -121,6 +137,28 @@ test('a bound warning after parent deletion still retires old evidence, never a 
   assert.equal(await settle(),true);
   stale(await read());
   assert.deepEqual(await window(),{until:String(warnUntil),pending:false,started:false});
+  assert.deepEqual(await usage(),{used:3,attributed:3});
+});
+
+test('a skipped hold update rolls the warning back with the original block still in force',async t => {
+  const {db,slots,parent,check,settle,read,review,window,usage} = await setup(t);
+  const hold = async () => (await db.query(
+    'SELECT * FROM advertising_observation_private.destination_hold WHERE destination_sha256=$1',[targetHash])).rows;
+  const before = await hold();
+  assert.equal(before.length,1);
+  const previous = await window();
+  await db.exec(`
+    CREATE FUNCTION advertising_observation_private.skip_hold() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RETURN NULL; END $$;
+    CREATE TRIGGER skip_hold BEFORE UPDATE ON advertising_observation_private.destination_hold
+      FOR EACH ROW EXECUTE FUNCTION advertising_observation_private.skip_hold();
+  `);
+  assert.equal(await settle(),false);
+  assert.deepEqual(await hold(),before);
+  assert.deepEqual(await window(),previous);
+  assert.equal(await slots.finish(parent,check,'clear'),false);
+  stale(await read());
+  assert.deepEqual(await claimLink(db,review,business),{outcome:'limited',job:null});
   assert.deepEqual(await usage(),{used:3,attributed:3});
 });
 

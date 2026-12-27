@@ -17,7 +17,7 @@ const et:Text = {
   unavailable:"Olekut ei saa kinnitada. Kontrolli ühendust ja aktiivset profiili ning värskenda olekut. Ära ava linki.",
   reason:{
     unverified:"Ümbersuunamise kontrolli tulemust ei õnnestunud kinnitada.",
-    threat:"Järelkontroll tuvastas sihtaadressil ohu.",
+    threat:"Sihtaadressil tuvastati oht.",
     failed:"Kontrolliteenus ei andnud kasutatavat vastust.",
     interrupted:"Viimane kontroll katkes enne tulemuse kinnitamist.",
     checking:"Sihtaadressi kontroll on pooleli.",
@@ -54,7 +54,7 @@ const en:Text = {
   unavailable:"Status unavailable. Check your connection and active profile, then refresh. Do not open the link.",
   reason:{
     unverified:"The redirect check could not be verified.",
-    threat:"A follow-up check detected a threat at the destination.",
+    threat:"A threat was detected at the destination.",
     failed:"The checking service did not return a usable response.",
     interrupted:"The last check was interrupted before its result could be confirmed.",
     checking:"A destination check is in progress.",

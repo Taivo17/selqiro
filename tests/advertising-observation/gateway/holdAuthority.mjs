@@ -43,6 +43,37 @@ async function arm(client,parent,check,ticket,reading) {
   return proof.rowCount===1;
 }
 
+// A confirmed warning consumes the ticket but keeps the original case.
+// The parent may already be gone. Compare the binding on the hold itself
+// before and after retiring old results, in this same locked transaction.
+async function keepWarning(client,ticket,check,expiresAt,operation) {
+  if (!Number.isSafeInteger(expiresAt) || expiresAt<=Date.now() || expiresAt>8640000000000000) return false;
+  const bound = await client.query(`
+    SELECT (to_jsonb(h)-ARRAY['ticket','warning_until','recover_after'])::text AS binding,
+      greatest(warning_until,$4::bigint) AS warning, greatest(recover_after,warning_until,$4::bigint) AS gate
+    FROM advertising_observation_private.destination_hold h
+    WHERE destination_sha256=$1 AND ticket=sha256(uuid_send($2::uuid)) AND recovery IS NULL
+      AND (case_hop IS NULL OR case_hop=$3) AND recover_after>floor(extract(epoch FROM clock_timestamp())*1000)::bigint
+    FOR UPDATE
+  `,[targetHash,ticket,check,expiresAt]);
+  if (bound.rowCount!==1) return false;
+  const {binding,warning,gate} = bound.rows[0];
+  const replacement = randomUUID();
+  const saved = await client.query(`
+    UPDATE advertising_observation_private.destination_hold
+    SET ticket=sha256(uuid_send($3::uuid)), warning_until=$4, recover_after=$5
+    WHERE destination_sha256=$1 AND ticket=sha256(uuid_send($2::uuid)) AND recovery IS NULL
+  `,[targetHash,ticket,replacement,warning,gate]);
+  if (saved.rowCount!==1 || !await operation(client)) return false;
+  const verified = await client.query(`
+    SELECT 1 FROM advertising_observation_private.destination_hold h
+    WHERE destination_sha256=$1 AND ticket=sha256(uuid_send($2::uuid))
+      AND warning_until=$3 AND recover_after=$4
+      AND to_jsonb(h)-ARRAY['ticket','warning_until','recover_after']=$5::jsonb
+  `,[targetHash,replacement,warning,gate,binding]);
+  return verified.rowCount===1;
+}
+
 export function holdAuthority(attempt,validId) {
   let current;
   async function begin(parent,check,reading) {
@@ -56,7 +87,7 @@ export function holdAuthority(attempt,validId) {
   function matches(parent,check,reading) {
     return !!current && current.parent===parent && current.check===check && current.reading===reading;
   }
-  async function settle(parent,check,reading,operation) {
+  async function settle(parent,check,reading,operation,warning) {
     if (!matches(parent,check,reading)) return false;
     const {ticket} = current;
     // Consume permission BEFORE connect. Neither rollback, losing the reply
@@ -64,6 +95,7 @@ export function holdAuthority(attempt,validId) {
     current = undefined;
     return await attempt(parent,async client => {
       await lockDestination(client);
+      if (warning) return keepWarning(client,ticket,check,warning.expiresAt,operation);
       const deleted = await client.query(`
         DELETE FROM advertising_observation_private.destination_hold
         WHERE destination_sha256=$1 AND ticket=sha256(uuid_send($2::uuid)) AND recovery IS NULL
@@ -82,8 +114,8 @@ export function holdAuthority(attempt,validId) {
     beginRead:(parent,check) => begin(parent,check,true),
     endRead:(parent,check) => settle(parent,check,true,async () => true),
     finish:(parent,check,outcome,delayMs=60000,expiresAt) => settle(parent,check,false,
-      client => finishLookup(client,parent,check,outcome,delayMs,expiresAt)),
+      client => finishLookup(client,parent,check,outcome,delayMs,expiresAt),outcome==='threat' ? {expiresAt} : null),
     warn:(parent,check,expiresAt) => settle(parent,check,true,
-      client => warnLookup(client,parent,check,expiresAt)),
+      client => warnLookup(client,parent,check,expiresAt),{expiresAt}),
   };
 }

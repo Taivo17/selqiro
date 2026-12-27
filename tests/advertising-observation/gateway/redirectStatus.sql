@@ -85,7 +85,8 @@ BEGIN
    AND advertising_link_safety_private.result_ok(latest.result)
    AND (latest.result->>'checkedAt')::bigint<=n AND (latest.result->>'expiresAt')::bigint>n;
  cause:=CASE
-   WHEN target_until>n OR a.state='threat' THEN 'threat'
+   -- Expiry permits a recheck. It does not erase the confirmed warning.
+   WHEN target_until>n OR a.state='threat' OR (h.ticket IS NOT NULL AND h.warning_until>0) THEN 'threat'
    WHEN a.state IN ('failed','interrupted') THEN a.state
    WHEN a.state IN ('running','reserved') AND w.retry_at>n THEN 'checking'
    WHEN a.state IN ('running','reserved') THEN 'interrupted'

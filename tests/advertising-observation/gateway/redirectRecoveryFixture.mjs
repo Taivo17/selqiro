@@ -9,7 +9,7 @@ import {targetHash} from './redirectProvider.mjs';
 
 export const policyVersion = 'web-risk-lookup-v1';
 
-export async function observe(t,late) {
+export async function observe(t,late,{saveWarning=false}={}) {
   const db = await observationDatabase();
   t.after(() => db.close());
   const gateway = await openFixtureGateway();
@@ -24,7 +24,7 @@ export async function observe(t,late) {
 
   // A sequence proves that the failed write was actually reached even
   // though the transaction rolls back. There is no /final job to update.
-  await db.exec(`
+  if (!saveWarning) await db.exec(`
     CREATE SEQUENCE advertising_observation_private.skipped_warning;
     CREATE FUNCTION advertising_observation_private.skip_warning() RETURNS trigger LANGUAGE plpgsql AS $$
       BEGIN
@@ -38,16 +38,22 @@ export async function observe(t,late) {
       FOR EACH ROW EXECUTE FUNCTION advertising_observation_private.skip_warning();
   `);
   const lookups = [];
-  let proof, reads = 0;
+  let proof, reads = 0, warningUntil;
+  function warning() {
+    const result = fixture.threat(Date.now());
+    if (saveWarning) result.expiresAt = result.checkedAt+180000;
+    warningUntil = result.expiresAt;
+    return result;
+  }
   const provider = {
     async check(request) {
       lookups.push({...request});
-      proof = {...request,policyVersion,result:late ? fixture.clear(Date.now()) : fixture.threat(Date.now())};
+      proof = {...request,policyVersion,result:late ? fixture.clear(Date.now()) : warning()};
       return proof;
     },
     async read(key) {
       if (key!==proof?.checkId) return null;
-      return ++reads===4 ? {...proof,result:fixture.threat(Date.now())} : proof;
+      return ++reads===4 ? {...proof,result:warning()} : proof;
     },
   };
   const client = await db.connect();
@@ -56,7 +62,8 @@ export async function observe(t,late) {
       take:() => invoke(db,'observation_take',args,{client}),
       read:key => invoke(db,'observation_read',[...args,key],{client}),
     },{budget,provider});
-    assert.deepEqual(result,{reason:late ? 'authority_changed' : 'redirect_checks_required',
+    const reason = saveWarning ? 'threat_reported' : 'redirect_checks_required';
+    assert.deepEqual(result,{reason:late ? 'authority_changed' : reason,
       redirectCount:1,publishable:false,canNavigate:false});
   } finally {await client.end();}
   assert.equal(lookups.length,1);
@@ -64,22 +71,24 @@ export async function observe(t,late) {
   const redirectId = lookups[0].checkId;
   assert.deepEqual(lookups[0],{checkId:redirectId,fromCheckId:checkId,destinationUrl:fixture.next});
   const {rows} = await db.query(`
-    SELECT f.parent_id,f.grant_id,s.is_called,s.last_value::int AS skipped
-    FROM advertising_observation_private.fixture_redirect f
-    CROSS JOIN advertising_observation_private.skipped_warning s WHERE f.check_id=$1
+    SELECT parent_id,grant_id,revoked FROM advertising_observation_private.fixture_redirect WHERE check_id=$1
   `,[redirectId]);
   assert.equal(rows.length,1);
-  const {parent_id:parent,grant_id:grant,is_called:called,skipped} = rows[0];
-  assert.equal(called,true);
-  assert.equal(skipped,1);
+  const {parent_id:parent,grant_id:grant,revoked} = rows[0];
+  assert.equal(revoked,saveWarning);
   assert.equal(Boolean(grant),late);
   if (late) assert.equal(await budget.active(parent,redirectId,grant),false);
-  await db.exec('DROP TRIGGER skip_warning ON advertising_observation_private.fixture_redirect');
+  if (!saveWarning) {
+    const attempts = await db.query(
+      'SELECT is_called,last_value::int AS skipped FROM advertising_observation_private.skipped_warning');
+    assert.deepEqual(attempts.rows,[{is_called:true,skipped:1}]);
+    await db.exec('DROP TRIGGER skip_warning ON advertising_observation_private.fixture_redirect');
+  }
   const deleted = await db.query(
     'DELETE FROM advertising_observation_private.reservations WHERE reservation_id=$1 RETURNING binding',[parent]);
   assert.equal(deleted.rowCount,1);
   const command = {...admin,...binding,redirectId,requestId:randomUUID()};
-  return {db,gateway,command,parent,grant,args,sourceBinding:deleted.rows[0].binding};
+  return {db,gateway,command,parent,grant,args,warningUntil,sourceBinding:deleted.rows[0].binding};
 }
 
 export async function verify(db,gateway,command,used,held) {
