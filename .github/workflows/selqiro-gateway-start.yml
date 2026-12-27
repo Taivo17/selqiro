@@ -1,0 +1,65 @@
+name: Gateway startup and confirmation
+on:
+  push:
+    branches: [work/reklaami-turvaluusi-kaivitus-20261227]
+permissions:
+  contents: read
+jobs:
+  gateway:
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BASE: 08ed1f2f05764d1e29cea428d48da86d43e3cb3c
+      ORIGINAL: fd1e7440adb57efb593048a987159765920fad9e
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 10
+      - name: Verify the candidate and the original integrated browser test
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$BASE" "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^")" = "$ORIGINAL"
+          test "$(git rev-parse "$BASE^{tree}")" = "42d1f64142bc185bc05edf3d96b7d0422b9fab2a"
+          git diff --exit-code "$BASE" HEAD -- . ':!tests/advertising-observation/gateway-start' ':!.github/workflows/selqiro-gateway-start.yml'
+          git diff --exit-code "$ORIGINAL" HEAD -- src app lib package.json package-lock.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Install locked app dependencies and separate browser and database drivers
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1 pg@8.16.3 @embedded-postgres/linux-x64@17.6.0-beta.15
+          cd "$RUNNER_TEMP/driver/node_modules/@embedded-postgres/linux-x64/native/lib"
+          for n in libicudata libicui18n libicuuc; do
+            test -e "$n.so.60" || ln -s "$n.so.60.2" "$n.so.60"
+          done
+          ../bin/postgres --version
+      - name: Verify isolation, local TLS and both kinds of saved danger
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          getconf GNU_LIBC_VERSION
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
+          node --test --test-reporter=tap --test-concurrency=1 \
+            tests/advertising-observation/gateway/{egress,firewall}.test.mjs \
+            tests/advertising-observation/gateway-start/startup.test.mjs
+      - name: Run the original confirmation test against the isolated gateway in Chrome
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
+          export REVIEW_BROWSER="$(command -v google-chrome)"
+          source_dir=tests/advertising-observation/receipt-browser
+          copy_dir=tests/advertising-observation/integrated-browser
+          mkdir "$copy_dir"
+          for file in server.mjs client.js check.mjs; do
+            git show "$ORIGINAL:$source_dir/$file" > "$copy_dir/$file"
+          done
+          node "$copy_dir/check.mjs" chrome
