@@ -1,0 +1,69 @@
+name: Redirect confirmation recovery
+on:
+  push:
+    branches: [work/reklaami-kinnituse-katkestus-20261227]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'Taivo17/selqiro'
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CANDIDATE_SHA: a6983279cb706d92916b931d70cf80bfe1110848
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 6
+      - name: Verify the trial and restore only the browser fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$CANDIDATE_SHA" "$GITHUB_SHA"
+          git diff --exit-code "$CANDIDATE_SHA" "$GITHUB_SHA" -- . ':!tests/advertising-observation/receipt-browser' ':!.github/workflows/selqiro-redirect-receipt.yml'
+          git switch --detach "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "ed12b256af343ac0339f26c66623206cb8b2e8da"
+          test ! -e tests/advertising-observation/receipt-browser
+          git archive "$GITHUB_SHA" -- tests/advertising-observation/receipt-browser | tar -xf -
+          git diff --exit-code HEAD -- src app lib
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install locked app dependencies and separate browser and database drivers
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1 pg@8.16.3 @embedded-postgres/linux-x64@17.6.0-beta.15
+          cd "$RUNNER_TEMP/driver/node_modules/@embedded-postgres/linux-x64/native/lib"
+          for n in libicudata libicui18n libicuuc; do
+            test -e "$n.so.60" || ln -s "$n.so.60.2" "$n.so.60"
+          done
+          ../bin/postgres --version
+      - name: Install WebKit for the iPhone profile
+        if: matrix.engine == 'webkit'
+        run: node "$RUNNER_TEMP/driver/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Interrupt the response after commit and verify read-only recovery
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
+          if [ "${{ matrix.engine }}" = "chrome" ]; then
+            export REVIEW_BROWSER="$(command -v google-chrome)"
+          fi
+          node tests/advertising-observation/receipt-browser/check.mjs "${{ matrix.engine }}"
+      - name: Keep synthetic screenshots and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: receipt-${{ matrix.engine }}
+          path: |
+            receipt-browser-results/*.png
+            receipt-browser-results/results.json
+          retention-days: 7
+          if-no-files-found: warn
