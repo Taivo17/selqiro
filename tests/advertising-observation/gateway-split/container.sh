@@ -23,6 +23,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage/build" "$stage/fixture"
 git archive "$base" package.json package-lock.json | tar -xf - -C "$stage/build"
+chmod 0644 "$stage/build/package.json" "$stage/build/package-lock.json"
 git archive HEAD src tests supabase | tar -xpf - -C "$stage/fixture"
 # Use the unchanged base image recipe. No source or tokens in the build context.
 git show "$base:tests/advertising-observation/gateway-start/Dockerfile" > "$stage/build/Dockerfile"
@@ -36,6 +37,7 @@ done
 docker run "${opts[@]}" "$(cat "$stage/image")" bash -ec '
   set -euo pipefail
   test "$(id -u)" != 0
+  test -r /test/package.json && test -r /test/package-lock.json || exit 1
   test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.41"
   test "$(node --version)" = v24.24.0
   test "$(ls /sys/class/net)" = lo
