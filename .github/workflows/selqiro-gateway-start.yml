@@ -28,7 +28,7 @@ jobs:
           git diff --exit-code "$ORIGINAL" HEAD -- src app lib package.json package-lock.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '24.22.3'
+          node-version: '24.24.0'
       - name: Install locked app dependencies and separate browser and database drivers
         run: |
           set -euo pipefail
@@ -44,10 +44,12 @@ jobs:
         run: |
           set -euo pipefail
           node --version
+          test "$(node --version)" = "v24.24.0"
           getconf GNU_LIBC_VERSION
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
           node --test --test-reporter=tap --test-concurrency=1 \
+            tests/advertising-observation/isolation/isolation.test.mjs \
             tests/advertising-observation/gateway/{egress,firewall}.test.mjs \
             tests/advertising-observation/gateway-start/startup.test.mjs
       - name: Run the original confirmation test against the isolated gateway in Chrome
@@ -63,3 +65,11 @@ jobs:
             git show "$ORIGINAL:$source_dir/$file" > "$copy_dir/$file"
           done
           node "$copy_dir/check.mjs" chrome
+      - name: Install WebKit for the original iPhone profile
+        run: node "$RUNNER_TEMP/driver/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Run the integrated confirmation test in WebKit
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
+          node tests/advertising-observation/integrated-browser/check.mjs webkit
