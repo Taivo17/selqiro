@@ -103,6 +103,36 @@ näidisseansi andmetega. Sama juhtum peab olema leitav ning teise profiili
 eest varjatud. Kontrollitakse ka kirje püsimist, ligipääsukeeldu ja
 päringute arvu. Automaatselt järelkontrolli ega vabastamist ei algatata.
 
+## Halduri eraldi kinnitus ja ühenduse katkemine
+
+Neli eraldi katset alustavad sama ohtliku 302 suunamisega. Pärast esimest
+andmebaasi taaskäivitust simuleeritakse ainult korduskatse ooteaja ja
+hoiatuse aegumist. Pelgalt ooteaja möödumisel peab kehtiv hoiatus
+järelkontrolli endiselt takistama. Üks sõltumatu näidiskontroll ei leia
+ohtu. Blokeering, sama juhtumi seos ja sihtaadressi kasutamise keeld
+peavad säilima. Reklaami sisu heakskiit peab samuti säilima.
+
+Katse kasutab haldurivaate tegelikku olekuhaldurit ja katsebaasi.
+Vahelehe salvestusruumi asendab mälus hoitav andmekogu. Katse kontrollib
+loobumist, vana kinnituse kordamist, õigusteta kasutaja katset ja halduri
+õiguse peatamist. Seejärel kinnitab aktiivne haldur eraldi. Topeltklõps
+peab jõudma serverisse ühe käsuna.
+
+| Katse | Vaate esimene tulemus | Pärast uut käivitust |
+| --- | --- | --- |
+| Tavaline kinnitus | Kinnitatud | Blokeering puudub, üks kinnituskirje |
+| Katsebaasi ühendus suletakse enne COMMIT-i | Tulemus teadmata | Kinnituskirje puudub, blokeering püsib |
+| Ühendus suletakse pärast COMMIT-i ja vastus jäetakse edastamata | Tulemus teadmata | Algse toimingu kirje tõendab eemaldamist |
+| Haldurivaatele jäetakse edukas serverivastus edastamata | Tulemus teadmata | Algse toimingu kirje tõendab eemaldamist |
+
+Mõlemal andmebaasi katkestusel on kustutamine ja kinnituskirje lisamine
+tehingus juba tehtud. Igal katsel taaskäivitatakse sama PostgreSQL uuesti.
+Katkestuse järel taastab uus vaate olekuhaldur poolelioleva toimingu.
+Tulemuse vaatamine kasutab ainult lugemist. Puuduv kinnitus jätab tulemuse
+lahtiseks. Eraldi kontrollitakse, kas blokeering on tegelikult alles.
+Uut järelkontrolli ega eemaldamiskatset ei tehta. Ohtliku lõpplehe päringute
+arv peab lõpuni jääma nulliks. Blokeeringu eemaldamine ei avalda reklaami.
+
 ## Käivitamine
 
 Kontrolli haru salvestatud versiooni Linuxi x86-64 Dockeriga. Vaja on
@@ -120,7 +150,8 @@ lukustatud Node.js-i tõmmist, sõltuvuste kirjeldusi ja olemasolevat
 `--network none` konteineris tavakasutajana ilma Linuxi lisavolitusteta.
 Lähtekood on ainult lugemiseks. Kogu muudetav katseolek asub ajutises mälus.
 
-Kontrolli kaht `Split results` ja viit `Redirect results` rida, üheksat läbitud katset ja märget
+Kontrolli kaht `Split results`, viit `Redirect results` ja nelja `Confirmation results` rida,
+13 läbitud katset ja märget
 `DISPOSABLE_STATE_REMOVED`. Katkestuskood 81 tähendab, et vajalikku
 Landlocki tuge ei õnnestunud tuvastada. Koode 70 ja 86 oodatakse üksnes
 puuduva kaitse katsetes. Kontrolli tõrke korral ei piisa koondloenduri nullist.

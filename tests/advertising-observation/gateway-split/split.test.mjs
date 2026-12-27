@@ -13,6 +13,7 @@ import {admin,invoke} from '../../advertising-review-hardening/sql/fixture.mjs';
 import {approvedObservation,observationDatabase} from '../sql/fixture.mjs';
 import {prepareAnalyzer} from '../gateway/analyzer.mjs';
 import {compileFirewall} from '../gateway/firewall.mjs';
+import {confirmationModes} from './confirmation-connection.mjs';
 import {runRedirect,redirectModes} from './redirect-probe.mjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
 
@@ -193,7 +194,7 @@ async function issue(db,args,setup,children,mode,leg) {
   return leg ? result.reply : {reads,reason,inheritedClientSockets};
 }
 
-async function scenario(revoked,redirect) {
+async function scenario(revoked,redirect,confirmation) {
   const build=prepareAnalyzer();
   const children=new Map(), sites=[];
   let db;
@@ -222,7 +223,7 @@ async function scenario(revoked,redirect) {
     const positive=()=>control(db,sites,file,value);
     if (redirect) {
       const probe=await runRedirect({
-        db,args,setup,child,mode:redirect,positive,sites,
+        db,args,setup,child,mode:redirect,positive,sites,confirmation,
         startLeg:(mode,leg)=>issue(db,args,setup,children,mode,leg),
         snapshot:()=>originCount(child),
       });
@@ -282,6 +283,14 @@ for (const mode of redirectModes) {
   test('private socket, protected 302 redirect: '+mode,{timeout:90_000},async()=>{
     const result=await scenario(false,mode);
     console.log('Redirect results',JSON.stringify(result));
+  });
+}
+
+for (const mode of confirmationModes) {
+  test('private socket, manual confirmation: '+mode,{timeout:90_000},async()=>{
+    const result=await scenario(false,'initial',mode);
+    assert.equal(result.confirmation.mode,mode);
+    console.log('Confirmation results',JSON.stringify(result));
   });
 }
 

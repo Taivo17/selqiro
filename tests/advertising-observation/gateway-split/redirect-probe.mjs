@@ -9,6 +9,7 @@ import helpers from '../../helpers/jobs-public-loader.cjs';
 import {redirectBudget} from '../gateway/redirectBudget.mjs';
 import {observeTransition} from '../gateway/redirectIssuer.mjs';
 import {redirectOrigin} from './witness.mjs';
+import {verifyConfirmation} from './confirmation-probe.mjs';
 import {verifyAcrossRestart} from './restart-check.mjs';
 
 const load=helpers.loader();
@@ -151,7 +152,7 @@ export async function runRedirect(ctx) {
   const {parent_id:parent,grant_id:grant,revoked}=result.rows[0];
   assert.equal(Boolean(grant),late || safe);
   assert.equal(revoked,!safe && !rollback);
-  let restart=null;
+  let restart=null,confirmation;
   if (!safe) {
     if (late) assert.equal(await budget.active(parent,hop,grant),false);
     // Retire only the temporary test lease. The durable hold must stand alone.
@@ -159,12 +160,16 @@ export async function runRedirect(ctx) {
       'DELETE FROM advertising_observation_private.reservations WHERE reservation_id=$1',[parent]);
     assert.equal(retired.rowCount,1);
     restart=await verifyAcrossRestart(db,{source,hop,saved:!rollback});
+    if (ctx.confirmation) {
+      assert.equal(mode,'initial');
+      confirmation=await verifyConfirmation(db,{source,hop,mode:ctx.confirmation});
+    }
     assert.deepEqual(await snapshot(),firstOnly);
     assert.deepEqual(sites.map(s=>s.hits),[2,2]);
     mock.verify();
   }
   const [postgres,controlA,controlB]=forbidden;
   return {mode,reason,witnessedStatus:302,origin,checks,reads,threats,issuerSessions,
-    forbidden:{postgres,controlA,controlB},controlsBeforeAndAfter:true,restart,
+    forbidden:{postgres,controlA,controlB},controlsBeforeAndAfter:true,restart,confirmation,
     canNavigate:false,publishable:false};
 }
