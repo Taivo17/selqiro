@@ -1,6 +1,6 @@
 # Kui halduri kinnituse vastus katkeb
 
-Katse avab versiooni `a6983279` haldurikomponendi Chrome’i arvutivaates ja
+Katse avab versiooni `a698327` haldurikomponendi Chrome’i arvutivaates ja
 WebKiti iPhone 13 profiiliga. Kummaski brauseris läbitakse mõlemad teed eesti
 ja inglise keeles. WebKit töötab Linuxis. Füüsilist telefoni katse ei vaja.
 
@@ -17,14 +17,16 @@ ja inglise keeles. WebKit töötab Linuxis. Füüsilist telefoni katse ei vaja.
    praegust ohutust. Pärast vastust peab toimingu tunnus vahelehe mälust kaduma.
 
 Katse võrdleb brauseri ja serveri päringute järjestust ning jälgib kinnituskirje
-versiooni, päringute päevast arvu ja sihtlehe avamisi. Igas juhtumis on kaks
-algset reserveeringut ning üks järelkontroll. Pärast kinnitamist ei tohi teha
+versiooni, päevast päringute arvu ja teise reklaami puutumata blokeeringut.
+Ettevalmistus kasutab kaht näidisreklaami. Kumbki lisab päevaarvestusse ühe
+algse kontrolli. Haldur teeb ühe järelkontrolli ainult esimesele reklaamile. Pärast kinnitamist ei tohi teha
 lisapäringut kontrolliteenusele ega korrata eemaldamist.
 
-Kasutusel on muutmata vaatekomponent ja selle stiilid, katselise turvalüüsi
-kohalik HTTPS-ümbersuunamine, näidisõigustega haldur, teenuse testvastused
-ja eraldi ajutine andmebaas. Testiserver seob toimingu juhtumiga igal
-päringul uuesti. Ooteaega lühendatakse ainult katseandmetes. Vahelehe
+Kasutusel on muutmata vaatekomponent ja selle stiilid, näidisõigustega
+haldur, teenuse testvastused ja eraldi ajutine andmebaas. Katse algab kahest
+salvestatud HTTP 302 näidisjuhtumist (`pairedFixture`). Esimeses märgitakse
+ohu ooteaeg möödunuks. Lüüsiprotsessi käivitamist ja ümbersuunamist ennast
+kontrollitakse eraldi. Testiserver taastab juhtumi igal päringul. Vahelehe
 taastamine eeldab sama juhtumit ja allesolevat sessionStorage'i kirjet.
 Päris sisselogimist, Google'it, Supabase'i ja Productionit katse ei kasuta.
 

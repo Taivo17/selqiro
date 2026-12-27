@@ -177,7 +177,7 @@ async function main() {
   try {
     result.version = browser.version();
     for (const language of ['et','en']) for (const reload of [false,true]) {
-      const scenario = {language,reload,late:reload};
+      const scenario = {language,reload};
       console.log('Scenario',engine,language,reload?'reload':'direct');
       const row = await exercise(browser,assets,profile,scenario);
       result.cases.push(row);

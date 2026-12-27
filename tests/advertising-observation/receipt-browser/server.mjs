@@ -3,7 +3,8 @@ import {createServer} from 'node:http';
 import {once} from 'node:events';
 import {admin} from '../../advertising-review-hardening/sql/fixture.mjs';
 import fixture from '../../advertising-destination/lease-fixture.cjs';
-import {observe,elapse,policyVersion,verify} from '../gateway/redirectRecoveryFixture.mjs';
+import {pairedFixture} from '../gateway/pairedFixture.mjs';
+import {policyVersion} from '../gateway/redirectRecoveryFixture.mjs';
 import {resumeRedirectBudget} from '../gateway/redirectBudget.mjs';
 
 // End a real HTTP response early. A partial response distinguishes a lost
@@ -13,13 +14,33 @@ function interrupt(response) {
   response.write('{',() => response.destroy());
 }
 
-export async function testServer(t,assets,{late,language,reload}) {
-  const {db,gateway,command,warningUntil} = await observe(t,late,{saveWarning:true});
-  await elapse(db);
+export async function testServer(t,assets,{language,reload}) {
+  // Start at the boundary under test: two already stored synthetic 302
+  // holds. No gateway, outbound connection, or live provider is required.
+  const {db,first,second} = await pairedFixture(t);
   const old = await db.query(
-    'UPDATE advertising_observation_private.destination_hold SET warning_until=1 WHERE warning_until=$1',
-    [warningUntil]);
+    'UPDATE advertising_observation_private.destination_hold SET warning_until=1 WHERE destination_sha256=$1',
+    [first.targetHash]);
   assert.equal(old.rowCount,1);
+  async function checkBudget(used,held) {
+    const {rows} = await db.query(`
+      SELECT reservations AS used,
+        (SELECT sum(used)::int FROM advertising_observation_private.account_usage) AS attributed,
+        (SELECT count(*)::int FROM advertising_observation_private.destination_hold
+          WHERE destination_sha256=$1) AS held,
+        (SELECT xmin::text FROM advertising_observation_private.destination_hold
+          WHERE destination_sha256=$2) AS other
+      FROM advertising_link_safety_private.lookup_budget WHERE singleton
+    `,[first.targetHash,second.targetHash]);
+    assert.equal(rows.length,1);
+    const [row] = rows;
+    assert.equal(row.used,used);
+    assert.equal(row.attributed,used);
+    assert.equal(row.held,Number(held));
+    assert.ok(row.other);
+    return row.other;
+  }
+  const untouched = await checkBudget(2,true);
   const state = {requests:[],loads:0,lookups:0,commits:0,cutReplies:0,receipts:0};
   const provider = {async check(request) {
     state.lookups++;
@@ -32,8 +53,9 @@ export async function testServer(t,assets,{late,language,reload}) {
     // has disappeared. Never supply an operation ID from the test server.
     const issuer = await resumeRedirectBudget(db);
     const cases = await issuer.recoveryCases(async () => admin,provider);
-    assert.equal(cases.length,1);
-    const [bound] = cases;
+    assert.equal(cases.length,2);
+    const bound = cases.find(item => item.reference===first.reference);
+    assert.ok(bound && cases.some(item => item.reference===second.reference));
     assert.match(bound.caseKey,/^[a-f0-9]{64}$/);
     sessionKey ??= bound.caseKey;
     assert.ok(sessionKey===bound.caseKey);
@@ -51,9 +73,9 @@ export async function testServer(t,assets,{late,language,reload}) {
     assert.equal(rows.length,1);
     const [row] = rows;
     assert.ok(row.exact && row.scoped);
-    assert.equal(row.holds,0);
+    assert.equal(row.holds,1);
     assert.equal(row.checks,0);
-    await verify(db,gateway,command,3,false);
+    assert.equal(await checkBudget(3,false),untouched);
     return row;
   }
 
@@ -117,7 +139,7 @@ export async function testServer(t,assets,{late,language,reload}) {
         assert.equal(input.operationId,undefined);
         reply = await current.run(input.action,signal);
         assert.equal(reply.value,true);
-        await verify(db,gateway,command,3,true);
+        assert.equal(await checkBudget(3,true),untouched);
       } else {
         assert.ok(!submitted && input.operationId);
         submitted = input.operationId;
@@ -148,7 +170,7 @@ export async function testServer(t,assets,{late,language,reload}) {
       loads,lookups:1,commits:1,cutReplies:1+Number(reload && receipts>0),receipts,
     });
     assert.deepEqual(await audit(),committed);
-    return {...structuredClone(state),dailyReservations:3,targetRequests:0,receiptUnchanged:true};
+    return {...structuredClone(state),dailyReservations:3,secondHoldUnchanged:true,receiptUnchanged:true};
   }
   return {origin,verifyStage,failIfBroken(){if (problem) throw problem;}};
 }
