@@ -26,50 +26,32 @@ jobs:
           test "$(git rev-parse "$BASE^{tree}")" = "42d1f64142bc185bc05edf3d96b7d0422b9fab2a"
           git diff --exit-code "$BASE" HEAD -- . ':!tests/advertising-observation/gateway-start' ':!.github/workflows/selqiro-gateway-start.yml'
           git diff --exit-code "$ORIGINAL" HEAD -- src app lib package.json package-lock.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '24.24.0'
-      - name: Install locked app dependencies and separate browser and database drivers
+      - name: Prepare the locked runtime and read-only sources
+        shell: bash
         run: |
           set -euo pipefail
-          npm ci --no-audit --no-fund --ignore-scripts
-          npm install --prefix "$RUNNER_TEMP/driver" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1 pg@8.16.3 @embedded-postgres/linux-x64@17.6.0-beta.15
-          cd "$RUNNER_TEMP/driver/node_modules/@embedded-postgres/linux-x64/native/lib"
-          for n in libicudata libicui18n libicuuc; do
-            test -e "$n.so.60" || ln -s "$n.so.60.2" "$n.so.60"
+          mkdir "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/fixture"
+          git archive HEAD package.json package-lock.json | tar -xf - -C "$RUNNER_TEMP/runtime"
+          git archive HEAD src tests supabase | tar -xf - -C "$RUNNER_TEMP/fixture"
+          copy_dir="$RUNNER_TEMP/fixture/tests/advertising-observation/integrated-browser"
+          mkdir "$copy_dir"
+          for file in server.mjs client.js check.mjs; do
+            git show "$ORIGINAL:tests/advertising-observation/receipt-browser/$file" > "$copy_dir/$file"
           done
-          ../bin/postgres --version
+          docker build --target gateway -t selqiro-test:gateway \
+            -f tests/advertising-observation/gateway-start/Dockerfile "$RUNNER_TEMP/runtime"
       - name: Verify isolation, local TLS and both kinds of saved danger
         shell: bash
         run: |
           set -euo pipefail
-          node --version
-          test "$(node --version)" = "v24.24.0"
-          getconf GNU_LIBC_VERSION
-          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
-          node --test --test-reporter=tap --test-concurrency=1 \
-            tests/advertising-observation/isolation/isolation.test.mjs \
-            tests/advertising-observation/gateway/{egress,firewall}.test.mjs \
-            tests/advertising-observation/gateway-start/startup.test.mjs
-      - name: Run the original confirmation test against the isolated gateway in Chrome
+          bash tests/advertising-observation/gateway-start/run.sh gateway
+      - name: Install browser engines in a separate build stage
+        run: |
+          docker build --target browser -t selqiro-test:browser \
+            -f tests/advertising-observation/gateway-start/Dockerfile "$RUNNER_TEMP/runtime"
+      - name: Run the original confirmation test with the isolated gateway
+        shell: bash
         run: |
           set -euo pipefail
-          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
-          export REVIEW_BROWSER="$(command -v google-chrome)"
-          source_dir=tests/advertising-observation/receipt-browser
-          copy_dir=tests/advertising-observation/integrated-browser
-          mkdir "$copy_dir"
-          for file in server.mjs client.js check.mjs; do
-            git show "$ORIGINAL:$source_dir/$file" > "$copy_dir/$file"
-          done
-          node "$copy_dir/check.mjs" chrome
-      - name: Install WebKit for the original iPhone profile
-        run: node "$RUNNER_TEMP/driver/node_modules/playwright-core/cli.js" install --with-deps webkit
-      - name: Run the integrated confirmation test in WebKit
-        run: |
-          set -euo pipefail
-          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          export ADVERTISING_NATIVE_PG_RUNTIME="$NODE_PATH"
-          node tests/advertising-observation/integrated-browser/check.mjs webkit
+          bash tests/advertising-observation/gateway-start/run.sh chrome
+          bash tests/advertising-observation/gateway-start/run.sh webkit

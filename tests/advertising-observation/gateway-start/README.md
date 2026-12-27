@@ -33,6 +33,14 @@ loalugemise järel lõppes lüüsiprotsess signaaliga `SIGSEGV`. Kohalik teenus
 võttis vastu ühe TCP-ühenduse ja null HTTP-päringut. Eraldi ühenduskeeldude
 katses lõppes protsess sama signaaliga. Selline lõpetamine jääb alati veaks.
 
-Töövoog valib täpse Node 24.24.0 versiooni, mida kasutas kohalik katse.
+Sama Ubuntu keskkond andis Node 24.24.0-ga sama signaali. Seetõttu
+kasutab katse GitHubi Ubuntu masinas eraldi Debiani 13 testikonteinerit
+kohalikult kontrollitud Node 24.24.0 ja glibc 2.41 versioonidega.
+Aluspilt on seotud ametliku `node:24.24.0-trixie` manifesti räsiga.
+
+Ehitamisel on võrgust kättesaadavad sõltuvused. Katsete ajal on konteineril
+ainult kohalik võrguliides. Testid töötavad kasutajana `node`, ilma Linuxi
+lisavolitusteta. Lähtekaustad on kirjutuskaitstud. Töövoog hoiab GitHubi
+mandaadid, töökoopia ja hosti keskkonnamuutujad konteinerist väljas.
 Kaitsete ja protsessi lõpetamise nõuded jäävad samaks. Kui versiooni või
 kaitseid ei õnnestu laadida, siis järgmisi etappe ei käivitata.
