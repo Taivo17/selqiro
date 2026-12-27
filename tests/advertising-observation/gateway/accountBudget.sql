@@ -2,7 +2,16 @@
 -- The signed release and its lookup-only authorization path remain unchanged.
 DO $guard$
 BEGIN
- IF inet_server_addr() IS DISTINCT FROM inet '127.0.0.1'
+ -- Retain the original loopback fixture. A missing inet address alone
+ -- must never qualify a session as the private, socket-only fixture.
+ IF (inet_server_addr() = inet '127.0.0.1' OR (
+       inet_server_addr() IS NULL AND inet_client_addr() IS NULL
+       AND current_setting('listen_addresses')=''
+       AND current_setting('port')='5432'
+       AND current_setting('unix_socket_permissions')='0700'
+       AND current_setting('unix_socket_directories') ~ '^/tmp/selqiro-advertising-fixture-[a-zA-Z0-9]{6}$'
+       AND current_setting('data_directory')=current_setting('unix_socket_directories')||'/data'
+    )) IS NOT TRUE
     OR current_setting('data_directory') !~ '/selqiro-advertising-fixture-[a-zA-Z0-9]+/data$'
     OR current_setting('transaction_isolation') <> 'read committed'
  THEN RAISE EXCEPTION 'disposable_fixture_required'; END IF;

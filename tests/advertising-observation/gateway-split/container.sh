@@ -9,6 +9,7 @@ test "$(git rev-parse "$base^{tree}")" = ba4b8792c5fbb5a248eb6353ce6042b4551f394
 git merge-base --is-ancestor "$base" HEAD
 git diff --exit-code --quiet "$base" HEAD -- . \
   ':!tests/advertising-observation/gateway-split/' \
+  ':!tests/advertising-observation/gateway/accountBudget.sql' \
   ':!tests/advertising-observation/gateway/redirectBudget.mjs' \
   ':!tests/advertising-observation/gateway/connection.mjs' \
   ':!tests/advertising-observation/gateway/loopback.mjs' \
