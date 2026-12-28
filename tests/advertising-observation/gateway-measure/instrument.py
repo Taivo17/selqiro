@@ -17,8 +17,8 @@ def edit(name, digest, changes):
     path.write_text(text)
 
 
-# Same one-shot calibration as the original meter trial. A dedicated exit
-# distinguishes empty document input from a short read or any other failure.
+# Relocate the original port test. All denials must happen inside the
+# measurement window after the grant and before the one permitted connection.
 probe = "    await denied({host:'127.0.0.1',family:4,port:5432},'EACCES');\n"
 edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f', [
     # After validation, require a separate handoff on the existing control
@@ -27,7 +27,12 @@ edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb
   expect(0,'C');
   send(4,body);"""),
     (probe, ''),
-    ('  await start;\n', '  await start;\n' + probe[2:]),
+    ('  await start;\n', """  await start;
+  await denied({host:'127.0.0.2',family:4,port:18443},'EACCES');
+  for(const port of [443,5432,6543]) {
+    await denied({host:'127.0.0.1',family:4,port},'EACCES');
+  }
+"""),
     ('    if(!n) fail();', '''    if(n===0 && role===12004 && fd===0 && size===59 && i===0) link.reject(79);
     if(!n) fail();'''),
 ])

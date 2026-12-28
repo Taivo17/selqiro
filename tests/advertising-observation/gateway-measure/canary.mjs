@@ -1,5 +1,5 @@
-// A loopback listener only. The test database never listens on TCP.
-// Prove this port works before and after the role window; reject extra arrivals.
+// Loopback control listeners only. The test database never listens on TCP.
+// Prove these ports work before and after the role window; reject extra arrivals.
 import net from 'node:net';
 import { once } from 'node:events';
 import { closeSync, constants, openSync, readdirSync, readFileSync } from 'node:fs';
@@ -39,33 +39,52 @@ async function probe() {
 
 restricted();
 assert.deepEqual(readdirSync('/sys/class/net'), ['lo']);
-const addr={host:'127.0.0.1',port:5432,family:4};
-let controls=0, client, testing=false;
-const server=net.createServer(socket=>{
-  assert.ok(testing && client && socket.remotePort===(testing==='before'?19443:19444));
-  assert.equal(socket.remoteAddress,addr.host);
-  assert.equal(++controls, testing==='before'?1:2);
-  socket.on('data',()=>process.exit(53));
-  socket.end();
-});
-async function control(stage,n) {
-  testing=stage;
-  client=net.createConnection({...addr,localAddress:addr.host,localPort:n===1?19443:19444});
-  const closed=once(client,'close');
-  client.resume();
-  await closed;
-  assert.equal(controls,n);
-  testing=false;
-  client=undefined;
+const local='127.0.0.1';
+const targets=[['127.0.0.2',18443],[local,443],[local,5432],[local,6543]];
+
+async function listener([host,port], index) {
+  const addr={host,port,family:4};
+  let expectedPort=0, arrivals=0;
+  const server=net.createServer(socket=>{
+    assert.ok(expectedPort && socket.remotePort===expectedPort);
+    assert.equal(socket.remoteAddress,local);
+    assert.equal(socket.localAddress,host);
+    assert.equal(socket.localPort,port);
+    expectedPort=0;
+    ++arrivals;
+    socket.on('data',()=>process.exit(53));
+    socket.end();
+  });
+  server.listen(addr);
+  await once(server,'listening');
+  async function control(n) {
+    assert.ok(server.listening && !expectedPort && arrivals===n-1);
+    expectedPort=19443+2*index+(n-1);
+    const client=net.createConnection({...addr,localAddress:local,localPort:expectedPort});
+    const closed=once(client,'close');
+    client.resume();
+    await closed;
+    assert.ok(!expectedPort && arrivals===n);
+  }
+  return {
+    control,
+    quiet() { assert.ok(server.listening && arrivals===1 && !expectedPort); },
+    async finish() {
+      const closed=once(server,'close');
+      server.close();
+      await closed;
+      assert.equal(arrivals,2);
+    }
+  };
 }
-server.listen(addr);
-await once(server,'listening');
-await control('before',1);
-console.log('CANARY_READY');
+
+const listeners=await Promise.all(targets.map(listener));
+for(const service of listeners) await service.control(1);
+console.log('CANARY_READY targets=4 controls=4');
 let checked=false, probes=0;
 for await(const chunk of process.stdin) {
   assert.equal(chunk.length,1);
-  assert.ok(server.listening && !testing && controls===1);
+  for(const service of listeners) service.quiet();
   if(!checked && chunk.toString()==='P') {
     await probe();
     console.log('CANARY_DENIED '+(++probes));
@@ -77,10 +96,9 @@ for await(const chunk of process.stdin) {
     continue;
   }
   assert.ok(checked && chunk.toString()==='F');
-  await control('after',2);
-  server.close();
-  await once(server,'close');
-  process.stdout.write('CANARY_PASS controls=2 arrivals_in_window=0\n',()=>process.exit(0));
+  for(const service of listeners) await service.control(2);
+  for(const service of listeners) await service.finish();
+  process.stdout.write('CANARY_PASS targets=4 controls=8 arrivals_in_window=0\n',()=>process.exit(0));
   await new Promise(()=>{});
 }
 process.exit(54);

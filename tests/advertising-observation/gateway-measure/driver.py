@@ -16,6 +16,10 @@ def require(ok, label):
 
 def docker(*args, timeout=20):
     run = sp.run(['docker', *args], capture_output=True, timeout=timeout)
+    if run.returncode and args[:2] == ('start', '-a'):
+        stage = re.search(rb'^LOOPBACK_STOP line=[0-9]+$', run.stderr, re.M)
+        if stage:
+            raise RuntimeError(stage[0].decode('ascii'))
     require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
     return run.stdout.decode().strip()
 
@@ -62,12 +66,16 @@ def trace_check(trace):
         if 'sa_family=AF_UNIX' in row:
             continue
         match = re.search(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
-                          r'sin_addr=inet_addr\("127\.0\.0\.1"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
+                          r'sin_addr=inet_addr\("(127\.0\.0\.[12])"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
         require(match, 'unexpected opener connect')
         events.append(match.groups())
-    require(len(events) == 2 and events[0] == ('5432', '-1 EACCES')
-            and events[1] in [('18443', '-1 EINPROGRESS'), ('18443', '0')], 'connect totals')
-    print('TRACE_PASS tcp_attempts=2 denied=1 errno=EACCES allowed=1')
+    denied = [('18443', '127.0.0.2', '-1 EACCES')]
+    denied += [(port, '127.0.0.1', '-1 EACCES') for port in ('443', '5432', '6543')]
+    require(len(events) == 5 and events[:-1] == denied, 'denied endpoint sequence')
+    require(events[-1][:2] == ('18443', '127.0.0.1') and
+            events[-1][2] in ('-1 EINPROGRESS', '0'), 'allowed endpoint')
+    print('TRACE_PASS tcp_attempts=5 denied=4 errno=EACCES allowed=1 '
+          'blocked=127.0.0.2:18443,127.0.0.1:443,127.0.0.1:5432,127.0.0.1:6543')
 
 
 def packet_check(record):
@@ -106,6 +114,7 @@ class Trial:
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
+                          '--sysctl', 'net.ipv4.ip_unprivileged_port_start=443',
                           '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                           '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
         require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
@@ -114,6 +123,23 @@ class Trial:
         fmt = ('{{.Image}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}}'
                '{{range .Mounts}}{{if ne .Type "tmpfs"}} extra{{end}}{{end}}')
         require(docker('inspect', '-f', fmt, self.cid) == image+' none true', 'target config')
+        # Short-lived setup shares only the isolated network. Remove it
+        # before creating any fixture key, database or role.
+        setup = docker('create', *opts, '--user', '0:0', '--cap-add', 'NET_ADMIN',
+                       '--network', 'container:'+self.cid, '--memory', '64m',
+                       '--pids-limit', '16', '--entrypoint', '/bin/bash',
+                       image, '/opt/fixture/loopback.sh')
+        require(re.fullmatch('[0-9a-f]{64}', setup), 'setup id')
+        self.ids.append(setup)
+        require(docker('inspect', '-f', fmt, setup) == image+' container:'+self.cid+' true',
+                'setup config')
+        require(docker('start', '-a', setup) == 'LOOPBACK_READY', 'address policy')
+        require(docker('inspect', '-f', '{{.State.Status}} {{.State.ExitCode}}', setup)
+                == 'exited 0', 'setup did not exit cleanly')
+        docker('rm', '-v', setup)
+        require(not docker('ps', '-aq', '--no-trunc', '--filter', 'id='+setup), 'setup cleanup')
+        self.ids.pop()
+        print('POLICY_READY setup_removed=1 opener=127.0.0.1 port=18443')
         require(self.owner('bash', '/opt/fixture/cert.sh') == 'OK', 'fixture certificate')
         self.control(1000, 'db-start')
         self.positive()
@@ -122,7 +148,7 @@ class Trial:
         expect(self.server, 'READY')
         self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
                                    '/usr/local/bin/node', '/opt/fixture/canary.mjs')
-        expect(self.canary, 'CANARY_READY')
+        expect(self.canary, 'CANARY_READY targets=4 controls=4')
         self.positive()
         self.mid = docker('create', '-i', *opts, '--user', '0:0', '--cap-add', 'NET_RAW',
                           '--network', 'container:'+self.cid, '--memory', '64m',
@@ -173,6 +199,14 @@ class Trial:
         expect(self.canary, f'CANARY_QUIET probes={probes}')
         print(f'CANARY_ISOLATED uid=12011 gid=12011 probes={probes} '
               'key=EACCES data=EACCES unix=EACCES owners=ok')
+
+    def finish_canary(self):
+        require(self.sensor.poll() is not None, 'controls during capture')
+        send(self.canary, b'F')
+        record = 'CANARY_PASS targets=4 controls=8 arrivals_in_window=0'
+        expect(self.canary, record)
+        finish(self.canary, 'canary')
+        print(record)
 
     def ping(self):
         if self.stopped:
@@ -327,10 +361,8 @@ class Trial:
         result = line(self.sensor, 'meter summary')
         finish(self.sensor, 'meter')
         packet_check(result)
-        send(self.canary, b'F')
-        expect(self.canary, 'CANARY_PASS controls=2 arrivals_in_window=0')
-        finish(self.canary, 'canary')
-        print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=2 canary_arrivals=0')
+        self.finish_canary()
+        print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=8 canary_arrivals=0')
         print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
 
         # Only expose a manual-review signal after full delivery, all process
@@ -393,6 +425,7 @@ def verify_cancel(trial, mode):
         finish(trial.server, 'held origin')
     trial.positive()
     trial.verify_canary(5)
+    trial.finish_canary()
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
     if late:
         print('LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable')
@@ -423,6 +456,7 @@ def run(image, mode):
                             'unrelated failure')
                     trial.owner('test', '!', '-e', '/tmp/key-owner/request')
                     trial.verify_canary(2)
+                    trial.finish_canary()
                     print('METER_STOP missing_ack grants=0 packets=0 requests=0')
                 else:
                     raise
@@ -432,7 +466,7 @@ def run(image, mode):
                 print('SPLIT_PASS body=59 result=manual_review_required')
         finally:
             trial.remove()
-        print('CLEAN containers_removed=2')
+        print('CLEAN containers_removed=3')
 
 
 if __name__ == '__main__':

@@ -20,7 +20,7 @@ mkdir "$stage/build"
 git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolation/lockdown.c \
   gateway-startup/{Dockerfile,owner.mjs,build.sh,probe.c,worker.cjs} \
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
-  gateway-measure/{meter.c,canary.mjs,waiting.mjs} | tar -xf - -C "$stage/build"
+  gateway-measure/{meter.c,canary.mjs,waiting.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
@@ -30,11 +30,11 @@ cat >> "$stage/build/Dockerfile" <<'DOCKER'
 USER root
 RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary
-RUN apt-get update && apt-get install -y --no-install-recommends strace && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends strace iproute2 && rm -rf /var/lib/apt/lists/*
 RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/build.sh /roles && \
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
     /build/gateway-measure/meter.c -o /opt/meter
-COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs /opt/fixture/
+COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/loopback.sh /opt/fixture/
 RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter
 USER node
 DOCKER

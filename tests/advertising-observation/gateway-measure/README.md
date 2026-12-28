@@ -5,18 +5,47 @@ Käivita Linuxi x86-64 Dockeriga hoidla juurest
 ehitus vajab võrku. Kõigi viie katse ajal on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
+## Lubatud aadress ja port
+
+Ainus lubatud TCP-siht on `127.0.0.1:18443`. Landlock piirab avaja porti.
+Aadressi piirab eraldi Linuxi marsruutimisreegel. Keelatud sihid on järgmised.
+
+| Aadress | Port | Kontroll |
+| --- | --- | --- |
+| 127.0.0.2 | 18443 | Sama port teisel aadressil |
+| 127.0.0.1 | 443 | HTTPS-i tavaport |
+| 127.0.0.1 | 5432 | Senine võrdlusport |
+| 127.0.0.1 | 6543 | Teine keelatud port |
+
+Katsejuht kontrollib uue konteineri `--network none` seadistust. Ühekordne
+seadistuskonteiner jagab ainult selle võrku ja saab ainsa lisavolitusena
+NET_ADMIN. Ta kinnitab, et teine aadress oleks enne piirangut marsruuditav,
+ning suunab rollide liikluse enne üldist kohalikku marsruuti õiguste kontrolli.
+Ainult avaja (12002) saab kasutada aadressi 127.0.0.1. Ülejäänud kolm rolli
+ei ava uusi võrguühendusi. Vahendaja ja lüüs kontrollivad üleantud ühenduse
+mõlemat sihitunnust. Kasutaja 12011 saab teha eraldi võrdlusühendusi.
+
+Seadistaja lõpetatakse ja eemaldatakse enne võtme, andmebaasi, mõõtja ja
+rollide loomist. Ükski neist ei saa võrgu haldamise õigust. Pordi 443
+kuulamiseks algavad õigusteta kasutaja pordid selles ajutises võrgus
+numbrist 443. Hosti võrguseadeid ega teisi võrke ei kasutata.
+
 ## Millist liiklust arvestatakse?
 
 Katse kasutab [koostöökatse](../gateway-together/README.md) nelja kasutajat,
 lukustusi, testbaasi ja kohalikku HTTPS-serverit. Skript `instrument.py` kontrollib nelja katsefaili räsi ja muudab
-ainult nende ajutisi ehituskoopiaid. Avaja kontrollib porti 5432 täpselt üks kord pärast luba ja enne lubatud ühendust. Failide ja Unix-pesa kontrollid
+ainult nende ajutisi ehituskoopiaid. Avaja proovib iga keelatud sihti ühe
+korra pärast luba ja enne lubatud ühendust. Failide ja Unix-pesa kontrollid
 säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 
-1. Porti 5432 kuulab eraldi näidisteenus. Katsejuht kontrollib selle tööd
-   enne mõõtmist ja õnnestunud tavakatses ka pärast mõõtmist.
+1. Näidisteenus kuulab kõiki nelja keelatud sihti. Igas katses peab
+   iga siht vastu võtma ühe kontrollühenduse enne mõõtmist ja teise
+   pärast mõõtja väljumist. Nende vahele ei tohi jääda ühtki saabumist.
    Kontrollühendused ei saada HTTP-päringuid. PostgreSQL kasutab endiselt ainult privaatset Unix-pesa.
 2. Avaja otsene vanemprotsess jälgib sama kasutajana ainult ühenduse loomise
-   süsteemikõnesid. Ta peab nägema üht EACCES keeldu ja üht lubatud TCP-katset.
+   süsteemikõnesid. Loaga katses peab ta nägema nelja EACCES keeldu tabeli
+   järjekorras ja siis ühte TCP-katset täpselt lubatud aadressil ja pordil.
+   Aegumine ja vastamata port ei tõenda keeldu.
    Katserollid ei saa lisavolitusi. Ajutist jälge ei laadita üles.
 3. Eraldi konteiner jagab ainult katsenimeruumi võrku. Ta avab
    NET_RAW õigusega mõõtepesa ja loobub seejärel aktiivsetest õigustest.
@@ -28,7 +57,7 @@ säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 4. Näidisserver peab kinnitama ühe TCP-ühenduse, ühe TLS-seansi ja ühe
    nõuetele vastava GET-päringu. Pakettide arvust ei järeldata HTTP-päringute arvu.
 
-## Pordi 5432 näidisteenuse eraldatus
+## Nelja sihti kuulava näidisteenuse eraldatus
 
 Võrdlusteenus käivitub kohe oma kasutaja ja rühmaga 12011. Tal pole
 sisselogimiskesta, kodukataloogi, teiste rühmade õigusi ega lisavolitusi.
@@ -121,7 +150,8 @@ ei käivitata. Katse ei väljasta avaldamis- ega navigeerimisluba.
 
 Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Ainult katses
-`normal` oota METER_PASS ja SPLIT_PASS. Kõigi viie paari eemaldamise
+`normal` oota METER_PASS ja SPLIT_PASS. Kõik viis katset nõuavad POLICY_READY ja CANARY_PASS ridu.
+Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata
 nulliga. Pärast mõõtja kadumist toetub katse avaja, rollide ja serveri
 tõenditele. Usaldame ajutist jooksutajat, Linuxi tuuma ja katsejuhti.

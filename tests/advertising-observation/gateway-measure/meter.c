@@ -19,7 +19,7 @@
 #include <unistd.h>
 
 #define CHECK(test,tag) do { if (!(test)) { fprintf(stderr,"METER_STOP %s\n",tag); _exit(70); } } while (0)
-enum { HEADER=40, ORIGIN=18443, DENIED=5432, SYN=2, ACK=16 };
+enum { HEADER=40, ORIGIN=18443, SYN=2, ACK=16 };
 struct counters { unsigned long long rx,tx; };
 struct flow {
     unsigned client,packets,syn,reply,sent_data,received_data,reported;
@@ -69,7 +69,8 @@ static void inspect(struct flow *s,const uint8_t *b) {
     CHECK(b[0]==0x45 && b[9]==IPPROTO_TCP && !(word(b+6)&0xbfff)
         && !memcmp(b+12,loopback,sizeof(loopback)),"unexpected-ip");
     unsigned src=word(b+20),dst=word(b+22),flags=b[33],headers=20+4*(b[32]>>4);
-    CHECK(src!=DENIED && dst!=DENIED,"forbidden-packet");
+    CHECK(src!=443 && dst!=443 && src!=5432 && dst!=5432 && src!=6543 && dst!=6543,
+          "forbidden-packet");
     CHECK(headers>=HEADER && word(b+2)>=headers && ++s->packets<=2048,"frame");
     if(!s->client) {
         CHECK(dst==ORIGIN && src>1023 && src!=ORIGIN && (flags&(SYN|ACK))==SYN,"first-syn");
