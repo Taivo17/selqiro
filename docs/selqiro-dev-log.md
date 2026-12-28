@@ -1,3 +1,28 @@
+## 28.12.2026 — turvalüüsi mõõtja alg- ja lõppkontroll B3
+
+Versiooni 5b81cd5 katse 52289169984 kinnitas kohaliku ühenduse ja keelu
+mõõtmist. Versioon [1a042d7](https://github.com/Taivo17/selqiro/commit/1a042d7d36aeefb8cda8c6c2f16e994462b0b84a)
+lisab mõlemale etapile sünteetilise liidesekontrolli. Mõõtja töötleb
+sama TCP-päist mälus kohaliku sisendina ning võõra liidese sisendi ja
+väljundina. Ainult kohalik näidis suurendab eraldi prooviloendurit.
+Katsejuht nõuab koos tegeliku kontrollühenduse tõendiga kõiki kolme näitu.
+26 ühikukatse alamjuhtu hõlmavad nii kehtivaid kui ka puudulikke näite.
+
+[GitHub Actionsi kaheksa katset](https://github.com/Taivo17/selqiro/actions/runs/52293697914/job/161723210751)
+läbisid kontrolli. Seitsmes alg- ja kahes lõppkontrollis registreeriti
+iga kord üks lubatud ühendus ja üks EACCES. Keelatud pakette oli null.
+Ühes katses puudus algnäit ja töö ei alanud. Ühes puudus lõppnäit ja
+ainsa GET-päringu tulemus jäi väljastamata. Neli korda seiskus mõõtja
+tahtlikult ja lõppnäit jäi teadmata. Ühe loendamata paketi katses ei
+taastanud õnnestunud lõppkontroll tööõigust. Ainult tavakatses väljastati
+soovitus inimese ülevaatuseks. Kõik 24 konteinerit eemaldati.
+
+Tõend on failis `docs/continuity/proofs/gateway-b3-20261228.json`.
+Dokumentatsioon on eraldi harus, et mõõtmise käivitaja failipiirang
+säiliks. Tegelik mõõtepesa jälgis vaid kohalikku liidest. Põhiharu ja
+Production jäid muutmata. Pilvekatset ei alustatud. Järgmiseks tuleb
+jälgida kõigi nelja rolli võrguühendusi algusest lõpuni.
+
 ## 24.12.2026 — sihtlehe vaatluslubade mahu- ja sageduspiirid
 
 Tööharu `work/reklaami-vaatluspiirid-20261224` jätkab versiooni b18b799.
