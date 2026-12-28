@@ -9,6 +9,7 @@
 #include <linux/if_packet.h>
 #include <net/if.h>
 #include <poll.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -117,6 +118,49 @@ static void inspect(struct flow *s,const uint8_t *b) {
     ++s->packets;
 }
 
+enum disposition { INVALID, LOCAL, FOREIGN_RX, FOREIGN_TX };
+
+// Both real samples and the in-memory control must pass this same decision.
+// Only a received copy on the known loopback interface enters the ledger.
+static enum disposition frame(int index,struct flow *s,const uint8_t *b,ssize_t n,
+                              const struct sockaddr_ll *addr,socklen_t len) {
+    if(n!=HEADER || len<offsetof(struct sockaddr_ll,sll_addr) || len>sizeof(*addr) ||
+       addr->sll_family!=AF_PACKET || addr->sll_protocol!=htons(ETH_P_IP) ||
+       addr->sll_ifindex<=0) return INVALID;
+    if(addr->sll_ifindex!=index) {
+        if(addr->sll_pkttype==PACKET_HOST) return FOREIGN_RX;
+        if(addr->sll_pkttype==PACKET_OUTGOING) return FOREIGN_TX;
+        return INVALID;
+    }
+    if(addr->sll_pkttype!=PACKET_HOST) return INVALID;
+    inspect(s,b);
+    return LOCAL;
+}
+
+struct synthetic { unsigned local,rx,tx; };
+
+static struct synthetic self_test(int index,unsigned phase) {
+    // Same plausible SYN in all three cases. Change only the interface and
+    // direction. No descriptor, packet transmission or real flow state here.
+    CHECK(index>0 && (phase==1 || phase==2),"control-context");
+    uint8_t b[HEADER]={[0]=0x45,[3]=HEADER,[8]=64,[9]=IPPROTO_TCP,
+                       [12]=127,[15]=1,[16]=127,[19]=1,[32]=0x50,[33]=SYN};
+    uint16_t ports[]={htons(phase==1 ? 19470 : 19471),htons(phase==1 ? 18444 : 18445)};
+    memcpy(b+20,ports,sizeof(ports));
+    struct sockaddr_ll addr={.sll_family=AF_PACKET,.sll_protocol=htons(ETH_P_IP),
+                             .sll_ifindex=index,.sll_pkttype=PACKET_HOST};
+    struct flow probe={.calibration=phase};
+    struct synthetic result={0};
+    result.local=frame(index,&probe,b,sizeof(b),&addr,sizeof(addr))==LOCAL;
+    CHECK(result.local && probe.syn==1 && probe.frames==1 && probe.packets==1,"synthetic-local");
+    addr.sll_ifindex=index==1 ? 2 : 1;
+    result.rx=frame(index,&probe,b,sizeof(b),&addr,sizeof(addr))==FOREIGN_RX;
+    addr.sll_pkttype=PACKET_OUTGOING;
+    result.tx=frame(index,&probe,b,sizeof(b),&addr,sizeof(addr))==FOREIGN_TX;
+    CHECK(result.rx && result.tx && probe.frames==1 && probe.packets==1,"synthetic-interface");
+    return result;
+}
+
 static void drain(int fd,int index,struct flow *s) {
     for(;;) {
         uint8_t b[HEADER];
@@ -124,9 +168,7 @@ static void drain(int fd,int index,struct flow *s) {
         socklen_t len=sizeof(addr);
         ssize_t n=recvfrom(fd,b,sizeof(b),0,(struct sockaddr *)&addr,&len);
         if(n<0 && errno==EAGAIN) break;
-        CHECK(n==HEADER && addr.sll_ifindex==index && addr.sll_pkttype==PACKET_HOST
-            && addr.sll_protocol==htons(ETH_P_IP),"unexpected-frame");
-        inspect(s,b);
+        CHECK(frame(index,s,b,n,&addr,len)==LOCAL,"unexpected-frame");
     }
     // Reading PACKET_STATISTICS resets both socket counters.
     struct tpacket_stats stats={0};
@@ -150,6 +192,7 @@ static void receipt(int fd,int index,struct flow *s,struct counters *base,int om
     CHECK(s->syn==1 && s->reply==1 && s->client_fin==1 && s->server_fin==1 &&
           s->packets==s->frames && s->packets>=5,"control-missing");
     const char *phase=s->calibration==1 ? "pre" : "post";
+    struct synthetic test=self_test(index,s->calibration);
     printf("SAMPLED %s\n",phase);
     // Deliberate lost receipt. Never allow this measurement to authorize work.
     if(omit) {
@@ -157,8 +200,10 @@ static void receipt(int fd,int index,struct flow *s,struct counters *base,int om
         CHECK(read(STDIN_FILENO,&c,1)==1 && c=='X',"abort-only");
         _exit(72);
     }
-    printf("CAL %s syn=1 reply=1 packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
-           phase,s->packets,s->reported,end.rx-base->rx,end.tx-base->tx);
+    printf("CAL %s syn=1 reply=1 packets=%u kernel=%u rx=%llu tx=%llu drops=0 "
+           "synthetic_local=%u synthetic_rx=%u synthetic_tx=%u\n",
+           phase,s->packets,s->reported,end.rx-base->rx,end.tx-base->tx,
+           test.local,test.rx,test.tx);
     *base=end;
     *s=(struct flow){0};
 }

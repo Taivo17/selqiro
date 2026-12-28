@@ -42,8 +42,29 @@ Puudulik tõend, vale faas või muu tõrge ei anna edukat katsetulemust.
 - **missing_post** annab ühe loa ja ühe GET-päringu. Analüsaatori esialgne
   hinnang jääb katsejuhi sisse. Väljastatud tulemusi ja kordusi on null.
 
-See kontroll hõlmab kohalikku liidest. Sünteetiline välisliidese proov
-ning kõigi rollide süsteemikõnede pidev vaatlus on eraldi kontrollid.
+### Võõra liidese kontroll mälus
+
+Enne kummagi etapi vastust katsetab mõõtja sama funktsiooni `frame`,
+mis kontrollib mõõtepesast loetud pakette. Ta koostab mälus selle etapi
+portidega 40-baidise TCP SYN-päise. Käitumine peab sõltuma liidese
+tunnusest ja suunast isegi siis, kui aadressid ja pordid sobivad.
+
+| Näidis | Oodatud tulemus | Nõutud näit |
+| --- | --- | --- |
+| Kohalik sisend | Üks SYN ainult eraldi prooviloendurisse | `synthetic_local=1` |
+| Sama päis võõra liidese sisendil | Tuvastatud ja tagasi lükatud | `synthetic_rx=1` |
+| Sama päis võõra liidese väljundil | Tuvastatud ja tagasi lükatud | `synthetic_tx=1` |
+
+Proov ei ava pesa ega saada pakette. Kumbki võõra liidese näidis ei tohi
+muuta prooviloendurit. Tegelik mõõtja peatub iga sobimatu kaadri korral.
+Katsejuht nõuab koos päris kontrollühenduse näitudega kõiki kolme
+proovitulemust nii alguses kui ka lõpus. Vana või puudulik vastus peatab
+töö. `test_calibration.py` kontrollib enne tõmmise ehitust ka olukordi,
+kus puudub ainult lubatud või keelatud katse jälg või üks näit on vigane.
+
+Tegelik mõõtepesa jälgib ainult kohalikku liidest. Mäluproov kontrollib
+otsustusloogikat. Päris välisliidese pakettide kogumine ja kõigi rollide
+süsteemikõnede pidev vaatlus tuleb eraldi tõendada.
 
 ## Lubatud aadress ja port
 

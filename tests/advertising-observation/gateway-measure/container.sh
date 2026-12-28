@@ -12,6 +12,7 @@ git merge-base --is-ancestor "$base" HEAD
 git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/selqiro-gateway-measure.yml'
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
+python3 -IB "$work/test_calibration.py"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)

@@ -28,7 +28,7 @@ def check_trace(phase, probe, trace):
 def check_receipt(phase, row, before, after):
     require(phase in ('pre', 'post'), 'control phase')
     m = re.fullmatch(rf'CAL {phase} syn=1 reply=1 packets=([1-9]\d*) kernel=\1 '
-                     r'rx=\1 tx=\1 drops=0', row)
+                     r'rx=\1 tx=\1 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1', row)
     require(m and 5 <= int(m[1]) <= 32, 'control packet evidence')
     require(len(before) == len(after) == 16 and
             all(before[k] == after[k] == 0 for k in (2, 3, 10, 11)), 'control loss')
@@ -69,7 +69,7 @@ def measure(trial, phase, omit, send, line):
     require(sensor.poll() is None, 'lost control sensor')
     trial.boundaries.append(phase)
     print(f'CAL_PASS phase={phase} allowed=1 denied=1 error=EACCES '
-          f'packets={packets} forbidden=0 drops=0')
+          f'packets={packets} forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1')
     return after
 
 
