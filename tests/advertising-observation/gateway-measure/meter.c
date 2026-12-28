@@ -24,6 +24,7 @@ struct counters { unsigned long long rx,tx; };
 struct flow {
     unsigned client,packets,syn,reply,sent_data,received_data,reported,frames;
     enum { NORMAL, ARMED, OMITTED } fault;
+    unsigned calibration,client_fin,server_fin;
 };
 
 static struct counters counters(void) {
@@ -74,6 +75,25 @@ static void inspect(struct flow *s,const uint8_t *b) {
           src!=443 && dst!=443 && src!=5432 && dst!=5432 && src!=6543 && dst!=6543,
           "forbidden-packet");
     CHECK(headers>=HEADER && word(b+2)>=headers && ++s->frames<=2048,"frame");
+    if(s->calibration) {
+        const unsigned server=s->calibration==1 ? 18444 : 18445;
+        const unsigned client=s->calibration==1 ? 19470 : 19471;
+        int out=src==client && dst==server;
+        CHECK((out || (src==server && dst==client)) && word(b+2)==headers &&
+              s->frames<=32 && !(flags&4),"control-flow");
+        if(!s->packets) CHECK(out && flags==SYN,"control-first");
+        if(flags&SYN) {
+            if(out) CHECK(flags==SYN && ++s->syn==1,"control-syn");
+            else CHECK(flags==(SYN|ACK) && ++s->reply==1,"control-reply");
+        }
+        if(flags&1) {
+            CHECK((flags&ACK) && s->reply==1,"control-close");
+            if(out) CHECK(++s->client_fin==1,"control-client-fin");
+            else CHECK(s->client_fin && ++s->server_fin==1,"control-server-fin");
+        }
+        ++s->packets;
+        return;
+    }
     if(!s->client) {
         CHECK(dst==ORIGIN && src>1023 && src!=ORIGIN && (flags&(SYN|ACK))==SYN,"first-syn");
         s->client=src;
@@ -116,13 +136,42 @@ static void drain(int fd,int index,struct flow *s) {
     s->reported+=stats.tp_packets;
 }
 
+static struct counters barrier(int fd,int index,struct flow *s,struct counters before) {
+    CHECK(usleep(150000)==0,"barrier");
+    drain(fd,index,s);
+    struct counters now=counters();
+    CHECK(s->frames==s->reported && now.rx>=before.rx && now.tx>=before.tx &&
+          now.rx-before.rx==s->frames && now.tx-before.tx==s->frames,"boundary-count");
+    return now;
+}
+
+static void receipt(int fd,int index,struct flow *s,struct counters *base,int omit) {
+    struct counters end=barrier(fd,index,s,*base);
+    CHECK(s->syn==1 && s->reply==1 && s->client_fin==1 && s->server_fin==1 &&
+          s->packets==s->frames && s->packets>=5,"control-missing");
+    const char *phase=s->calibration==1 ? "pre" : "post";
+    printf("SAMPLED %s\n",phase);
+    // Deliberate lost receipt. Never allow this measurement to authorize work.
+    if(omit) {
+        char c;
+        CHECK(read(STDIN_FILENO,&c,1)==1 && c=='X',"abort-only");
+        _exit(72);
+    }
+    printf("CAL %s syn=1 reply=1 packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
+           phase,s->packets,s->reported,end.rx-base->rx,end.tx-base->tx);
+    *base=end;
+    *s=(struct flow){0};
+}
+
 int main(void) {
     alarm(150);
     CHECK(setvbuf(stdout,NULL,_IONBF,0)==0,"output");
     struct counters before=counters();
     int index=(int)if_nametoindex("lo");
     int fd=open_meter(index);
-    struct flow s={0};
+    struct flow s={.calibration=1},work={0};
+    struct counters work_start={0},work_end={0};
+    int done=0;
     unsigned seq=0,checked=0;
     puts("READY");
     for(;;) {
@@ -132,7 +181,31 @@ int main(void) {
         if(!fds[1].revents) continue;
         char c;
         CHECK(read(STDIN_FILENO,&c,1)==1,"controller-closed");
-        if(c=='F') break;
+        if(s.calibration==1) {
+            CHECK(c=='B' || c=='b',"start-control");
+            receipt(fd,index,&s,&before,c=='b');
+            work_start=before;
+            continue;
+        }
+        if(s.calibration==2) {
+            CHECK(c=='Z' || c=='z',"end-control");
+            receipt(fd,index,&s,&before,c=='z');
+            done=1;
+            continue;
+        }
+        if(done) {
+            CHECK(c=='F',"finish-only");
+            break;
+        }
+        if(c=='E') {
+            CHECK(seq && checked==1,"work-end");
+            work_end=barrier(fd,index,&s,before);
+            work=s;
+            before=work_end;
+            s=(struct flow){.calibration=2};
+            puts("POST_READY");
+            continue;
+        }
         if(c=='A') {
             CHECK(seq && !checked && s.fault==NORMAL && s.sent_data && s.received_data,"arming");
             s.fault=ARMED;
@@ -154,15 +227,14 @@ int main(void) {
         printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
                seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
     }
-    // All clients and the origin must have exited before the final barrier.
-    CHECK(seq && checked==1 && usleep(150000)==0,"barrier");
-    drain(fd,index,&s);
-    struct counters end=counters();
-    CHECK(close(fd)==0 && s.syn==1 && s.reply==1 && s.sent_data && s.received_data,"incomplete");
-    CHECK(s.packets==s.reported && end.rx>=before.rx && end.tx>=before.tx
-        && end.rx-before.rx==s.packets && end.tx-before.tx==s.packets,"counter-mismatch");
-    CHECK(s.fault==NORMAL,"unexpected-injection");
+    // Do not admit any packet after the final control.
+    barrier(fd,index,&s,before);
+    CHECK(close(fd)==0 && !s.frames && work.syn==1 && work.reply==1 &&
+          work.sent_data && work.received_data,"incomplete");
+    CHECK(work.packets==work.reported && work_end.rx-work_start.rx==work.packets &&
+          work_end.tx-work_start.tx==work.packets,"counter-mismatch");
+    CHECK(work.fault==NORMAL,"unexpected-injection");
     printf("METER_PASS syn=1 forbidden=0 unexpected=0 packets=%u rx=%llu tx=%llu drops=0\n",
-           s.packets,end.rx-before.rx,end.tx-before.tx);
+           work.packets,work_end.rx-work_start.rx,work_end.tx-work_start.tx);
     return 0;
 }

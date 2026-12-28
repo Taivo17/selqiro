@@ -2,12 +2,52 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigi kuue katse ajal on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis kaheksas katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Mõõtja algus- ja lõppkontroll (B3)
+
+Kogu töö vältel kasutatakse üht ja sama mõõtepesa. Enne esimese rolli loomist
+ja pärast kõigi rollide sulgumist käivitab katsejuht eraldi kontrollija
+(UID ja GID 12012). Kontrollija ei tööta rollide töö ajal. Eraldi
+marsruutimisreeglid lubavad talle ainult aadressi 127.0.0.1. Nelja rolli
+reeglid jäävad muutmata.
+
+1. Kontrollija üritab ühe korra ühenduda töötava kontrollkuulajaga
+   127.0.0.2 pordil 18443. Süsteemikõne peab andma EACCES-i. Ükski
+   keelatud pakett ei tohi jõuda kohalikule liidesele ega kuulajale.
+2. Järgneb üks lubatud kahepoolselt suletav TCP-ühendus ilma andmeteta.
+   Alguses kasutatakse aadressil 127.0.0.1 porte 19470 ja 18444,
+   lõpus 19471 ja 18445. Kontrollija ei tee TLS- ega HTTP-päringut.
+3. Katsejuht kontrollib strace’i jälje järgi mõlemat süsteemikõnet ning
+   ootab mõõtjalt sama etapi tulemust. Mõõtja peab nägema üht ühenduse
+   algust, vastust ja mõlema poole sulgumist. Pesa ja liidese näidud
+   peavad kattuma loetud pakettide arvuga. Katsejuht võrdleb eraldi ka
+   liidese saatmis- ja vastuvõtuloendureid. Igal etapil on oma arvestus.
+
+Tervel rajal on vaja nii CAL_PASS phase=pre kui ka CAL_PASS phase=post.
+Kumbki ei anna iseseisvalt luba tulemust kasutada. Varasema vea korral
+jääb tulemus keelatuks ka eduka lõppkontrolli järel. Kui mõni katse peatab
+mõõtja sihilikult, pole lõpptõendit võimalik saada. Siis on kohustuslik
+CAL_UNAVAILABLE, katsejuht ei asenda mõõtjat ega ava uut ühendust lüüsist.
+
+Kaks lisakatset jätavad ühe kontrolltulemuse päriselt saatmata. Mõõtja
+kinnitab etapi mõõtmist, kuid ei saada arvudega vastust. Katsejuht ootab
+seda kuni kaks sekundit. Oodatud tõrget tõendab ainult vastava etapi
+ajalõpp elus mõõtjaga, millele järgneb katkestuskäsk ja väljumiskood 72.
+Puudulik tõend, vale faas või muu tõrge ei anna edukat katsetulemust.
+
+- **missing_pre** peab lõppema enne rollide käivitamist. Lubasid ja
+  reklaamipäringuid on null.
+- **missing_post** annab ühe loa ja ühe GET-päringu. Analüsaatori esialgne
+  hinnang jääb katsejuhi sisse. Väljastatud tulemusi ja kordusi on null.
+
+See kontroll hõlmab kohalikku liidest. Sünteetiline välisliidese proov
+ning kõigi rollide süsteemikõnede pidev vaatlus on eraldi kontrollid.
 
 ## Lubatud aadress ja port
 
-Ainus lubatud TCP-siht on `127.0.0.1:18443`. Landlock piirab avaja porti.
+Rollide ainus lubatud TCP-siht on `127.0.0.1:18443`. Landlock piirab avaja porti.
 Aadressi piirab eraldi Linuxi marsruutimisreegel. Keelatud sihid on järgmised.
 
 | Aadress | Port | Kontroll |
@@ -54,10 +94,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Viis loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
-UDP-keelu ning ühe lubatud ühenduse. Loata katses ei tehta ühtegi sihiproovi.
-Kõigi kuue katse peale oodatakse 96 võrdluskontrolli, neist 24 DNS-i ja
-24 metaandmete kontrolli. Katsed ei tõenda pilvevõrgu ega päris
+Kuus loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
+Kuulajad läbivad kaheksa katse peale 128 võrdluskontrolli, neist 32 DNS-i ja
+32 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -109,9 +149,9 @@ Seejärel kasutab võtme omanik võtit ja baasi omanik teeb päringu ning
 kontrollib tegelike ühenduste arvu. Proovid lõpevad enne andmete kustutamist.
 Keeldude kontroll ei saada TCP-pakette.
 
-Iga katse nõuab üht rida CANARY_ISOLATED. Enne luba katkestamisel peab
-olema 2 keeluvooru, neljas vastuse ajal katkestatud katses igaühes 5 ja
-tavakatses 7. Need arvud ei sisalda portide toimimise kontrolle.
+Iga katse nõuab üht rida CANARY_ISOLATED. Katses `missing_pre` peab
+olema 1 keeluvoor, katses `before` 2, neljas vastuse ajal katkestatud
+katses igaühes 5 ning katsetes `normal` ja `missing_post` kummaski 7. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
 ## Katkestus ja tulemuse piirid
@@ -144,7 +184,7 @@ Mõõtmisvea järel jääb töö peatatud olekusse. Automaatset kordust ei ole.
 
 ## Kui viimased baidid on juba saadetud
 
-Katsetes `late`, `silent` ja `normal` jääb terviklik vastus enne üleandmist
+Katsetes `late`, `silent`, `missing_post` ja `normal` jääb terviklik vastus enne üleandmist
 ootele. Ajutine ehituskoopia lisab kaks ühekordset ootekohta lüüsi
 olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
 
@@ -155,7 +195,7 @@ olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
    lugemata andmetega. Ühendust kontrollitakse pordi ja pesa inode'i järgi.
    Krüpteeritud järjekorra mahust ei tuletata HTML-i pikkust.
 3. Ainult katses `late` peatatakse nüüd toimiv mõõtja ja oodatakse ära
-   selle väljumine. Kõigis kolmes katses peab järjekord olema endiselt sama.
+   selle väljumine. Kõigis neljas katses peab järjekord olema endiselt sama.
    Märk D lubab lüüsil lugeda juba saadetud vastuse lõpuni. See matkib
    olukorda, kus mõõtja seiskumine pole veel katsejuhini jõudnud.
 4. Lüüs kontrollib TLS-i, HTTP-päiseid ja kõiki 59 näidislehe baiti. Enne
@@ -209,7 +249,7 @@ ei käivitata. Katse ei väljasta avaldamis- ega navigeerimisluba.
 Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. Ainult katses
-`normal` oota METER_PASS ja SPLIT_PASS. Kõik kuus katset nõuavad POLICY_READY
+`normal` oota METER_PASS ja SPLIT_PASS. Kõik kaheksa katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

@@ -11,6 +11,7 @@ from pathlib import Path
 
 # In isolated mode import only from the fixed sibling directory after stdlib.
 sys.path.append(str(Path(__file__).resolve().parent))
+from calibration import MissingReceipt, boundary, verify_missing
 from measurement_evidence import client_queue, packet_check, require, snapshot, trace_check
 
 
@@ -64,6 +65,8 @@ class MeterLost(Exception):
 class Trial:
     def __init__(self, path):
         self.trace = path/'connect'
+        self.boundaries = []
+        self.origin_verified = False
         self.ids = []
         self.procs = []
         self.sequence = self.checks = self.grants = 0
@@ -71,7 +74,7 @@ class Trial:
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False, capture_stop=False):
+    def start(self, image, observe_close=False, capture_stop=False, omit_pre=False):
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
@@ -121,9 +124,9 @@ class Trial:
         self.sensor = launch(['start', '-a', '-i', self.mid], sp.PIPE if capture_stop else sys.stderr)
         self.procs.append(self.sensor)
         expect(self.sensor, 'READY')
-        self.ping()
-        self.before = self.counters()
         print('METER_READY target_network=none observer_shared_net_only=1')
+        self.before = boundary(self, 'pre', omit_pre, send, line)
+        self.ping()
 
     def owner(self, *args):
         return docker('exec', '--user', '12010:12010', self.cid, *args)
@@ -212,6 +215,7 @@ class Trial:
             raise MeterLost('missing acknowledgement') from exc
 
     def begin(self):
+        require(not self.stopped and self.boundaries == ['pre'], 'missing start control')
         self.roles = {}
         for uid in range(12001, 12005):
             path = f'/roles/{uid}/join'
@@ -242,7 +246,7 @@ class Trial:
         self.ping()
         require(all(p.poll() is None for p in self.procs), 'stopped before boundary')
         if tag == b'G':
-            require(self.grants == 0, 'duplicate grant')
+            require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
             self.grants += 1
         send(self.broker, tag)
 
@@ -257,6 +261,7 @@ class Trial:
         self.owner('touch', '/tmp/key-owner/stop')
         expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
         finish(self.server, 'origin')
+        self.origin_verified = True
 
     def read_tail(self, mode):
         self.ping()
@@ -309,7 +314,7 @@ class Trial:
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.positive()
-        if mode in ('partial', 'late', 'silent', 'normal'):
+        if mode in ('partial', 'late', 'silent', 'normal', 'missing_post'):
             self.receive_prefix()
         if mode in ('pending', 'partial'):
             interrupt_response(self, mode)
@@ -337,6 +342,7 @@ class Trial:
                    '&& test ! -e /tmp/fixture-ca.pem')
         self.verify_canary(7)
         self.ping()
+        boundary(self, 'post', mode == 'missing_post', send, line)
         send(self.sensor, b'F')
         result = line(self.sensor, 'meter summary')
         finish(self.sensor, 'meter')
@@ -347,6 +353,8 @@ class Trial:
 
         # Only expose a manual-review signal after full delivery, all process
         # completions and an independently reconciled packet ledger.
+        require(self.boundaries == ['pre', 'post'] and not self.stopped and self.origin_verified,
+                'incomplete controls')
         return observation
 
     def remove(self):
@@ -367,6 +375,7 @@ def lose_meter(trial):
     docker('kill', trial.mid)
     require(trial.sensor.wait(timeout=6) == 137, 'fault injection')
     trial.injected = True
+    print('CAL_UNAVAILABLE phase=post reason=meter_killed')
 
 
 def held_amount(mode):
@@ -412,6 +421,7 @@ def verify_cancel(trial, mode):
         # observer must independently reject its final accounting too.
         require(trial.sample and trial.sample[0] + 1 == trial.sample[1]
                 and trial.sensor.poll() is None and not trial.injected, 'missing silent fault')
+        boundary(trial, 'post', False, send, line)
         send(trial.sensor, b'F')
         require(trial.sensor.wait(timeout=6) == 70 and not trial.sensor.stdout.read(1)
                 and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
@@ -432,12 +442,17 @@ def run(image, mode):
         try:
             print('CASE '+mode, flush=True)
             interrupted = mode in ('pending', 'partial')
-            trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent')
-            trial.begin()
-            if mode == 'before':
-                lose_meter(trial)
             try:
+                trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent',
+                            omit_pre=mode == 'missing_pre')
+                trial.begin()
+                if mode == 'before':
+                    lose_meter(trial)
                 result = trial.complete(mode)
+            except MissingReceipt as err:
+                require(mode in ('missing_pre', 'missing_post') and
+                        mode == 'missing_' + str(err), 'unexpected calibration loss')
+                verify_missing(trial, str(err), send)
             except MeterLost:
                 require(trial.injected or mode == 'silent', 'unplanned meter loss')
                 if interrupted or mode in ('late', 'silent'):
@@ -465,6 +480,7 @@ def run(image, mode):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('before', 'pending', 'partial', 'late', 'silent', 'normal'):
+    for case in ('missing_pre', 'before', 'pending', 'partial', 'late', 'silent', 'missing_post', 'normal'):
         run(sys.argv[1], case)
-    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1')
+    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
+          'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1')
