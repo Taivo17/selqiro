@@ -211,7 +211,14 @@ class Trial:
             self.grants += 1
         send(self.broker, tag)
 
-    def complete(self, before_release=None):
+    def receive_prefix(self):
+        self.ping()
+        require(self.waiting and not self.released and self.grants == 1, 'prefix state')
+        self.owner('touch', '/tmp/key-owner/prefix')
+        expect(self.roles[12003], 'PREFIX_RECEIVED body=32 declared=59')
+        print('PREFIX_RECEIVED body=32 declared=59 tls=verified')
+
+    def complete(self, mode):
         self.advance(b'G')
         self.owner('/bin/sh', '-ec', 'for i in $(seq 1 120); do '
                    'test ! -f /tmp/key-owner/request || exit 0; sleep 0.05; done; exit 1')
@@ -220,13 +227,16 @@ class Trial:
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.positive()
-        if before_release:
-            before_release(self)
+        if mode in ('partial', 'normal'):
+            self.receive_prefix()
+        if mode in ('pending', 'partial'):
+            interrupt_response(self, mode)
         self.ping()
         require(self.waiting and not self.released and not self.stopped, 'release state')
         self.released = True
         self.owner('touch', '/tmp/key-owner/release')
-        expect(self.broker, 'OBSERVED manual_review_required')
+        observation = line(self.broker, 'observation')
+        require(observation == 'OBSERVED manual_review_required', 'unexpected result')
         self.positive()
         self.advance(b'F')
         for uid, end in zip(self.roles, [
@@ -261,6 +271,10 @@ class Trial:
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=2 canary_arrivals=0')
         print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
 
+        # Only expose a manual-review signal after full delivery, all process
+        # completions and an independently reconciled packet ledger.
+        return observation
+
     def remove(self):
         for cid in reversed(self.ids):
             docker('rm', '-fv', cid)
@@ -279,21 +293,27 @@ def lose_meter(trial):
     trial.injected = True
 
 
-def interrupt_pending(trial):
+def held_amount(mode):
+    return 'body=32 declared=59' if mode == 'partial' else 'http_bytes=0'
+
+
+def interrupt_response(trial, mode):
     require(trial.waiting and not trial.released and trial.grants == 1, 'not waiting')
-    send(trial.server, b'P')
-    expect(trial.server, 'HELD_PENDING valid_get=1 http_bytes=0')
-    print('HELD_PENDING valid_get=1 http_bytes=0 in_flight_checks=4')
+    send(trial.server, b'S' if mode == 'partial' else b'P')
+    record = 'HELD_' + mode.upper() + ' valid_get=1 ' + held_amount(mode)
+    expect(trial.server, record)
+    print(record + ' in_flight_checks=4')
     lose_meter(trial)
 
 
-def verify_cancel(trial):
+def verify_cancel(trial, mode):
     require(trial.stopped and trial.cancelled and not trial.released and trial.grants == 1,
             'missing cancellation')
     # The origin keeps its checks for extra connections and requests until every
     # caller has exited. The analyzer rejects EOF before reading a document.
-    expect(trial.server, 'HELD_CLOSED http_bytes=0')
-    for uid, codes in [(12003, (137,)), (12004, (78,)), (12001, (78,)), (12002, (0,))]:
+    amount = held_amount(mode)
+    expect(trial.server, 'HELD_CLOSED ' + amount)
+    for uid, codes in [(12003, (137,)), (12004, (79,)), (12001, (78,)), (12002, (0,))]:
         role = trial.roles[uid]
         code = role.wait(timeout=8)
         require(code in codes and not role.stdout.read(1), f'unexpected role {uid} code={code}')
@@ -301,13 +321,13 @@ def verify_cancel(trial):
     trial.owner('/bin/sh', '-ec', 'test -f /tmp/key-owner/request && '
                 'test ! -e /tmp/key-owner/release && test ! -e /tmp/key-owner/stop')
     send(trial.server, b'F')
-    expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 http_bytes=0 retries=0')
+    expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 ' + amount + ' retries=0')
     finish(trial.server, 'held origin')
     send(trial.canary, b'?')
     expect(trial.canary, 'CANARY_QUIET')
     trial.positive()
-    print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analysis_results=0')
-    print('HELD_PASS grants=1 valid_get=1 http_bytes=0 retries=0 final_meter=unavailable')
+    print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
+    print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
 
 
 def run(image, mode):
@@ -315,16 +335,17 @@ def run(image, mode):
         trial = Trial(Path(tmp))
         try:
             print('CASE '+mode, flush=True)
-            trial.start(image, observe_close=mode == 'pending')
+            interrupted = mode in ('pending', 'partial')
+            trial.start(image, observe_close=interrupted)
             trial.begin()
             if mode == 'before':
                 lose_meter(trial)
             try:
-                trial.complete(interrupt_pending if mode == 'pending' else None)
+                result = trial.complete(mode)
             except MeterLost:
                 require(trial.injected, 'unplanned meter loss')
-                if mode == 'pending':
-                    verify_cancel(trial)
+                if interrupted:
+                    verify_cancel(trial, mode)
                 elif mode == 'before':
                     require(trial.stopped and trial.grants == 0 and
                             trial.counters() == trial.before, 'fault traffic')
@@ -335,7 +356,9 @@ def run(image, mode):
                 else:
                     raise
             else:
-                require(mode == 'normal', 'lost meter did not stop the job')
+                require(mode == 'normal' and result == 'OBSERVED manual_review_required',
+                        'unexpected completed observation')
+                print('SPLIT_PASS body=59 result=manual_review_required')
         finally:
             trial.remove()
         print('CLEAN containers_removed=2')
@@ -344,6 +367,6 @@ def run(image, mode):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('before', 'pending', 'normal'):
+    for case in ('before', 'pending', 'partial', 'normal'):
         run(sys.argv[1], case)
-    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 normal=1')
+    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 normal=1')

@@ -1,0 +1,69 @@
+"""Instrument only the archived offline test fixtures, before the image build."""
+from pathlib import Path
+import hashlib
+import sys
+
+
+def edit(name, digest, changes):
+    path = Path(sys.argv[1]) / name
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise SystemExit('unexpected fixture ' + name)
+    text = data.decode()
+    for before, after in changes:
+        if text.count(before) != 1:
+            raise SystemExit('ambiguous fixture anchor ' + name)
+        text = text.replace(before, after)
+    path.write_text(text)
+
+
+# Same one-shot calibration as the original meter trial. A dedicated exit
+# distinguishes empty document input from a short read or any other failure.
+probe = "    await denied({host:'127.0.0.1',family:4,port:5432},'EACCES');\n"
+edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f', [
+    (probe, ''),
+    ('  await start;\n', '  await start;\n' + probe[2:]),
+    ('    if(!n) fail();', '''    if(n===0 && role===12004 && fd===0 && size===59 && i===0) link.reject(79);
+    if(!n) fail();'''),
+])
+edit('link.c', '4b7bf2d433d49df6874942cb31f31a3bd49f42ca7181ffdfc1204a8f67058447', [
+    ('''    (void)env;
+    (void)info;
+    _exit(78);''', '''    size_t argc=1;
+    val arg;
+    int32_t code;
+    ASSERT(napi_get_cb_info(env,info,&argc,&arg,NULL,NULL)==0);
+    if(argc==1 && napi_get_value_int32(env,arg,&code)==0 && code==79) _exit(79);
+    _exit(78);'''),
+])
+
+# The fixture alone owns the response. Both the positive control and the
+# interruption use identical HTTP headers and an identical initial body.
+edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc6b79', [
+    ("['request','release','stop']", "['request','prefix','release','stop']"),
+    ("!req.complete || marker('release')", "!req.complete || marker('prefix') || marker('release')"),
+    ("  if (pending && marker('release')) {", """  if (pending && !pending.headersSent && marker('prefix')) {
+    if (marker('release') || body.length!==59) fail();"""),
+    ('    pending.end(body);', """    pending.write(body.subarray(0,32));
+  }
+  if (pending && marker('release')) {
+    if (!pending.headersSent || pending.destroyed || marker('stop')) fail();
+    pending.end(body.subarray(32));"""),
+])
+
+# Count decrypted body bytes on the receiving side. Do not rely on TLS
+# record boundaries. Leave the existing full validation at end-of-stream.
+anchor = '      bytes=Buffer.concat([bytes,data]);'
+edit('transport.cjs', '343ee9e4ff44a47e0e3095d0028b5b3c558d97e3a4f38baac90b32be33d6fc5c', [
+    (anchor, anchor + r"""
+      const boundary=bytes.indexOf('\r\n\r\n');
+      if(boundary>=0 && bytes.length===boundary+4+32) {
+        const head=bytes.subarray(0,boundary).toString('latin1').split('\r\n');
+        if(head.shift()!=='HTTP/1.1 200 OK' ||
+           head.map(x=>x.toLowerCase()).sort().join('\n')!==
+             'connection: close\ncontent-length: 59\ncontent-type: text/html; charset=utf-8' ||
+           !bytes.subarray(boundary+4).equals(Buffer.from(expected).subarray(0,32))) stop();
+        const receipt=Buffer.from('PREFIX_RECEIVED body=32 declared=59\n');
+        if(fs.writeSync(1,receipt)!==receipt.length) stop();
+      }"""),
+])

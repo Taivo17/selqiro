@@ -22,20 +22,8 @@ git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolat
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
   gateway-measure/{meter.c,canary.mjs,waiting.mjs} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
-# Only change the schedule of the calibration probe in the disposable build.
-# Keep the three private-file and Unix probes and all filters intact.
-python3 -I - "$stage/build/gateway-together/worker.cjs" <<'PY'
-from pathlib import Path
-import hashlib,sys
-p=Path(sys.argv[1])
-if hashlib.sha256(p.read_bytes()).hexdigest()!='35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f':
-    raise SystemExit('unexpected worker')
-s=p.read_text()
-attempt="    await denied({host:'127.0.0.1',family:4,port:5432},'EACCES');\n"
-if s.count(attempt)!=1 or s.count('  await start;\n')!=1:
-    raise SystemExit('unexpected probe schedule')
-p.write_text(s.replace(attempt,'').replace('  await start;\n','  await start;\n'+attempt[2:]))
-PY
+# Pin every instrumented source. Do not change any guard or launcher.
+python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
 cat >> "$stage/build/Dockerfile" <<'DOCKER'
 

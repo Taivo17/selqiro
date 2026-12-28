@@ -2,15 +2,14 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigi kolme katse ajal on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigi nelja katse ajal on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
 ## Millist liiklust arvestatakse?
 
 Katse kasutab [koostöökatse](../gateway-together/README.md) nelja kasutajat,
-lukustusi, testbaasi ja kohalikku HTTPS-serverit. Ainult ajutises ehituskoopias
-muutub TCP-keelu kontrolli ajastus. Avaja kontrollib porti 5432 täpselt üks
-kord pärast luba ja enne lubatud ühendust. Failide ja Unix-pesa kontrollid
+lukustusi, testbaasi ja kohalikku HTTPS-serverit. Skript `instrument.py` kontrollib nelja katsefaili räsi ja muudab
+ainult nende ajutisi ehituskoopiaid. Avaja kontrollib porti 5432 täpselt üks kord pärast luba ja enne lubatud ühendust. Failide ja Unix-pesa kontrollid
 säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 
 1. Porti 5432 kuulab eraldi näidisteenus. Katsejuht kontrollib selle tööd
@@ -43,22 +42,37 @@ Mõõtmisvea järel jääb töö peatatud olekusse. Automaatset kordust ei ole.
   eel peab sama katsejuht tuvastama mõõtmisvea ja sulgema lüüsi. Selleks
   kasutab ta lüüsi enda kasutajaõigusi ning täpset konteinerisisest
   protsessitunnust. Ülejäänud rollid lõpetavad kanalite sulgumisel.
-- **normal** kasutab sama katsejuhti töötava mõõtjaga. Vastuse vabastamisele
-  peab järgnema üks hinnang ja täielik võrgumõõtmine. See on eraldi
-  võrdluskatse oma näidisserveriga.
+- **partial** laseb serveril saata päised ja 32 baiti 59-baidise näidislehe
+  sisust. Lüüs kontrollib pärast TLS-i lahtivõtmist olekukoodi, päiseid,
+  deklareeritud pikkust ja täpset algust. Kontroll ei sõltu TLS-i kirjete
+  piiridest. Enne mõõtja seiskamist nõutakse lüüsi vastuvõtukinnitust,
+  serveri kinnitust poolelioleva vastuse kohta ja mõõtja viimast elusolekuteadet.
+  Ülejäänud 27 baiti peavad jääma saatmata.
+- **normal** kasutab sama kaheosalist vastust omaette konteineripaaris.
+  Pärast sama 32 baidi vastuvõttu ja mõõtja kinnitust vabastatakse lõpuosa.
+  Tervikliku lehe järel peab saabuma üks käsitsi ülevaatamise soovitus.
+  Katsejuht tagastab selle alles pärast rollide lõpetamist ja võrgumõõtmise
+  kontrollimist. See on võrdluskatse eraldi loaga.
 
-Fail waiting.mjs jälgib algse HTTPS-serveri päringut. Server jääb kuulama,
-kuni kõik neli rolli on lõpetanud. Katkestuskatses on nõutud üks luba, üks
-ühendus, üks TLS-seanss ja üks kehtiv päring. Vastuse päiseid ega sisu ei
-tohi server väljastada. Analüsaator peab lõpetama tühja sisendi tõttu
-koodiga 78. Ootamatu rolli väljund, vale väljumiskood, uus ühendus, teine
-päring või puuduv tõend peatab kontrolli. Avaja süsteemikõnede jälge
-kontrollitakse pärast selle protsessi lõppu.
+Mõlemas vastuse katkestamise katses jälgib `waiting.mjs` ühenduse sulgemist.
+Serveri kirjutatud baitide arv ei tohi pärast kinnitust muutuda. Server
+jääb kuulama, kuni kõik kliendirollid on lõpetanud. Nõutud on üks luba,
+üks ühendus, üks TLS-seanss ja üks kehtiv päring. Avaja süsteemikõnede
+jälge kontrollitakse pärast selle protsessi lõppu.
 
-Nõua ridu METER_STOP, HELD_PENDING, CANCEL_PASS, HELD_PASS, METER_PASS,
-ORIGIN_PASS, ROLES_PASS, iga paari eemaldamist ja lõpus MEASURE_PASS.
-Puuduvat mõõtetulemust ei asendata nulliga. Pärast mõõtja kadumist toetub
-katse avaja, rollide ja serveri tõenditele. Kontroll hõlmab katkestust enne
-vastuse vabastamist. Päringu tagasikutsumist ega juba saabuva HTTP-vastuse
-katkestamist ei kontrollita. Usaldame ajutist jooksutajat, Linuxi tuuma ja
-katsejuhti. Katse ei tõenda pilvevõrgu ega päris sihtlehtede turvalisust.
+Analüsaatori kood 79 tähistab sisendi lõppu esimese dokumendibaidi ootel.
+Selleks hetkeks on rollide vahekontroll tehtud. Isegi ühe baidi lugemisele
+järgnev katkestus annab muu koodi ja katse ebaõnnestub. Lehe hindamist
+kutsutakse alles pärast kõigi 59 baidi lugemist. Katkestuse järel peavad
+lüüsi ja vahendaja väljundid olema tühjad. Seega ei väljastata ka tulemust,
+mida saaks turvakinnitusena kasutada. Katse ei väljasta kunagi avaldamis-
+ega navigeerimisluba ning päris turvakinnituste salvestamist ei käivita.
+
+Kontrolli kummagi katkestuse ridu CANCEL_PASS ja HELD_PASS. Osalise ja
+tervikliku vastuse katses peab olema PREFIX_RECEIVED. Ainult tervikliku
+vastuse puhul oota METER_PASS ja SPLIT_PASS. Kõigi nelja paari eemaldamise
+järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata
+nulliga. Pärast mõõtja kadumist toetub katse avaja, rollide ja serveri
+tõenditele. Usaldame ajutist jooksutajat, Linuxi tuuma ja katsejuhti.
+Katkestus toimub kontrollitud pausil enne viimaste baitide saatmist.
+Pilvevõrku ega päris sihtlehti katse ei kontrolli.
