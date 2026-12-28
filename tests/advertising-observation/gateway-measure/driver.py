@@ -77,6 +77,17 @@ def packet_check(record):
     print(record)
 
 
+def client_queue(table):
+    # The disposable namespace has a single client for our fixed endpoint.
+    # rx_queue is encrypted TCP data and may include FIN, never a body length.
+    rows = (line.split() for line in table.splitlines()[1:])
+    matches = [row for row in rows if row[2] == '0100007F:480B']
+    require(len(matches) == 1, 'unique origin connection')
+    row = matches[0]
+    require(re.fullmatch(r'0100007F:[0-9A-F]{4}', row[1]) and int(row[9]) > 0, 'client identity')
+    return (row[1], row[9]), row[3], int(row[4].split(':')[1], 16)
+
+
 class MeterLost(Exception):
     pass
 
@@ -88,7 +99,7 @@ class Trial:
         self.procs = []
         self.sequence = self.checks = self.grants = 0
         self.stopped = self.released = self.waiting = self.cancelled = False
-        self.injected = False
+        self.injected = self.received = self.handoff = False
 
     def start(self, image, observe_close=False):
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
@@ -157,7 +168,7 @@ class Trial:
         except MeterLost:
             # One-way latch. Never try to replace the sensor or repeat the grant.
             self.stopped = True
-            if self.waiting and not self.released:
+            if self.waiting and not self.handoff:
                 require(self.roles[12003].poll() is None, 'gateway already stopped')
                 docker('exec', '--user', '12003:12003', self.cid, '/bin/sh', '-ec',
                        'kill -KILL "$1"', 'cancel', self.gateway_pid)
@@ -218,6 +229,49 @@ class Trial:
         expect(self.roles[12003], 'PREFIX_RECEIVED body=32 declared=59')
         print('PREFIX_RECEIVED body=32 declared=59 tls=verified')
 
+    def finish_origin(self):
+        self.owner('touch', '/tmp/key-owner/stop')
+        expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
+        finish(self.server, 'origin')
+
+    def read_tail(self, mode):
+        self.ping()
+        require(self.waiting and not self.released and not self.stopped, 'release state')
+        gateway = self.roles[12003]
+        connection, state, unread = client_queue(self.owner('cat', '/proc/net/tcp'))
+        require(state == '01' and unread == 0, 'prefix not drained')
+        self.released = True
+        self.owner('touch', '/tmp/key-owner/release')
+        expect(self.server, 'TAIL_SENT body=27')
+        # The origin has sent FIN. Verify the encrypted tail is queued on
+        # the same socket before fault injection, without reading any payload.
+        deadline = time.monotonic() + 3
+        while True:
+            queued = client_queue(self.owner('cat', '/proc/net/tcp'))
+            require(queued[0] == connection and queued[1] in ('01', '08'), 'changed connection')
+            if queued[1] == '08' and queued[2] > 27:
+                break
+            require(time.monotonic() < deadline, 'tail not queued')
+            time.sleep(0.02)
+        print('TAIL_QUEUED sent=27 client_unread=1 same_socket=1')
+        if mode == 'late':
+            lose_meter(self)
+            print('TAIL_METER_STOP exit=137')
+        require(queued == client_queue(self.owner('cat', '/proc/net/tcp')), 'early drain')
+        require(not select.select([gateway.stdout], [], [], 0)[0], 'early result')
+        # Let the in-flight response finish before the controller discovers
+        # the loss. D cannot initiate a request or deliver to the analyzer.
+        send(gateway, b'D')
+        expect(gateway, 'TAIL_RECEIVED validated=59')
+        self.received = True
+        exited = self.sensor.poll() is not None
+        require(exited == self.injected, 'unexpected sensor state')
+        print('TAIL_RECEIVED validated=59 meter_exited=' + str(int(exited)))
+        self.ping()
+        require(not self.handoff and not self.stopped, 'handoff state')
+        self.handoff = True
+        send(gateway, b'C')
+
     def complete(self, mode):
         self.advance(b'G')
         self.owner('/bin/sh', '-ec', 'for i in $(seq 1 120); do '
@@ -227,14 +281,11 @@ class Trial:
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.positive()
-        if mode in ('partial', 'normal'):
+        if mode in ('partial', 'late', 'normal'):
             self.receive_prefix()
         if mode in ('pending', 'partial'):
             interrupt_response(self, mode)
-        self.ping()
-        require(self.waiting and not self.released and not self.stopped, 'release state')
-        self.released = True
-        self.owner('touch', '/tmp/key-owner/release')
+        self.read_tail(mode)
         observation = line(self.broker, 'observation')
         require(observation == 'OBSERVED manual_review_required', 'unexpected result')
         self.positive()
@@ -248,9 +299,7 @@ class Trial:
             finish(self.roles[uid], str(uid))
         trace_check(self.trace)
         self.positive()
-        self.owner('touch', '/tmp/key-owner/stop')
-        expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
-        finish(self.server, 'origin')
+        self.finish_origin()
         self.positive()
         require(self.checks == 8 and self.grants == 1, 'fixture totals')
         self.control(1000, 'db-stop')
@@ -307,27 +356,36 @@ def interrupt_response(trial, mode):
 
 
 def verify_cancel(trial, mode):
-    require(trial.stopped and trial.cancelled and not trial.released and trial.grants == 1,
+    late = mode == 'late'
+    require(trial.stopped and trial.cancelled and not trial.handoff and trial.grants == 1
+            and trial.released == trial.received == late,
             'missing cancellation')
     # The origin keeps its checks for extra connections and requests until every
     # caller has exited. The analyzer rejects EOF before reading a document.
-    amount = held_amount(mode)
-    expect(trial.server, 'HELD_CLOSED ' + amount)
+    if not late:
+        amount = held_amount(mode)
+        expect(trial.server, 'HELD_CLOSED ' + amount)
     for uid, codes in [(12003, (137,)), (12004, (79,)), (12001, (78,)), (12002, (0,))]:
         role = trial.roles[uid]
         code = role.wait(timeout=8)
         require(code in codes and not role.stdout.read(1), f'unexpected role {uid} code={code}')
     trace_check(trial.trace)
-    trial.owner('/bin/sh', '-ec', 'test -f /tmp/key-owner/request && '
-                'test ! -e /tmp/key-owner/release && test ! -e /tmp/key-owner/stop')
-    send(trial.server, b'F')
-    expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 ' + amount + ' retries=0')
-    finish(trial.server, 'held origin')
+    if late:
+        trial.finish_origin()
+    else:
+        trial.owner('/bin/sh', '-ec', 'test -f /tmp/key-owner/request && '
+                    'test ! -e /tmp/key-owner/release && test ! -e /tmp/key-owner/stop')
+        send(trial.server, b'F')
+        expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 ' + amount + ' retries=0')
+        finish(trial.server, 'held origin')
     send(trial.canary, b'?')
     expect(trial.canary, 'CANARY_QUIET')
     trial.positive()
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
-    print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
+    if late:
+        print('LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable')
+    else:
+        print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
 
 
 def run(image, mode):
@@ -344,7 +402,7 @@ def run(image, mode):
                 result = trial.complete(mode)
             except MeterLost:
                 require(trial.injected, 'unplanned meter loss')
-                if interrupted:
+                if interrupted or mode == 'late':
                     verify_cancel(trial, mode)
                 elif mode == 'before':
                     require(trial.stopped and trial.grants == 0 and
@@ -367,6 +425,6 @@ def run(image, mode):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('before', 'pending', 'partial', 'normal'):
+    for case in ('before', 'pending', 'partial', 'late', 'normal'):
         run(sys.argv[1], case)
-    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 normal=1')
+    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 normal=1')

@@ -21,6 +21,11 @@ def edit(name, digest, changes):
 # distinguishes empty document input from a short read or any other failure.
 probe = "    await denied({host:'127.0.0.1',family:4,port:5432},'EACCES');\n"
 edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f', [
+    # After validation, require a separate handoff on the existing control
+    # input. The test driver issues it only after a fresh meter heartbeat.
+    ("  send(4,body);", r"""  send(1,'TAIL_RECEIVED validated=59\n');
+  expect(0,'C');
+  send(4,body);"""),
     (probe, ''),
     ('  await start;\n', '  await start;\n' + probe[2:]),
     ('    if(!n) fail();', '''    if(n===0 && role===12004 && fd===0 && size===59 && i===0) link.reject(79);
@@ -40,6 +45,10 @@ edit('link.c', '4b7bf2d433d49df6874942cb31f31a3bd49f42ca7181ffdfc1204a8f67058447
 # The fixture alone owns the response. Both the positive control and the
 # interruption use identical HTTP headers and an identical initial body.
 edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc6b79', [
+    ("()=>{finished=true;}", r"""()=>{
+      finished=true;
+      process.stdout.write('TAIL_SENT body=27\n');
+    }"""),
     ("['request','release','stop']", "['request','prefix','release','stop']"),
     ("!req.complete || marker('release')", "!req.complete || marker('prefix') || marker('release')"),
     ("  if (pending && marker('release')) {", """  if (pending && !pending.headersSent && marker('prefix')) {
@@ -65,5 +74,9 @@ edit('transport.cjs', '343ee9e4ff44a47e0e3095d0028b5b3c558d97e3a4f38baac90b32be3
            !bytes.subarray(boundary+4).equals(Buffer.from(expected).subarray(0,32))) stop();
         const receipt=Buffer.from('PREFIX_RECEIVED body=32 declared=59\n');
         if(fs.writeSync(1,receipt)!==receipt.length) stop();
+        // Hold the pump before its next socket read. D allows only the
+        // existing TLS stream to drain. It cannot authorize a handoff.
+        const token=Buffer.alloc(1);
+        if(fs.readSync(0,token,0,1)!==1 || token[0]!==68) stop();
       }"""),
 ])
