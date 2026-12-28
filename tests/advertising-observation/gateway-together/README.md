@@ -51,6 +51,11 @@ ja katseandmebaasi. Ümbersuunamisi ja pilvekeskkonna liiklust ei katsetata.
 Varasema [13 katse](../gateway-split/README.md) tulemused kehtivad sealses
 keskkonnas.
 
+Vahendaja ja lüüs valmistavad Node.js-i päritud väljundvood ette enne
+filtrite rakendamist. Ka TLS-ühenduse sulgemisel jäävad failide avamise
+keelud kehtima. Analüsaator lõpetab protokollivea korral kohe koodiga 78.
+Katsejuht nõuab õnnestumiseks nii nullkoodi kui ka kogu vastust.
+
 ## Käivitamine ja tulemus
 
 Käivita puhtas katseharus Linuxi x86-64 Dockeriga, millel on Landlocki

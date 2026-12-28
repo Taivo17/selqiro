@@ -3,7 +3,9 @@
 const fs=require('node:fs');
 const {once}=require('node:events');
 const role=process.getuid();
-const fail=()=>process.exit(78);
+let link;
+// The analyzer cannot run Node's regular shutdown after lockdown.
+const fail=()=>role===12004 && link?link.reject():process.exit(78);
 process.once('uncaughtException',fail);
 process.once('unhandledRejection',fail);
 if(process.getgid()!==role || process.cwd()!=='/roles/'+role ||
@@ -28,7 +30,7 @@ function expect(fd,s) { if(!read(fd,s.length).equals(Buffer.from(s))) fail(); }
 function audit() { if(link.verify()!==1) fail(); }
 function peer(fd,tag) { send(fd,tag); expect(fd,tag); }
 
-const link=role===12002?null:require('./link.node');
+if(role!==12002) link=require('./link.node');
 const ipc=async (tag,accept=false)=>{
   const [msg,handle]=await once(process,'message');
   if(msg!==tag || Boolean(handle)!==accept) fail();
@@ -124,6 +126,10 @@ async function broker() {
 }
 
 async function gateway() {
+  // TLS socket teardown also consults inherited stdio. Initialize the
+  // streams while trusted setup is still allowed, before accepting any fd.
+  void process.stderr;
+  void process.stdout;
   const path='/tmp/fixture-ca.pem';
   const st=fs.lstatSync(path);
   if(!st.isFile() || st.uid!==12010 || (st.mode&0o777)!==0o444) fail();

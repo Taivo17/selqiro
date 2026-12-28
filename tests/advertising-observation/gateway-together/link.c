@@ -82,6 +82,15 @@ static val transfer(val env,val info) {
 #endif
 }
 #endif
+#if ROLE == 12004
+// Match the analyzer's success exit mechanism, with a distinct failure code.
+// Normal Node teardown requires system calls forbidden by its locked filter.
+static val reject(val env,val info) {
+    (void)env;
+    (void)info;
+    _exit(78);
+}
+#endif
 val napi_register_module_v1(val env,val exports) {
     val fn;
     ASSERT(napi_create_function(env,"verify",6,verify,NULL,&fn)==0);
@@ -89,6 +98,9 @@ val napi_register_module_v1(val env,val exports) {
 #if ROLE == 12001 || ROLE == 12003
     ASSERT(napi_create_function(env,"transfer",8,transfer,NULL,&fn)==0);
     ASSERT(napi_set_named_property(env,exports,"transfer",fn)==0);
+#elif ROLE == 12004
+    ASSERT(napi_create_function(env,"reject",6,reject,NULL,&fn)==0);
+    ASSERT(napi_set_named_property(env,exports,"reject",fn)==0);
 #endif
     return exports;
 }
