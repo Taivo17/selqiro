@@ -16,6 +16,9 @@ Aadressi piirab eraldi Linuxi marsruutimisreegel. Keelatud sihid on järgmised.
 | 127.0.0.1 | 443 | HTTPS-i tavaport |
 | 127.0.0.1 | 5432 | Senine võrdlusport |
 | 127.0.0.1 | 6543 | Teine keelatud port |
+| 127.0.0.1 | 53 | Kohalik DNS, TCP ja UDP |
+| 169.254.77.77 | 80 | Metaandmete näidisteenus |
+| 169.254.77.77 | 18443 | Sama näidisteenus lubatud pordil |
 
 Katsejuht kontrollib uue konteineri `--network none` seadistust. Ühekordne
 seadistuskonteiner jagab ainult selle võrku ja saab ainsa lisavolitusena
@@ -26,9 +29,36 @@ ei ava uusi võrguühendusi. Vahendaja ja lüüs kontrollivad üleantud ühendus
 mõlemat sihitunnust. Kasutaja 12011 saab teha eraldi võrdlusühendusi.
 
 Seadistaja lõpetatakse ja eemaldatakse enne võtme, andmebaasi, mõõtja ja
-rollide loomist. Ükski neist ei saa võrgu haldamise õigust. Pordi 443
-kuulamiseks algavad õigusteta kasutaja pordid selles ajutises võrgus
-numbrist 443. Hosti võrguseadeid ega teisi võrke ei kasutata.
+rollide loomist. Ükski neist ei saa võrgu haldamise õigust. DNS-i ja HTTP
+kuulamiseks algavad õigusteta kasutaja pordid ainult selles ajutises võrgus
+numbrist 53. Katserollide pesapiirangud jäävad jõusse. Hosti seadeid ei muudeta.
+
+## DNS ja metaandmete näidisteenus
+
+Seadistaja kontrollib vaikemarsruudi puudumist ja lisab väljamõeldud aadressi
+`169.254.77.77/32` ainult kohalikule liidesele `lo`. Enne rollide käivitamist
+peab marsruut olema näidisteenusele kasutatav ja avajale keelatud.
+Kuulaja kontrollib enne side alustamist, et muid liideseid pole ja aadress
+kuulub sellele liidesele. Päris pilveteenuse aadresse ega võtmeid ei kasutata.
+
+Kuulaja saadab enne ja pärast mõõtmist oma DNS-i näidisteenusele ühe kindla
+`fixture.invalid` päringu kummagi protokolliga ja kontrollib vastust baidi
+täpsusega. Metaandmete mõlemal pordil vastab ainult fikseeritud katsesõnumile
+`GET /fixture` vastus sisuga `demo`. Need neli kontrolli ei kasuta tegelikku
+nimelahendust ega edasta päringuid edasi.
+
+Avaja proovib pärast luba DNS-i TCP-ühendust ja UDP-pesa ning mõlemat
+metaandmete porti. UDP korral nõuab katse loomise süsteemikõnelt EPERM-i,
+seega ei välju DNS-i andmeplokki. Käivitusaegne UDP-keeld üksi ei piisa.
+Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
+Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
+et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
+
+Neli loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+UDP-keelu ning ühe lubatud ühenduse. Loata katses ei tehta ühtegi sihiproovi.
+Kõigi viie katse peale oodatakse 80 võrdluskontrolli, neist 20 DNS-i ja
+20 metaandmete kontrolli. Katsed ei tõenda pilvevõrgu ega päris
+metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
 
@@ -38,13 +68,14 @@ ainult nende ajutisi ehituskoopiaid. Avaja proovib iga keelatud sihti ühe
 korra pärast luba ja enne lubatud ühendust. Failide ja Unix-pesa kontrollid
 säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 
-1. Näidisteenus kuulab kõiki nelja keelatud sihti. Igas katses peab
-   iga siht vastu võtma ühe kontrollühenduse enne mõõtmist ja teise
-   pärast mõõtja väljumist. Nende vahele ei tohi jääda ühtki saabumist.
-   Kontrollühendused ei saada HTTP-päringuid. PostgreSQL kasutab endiselt ainult privaatset Unix-pesa.
-2. Avaja otsene vanemprotsess jälgib sama kasutajana ainult ühenduse loomise
-   süsteemikõnesid. Loaga katses peab ta nägema nelja EACCES keeldu tabeli
-   järjekorras ja siis ühte TCP-katset täpselt lubatud aadressil ja pordil.
+1. Näidisteenus kuulab seitset TCP-sihti ja üht UDP-sihti. Igas katses peab
+   iga siht läbima ühe kontrolli enne mõõtmist ja teise pärast mõõtja
+   väljumist. Nende vahele ei tohi jääda ühtki saabumist. Esimese nelja
+   TCP-sihi kontroll ei edasta sisu. PostgreSQL kasutab ainult privaatset Unix-pesa.
+2. Avaja otsene vanemprotsess jälgib sama kasutajana ainult pesa ja ühenduse
+   loomise süsteemikõnesid. Loaga katses peab ta nägema seitset EACCES-i
+   tabeli järjekorras, UDP-keeldu ettenähtud kohas ja lõpuks üht TCP-katset
+   täpselt lubatud aadressil ja pordil.
    Aegumine ja vastamata port ei tõenda keeldu.
    Katserollid ei saa lisavolitusi. Ajutist jälge ei laadita üles.
 3. Eraldi konteiner jagab ainult katsenimeruumi võrku. Ta avab
@@ -57,7 +88,7 @@ säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 4. Näidisserver peab kinnitama ühe TCP-ühenduse, ühe TLS-seansi ja ühe
    nõuetele vastava GET-päringu. Pakettide arvust ei järeldata HTTP-päringute arvu.
 
-## Nelja sihti kuulava näidisteenuse eraldatus
+## Näidisteenuse eraldatus
 
 Võrdlusteenus käivitub kohe oma kasutaja ja rühmaga 12011. Tal pole
 sisselogimiskesta, kodukataloogi, teiste rühmade õigusi ega lisavolitusi.
@@ -80,7 +111,7 @@ Keeldude kontroll ei saada TCP-pakette.
 
 Iga katse nõuab üht rida CANARY_ISOLATED. Enne luba katkestamisel peab
 olema 2 keeluvooru, kolmes vastuse ajal katkestatud katses igaühes 5 ja
-tavakatses 7. Need arvud ei sisalda pordi toimimise kontrollühendusi.
+tavakatses 7. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
 ## Katkestus ja tulemuse piirid

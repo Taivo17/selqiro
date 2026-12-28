@@ -58,24 +58,33 @@ def finish(process, label):
 
 
 def trace_check(trace):
-    # Only the opener is traced by its direct parent. Unix probes are separate.
+    # Require the opener guard's startup UDP refusal AND a distinct one
+    # after the TCP DNS denial. A JS error alone could be a failed bind.
+    udp = []
     events = []
     for row in trace.read_text().splitlines():
+        if 'socket(AF_INET, SOCK_DGRAM' in row:
+            require(re.search(r'socket\(AF_INET, SOCK_DGRAM(?:\|SOCK_(?:CLOEXEC|NONBLOCK))*, '
+                              r'(?:IPPROTO_IP|IPPROTO_UDP|0)\)\s+= -1 EPERM\b', row),
+                    'UDP socket not refused')
+            udp.append(len(events))
         if 'connect(' not in row:
             continue
         if 'sa_family=AF_UNIX' in row:
             continue
         match = re.search(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
-                          r'sin_addr=inet_addr\("(127\.0\.0\.[12])"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
+                          r'sin_addr=inet_addr\("(127\.0\.0\.[12]|169\.254\.77\.77)"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
         require(match, 'unexpected opener connect')
         events.append(match.groups())
     denied = [('18443', '127.0.0.2', '-1 EACCES')]
-    denied += [(port, '127.0.0.1', '-1 EACCES') for port in ('443', '5432', '6543')]
-    require(len(events) == 5 and events[:-1] == denied, 'denied endpoint sequence')
+    denied += [(port, '127.0.0.1', '-1 EACCES') for port in ('443', '5432', '6543', '53')]
+    require(udp == [0, len(denied)], 'UDP startup and DNS socket order')
+    denied += [(port, '169.254.77.77', '-1 EACCES') for port in ('80', '18443')]
+    require(events[:-1] == denied, 'denied endpoint sequence')
     require(events[-1][:2] == ('18443', '127.0.0.1') and
             events[-1][2] in ('-1 EINPROGRESS', '0'), 'allowed endpoint')
-    print('TRACE_PASS tcp_attempts=5 denied=4 errno=EACCES allowed=1 '
-          'blocked=127.0.0.2:18443,127.0.0.1:443,127.0.0.1:5432,127.0.0.1:6543')
+    print('TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 '
+          'dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443')
 
 
 def packet_check(record):
@@ -114,7 +123,7 @@ class Trial:
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
-                          '--sysctl', 'net.ipv4.ip_unprivileged_port_start=443',
+                          '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
                           '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                           '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
         require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
@@ -148,7 +157,7 @@ class Trial:
         expect(self.server, 'READY')
         self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
                                    '/usr/local/bin/node', '/opt/fixture/canary.mjs')
-        expect(self.canary, 'CANARY_READY targets=4 controls=4')
+        expect(self.canary, 'CANARY_READY targets=8 controls=8')
         self.positive()
         self.mid = docker('create', '-i', *opts, '--user', '0:0', '--cap-add', 'NET_RAW',
                           '--network', 'container:'+self.cid, '--memory', '64m',
@@ -203,7 +212,8 @@ class Trial:
     def finish_canary(self):
         require(self.sensor.poll() is not None, 'controls during capture')
         send(self.canary, b'F')
-        record = 'CANARY_PASS targets=4 controls=8 arrivals_in_window=0'
+        record = ('CANARY_PASS targets=8 controls=16 arrivals_in_window=0 '
+                  'dns_tcp=2 dns_udp=2 metadata_http=4')
         expect(self.canary, record)
         finish(self.canary, 'canary')
         print(record)
@@ -242,7 +252,7 @@ class Trial:
             if uid == 12002:
                 with self.trace.open('xb') as err:
                     self.roles[uid] = self.process(uid, 'strace', '-f', '-qq', '-e',
-                                                   'trace=connect', '--', path, err=err)
+                                                   'trace=socket,connect', '--', path, err=err)
             elif uid == 12003:
                 # The shell is replaced in-place. The same UID may cancel only
                 # this disposable gateway in this container's PID namespace.
@@ -362,7 +372,7 @@ class Trial:
         finish(self.sensor, 'meter')
         packet_check(result)
         self.finish_canary()
-        print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=8 canary_arrivals=0')
+        print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
 
         # Only expose a manual-review signal after full delivery, all process

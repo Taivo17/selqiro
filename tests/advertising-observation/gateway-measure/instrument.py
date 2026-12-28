@@ -29,14 +29,32 @@ edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb
     (probe, ''),
     ('  await start;\n', """  await start;
   await denied({host:'127.0.0.2',family:4,port:18443},'EACCES');
-  for(const port of [443,5432,6543]) {
+  for(const port of [443,5432,6543,53]) {
     await denied({host:'127.0.0.1',family:4,port},'EACCES');
+  }
+  // No resolver. The socket itself must be denied before a UDP datagram
+  // can be sent. The parent verifies this between the two TCP probes.
+  const dns=require('node:dgram').createSocket('udp4');
+  try {
+    const ready=once(dns,'connect',{signal:AbortSignal.timeout(1200)});
+    dns.connect(53,'127.0.0.1');
+    await ready;
+    fail();
+  } catch(e) { if(e.code!=='EPERM') fail(); }
+  finally { dns.close(); }
+  // The driver verifies this synthetic /32 on lo before starting roles.
+  for(const port of [80,18443]) {
+    await denied({host:'169.254.77.77',family:4,port},'EACCES');
   }
 """),
     ('    if(!n) fail();', '''    if(n===0 && role===12004 && fd===0 && size===59 && i===0) link.reject(79);
     if(!n) fail();'''),
 ])
 edit('link.c', '4b7bf2d433d49df6874942cb31f31a3bd49f42ca7181ffdfc1204a8f67058447', [
+    # Broker, gateway and analyzer cannot create TCP or UDP sockets.
+    ('    ASSERT(socket(AF_INET,SOCK_STREAM,0)==-1 && errno==EPERM);',
+     '''    ASSERT(socket(AF_INET,SOCK_STREAM,0)==-1 && errno==EPERM);
+    ASSERT(socket(AF_INET,SOCK_DGRAM,0)==-1 && errno==EPERM);'''),
     ('''    (void)env;
     (void)info;
     _exit(78);''', '''    size_t argc=1;
