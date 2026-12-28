@@ -1,0 +1,23 @@
+name: Offline gateway role handoff
+on:
+  push:
+    branches: [work/reklaami-turvaluusi-koostoo-20261228]
+permissions:
+  contents: read
+jobs:
+  together:
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 10
+      - name: Check all four isolated roles during one local HTTPS request
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "TOGETHER_SHA $GITHUB_SHA"
+          bash tests/advertising-observation/gateway-together/container.sh
