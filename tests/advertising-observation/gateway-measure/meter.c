@@ -1,0 +1,139 @@
+// Fixed offline fixture. The observer has its own PID and mount namespaces.
+// Count one incoming copy on loopback. Keep at most 40 header bytes per frame.
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <errno.h>
+#include <linux/capability.h>
+#include <linux/filter.h>
+#include <linux/if_ether.h>
+#include <linux/if_packet.h>
+#include <net/if.h>
+#include <poll.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/prctl.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+#define CHECK(test,tag) do { if (!(test)) { fprintf(stderr,"METER_STOP %s\n",tag); _exit(70); } } while (0)
+enum { HEADER=40, ORIGIN=18443, DENIED=5432, SYN=2, ACK=16 };
+struct counters { unsigned long long rx,tx; };
+struct flow {
+    unsigned client,packets,syn,reply,sent_data,received_data,reported;
+};
+
+static struct counters counters(void) {
+    FILE *f=fopen("/proc/net/dev","r");
+    char line[512],name[32];
+    CHECK(f && fgets(line,sizeof(line),f) && fgets(line,sizeof(line),f),"stats-open");
+    unsigned long long v[16];
+    CHECK(fgets(line,sizeof(line),f) && sscanf(line,
+        " %31[^:]: %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu",
+        name,&v[0],&v[1],&v[2],&v[3],&v[4],&v[5],&v[6],&v[7],
+        &v[8],&v[9],&v[10],&v[11],&v[12],&v[13],&v[14],&v[15])==17,"stats-read");
+    CHECK(!strcmp(name,"lo") && !fgets(line,sizeof(line),f) && feof(f) && !ferror(f)
+        && fclose(f)==0,"interfaces");
+    CHECK(!v[2] && !v[3] && !v[10] && !v[11],"interface-loss");
+    return (struct counters){v[1],v[9]};
+}
+
+static int open_meter(int index) {
+    CHECK(index>0 && prctl(PR_GET_NO_NEW_PRIVS,0,0,0,0)==1,"setup");
+    struct __user_cap_header_struct h={.version=_LINUX_CAPABILITY_VERSION_3};
+    struct __user_cap_data_struct caps[2]={{0}};
+    CHECK(syscall(SYS_capget,&h,caps)==0 && caps[0].effective==(1u<<CAP_NET_RAW)
+        && caps[0].permitted==caps[0].effective && !caps[1].effective && !caps[1].permitted,"initial-caps");
+    // Protocol zero: no packets can arrive until the header limit is installed.
+    int fd=socket(AF_PACKET,SOCK_DGRAM|SOCK_NONBLOCK|SOCK_CLOEXEC,0);
+    CHECK(fd>=0,"packet-open");
+    memset(caps,0,sizeof(caps));
+    CHECK(syscall(SYS_capset,&h,caps)==0 && syscall(SYS_capget,&h,caps)==0,"drop-caps");
+    for(int i=0;i<2;++i)
+        CHECK(!caps[i].effective && !caps[i].permitted && !caps[i].inheritable,"remaining-caps");
+    struct sock_filter header[]={BPF_STMT(BPF_RET|BPF_K,HEADER)};
+    struct sock_fprog filter={.len=1,.filter=header};
+    const int yes=1;
+    CHECK(setsockopt(fd,SOL_SOCKET,SO_ATTACH_FILTER,&filter,sizeof(filter))==0,"header-limit");
+    CHECK(setsockopt(fd,SOL_PACKET,PACKET_IGNORE_OUTGOING,&yes,sizeof(yes))==0,"loopback-copy");
+    struct sockaddr_ll addr={.sll_family=AF_PACKET,.sll_protocol=htons(ETH_P_ALL),.sll_ifindex=index};
+    CHECK(bind(fd,(struct sockaddr *)&addr,sizeof(addr))==0,"packet-bind");
+    return fd;
+}
+
+static unsigned word(const uint8_t *p) { return ((unsigned)p[0]<<8)|p[1]; }
+static void inspect(struct flow *s,const uint8_t *b) {
+    static const uint8_t loopback[8]={127,0,0,1,127,0,0,1};
+    CHECK(b[0]==0x45 && b[9]==IPPROTO_TCP && !(word(b+6)&0xbfff)
+        && !memcmp(b+12,loopback,sizeof(loopback)),"unexpected-ip");
+    unsigned src=word(b+20),dst=word(b+22),flags=b[33],headers=20+4*(b[32]>>4);
+    CHECK(src!=DENIED && dst!=DENIED,"forbidden-packet");
+    CHECK(headers>=HEADER && word(b+2)>=headers && ++s->packets<=2048,"frame");
+    if(!s->client) {
+        CHECK(dst==ORIGIN && src>1023 && src!=ORIGIN && (flags&(SYN|ACK))==SYN,"first-syn");
+        s->client=src;
+    }
+    int outbound=src==s->client && dst==ORIGIN;
+    CHECK(outbound || (src==ORIGIN && dst==s->client),"unexpected-flow");
+    if(flags&SYN) {
+        if(outbound) CHECK(!(flags&ACK) && ++s->syn==1,"client-syn");
+        else CHECK((flags&ACK) && ++s->reply==1,"server-syn");
+    }
+    if(word(b+2)>headers) {
+        if(outbound) ++s->sent_data;
+        else ++s->received_data;
+    }
+}
+
+static void drain(int fd,int index,struct flow *s) {
+    for(;;) {
+        uint8_t b[HEADER];
+        struct sockaddr_ll addr={0};
+        socklen_t len=sizeof(addr);
+        ssize_t n=recvfrom(fd,b,sizeof(b),0,(struct sockaddr *)&addr,&len);
+        if(n<0 && errno==EAGAIN) break;
+        CHECK(n==HEADER && addr.sll_ifindex==index && addr.sll_pkttype==PACKET_HOST
+            && addr.sll_protocol==htons(ETH_P_IP),"unexpected-frame");
+        inspect(s,b);
+    }
+    // Reading PACKET_STATISTICS resets both socket counters.
+    struct tpacket_stats stats={0};
+    socklen_t len=sizeof(stats);
+    CHECK(getsockopt(fd,SOL_PACKET,PACKET_STATISTICS,&stats,&len)==0
+        && len==sizeof(stats) && !stats.tp_drops && stats.tp_packets<=2048,"capture-loss");
+    s->reported+=stats.tp_packets;
+}
+
+int main(void) {
+    alarm(150);
+    CHECK(setvbuf(stdout,NULL,_IONBF,0)==0,"output");
+    struct counters before=counters();
+    int index=(int)if_nametoindex("lo");
+    int fd=open_meter(index);
+    struct flow s={0};
+    unsigned seq=0;
+    puts("READY");
+    for(;;) {
+        struct pollfd fds[]={{fd,POLLIN,0},{STDIN_FILENO,POLLIN,0}};
+        CHECK(poll(fds,2,1000)>=0 && !(fds[0].revents&~POLLIN),"capture-poll");
+        drain(fd,index,&s);
+        if(!fds[1].revents) continue;
+        char c;
+        CHECK(read(STDIN_FILENO,&c,1)==1,"controller-closed");
+        if(c=='F') break;
+        CHECK(c=='?' && ++seq<=10000,"command");
+        printf("LIVE %u\n",seq);
+    }
+    // All clients and the origin must have exited before the final barrier.
+    CHECK(seq && usleep(150000)==0,"barrier");
+    drain(fd,index,&s);
+    struct counters end=counters();
+    CHECK(close(fd)==0 && s.syn==1 && s.reply==1 && s.sent_data && s.received_data,"incomplete");
+    CHECK(s.packets==s.reported && end.rx>=before.rx && end.tx>=before.tx
+        && end.rx-before.rx==s.packets && end.tx-before.tx==s.packets,"counter-mismatch");
+    printf("METER_PASS syn=1 forbidden=0 unexpected=0 packets=%u rx=%llu tx=%llu drops=0\n",
+           s.packets,end.rx-before.rx,end.tx-before.tx);
+    return 0;
+}

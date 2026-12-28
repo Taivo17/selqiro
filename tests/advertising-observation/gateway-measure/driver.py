@@ -1,0 +1,274 @@
+"""Two disposable, offline trials. No host paths, real targets or API keys."""
+import os
+import re
+import select
+import subprocess as sp
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+def require(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+
+
+def docker(*args, timeout=20):
+    run = sp.run(['docker', *args], capture_output=True, timeout=timeout)
+    require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
+    return run.stdout.decode().strip()
+
+
+def launch(cmd, err=None):
+    return sp.Popen(['docker', *cmd], stdin=sp.PIPE, stdout=sp.PIPE,
+                    stderr=err if err else sp.DEVNULL, bufsize=0)
+
+
+def line(process, label, timeout=12):
+    until = time.monotonic() + timeout
+    data = b''
+    while len(data) < 256:
+        require(select.select([process.stdout], [], [], max(0, until-time.monotonic()))[0],
+                f'timeout {label}')
+        c = os.read(process.stdout.fileno(), 1)
+        if not c:
+            raise RuntimeError(f'{label} ended code={process.wait(timeout=2)}')
+        if c == b'\n':
+            return data.decode('ascii')
+        data += c
+    raise RuntimeError(f'oversized {label}')
+
+
+def expect(process, value):
+    require(line(process, value) == value, 'expected ' + value)
+
+
+def send(process, tag):
+    require(process.stdin.write(tag) == 1, 'closed input')
+
+
+def finish(process, label):
+    require(process.wait(timeout=12) == 0 and not process.stdout.read(1),
+            f'{label} incomplete code={process.returncode}')
+
+
+def trace_check(trace):
+    # Only the opener is traced by its direct parent. Unix probes are separate.
+    events = []
+    for row in trace.read_text().splitlines():
+        if 'connect(' not in row:
+            continue
+        if 'sa_family=AF_UNIX' in row:
+            continue
+        match = re.search(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
+                          r'sin_addr=inet_addr\("127\.0\.0\.1"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
+        require(match, 'unexpected opener connect')
+        events.append(match.groups())
+    require(len(events) == 2 and events[0] == ('5432', '-1 EACCES')
+            and events[1] in [('18443', '-1 EINPROGRESS'), ('18443', '0')], 'connect totals')
+    print('TRACE_PASS tcp_attempts=2 denied=1 errno=EACCES allowed=1')
+
+
+def packet_check(record):
+    m = re.fullmatch(r'METER_PASS syn=1 forbidden=0 unexpected=0 packets=(\d+) '
+                     r'rx=(\d+) tx=(\d+) drops=0', record)
+    require(m and len(set(m.groups())) == 1 and int(m[1]) > 3, 'packet ledger')
+    print(record)
+
+
+class MeterLost(Exception):
+    pass
+
+
+class Trial:
+    def __init__(self, path):
+        self.trace = path/'connect'
+        self.ids = []
+        self.procs = []
+        self.sequence = self.checks = self.grants = 0
+
+    def start(self, image):
+        opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+                '--ulimit', 'core=0:0']
+        self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
+                          '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
+                          '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
+        require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
+        self.ids.append(self.cid)
+        docker('start', self.cid)
+        fmt = ('{{.Image}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}}'
+               '{{range .Mounts}}{{if ne .Type "tmpfs"}} extra{{end}}{{end}}')
+        require(docker('inspect', '-f', fmt, self.cid) == image+' none true', 'target config')
+        require(self.owner('bash', '/opt/fixture/cert.sh') == 'OK', 'fixture certificate')
+        self.control(1000, 'db-start')
+        self.positive()
+        self.server = self.process(12010, 'node', '/opt/fixture/origin.mjs')
+        expect(self.server, 'READY')
+        self.canary = self.process(12010, 'node', '/opt/fixture/canary.mjs')
+        expect(self.canary, 'CANARY_READY')
+        self.positive()
+        self.mid = docker('create', '-i', *opts, '--user', '0:0', '--cap-add', 'NET_RAW',
+                          '--network', 'container:'+self.cid, '--memory', '64m',
+                          '--pids-limit', '4', '--entrypoint', '/opt/meter', image)
+        require(re.fullmatch('[0-9a-f]{64}', self.mid), 'observer id')
+        self.ids.append(self.mid)
+        require(docker('inspect', '-f', fmt, self.mid) == image+' container:'+self.cid+' true',
+                'observer config')
+        self.sensor = launch(['start', '-a', '-i', self.mid], sys.stderr)
+        self.procs.append(self.sensor)
+        expect(self.sensor, 'READY')
+        self.ping()
+        self.before = self.counters()
+        print('METER_READY target_network=none observer_shared_net_only=1')
+
+    def owner(self, *args):
+        return docker('exec', '--user', '12010:12010', self.cid, *args)
+
+    def counters(self):
+        rows = self.owner('cat', '/proc/net/dev').splitlines()[2:]
+        require(len(rows) == 1 and rows[0].strip().startswith('lo:'), 'network inventory')
+        return [int(i) for i in rows[0].split(':')[1].split()]
+
+    def process(self, uid, *args, err=None):
+        p = launch(['exec', '-i', '--user', f'{uid}:{uid}', self.cid, *args], err)
+        self.procs.append(p)
+        return p
+
+    def control(self, uid, *args):
+        result = docker('exec', '--user', f'{uid}:{uid}', self.cid, '/usr/bin/env', '-i',
+                        'PATH=/usr/local/bin:/usr/bin:/bin', 'LANG=C', 'TZ=UTC', 'HOME=/tmp',
+                        '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=45)
+        require(result == 'OK', 'owner check')
+
+    def positive(self):
+        self.control(12010, 'key-check')
+        self.control(1000, 'db-check', str(self.checks))
+        self.checks += 1
+
+    def ping(self):
+        self.sequence += 1
+        try:
+            if self.sensor.poll() is not None:
+                raise MeterLost('meter exited')
+            send(self.sensor, b'?')
+            response = line(self.sensor, 'sensor', 2)
+            if response != f'LIVE {self.sequence}':
+                raise MeterLost('invalid meter sequence')
+        except (OSError, RuntimeError, sp.TimeoutExpired) as exc:
+            raise MeterLost('missing acknowledgement') from exc
+
+    def begin(self):
+        self.roles = {}
+        for uid in range(12001, 12005):
+            path = f'/roles/{uid}/join'
+            if uid == 12002:
+                with self.trace.open('xb') as err:
+                    self.roles[uid] = self.process(uid, 'strace', '-f', '-qq', '-e',
+                                                   'trace=connect', '--', path, err=err)
+            else:
+                self.roles[uid] = self.process(uid, path)
+        for uid, p in self.roles.items():
+            expect(p, f'PRE uid={uid} gid={uid} extra_fds=0 peers=3 files=EACCES unix=EACCES')
+        self.broker = self.roles[12001]
+        expect(self.broker, 'ALL_LOCKED roles=4')
+        self.positive()
+        self.ping()
+        require(self.counters() == self.before, 'traffic before grant')
+        print('ALL_LOCKED roles=4 traffic_before_grant=0')
+
+    def advance(self, tag):
+        self.ping()
+        require(all(p.poll() is None for p in self.procs), 'stopped before boundary')
+        if tag == b'G':
+            require(self.grants == 0, 'duplicate grant')
+            self.grants += 1
+        send(self.broker, tag)
+
+    def complete(self):
+        self.advance(b'G')
+        self.owner('/bin/sh', '-ec', 'for i in $(seq 1 120); do '
+                   'test ! -f /tmp/key-owner/request || exit 0; sleep 0.05; done; exit 1')
+        self.positive()
+        self.advance(b'M')
+        expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
+        self.positive()
+        self.ping()
+        self.owner('touch', '/tmp/key-owner/release')
+        expect(self.broker, 'OBSERVED manual_review_required')
+        self.positive()
+        self.advance(b'F')
+        for uid, end in zip(self.roles, [
+                'BROKER_PASS checks=3 grants=1 forwarded=1',
+                'OPENER_PASS checks=3 opened=1 transferred=1',
+                'GATEWAY_PASS checks=3 received=1 tls=verified requests=1 pages=1', None]):
+            if end:
+                expect(self.roles[uid], end)
+            finish(self.roles[uid], str(uid))
+        trace_check(self.trace)
+        self.positive()
+        self.owner('touch', '/tmp/key-owner/stop')
+        expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
+        finish(self.server, 'origin')
+        self.positive()
+        require(self.checks == 8 and self.grants == 1, 'fixture totals')
+        self.control(1000, 'db-stop')
+        self.owner('rm', '/tmp/fixture-ca.pem')
+        self.control(12010, 'key-stop')
+        self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
+                   '&& test ! -e /tmp/fixture-ca.pem')
+        send(self.canary, b'?')
+        expect(self.canary, 'CANARY_QUIET')
+        self.ping()
+        send(self.sensor, b'F')
+        result = line(self.sensor, 'meter summary')
+        finish(self.sensor, 'meter')
+        packet_check(result)
+        send(self.canary, b'F')
+        expect(self.canary, 'CANARY_PASS controls=2 arrivals_in_window=0')
+        finish(self.canary, 'canary')
+        print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=2 canary_arrivals=0')
+        print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
+
+    def remove(self):
+        for cid in reversed(self.ids):
+            docker('rm', '-fv', cid)
+            require(not docker('ps', '-aq', '--no-trunc', '--filter', 'id='+cid), 'cleanup')
+        for process in self.procs:
+            process.wait(timeout=8)
+            process.stdin.close()
+            process.stdout.close()
+
+
+def run(image, inject):
+    with tempfile.TemporaryDirectory() as tmp:
+        trial = Trial(Path(tmp))
+        try:
+            trial.start(image)
+            trial.begin()
+            if inject:
+                docker('kill', trial.mid)
+                require(trial.sensor.wait(timeout=6) == 137, 'fault injection')
+            try:
+                trial.complete()
+            except MeterLost:
+                if not inject:
+                    raise
+                require(trial.grants == 0 and trial.counters() == trial.before, 'fault traffic')
+                require(all(p.poll() is None for p in [trial.server, *trial.roles.values()]),
+                        'unrelated failure')
+                trial.owner('test', '!', '-e', '/tmp/key-owner/request')
+                print('METER_STOP missing_ack grants=0 packets=0 requests=0')
+            else:
+                require(not inject, 'lost meter did not stop the job')
+        finally:
+            trial.remove()
+        print('CLEAN containers_removed=2')
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
+    run(sys.argv[1], True)
+    run(sys.argv[1], False)
+    print('MEASURE_PASS fault_closed=1 valid_get=1 denied_connect=1')
