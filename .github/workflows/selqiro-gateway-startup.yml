@@ -1,0 +1,23 @@
+name: Offline gateway role startup
+on:
+  push:
+    branches: [work/reklaami-turvaluusi-eraldus-20261228]
+permissions:
+  contents: read
+jobs:
+  startup:
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 10
+      - name: Check role identities and private fixture access
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "STARTUP_SHA $GITHUB_SHA"
+          bash tests/advertising-observation/gateway-startup/container.sh
