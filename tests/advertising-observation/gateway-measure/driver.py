@@ -1,4 +1,4 @@
-"""Two disposable, offline trials. No host paths, real targets or API keys."""
+"""Disposable, offline trials. No host paths, real targets or API keys."""
 import os
 import re
 import select
@@ -87,8 +87,10 @@ class Trial:
         self.ids = []
         self.procs = []
         self.sequence = self.checks = self.grants = 0
+        self.stopped = self.released = self.waiting = self.cancelled = False
+        self.injected = False
 
-    def start(self, image):
+    def start(self, image, observe_close=False):
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
@@ -103,7 +105,8 @@ class Trial:
         require(self.owner('bash', '/opt/fixture/cert.sh') == 'OK', 'fixture certificate')
         self.control(1000, 'db-start')
         self.positive()
-        self.server = self.process(12010, 'node', '/opt/fixture/origin.mjs')
+        origin = 'waiting.mjs' if observe_close else 'origin.mjs'
+        self.server = self.process(12010, 'node', '/opt/fixture/'+origin)
         expect(self.server, 'READY')
         self.canary = self.process(12010, 'node', '/opt/fixture/canary.mjs')
         expect(self.canary, 'CANARY_READY')
@@ -147,6 +150,21 @@ class Trial:
         self.checks += 1
 
     def ping(self):
+        if self.stopped:
+            raise MeterLost('already stopped')
+        try:
+            self._heartbeat()
+        except MeterLost:
+            # One-way latch. Never try to replace the sensor or repeat the grant.
+            self.stopped = True
+            if self.waiting and not self.released:
+                require(self.roles[12003].poll() is None, 'gateway already stopped')
+                docker('exec', '--user', '12003:12003', self.cid, '/bin/sh', '-ec',
+                       'kill -KILL "$1"', 'cancel', self.gateway_pid)
+                self.cancelled = True
+            raise
+
+    def _heartbeat(self):
         self.sequence += 1
         try:
             if self.sensor.poll() is not None:
@@ -166,6 +184,14 @@ class Trial:
                 with self.trace.open('xb') as err:
                     self.roles[uid] = self.process(uid, 'strace', '-f', '-qq', '-e',
                                                    'trace=connect', '--', path, err=err)
+            elif uid == 12003:
+                # The shell is replaced in-place. The same UID may cancel only
+                # this disposable gateway in this container's PID namespace.
+                self.roles[uid] = self.process(uid, '/bin/sh', '-ec',
+                                               'echo "$$"; exec /roles/12003/join')
+                self.gateway_pid = line(self.roles[uid], 'gateway pid')
+                require(re.fullmatch(r'[1-9]\d{0,6}', self.gateway_pid) and
+                        int(self.gateway_pid) > 1, 'gateway pid')
             else:
                 self.roles[uid] = self.process(uid, path)
         for uid, p in self.roles.items():
@@ -185,15 +211,20 @@ class Trial:
             self.grants += 1
         send(self.broker, tag)
 
-    def complete(self):
+    def complete(self, before_release=None):
         self.advance(b'G')
         self.owner('/bin/sh', '-ec', 'for i in $(seq 1 120); do '
                    'test ! -f /tmp/key-owner/request || exit 0; sleep 0.05; done; exit 1')
         self.positive()
+        self.waiting = True
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.positive()
+        if before_release:
+            before_release(self)
         self.ping()
+        require(self.waiting and not self.released and not self.stopped, 'release state')
+        self.released = True
         self.owner('touch', '/tmp/key-owner/release')
         expect(self.broker, 'OBSERVED manual_review_required')
         self.positive()
@@ -240,27 +271,71 @@ class Trial:
             process.stdout.close()
 
 
-def run(image, inject):
+def lose_meter(trial):
+    trial.ping()
+    require(all(p.poll() is None for p in trial.procs), 'not live before injection')
+    docker('kill', trial.mid)
+    require(trial.sensor.wait(timeout=6) == 137, 'fault injection')
+    trial.injected = True
+
+
+def interrupt_pending(trial):
+    require(trial.waiting and not trial.released and trial.grants == 1, 'not waiting')
+    send(trial.server, b'P')
+    expect(trial.server, 'HELD_PENDING valid_get=1 http_bytes=0')
+    print('HELD_PENDING valid_get=1 http_bytes=0 in_flight_checks=4')
+    lose_meter(trial)
+
+
+def verify_cancel(trial):
+    require(trial.stopped and trial.cancelled and not trial.released and trial.grants == 1,
+            'missing cancellation')
+    # The origin keeps its checks for extra connections and requests until every
+    # caller has exited. The analyzer rejects EOF before reading a document.
+    expect(trial.server, 'HELD_CLOSED http_bytes=0')
+    for uid, codes in [(12003, (137,)), (12004, (78,)), (12001, (78,)), (12002, (0,))]:
+        role = trial.roles[uid]
+        code = role.wait(timeout=8)
+        require(code in codes and not role.stdout.read(1), f'unexpected role {uid} code={code}')
+    trace_check(trial.trace)
+    trial.owner('/bin/sh', '-ec', 'test -f /tmp/key-owner/request && '
+                'test ! -e /tmp/key-owner/release && test ! -e /tmp/key-owner/stop')
+    send(trial.server, b'F')
+    expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 http_bytes=0 retries=0')
+    finish(trial.server, 'held origin')
+    send(trial.canary, b'?')
+    expect(trial.canary, 'CANARY_QUIET')
+    trial.positive()
+    print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analysis_results=0')
+    print('HELD_PASS grants=1 valid_get=1 http_bytes=0 retries=0 final_meter=unavailable')
+
+
+def run(image, mode):
     with tempfile.TemporaryDirectory() as tmp:
         trial = Trial(Path(tmp))
         try:
-            trial.start(image)
+            print('CASE '+mode, flush=True)
+            trial.start(image, observe_close=mode == 'pending')
             trial.begin()
-            if inject:
-                docker('kill', trial.mid)
-                require(trial.sensor.wait(timeout=6) == 137, 'fault injection')
+            if mode == 'before':
+                lose_meter(trial)
             try:
-                trial.complete()
+                trial.complete(interrupt_pending if mode == 'pending' else None)
             except MeterLost:
-                if not inject:
+                require(trial.injected, 'unplanned meter loss')
+                if mode == 'pending':
+                    verify_cancel(trial)
+                elif mode == 'before':
+                    require(trial.stopped and trial.grants == 0 and
+                            trial.counters() == trial.before, 'fault traffic')
+                    require(all(p.poll() is None for p in [trial.server, *trial.roles.values()]),
+                            'unrelated failure')
+                    trial.owner('test', '!', '-e', '/tmp/key-owner/request')
+                    print('METER_STOP missing_ack grants=0 packets=0 requests=0')
+                else:
                     raise
-                require(trial.grants == 0 and trial.counters() == trial.before, 'fault traffic')
-                require(all(p.poll() is None for p in [trial.server, *trial.roles.values()]),
-                        'unrelated failure')
-                trial.owner('test', '!', '-e', '/tmp/key-owner/request')
-                print('METER_STOP missing_ack grants=0 packets=0 requests=0')
             else:
-                require(not inject, 'lost meter did not stop the job')
+                require(mode == 'normal', 'lost meter did not stop the job')
         finally:
             trial.remove()
         print('CLEAN containers_removed=2')
@@ -269,6 +344,6 @@ def run(image, inject):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    run(sys.argv[1], True)
-    run(sys.argv[1], False)
-    print('MEASURE_PASS fault_closed=1 valid_get=1 denied_connect=1')
+    for case in ('before', 'pending', 'normal'):
+        run(sys.argv[1], case)
+    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 normal=1')
