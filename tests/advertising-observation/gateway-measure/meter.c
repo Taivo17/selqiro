@@ -22,7 +22,8 @@
 enum { HEADER=40, ORIGIN=18443, SYN=2, ACK=16 };
 struct counters { unsigned long long rx,tx; };
 struct flow {
-    unsigned client,packets,syn,reply,sent_data,received_data,reported;
+    unsigned client,packets,syn,reply,sent_data,received_data,reported,frames;
+    enum { NORMAL, ARMED, OMITTED } fault;
 };
 
 static struct counters counters(void) {
@@ -72,7 +73,7 @@ static void inspect(struct flow *s,const uint8_t *b) {
     CHECK(src!=53 && dst!=53 && src!=80 && dst!=80 &&
           src!=443 && dst!=443 && src!=5432 && dst!=5432 && src!=6543 && dst!=6543,
           "forbidden-packet");
-    CHECK(headers>=HEADER && word(b+2)>=headers && ++s->packets<=2048,"frame");
+    CHECK(headers>=HEADER && word(b+2)>=headers && ++s->frames<=2048,"frame");
     if(!s->client) {
         CHECK(dst==ORIGIN && src>1023 && src!=ORIGIN && (flags&(SYN|ACK))==SYN,"first-syn");
         s->client=src;
@@ -86,7 +87,14 @@ static void inspect(struct flow *s,const uint8_t *b) {
     if(word(b+2)>headers) {
         if(outbound) ++s->sent_data;
         else ++s->received_data;
+        // Test fault: keep every validation and both kernel counters intact.
+        // Leave one actual server data frame out of the application total.
+        if(!outbound && s->fault==ARMED) {
+            s->fault=OMITTED;
+            return;
+        }
     }
+    ++s->packets;
 }
 
 static void drain(int fd,int index,struct flow *s) {
@@ -115,7 +123,7 @@ int main(void) {
     int index=(int)if_nametoindex("lo");
     int fd=open_meter(index);
     struct flow s={0};
-    unsigned seq=0;
+    unsigned seq=0,checked=0;
     puts("READY");
     for(;;) {
         struct pollfd fds[]={{fd,POLLIN,0},{STDIN_FILENO,POLLIN,0}};
@@ -125,16 +133,35 @@ int main(void) {
         char c;
         CHECK(read(STDIN_FILENO,&c,1)==1,"controller-closed");
         if(c=='F') break;
-        CHECK(c=='?' && ++seq<=10000,"command");
-        printf("LIVE %u\n",seq);
+        if(c=='A') {
+            CHECK(seq && !checked && s.fault==NORMAL && s.sent_data && s.received_data,"arming");
+            s.fault=ARMED;
+            puts("ARMED");
+            continue;
+        }
+        CHECK(++seq<=10000,"sequence");
+        if(c=='?') {
+            printf("LIVE %u\n",seq);
+            continue;
+        }
+        // The entire response is held at the gateway until this snapshot
+        // is independently checked. No success/failure flag in the reply.
+        CHECK(c=='V' && !checked++ && usleep(150000)==0,"snapshot");
+        drain(fd,index,&s);
+        struct counters now=counters();
+        CHECK(s.syn==1 && s.reply==1 && s.sent_data && s.received_data &&
+              now.rx>=before.rx && now.tx>=before.tx,"snapshot-flow");
+        printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
+               seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
     }
     // All clients and the origin must have exited before the final barrier.
-    CHECK(seq && usleep(150000)==0,"barrier");
+    CHECK(seq && checked==1 && usleep(150000)==0,"barrier");
     drain(fd,index,&s);
     struct counters end=counters();
     CHECK(close(fd)==0 && s.syn==1 && s.reply==1 && s.sent_data && s.received_data,"incomplete");
     CHECK(s.packets==s.reported && end.rx>=before.rx && end.tx>=before.tx
         && end.rx-before.rx==s.packets && end.tx-before.tx==s.packets,"counter-mismatch");
+    CHECK(s.fault==NORMAL,"unexpected-injection");
     printf("METER_PASS syn=1 forbidden=0 unexpected=0 packets=%u rx=%llu tx=%llu drops=0\n",
            s.packets,end.rx-before.rx,end.tx-before.tx);
     return 0;

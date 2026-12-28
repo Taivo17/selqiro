@@ -9,9 +9,9 @@ import time
 from pathlib import Path
 
 
-def require(ok, label):
-    if not ok:
-        raise RuntimeError(label)
+# In isolated mode import only from the fixed sibling directory after stdlib.
+sys.path.append(str(Path(__file__).resolve().parent))
+from measurement_evidence import client_queue, packet_check, require, snapshot, trace_check
 
 
 def docker(*args, timeout=20):
@@ -57,54 +57,6 @@ def finish(process, label):
             f'{label} incomplete code={process.returncode}')
 
 
-def trace_check(trace):
-    # Require the opener guard's startup UDP refusal AND a distinct one
-    # after the TCP DNS denial. A JS error alone could be a failed bind.
-    udp = []
-    events = []
-    for row in trace.read_text().splitlines():
-        if 'socket(AF_INET, SOCK_DGRAM' in row:
-            require(re.search(r'socket\(AF_INET, SOCK_DGRAM(?:\|SOCK_(?:CLOEXEC|NONBLOCK))*, '
-                              r'(?:IPPROTO_IP|IPPROTO_UDP|0)\)\s+= -1 EPERM\b', row),
-                    'UDP socket not refused')
-            udp.append(len(events))
-        if 'connect(' not in row:
-            continue
-        if 'sa_family=AF_UNIX' in row:
-            continue
-        match = re.search(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
-                          r'sin_addr=inet_addr\("(127\.0\.0\.[12]|169\.254\.77\.77)"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
-        require(match, 'unexpected opener connect')
-        events.append(match.groups())
-    denied = [('18443', '127.0.0.2', '-1 EACCES')]
-    denied += [(port, '127.0.0.1', '-1 EACCES') for port in ('443', '5432', '6543', '53')]
-    require(udp == [0, len(denied)], 'UDP startup and DNS socket order')
-    denied += [(port, '169.254.77.77', '-1 EACCES') for port in ('80', '18443')]
-    require(events[:-1] == denied, 'denied endpoint sequence')
-    require(events[-1][:2] == ('18443', '127.0.0.1') and
-            events[-1][2] in ('-1 EINPROGRESS', '0'), 'allowed endpoint')
-    print('TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 '
-          'dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443')
-
-
-def packet_check(record):
-    m = re.fullmatch(r'METER_PASS syn=1 forbidden=0 unexpected=0 packets=(\d+) '
-                     r'rx=(\d+) tx=(\d+) drops=0', record)
-    require(m and len(set(m.groups())) == 1 and int(m[1]) > 3, 'packet ledger')
-    print(record)
-
-
-def client_queue(table):
-    # The disposable namespace has a single client for our fixed endpoint.
-    # rx_queue is encrypted TCP data and may include FIN, never a body length.
-    rows = (line.split() for line in table.splitlines()[1:])
-    matches = [row for row in rows if row[2] == '0100007F:480B']
-    require(len(matches) == 1, 'unique origin connection')
-    row = matches[0]
-    require(re.fullmatch(r'0100007F:[0-9A-F]{4}', row[1]) and int(row[9]) > 0, 'client identity')
-    return (row[1], row[9]), row[3], int(row[4].split(':')[1], 16)
-
-
 class MeterLost(Exception):
     pass
 
@@ -115,11 +67,11 @@ class Trial:
         self.ids = []
         self.procs = []
         self.sequence = self.checks = self.grants = 0
-        self.canary = None
+        self.canary = self.sample = None
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False):
+    def start(self, image, observe_close=False, capture_stop=False):
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
@@ -166,7 +118,7 @@ class Trial:
         self.ids.append(self.mid)
         require(docker('inspect', '-f', fmt, self.mid) == image+' container:'+self.cid+' true',
                 'observer config')
-        self.sensor = launch(['start', '-a', '-i', self.mid], sys.stderr)
+        self.sensor = launch(['start', '-a', '-i', self.mid], sp.PIPE if capture_stop else sys.stderr)
         self.procs.append(self.sensor)
         expect(self.sensor, 'READY')
         self.ping()
@@ -218,12 +170,14 @@ class Trial:
         finish(self.canary, 'canary')
         print(record)
 
-    def ping(self):
+    def ping(self, *, reconcile=False):
         if self.stopped:
             raise MeterLost('already stopped')
         try:
             self._heartbeat()
-        except MeterLost:
+            if reconcile:
+                self._count_before_handoff()
+        except (MeterLost, OSError, RuntimeError, ValueError, sp.TimeoutExpired) as exc:
             # One-way latch. Never try to replace the sensor or repeat the grant.
             self.stopped = True
             if self.waiting and not self.handoff:
@@ -231,7 +185,19 @@ class Trial:
                 docker('exec', '--user', '12003:12003', self.cid, '/bin/sh', '-ec',
                        'kill -KILL "$1"', 'cancel', self.gateway_pid)
                 self.cancelled = True
-            raise
+            raise MeterLost('meter check failed') from exc
+
+    def _count_before_handoff(self):
+        require(self.received and not self.handoff and self.sample is None, 'count stage')
+        self.sequence += 1
+        send(self.sensor, b'V')
+        reply = line(self.sensor, 'packet sample', 2)
+        counted, kernel = snapshot(reply, self.sequence, self.before, self.counters())
+        require(self.sensor.poll() is None, 'meter ended during counting')
+        self.sample = counted, kernel
+        print(f'COUNT_CHECK live=1 packets={counted} kernel={kernel} interface={kernel} drops=0')
+        if counted != kernel:
+            raise MeterLost('packet count mismatch')
 
     def _heartbeat(self):
         self.sequence += 1
@@ -298,6 +264,10 @@ class Trial:
         gateway = self.roles[12003]
         connection, state, unread = client_queue(self.owner('cat', '/proc/net/tcp'))
         require(state == '01' and unread == 0, 'prefix not drained')
+        if mode == 'silent':
+            send(self.sensor, b'A')
+            expect(self.sensor, 'ARMED')
+            print('OMISSION_ARMED after_prefix=1')
         self.released = True
         self.owner('touch', '/tmp/key-owner/release')
         expect(self.server, 'TAIL_SENT body=27')
@@ -325,7 +295,7 @@ class Trial:
         exited = self.sensor.poll() is not None
         require(exited == self.injected, 'unexpected sensor state')
         print('TAIL_RECEIVED validated=59 meter_exited=' + str(int(exited)))
-        self.ping()
+        self.ping(reconcile=True)
         require(not self.handoff and not self.stopped, 'handoff state')
         self.handoff = True
         send(gateway, b'C')
@@ -339,7 +309,7 @@ class Trial:
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.positive()
-        if mode in ('partial', 'late', 'normal'):
+        if mode in ('partial', 'late', 'silent', 'normal'):
             self.receive_prefix()
         if mode in ('pending', 'partial'):
             interrupt_response(self, mode)
@@ -387,6 +357,8 @@ class Trial:
             process.wait(timeout=8)
             process.stdin.close()
             process.stdout.close()
+            if process.stderr:
+                process.stderr.close()
 
 
 def lose_meter(trial):
@@ -411,7 +383,7 @@ def interrupt_response(trial, mode):
 
 
 def verify_cancel(trial, mode):
-    late = mode == 'late'
+    late = mode in ('late', 'silent')
     require(trial.stopped and trial.cancelled and not trial.handoff and trial.grants == 1
             and trial.released == trial.received == late,
             'missing cancellation')
@@ -435,9 +407,20 @@ def verify_cancel(trial, mode):
         finish(trial.server, 'held origin')
     trial.positive()
     trial.verify_canary(5)
+    if mode == 'silent':
+        # Only the injected one-packet deficit qualifies. The same still-live
+        # observer must independently reject its final accounting too.
+        require(trial.sample and trial.sample[0] + 1 == trial.sample[1]
+                and trial.sensor.poll() is None and not trial.injected, 'missing silent fault')
+        send(trial.sensor, b'F')
+        require(trial.sensor.wait(timeout=6) == 70 and not trial.sensor.stdout.read(1)
+                and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
+                'unexpected final meter result')
     trial.finish_canary()
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
-    if late:
+    if mode == 'silent':
+        print('SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch')
+    elif late:
         print('LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable')
     else:
         print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
@@ -449,15 +432,15 @@ def run(image, mode):
         try:
             print('CASE '+mode, flush=True)
             interrupted = mode in ('pending', 'partial')
-            trial.start(image, observe_close=interrupted)
+            trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent')
             trial.begin()
             if mode == 'before':
                 lose_meter(trial)
             try:
                 result = trial.complete(mode)
             except MeterLost:
-                require(trial.injected, 'unplanned meter loss')
-                if interrupted or mode == 'late':
+                require(trial.injected or mode == 'silent', 'unplanned meter loss')
+                if interrupted or mode in ('late', 'silent'):
                     verify_cancel(trial, mode)
                 elif mode == 'before':
                     require(trial.stopped and trial.grants == 0 and
@@ -482,6 +465,6 @@ def run(image, mode):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('before', 'pending', 'partial', 'late', 'normal'):
+    for case in ('before', 'pending', 'partial', 'late', 'silent', 'normal'):
         run(sys.argv[1], case)
-    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 normal=1')
+    print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1')
