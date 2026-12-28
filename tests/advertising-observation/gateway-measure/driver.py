@@ -98,6 +98,7 @@ class Trial:
         self.ids = []
         self.procs = []
         self.sequence = self.checks = self.grants = 0
+        self.canary = None
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
@@ -119,7 +120,8 @@ class Trial:
         origin = 'waiting.mjs' if observe_close else 'origin.mjs'
         self.server = self.process(12010, 'node', '/opt/fixture/'+origin)
         expect(self.server, 'READY')
-        self.canary = self.process(12010, 'node', '/opt/fixture/canary.mjs')
+        self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
+                                   '/usr/local/bin/node', '/opt/fixture/canary.mjs')
         expect(self.canary, 'CANARY_READY')
         self.positive()
         self.mid = docker('create', '-i', *opts, '--user', '0:0', '--cap-add', 'NET_RAW',
@@ -156,9 +158,21 @@ class Trial:
         require(result == 'OK', 'owner check')
 
     def positive(self):
+        # The first owner check precedes the listener. Pair every subsequent
+        # denial with live owner access before accepting it as evidence.
+        if self.canary is not None:
+            send(self.canary, b'P')
+            expect(self.canary, f'CANARY_DENIED {self.checks}')
         self.control(12010, 'key-check')
         self.control(1000, 'db-check', str(self.checks))
         self.checks += 1
+
+    def verify_canary(self, probes):
+        require(self.checks == probes + 1, 'unpaired fixture checks')
+        send(self.canary, b'?')
+        expect(self.canary, f'CANARY_QUIET probes={probes}')
+        print(f'CANARY_ISOLATED uid=12011 gid=12011 probes={probes} '
+              'key=EACCES data=EACCES unix=EACCES owners=ok')
 
     def ping(self):
         if self.stopped:
@@ -307,8 +321,7 @@ class Trial:
         self.control(12010, 'key-stop')
         self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
                    '&& test ! -e /tmp/fixture-ca.pem')
-        send(self.canary, b'?')
-        expect(self.canary, 'CANARY_QUIET')
+        self.verify_canary(7)
         self.ping()
         send(self.sensor, b'F')
         result = line(self.sensor, 'meter summary')
@@ -378,9 +391,8 @@ def verify_cancel(trial, mode):
         send(trial.server, b'F')
         expect(trial.server, 'HELD_PASS tcp=1 tls=1 valid_get=1 ' + amount + ' retries=0')
         finish(trial.server, 'held origin')
-    send(trial.canary, b'?')
-    expect(trial.canary, 'CANARY_QUIET')
     trial.positive()
+    trial.verify_canary(5)
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
     if late:
         print('LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable')
@@ -410,6 +422,7 @@ def run(image, mode):
                     require(all(p.poll() is None for p in [trial.server, *trial.roles.values()]),
                             'unrelated failure')
                     trial.owner('test', '!', '-e', '/tmp/key-owner/request')
+                    trial.verify_canary(2)
                     print('METER_STOP missing_ack grants=0 packets=0 requests=0')
                 else:
                     raise

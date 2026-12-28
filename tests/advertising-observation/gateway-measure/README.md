@@ -28,6 +28,32 @@ säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
 4. Näidisserver peab kinnitama ühe TCP-ühenduse, ühe TLS-seansi ja ühe
    nõuetele vastava GET-päringu. Pakettide arvust ei järeldata HTTP-päringute arvu.
 
+## Pordi 5432 näidisteenuse eraldatus
+
+Võrdlusteenus käivitub kohe oma kasutaja ja rühmaga 12011. Tal pole
+sisselogimiskesta, kodukataloogi, teiste rühmade õigusi ega lisavolitusi.
+Kõik neli katserolli, HTTPS-server (12010) ja katsebaasi omanik (1000)
+jäävad seniste õigustega. Port 5432 on üksnes kontrollkuulaja.
+PostgreSQL võtab ühendusi vastu ainult oma privaatsel Unix-pesal.
+
+Kuulaja ise kontrollib enne pordi avamist ja iga proovi ajal kasutaja- ja
+rühmatunnuseid, õiguste tõstmise keeldu ja Linuxi lisavolituste puudumist.
+Sama töötav protsess proovib avada näidisserveri privaatvõtit, andmebaasi
+andmekataloogi ja selle versioonifaili ning ühenduda PostgreSQL-i Unix-pesaga.
+Igal toimingul peab tulema EACCES. Failide sisu ei loeta. Õnnestumine,
+puuduv vastus või muu viga peatab katse.
+
+Esimene omanike kontroll eelneb kuulaja käivitamisele. Iga järgneva
+kontrolli eel peab kuulaja kinnitama järgmise järjestikuse keeluvooru.
+Seejärel kasutab võtme omanik võtit ja baasi omanik teeb päringu ning
+kontrollib tegelike ühenduste arvu. Proovid lõpevad enne andmete kustutamist.
+Keeldude kontroll ei saada TCP-pakette.
+
+Iga katse nõuab üht rida CANARY_ISOLATED. Enne luba katkestamisel peab
+olema 2 keeluvooru, kolmes vastuse ajal katkestatud katses igaühes 5 ja
+tavakatses 7. Need arvud ei sisalda pordi toimimise kontrollühendusi.
+Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
+
 ## Katkestus ja tulemuse piirid
 
 Iga katse kasutab uut konteineripaari ja ühekordset katseluba. Katsejuht

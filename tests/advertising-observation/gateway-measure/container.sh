@@ -28,6 +28,8 @@ cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
 cat >> "$stage/build/Dockerfile" <<'DOCKER'
 
 USER root
+RUN --network=none groupadd -g 12011 canary && \
+    useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary
 RUN apt-get update && apt-get install -y --no-install-recommends strace && rm -rf /var/lib/apt/lists/*
 RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/build.sh /roles && \
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
