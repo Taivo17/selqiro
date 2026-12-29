@@ -2,8 +2,53 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 14 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 22 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Ümbersuunamise peatamine ühe loa piires
+
+Kaheksas uues katses saab lüüs ehtsa kohaliku TLS-ühenduse kaudu ühe
+HTTP-vastuse. Kõik neli rolli on päringu ajal lukustatud. Näidisserver
+vabastab vastuse pärast nende teist kontrolli. Selle sisu on täpselt sama
+59-baidine leht nagu tavakatses. Ainult vastuse olek ja `Location` erinevad.
+Ükski aadress ei tule kasutajalt. Loend on failis `redirect_cases.py`.
+
+| Katse | Olek | Nõutud põhjus |
+| --- | --- | --- |
+| Teine veebisait | 301 | `origin_changed` |
+| Kohalik IP-aadress, pordil 443 töötab kontrollkuulaja | 302 | `invalid_location` |
+| HTTPS-i asendamine HTTP-ga | 303 | `invalid_location` |
+| Kohalik metaandmete näidisteenus | 307 | `invalid_location` |
+| Sama leht teise fragmendiga | 308 | `redirect_loop` |
+| Kahe kaldkriipsuga algav aadress | 302 | `invalid_location` |
+| Muudetud port | 307 | `invalid_location` |
+| Võrdluskatse sama saidi teise lehega | 302 | `trace_required` |
+
+Lüüsile ei anta katse nime ega oodatud otsust. Senise transpordi
+keeldumisharus peab lüüs tuvastama täpselt ühe teadaoleva vastuse.
+Mõõtmise lisakood kontrollib tervet vastust ja rakendab selle olekule
+ning tegelikule `Location`-väärtusele Selqiro funktsiooni
+`assessAdDestination`. Koostaja kontrollib viie lähtefaili räsi.
+Salvestatud aadress, aeg ja värske ohuleiuta Lookup-tulemus on sünteetilised.
+Välist teenust ei kasutata. Katsejuht kontrollib täpset põhjust ja mõlemat
+keeldu (`publishable=false`, `canNavigate=false`). Võrdluskatses on
+suhteline aadress süntaktiliselt sobiv, kuid esimene luba ei kata teist lehte.
+
+- Näidisserver hoiab kuulaja avatuna kõigi rollide ja järglaste lõpuni.
+  Ta võrdleb ka lahtikrüpteeritud päringu kõiki baite, et tuvastada uus
+  päring samal ühendusel. Päringu sisu ja sihtaadresse logisse ei kirjutata.
+- Lüüs sulgeb ainsa pesa ja lõpetab koodiga 76. Analüsaatori kood 79 näitab
+  sisendi lõppu enne esimest dokumendibaiti. Vahendaja lõpetab koodiga 78
+  ilma hinnanguta ja avaja koodiga 0. Täiendav väljund peatab katse.
+- Jälgijad kontrollivad kõiki lõpetamisi ja üht lubatud ühenduskatset.
+  Mõõtja kontrollib üht TCP-voogu, paketiarvude vastavust ja mõlemat B3
+  kontrolli. Ümbersuunamisel võetakse V-näit pärast keeldumist üksnes
+  tõendamiseks. L ja K ei taasta tööluba. Oodatud lõpurida on
+  `REDIRECT_STOP`. Üldine TLS-viga, ajalõpp või puuduv mõõtmine ei sobi.
+
+Kontroll hõlmab ühe loaga nelja rolli katseteekonda ja sihtaadressi
+otsustusreeglit. Eraldi loa alusel jätkamist, päris Lookup-teenust,
+halduri kinnitust ja avaldamist need katsed ei käivita.
 
 ## Nelja rolli ja nende järglaste vaatlus (B1 ja B2)
 
@@ -156,10 +201,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kümme loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+Kaheksateist loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 14 katse peale 224 võrdluskontrolli, neist 56 DNS-i ja
-56 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 22 katse peale 352 võrdluskontrolli, neist 88 DNS-i ja
+88 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -214,7 +259,8 @@ Keeldude kontroll ei saada TCP-pakette.
 Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate` peab
 olema üks keeluvoor, `before` ja `missing_trace` korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
-`missing_post`, `reset` ja `unattributed` on seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
+`missing_post`, `reset`, `unattributed` ja kaheksas ümbersuunamiskatses on
+seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
 ## Katkestus ja tulemuse piirid
@@ -348,7 +394,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 14 katset nõuavad POLICY_READY
+katses `normal`. Kõik 22 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

@@ -1,7 +1,15 @@
 """Instrument only the archived offline test fixtures, before the image build."""
 from pathlib import Path
 import hashlib
+import json
 import sys
+
+sys.path.append(str(Path(__file__).resolve().parent))
+from redirect_cases import REDIRECTS
+
+# Only the fixed status and Location are staged. Keep expected decisions
+# outside the network namespace. The gateway gets no case selector.
+responses = json.dumps({name: case[:2] for name, case in REDIRECTS.items()}, separators=(',', ':'))
 
 
 def edit(name, digest, changes):
@@ -87,6 +95,20 @@ static val transfer(val env,val info) {'''),
 # The fixture alone owns the response. Both the positive control and the
 # interruption use identical HTTP headers and an identical initial body.
 edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc6b79', [
+    ("const host='shop.example.com';", """import evidence from './redirect_evidence.cjs';
+const host='shop.example.com';
+const responses=""" + responses + """;
+const variant=process.argv[2];
+if(process.argv.length>3 || (variant!==undefined && !Object.hasOwn(responses,variant))) process.exit(62);
+const redirect=responses[variant];
+let exactRequest;"""),
+    ("  if (++tls!==1", """  if(redirect) exactRequest=evidence.oneRequest(socket,fail);
+  if (++tls!==1"""),
+    ("    process.stdout.write('ORIGIN_PASS", r"""    if(redirect) {
+      if(!exactRequest || !exactRequest()) fail();
+      process.stdout.write('REDIRECT_ORIGIN exact_request=1 extra_bytes=0\n');
+    }
+    process.stdout.write('ORIGIN_PASS"""),
     ("()=>{finished=true;}", r"""()=>{
       finished=true;
       process.stdout.write('TAIL_SENT body=27\n');
@@ -105,7 +127,21 @@ edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc
     return;
   }"""),
     ("!req.complete || marker('release')", "!req.complete || marker('prefix') || marker('release')"),
-    ("  if (pending && marker('release')) {", """  if (pending && !pending.headersSent && marker('prefix')) {
+    ("  if (pending && marker('release')) {", r"""  if(redirect && marker('prefix')) fail();
+  if(redirect && pending && marker('release')) {
+    if(pending.headersSent || pending.destroyed || marker('stop') || body.length!==59) fail();
+    const [code,location]=redirect;
+    pending.sendDate=false;
+    pending.once('finish',()=>{
+      finished=true;
+      process.stdout.write('REDIRECT_SENT case='+variant+' status='+code+' body=59\n');
+    });
+    pending.writeHead(code,'Redirect',{'Location':location,'Content-Type':'text/html; charset=utf-8',
+      'Content-Length':body.length,'Connection':'close'});
+    pending.end(body.subarray(0));
+    pending=null;
+  }
+  if (pending && !pending.headersSent && marker('prefix')) {
     if (marker('release') || body.length!==59) fail();"""),
     ('    pending.end(body);', """    pending.write(body.subarray(0,32));
   }
@@ -118,9 +154,26 @@ edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc
 # record boundaries. Leave the existing full validation at end-of-stream.
 anchor = '      bytes=Buffer.concat([bytes,data]);'
 edit('transport.cjs', '343ee9e4ff44a47e0e3095d0028b5b3c558d97e3a4f38baac90b32be33d6fc5c', [
+    ("const fs=require('node:fs');", """const fs=require('node:fs');
+const {receipt}=require('./redirect_evidence.cjs');
+const assess=require('./redirect-policy.cjs');
+const responses=""" + responses + ";"),
+    # Preserve the original HTTP acceptance predicate and stop. A receipt
+    # can only be emitted from *inside* the existing failure path.
+    ("|| !body.equals(Buffer.from(expected))) stop();", """|| !body.equals(Buffer.from(expected))) {
+        const proof=receipt(bytes,Buffer.from(expected),responses,assess);
+        if(proof) {
+          client.destroy();
+          closed=true;
+          fs.closeSync(fd);
+          if(fs.writeSync(1,proof)!==proof.length) stop();
+        }
+        stop();
+      }"""),
     (anchor, anchor + r"""
       const boundary=bytes.indexOf('\r\n\r\n');
-      if(boundary>=0 && bytes.length===boundary+4+32) {
+      if(boundary>=0 && bytes.length===boundary+4+32 &&
+         bytes.subarray(0,12).toString('latin1')==='HTTP/1.1 200') {
         const head=bytes.subarray(0,boundary).toString('latin1').split('\r\n');
         if(head.shift()!=='HTTP/1.1 200 OK' ||
            head.map(x=>x.toLowerCase()).sort().join('\n')!==

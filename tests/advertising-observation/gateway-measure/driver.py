@@ -18,6 +18,8 @@ from role_trace import Observation, ROLES, FAULTS, diagnose
 from trace_trials import close_ungranted, stopped_trace, audit_rejection
 from trace_stream import TraceError
 from driver_io import docker, launch, line, expect, send, finish
+from redirect_cases import REDIRECTS
+from redirect_trial import reject_redirect
 
 
 class MeterLost(Exception):
@@ -36,7 +38,7 @@ class Trial:
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False, capture_stop=False, omit_pre=False):
+    def start(self, image, observe_close=False, capture_stop=False, omit_pre=False, redirect=None):
         opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
@@ -70,7 +72,9 @@ class Trial:
         self.control(1000, 'db-start')
         self.positive()
         origin = 'waiting.mjs' if observe_close else 'origin.mjs'
-        self.server = self.process(12010, 'node', '/opt/fixture/'+origin)
+        require(redirect is None or redirect in REDIRECTS and not observe_close, 'origin case')
+        args = [] if redirect is None else [redirect]
+        self.server = self.process(12010, 'node', '/opt/fixture/'+origin, *args)
         expect(self.server, 'READY')
         self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
                                    '/usr/local/bin/node', '/opt/fixture/canary.mjs')
@@ -141,7 +145,7 @@ class Trial:
         try:
             self._heartbeat()
             if reconcile:
-                self._count_before_handoff()
+                self.measure_work()
         except (MeterLost, OSError, RuntimeError, ValueError, sp.TimeoutExpired) as exc:
             # One-way latch. Never try to replace the sensor or repeat the grant.
             self.stopped = True
@@ -156,7 +160,7 @@ class Trial:
                'kill -KILL "$1"', 'cancel', self.gateway_pid)
         self.cancelled = True
 
-    def _count_before_handoff(self):
+    def measure_work(self):
         require(self.received and not self.handoff and self.sample is None, 'count stage')
         self.sequence += 1
         send(self.sensor, b'V')
@@ -211,8 +215,12 @@ class Trial:
         expect(self.roles[12003], 'PREFIX_RECEIVED body=32 declared=59')
         print('PREFIX_RECEIVED body=32 declared=59 tls=verified')
 
-    def finish_origin(self):
+    def finish_origin(self, mode=None):
         self.owner('touch', '/tmp/key-owner/stop')
+        if mode in REDIRECTS:
+            record = 'REDIRECT_ORIGIN exact_request=1 extra_bytes=0'
+            expect(self.server, record)
+            print(record)
         expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
         finish(self.server, 'origin')
         self.origin_verified = True
@@ -260,7 +268,7 @@ class Trial:
         self.handoff = True
         send(gateway, b'C')
 
-    def complete(self, mode):
+    def start_request(self):
         self.advance(b'G')
         self.owner('/bin/sh', '-ec', 'for i in $(seq 1 120); do '
                    'test ! -f /tmp/key-owner/request || exit 0; sleep 0.05; done; exit 1')
@@ -270,6 +278,8 @@ class Trial:
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.watch.check_all(self, 2)
         self.positive()
+
+    def complete(self, mode):
         if mode != 'pending':
             self.receive_prefix()
         if mode in ('pending', 'partial'):
@@ -294,7 +304,7 @@ class Trial:
 
     def close_completed(self, mode):
         self.positive()
-        self.finish_origin()
+        self.finish_origin(mode)
         self.positive()
         require(self.checks == 8 and self.grants == 1, 'fixture totals')
         self.control(1000, 'db-stop')
@@ -313,7 +323,8 @@ class Trial:
         packet_check(result, self.sample)
         self.finish_canary()
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
-        print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
+        if mode not in REDIRECTS:
+            print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
 
     def remove(self):
         for cid in reversed(self.ids):
@@ -412,13 +423,18 @@ def run(image, mode):
             try:
                 trial.start(image, observe_close=interrupted,
                             capture_stop=mode == 'silent' or mode in LEDGER_FAULTS,
-                            omit_pre=mode == 'missing_pre')
+                            omit_pre=mode == 'missing_pre',
+                            redirect=mode if mode in REDIRECTS else None)
                 if mode in ('duplicate', 'missing_trace'):
                     stopped_trace(trial, mode)
                     return
                 trial.begin(mode)
                 if mode == 'before':
                     lose_meter(trial)
+                trial.start_request()
+                if mode in REDIRECTS:
+                    reject_redirect(trial, mode)
+                    return
                 result = trial.complete(mode)
             except RejectedLedger as err:
                 verify_stop(trial, mode, str(err))
@@ -472,8 +488,9 @@ if __name__ == '__main__':
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
     for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
-                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed'):
+                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
-          'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1')
+          'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
+          f'redirect_stop={len(REDIRECTS)}')

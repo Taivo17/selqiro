@@ -4,6 +4,7 @@ import re
 from calibration import boundary, stray
 from driver_io import expect, line, send
 from measurement_evidence import require, snapshot
+from redirect_cases import REDIRECTS, REDIRECT_EXITS
 
 
 FAULTS = {'reset': 'counter-reset', 'unattributed': 'unattributed'}
@@ -41,7 +42,12 @@ def audit(trial, mode):
         require(len(trial.roles) == 4 and all(p.poll() is not None for p in trial.roles.values())
                 and trial.origin_verified and trial.grants == 1 and trial.boundaries == ['pre'],
                 'premature final measurement')
-        if trial.cancelled:
+        if mode in REDIRECTS:
+            require(trial.stopped and trial.watch.complete and trial.received
+                    and not trial.cancelled and not trial.handoff and
+                    {uid: p.poll() for uid, p in trial.roles.items()} == REDIRECT_EXITS,
+                    'invalid redirect audit')
+        elif trial.cancelled:
             require(mode == 'missing_mid' and trial.stopped and not trial.handoff,
                     'invalid cancellation audit')
         else:
