@@ -12,6 +12,7 @@ from pathlib import Path
 # In isolated mode import only from the fixed sibling directory after stdlib.
 sys.path.append(str(Path(__file__).resolve().parent))
 from calibration import MissingReceipt, boundary, verify_missing
+from ledger import FAULTS as LEDGER_FAULTS, RejectedLedger, audit, verify_stop
 from measurement_evidence import client_queue, packet_check, require, snapshot
 from role_trace import Observation, ROLES, FAULTS, diagnose
 from trace_trials import close_ungranted, stopped_trace, audit_rejection
@@ -304,11 +305,12 @@ class Trial:
         self.verify_canary(7)
         if not self.stopped:
             self.ping()
+        audit(self, mode)
         boundary(self, 'post', mode == 'missing_post', send, line)
         send(self.sensor, b'F')
         result = line(self.sensor, 'meter summary')
         finish(self.sensor, 'meter')
-        packet_check(result)
+        packet_check(result, self.sample)
         self.finish_canary()
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
@@ -386,9 +388,10 @@ def verify_cancel(trial, mode):
                 and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
                 'unexpected final meter result')
     if mode == 'missing_mid':
+        audit(trial, mode)
         boundary(trial, 'post', False, send, line)
         send(trial.sensor, b'F')
-        packet_check(line(trial.sensor, 'rejected meter'))
+        packet_check(line(trial.sensor, 'rejected meter'), trial.sample)
         finish(trial.sensor, 'rejected meter')
     trial.finish_canary()
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
@@ -407,7 +410,8 @@ def run(image, mode):
             print('CASE '+mode, flush=True)
             interrupted = mode in ('pending', 'partial')
             try:
-                trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent',
+                trial.start(image, observe_close=interrupted,
+                            capture_stop=mode == 'silent' or mode in LEDGER_FAULTS,
                             omit_pre=mode == 'missing_pre')
                 if mode in ('duplicate', 'missing_trace'):
                     stopped_trace(trial, mode)
@@ -416,6 +420,8 @@ def run(image, mode):
                 if mode == 'before':
                     lose_meter(trial)
                 result = trial.complete(mode)
+            except RejectedLedger as err:
+                verify_stop(trial, mode, str(err))
             except TraceError as err:
                 require(trial.stopped and trial.grants == 1 and not trial.watch.complete and
                         trial.received and trial.sample and trial.sample[0] == trial.sample[1],
@@ -466,8 +472,8 @@ if __name__ == '__main__':
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
     for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
-                 'partial', 'late', 'silent', 'missing_post'):
+                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed'):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
-          'missing_mid_stop=1 missing_end_stop=1')
+          'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1')

@@ -2,7 +2,7 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 12 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 14 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
 ## Nelja rolli ja nende järglaste vaatlus (B1 ja B2)
@@ -156,10 +156,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kaheksa loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+Kümme loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 12 katse peale 192 võrdluskontrolli, neist 48 DNS-i ja
-48 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 14 katse peale 224 võrdluskontrolli, neist 56 DNS-i ja
+56 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -213,8 +213,8 @@ Keeldude kontroll ei saada TCP-pakette.
 
 Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate` peab
 olema üks keeluvoor, `before` ja `missing_trace` korral kaks. Vastuse ajal
-katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end` ja
-`missing_post` on seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
+katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
+`missing_post`, `reset` ja `unattributed` on seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
 ## Katkestus ja tulemuse piirid
@@ -247,7 +247,8 @@ Mõõtmisvea järel jääb töö peatatud olekusse. Automaatset kordust ei ole.
 
 ## Kui viimased baidid on juba saadetud
 
-Katsetes `late`, `silent`, `missing_mid`, `missing_end`, `missing_post` ja `normal` jääb terviklik vastus enne üleandmist
+Katsetes `late`, `silent`, `missing_mid`, `missing_end`, `missing_post`,
+`reset`, `unattributed` ja `normal` jääb terviklik vastus enne üleandmist
 ootele. Ajutine ehituskoopia lisab kaks ühekordset ootekohta lüüsi
 olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
 
@@ -258,7 +259,7 @@ olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
    lugemata andmetega. Ühendust kontrollitakse pordi ja pesa inode'i järgi.
    Krüpteeritud järjekorra mahust ei tuletata HTML-i pikkust.
 3. Ainult katses `late` peatatakse nüüd toimiv mõõtja ja oodatakse ära
-   selle väljumine. Kõigis kuues katses peab järjekord olema endiselt sama.
+   selle väljumine. Kõigis kaheksas katses peab järjekord olema endiselt sama.
    Märk D lubab lüüsil lugeda juba saadetud vastuse lõpuni. See matkib
    olukorda, kus mõõtja seiskumine pole veel katsejuhini jõudnud.
 4. Lüüs kontrollib TLS-i, HTTP-päiseid ja kõiki 59 näidislehe baiti. Enne
@@ -294,6 +295,40 @@ päringu. Viimaks peab sama mõõtja tuvastama erinevuse ka lõpetamisel
 (kood 70, `METER_STOP counter-mismatch`). See lõppkontroll ei saa anda
 uut luba. Tavakatses jääb senine lõpetamise kontroll samuti kohustuslikuks.
 
+## Viimane kontroll pärast nelja rolli edukat lõppu (B6)
+
+Tervikliku vastuse saanud lüüs ootab enne analüüsi mõõtmist V. Katsejuht
+säilitab selle näidu. Kui kõik rollid, nende järglased ja näidisserver on
+lõpetanud, kontrollib ta sama mõõtjaga uuesti töövahemiku seisu (L).
+Varasem mõõtja näit, Linuxi paketipesa summa ja eraldi loetud liidese
+mõlema suuna muutused peavad kattuma. Pärast L-i ei ole kuni järelkontrolli
+alguseni lubatud ühtegi lisapaketti. Katsejuht hoiab hinnangut enda käes.
+
+- **reset** nullib töötavas mõõtjas paketiloenduri pärast L-i. Linuxi
+  loendureid, varasemat näitu ja loetud kaadrite arvu ei muudeta.
+  See erineb paketipesa statistika tavapärasest lugemisest, mille puhul
+  mõõtja liidab iga lugemiskorra arvu senisele summale.
+- **unattributed** tekitab kasutajaga 12012 ühe andmeteta TCP-ühenduse
+  aadressil 127.0.0.1 pordilt 19472 porti 18446. Mõlemad pooled sulguvad.
+  Katsejuht nõuab süsteemikõnede jäljes täpselt üht õnnestunud ühendust.
+  Mõõtja ei tea selle ühenduse porte. Kõik lisapaketid on seletamatud
+  ka siis, kui paketipesa ja liidese loendurid on omavahel kooskõlas.
+
+Lõppnäidu K üle otsustab katsejuht katse nime teadmata. Puuduv näit,
+loenduri vähenemine, loendurite lahknevus või lisaliiklus peatab töö.
+Pärast peatust tohib teha ainult diagnostikat ja koristust. Mõõtja kontrollib
+ka K ja töövahemiku lõpu vahele jäävaid pakette. Tavakatse lõppkokkuvõte
+peab vastama samale algsele näidule. Puuduliku protsessijäljega katsete
+arvestus jääb diagnostiliseks.
+
+Mõlemas veakatses peavad nelja rolli väljumiskoodid olema nullid,
+järglaste jälg täielik ja näidisserveris täpselt üks kehtiv GET.
+Logis peab olema `WORK_REJECTED` koos näitudega, edukas B3 järelkontroll
+ja `B6_STOP` täpse põhjusega. Mõõtja peab ka ise lõpetama koodiga 70
+ning teatama vastavalt `counter-reset` või `unattributed`. Üldine
+ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
+`METER_PASS` ega `SPLIT_PASS` rida, uut luba ega korduspäringut.
+
 ## Kuidas tulemust hinnata
 
 Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`
@@ -313,7 +348,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 12 katset nõuavad POLICY_READY
+katses `normal`. Kõik 14 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

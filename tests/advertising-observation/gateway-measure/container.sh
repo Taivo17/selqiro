@@ -14,6 +14,7 @@ git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
 python3 -IB "$work/test_calibration.py"
 python3 -IB "$work/test_trace_stream.py"
+python3 -IB "$work/test_ledger.py"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)

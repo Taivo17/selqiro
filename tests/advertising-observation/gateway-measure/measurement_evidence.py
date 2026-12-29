@@ -7,10 +7,11 @@ def require(ok, label):
         raise RuntimeError(label)
 
 
-def packet_check(record):
+def packet_check(record, sample):
     m = re.fullmatch(r'METER_PASS syn=1 forbidden=0 unexpected=0 packets=(\d+) '
                      r'rx=(\d+) tx=(\d+) drops=0', record)
-    require(m and len(set(m.groups())) == 1 and int(m[1]) > 3, 'packet ledger')
+    require(m and len(set(m.groups())) == 1 and 3 < int(m[1]) <= 2048 and
+            sample == (int(m[1]), int(m[1])), 'packet ledger')
     print(record)
 
 

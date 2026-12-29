@@ -26,6 +26,7 @@ struct flow {
     unsigned client,packets,syn,reply,sent_data,received_data,reported,frames;
     enum { NORMAL, ARMED, OMITTED } fault;
     unsigned calibration,client_fin,server_fin;
+    unsigned sealed,extra,extra_syn,extra_reply;
 };
 
 static struct counters counters(void) {
@@ -93,6 +94,15 @@ static void inspect(struct flow *s,const uint8_t *b) {
             else CHECK(s->client_fin && ++s->server_fin==1,"control-server-fin");
         }
         ++s->packets;
+        return;
+    }
+    // Once every role has exited, no traffic belongs to the work interval.
+    // Count it independently until the next barrier. Never add an allowed tuple.
+    if(s->sealed) {
+        ++s->extra;
+        ++s->packets;
+        if(flags==SYN) ++s->extra_syn;
+        if(flags==(SYN|ACK)) ++s->extra_reply;
         return;
     }
     if(!s->client) {
@@ -217,7 +227,7 @@ int main(void) {
     struct flow s={.calibration=1},work={0};
     struct counters work_start={0},work_end={0};
     int done=0,empty=0;
-    unsigned seq=0,checked=0;
+    unsigned seq=0,checked=0,snapshot=0,audited=0;
     puts("READY");
     for(;;) {
         struct pollfd fds[]={{fd,POLLIN,0},{STDIN_FILENO,POLLIN,0}};
@@ -242,12 +252,41 @@ int main(void) {
             CHECK(c=='F',"finish-only");
             break;
         }
+        if(c=='L') {
+            CHECK(checked && !s.sealed && s.fault==NORMAL && ++seq<=10000,"seal-order");
+            struct counters now=barrier(fd,index,&s,before);
+            CHECK(snapshot>3 && snapshot==s.packets && s.packets==s.reported,"seal-count");
+            s.sealed=s.packets;
+            printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
+                   seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
+            continue;
+        }
+        if(c=='R') {
+            // Test only. Clear the live application sum, never any kernel statistic.
+            CHECK(s.sealed && !audited && s.packets==s.sealed && !s.extra,"reset-order");
+            s.packets=0;
+            puts("INJECTED");
+            continue;
+        }
+        if(c=='K') {
+            CHECK(s.sealed && !audited && ++seq<=10000,"audit-order");
+            struct counters now=barrier(fd,index,&s,before);
+            audited=s.frames;
+            printf("LEDGER %u packets=%u kernel=%u rx=%llu tx=%llu drops=0 "
+                   "extra=%u syn=%u reply=%u\n",seq,s.packets,s.reported,
+                   now.rx-before.rx,now.tx-before.tx,s.extra,s.extra_syn,s.extra_reply);
+            continue;
+        }
         if(c=='E' || c=='N') {
             // N concludes a stopped, ungranted trial. It cannot authorize
             // a page or replace the snapshot required by the normal path.
             empty=c=='N';
             CHECK(seq && checked==(empty ? 0u : 1u),"work-end");
             work_end=barrier(fd,index,&s,before);
+            // The one-packet omission is already stopped at V. It can only
+            // produce a diagnostic failure. All other granted trials need L and K.
+            CHECK(empty || s.fault==OMITTED ||
+                  (s.sealed && audited && s.frames==audited),"missing-or-changed-audit");
             if(empty) CHECK(!s.frames && !s.packets && !s.reported &&
                             s.fault==NORMAL,"traffic-without-grant");
             work=s;
@@ -274,12 +313,15 @@ int main(void) {
         struct counters now=counters();
         CHECK(s.syn==1 && s.reply==1 && s.sent_data && s.received_data &&
               now.rx>=before.rx && now.tx>=before.tx,"snapshot-flow");
+        snapshot=s.packets;
         printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
                seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
     }
     // Do not admit any packet after the final control.
     barrier(fd,index,&s,before);
     CHECK(close(fd)==0 && !s.frames,"incomplete");
+    CHECK(work.packets>=snapshot && work.packets>=work.sealed,"counter-reset");
+    CHECK(!work.extra && (!work.sealed || work.frames==work.sealed),"unattributed");
     CHECK(work.packets==work.reported && work_end.rx-work_start.rx==work.packets &&
           work_end.tx-work_start.tx==work.packets,"counter-mismatch");
     CHECK(work.fault==NORMAL,"unexpected-injection");

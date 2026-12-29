@@ -10,10 +10,17 @@ class MissingReceipt(Exception):
     """The observer reached its sampling barrier but did not deliver the count."""
 
 
-def check_trace(phase, probe, trace):
-    require(phase in ('pre', 'post') and
-            probe == f'PROBE {phase} accepted=1 denied=1 bytes=0\n', 'probe evidence')
-    port = '18444' if phase == 'pre' else '18445'
+def _probe(trial, phase):
+    # A disposable uid, never a gateway uid. Only connect calls are traced.
+    res = sp.run(['docker', 'exec', '--user', '12012:12012', trial.cid,
+                  '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC', '/usr/bin/strace',
+                  '-qq', '-e', 'trace=connect', '--', '/opt/calibration', phase],
+                 capture_output=True, timeout=9)
+    require(res.returncode == 0, 'control process')
+    return res.stdout.decode('ascii'), res.stderr.decode('ascii')
+
+
+def _connect_calls(trace):
     calls = []
     for row in trace.splitlines():
         m = re.fullmatch(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
@@ -21,6 +28,21 @@ def check_trace(phase, probe, trace):
                          r'(0|-1 EACCES \(Permission denied\))', row)
         require(m, 'unrecognized control trace')
         calls.append(m.groups())
+    return calls
+
+
+def stray(trial):
+    """Make exactly one unrelated loopback connection outside the calibration pair."""
+    probe, trace = _probe(trial, 'stray')
+    require(probe == 'PROBE stray accepted=1 denied=0 bytes=0\n', 'stray probe evidence')
+    require(_connect_calls(trace) == [('18446', '127.0.0.1', '0')], 'stray connection')
+
+
+def check_trace(phase, probe, trace):
+    require(phase in ('pre', 'post') and
+            probe == f'PROBE {phase} accepted=1 denied=1 bytes=0\n', 'probe evidence')
+    port = '18444' if phase == 'pre' else '18445'
+    calls = _connect_calls(trace)
     require(calls == [('18443', '127.0.0.2', '-1 EACCES (Permission denied)'),
                       (port, '127.0.0.1', '0')], 'control attempt order')
 
@@ -45,8 +67,8 @@ def measure(trial, phase, omit, send, line):
     if pre:
         require(not trial.grants and not hasattr(trial, 'roles'), 'late start control')
     else:
-        # A stopped trial can only attest to an empty work interval. It
-        # remains stopped even after a successful post-control.
+        # The post-control cannot revive a stopped trial. An empty interval
+        # is valid only for a trial that was stopped before the grant.
         empty = trial.grants == 0 and trial.stopped and not omit
         require((trial.grants == 1 or empty) and
                 all(p.poll() is not None for p in trial.roles.values()) and
@@ -54,13 +76,7 @@ def measure(trial, phase, omit, send, line):
         send(sensor, b'N' if empty else b'E')
         require(line(sensor, 'work boundary') == 'POST_READY', 'end barrier')
     before = trial.counters()
-    # A disposable uid, never a gateway uid. Only its two connect calls are traced.
-    res = sp.run(['docker', 'exec', '--user', '12012:12012', trial.cid,
-                  '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC', '/usr/bin/strace',
-                  '-qq', '-e', 'trace=connect', '--', '/opt/calibration', phase],
-                 capture_output=True, timeout=9)
-    require(res.returncode == 0, 'control process')
-    check_trace(phase, res.stdout.decode('ascii'), res.stderr.decode('ascii'))
+    check_trace(phase, *_probe(trial, phase))
     command = b'B' if pre else b'Z'
     send(sensor, command.lower() if omit else command)
     require(line(sensor, 'probe barrier') == f'SAMPLED {phase}', 'missing probe barrier')
