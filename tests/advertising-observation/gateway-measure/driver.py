@@ -13,51 +13,10 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent))
 from calibration import MissingReceipt, boundary, verify_missing
 from measurement_evidence import client_queue, packet_check, require, snapshot
-from role_trace import Observation, ROLES, MISSING, diagnose
-from trace_trials import close_ungranted, stopped_trace
-
-
-def docker(*args, timeout=20):
-    run = sp.run(['docker', *args], capture_output=True, timeout=timeout)
-    if run.returncode and args[:2] == ('start', '-a'):
-        stage = re.search(rb'^LOOPBACK_STOP line=[0-9]+$', run.stderr, re.M)
-        if stage:
-            raise RuntimeError(stage[0].decode('ascii'))
-    require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
-    return run.stdout.decode().strip()
-
-
-def launch(cmd, err=None):
-    return sp.Popen(['docker', *cmd], stdin=sp.PIPE, stdout=sp.PIPE,
-                    stderr=err if err else sp.DEVNULL, bufsize=0)
-
-
-def line(process, label, timeout=12):
-    until = time.monotonic() + timeout
-    data = b''
-    while len(data) < 256:
-        require(select.select([process.stdout], [], [], max(0, until-time.monotonic()))[0],
-                f'timeout {label}')
-        c = os.read(process.stdout.fileno(), 1)
-        if not c:
-            raise RuntimeError(f'{label} ended code={process.wait(timeout=2)}')
-        if c == b'\n':
-            return data.decode('ascii')
-        data += c
-    raise RuntimeError(f'oversized {label}')
-
-
-def expect(process, value):
-    require(line(process, value) == value, 'expected ' + value)
-
-
-def send(process, tag):
-    require(process.stdin.write(tag) == 1, 'closed input')
-
-
-def finish(process, label):
-    require(process.wait(timeout=12) == 0 and not process.stdout.read(1),
-            f'{label} incomplete code={process.returncode}')
+from role_trace import Observation, ROLES, FAULTS, diagnose
+from trace_trials import close_ungranted, stopped_trace, audit_rejection
+from trace_stream import TraceError
+from driver_io import docker, launch, line, expect, send, finish
 
 
 class MeterLost(Exception):
@@ -186,11 +145,15 @@ class Trial:
             # One-way latch. Never try to replace the sensor or repeat the grant.
             self.stopped = True
             if self.waiting and not self.handoff:
-                require(self.roles[12003].poll() is None, 'gateway already stopped')
-                docker('exec', '--user', '12003:12003', self.cid, '/bin/sh', '-ec',
-                       'kill -KILL "$1"', 'cancel', self.gateway_pid)
-                self.cancelled = True
+                self.cancel_gateway()
             raise MeterLost('meter check failed') from exc
+
+    def cancel_gateway(self):
+        require(self.stopped and self.waiting and not self.handoff and not self.cancelled, 'cancel stage')
+        require(self.roles[12003].poll() is None, 'gateway already stopped')
+        docker('exec', '--user', '12003:12003', self.cid, '/bin/sh', '-ec',
+               'kill -KILL "$1"', 'cancel', self.gateway_pid)
+        self.cancelled = True
 
     def _count_before_handoff(self):
         require(self.received and not self.handoff and self.sample is None, 'count stage')
@@ -216,10 +179,11 @@ class Trial:
         except (OSError, RuntimeError, sp.TimeoutExpired) as exc:
             raise MeterLost('missing acknowledgement') from exc
 
-    def begin(self, omit=False):
+    def begin(self, mode):
         require(not self.stopped and self.boundaries == ['pre'], 'missing start control')
         self.watch.open(self)
-        self.roles = {uid: self.watch.launch(self, uid, 'omit' if omit and uid == MISSING else 'watch')
+        fault_uid, action = FAULTS.get(mode, (None, 'watch'))
+        self.roles = {uid: self.watch.launch(self, uid, action if uid == fault_uid else 'watch')
                       for uid in ROLES}
         for uid, p in self.roles.items():
             expect(p, f'PRE uid={uid} gid={uid} extra_fds=0 peers=3 files=EACCES unix=EACCES')
@@ -305,7 +269,7 @@ class Trial:
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
         self.watch.check_all(self, 2)
         self.positive()
-        if mode in ('partial', 'late', 'silent', 'normal', 'missing_post'):
+        if mode != 'pending':
             self.receive_prefix()
         if mode in ('pending', 'partial'):
             interrupt_response(self, mode)
@@ -322,6 +286,12 @@ class Trial:
                 expect(self.roles[uid], end)
             finish(self.roles[uid], str(uid))
         self.watch.check_all(self, 3, final=True)
+        self.close_completed(mode)
+        require(self.boundaries == ['pre', 'post'] and not self.stopped and self.origin_verified
+                and self.watch.complete, 'incomplete controls')
+        return observation
+
+    def close_completed(self, mode):
         self.positive()
         self.finish_origin()
         self.positive()
@@ -332,7 +302,8 @@ class Trial:
         self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
                    '&& test ! -e /tmp/fixture-ca.pem')
         self.verify_canary(7)
-        self.ping()
+        if not self.stopped:
+            self.ping()
         boundary(self, 'post', mode == 'missing_post', send, line)
         send(self.sensor, b'F')
         result = line(self.sensor, 'meter summary')
@@ -341,13 +312,6 @@ class Trial:
         self.finish_canary()
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
-
-        # Only expose a manual-review signal after full delivery, all process
-        # completions and an independently reconciled packet ledger.
-        require(self.boundaries == ['pre', 'post'] and not self.stopped and self.origin_verified
-                and self.watch.complete,
-                'incomplete controls')
-        return observation
 
     def remove(self):
         for cid in reversed(self.ids):
@@ -384,7 +348,7 @@ def interrupt_response(trial, mode):
 
 
 def verify_cancel(trial, mode):
-    late = mode in ('late', 'silent')
+    late = mode in ('late', 'silent', 'missing_mid')
     require(trial.stopped and trial.cancelled and not trial.handoff and trial.grants == 1
             and trial.released == trial.received == late,
             'missing cancellation')
@@ -397,7 +361,10 @@ def verify_cancel(trial, mode):
         role = trial.roles[uid]
         code = role.wait(timeout=8)
         require(code in codes and not role.stdout.read(1), f'unexpected role {uid} code={code}')
-    trial.watch.check_all(trial, 2, final=True)
+    if mode == 'missing_mid':
+        audit_rejection(trial, mode)
+    else:
+        trial.watch.check_all(trial, 2, final=True)
     if late:
         trial.finish_origin()
     else:
@@ -418,13 +385,18 @@ def verify_cancel(trial, mode):
         require(trial.sensor.wait(timeout=6) == 70 and not trial.sensor.stdout.read(1)
                 and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
                 'unexpected final meter result')
+    if mode == 'missing_mid':
+        boundary(trial, 'post', False, send, line)
+        send(trial.sensor, b'F')
+        packet_check(line(trial.sensor, 'rejected meter'))
+        finish(trial.sensor, 'rejected meter')
     trial.finish_canary()
     print('CANCEL_PASS stopped_roles=4 analyzer_eof=1 analyzer_bytes=0 broker_results=0')
     if mode == 'silent':
         print('SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch')
-    elif late:
+    elif mode == 'late':
         print('LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable')
-    else:
+    elif not late:
         print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
 
 
@@ -438,12 +410,26 @@ def run(image, mode):
                 trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent',
                             omit_pre=mode == 'missing_pre')
                 if mode in ('duplicate', 'missing_trace'):
-                    stopped_trace(trial, mode, send, line, expect, finish)
+                    stopped_trace(trial, mode)
                     return
-                trial.begin()
+                trial.begin(mode)
                 if mode == 'before':
                     lose_meter(trial)
                 result = trial.complete(mode)
+            except TraceError as err:
+                require(trial.stopped and trial.grants == 1 and not trial.watch.complete and
+                        trial.received and trial.sample and trial.sample[0] == trial.sample[1],
+                        'unrelated trace error')
+                if mode == 'missing_mid' and str(err) == 'sequence':
+                    trial.cancel_gateway()
+                    verify_cancel(trial, mode)
+                elif mode == 'missing_end' and str(err) == 'incomplete' and trial.handoff:
+                    audit_rejection(trial, mode)
+                    trial.close_completed(mode)
+                else:
+                    raise
+                print(f'WATCH_STOP_PASS case={mode} grants=1 valid_get=1 '
+                      f'handoffs={int(trial.handoff)} released_results=0 retries=0')
             except MissingReceipt as err:
                 require(mode in ('missing_pre', 'missing_post') and
                         mode == 'missing_' + str(err), 'unexpected calibration loss')
@@ -478,8 +464,10 @@ def run(image, mode):
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('duplicate', 'missing_trace', 'normal', 'missing_pre', 'before', 'pending',
+    for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+                 'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post'):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
-          'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1')
+          'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
+          'missing_mid_stop=1 missing_end_stop=1')

@@ -1,7 +1,9 @@
 """Stop-path checks, never a fallback for an unsuccessful measurement."""
 from measurement_evidence import require
-from trace_stream import TraceError
+from trace_stream import TraceError, read_rejected, validate_tree
+from role_trace import FAULTS, ROLES, verify_role
 from calibration import boundary
+from driver_io import send, line, expect, finish
 
 
 def close_ungranted(trial, verify):
@@ -18,7 +20,7 @@ def close_ungranted(trial, verify):
     require(trial.counters() == trial.before, 'ungranted traffic')
 
 
-def stopped_trace(trial, mode, send, line, expect, finish):
+def stopped_trace(trial, mode):
     if mode == 'duplicate':
         trial.watch.open(trial)
         trial.watch.duplicate(trial)
@@ -26,13 +28,14 @@ def stopped_trace(trial, mode, send, line, expect, finish):
     else:
         require(mode == 'missing_trace', 'fault mode')
         try:
-            trial.begin(omit=True)
+            trial.begin(mode)
         except TraceError as exc:
             require(str(exc) == 'sequence' and trial.stopped and
                     list(trial.watch.snapshots) == [12001,12002], 'unrelated trace failure')
         else:
             raise RuntimeError('missing child record accepted')
         close_ungranted(trial, False)
+        audit_rejection(trial, mode)
         checks = 2
     require(trial.stopped and not trial.grants and not trial.handoff and
             trial.counters() == trial.before, 'work after rejection')
@@ -46,3 +49,50 @@ def stopped_trace(trial, mode, send, line, expect, finish):
     finish(trial.sensor, 'empty meter')
     trial.finish_canary()
     print(f'WATCH_STOP_PASS case={mode} grants=0 packets=0 valid_get=0 released_results=0 retries=0')
+
+
+def audit_rejection(trial, mode):
+    """Check all exits after a latched failure. No gap is filled or authorized."""
+    require(trial.stopped and not trial.watch.complete, 'not rejected')
+    broken = FAULTS[mode][0]
+    rounds = {'missing_trace':1, 'missing_mid':2, 'missing_end':3}[mode]
+    total = set()
+    for uid in ROLES:
+        role = trial.roles[uid]
+        require(role.poll() is not None, 'unfinished role')
+        if uid != broken:
+            events = trial.watch.read(uid)
+            verify_role(events, uid, rounds, bool(trial.grants), True, role.returncode,
+                        trial.received)
+        elif mode == 'missing_end':
+            events = trial.watch.read(uid)
+            require(events[-1][2:] == ('EXIT', 0) and all(t != 'DONE' for _, _, t, _ in events),
+                    'unexpected final evidence')
+        else:
+            events, gap = read_rejected(trial.watch.path/str(uid), uid, trial.watch.namespace)
+            validate_tree(events, True)
+            if mode == 'missing_trace':
+                require(gap == 3 and events[2][2:] == ('CHILD_TCP', 0) and
+                        events[gap][2:] == ('EXIT', 0) and events[2][1] == events[gap][1],
+                        'wrong child loss')
+            else:
+                require(events[gap][2:] == ('WIRE_END', 0) and events[gap][1]==events[0][1]
+                        and all(t != 'WIRE_CLOSE' for _, _, t, _ in events), 'wrong close loss')
+        # Check actual closures even when a summary or one network event is absent.
+        live = set()
+        for _, pid, tag, v in events:
+            if tag == 'DONE':
+                continue
+            if tag != 'START':
+                require(pid in live, 'untracked task')
+            if tag in ('START', 'FORK', 'THREAD'):
+                new = pid if tag=='START' else v
+                require(new not in total, 'reused task')
+                live.add(new)
+                total.add(new)
+            if tag == 'EXIT':
+                require(v == role.returncode if pid==events[0][1] else v in (0,role.returncode),
+                        'unrelated exit')
+                live.remove(pid)
+        require(not live, 'missing task exit')
+    print(f'REJECTED_TREE case={mode} roles=4 exits={len(total)} missing=1 result=withheld')

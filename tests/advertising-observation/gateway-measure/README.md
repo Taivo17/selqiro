@@ -2,8 +2,50 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis kaheksas katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 12 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Nelja rolli ja nende järglaste vaatlus (B1 ja B2)
+
+Iga rolli jaoks käivitub eraldi jälgija `watch.c` sama kasutaja õigustega.
+Ta jälgib ainult enda käivitatud fikseeritud katseprogrammi. Linuxi
+`ptrace` seob enne rolli algust selle järglased ja lõimed jälgijaga.
+Jälgija kadumisel lõpetab Linux jälgitavad protsessid (EXITKILL).
+Jälgija ei saa täiendavaid õigusi. Varem lukustatud rollide kaitsed säilivad.
+
+Enne rolli käivitust loob iga jälgitav protsess ühe kontroll-alamprotsessi.
+See proovib töötavat kohalikku sihti 127.0.0.2 pordil 18443. Oodatud tulemus
+on EACCES ja null paketti. Alamprotsess lõpetab enne rollide kanalite loomist.
+Jälgija kontrollib ka järgnevaid lõimi. Ettemääramata uue protsessi või uue
+ühenduse katse peatab töö. Eraldi pakettide mõõtja töötab samal ajal.
+
+Katsejuht kasutab iga katse jaoks uut privaatset kataloogi ja võrguruumi.
+Ta seob iga sündmuse rolli, kasutaja, võrguruumi, protsessi või lõime,
+järjekorranumbri ja monotoonse ajaga. Iga algus peab saama ühe lõpu.
+Kontroll toimub enne luba, pärast ühenduse üleandmist, enne analüüsi ja
+pärast viimase järglase lõppu. Iga kord peab varem loetud jälg säilima.
+Ajutised jäljed kustutatakse. Logisse jõuavad koondarvud ja vealiigid.
+
+Avaja jälgija kontrollib lubatud ühenduse failideskriptorit SCM_RIGHTS-i
+üleandmisel. Vahendaja ja lüüsi jälgijad kontrollivad üleandmise kanalit,
+süsteemikõnede tulemusi ja SO_COOKIE lugemist. Lukustatud rollid võrdlevad
+sama pesa kaheksabaidist tunnust oma olemasolevas kanalis. Tunnust ei logita.
+Lüüsi jälgija kontrollib krüpteeritud voo lugemist, kirjutamist ja tavapärast
+sulgemist. Eraldi mõõtja võrdleb ühe voo pakette liidese loenduritega.
+Paketipäis ise ei tuvasta saatjaprotsessi. Täpne iga protsessi baidiarvestus
+ning päris pilvemasina liidesed jäävad katse ulatusest välja.
+
+| Tõrkekatse | Tahtlik tõrge | Nõutud tulemus |
+| --- | --- | --- |
+| duplicate | Analüsaatori kontroll-alamprotsess proovib ühenduda teist korda | Peatus enne süsteemikõne täitmist. Ühtegi rolli ei lubata tööle. |
+| missing_trace | Lüüsi alamprotsessi keeld jääb sündmuste jadast välja | Rollid sulguvad. Lubasid, pakette ja päringuid on null. |
+| missing_mid | Pärast ühe vastuse saamist kaob lüüsi pesa sulgemise sündmus | Analüsaator saab null baiti. Uut päringut ei tehta. |
+| missing_end | Pärast analüsaatori sulgumist kaob jälgija lõppkinnitus | Sisemine hinnang jääb kasutamata. Uut päringut ei tehta. |
+
+Puuduliku jälje järel kontrollib katsejuht eraldi, et kõik protsessid
+lõpetasid. Puuduvat kirjet ei taastata. Edukas järelkontroll ei taasta
+tööluba. Tühja töövahemiku lõppkontroll eeldab korraga null luba,
+null liiklust ja näidisserveri kinnitust, et ühendusi ega päringuid polnud.
 
 ## Mõõtja algus- ja lõppkontroll (B3)
 
@@ -63,8 +105,7 @@ töö. `test_calibration.py` kontrollib enne tõmmise ehitust ka olukordi,
 kus puudub ainult lubatud või keelatud katse jälg või üks näit on vigane.
 
 Tegelik mõõtepesa jälgib ainult kohalikku liidest. Mäluproov kontrollib
-otsustusloogikat. Päris välisliidese pakettide kogumine ja kõigi rollide
-süsteemikõnede pidev vaatlus tuleb eraldi tõendada.
+otsustusloogikat. Päris välisliidese pakettide kogumine tuleb eraldi tõendada.
 
 ## Lubatud aadress ja port
 
@@ -115,10 +156,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kuus loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+Kaheksa loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad kaheksa katse peale 128 võrdluskontrolli, neist 32 DNS-i ja
-32 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 12 katse peale 192 võrdluskontrolli, neist 48 DNS-i ja
+48 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -133,8 +174,8 @@ säilivad kõigis kolmes etapis. Varasema katse failid jäävad muutmata.
    iga siht läbima ühe kontrolli enne mõõtmist ja teise pärast mõõtja
    väljumist. Nende vahele ei tohi jääda ühtki saabumist. Esimese nelja
    TCP-sihi kontroll ei edasta sisu. PostgreSQL kasutab ainult privaatset Unix-pesa.
-2. Avaja otsene vanemprotsess jälgib sama kasutajana ainult pesa ja ühenduse
-   loomise süsteemikõnesid. Loaga katses peab ta nägema seitset EACCES-i
+2. Iga rolli vanemprotsess jälgib selle rolli ja järglaste süsteemikõnesid.
+   Loaga katses peab avaja jälg näitama seitset EACCES-i
    tabeli järjekorras, UDP-keeldu ettenähtud kohas ja lõpuks üht TCP-katset
    täpselt lubatud aadressil ja pordil.
    Aegumine ja vastamata port ei tõenda keeldu.
@@ -170,9 +211,10 @@ Seejärel kasutab võtme omanik võtit ja baasi omanik teeb päringu ning
 kontrollib tegelike ühenduste arvu. Proovid lõpevad enne andmete kustutamist.
 Keeldude kontroll ei saada TCP-pakette.
 
-Iga katse nõuab üht rida CANARY_ISOLATED. Katses `missing_pre` peab
-olema 1 keeluvoor, katses `before` 2, neljas vastuse ajal katkestatud
-katses igaühes 5 ning katsetes `normal` ja `missing_post` kummaski 7. Need arvud ei sisalda portide toimimise kontrolle.
+Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate` peab
+olema üks keeluvoor, `before` ja `missing_trace` korral kaks. Vastuse ajal
+katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end` ja
+`missing_post` on seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
 ## Katkestus ja tulemuse piirid
@@ -205,7 +247,7 @@ Mõõtmisvea järel jääb töö peatatud olekusse. Automaatset kordust ei ole.
 
 ## Kui viimased baidid on juba saadetud
 
-Katsetes `late`, `silent`, `missing_post` ja `normal` jääb terviklik vastus enne üleandmist
+Katsetes `late`, `silent`, `missing_mid`, `missing_end`, `missing_post` ja `normal` jääb terviklik vastus enne üleandmist
 ootele. Ajutine ehituskoopia lisab kaks ühekordset ootekohta lüüsi
 olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
 
@@ -216,7 +258,7 @@ olemasolevale standardsisendile. Faili- ja võrgupiirangud jäävad muutmata.
    lugemata andmetega. Ühendust kontrollitakse pordi ja pesa inode'i järgi.
    Krüpteeritud järjekorra mahust ei tuletata HTML-i pikkust.
 3. Ainult katses `late` peatatakse nüüd toimiv mõõtja ja oodatakse ära
-   selle väljumine. Kõigis neljas katses peab järjekord olema endiselt sama.
+   selle väljumine. Kõigis kuues katses peab järjekord olema endiselt sama.
    Märk D lubab lüüsil lugeda juba saadetud vastuse lõpuni. See matkib
    olukorda, kus mõõtja seiskumine pole veel katsejuhini jõudnud.
 4. Lüüs kontrollib TLS-i, HTTP-päiseid ja kõiki 59 näidislehe baiti. Enne
@@ -258,8 +300,8 @@ Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`
 ühenduse sulgemist. Nendes katsetes ei tohi serveri kirjutatud baitide arv
 pärast kinnitust muutuda. Kõigis väljastatud loaga katsetes jääb server
 kuulama, kuni kõik kliendirollid on lõpetanud. Nõutud on üks luba, üks
-ühendus, üks TLS-seanss ja üks kehtiv päring. Avaja süsteemikõnede jälge
-kontrollitakse pärast selle protsessi lõppu.
+ühendus, üks TLS-seanss ja üks kehtiv päring. Iga rolli jälge kontrollitakse
+ka pärast kõigi järglaste sulgumist.
 
 Analüsaatori kood 79 tähistab sisendi lõppu esimese dokumendibaidi ootel.
 Ka ühe baidi lugemisele järgnev katkestus annab muu koodi ja katse
@@ -269,8 +311,9 @@ ei käivitata. Katse ei väljasta avaldamis- ega navigeerimisluba.
 
 Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
-olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. Ainult katses
-`normal` oota METER_PASS ja SPLIT_PASS. Kõik kaheksa katset nõuavad POLICY_READY
+olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
+`missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
+katses `normal`. Kõik 12 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

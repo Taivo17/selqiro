@@ -1,0 +1,51 @@
+"""Bounded controller I/O for the disposable Docker fixture."""
+import os
+import re
+import select
+import subprocess as sp
+import time
+
+from measurement_evidence import require
+
+
+def docker(*args, timeout=20):
+    run = sp.run(['docker', *args], capture_output=True, timeout=timeout)
+    if run.returncode and args[:2] == ('start', '-a'):
+        stage = re.search(rb'^LOOPBACK_STOP line=[0-9]+$', run.stderr, re.M)
+        if stage:
+            raise RuntimeError(stage[0].decode('ascii'))
+    require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
+    return run.stdout.decode().strip()
+
+
+def launch(cmd, err=None):
+    return sp.Popen(['docker', *cmd], stdin=sp.PIPE, stdout=sp.PIPE,
+                    stderr=err if err else sp.DEVNULL, bufsize=0)
+
+
+def line(process, label, timeout=12):
+    until = time.monotonic() + timeout
+    data = b''
+    while len(data) < 256:
+        require(select.select([process.stdout], [], [], max(0, until-time.monotonic()))[0],
+                f'timeout {label}')
+        c = os.read(process.stdout.fileno(), 1)
+        if not c:
+            raise RuntimeError(f'{label} ended code={process.wait(timeout=2)}')
+        if c == b'\n':
+            return data.decode('ascii')
+        data += c
+    raise RuntimeError(f'oversized {label}')
+
+
+def expect(process, value):
+    require(line(process, value) == value, 'expected ' + value)
+
+
+def send(process, tag):
+    require(process.stdin.write(tag) == 1, 'closed input')
+
+
+def finish(process, label):
+    require(process.wait(timeout=12) == 0 and not process.stdout.read(1),
+            f'{label} incomplete code={process.returncode}')

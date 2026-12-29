@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from trace_stream import TraceError, read_events, validate_tree
+from trace_stream import TraceError, read_events, read_rejected, validate_tree
 
 
 START = b'1 100 987 12001 10 START 0\n'
@@ -30,6 +30,32 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(self.read(START + SECOND), ACTIVE[:2])
         validate_tree(ACTIVE, False)
         validate_tree(ACTIVE + END, True)
+
+    def test_audit_reports_only_real_rows_after_rejection(self):
+        full = ACTIVE + END
+        rows = [f'{i} {t} 987 12001 {pid} {tag} {value}\n'.encode()
+                for i, (t, pid, tag, value) in enumerate(full, 1)]
+        for index in range(1, len(full) - 1):
+            with self.assertRaisesRegex(TraceError, '^sequence$'):
+                self.read(b''.join(rows[:index] + rows[index + 1:]))
+            actual, missing = read_rejected(self.path, 12001, 987)
+            self.assertEqual(missing, index)
+            self.assertEqual(actual, full[:index] + full[index + 1:])
+            if index == 3:
+                validate_tree(actual, True)
+
+    def test_audit_rejects_any_other_loss_or_corruption(self):
+        third = b'3 101 987 12001 11 EXIT 0\n'
+        fourth = b'4' + third[1:]
+        fifth = b'5' + third[1:]
+        for data in [b'', START, START + SECOND, SECOND + third,
+                     START.replace(b'START', b'X') + third, START + fourth,
+                     START + third + fifth, START + third + third, START + third + SECOND,
+                     START + third[:-1], START + third.replace(b'987', b'1'),
+                     START + third.replace(b'12001', b'12004'), START + third.replace(b'101', b'99')]:
+            self.path.write_bytes(data)
+            with self.assertRaises(TraceError):
+                read_rejected(self.path, 12001, 987)
 
     def test_invalid_stream(self):
         with self.assertRaisesRegex(TraceError, '^source$'):

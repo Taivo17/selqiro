@@ -21,9 +21,10 @@ static void metadata(pid_t pid,uintptr_t at,void *dst,size_t size) {
 static void check_rights(pid_t pid,uintptr_t at) {
     struct msghdr m;
     metadata(pid,at,&m,sizeof(m));
-    union { struct cmsghdr align; unsigned char bytes[CMSG_SPACE(sizeof(int))]; } buf;
-    REQUIRE(!m.msg_name && m.msg_namelen==0 && m.msg_controllen==sizeof(buf.bytes));
-    metadata(pid,(uintptr_t)m.msg_control,buf.bytes,sizeof(buf.bytes));
+    union { struct cmsghdr align; unsigned char bytes[CMSG_SPACE(sizeof(int))]; } buf={0};
+    REQUIRE(!m.msg_name && m.msg_namelen==0 &&
+            (m.msg_controllen==sizeof(buf.bytes) || m.msg_controllen==CMSG_LEN(sizeof(int))));
+    metadata(pid,(uintptr_t)m.msg_control,buf.bytes,m.msg_controllen);
     struct cmsghdr *c=&buf.align;
     int passed;
     REQUIRE(c->cmsg_level==SOL_SOCKET && c->cmsg_type==SCM_RIGHTS &&
@@ -33,7 +34,7 @@ static void check_rights(pid_t pid,uintptr_t at) {
 }
 
 static int address(struct task *t,uintptr_t at,unsigned length) {
-    int bind_call=t->pending==SYS_bind;
+    int bind_call=t->pending==SYS_bind+1;
     REQUIRE(t->fd>=0 && length>=2 && length<=sizeof(struct sockaddr_un));
     union { struct sockaddr_un local; struct sockaddr_in ip; } a={0};
     metadata(t->pid,at,&a,length);
@@ -92,8 +93,9 @@ static int enter(struct task *t,const struct __ptrace_syscall_info *info) {
             nr!=SYS_io_uring_register && nr!=SYS_pidfd_getfd);
     if(nr==SYS_seccomp && a[0]==1) lock_seen=1;
     int fd=(int)a[0];
-    if(nr==SYS_close && fd==wire && wire>=0) wire=-1;
-    if(nr==SYS_read || nr==SYS_write) {
+    if(nr==SYS_close && fd==wire && wire>=0) {
+        t->tag="WIRE_CLOSE";
+    } else if(nr==SYS_read || nr==SYS_write) {
         if(wire<0 || fd!=wire) return 1;
         t->tag=nr==SYS_read?"WIRE_RX":"WIRE_TX";
     } else if(nr==SYS_getsockopt && a[1]==SOL_SOCKET && a[2]==SO_COOKIE) {
@@ -126,7 +128,7 @@ static int enter(struct task *t,const struct __ptrace_syscall_info *info) {
             else if(fd==AF_INET6 && type==SOCK_STREAM) t->tag="V_SIX";
             else stop(__LINE__);
         } else if(nr==SYS_connect || nr==SYS_bind) {
-            t->pending=nr;
+            t->pending=nr+1;
             t->fd=fd;
             return address(t,a[1],(unsigned)a[2]);
         } else if(nr==SYS_listen || nr==SYS_accept4) {
@@ -180,6 +182,11 @@ static void leave(struct task *t,long rc) {
     } else if(!strcmp(tag,"COOKIE")) {
         REQUIRE(!rc);
         if(uid==12003) wire=t->fd;
+    } else if(!strcmp(tag,"WIRE_CLOSE")) {
+        REQUIRE(rc==0 && wire==t->fd);
+        wire=-1;
+        record(t->pid,tag,0);
+        tag="WIRE_END";
     } else if(!strncmp(tag,"WIRE_",5)) {
         REQUIRE(rc>=0 || rc==-EAGAIN);
         if(rc<=0) tag=NULL;

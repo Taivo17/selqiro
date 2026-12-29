@@ -29,11 +29,13 @@ static void stop(int location) {
     dprintf(2,"WATCH_STOP %d %d\n",uid,location);
     _exit(86);
 }
-#define REQUIRE(x) do { if(!(x)) stop(__LINE__); } while(0)
+#define REQUIRE(x) do { if(!(x)) stop(__LINE__+1000*__INCLUDE_LEVEL__); } while(0)
 static void record(pid_t pid,const char *tag,unsigned value) {
     struct timespec t;
     REQUIRE(clock_gettime(CLOCK_MONOTONIC,&t)==0 && ++sequence<=8192);
-    if(omit && !strcmp(tag,"PROBE")) return; // Real gap, no renumbering.
+    // Negative trials drop a real event. Never change the other sequence numbers.
+    if((omit==1 && !strcmp(tag,"PROBE")) || (omit==2 && !strcmp(tag,"WIRE_CLOSE")) ||
+       (omit==3 && !strcmp(tag,"DONE"))) return;
     char row[120];
     int n=snprintf(row,sizeof(row),"%u %llu %llu %d %d %s %u\n",sequence,
         t.tv_sec*1000000000ull+t.tv_nsec,netns,uid,pid,tag,value);
@@ -187,6 +189,8 @@ int main(int argc,char **argv) {
             prctl(PR_GET_NO_NEW_PRIVS,0,0,0,0)==1 && argc==2);
     int extra=uid==12004 && !strcmp(argv[1],"duplicate");
     omit=uid==12003 && !strcmp(argv[1],"omit");
+    if(uid==12003 && !strcmp(argv[1],"omit_close")) omit=2;
+    if(uid==12004 && !strcmp(argv[1],"omit_end")) omit=3;
     REQUIRE(extra || omit || !strcmp(argv[1],"watch"));
     struct stat ns;
     REQUIRE(stat("/proc/self/ns/net",&ns)==0 && ns.st_ino);
@@ -195,6 +199,6 @@ int main(int argc,char **argv) {
     root=fork();
     if(root==0) launch(extra);
     REQUIRE(root>1);
-    // The supervisor must not keep any application-side IPC channel alive.
+    // The join process creates the application channels after this fork.
     return supervise();
 }

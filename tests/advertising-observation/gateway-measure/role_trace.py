@@ -6,7 +6,8 @@ from trace_stream import read_events, validate_tree, TraceError
 from measurement_evidence import require
 
 ROLES = (12001, 12002, 12003, 12004)
-MISSING = 12003
+FAULTS = {'missing_trace':(12003, 'omit'), 'missing_mid':(12003, 'omit_close'),
+          'missing_end':(12004, 'omit_end')}
 
 
 def check(ok, reason):
@@ -14,7 +15,7 @@ def check(ok, reason):
         raise TraceError(reason)
 
 
-def verify_role(events, uid, rounds, granted, final, code):
+def verify_role(events, uid, rounds, granted, final, code, received):
     validate_tree(events, final)
     root = events[0][1]
     forks = [value for _, pid, tag, value in events if tag == 'FORK' and pid == root]
@@ -62,6 +63,10 @@ def verify_role(events, uid, rounds, granted, final, code):
         check(not tags['ALLOW'] and not tags['DENY'], 'unexpected attempt')
     check(values('LOCAL').count(1) == rounds+1, 'unix denials')
 
+    if uid in (12001, 12002):
+        check(1 in values('CONTROL') or (uid==12002 and not granted), 'missing control')
+    else:
+        check(not tags['CONTROL'], 'unexpected control')
     check(values('SEND') == ({12001:[4], 12002:[3]}.get(uid, []) if granted else []),
           'descriptor send')
     check(values('RECEIVE') == ([1] if granted and uid == 12003 else
@@ -72,9 +77,11 @@ def verify_role(events, uid, rounds, granted, final, code):
         check(tags['WIRE_TX'] and tags['WIRE_RX'], 'missing TLS traffic')
     else:
         check(not tags['WIRE_TX'] and not tags['WIRE_RX'], 'misattributed TLS')
+    closed = [0] if uid == 12003 and received else []
+    check(values('WIRE_CLOSE') == values('WIRE_END') == closed, 'wire lifetime')
     legal = {'START','FORK','THREAD','EXIT','DONE','EXEC','CHILD_TCP','PROBE','DB',
              'IPC','BIND','LISTEN','ACCEPT','RETRY','LOCAL','TCP','UDP','V_SIX','GUARD',
-             'DENY','ALLOW','SEND','RECEIVE','COOKIE','CONTROL','WIRE_RX','WIRE_TX','RING'}
+             'DENY','ALLOW','SEND','RECEIVE','COOKIE','CONTROL','WIRE_RX','WIRE_TX','WIRE_CLOSE','WIRE_END','RING'}
     for _, pid, tag, v in events:
         check(tag in legal, 'unexplained event')
         check(pid == root or tag in ('THREAD','EXIT','RING') or
@@ -120,7 +127,7 @@ class Observation:
                 process = trial.roles[uid]
                 check((process.poll() is not None) == final, 'observer lifetime')
                 roots[uid] = verify_role(events, uid, rounds, bool(trial.grants),
-                                         final, process.returncode)
+                                         final, process.returncode, trial.received)
                 ids = {roots[uid]} | {v for _, _, tag, v in events if tag in ('FORK','THREAD')}
                 check(tasks.isdisjoint(ids), 'reused task id')
                 tasks |= ids
