@@ -116,7 +116,7 @@ async function database(index,action=process.argv[4]) {"""),
       receipt=await (await import('/opt/approval/approval.mjs')).runApproval(client,action);
       stage='receipt';
       assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED',
-        'RECHECK EARLY','RECHECK RUNNING','RECHECK FINISHED','RECHECK AWAITING','RECHECK THREAT',
+        'RECHECK EARLY','RECHECK PAIRED_RUNNING','RECHECK FINISHED','RECHECK AWAITING','RECHECK THREAT',
         'RECHECK FAILED','RECHECK CONFIRMED','RECHECK UNPROVEN'].includes(receipt));
       stage='close';
     }"""),
@@ -127,7 +127,7 @@ async function database(index,action=process.argv[4]) {"""),
     process.stderr.write('RESTART_STOP line='+line+'\n',()=>process.exit(61));
   } else if(op==='db-check' && process.argv.length>4) {
     const sqlstate=typeof error?.code==='string' && /^[A-Z0-9]{5}$/.test(error.code)?error.code:'none';
-    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check|second_ad|shared_url)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
     process.stderr.write('AUTH_STOP stage='+stage+' sqlstate='+sqlstate+' line='+line+'\n',
       ()=>process.exit(61));
   } else process.exit(61);

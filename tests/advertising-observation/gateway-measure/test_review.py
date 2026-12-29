@@ -20,7 +20,7 @@ class ReviewControl(unittest.TestCase):
         t.approval.interrupt = phase
         t.approval.history = ['CURRENT']*2 + ['ARMED','PENDING','PENDING',
                                                'INTERRUPTED','PENDING','PENDING']
-        steps = ['EARLY','RUNNING','FINISHED']
+        steps = ['EARLY','PAIRED_RUNNING','FINISHED']
         if result == 'clean':
             steps.append('AWAITING')
         t.answers = ['RECHECK '+x for x in steps+[outcome]]
@@ -43,6 +43,16 @@ class ReviewControl(unittest.TestCase):
                     self.assertEqual(t.control.call_args.args,(1000,'db-check','13','review_read_receipt'))
                 else:
                     decide.assert_not_called()
+
+    def test_single_ad_receipt_does_not_prove_isolation(self):
+        for case in flow.REVIEWS:
+            t = self.trial(case)
+            t.answers[1] = 'RECHECK RUNNING'
+            with patch.object(flow,'lose_confirmation') as decide:
+                with self.assertRaises(RuntimeError):
+                    self.execute(t,case)
+                self.assertEqual(t.control.call_count,2)
+                decide.assert_not_called()
 
     def test_partial_or_mismatched_results_stop_before_confirmation(self):
         for index in range(4):

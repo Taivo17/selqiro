@@ -123,8 +123,32 @@ privaatse Unix-pesa kaudu. Ühenduste koguarv peab klappima serverilogiga.
 Kuni kaks eraldi katset võivad ooteaja tõttu töötada varasemate katsetega
 samal ajal. Iga kontrolleri logi avaldatakse ühe tervikuna.
 
-See katse hõlmab ühe reklaami algset sihtaadressi ja sünteetilist
-haldurit. See ei tõenda välise teenuse hinnangu õigsust, veebilehe
+## Kaks reklaami sama aadressiga
+
+Kõigis neljas järelkontrolli katses on A ja B eri omanike reklaamid.
+Üks katsehaldur kinnitab mõlemad. B saab esmalt eraldi ohuleiuta tulemuse.
+A kontroll algab pärast tegeliku minutilise ooteaja lõppu. Ainult A saab
+vaatluseks loa ja ainult A kohta tekib pooleli jäänud juhtum.
+
+- Enne töötajate käivitamist salvestatakse blokeeringule A algse töö ja
+  broneeringu ühine räsi. Aadressi järgi jäävad mõlema reklaami vanad
+  tulemused peitu. Järelkontroll eeldab lisaks vastavat algset tööd,
+  broneeringut, otsust, versiooni, mustandi revisjoni ja sisu räsi.
+- Pärast taaskäivitamist ja A loa aegumist võrdleb katse varasemat
+  tingimust uuega. Varasem tingimus lubaks B esimest taotlust. Tegelik
+  järelkontroll peab B-le vastama keeldumisega ja seejärel A-le õnnestuma.
+  B otsuse ja tulemuse kordusesitus ei tohi muuta blokeeringu kirjet ega
+  anda uut luba. Mõlema varasemad puhtad tulemused kaotavad kehtivuse.
+- Pärast A järelkontrolli katsetatakse B otsust ja kontrollitunnust ka
+  koos A värskete andmetega. Eraldi kinnitusele peab vastama A jaoks
+  loodud toiming. Mõlemal vastusekatkestusel kontrollitakse veel nelja
+  vale seost sama kviitungiga. Ükski neist ei tohi õnnestuda.
+
+`SHARED_URL_PASS` kirjeldab katseperioodi enne A enda kinnitust ja
+vajaduse korral kviitungi lugemist. `RECHECK_PASS` näitab lõppseisu.
+Muudatus on ainult mõõtmiskonteineri ajutises SQL-kihis. Algne ühine
+katsefail ja portaali andmebaas jäävad muutmata.
+Katse ei tõenda välise teenuse hinnangu õigsust, veebilehe
 ohutust, haldusvaate toimimist ega Productioni paigaldust.
 
 ## Ümbersuunamise peatamine ühe loa piires

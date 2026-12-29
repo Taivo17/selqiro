@@ -30,6 +30,7 @@ RETURNS bytea LANGUAGE sql STABLE STRICT SECURITY INVOKER SET search_path=pg_cat
    AND j.source='lookup' AND j.state='completed' AND j.cached_threat IS NULL
    AND j.result->>'verdict'='no_known_threats' AND advertising_link_safety_private.result_ok(j.result)
    AND (j.result->>'expiresAt')::bigint>floor(extract(epoch FROM statement_timestamp())*1000)
+ JOIN advertising_observation_private.direct_plan plan ON plan.fresh=j.id AND plan.operation=$6
  WHERE r.id=$3 AND r.version=$4 AND advertising_review_private.is_current(r)
    AND advertising_link_safety_private.destination(r)=j.destination_sha256
    AND advertising_review_private.owner_available(r.user_id,r.identity_id)

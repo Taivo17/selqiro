@@ -2,6 +2,7 @@
 // Each step is a separate owner process in the disposable, socket-only fixture.
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
+import {rejectTakeover, rejectCrossConfirmation, secondReceiptChecks} from './shared_url.mjs';
 import {writeSync} from 'node:fs';
 import {admin, ids, invoke, noMatch, match, readLink, claimLink}
   from './tests/advertising-review-hardening/sql/fixture.mjs';
@@ -51,8 +52,8 @@ async function totals(db,expected,receipts=0) {
         WHERE source='lookup' AND created_at>=((utc_day-DATE '1970-01-01')::bigint*86400000)) charged,
       (SELECT sum(used)::int FROM advertising_observation_private.account_usage) attributed,
       reservations AS global FROM advertising_link_safety_private.lookup_budget WHERE singleton`);
-  assert.deepEqual([r.jobs,r.slots,r.uses,r.hops,r.decisions,r.receipts],[expected,1,1,0,1,receipts]);
-  assert.ok(r.charged>0 && r.charged<=expected);
+  assert.deepEqual([r.jobs,r.slots,r.uses,r.hops,r.decisions,r.receipts],[expected+1,1,1,0,2,receipts]);
+  assert.ok(r.charged>0 && r.charged<=expected+1);
   assert.deepEqual([r.global,r.attributed],[r.charged,r.charged]);
 }
 
@@ -79,6 +80,8 @@ async function start(db,b) {
                    [true,true,false,false,'completed']);
   await priorBlocked(db,b);
   await assertForbidden(invoke(db,'observation_recheck',[...outsider,...request(b).slice(2)]));
+  await rejectTakeover(db,b,one);
+  await totals(db,1);
   const result = await invoke(db,'observation_recheck',request(b));
   assert.equal(result.outcome,'claimed');
   assert.equal(result.job.id,b.fresh);
@@ -156,6 +159,7 @@ async function inspect(db,b) {
       result='FAILED';
     }
   }
+  await rejectCrossConfirmation(db,await current(db),one);
   assert.equal((await current(db)).held,true);
   await totals(db,2);
   return result;
@@ -178,12 +182,14 @@ async function readOnly(db) {
   await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY');
   const b = await current(db);
   assert.ok(b.operation);
+  const other = await secondReceiptChecks(db,b,one);
   await db.exec(service);
   const receipt = async args => (await one(db,
     'SELECT public.fixture_result($1,$2,$3,$4,$5,$6) ok',args)).ok;
   assert.equal(await receipt([...request(b),uuid()]),false);
   assert.equal(await receipt([...outsider,...request(b).slice(2),b.operation]),false);
   assert.equal(await receipt([...scope(b),b.check_id,b.operation]),false);
+  for (const args of other) assert.equal(await receipt(args),false);
   const confirmed = await receipt([...request(b),b.operation]);
   await db.exec('SET LOCAL ROLE postgres');
   assert.equal(b.held,!confirmed);
@@ -211,7 +217,7 @@ export async function runReview(db,action) {
       return 'EARLY';
     case 'start_check':
       await start(db,b);
-      return 'RUNNING';
+      return 'PAIRED_RUNNING';
     case 'finish_clean': case 'finish_threat': case 'finish_failure':
       await finish(db,b,action);
       return 'FINISHED';

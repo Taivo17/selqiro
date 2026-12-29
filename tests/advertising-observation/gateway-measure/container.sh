@@ -37,8 +37,10 @@ git archive "$base" src/server/advertising-destination/policy.ts \
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
 python3 -IB "$work/stage_approval.py" "$stage/build"
-git show "HEAD:$work/direct_receipt.sql" > "$stage/build/approval/direct_receipt.sql"
-for module in approval pending restart_owner review_check; do
+for file in direct_receipt.sql direct_binding.sql; do
+  git show "HEAD:$work/$file" > "$stage/build/approval/$file"
+done
+for module in approval pending restart_owner review_check second_ad shared_url; do
   git show "HEAD:$work/$module.mjs" > "$stage/build/approval/$module.mjs"
 done
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
@@ -48,6 +50,7 @@ USER root
 COPY --chown=1000:1000 approval/ /opt/approval/
 RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/approval && \
     node --check /opt/approval/approval.mjs && node --check /opt/approval/pending.mjs && \
+    node --check /opt/approval/second_ad.mjs && node --check /opt/approval/shared_url.mjs && \
     node --check /opt/approval/restart_owner.mjs && node --check /opt/approval/review_check.mjs
 RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary && \

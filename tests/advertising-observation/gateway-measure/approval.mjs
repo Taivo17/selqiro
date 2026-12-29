@@ -1,6 +1,8 @@
 // UID 1000 only, on the already verified Unix-only disposable cluster.
 // No test selector, URL, identity or credential enters a worker.
 import assert from 'node:assert/strict';
+import {setTimeout as wait} from 'node:timers/promises';
+import {prepareSecond} from './second_ad.mjs';
 import {arm, settle, verifyPending} from './pending.mjs';
 import {randomUUID as uuid} from 'node:crypto';
 import {setup, source, fields, readyDraft, save, submitV2, decideV2, claimLink,
@@ -25,7 +27,16 @@ async function prepare(db,extended) {
                         ['redirect-table.sql', 'tests/advertising-observation/gateway/destinationHold.sql'])]) {
     await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n' + source(path) + '\nCOMMIT;');
   }
+  // This fixture arms direct holds only. No raw identifiers or cascading FK.
+  await db.exec(`ALTER TABLE advertising_observation_private.destination_hold
+    ADD COLUMN origin_key bytea NOT NULL CHECK(octet_length(origin_key)=32)`);
   await installTestBridge(db);
+  if (extended) {
+    await db.exec('BEGIN;\n'+source('direct_binding.sql')+'\nCOMMIT;');
+    await prepareSecond(db,original);
+    // Real same-URL cooldown, before A's lease or the first worker exists.
+    await wait(60100);
+  }
   const draft = await readyDraft(db, {creative:fields({destinationUrl:original})});
   const pending = (await submitV2(db,draft)).review;
   assert.equal(pending.status, 'pending');
@@ -67,6 +78,7 @@ async function binding(db) {
   // A denial caused only by expiry, another admin, a replaced check, or a
   // missing record must fail this test. Never attribute it to a link edit.
   const row = await one(db,`SELECT p.*, r.draft_id,r.photo_id,
+      to_regclass('advertising_observation_private.second_ad') IS NOT NULL paired,
       advertising_review_private.is_current(r) AS current_draft,
       advertising_review_private.projection(r)->>'status' AS projected,
       d.revision AS saved_revision, d.fields::jsonb->'fields'->>'destinationUrl' AS url,
@@ -88,7 +100,8 @@ async function binding(db) {
       AND a.reservation_id=p.reservation_id AND a.expires_at>clock_timestamp()
     LEFT JOIN advertising_observation_private.destination_hold h
       ON h.destination_sha256=j.destination_sha256`,[admin.user,original]);
-  assert.deepEqual([row.decisions,row.jobs,row.reservations,row.uses,row.hops], [1,1,1,1,0]);
+  const ads = row.paired ? 2 : 1;
+  assert.deepEqual([row.decisions,row.jobs,row.reservations,row.uses,row.hops], [ads,ads,1,1,0]);
   row.args = [admin.user,admin.identity,row.review_id,row.approved_version,row.revision,row.check_id];
   return row;
 }

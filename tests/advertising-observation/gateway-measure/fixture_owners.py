@@ -5,9 +5,11 @@ from measurement_evidence import require
 
 class FixtureOwners:
     def control(self, uid, *args):
+        # Paired setup observes the real per-destination cooldown before arming.
+        timeout = 105 if uid == 1000 and args == ('db-check', '0', 'prepare_review') else 45
         result = docker('exec', '--user', f'{uid}:{uid}', self.cid, '/usr/bin/env', '-i',
                         'PATH=/usr/local/bin:/usr/bin:/bin', 'LANG=C', 'TZ=UTC', 'HOME=/tmp',
-                        '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=45)
+                        '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=timeout)
         if uid == 1000 and len(args) == 3 and args[0] == 'db-check':
             return result
         require(result == 'OK', 'owner check')

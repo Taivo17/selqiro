@@ -74,9 +74,10 @@ export async function arm(db,b,one) {
     assert.equal(lease.lookup.check.id,b.check_id);
     // Same URL lock as the public read. No request until this is durable.
     await one(db,`INSERT INTO advertising_observation_private.destination_hold
-        (destination_sha256,ticket,recover_after)
+        (destination_sha256,ticket,recover_after,origin_key)
       SELECT j.destination_sha256,sha256(uuid_send($5::uuid)),
-             floor(extract(epoch FROM a.expires_at)*1000)::bigint
+             floor(extract(epoch FROM a.expires_at)*1000)::bigint,
+             sha256(uuid_send(j.id)||uuid_send(a.reservation_id))
       FROM advertising_link_safety_private.jobs j
       JOIN advertising_observation_private.reservations a ON a.check_id=j.id
       WHERE j.id=$1 AND a.reservation_id=$2 AND j.review_id=$3 AND j.draft_revision=$4
@@ -104,6 +105,7 @@ export async function verifyPending(db,b,one,restarted) {
     JOIN advertising_observation_private.destination_hold h ON h.destination_sha256=j.destination_sha256
     WHERE a.reservation_id=$1 AND a.check_id=$2 AND a.expires_at=w.expires_at
       AND a.expires_at>clock_timestamp() AND w.cluster_id=(pg_control_system()).system_identifier
+      AND h.origin_key=sha256(uuid_send(j.id)||uuid_send(a.reservation_id))
       AND w.digest=h.ticket AND w.hold_xid=h.xmin::text AND w.job_xid=j.xmin::text
       AND j.state='completed' AND j.result->>'verdict'='no_known_threats'
       AND (j.result->>'expiresAt')::bigint>floor(extract(epoch FROM clock_timestamp())*1000)
@@ -125,6 +127,7 @@ export async function settle(db,b,one,deny) {
       JOIN advertising_link_safety_private.jobs j USING(destination_sha256)
       JOIN advertising_observation_private.reservations a ON a.check_id=j.id
       WHERE j.id=$1 AND a.reservation_id=$2 AND a.expires_at>clock_timestamp()
+        AND h.origin_key=sha256(uuid_send(j.id)||uuid_send(a.reservation_id))
         AND h.ticket=sha256(uuid_send($3::uuid)) AND h.recovery IS NULL
         AND h.recover_after>floor(extract(epoch FROM clock_timestamp())*1000)
         AND j.state='completed' AND j.result->>'verdict'='no_known_threats' FOR UPDATE OF h`,

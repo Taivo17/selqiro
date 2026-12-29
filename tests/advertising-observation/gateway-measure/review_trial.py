@@ -62,7 +62,7 @@ def review(t, case):
 
     step(8,'early','EARLY')
     wait_window(t)
-    step(9,'start_check','RUNNING')
+    step(9,'start_check','PAIRED_RUNNING')
     step(10,'finish_'+result,'FINISHED')
     step(11,'inspect_check','AWAITING' if result=='clean' else outcome)
     if result=='clean':
@@ -76,6 +76,10 @@ def review(t, case):
 
 def report(case):
     _, result, outcome = REVIEWS[case]
+    print(f'SHARED_URL_PASS case={case} reviews=2 owners=2 admins=1 same_url=1 '
+          'prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 '
+          'cross_confirmations=0 hold_unchanged=1 old_results_retired=2 '
+          f'cross_receipts_tested={4 if result=="clean" else 0} cross_receipts=0')
     print(f'RECHECK_PASS case={case} outcome={outcome} fresh_lookup=1 simulated=1 '
           f'held_until_confirm=1 held_final={int(outcome!="CONFIRMED")} '
           f'admin_commands={int(result=="clean")} readonly_checks={int(result=="clean")} '
