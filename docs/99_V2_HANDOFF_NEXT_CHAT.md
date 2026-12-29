@@ -1,47 +1,52 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 24.12.2026 Europe/Tallinn — reklaami sihtlehe vaatluslubade piirid
+Seisukirje: 29.12.2026 Europe/Tallinn — sama sihtaadressiga reklaamide eraldamine
 
 ## Praegune checkpoint
 
-74b7117 on Productionis. Ühekordsele sihtlehe vaatlusloale lisandusid tööharus reklaamija, hosti ja portaali mahu- ning sageduspiirid. Arvestus läbis kohaliku PostgreSQL-i katsed. Portaal seda veel ei kasuta.
+Versioon 86c564c läbis 30 välisvõrguta konteinerikatset. Neljas katses ei eemaldanud reklaami B kinnitus ega kontrollitulemus reklaami A pooleli jäänud juhtumi blokeeringut. Pilvekatse on ootel.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud commit:** 74b711759bb5ccea4715cbef556b4a432df8e724, puu 593588174d15d6c0b4e6d0097c35daa034ef837a.
-- **Vastuvõtt:** docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json
-- **Tööharu:** work/reklaami-vaatluspiirid-20261224 jätkab b18b799e2fce9a52a7a07421bdf841e27ddf92a0. Uus advertising-observation-v1 on paigaldamata.
-- **Andmebaas:** advertising-lookup-budget-v1 on kinnitatud. 500 broneeringut UTC päevas kõigi reklaamide peale kokku. Kustutamine kohta tagasi ei anna. 20 piir konto kohta kasutab seniseid tööde andmeid.
-- **Katsepiirid:** Reklaamija 1 luba minutis ja 10 viimase 24 tunni jooksul, sama host 1 luba 5 minutis ja 20 viimase 24 tunni jooksul, portaal 10 luba minutis ja 200 viimase 24 tunni jooksul. Kõik piirid on libisevad.
+- **Katseharu:** work/reklaami-turvaluusi-mootmine-20261228 · 86c564c01a56affa683e6eba91aedc798b1af982. Eelmine ühe reklaamiga katse oli 0f237f0.
+- **Tööjärg:** work/reklaami-turvaluusi-kahe-reklaami-toend-20261229 sisaldab tõendit ja dokumentatsiooni. Katseharu failipiirang säilib.
+- **Katse:** [GitHub Actionsi logi](https://github.com/Taivo17/selqiro/actions/runs/52508985804/job/162449615229) ja docs/continuity/proofs/gateway-shared-url-20261229.json.
+- **Andmebaas:** Mõõtmiskonteineri ajutises PostgreSQL-is seoti blokeering algse töö ja broneeringuga. Jagatud katsefailis säilis vana tingimus. Kontod, reklaamid, halduri käsud ja välise teenuse vastused olid sünteetilised.
 
 ## Tegelik kohalik katse
 
-- Maci 190/190 testi, üleandmiskontroll ja värske Next.js 16.4.6 build läbisid. Kinnitatud on üks SQL-kirjutus ning eraldi ainult lugemisega tagasilugemine. Kõik kolm SQL-käsku vastasid väljastatud paki mallidele.
-- b18b799 kontrollija ja ühekordse loa katsed läbisid varem 72/72. Eraldi 4 klienditesti kinnitasid, et värskendamine ja aegumine uut kontrolli ei alusta.
-- Uus arvestus läbis 35/35 isoleeritud PostgreSQL-i testi ja testifailide ESLinti. 12 sõltumatust taotlusest said loa 10, sama hosti neljast üks ja ühe konto kahest profiilist üks. Kustutamine kohta ei vabastanud. Piir peatas kontrollija enne DNS-i. Matkitud võrk, välispäringuid ei tehtud.
+- Kahel reklaamil olid erinevad omanikud, sama haldur ja sama sihtaadress. Pärast avariitaastet ja ooteaja lõppu lubas varasem tingimus B taotlust. Parandatud tingimus lubas järelkontrolli ainult A-le.
+- B kinnituse kordus ja B kontrollitunnus ei sobinud. B vana vastus lükati ka A värske töö tunnusega tagasi. Kahe kinnituskatkestuse järel lükati tagasi kõik kaheksa kviitungi vale seost.
+- Ohuleid, teenusetõrge ja pooleli jäänud kinnitamine jätsid keelu alles. Keeld eemaldus vaid A uue ohuleiuta tulemuse ja eraldi salvestatud haldurikinnituse järel. Mõlema vanad tulemused kaotasid kehtivuse.
+- Igas paariskatses oli üks kohalik GET ja nelja rolli ning järglaste täielik jälg. Mõõtja mõlemad kontrollid läbisid. Kokku 31 Pythoni testi, JavaScripti kontrollid ja 480 võrdlusproovi. Kõik 90 konteinerit eemaldati.
 
 ## Production / kasutajaliides
 
-- 74b7117 on põhiharus ja Vercelis Ready / Production. 24.12 kasutaja kolmel pildil olid „Sisu heaks kiidetud“, „Sihtlink vajab uut kontrolli“ ning eraldi kontrolli- ja värskendamisnupud. Nähtav seis sobib. Pildid ei tõenda klikke, võrgupäringute arvu ega kulu.
-- 22.12 õnnestus teadaolevate ohtude kontroll ja sisu heakskiit. Lingikontrolli tulemus on aegunud. Reklaami „Pilt ja tekst“ sobituse vastavus ülevaataja vaates, andmebaasi CPU ja logide järelkontroll on kinnitamata.
-- Vaatluslubade SQL-i ei paigaldatud. Päris sihtlehe vaatlust, suunamiste lisakontrolle, avalikku reklaami ja makseid pole avatud. Ühendamata on eraldatud käituskeskkond ja töövahendus.
+- GitHubi main oli 13b9032e5f707b5fab7655f3a4d0894835c065c3. Katseharu Verceli eelvaade valmis. Maci, põhiharu, Productionit ega portaali andmebaasi selles töös ei muudetud.
+- Katsetati üht pooleli jäänud juhtumit kahe reklaamiga. Keelu eemaldamine ei anna avamis- ega avaldamisluba. Päris sihtlehte, haldusvaadet ega pilvevõrku ei katsetatud.
 
 ## Üks järgmine töö
 
-Katseta kontrollija käivitamist eraldatud protsessis kohalike näidisandmetega. Veendu, et protsess ei saa portaali saladusi ega võtta ühendust väljaspool lubatud katsekeskkonda.
+Kontrolli välisvõrguta konteineris sünteetiliste tähistega, et tavaline töö, katkestus ja avariitaaste ei jätaks katselogidesse sihtaadressi, reklaamisisu ega kasutajatunnuseid.
 
-**Peatumisel:** Ära korda 74b7117 paigaldust ega Lookup-päringut. Uus tööharu pole paigalduskäsk. Ära anna portaali serverile reklaamijate veebilehtede avamise õigust.
+**Peatumisel:** Ära loo pilveressursse ega ava välislinke. Ära korda varasemaid paigaldusi, Lookup-päringuid ega muutmata katseid. Mõõtevea järel ei anta uut luba ega väljastata tulemust.
 
 ## Loe ainult vajalikku
 
 - docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.
+- docs/continuity/proofs/gateway-shared-url-20261229.json — kahe sama aadressiga reklaami kontrollid ja tõendi piirid.
+- docs/continuity/proofs/gateway-recheck-20261229.json — nelja järelkontrolli tulemused ja kinnituse tagasilugemine.
+- docs/continuity/proofs/gateway-interruption-20261229.json — kaks katkestuskohta ja avariitaaste tõend.
+- docs/continuity/proofs/gateway-approvals-20261229.json — sisukinnituse ja vaatlusloa katsed ning mõõtetulemused.
+- docs/continuity/proofs/gateway-redirects-20261229.json — ümbersuunamiste otsused, loendurid ja logi.
+- docs/continuity/proofs/gateway-ledger-20261229.json — B6 katseversioon, logi ja lõppnäidud.
+- docs/continuity/proofs/gateway-processes-20261229.json — nelja rolli ja nende järglaste jälgimine.
+- tests/advertising-observation/gateway-measure/README.md — vaatlus ja tõendi piirid.
+- docs/continuity/proofs/gateway-b3-20261228.json — mõõtja alg- ja lõppkontroll.
 - docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json — eraldi vastuvõtutõendid.
 - supabase/releases/advertising-observation-v1/README.md — vaatluslubade arvestus, piirid ja kohalikud katsed.
 - docs/architecture/advertising-observation-20261224.md — sihtlehe kontrollija ja järgmise etapi piirid.
-- docs/architecture/advertising-destination-20261224.md — otselingi ja ümbersuunamiste reeglid.
-- supabase/releases/advertising-lookup-budget-v1/README.md — päevane päringupiir.
-- docs/continuity/proofs/advertising-link-safety-checked-20261224.md — senine kasutuskatse.
 
 ## Säilivad piirid
 
@@ -79,7 +84,7 @@ Katseta kontrollija käivitamist eraldatud protsessis kohalike näidisandmetega.
 
 ## Keskkond
 
-- Web Risk kasutab privaatseid serveriseadeid GOOGLE_WEB_RISK_API_KEY ja SELQIRO_AD_LINK_CHECK_ENABLED=1. 24.12 ei loetud ega muudetud nende väärtusi. Arveldust ja teenuse tegelikku kulu ei kontrollitud Google’i kontol.
+- Konteinerite töö ajal oli kasutusel ainult kohalik liides. Tõmmise ehituseks kasutati võrku. Portaalivõtmeid ega pilveõigusi katsetele ei antud.
 
 ## Ajalugu (mitte praegused käsud)
 
