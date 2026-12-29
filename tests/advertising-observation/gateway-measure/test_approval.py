@@ -26,12 +26,14 @@ class ApprovalTests(unittest.TestCase):
 
     def test_real_grant_depends_on_actual_receipt_not_case(self):
         for mode in ('normal', *EDITS, 'redirect_origin'):
-            for state in ('CURRENT', 'STALE', 'HELD'):
+            for state in ('ARMED', 'CURRENT', 'PENDING', 'STALE', 'HELD'):
                 with self.subTest(mode=mode, state=state), patch.object(driver, 'send') as send:
                     t = self.trial(mode)
-                    for value in ('CURRENT', 'CURRENT', state):
-                        self.feed(t, value)
-                    if state == 'CURRENT':
+                    t.approval.history = ['CURRENT','CURRENT',state]
+                    t.checks = 3
+                    t.approval.writer = Mock(consumed=False)
+                    t.approval.writer.process.poll.return_value = None
+                    if state == 'ARMED':
                         t.advance(b'G')
                         send.assert_called_once_with(t.broker,b'G')
                         self.assertEqual(t.grants,1)
@@ -45,7 +47,7 @@ class ApprovalTests(unittest.TestCase):
     def test_missing_and_malformed_receipts_cannot_grant(self):
         for answer in ('OK', None, 'AUTH CURRENT extra', 'AUTH HELD\nAUTH CURRENT'):
             with self.subTest(answer=answer), patch.object(driver, 'send') as send:
-                t = self.trial('normal')
+                t = self.trial('approval_changed')
                 self.feed(t,'CURRENT')
                 self.feed(t,'CURRENT')
                 t.control.return_value = answer
@@ -69,7 +71,8 @@ class ApprovalTests(unittest.TestCase):
         for bad in ('trace','count','reason','handoff','stop'):
             t = self.trial('redirect_origin')
             t.checks = 5
-            t.approval.history = ['CURRENT'] * 5
+            t.approval.history = ['CURRENT']*2 + ['ARMED', 'PENDING', 'PENDING']
+            t.approval.writer = Mock()
             t.grants = 1
             t.stopped = bad != 'stop'
             t.received = True

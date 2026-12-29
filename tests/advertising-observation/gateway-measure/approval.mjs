@@ -1,6 +1,7 @@
 // UID 1000 only, on the already verified Unix-only disposable cluster.
 // No test selector, URL, identity or credential enters a worker.
 import assert from 'node:assert/strict';
+import {arm, settle, verifyPending} from './pending.mjs';
 import {randomUUID as uuid} from 'node:crypto';
 import {setup, source, fields, readyDraft, save, submitV2, decideV2, claimLink,
   finishLink, noMatch, readLink, admin, invoke} from './tests/advertising-review-hardening/sql/fixture.mjs';
@@ -84,7 +85,7 @@ async function binding(db) {
 }
 
 const leaseArgs = b => [...b.args,b.reservation_id];
-async function check(db,b) {
+async function check(db,b,restarted=false) {
   const live = await invoke(db,'observation_read',leaseArgs(b));
   if (live !== null) {
     assert.equal(b.held,false);
@@ -104,12 +105,16 @@ async function check(db,b) {
     assert.equal(b.current_draft,true);
     assert.equal(b.projected,'approved');
     assert.equal(b.url,original);
-    assert.deepEqual([b.state,b.error,b.cleared],['stale','stale',true]);
     const read = await readLink(db,{id:b.review_id,version:b.approved_version},{mode:'admin'});
     assert.equal(read.check.id,b.check_id);
     assert.equal(read.check.state,'stale');
     assert.equal(read.check.result,null);
     assert.equal(read.publishable,false);
+    if (b.state==='completed') {
+      await verifyPending(db,b,one,restarted);
+      return 'PENDING';
+    }
+    assert.deepEqual([b.state,b.error,b.cleared],['stale','stale',true]);
     return 'HELD';
   }
   assert.equal(b.current_draft,false);
@@ -132,36 +137,6 @@ async function change(db,b,target) {
   return changed;
 }
 
-// Only the trusted controller can request this after it has matched the
-// decrypted refusal to the origin and verified all role exits and counters.
-// The caller cannot select a destination. Derive it from the original lease.
-async function hold(db,b) {
-  await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED');
-  try {
-    await db.exec("SET LOCAL ROLE service_role; SELECT set_config('request.jwt.claim.role','service_role',true)");
-    const {lease} = await one(db,'SELECT public.observation_read($1,$2,$3,$4,$5,$6,$7) lease',leaseArgs(b));
-    assert.equal(lease?.checkedDestinationUrl,original);
-    assert.equal(lease?.reservationId,b.reservation_id);
-    // read() has locked the review and the exact URL until commit.
-    await db.exec('SET LOCAL ROLE postgres');
-    const {target} = await one(db,`INSERT INTO advertising_observation_private.destination_hold
-        (destination_sha256,ticket,recover_after)
-      SELECT j.destination_sha256,sha256(uuid_send(a.reservation_id)),
-             floor(extract(epoch FROM a.expires_at)*1000)::bigint
-      FROM advertising_link_safety_private.jobs j
-      JOIN advertising_observation_private.reservations a ON a.check_id=j.id
-      WHERE j.id=$1 AND a.reservation_id=$2 AND j.review_id=$3 AND j.draft_revision=$4
-        AND j.state='completed' AND j.result->>'verdict'='no_known_threats'
-        AND a.expires_at>clock_timestamp() RETURNING destination_sha256 AS target`,
-      [b.check_id,b.reservation_id,b.review_id,b.revision]);
-    assert.equal((await one(db,'SELECT advertising_observation_private.retire_clear($1) ok',[target])).ok,true);
-    await db.exec('COMMIT');
-  } catch (error) {
-    await db.exec('ROLLBACK');
-    throw error;
-  }
-}
-
 async function replay(db,b) {
   // Repeat only the original command id. No new approval, job or grant.
   const decision = await decideV2(db,{id:b.review_id,version:b.pending_version},
@@ -178,20 +153,33 @@ export async function runApproval(client, action) {
   assert.equal(client.host,'/tmp/db-owner');
   assert.equal(client.user,'fixture');
   const db = {query:(...args)=>client.query(...args),exec:sql=>client.query(sql)};
-  assert(['prepare','inspect','edit','restore','hold','replay'].includes(action));
+  assert(['prepare','inspect','edit','restore','arm','deny','release','replay','recover','reread'].includes(action));
   if (action==='prepare') {
     await db.exec('CREATE ROLE postgres NOLOGIN SUPERUSER; ALTER DATABASE postgres OWNER TO postgres');
   }
   await db.exec('SET ROLE postgres; SET search_path=pg_catalog');
   if (action==='prepare') await prepare(db);
   const b = await binding(db);
-  if (['edit','restore','hold'].includes(action)) {
+  if (action==='arm') {
     assert.equal(await check(db,b),'CURRENT');
-    if (action==='hold') await hold(db,b);
-    else {
-      const first = await change(db,b,edited);
-      if (action==='restore') await change(db,first,original);
-    }
+    await arm(db,b,one);
+    assert.equal(await check(db,await binding(db)),'PENDING');
+    return 'AUTH ARMED';
+  }
+  if (action==='recover' || action==='reread') {
+    // The first read after a restart must be closed without any repair.
+    assert.equal(await check(db,b,true),'PENDING');
+    if (action==='recover') assert.equal(await invoke(db,'observation_take',b.args),null);
+    assert.equal(await check(db,await binding(db),true),'PENDING');
+    return 'AUTH PENDING';
+  }
+  if (action==='deny' || action==='release') {
+    assert.equal(await check(db,b),'PENDING');
+    await settle(db,b,one,action==='deny');
+  } else if (action==='edit' || action==='restore') {
+    assert.equal(await check(db,b),'CURRENT');
+    const first = await change(db,b,edited);
+    if (action==='restore') await change(db,first,original);
   } else if (action==='replay') await replay(db,b);
   return 'AUTH '+await check(db,await binding(db));
 }

@@ -2,12 +2,12 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 24 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 26 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
 ## Halduri varasema kinnituse kehtivus
 
-Tavakatses, kaheksas ümbersuunamiskatses ja kahes aadressimuudatuse
+Tavakatses, kümnes ümbersuunamiskatses ja kahes aadressimuudatuse
 katses kasutab andmebaasi omanik Selqiro tegelikke SQL-funktsioone.
 Uus privaatne katsebaas sisaldab sünteetilisi kontosid, reklaami ja
 ohuleiuta Lookup-tulemust. Halduri otsus kinnitab reklaami kindlat
@@ -20,13 +20,18 @@ sisuversiooni. Avaldamise ega lingi avamise õigust see iseseisvalt ei anna.
 2. Enne võrguluba loetakse uuesti sama ülevaatuse, otsuse versiooni,
    mustandi revisjoni, sihtaadressi, kontrolli ja broneeringuga seotud luba.
    Kõik neli rolli on selleks ajaks lukustatud. Iga puuduv tõend peatab töö.
+   Omanik salvestab enne ainsa võrguloa andmist algsele sihtlingile
+   ettevaatusabinõuna märke poolelioleva kontrolli kohta. See peidab
+   eelmise ohuleiuta tulemuse. Ühekordse tunnuse loob omanik juhuslikult
+   ja hoiab seda ainult enda mälus. Andmebaasi jääb selle räsi.
 3. Ümbersuunamisel seob katsejuht serveri ja lüüsi kinnitused täpse
-   katsega. Pärast rollide lõpetamist ja esimest paketivõrdlust käivitab
-   ohtlik otsus katsebaasis algse sihtaadressi blokeeringu. Andmebaas
-   tuletab sihi veel kehtivast broneeringust, lukustab selle ja tühistab
-   varasemad ohuleiuta tõendid samas tehingus. Kasutatakse olemasolevat
-   `destinationHold.sql` katsemehhanismi. Halduri algne otsus säilib ajaloos.
-4. Sama otsuse kordamine algse toimingutunnusega peab tagastama
+   katsega. Pärast rollide lõppu ja pakettide võrdlust saab sama kirjutaja
+   ohtliku suunamise korral varasema lingitõendi lõplikult tühistada.
+   Algse sihi tuletab ta kehtivast broneeringust. Kasutusel on
+   `destinationHold.sql` katsemehhanism. Otsese vastuse ja suhtelise
+   suunamise võrdluskatses eemaldab ta poolelioleva kontrolli märke
+   algselt sihilt. Halduri sisukinnitus säilib ajaloos.
+4. Katkestuseta katses peab sama haldurikäsu kordamine tagastama
    `replayed`. Uut otsust ega vaatlusluba ei teki. Viimane lugemine
    toimub järgmise protsessi ja andmebaasiühenduse kaudu. Aegunud
    broneering, kadunud kirje ega kõrvaline viga katses eduna ei loe.
@@ -37,6 +42,7 @@ sisuversiooni. Avaldamise ega lingi avamise õigust see iseseisvalt ei anna.
 | `approval_changed`, sama domeeni teine tee | `STALE`, algne otsus on aegunud | 0 |
 | `approval_restored`, algne aadress salvestatakse tagasi | `STALE`, versioon on muutunud | 0 |
 | Seitse ohtlikku ümbersuunamist | `HELD`, algse aadressi varasem tõend on tühistatud | 1 |
+| `interrupt_before_write`, `interrupt_before_commit` | `PENDING`, varasem tõend on varjatud | 1 |
 | `redirect_relative` | `CURRENT` üksnes algsele lehele. Jätkamiseks tõend puudub | 1 |
 
 Mõlema muudatuse korral peavad mõõtja ja server kinnitama null paketti,
@@ -51,6 +57,33 @@ Neljal rollil ega võrgumõõtjal pole baasiõigusi. Käsud ja koondvastused
 ei sisalda isikutunnuseid ega aadresse. Katses ei saadeta päris Lookup-
 päringuid ega muudeta portaali baasi. Katse kontrollib juba avastatud
 suunamise tagajärge. Pidevat veebiseiret ega päris haldusvaadet ei käivitata.
+
+## Katkestus enne lõpliku keelu salvestamist
+
+Kaks lisakatset kasutavad täpselt sama kohalikku 302 vastust ja
+nelja rolli nagu `redirect_local`. Salvestaja saab keeldumisotsuse alles
+pärast lüüsi ja serveri teadete, protsessijälje ja mõõtja kontrolli.
+Katse katkestab sama protsessi signaaliga SIGKILL järgmistes kohtades.
+
+- `interrupt_before_write` peatub enne lõpliku keelu tehingut.
+- `interrupt_before_commit` peatub pärast vana tõendi tühistamist.
+  Kirjutaja kontrollib muudatust tehingu sees, kuid COMMIT jääb saatmata.
+
+Kirjutaja peab lõpetama koodiga 137 ja lõppvastuseta. PostgreSQL peatatakse
+kohe režiimis `immediate`. Taaskäivitamisel kontrollitakse sama andmekausta
+ja klastri tunnust, muutunud protsessi ja käivitusaega, värskeid avariitaaste
+logiridu ja Unix-pesa. Mõõtja ja kohalik näidisserver jäävad tööle.
+Konteinerit, selle ajutist ketast ega masinat ei taaskäivitata.
+
+Kaks uut protsessi loevad eri ühendustega algse broneeringu seisu.
+Esimene lugemine eelneb kõigile parandustegevustele. Tõend peab andmebaasis
+endiselt olema ohuleiuta ja veel värske. Poolelioleva kontrolli kirje ja
+tõendi algne reaversioon peavad säilima. Halduri lugemisliides annab
+aegunud tulemuse, vana vaatlusluba ei saa lugeda ja uut ei väljastata.
+Uut halduriotsust, automaatset kinnituskordust ega võrguühendust ei tehta.
+Ainuüksi aegumine, puuduva rea viga ega juba salvestatud lõplik keeld
+katkestuse tõendiks ei sobi. Pooleli jäänud kontrolli hilisem lahendamine
+vajab eraldi katset.
 
 ## Ümbersuunamise peatamine ühe loa piires
 
@@ -442,7 +475,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 24 katset nõuavad POLICY_READY
+katses `normal`. Kõik 26 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

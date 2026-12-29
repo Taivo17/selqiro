@@ -83,21 +83,42 @@ def instrument(owner):
     # until both the connection close and the owner's arrival audit succeed.
     edits = [
         ('async function database() {', """let stage='owner', receipt='OK';
-async function database() {"""),
+async function database(index,action=process.argv[4]) {"""),
+        ("  assert.equal(op,'db-check');", """  if(op==='db-restart') {
+    assert.equal(process.argv.length,3);
+    await (await import('/opt/approval/restart_owner.mjs')).restartFixture(
+      {ctl,data,db,socket,arrivals,file});
+    return;
+  }
+  assert.equal(op,'db-check');"""),
+        ('const expected=Number(process.argv[3]);', 'const expected=index??Number(process.argv[3]);'),
+        ('  else await database();', r"""  else {
+    await database();
+    if(receipt==='AUTH ARMED') {
+      assert.deepEqual(process.argv.slice(2),['db-check','2','arm']);
+      const action=await (await import('/opt/approval/pending.mjs')).awaitDecision();
+      await database(5,action);
+      assert.equal(receipt,action==='deny'?'AUTH HELD':'AUTH CURRENT');
+      process.stdin.destroy();
+    }
+  }"""),
         ("    assert.deepEqual(rows,[{ok:true}]);", """    assert.deepEqual(rows,[{ok:true}]);
     if(process.argv.length!==4) {
       assert.equal(process.argv.length,5);
       stage='approval';
-      receipt=await (await import('/opt/approval/approval.mjs')).runApproval(client,process.argv[4]);
+      receipt=await (await import('/opt/approval/approval.mjs')).runApproval(client,action);
       stage='receipt';
-      assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD'].includes(receipt));
+      assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED'].includes(receipt));
       stage='close';
     }"""),
         (r"  process.stdout.write('OK\n');", r"  process.stdout.write(receipt+'\n');"),
         ("} catch { process.exit(61); }", r"""} catch(error) {
-  if(op==='db-check' && process.argv.length>4) {
+  if(op==='db-restart') {
+    const line=String(error?.stack??'').match(/\/opt\/approval\/restart_owner\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    process.stderr.write('RESTART_STOP line='+line+'\n',()=>process.exit(61));
+  } else if(op==='db-check' && process.argv.length>4) {
     const sqlstate=typeof error?.code==='string' && /^[A-Z0-9]{5}$/.test(error.code)?error.code:'none';
-    const line=String(error?.stack??'').match(/\/opt\/approval\/approval\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
     process.stderr.write('AUTH_STOP stage='+stage+' sqlstate='+sqlstate+' line='+line+'\n',
       ()=>process.exit(61));
   } else process.exit(61);

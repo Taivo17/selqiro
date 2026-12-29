@@ -21,6 +21,7 @@ from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
+from interruption import INTERRUPTIONS
 from approval_probe import Approval, ApprovalStopped, EDITS, close_stale
 
 
@@ -29,8 +30,9 @@ class MeterLost(Exception):
 
 
 class Trial(FixtureOwners):
-    def __init__(self, path, mode):
-        self.approval = Approval(mode) if mode in EDITS or mode in REDIRECTS or mode == 'normal' else None
+    def __init__(self, path, mode, interrupt=None):
+        has_review = mode in EDITS or mode in REDIRECTS or mode == 'normal'
+        self.approval = Approval(mode, interrupt) if has_review else None
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = False
@@ -384,11 +386,14 @@ def verify_cancel(trial, mode):
         print('HELD_PASS grants=1 valid_get=1 ' + amount + ' retries=0 final_meter=unavailable')
 
 
-def run(image, mode):
+def run(image, case):
+    # All three local 302 trials use exactly the same server and roles.
+    interrupt = INTERRUPTIONS.get(case)
+    mode = 'redirect_local' if interrupt else case
     with tempfile.TemporaryDirectory() as tmp:
-        trial = Trial(Path(tmp), mode)
+        trial = Trial(Path(tmp), mode, interrupt)
         try:
-            print('CASE '+mode, flush=True)
+            print('CASE '+case, flush=True)
             interrupted = mode in ('pending', 'partial')
             try:
                 trial.start(image, observe_close=interrupted,
@@ -460,9 +465,10 @@ if __name__ == '__main__':
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
     for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
-                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS):
+                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
+                 *INTERRUPTIONS):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
-          f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)}')
+          f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)}')

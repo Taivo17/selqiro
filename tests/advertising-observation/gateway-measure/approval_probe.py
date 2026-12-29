@@ -4,6 +4,7 @@ from driver_io import send, line, expect, finish
 from measurement_evidence import require
 from redirect_cases import REDIRECTS
 from trace_trials import close_ungranted
+from interruption import Writer
 
 EDITS = {'approval_changed': 'edit', 'approval_restored': 'restore'}
 DENIALS = {'origin_changed', 'invalid_location', 'redirect_loop'}
@@ -14,70 +15,106 @@ class ApprovalStopped(Exception):
 
 
 class Approval:
-    def __init__(self, mode):
+    def __init__(self, mode, interrupt=None):
         self.mode = mode
         self.history = []
-        self.reason = None
+        self.reason = self.writer = None
+        self.interrupt = interrupt
 
     def redirect(self, trial, mode, reason):
         require(mode == self.mode and mode in REDIRECTS and reason == REDIRECTS[mode][2]
                 and reason in DENIALS | {'trace_required'} and self.reason is None
-                and len(self.history) == 5 and trial.stopped and trial.watch.complete
-                and trial.grants == 1 and not trial.handoff and trial.received
-                and trial.sample and trial.sample[0] == trial.sample[1] > 3,
-                'unverified redirect')
+                and self.history == ['CURRENT']*2 + ['ARMED', 'PENDING', 'PENDING']
+                and trial.stopped and trial.watch.complete and trial.grants == 1
+                and not trial.handoff and trial.received and trial.sample
+                and trial.sample[0] == trial.sample[1] > 3, 'unverified redirect')
         self.reason = reason
 
+    def settle(self, trial):
+        require(self.writer is not None, 'no writer')
+        if self.mode in REDIRECTS:
+            require(self.reason is not None and trial.stopped and not trial.handoff,
+                    'missing redirect evidence')
+        else:
+            require(self.mode == 'normal' and trial.handoff and not trial.stopped,
+                    'missing observation')
+        deny = self.reason in DENIALS
+        state = self.writer.settle(trial, deny, self.interrupt)
+        # Its checked exit is part of settlement, before the final role signal.
+        p = self.writer.process
+        trial.procs.remove(p)
+        p.stdin.close()
+        p.stdout.close()
+        p.stderr.close()
+        return ('deny' if deny else 'release', state)
+
     def check(self, trial):
-        # Each call uses a fresh, owner-only Unix socket. A replay uses the
-        # original operation id. It cannot change the prior decision.
         index = len(self.history)
         require(index == trial.checks and index < 8, 'approval sequence')
-        action = 'inspect'
-        if index == 0:
-            action = 'prepare'
-        elif index == 2 and self.mode in EDITS:
-            action = EDITS[self.mode]
-        elif index == 5 and self.mode in REDIRECTS:
-            require(self.reason is not None, 'missing redirect evidence')
-            if self.reason in DENIALS:
-                action = 'hold'
-        elif index == 6:
-            action = 'replay'
-        answer = trial.control(1000, 'db-check', str(index), action)
-        require(answer in ('AUTH CURRENT', 'AUTH STALE', 'AUTH HELD'), 'bad owner receipt')
-        state = answer.split()[1]
+        if index == 2 and self.mode not in EDITS:
+            self.writer = Writer.arm(trial)
+            action, state = 'arm', 'ARMED'
+        elif index == 5 and self.mode not in EDITS:
+            action, state = self.settle(trial)
+        else:
+            action = 'inspect'
+            if index == 0:
+                action = 'prepare'
+            elif index == 2:
+                action = EDITS[self.mode]
+            elif index >= 6 and self.interrupt:
+                require(self.history[5] == 'INTERRUPTED', 'writer not interrupted')
+                action = 'recover' if index == 6 else 'reread'
+            elif index == 6:
+                action = 'replay'
+            answer = trial.control(1000, 'db-check', str(index), action)
+            require(answer in ('AUTH CURRENT', 'AUTH STALE', 'AUTH HELD', 'AUTH PENDING'),
+                    'bad owner receipt')
+            state = answer.split()[1]
         if index < 2:
             require(state == 'CURRENT', 'missing original approval')
-        if index and self.history[-1] != 'CURRENT':
+        if index in (3, 4) and not trial.stopped:
+            require(state == 'PENDING', 'missing durable guard')
+        if index and self.history[-1] in ('STALE', 'HELD'):
             require(state == self.history[-1], 'approval revived')
-        if index > 2 and not trial.stopped:
-            require(state == 'CURRENT', 'lost permission during work')
+        if index >= 6 and self.interrupt:
+            require(state == 'PENDING', 'approval revived')
         self.history.append(state)
-        if index in (0, 2, 5, 6, 7):
+        if index in (0, 2, 4, 5, 6, 7):
             print(f'APPROVAL_CHECK index={index} action={action} state={state}')
 
     def authorize(self, trial):
-        # No case name or planned mutation participates in admission.
         require(len(self.history) == trial.checks == 3, 'missing pre-grant check')
-        if self.history != ['CURRENT'] * 3:
+        if (self.history != ['CURRENT', 'CURRENT', 'ARMED'] or self.writer is None
+                or self.writer.consumed or self.writer.process.poll() is not None):
             trial.stopped = True
             raise ApprovalStopped()
 
     def verify(self, trial):
-        if self.mode in EDITS:
-            count, state = 2, 'STALE'
-        elif self.mode in REDIRECTS and self.reason in DENIALS:
-            count, state = 5, 'HELD'
-        else:
-            count, state = 8, 'CURRENT'
         require(self.mode not in REDIRECTS or self.reason is not None, 'missing witness')
-        require(self.history == ['CURRENT']*count + [state]*(8-count)
-                and trial.checks == 8 and trial.grants == int(state != 'STALE')
+        expected = ['CURRENT'] * 2
+        if self.mode in EDITS:
+            state = 'STALE'
+            expected += [state]*6
+        else:
+            expected += ['ARMED', 'PENDING', 'PENDING']
+            require(self.writer and self.writer.consumed, 'unused ticket')
+            if self.interrupt:
+                require(self.reason in DENIALS, 'no denial')
+                state = 'PENDING'
+                expected += ['INTERRUPTED', state, state]
+            else:
+                state = 'HELD' if self.reason in DENIALS else 'CURRENT'
+                expected += [state]*3
+        require(self.history == expected and trial.checks == 8
+                and trial.grants == int(state != 'STALE')
                 and trial.stopped == (self.mode != 'normal')
                 and trial.handoff == (self.mode == 'normal'), 'wrong authorization outcome')
+        if self.interrupt:
+            print(f'RECOVERY_PASS phase={self.interrupt} fresh_clients=2 lease_unexpired=1 '
+                  'raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0')
         print(f'APPROVAL_PASS state={state} decisions=1 lookup_jobs=1 reservations=1 '
-              'new_grants=0 replayed=1 reread=1 published=0')
+              f'new_grants=0 replayed={int(not self.interrupt)} reread=1 published=0')
 
 
 def close_stale(trial, mode):
