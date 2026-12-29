@@ -14,6 +14,11 @@ def docker(*args, timeout=20):
         stage = re.search(rb'^LOOPBACK_STOP line=[0-9]+$', run.stderr, re.M)
         if stage:
             raise RuntimeError(stage[0].decode('ascii'))
+    if run.returncode and 'db-check' in args:
+        stage = re.fullmatch(rb'AUTH_STOP stage=(owner|approval|receipt|close) '
+                             rb'sqlstate=([A-Z0-9]{5}|none) line=\d{1,5}\n', run.stderr)
+        if stage:
+            raise RuntimeError(stage[0].decode('ascii').strip())
     require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
     return run.stdout.decode().strip()
 

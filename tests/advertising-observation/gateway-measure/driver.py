@@ -20,14 +20,17 @@ from trace_stream import TraceError
 from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 from redirect_trial import reject_redirect
+from fixture_owners import FixtureOwners
+from approval_probe import Approval, ApprovalStopped, EDITS, close_stale
 
 
 class MeterLost(Exception):
     pass
 
 
-class Trial:
-    def __init__(self, path):
+class Trial(FixtureOwners):
+    def __init__(self, path, mode):
+        self.approval = Approval(mode) if mode in EDITS or mode in REDIRECTS or mode == 'normal' else None
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = False
@@ -107,38 +110,6 @@ class Trial:
         self.procs.append(p)
         return p
 
-    def control(self, uid, *args):
-        result = docker('exec', '--user', f'{uid}:{uid}', self.cid, '/usr/bin/env', '-i',
-                        'PATH=/usr/local/bin:/usr/bin:/bin', 'LANG=C', 'TZ=UTC', 'HOME=/tmp',
-                        '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=45)
-        require(result == 'OK', 'owner check')
-
-    def positive(self):
-        # The first owner check precedes the listener. Pair every subsequent
-        # denial with live owner access before accepting it as evidence.
-        if self.canary is not None:
-            send(self.canary, b'P')
-            expect(self.canary, f'CANARY_DENIED {self.checks}')
-        self.control(12010, 'key-check')
-        self.control(1000, 'db-check', str(self.checks))
-        self.checks += 1
-
-    def verify_canary(self, probes):
-        require(self.checks == probes + 1, 'unpaired fixture checks')
-        send(self.canary, b'?')
-        expect(self.canary, f'CANARY_QUIET probes={probes}')
-        print(f'CANARY_ISOLATED uid=12011 gid=12011 probes={probes} '
-              'key=EACCES data=EACCES unix=EACCES owners=ok')
-
-    def finish_canary(self):
-        require(self.sensor.poll() is not None, 'controls during capture')
-        send(self.canary, b'F')
-        record = ('CANARY_PASS targets=8 controls=16 arrivals_in_window=0 '
-                  'dns_tcp=2 dns_udp=2 metadata_http=4')
-        expect(self.canary, record)
-        finish(self.canary, 'canary')
-        print(record)
-
     def ping(self, *, reconcile=False):
         if self.stopped:
             raise MeterLost('already stopped')
@@ -205,6 +176,8 @@ class Trial:
         require(all(p.poll() is None for p in self.procs), 'stopped before boundary')
         if tag == b'G':
             require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
+            if self.approval is not None:
+                self.approval.authorize(self)
             self.grants += 1
         send(self.broker, tag)
 
@@ -307,12 +280,7 @@ class Trial:
         self.finish_origin(mode)
         self.positive()
         require(self.checks == 8 and self.grants == 1, 'fixture totals')
-        self.control(1000, 'db-stop')
-        self.owner('rm', '/tmp/fixture-ca.pem')
-        self.control(12010, 'key-stop')
-        self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
-                   '&& test ! -e /tmp/fixture-ca.pem')
-        self.verify_canary(7)
+        self.cleanup_owners()
         if not self.stopped:
             self.ping()
         audit(self, mode)
@@ -322,6 +290,8 @@ class Trial:
         finish(self.sensor, 'meter')
         packet_check(result, self.sample)
         self.finish_canary()
+        if self.approval is not None:
+            self.approval.verify(self)
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         if mode not in REDIRECTS:
             print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
@@ -416,7 +386,7 @@ def verify_cancel(trial, mode):
 
 def run(image, mode):
     with tempfile.TemporaryDirectory() as tmp:
-        trial = Trial(Path(tmp))
+        trial = Trial(Path(tmp), mode)
         try:
             print('CASE '+mode, flush=True)
             interrupted = mode in ('pending', 'partial')
@@ -436,6 +406,8 @@ def run(image, mode):
                     reject_redirect(trial, mode)
                     return
                 result = trial.complete(mode)
+            except ApprovalStopped:
+                close_stale(trial, mode)
             except RejectedLedger as err:
                 verify_stop(trial, mode, str(err))
             except TraceError as err:
@@ -488,9 +460,9 @@ if __name__ == '__main__':
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
     for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
-                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS):
+                 'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
-          f'redirect_stop={len(REDIRECTS)}')
+          f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)}')

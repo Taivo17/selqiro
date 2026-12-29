@@ -16,6 +16,7 @@ python3 -IB "$work/test_calibration.py"
 python3 -IB "$work/test_trace_stream.py"
 python3 -IB "$work/test_ledger.py"
 python3 -IB "$work/test_redirect.py"
+python3 -IB "$work/test_approval.py"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)
@@ -32,10 +33,15 @@ git archive "$base" src/server/advertising-destination/policy.ts \
   src/entities/advertising-link-safety/model/protocol.ts | tar -xf - -C "$stage/build"
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
+python3 -IB "$work/stage_approval.py" "$stage/build"
+git show "HEAD:$work/approval.mjs" > "$stage/build/approval/approval.mjs"
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
 cat >> "$stage/build/Dockerfile" <<'DOCKER'
 
 USER root
+COPY --chown=1000:1000 approval/ /opt/approval/
+RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/approval && \
+    node --check /opt/approval/approval.mjs
 RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary && \
     groupadd -g 12012 control && \

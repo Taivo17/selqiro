@@ -37,9 +37,10 @@ def reject_redirect(trial, mode):
     # exited. The analyzer must report EOF before the first document byte.
     verify_exits(trial)
     trial.watch.check_all(trial, 2, final=True)
-    trial.positive()
     # Read-only V, L and K after rejection. A measurement can never revive it.
     trial.measure_work()
+    trial.approval.redirect(trial, mode, reason)
+    trial.positive()
     trial.close_completed(mode)
     require(trial.stopped and not trial.cancelled and not trial.handoff and trial.watch.complete
             and trial.origin_verified and trial.boundaries == ['pre', 'post']

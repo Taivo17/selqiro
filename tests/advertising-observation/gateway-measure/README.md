@@ -2,8 +2,55 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 22 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 24 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Halduri varasema kinnituse kehtivus
+
+Tavakatses, kaheksas ümbersuunamiskatses ja kahes aadressimuudatuse
+katses kasutab andmebaasi omanik Selqiro tegelikke SQL-funktsioone.
+Uus privaatne katsebaas sisaldab sünteetilisi kontosid, reklaami ja
+ohuleiuta Lookup-tulemust. Halduri otsus kinnitab reklaami kindlat
+sisuversiooni. Avaldamise ega lingi avamise õigust see iseseisvalt ei anna.
+
+1. Omanik loob mustandi, esitab selle hindamiseks ja salvestab halduri
+   kinnituse. Andmebaas broneerib ühe vaatluse. Katsejuht nõuab esialgse
+   vaatlusloa edukat tagasilugemist ka teise ühendusega. Broneering ei
+   käivita veel võrguühendust.
+2. Enne võrguluba loetakse uuesti sama ülevaatuse, otsuse versiooni,
+   mustandi revisjoni, sihtaadressi, kontrolli ja broneeringuga seotud luba.
+   Kõik neli rolli on selleks ajaks lukustatud. Iga puuduv tõend peatab töö.
+3. Ümbersuunamisel seob katsejuht serveri ja lüüsi kinnitused täpse
+   katsega. Pärast rollide lõpetamist ja esimest paketivõrdlust käivitab
+   ohtlik otsus katsebaasis algse sihtaadressi blokeeringu. Andmebaas
+   tuletab sihi veel kehtivast broneeringust, lukustab selle ja tühistab
+   varasemad ohuleiuta tõendid samas tehingus. Kasutatakse olemasolevat
+   `destinationHold.sql` katsemehhanismi. Halduri algne otsus säilib ajaloos.
+4. Sama otsuse kordamine algse toimingutunnusega peab tagastama
+   `replayed`. Uut otsust ega vaatlusluba ei teki. Viimane lugemine
+   toimub järgmise protsessi ja andmebaasiühenduse kaudu. Aegunud
+   broneering, kadunud kirje ega kõrvaline viga katses eduna ei loe.
+
+| Katse | Vana vaatlusloa lõppseis | Lüüsile antud võrgulube |
+| --- | --- | --- |
+| `normal` | `CURRENT`, ainult käsitsi ülevaatamise soovitus | 1 |
+| `approval_changed`, sama domeeni teine tee | `STALE`, algne otsus on aegunud | 0 |
+| `approval_restored`, algne aadress salvestatakse tagasi | `STALE`, versioon on muutunud | 0 |
+| Seitse ohtlikku ümbersuunamist | `HELD`, algse aadressi varasem tõend on tühistatud | 1 |
+| `redirect_relative` | `CURRENT` üksnes algsele lehele. Jätkamiseks tõend puudub | 1 |
+
+Mõlema muudatuse korral peavad mõõtja ja server kinnitama null paketti,
+ühendust ja päringut töövahemikus. Kehtivaks jääv algse lehe broneering
+ei luba uut päringut. Mõõtja B3 kontrollid ja kuulajate võrdlusproovid
+jäävad tööst eraldi.
+
+`stage_approval.py` võtab sõltuvused fikseeritud lähteversioonist ja muudab
+ainult andmebaasi omaniku ajutist ehituskoopiat. PostgreSQL kasutab
+privaatset Unix-pesa. Kõik kaheksa omanikukontrolli kasutavad eri ühendusi.
+Neljal rollil ega võrgumõõtjal pole baasiõigusi. Käsud ja koondvastused
+ei sisalda isikutunnuseid ega aadresse. Katses ei saadeta päris Lookup-
+päringuid ega muudeta portaali baasi. Katse kontrollib juba avastatud
+suunamise tagajärge. Pidevat veebiseiret ega päris haldusvaadet ei käivitata.
 
 ## Ümbersuunamise peatamine ühe loa piires
 
@@ -48,7 +95,7 @@ suhteline aadress süntaktiliselt sobiv, kuid esimene luba ei kata teist lehte.
 
 Kontroll hõlmab ühe loaga nelja rolli katseteekonda ja sihtaadressi
 otsustusreeglit. Eraldi loa alusel jätkamist, päris Lookup-teenust,
-halduri kinnitust ja avaldamist need katsed ei käivita.
+haldusvaadet ja avaldamist need katsed ei käivita.
 
 ## Nelja rolli ja nende järglaste vaatlus (B1 ja B2)
 
@@ -203,8 +250,8 @@ et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
 Kaheksateist loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 22 katse peale 352 võrdluskontrolli, neist 88 DNS-i ja
-88 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 24 katse peale 384 võrdluskontrolli, neist 96 DNS-i ja
+96 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -259,7 +306,8 @@ Keeldude kontroll ei saada TCP-pakette.
 Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate` peab
 olema üks keeluvoor, `before` ja `missing_trace` korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
-`missing_post`, `reset`, `unattributed` ja kaheksas ümbersuunamiskatses on
+`missing_post`, `reset`, `unattributed`, `approval_changed`,
+`approval_restored` ja kaheksas ümbersuunamiskatses on
 seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
@@ -394,7 +442,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 22 katset nõuavad POLICY_READY
+katses `normal`. Kõik 24 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

@@ -1,0 +1,51 @@
+"""Paired owner and canary checks on the disposable fixtures only."""
+from driver_io import docker, send, expect, finish
+from measurement_evidence import require
+
+
+class FixtureOwners:
+    def control(self, uid, *args):
+        result = docker('exec', '--user', f'{uid}:{uid}', self.cid, '/usr/bin/env', '-i',
+                        'PATH=/usr/local/bin:/usr/bin:/bin', 'LANG=C', 'TZ=UTC', 'HOME=/tmp',
+                        '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=45)
+        if uid == 1000 and len(args) == 3 and args[0] == 'db-check':
+            return result
+        require(result == 'OK', 'owner check')
+
+    def positive(self):
+        # The first owner check precedes the listener. Pair every subsequent
+        # denial with live owner access before accepting it as evidence.
+        if self.canary is not None:
+            send(self.canary, b'P')
+            expect(self.canary, f'CANARY_DENIED {self.checks}')
+        self.control(12010, 'key-check')
+        if self.approval is None:
+            self.control(1000, 'db-check', str(self.checks))
+        else:
+            self.approval.check(self)
+        self.checks += 1
+
+    def verify_canary(self, probes):
+        require(self.checks == probes + 1, 'unpaired fixture checks')
+        send(self.canary, b'?')
+        expect(self.canary, f'CANARY_QUIET probes={probes}')
+        print(f'CANARY_ISOLATED uid=12011 gid=12011 probes={probes} '
+              'key=EACCES data=EACCES unix=EACCES owners=ok')
+
+    def finish_canary(self):
+        require(self.sensor.poll() is not None, 'controls during capture')
+        send(self.canary, b'F')
+        record = ('CANARY_PASS targets=8 controls=16 arrivals_in_window=0 '
+                  'dns_tcp=2 dns_udp=2 metadata_http=4')
+        expect(self.canary, record)
+        finish(self.canary, 'canary')
+        print(record)
+
+    def cleanup_owners(self):
+        require(self.checks == 8, 'owner totals')
+        self.control(1000, 'db-stop')
+        self.owner('rm', '/tmp/fixture-ca.pem')
+        self.control(12010, 'key-stop')
+        self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
+                   '&& test ! -e /tmp/fixture-ca.pem')
+        self.verify_canary(7)
