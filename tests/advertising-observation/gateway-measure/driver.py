@@ -12,7 +12,9 @@ from pathlib import Path
 # In isolated mode import only from the fixed sibling directory after stdlib.
 sys.path.append(str(Path(__file__).resolve().parent))
 from calibration import MissingReceipt, boundary, verify_missing
-from measurement_evidence import client_queue, packet_check, require, snapshot, trace_check
+from measurement_evidence import client_queue, packet_check, require, snapshot
+from role_trace import Observation, ROLES, MISSING, diagnose
+from trace_trials import close_ungranted, stopped_trace
 
 
 def docker(*args, timeout=20):
@@ -64,7 +66,7 @@ class MeterLost(Exception):
 
 class Trial:
     def __init__(self, path):
-        self.trace = path/'connect'
+        self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = False
         self.ids = []
@@ -214,31 +216,18 @@ class Trial:
         except (OSError, RuntimeError, sp.TimeoutExpired) as exc:
             raise MeterLost('missing acknowledgement') from exc
 
-    def begin(self):
+    def begin(self, omit=False):
         require(not self.stopped and self.boundaries == ['pre'], 'missing start control')
-        self.roles = {}
-        for uid in range(12001, 12005):
-            path = f'/roles/{uid}/join'
-            if uid == 12002:
-                with self.trace.open('xb') as err:
-                    self.roles[uid] = self.process(uid, 'strace', '-f', '-qq', '-e',
-                                                   'trace=socket,connect', '--', path, err=err)
-            elif uid == 12003:
-                # The shell is replaced in-place. The same UID may cancel only
-                # this disposable gateway in this container's PID namespace.
-                self.roles[uid] = self.process(uid, '/bin/sh', '-ec',
-                                               'echo "$$"; exec /roles/12003/join')
-                self.gateway_pid = line(self.roles[uid], 'gateway pid')
-                require(re.fullmatch(r'[1-9]\d{0,6}', self.gateway_pid) and
-                        int(self.gateway_pid) > 1, 'gateway pid')
-            else:
-                self.roles[uid] = self.process(uid, path)
+        self.watch.open(self)
+        self.roles = {uid: self.watch.launch(self, uid, 'omit' if omit and uid == MISSING else 'watch')
+                      for uid in ROLES}
         for uid, p in self.roles.items():
             expect(p, f'PRE uid={uid} gid={uid} extra_fds=0 peers=3 files=EACCES unix=EACCES')
         self.broker = self.roles[12001]
         expect(self.broker, 'ALL_LOCKED roles=4')
         self.positive()
         self.ping()
+        self.watch.check_all(self, 1)
         require(self.counters() == self.before, 'traffic before grant')
         print('ALL_LOCKED roles=4 traffic_before_grant=0')
 
@@ -302,6 +291,7 @@ class Trial:
         print('TAIL_RECEIVED validated=59 meter_exited=' + str(int(exited)))
         self.ping(reconcile=True)
         require(not self.handoff and not self.stopped, 'handoff state')
+        self.watch.check_all(self, 2)
         self.handoff = True
         send(gateway, b'C')
 
@@ -313,6 +303,7 @@ class Trial:
         self.waiting = True
         self.advance(b'M')
         expect(self.broker, 'IN_FLIGHT roles=4 checked=4')
+        self.watch.check_all(self, 2)
         self.positive()
         if mode in ('partial', 'late', 'silent', 'normal', 'missing_post'):
             self.receive_prefix()
@@ -330,7 +321,7 @@ class Trial:
             if end:
                 expect(self.roles[uid], end)
             finish(self.roles[uid], str(uid))
-        trace_check(self.trace)
+        self.watch.check_all(self, 3, final=True)
         self.positive()
         self.finish_origin()
         self.positive()
@@ -353,7 +344,8 @@ class Trial:
 
         # Only expose a manual-review signal after full delivery, all process
         # completions and an independently reconciled packet ledger.
-        require(self.boundaries == ['pre', 'post'] and not self.stopped and self.origin_verified,
+        require(self.boundaries == ['pre', 'post'] and not self.stopped and self.origin_verified
+                and self.watch.complete,
                 'incomplete controls')
         return observation
 
@@ -405,7 +397,7 @@ def verify_cancel(trial, mode):
         role = trial.roles[uid]
         code = role.wait(timeout=8)
         require(code in codes and not role.stdout.read(1), f'unexpected role {uid} code={code}')
-    trace_check(trial.trace)
+    trial.watch.check_all(trial, 2, final=True)
     if late:
         trial.finish_origin()
     else:
@@ -445,6 +437,9 @@ def run(image, mode):
             try:
                 trial.start(image, observe_close=interrupted, capture_stop=mode == 'silent',
                             omit_pre=mode == 'missing_pre')
+                if mode in ('duplicate', 'missing_trace'):
+                    stopped_trace(trial, mode, send, line, expect, finish)
+                    return
                 trial.begin()
                 if mode == 'before':
                     lose_meter(trial)
@@ -463,6 +458,7 @@ def run(image, mode):
                     require(all(p.poll() is None for p in [trial.server, *trial.roles.values()]),
                             'unrelated failure')
                     trial.owner('test', '!', '-e', '/tmp/key-owner/request')
+                    close_ungranted(trial, True)
                     trial.verify_canary(2)
                     trial.finish_canary()
                     print('METER_STOP missing_ack grants=0 packets=0 requests=0')
@@ -473,14 +469,17 @@ def run(image, mode):
                         'unexpected completed observation')
                 print('SPLIT_PASS body=59 result=manual_review_required')
         finally:
+            if sys.exc_info()[0] is not None:
+                diagnose(trial.watch.path)
             trial.remove()
-        print('CLEAN containers_removed=3')
+            print('CLEAN containers_removed=3')
 
 
 if __name__ == '__main__':
     os.umask(0o077)
     require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
-    for case in ('missing_pre', 'before', 'pending', 'partial', 'late', 'silent', 'missing_post', 'normal'):
+    for case in ('duplicate', 'missing_trace', 'normal', 'missing_pre', 'before', 'pending',
+                 'partial', 'late', 'silent', 'missing_post'):
         run(sys.argv[1], case)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
-          'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1')
+          'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1')

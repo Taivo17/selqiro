@@ -45,9 +45,13 @@ def measure(trial, phase, omit, send, line):
     if pre:
         require(not trial.grants and not hasattr(trial, 'roles'), 'late start control')
     else:
-        require(trial.grants == 1 and all(p.poll() is not None for p in trial.roles.values())
-                and trial.server.poll() is not None, 'work not finished')
-        send(sensor, b'E')
+        # A stopped trial can only attest to an empty work interval. It
+        # remains stopped even after a successful post-control.
+        empty = trial.grants == 0 and trial.stopped and not omit
+        require((trial.grants == 1 or empty) and
+                all(p.poll() is not None for p in trial.roles.values()) and
+                trial.server.poll() == 0, 'work not finished')
+        send(sensor, b'N' if empty else b'E')
         require(line(sensor, 'work boundary') == 'POST_READY', 'end barrier')
     before = trial.counters()
     # A disposable uid, never a gateway uid. Only its two connect calls are traced.

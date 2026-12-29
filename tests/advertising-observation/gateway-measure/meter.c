@@ -216,7 +216,7 @@ int main(void) {
     int fd=open_meter(index);
     struct flow s={.calibration=1},work={0};
     struct counters work_start={0},work_end={0};
-    int done=0;
+    int done=0,empty=0;
     unsigned seq=0,checked=0;
     puts("READY");
     for(;;) {
@@ -233,7 +233,7 @@ int main(void) {
             continue;
         }
         if(s.calibration==2) {
-            CHECK(c=='Z' || c=='z',"end-control");
+            CHECK(c=='Z' || (!empty && c=='z'),"end-control");
             receipt(fd,index,&s,&before,c=='z');
             done=1;
             continue;
@@ -242,9 +242,14 @@ int main(void) {
             CHECK(c=='F',"finish-only");
             break;
         }
-        if(c=='E') {
-            CHECK(seq && checked==1,"work-end");
+        if(c=='E' || c=='N') {
+            // N concludes a stopped, ungranted trial. It cannot authorize
+            // a page or replace the snapshot required by the normal path.
+            empty=c=='N';
+            CHECK(seq && checked==(empty ? 0u : 1u),"work-end");
             work_end=barrier(fd,index,&s,before);
+            if(empty) CHECK(!s.frames && !s.packets && !s.reported &&
+                            s.fault==NORMAL,"traffic-without-grant");
             work=s;
             before=work_end;
             s=(struct flow){.calibration=2};
@@ -274,11 +279,17 @@ int main(void) {
     }
     // Do not admit any packet after the final control.
     barrier(fd,index,&s,before);
-    CHECK(close(fd)==0 && !s.frames && work.syn==1 && work.reply==1 &&
-          work.sent_data && work.received_data,"incomplete");
+    CHECK(close(fd)==0 && !s.frames,"incomplete");
     CHECK(work.packets==work.reported && work_end.rx-work_start.rx==work.packets &&
           work_end.tx-work_start.tx==work.packets,"counter-mismatch");
     CHECK(work.fault==NORMAL,"unexpected-injection");
+    if(empty) {
+        CHECK(!work.frames && !work.packets && work_end.rx==work_start.rx &&
+              work_end.tx==work_start.tx,"nonempty-work");
+        puts("METER_EMPTY packets=0 rx=0 tx=0 drops=0");
+        return 0;
+    }
+    CHECK(work.syn==1 && work.reply==1 && work.sent_data && work.received_data,"incomplete");
     printf("METER_PASS syn=1 forbidden=0 unexpected=0 packets=%u rx=%llu tx=%llu drops=0\n",
            work.packets,work_end.rx-work_start.rx,work_end.tx-work_start.tx);
     return 0;

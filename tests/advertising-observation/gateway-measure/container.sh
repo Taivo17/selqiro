@@ -13,6 +13,7 @@ git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/s
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
 python3 -IB "$work/test_calibration.py"
+python3 -IB "$work/test_trace_stream.py"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)
@@ -21,7 +22,7 @@ mkdir "$stage/build"
 git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolation/lockdown.c \
   gateway-startup/{Dockerfile,owner.mjs,build.sh,probe.c,worker.cjs} \
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
-  gateway-measure/{meter.c,calibration.c,canary.mjs,waiting.mjs,loopback.sh} | tar -xf - -C "$stage/build"
+  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
@@ -38,9 +39,11 @@ RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
     /build/gateway-measure/meter.c -o /opt/meter && \
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
-    /build/gateway-measure/calibration.c -o /opt/calibration
+    /build/gateway-measure/calibration.c -o /opt/calibration && \
+    cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
+    /build/gateway-measure/watch.c -o /opt/watch
 COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/loopback.sh /opt/fixture/
-RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration
+RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"

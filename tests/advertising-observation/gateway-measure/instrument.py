@@ -51,6 +51,25 @@ edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb
     if(!n) fail();'''),
 ])
 edit('link.c', '4b7bf2d433d49df6874942cb31f31a3bd49f42ca7181ffdfc1204a8f67058447', [
+    # Bind the transfer to one kernel socket. Keep the cookie inside the
+    # existing broker/gateway channel, between the T and D protocol bytes.
+    ('static val transfer(val env,val info) {', '''static uint64_t socket_identity(int fd) {
+    uint64_t cookie=0;
+    socklen_t len=sizeof(cookie);
+    ASSERT(getsockopt(fd,SOL_SOCKET,SO_COOKIE,&cookie,&len)==0 &&
+           len==sizeof(cookie) && cookie!=0);
+    return cookie;
+}
+static val transfer(val env,val info) {'''),
+    ('    ASSERT(sendmsg(4,&msg,MSG_NOSIGNAL)==1);',
+     '''    ASSERT(sendmsg(4,&msg,MSG_NOSIGNAL)==1);
+    uint64_t cookie=socket_identity(fd);
+    ASSERT(write(4,&cookie,sizeof(cookie))==(ssize_t)sizeof(cookie));'''),
+    ('    int flags=fcntl(fd,F_GETFL);',
+     '''    uint64_t cookie=0;
+    ASSERT(read(3,&cookie,sizeof(cookie))==(ssize_t)sizeof(cookie));
+    ASSERT(socket_identity(fd)==cookie);
+    int flags=fcntl(fd,F_GETFL);'''),
     # Broker, gateway and analyzer cannot create TCP or UDP sockets.
     ('    ASSERT(socket(AF_INET,SOCK_STREAM,0)==-1 && errno==EPERM);',
      '''    ASSERT(socket(AF_INET,SOCK_STREAM,0)==-1 && errno==EPERM);
@@ -72,7 +91,19 @@ edit('origin.mjs', '8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc
       finished=true;
       process.stdout.write('TAIL_SENT body=27\n');
     }"""),
-    ("['request','release','stop']", "['request','prefix','release','stop']"),
+    ("['request','release','stop']", "['request','prefix','release','stop','idle']"),
+    ("const poll=setInterval(()=>{", r"""const poll=setInterval(()=>{
+  if (marker('idle')) {
+    const empty=()=>tcp===0 && tls===0 && http===0 && valid===0 && !pending && !finished &&
+      !['request','prefix','release','stop'].some(marker);
+    if (!empty()) fail();
+    clearInterval(poll);
+    server.close(error=>{
+      if (error || !empty()) fail();
+      process.stdout.write('ORIGIN_EMPTY tcp=0 tls=0 valid_get=0\n',err=>process.exit(err?62:0));
+    });
+    return;
+  }"""),
     ("!req.complete || marker('release')", "!req.complete || marker('prefix') || marker('release')"),
     ("  if (pending && marker('release')) {", """  if (pending && !pending.headersSent && marker('prefix')) {
     if (marker('release') || body.length!==59) fail();"""),

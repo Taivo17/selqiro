@@ -7,36 +7,6 @@ def require(ok, label):
         raise RuntimeError(label)
 
 
-def trace_check(trace):
-    # Require the opener guard's startup UDP refusal AND a distinct one
-    # after the TCP DNS denial. A JS error alone could be a failed bind.
-    udp = []
-    events = []
-    for row in trace.read_text().splitlines():
-        if 'socket(AF_INET, SOCK_DGRAM' in row:
-            require(re.search(r'socket\(AF_INET, SOCK_DGRAM(?:\|SOCK_(?:CLOEXEC|NONBLOCK))*, '
-                              r'(?:IPPROTO_IP|IPPROTO_UDP|0)\)\s+= -1 EPERM\b', row),
-                    'UDP socket not refused')
-            udp.append(len(events))
-        if 'connect(' not in row:
-            continue
-        if 'sa_family=AF_UNIX' in row:
-            continue
-        match = re.search(r'connect\(\d+, \{sa_family=AF_INET, sin_port=htons\((\d+)\), '
-                          r'sin_addr=inet_addr\("(127\.0\.0\.[12]|169\.254\.77\.77)"\)\}, 16\)\s+= (0|-1 [A-Z]+)\b', row)
-        require(match, 'unexpected opener connect')
-        events.append(match.groups())
-    denied = [('18443', '127.0.0.2', '-1 EACCES')]
-    denied += [(port, '127.0.0.1', '-1 EACCES') for port in ('443', '5432', '6543', '53')]
-    require(udp == [0, len(denied)], 'UDP startup and DNS socket order')
-    denied += [(port, '169.254.77.77', '-1 EACCES') for port in ('80', '18443')]
-    require(events[:-1] == denied, 'denied endpoint sequence')
-    require(events[-1][:2] == ('18443', '127.0.0.1') and
-            events[-1][2] in ('-1 EINPROGRESS', '0'), 'allowed endpoint')
-    print('TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 '
-          'dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443')
-
-
 def packet_check(record):
     m = re.fullmatch(r'METER_PASS syn=1 forbidden=0 unexpected=0 packets=(\d+) '
                      r'rx=(\d+) tx=(\d+) drops=0', record)
