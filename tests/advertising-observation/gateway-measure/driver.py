@@ -21,6 +21,7 @@ from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
+from log_audit import audit_logs
 from interruption import INTERRUPTIONS
 from review_trial import REVIEWS, review, report, concurrent_reviews
 from approval_probe import Approval, ApprovalStopped, EDITS, close_stale
@@ -40,13 +41,15 @@ class Trial(FixtureOwners):
         self.origin_verified = False
         self.ids = []
         self.procs = []
+        self.log_probes = 0
+        self.log_scanned = False
         self.sequence = self.checks = self.grants = 0
         self.canary = self.sample = None
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False, capture_stop=False, omit_pre=False, redirect=None):
-        opts = ['--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+    def start(self, image, observe_close=False, omit_pre=False, redirect=None):
+        opts = ['--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
                           '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
@@ -55,9 +58,9 @@ class Trial(FixtureOwners):
         require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
         self.ids.append(self.cid)
         docker('start', self.cid)
-        fmt = ('{{.Image}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}}'
+        fmt = ('{{.Image}} {{.HostConfig.LogConfig.Type}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}}'
                '{{range .Mounts}}{{if ne .Type "tmpfs"}} extra{{end}}{{end}}')
-        require(docker('inspect', '-f', fmt, self.cid) == image+' none true', 'target config')
+        require(docker('inspect', '-f', fmt, self.cid) == image+' none none true', 'target config')
         # Short-lived setup shares only the isolated network. Remove it
         # before creating any fixture key, database or role.
         setup = docker('create', *opts, '--user', '0:0', '--cap-add', 'NET_ADMIN',
@@ -66,7 +69,7 @@ class Trial(FixtureOwners):
                        image, '/opt/fixture/loopback.sh')
         require(re.fullmatch('[0-9a-f]{64}', setup), 'setup id')
         self.ids.append(setup)
-        require(docker('inspect', '-f', fmt, setup) == image+' container:'+self.cid+' true',
+        require(docker('inspect', '-f', fmt, setup) == image+' none container:'+self.cid+' true',
                 'setup config')
         require(docker('start', '-a', setup) == 'LOOPBACK_READY', 'address policy')
         require(docker('inspect', '-f', '{{.State.Status}} {{.State.ExitCode}}', setup)
@@ -92,9 +95,9 @@ class Trial(FixtureOwners):
                           '--pids-limit', '4', '--entrypoint', '/opt/meter', image)
         require(re.fullmatch('[0-9a-f]{64}', self.mid), 'observer id')
         self.ids.append(self.mid)
-        require(docker('inspect', '-f', fmt, self.mid) == image+' container:'+self.cid+' true',
+        require(docker('inspect', '-f', fmt, self.mid) == image+' none container:'+self.cid+' true',
                 'observer config')
-        self.sensor = launch(['start', '-a', '-i', self.mid], sp.PIPE if capture_stop else sys.stderr)
+        self.sensor = launch(['start', '-a', '-i', self.mid])
         self.procs.append(self.sensor)
         expect(self.sensor, 'READY')
         print('METER_READY target_network=none observer_shared_net_only=1')
@@ -405,7 +408,6 @@ def run(image, case):
             interrupted = mode in ('pending', 'partial')
             try:
                 trial.start(image, observe_close=interrupted,
-                            capture_stop=mode == 'silent' or mode in LEDGER_FAULTS,
                             omit_pre=mode == 'missing_pre',
                             redirect=mode if mode in REDIRECTS else None)
                 if mode in ('duplicate', 'missing_trace'):
@@ -462,17 +464,24 @@ def run(image, case):
                         'unexpected completed observation')
                 print('SPLIT_PASS body=59 result=manual_review_required')
         finally:
-            if sys.exc_info()[0] is not None:
-                diagnose(trial.watch.path)
-            trial.remove()
+            try:
+                if sys.exc_info()[0] is not None:
+                    diagnose(trial.watch.path)
+                else:
+                    audit_logs(trial, case)
+            finally:
+                trial.remove()
             print('CLEAN containers_removed=3')
 
 
-def regression():
-    for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+REGRESSION = ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
-                 *INTERRUPTIONS):
+                 *INTERRUPTIONS)
+
+
+def regression():
+    for case in REGRESSION:
         run(sys.argv[1], case)
 
 

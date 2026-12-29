@@ -10,7 +10,14 @@ class FixtureOwners:
         result = docker('exec', '--user', f'{uid}:{uid}', self.cid, '/usr/bin/env', '-i',
                         'PATH=/usr/local/bin:/usr/bin:/bin', 'LANG=C', 'TZ=UTC', 'HOME=/tmp',
                         '/usr/local/bin/node', '/opt/fixture/owner.mjs', *args, timeout=timeout)
+        if uid == 1000 and len(args) == 3 and args[0] == 'db-stop':
+            require(result == 'LOG_DB_CLEAN', 'missing log evidence')
+            return
         if uid == 1000 and len(args) == 3 and args[0] == 'db-check':
+            if args[2] in ('prepare', 'prepare_review', 'recover'):
+                require(result.endswith(' PROBED'), 'missing privacy probe')
+                self.log_probes += 1
+                return result.removesuffix(' PROBED')
             return result
         require(result == 'OK', 'owner check')
 
@@ -43,10 +50,16 @@ class FixtureOwners:
         finish(self.canary, 'canary')
         print(record)
 
+    def stop_database(self, arrivals):
+        require(not self.log_scanned, 'duplicate log scan')
+        recovered = bool(self.approval and self.approval.interrupt)
+        self.control(1000, 'db-stop', str(arrivals), str(int(recovered)))
+        self.log_scanned = True
+
     def cleanup_owners(self, arrivals=8):
         require(self.checks == 8, 'owner totals')
         require(arrivals in (8, 12, 14), 'owner arrivals')
-        self.control(1000, 'db-stop', str(arrivals))
+        self.stop_database(arrivals)
         self.owner('rm', '/tmp/fixture-ca.pem')
         self.control(12010, 'key-stop')
         self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '

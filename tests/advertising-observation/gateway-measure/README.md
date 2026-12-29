@@ -526,6 +526,38 @@ ning teatama vastavalt `counter-reset` või `unattributed`. Üldine
 ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
 `METER_PASS` ega `SPLIT_PASS` rida, uut luba ega korduspäringut.
 
+## Katselogide privaatsus
+
+Kõik 30 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
+konteineril logide salvestamine välja lülitatud ja seadet kontrollitakse
+enne kasutamist. Protsesside juhtteated peavad vastama protokollile.
+Töötajate veaväljund on suletud logimisele. Nelja vaatleja ajutistes
+jälgedes on Linuxi protsesside ja rollide numbrid, sündmused ja loendurid.
+Jäljed loetakse enne ajutise kataloogi kustutamist uuesti üle. Oodatud
+mõõtmisvead kontrollitakse eraldi. Üle jäänud väljund peatab katse.
+
+Kõigis 17 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
+reklaamija, pealkirja, kirjelduse ning omaniku ja profiili tunnuseid.
+Viis tahtlikku vigast päringuparameetrit tekitavad serveris vead.
+Katse nõuab, et iga väärtus oleks andmebaasikliendi saadud veateates.
+Kuues avariitaaste katses korratakse proove pärast taaskäivitamist.
+Kokku peab olema 115 sellist viga. Veateateid ei trükita.
+
+PostgreSQL-i ühenduste ja avariitaaste tõendid peavad alles jääma.
+SQL-lauseid, parameetreid ja tavapäraste vigade tekste ei logita.
+Pärast taaskäivitamist peab sama logifaili algus säilima muutumatuna.
+Pärast lõplikku seiskamist kontrollib omanik kogu privaatset logifaili
+enne kustutamist, ka varakult peatunud katsetes. Otsitakse sihtaadresse,
+sisutähiseid, veebilehe näidisteksti, UUID-sid ja valitud kodeeringuid.
+Puudulik logi või puuduv kontrollitulemus ei sobi.
+
+Katsejuhi kogu väljund hoitakse enne avaldamist mälus. Lubatud ridade
+väljad ja väärtused on failis `log_schema.py`. Tundmatu rida, vale
+`LOG_PASS` või ootamatu veaväljund jätab kogu aruande avaldamata.
+Veaotsinguks saab näidata ainult kindlaid lähtefailide nimetusi ja
+reanumbreid. Katse ei hõlma WAL-i sisu, kõiki võimalikke kodeeringuid,
+GitHubi taristu siselogisid ega Productionit.
+
 ## Kuidas tulemust hinnata
 
 Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`

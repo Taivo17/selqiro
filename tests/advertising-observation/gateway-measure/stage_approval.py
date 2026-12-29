@@ -86,9 +86,14 @@ def instrument(owner):
     # Reuse the already verified db-check socket. Do not emit a receipt
     # until both the connection close and the owner's arrival audit succeed.
     edits = [
-        ('    assert.equal(arrivals(),8);', """    const count=process.argv[3]??'8';
-    assert.ok(['8','12','14'].includes(count) && process.argv.length<=4);
-    assert.equal(arrivals(),Number(count));"""),
+        ('log_line_prefix=fixture-",', """log_line_prefix=fixture-"+(await import('/opt/approval/private_log.mjs')).pgPrivacy,"""),
+        ('    assert.equal(arrivals(),8);', """    const [count,recovery]=process.argv.slice(3);
+    assert.ok(process.argv.length===5 && ['0','1'].includes(recovery));
+    assert.ok(['2','3','6','8','12','14'].includes(count));
+    assert.equal(arrivals(),Number(count));
+    const {scanLog}=await import('/opt/approval/private_log.mjs');
+    assert.equal(scanLog(db,Number(count),recovery==='1'),true);
+    receipt='LOG_DB_CLEAN';"""),
         ('async function database() {', """let stage='owner', receipt='OK';
 async function database(index,action=process.argv[4]) {"""),
         ("  assert.equal(op,'db-check');", """  if(op==='db-restart') {
@@ -118,6 +123,7 @@ async function database(index,action=process.argv[4]) {"""),
       assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED',
         'RECHECK EARLY','RECHECK PAIRED_RUNNING','RECHECK FINISHED','RECHECK AWAITING','RECHECK THREAT',
         'RECHECK FAILED','RECHECK CONFIRMED','RECHECK UNPROVEN'].includes(receipt));
+      if(['prepare','prepare_review','recover'].includes(action)) receipt+=' PROBED';
       stage='close';
     }"""),
         (r"  process.stdout.write('OK\n');", r"  process.stdout.write(receipt+'\n');"),
@@ -127,7 +133,7 @@ async function database(index,action=process.argv[4]) {"""),
     process.stderr.write('RESTART_STOP line='+line+'\n',()=>process.exit(61));
   } else if(op==='db-check' && process.argv.length>4) {
     const sqlstate=typeof error?.code==='string' && /^[A-Z0-9]{5}$/.test(error.code)?error.code:'none';
-    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check|second_ad|shared_url)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check|second_ad|shared_url|private_log)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
     process.stderr.write('AUTH_STOP stage='+stage+' sqlstate='+sqlstate+' line='+line+'\n',
       ()=>process.exit(61));
   } else process.exit(61);

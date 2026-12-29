@@ -19,6 +19,8 @@ python3 -IB "$work/test_redirect.py"
 python3 -IB "$work/test_approval.py"
 python3 -IB "$work/test_interruption.py"
 python3 -IB "$work/test_review.py"
+python3 -IB "$work/test_log_guard.py"
+node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
@@ -40,7 +42,7 @@ python3 -IB "$work/stage_approval.py" "$stage/build"
 for file in direct_receipt.sql direct_binding.sql; do
   git show "HEAD:$work/$file" > "$stage/build/approval/$file"
 done
-for module in approval pending restart_owner review_check second_ad shared_url; do
+for module in approval pending restart_owner review_check second_ad shared_url private_log; do
   git show "HEAD:$work/$module.mjs" > "$stage/build/approval/$module.mjs"
 done
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
@@ -49,6 +51,7 @@ cat >> "$stage/build/Dockerfile" <<'DOCKER'
 USER root
 COPY --chown=1000:1000 approval/ /opt/approval/
 RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/approval && \
+    node --check /opt/approval/private_log.mjs && \
     node --check /opt/approval/approval.mjs && node --check /opt/approval/pending.mjs && \
     node --check /opt/approval/second_ad.mjs && node --check /opt/approval/shared_url.mjs && \
     node --check /opt/approval/restart_owner.mjs && node --check /opt/approval/review_check.mjs
@@ -76,4 +79,4 @@ docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
 echo "MEASURE_IMAGE $image"
-python3 -I -B "$work/driver.py" "$image"
+python3 -I -B "$work/log_guard.py" "$image"

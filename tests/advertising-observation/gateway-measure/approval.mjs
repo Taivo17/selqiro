@@ -2,11 +2,12 @@
 // No test selector, URL, identity or credential enters a worker.
 import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
+import {creative, probeLog} from './private_log.mjs';
 import {prepareSecond} from './second_ad.mjs';
 import {arm, settle, verifyPending} from './pending.mjs';
 import {randomUUID as uuid} from 'node:crypto';
 import {setup, source, fields, readyDraft, save, submitV2, decideV2, claimLink,
-  finishLink, noMatch, readLink, admin, invoke} from './tests/advertising-review-hardening/sql/fixture.mjs';
+  finishLink, noMatch, readLink, admin, ids, invoke} from './tests/advertising-review-hardening/sql/fixture.mjs';
 import {installTestBridge} from './tests/advertising-observation/sql/fixture.mjs';
 
 const original = 'https://shop.example.com/offer';
@@ -37,7 +38,7 @@ async function prepare(db,extended) {
     // Real same-URL cooldown, before A's lease or the first worker exists.
     await wait(60100);
   }
-  const draft = await readyDraft(db, {creative:fields({destinationUrl:original})});
+  const draft = await readyDraft(db, {creative:fields({...creative,destinationUrl:original})});
   const pending = (await submitV2(db,draft)).review;
   assert.equal(pending.status, 'pending');
   const requestId = uuid();
@@ -81,6 +82,7 @@ async function binding(db) {
       to_regclass('advertising_observation_private.second_ad') IS NOT NULL paired,
       advertising_review_private.is_current(r) AS current_draft,
       advertising_review_private.projection(r)->>'status' AS projected,
+      d.fields::jsonb->'fields' @> $3::jsonb AS marked,
       d.revision AS saved_revision, d.fields::jsonb->'fields'->>'destinationUrl' AS url,
       j.state, j.error, j.result IS NULL AS cleared, h.ticket IS NOT NULL AS held,
       (SELECT count(*)::int FROM advertising_review_private.commands WHERE kind='decide') decisions,
@@ -92,6 +94,7 @@ async function binding(db) {
     JOIN advertising_review_private.reviews r ON r.id=p.review_id AND r.version=p.approved_version
       AND r.draft_revision=p.revision AND r.status='approved' AND r.decided_by=$1
     JOIN advertising_drafts_private.drafts d ON d.identity_id=r.identity_id AND d.user_id=r.user_id
+      AND r.user_id=$4 AND r.identity_id=$5
       AND d.draft_id=r.draft_id AND d.photo_id=r.photo_id
     JOIN advertising_link_safety_private.jobs j ON j.id=p.check_id AND j.review_id=p.review_id
       AND j.draft_revision=p.revision AND j.snapshot_sha256=r.snapshot_sha256
@@ -99,7 +102,8 @@ async function binding(db) {
     JOIN advertising_observation_private.reservations a ON a.check_id=j.id
       AND a.reservation_id=p.reservation_id AND a.expires_at>clock_timestamp()
     LEFT JOIN advertising_observation_private.destination_hold h
-      ON h.destination_sha256=j.destination_sha256`,[admin.user,original]);
+      ON h.destination_sha256=j.destination_sha256`,[admin.user,original,JSON.stringify(creative),ids.user,ids.identity]);
+  assert.equal(row.marked,true);
   const ads = row.paired ? 2 : 1;
   assert.deepEqual([row.decisions,row.jobs,row.reservations,row.uses,row.hops], [ads,ads,1,1,0]);
   row.args = [admin.user,admin.identity,row.review_id,row.approved_version,row.revision,row.check_id];
@@ -149,7 +153,7 @@ async function check(db,b,restarted=false) {
 async function change(db,b,target) {
   const next = uuid();
   const value = {draftId:b.draft_id,photoId:b.photo_id,contentRevision:uuid(),
-                 fields:fields({destinationUrl:target})};
+                 fields:fields({...creative,destinationUrl:target})};
   const saved = await save(db,b.saved_revision,next,value);
   assert.equal(saved.outcome,'applied');
   const changed = await binding(db);
@@ -186,6 +190,11 @@ export async function runApproval(client, action) {
     return 'RECHECK '+await runReview(db,action.slice(7));
   } else assert.ok(['inspect','edit','restore','arm','deny','release','replay','recover','reread'].includes(action));
   const b = await binding(db);
+  if (setupNeeded || action==='recover') {
+    // Deliberately provoke an error carrying fixture markers in this session.
+    // Probe only after confirming the corresponding stored fields and actor.
+    assert.equal(await probeLog(client),true);
+  }
   if (action==='arm') {
     assert.equal(await check(db,b),'CURRENT');
     await arm(db,b,one);

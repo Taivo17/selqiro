@@ -1,6 +1,7 @@
 // Disposable cluster only. The business owns B, the same administrator reviews A and B.
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
+import {creative} from './private_log.mjs';
 import {ids, admin, fields, readyDraft, submitV2, decideV2, claimLink, finishLink,
   noMatch, readLink} from './tests/advertising-review-hardening/sql/fixture.mjs';
 
@@ -8,7 +9,7 @@ export async function prepareSecond(db, original) {
   assert.equal(process.getuid(), 1000);
   assert.equal(original, 'https://shop.example.com/offer');
   const draft = await readyDraft(db, {user:ids.businessUser, identity:ids.businessIdentity,
-    creative:fields({destinationUrl:original})});
+    creative:fields({...creative,destinationUrl:original})});
   const pending = (await submitV2(db,draft)).review;
   assert.equal(pending.status, 'pending');
   const requestId = uuid();

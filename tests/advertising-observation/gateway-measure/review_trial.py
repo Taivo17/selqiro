@@ -91,8 +91,8 @@ def separate_run(image,case):
     # One fresh Python driver per case. No shared container, route, target
     # filesystem or counter. Keep each complete case log together.
     run = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image,case],
-                 stdin=sp.DEVNULL, stdout=sp.PIPE, text=True)
-    require(run.stdout.startswith('CASE '+case+'\n') and
+                 stdin=sp.DEVNULL, stdout=sp.PIPE, stderr=sp.PIPE, text=True)
+    require(not run.stderr and run.stdout.startswith('CASE '+case+'\n') and
             run.stdout.endswith('CLEAN containers_removed=3\n') and run.returncode==0,
             'review controller stopped: '+case)
     return run.stdout

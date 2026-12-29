@@ -2,6 +2,7 @@
 // networkless container. Neither a database connection nor a fresh initdb
 // is allowed here. The next owner's SQL check verifies the recovered rows.
 import assert from 'node:assert/strict';
+import {pgPrivacy} from './private_log.mjs';
 import {existsSync, readFileSync} from 'node:fs';
 
 export async function restartFixture({ctl, data, db, socket, arrivals, file}) {
@@ -26,11 +27,15 @@ export async function restartFixture({ctl, data, db, socket, arrivals, file}) {
   }
 
   const before = instance();
-  const offset = file(log, 0o600).size;
+  const beforeLog = file(log, 0o600);
+  const offset = beforeLog.size;
+  assert.ok(offset > 0 && offset <= 1024*1024);
+  const prefix = readFileSync(log).subarray(0,offset);
+  assert.equal(prefix.length,offset);
   ctl('pg_ctl', '-D', data, '-m', 'immediate', '-w', 'stop');
   assert.ok(!existsSync(pidfile));
   ctl('pg_ctl', '-D', data, '-l', log, '-o',
-      "-h '' -p 5432 -k "+db+" -c unix_socket_permissions=0700 -c log_connections=on -c log_line_prefix=fixture-",
+      "-h '' -p 5432 -k "+db+" -c unix_socket_permissions=0700 -c log_connections=on -c log_line_prefix=fixture-"+pgPrivacy,
       '-w', 'start');
   const after = instance();
   assert.notEqual(after.pid, before.pid);
@@ -38,8 +43,11 @@ export async function restartFixture({ctl, data, db, socket, arrivals, file}) {
   assert.equal(after.ino, before.ino);
 
   // Only inspect new server messages, never print the log or its contents.
-  file(log, 0o600);
-  const messages = readFileSync(log).subarray(offset).toString('utf8').split('\n');
+  const afterLog = file(log, 0o600);
+  assert.ok(beforeLog.dev===afterLog.dev && beforeLog.ino===afterLog.ino && afterLog.size<=1024*1024);
+  const full = readFileSync(log);
+  assert.ok(full.subarray(0,offset).equals(prefix));
+  const messages = full.subarray(offset).toString('utf8').split('\n');
   const expected = [
     /^fixture-LOG:\s+received immediate shutdown request$/,
     /^fixture-LOG:\s+database system was not properly shut down; automatic recovery in progress$/,

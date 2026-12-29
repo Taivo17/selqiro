@@ -23,12 +23,13 @@ def docker(*args, timeout=20):
         if stage:
             raise RuntimeError(stage[0].decode('ascii').strip())
     require(run.returncode == 0, f'docker {args[0]} code={run.returncode}')
+    require(not run.stderr, 'unexpected command diagnostics')
     return run.stdout.decode().strip()
 
 
 def launch(cmd, err=None):
     return sp.Popen(['docker', *cmd], stdin=sp.PIPE, stdout=sp.PIPE,
-                    stderr=err if err else sp.DEVNULL, bufsize=0)
+                    stderr=err if err is not None else sp.PIPE, bufsize=0)
 
 
 def line(process, label, timeout=12):

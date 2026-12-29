@@ -63,4 +63,5 @@ class Writer:
         answer = self.receipt()
         require(answer == ('AUTH HELD' if deny else 'AUTH CURRENT'), 'settlement result')
         finish(p, 'approval writer')
+        require(not p.stderr.read(1), 'unexpected writer diagnostics')
         return answer.split()[1]
