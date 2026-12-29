@@ -41,9 +41,10 @@ class FixtureOwners:
         finish(self.canary, 'canary')
         print(record)
 
-    def cleanup_owners(self):
+    def cleanup_owners(self, arrivals=8):
         require(self.checks == 8, 'owner totals')
-        self.control(1000, 'db-stop')
+        require(arrivals in (8, 12, 14), 'owner arrivals')
+        self.control(1000, 'db-stop', str(arrivals))
         self.owner('rm', '/tmp/fixture-ca.pem')
         self.control(12010, 'key-stop')
         self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '

@@ -6,6 +6,9 @@ import subprocess
 import sys
 import tarfile
 
+sys.path.append(str(Path(__file__).resolve().parent))
+import stage_review
+
 
 BASE = '58c8ca412f1577c7345b7296f3df9b983dc8a214'
 BRIDGE = 'tests/advertising-observation/sql/fixture.mjs'
@@ -20,6 +23,7 @@ SQL = {
     'lookup-budget': 'changes', 'observation': 'candidate',
 }
 FILES = (
+    *stage_review.FILES,
     *(f'tests/advertising-{name}/sql/fixture.mjs' for name in
       ('server', 'review', 'review-decision', 'review-ai', 'mobile-image',
        'link-safety', 'review-hardening', 'observation')),
@@ -82,6 +86,9 @@ def instrument(owner):
     # Reuse the already verified db-check socket. Do not emit a receipt
     # until both the connection close and the owner's arrival audit succeed.
     edits = [
+        ('    assert.equal(arrivals(),8);', """    const count=process.argv[3]??'8';
+    assert.ok(['8','12','14'].includes(count) && process.argv.length<=4);
+    assert.equal(arrivals(),Number(count));"""),
         ('async function database() {', """let stage='owner', receipt='OK';
 async function database(index,action=process.argv[4]) {"""),
         ("  assert.equal(op,'db-check');", """  if(op==='db-restart') {
@@ -108,7 +115,9 @@ async function database(index,action=process.argv[4]) {"""),
       stage='approval';
       receipt=await (await import('/opt/approval/approval.mjs')).runApproval(client,action);
       stage='receipt';
-      assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED'].includes(receipt));
+      assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED',
+        'RECHECK EARLY','RECHECK RUNNING','RECHECK FINISHED','RECHECK AWAITING','RECHECK THREAT',
+        'RECHECK FAILED','RECHECK CONFIRMED','RECHECK UNPROVEN'].includes(receipt));
       stage='close';
     }"""),
         (r"  process.stdout.write('OK\n');", r"  process.stdout.write(receipt+'\n');"),
@@ -118,7 +127,7 @@ async function database(index,action=process.argv[4]) {"""),
     process.stderr.write('RESTART_STOP line='+line+'\n',()=>process.exit(61));
   } else if(op==='db-check' && process.argv.length>4) {
     const sqlstate=typeof error?.code==='string' && /^[A-Z0-9]{5}$/.test(error.code)?error.code:'none';
-    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
     process.stderr.write('AUTH_STOP stage='+stage+' sqlstate='+sqlstate+' line='+line+'\n',
       ()=>process.exit(61));
   } else process.exit(61);
@@ -138,4 +147,5 @@ if __name__ == '__main__':
     if build.name != 'build' or build.is_relative_to(Path.cwd().resolve()):
         raise SystemExit('expected a separate temporary build tree')
     dependencies(build / 'approval')
+    stage_review.assemble(build / 'approval')
     instrument(build / 'gateway-startup/owner.mjs')

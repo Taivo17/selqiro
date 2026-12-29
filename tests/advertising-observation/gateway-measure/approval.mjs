@@ -17,11 +17,12 @@ async function one(db, sql, args=[]) {
   return result.rows[0];
 }
 
-async function prepare(db) {
+async function prepare(db,extended) {
   await setup(db);
   for (const path of ['supabase/releases/advertising-lookup-budget-v1/changes.sql',
                       'supabase/releases/advertising-observation-v1/candidate.sql',
-                      'redirect-table.sql', 'tests/advertising-observation/gateway/destinationHold.sql']) {
+                      ...(extended ? ['review-schema.sql'] :
+                        ['redirect-table.sql', 'tests/advertising-observation/gateway/destinationHold.sql'])]) {
     await db.exec('BEGIN ISOLATION LEVEL READ COMMITTED;\n' + source(path) + '\nCOMMIT;');
   }
   await installTestBridge(db);
@@ -52,6 +53,14 @@ async function prepare(db) {
     REVOKE ALL ON `+obs+`.prior_decision FROM PUBLIC,anon,authenticated,service_role`);
   await one(db,'INSERT INTO '+obs+'.prior_decision VALUES(true,$1,$2,$3,$4,$5,$6) RETURNING singleton',
     [review.id,pending.version,requestId,draft.revision,claim.job.id,lease.reservationId]);
+  if (extended) {
+    await db.exec(`BEGIN;
+      CREATE TABLE advertising_observation_private.direct_plan(
+        fresh uuid PRIMARY KEY DEFAULT gen_random_uuid(), operation uuid);
+      REVOKE ALL ON advertising_observation_private.direct_plan FROM PUBLIC,anon,authenticated,service_role;
+      INSERT INTO advertising_observation_private.direct_plan DEFAULT VALUES;
+      `+source('direct_receipt.sql')+'\nCOMMIT;');
+  }
 }
 
 async function binding(db) {
@@ -153,12 +162,16 @@ export async function runApproval(client, action) {
   assert.equal(client.host,'/tmp/db-owner');
   assert.equal(client.user,'fixture');
   const db = {query:(...args)=>client.query(...args),exec:sql=>client.query(sql)};
-  assert(['prepare','inspect','edit','restore','arm','deny','release','replay','recover','reread'].includes(action));
-  if (action==='prepare') {
+  const setupNeeded = action==='prepare' || action==='prepare_review';
+  if (setupNeeded) {
     await db.exec('CREATE ROLE postgres NOLOGIN SUPERUSER; ALTER DATABASE postgres OWNER TO postgres');
   }
   await db.exec('SET ROLE postgres; SET search_path=pg_catalog');
-  if (action==='prepare') await prepare(db);
+  if (setupNeeded) await prepare(db,action==='prepare_review');
+  else if (action.startsWith('review_')) {
+    const {runReview} = await import('./review_check.mjs');
+    return 'RECHECK '+await runReview(db,action.slice(7));
+  } else assert.ok(['inspect','edit','restore','arm','deny','release','replay','recover','reread'].includes(action));
   const b = await binding(db);
   if (action==='arm') {
     assert.equal(await check(db,b),'CURRENT');

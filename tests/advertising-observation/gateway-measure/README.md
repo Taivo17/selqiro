@@ -2,12 +2,12 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 26 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 30 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
 ## Halduri varasema kinnituse kehtivus
 
-Tavakatses, kümnes ümbersuunamiskatses ja kahes aadressimuudatuse
+Tavakatses, neljateistkümnes ümbersuunamiskatses ja kahes aadressimuudatuse
 katses kasutab andmebaasi omanik Selqiro tegelikke SQL-funktsioone.
 Uus privaatne katsebaas sisaldab sünteetilisi kontosid, reklaami ja
 ohuleiuta Lookup-tulemust. Halduri otsus kinnitab reklaami kindlat
@@ -84,6 +84,48 @@ Uut halduriotsust, automaatset kinnituskordust ega võrguühendust ei tehta.
 Ainuüksi aegumine, puuduva rea viga ega juba salvestatud lõplik keeld
 katkestuse tõendiks ei sobi. Pooleli jäänud kontrolli hilisem lahendamine
 vajab eraldi katset.
+
+## Pooleli jäänud kontrolli lahendamine
+
+Neli lisakatset algavad samast kohalikust 302 vastusest. Igas katses
+peatub kirjutaja ning sama katsebaas läbib avariitaaste. Kahe uue kliendi
+lugemised peavad kinnitama, et vana luba on kasutuskõlbmatu. Seejärel
+kontrollitakse üht algse sihtlingi juhtumit. Iga katse kasutab omaette
+konteinereid, andmebaasi, nelja rolli ja sõltumatut mõõtjat.
+
+- Kohene kontrollitaotlus ja vana tõendi kinnitamine peavad ebaõnnestuma.
+  Üheminutiline ooteaeg möödub päriselt. Ka siis peab keeld säilima.
+- `observation_recheck` loob ühe uue töö samale kinnitatud versioonile
+  ja täpsele algsele aadressile. Tulemus ei tule vahemälust. Kasutatakse
+  mõlema päevaeelarve tegelikku arvestust ajutises PostgreSQL-is.
+  Kontrolliteenuse vastus on sünteetiline. Teist veebipäringut ei tehta.
+- Ohuleid ja teenusetõrge jätavad blokeeringu jõusse. Ka puhta tulemuse
+  salvestamise tehingus tehtud kinnitamine peab ebaõnnestuma. Järgmine
+  protsess kontrollib blokeeringut ja varjatud tulemust veel kord.
+  Vale kontrollitunnus, reklaamiversioon või õigusteta kasutaja ei sobi.
+- Halduri eraldi kinnitustehing kasutab olemasolevat `observation_confirm`
+  toimingut. Algsele aadressile lisab ainult selles katsebaasis
+  `direct_receipt.sql` samasse tehingusse täpse toimingu kviitungi.
+  Kinnituse vastus katkeb enne või pärast tehingu kinnitamist. Mõlemas
+  katses loeb uus klient üksnes sama toimingu tulemust. Puuduv kviitung
+  ei tõenda edu. Algset luba ei taastata ja uut võrguluba ei väljastata.
+
+| Katse | Lõpptulemus | Blokeering |
+| --- | --- | --- |
+| `review_threat` | Järelkontroll leidis ohu | Säilib |
+| `review_failure` | Kontrolliteenus tõrkus | Säilib |
+| `review_abort` | Ohuleiuta, kinnitustehing jäi pooleli | Säilib |
+| `review_confirmed` | Ohuleiuta, täpse uue kinnituse kviitung on olemas | Eemaldatud |
+
+`PRE_RECHECK` kirjeldab algse kaheksa ühenduse järel tõendatud seisu.
+`RECHECK_PASS` kirjeldab lõppseisu pärast kokku 12 või 14 ühendust
+privaatse Unix-pesa kaudu. Ühenduste koguarv peab klappima serverilogiga.
+Kuni kaks eraldi katset võivad ooteaja tõttu töötada varasemate katsetega
+samal ajal. Iga kontrolleri logi avaldatakse ühe tervikuna.
+
+See katse hõlmab ühe reklaami algset sihtaadressi ja sünteetilist
+haldurit. See ei tõenda välise teenuse hinnangu õigsust, veebilehe
+ohutust, haldusvaate toimimist ega Productioni paigaldust.
 
 ## Ümbersuunamise peatamine ühe loa piires
 
@@ -475,7 +517,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 26 katset nõuavad POLICY_READY
+katses `normal`. Kõik 30 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

@@ -22,6 +22,7 @@ from redirect_cases import REDIRECTS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
 from interruption import INTERRUPTIONS
+from review_trial import REVIEWS, review, report, concurrent_reviews
 from approval_probe import Approval, ApprovalStopped, EDITS, close_stale
 
 
@@ -33,6 +34,7 @@ class Trial(FixtureOwners):
     def __init__(self, path, mode, interrupt=None):
         has_review = mode in EDITS or mode in REDIRECTS or mode == 'normal'
         self.approval = Approval(mode, interrupt) if has_review else None
+        self.review_case = None
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = False
@@ -282,7 +284,8 @@ class Trial(FixtureOwners):
         self.finish_origin(mode)
         self.positive()
         require(self.checks == 8 and self.grants == 1, 'fixture totals')
-        self.cleanup_owners()
+        arrivals = review(self, self.review_case) if self.review_case else 8
+        self.cleanup_owners(arrivals)
         if not self.stopped:
             self.ping()
         audit(self, mode)
@@ -294,6 +297,8 @@ class Trial(FixtureOwners):
         self.finish_canary()
         if self.approval is not None:
             self.approval.verify(self)
+        if self.review_case:
+            report(self.review_case)
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         if mode not in REDIRECTS:
             print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
@@ -388,10 +393,13 @@ def verify_cancel(trial, mode):
 
 def run(image, case):
     # All three local 302 trials use exactly the same server and roles.
-    interrupt = INTERRUPTIONS.get(case)
+    interrupt = REVIEWS[case][0] if case in REVIEWS else INTERRUPTIONS.get(case)
     mode = 'redirect_local' if interrupt else case
     with tempfile.TemporaryDirectory() as tmp:
         trial = Trial(Path(tmp), mode, interrupt)
+        if case in REVIEWS:
+            trial.review_case = case
+            trial.approval.extended = True
         try:
             print('CASE '+case, flush=True)
             interrupted = mode in ('pending', 'partial')
@@ -460,15 +468,24 @@ def run(image, case):
             print('CLEAN containers_removed=3')
 
 
-if __name__ == '__main__':
-    os.umask(0o077)
-    require(len(sys.argv)==2 and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
+def regression():
     for case in ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
                  *INTERRUPTIONS):
         run(sys.argv[1], case)
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    require(len(sys.argv) in (2,3) and re.fullmatch('sha256:[0-9a-f]{64}',sys.argv[1]), 'image')
+    if len(sys.argv)==3:
+        require(sys.argv[2] in REVIEWS, 'invalid review')
+        run(sys.argv[1],sys.argv[2])
+        sys.exit(0)
+    concurrent_reviews(sys.argv[1], regression)
     print('MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 '
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
-          f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)}')
+          f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)} '
+          f'review_cases={len(REVIEWS)}')

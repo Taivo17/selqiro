@@ -20,6 +20,7 @@ class Approval:
         self.history = []
         self.reason = self.writer = None
         self.interrupt = interrupt
+        self.extended = False
 
     def redirect(self, trial, mode, reason):
         require(mode == self.mode and mode in REDIRECTS and reason == REDIRECTS[mode][2]
@@ -59,7 +60,7 @@ class Approval:
         else:
             action = 'inspect'
             if index == 0:
-                action = 'prepare'
+                action = 'prepare_review' if self.extended else 'prepare'
             elif index == 2:
                 action = EDITS[self.mode]
             elif index >= 6 and self.interrupt:
@@ -113,7 +114,8 @@ class Approval:
         if self.interrupt:
             print(f'RECOVERY_PASS phase={self.interrupt} fresh_clients=2 lease_unexpired=1 '
                   'raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0')
-        print(f'APPROVAL_PASS state={state} decisions=1 lookup_jobs=1 reservations=1 '
+        label = 'PRE_RECHECK' if self.extended else 'APPROVAL_PASS'
+        print(f'{label} state={state} decisions=1 lookup_jobs=1 reservations=1 '
               f'new_grants=0 replayed={int(not self.interrupt)} reread=1 published=0')
 
 
