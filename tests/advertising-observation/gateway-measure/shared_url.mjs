@@ -12,6 +12,9 @@ async function pair(db,a,one) {
   const b = await one(db,`SELECT s.*, j.result, j.state, j.xmin::text AS job_xid,
          h.xmin::text AS hold_xid, h.ticket IS NOT NULL AS pending,
          advertising_observation_private.direct_hold_base(h,r.id,r.version) AS prior_rule,
+         advertising_observation_private.direct_hold(jsonb_populate_record(h,
+           jsonb_build_object('origin_key',sha256(uuid_send(j.id)||uuid_send($6::uuid)))),
+           original.review_id,original.claim_review_version) AS substituted_origin,
          advertising_observation_private.direct_hold(h,r.id,r.version) AS other_ok,
          advertising_observation_private.direct_hold(h,original.review_id,original.claim_review_version) AS owner_ok
     FROM advertising_observation_private.second_ad s
@@ -29,9 +32,10 @@ async function pair(db,a,one) {
     JOIN advertising_observation_private.destination_hold h ON h.destination_sha256=j.destination_sha256
     WHERE j.destination_sha256=advertising_link_safety_private.destination(r)
       AND j.actor_user_id=$4 AND r.decided_by=$4 AND j.actor_identity_id=$5`,
-    [a.check_id,a.review_id,a.approved_version,admin.user,admin.identity]);
+    [a.check_id,a.review_id,a.approved_version,admin.user,admin.identity,a.reservation_id]);
   for (const id of ['review_id','approved_version','revision','check_id']) assert.notEqual(a[id],b[id]);
-  assert.deepEqual([b.owner_ok,b.other_ok,b.prior_rule,b.pending],[true,false,a.pending,a.pending]);
+  assert.deepEqual([b.owner_ok,b.other_ok,b.substituted_origin,b.prior_rule,b.pending],
+                   [true,false,false,a.pending,a.pending]);
   if (a.pending) {
     assert.equal(b.state,'completed');
     assert.equal(b.result.verdict,'no_known_threats');
@@ -66,6 +70,25 @@ export async function rejectTakeover(db,a,one) {
   assert.equal(await invoke(db,'observation_take',[...scope(b),b.revision,b.check_id]),null);
   for (const args of mismatches(a,b)) assert.equal(await invoke(db,'observation_confirm',args),false);
   assert.deepEqual(await pair(db,a,one),b);
+  return b.result;
+}
+
+// Pass the original, unchanged response under A's *correct* new identifiers.
+// It predates A's job. The freshness check must reject it without consuming A.
+export async function rejectOldResult(db,a,one,result) {
+  async function running() {
+    return one(db,`SELECT j.xmin::text AS job_xid, h.xmin::text AS hold_xid
+      FROM advertising_link_safety_private.jobs j
+      JOIN advertising_observation_private.destination_hold h USING(destination_sha256)
+      WHERE j.id=$1 AND j.review_id=$2 AND j.claim_review_version=$3
+        AND j.state='running' AND j.result IS NULL AND j.finished_at IS NULL
+        AND j.created_at>$4::bigint+30000 AND j.created_at<$5::bigint
+        AND h.recovery=sha256(uuid_send(j.id)) AND h.written_in IS NULL`,
+      [a.fresh,a.review_id,a.approved_version,result.checkedAt,result.expiresAt]);
+  }
+  const before = await running();
+  await assert.rejects(finishLink(db,review(a),{id:a.fresh},{mode:'admin',result}),e=>e.code==='22023');
+  assert.deepEqual(await running(),before);
 }
 
 export async function rejectCrossConfirmation(db,a,one) {

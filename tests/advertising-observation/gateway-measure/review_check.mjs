@@ -2,7 +2,7 @@
 // Each step is a separate owner process in the disposable, socket-only fixture.
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
-import {rejectTakeover, rejectCrossConfirmation, secondReceiptChecks} from './shared_url.mjs';
+import {rejectTakeover, rejectOldResult, rejectCrossConfirmation, secondReceiptChecks} from './shared_url.mjs';
 import {writeSync} from 'node:fs';
 import {admin, ids, invoke, noMatch, match, readLink, claimLink}
   from './tests/advertising-review-hardening/sql/fixture.mjs';
@@ -80,7 +80,7 @@ async function start(db,b) {
                    [true,true,false,false,'completed']);
   await priorBlocked(db,b);
   await assertForbidden(invoke(db,'observation_recheck',[...outsider,...request(b).slice(2)]));
-  await rejectTakeover(db,b,one);
+  const oldResult = await rejectTakeover(db,b,one);
   await totals(db,1);
   const result = await invoke(db,'observation_recheck',request(b));
   assert.equal(result.outcome,'claimed');
@@ -88,6 +88,7 @@ async function start(db,b) {
   assert.notEqual(result.job.id,b.check_id);
   assert.equal(result.job.state,'running');
   assert.equal(result.job.source,'lookup');
+  await rejectOldResult(db,b,one,oldResult);
   assert.equal(await invoke(db,'observation_confirm',request(b)),false);
   assert.deepEqual(await invoke(db,'observation_recheck',request(b)),limited);
   const after = await current(db);

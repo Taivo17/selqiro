@@ -139,6 +139,10 @@ vaatluseks loa ja ainult A kohta tekib pooleli jäänud juhtum.
   järelkontroll peab B-le vastama keeldumisega ja seejärel A-le õnnestuma.
   B otsuse ja tulemuse kordusesitus ei tohi muuta blokeeringu kirjet ega
   anda uut luba. Mõlema varasemad puhtad tulemused kaotavad kehtivuse.
+- Ainult lugemisega proov asendab blokeeringu koopias A algse töö B tööga.
+  Õige reklaami andmetest üksi ei piisa. B muutmata vastus esitatakse ka
+  A värske töö õigete tunnustega. Vastus on töö algusajast liiga varane.
+  Kontrollitakse täpset veakoodi ja seda, et A töö jääb endiselt pooleli.
 - Pärast A järelkontrolli katsetatakse B otsust ja kontrollitunnust ka
   koos A värskete andmetega. Eraldi kinnitusele peab vastama A jaoks
   loodud toiming. Mõlemal vastusekatkestusel kontrollitakse veel nelja

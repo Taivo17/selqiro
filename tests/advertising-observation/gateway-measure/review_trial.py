@@ -78,6 +78,7 @@ def report(case):
     _, result, outcome = REVIEWS[case]
     print(f'SHARED_URL_PASS case={case} reviews=2 owners=2 admins=1 same_url=1 '
           'prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 '
+          'substituted_origin=0 old_result_on_fresh_job=0 '
           'cross_confirmations=0 hold_unchanged=1 old_results_retired=2 '
           f'cross_receipts_tested={4 if result=="clean" else 0} cross_receipts=0')
     print(f'RECHECK_PASS case={case} outcome={outcome} fresh_lookup=1 simulated=1 '
