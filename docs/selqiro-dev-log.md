@@ -1,3 +1,140 @@
+## 29.12.2026 — halduri varasem kinnitus pärast sihtkoha muutumist
+
+[Versioon f15793f](https://github.com/Taivo17/selqiro/commit/f15793fc12baccf03d2d54965e955d2d447c39c5)
+läbis [24 välisvõrguta konteinerikatset](https://github.com/Taivo17/selqiro/actions/runs/52493616486/job/162397698809).
+Tõend on failis `docs/continuity/proofs/gateway-approvals-20261229.json`.
+
+11 katses salvestati ajutises PostgreSQL-is halduri otsus ning loeti
+enne töö algust edukalt sama ülevaatuse ja reklaamiversiooni vaatlusluba.
+Kasutati Selqiro SQL-funktsioone ja vaatlusloa kandidaati. Kontod, reklaam
+ja ohuleiuta Lookup-vastus olid sünteetilised.
+
+Sama domeeni teise tee salvestamine muutis vana otsuse aegunuks.
+Ka algse aadressi taastamine uue versioonina ei taastanud kinnitust.
+Mõlemal juhul lõpetasid neli rolli ilma võrguloata. Mõõtja luges
+null paketti ning näidisserver ei saanud ühtegi päringut.
+
+Seitsme ohtliku suunamise puhul sai näidisserver ühe GET-päringu.
+Lüüs keelas avamise ja avaldamise. Pärast rollide lõppu ja pakettide
+võrdlust salvestas katsejuht algse sihtlingi blokeeringu katsebaasis.
+Muutumatu sisu halduriotsus säilis. Varasem ohuleiuta tulemus aegus ning
+vana vaatlusluba polnud enam loetav, kuigi selle tähtaeg polnud möödunud.
+Sama saidi suhtelise suunamise korral jäi algne luba kehtima, järgmisele
+lehele päringut ei saadetud. Otsese 200 vastuse korral soovitati
+käsitsi ülevaatamist.
+
+Kõigis 11 katses tagastas algse haldurikäsu kordamine sama toimingutunnusega
+varasema otsuse. Uus andmebaasiühendus kinnitas lõppseisu. Alles jäi üks
+otsus, üks lingikontroll ja üks broneering. Lisaluba ei väljastatud.
+Nelja rolli ja nende järglaste jälg ning mõõtja eel- ja järelkontroll klappisid.
+
+Kogu jooksus tehti 384 võrdlusproovi ja eemaldati 72 ajutist konteinerit.
+Tõmmise ehitus kasutas võrku. Pilvekatset ei alustatud. Production ja
+portaali andmebaas jäid muutmata. Järgmine katse käsitleb katkestust
+ohu tuvastamise ja blokeeringu salvestamise vahel.
+
+## 29.12.2026 — ohtlike ümbersuunamiste peatamine nelja rolliga
+
+[Versioon 5320855](https://github.com/Taivo17/selqiro/commit/532085593a4fc26da078861f90a3a50ccb8567ae)
+läbis [22 välisvõrguta konteinerikatset](https://github.com/Taivo17/selqiro/actions/runs/52489996250/job/162385458983).
+Tõend on failis `docs/continuity/proofs/gateway-redirects-20261229.json`.
+
+Kaheksas uues katses saatis kohalik HTTPS-server ümbersuunamise ning
+täpselt sama 59-baidise sisu nagu tavakatses. Kontrolliti seitset ohtlikku
+suunda ja sama saidi teist lehte ilma eraldi loata. Senise transpordi
+keeldumisharus hinnati päriselt saadud olekut ja Location-päist Selqiro
+funktsiooniga assessAdDestination. Kõigis kaheksas katses keelas otsus
+nii avaldamise kui ka lingi avamise. Lookup-tulemus oli sünteetiline.
+
+Iga katse andis ühe TCP-ühenduse, ühe TLS-seansi ja ühe GET-päringu.
+Server kontrollis ka esimese ühenduse päringubaite. Analüsaator sai null
+baiti ja vahendaja ei väljastanud hinnangut. Kõik protsessid ja järglased
+lõpetasid. Mõõtja fikseeris ühe voo ning kontrollis näite mõlemas suunas.
+Korduspäringuid, teisi ühendusi ega heakskiite ei olnud.
+
+Kõigi katsete peale tehti 352 võrdlusproovi ja eemaldati 66 ajutist
+konteinerit. Tõmmise ehitus kasutas võrku. Pilvekatset ei alustatud.
+Production ja portaali andmebaas jäid muutmata. Järgmine kontroll käsitleb
+varasema haldurikinnituse kehtivust sihtkoha muutumisel.
+
+## 29.12.2026 — B6 lõppkontroll pärast kõigi nelja rolli sulgumist
+
+[Versioon ef4096f](https://github.com/Taivo17/selqiro/commit/ef4096fc20d823b27773141e5cd499c1f1d4761d)
+läbis 13 ühikutesti ja [14 konteinerikatset](https://github.com/Taivo17/selqiro/actions/runs/52488066189/job/162378981739).
+Tõend koos katsete näitude ja failide räsidega on failis
+`docs/continuity/proofs/gateway-ledger-20261229.json`.
+
+Mõlemas uues katses oli üks luba ja üks kehtiv GET. Algne näit oli 20
+paketti. Nelja rolli väljumiskoodid olid nullid. Kõik 31 jälgitud protsessi
+ja lõime olid lõpetanud. Katsejuht kontrollis sama näitu uuesti ning hoidis
+hinnangut seni enda käes.
+
+- `reset` nullis töötava mõõtja paketisumma. Linuxi paketipesa ja liidese
+  näidud jäid 20 peale. Mõõtja kinnitas vea `counter-reset`.
+- `unattributed` lisas eraldi kontrolliprotsessiga ühe andmeteta kohaliku
+  TCP-ühenduse. Kõik loendurid näitasid 26 paketti. Kuus lisapaketti
+  ei kuulunud lubatud töö juurde. Mõõtja kinnitas vea `unattributed`.
+
+Katsejuht tuvastas mõlemad vead enne järelkontrolli. Mõõtja lõpetas pärast
+edukat järelkontrolli kummalgi korral koodiga 70. Väljastatud tulemusi ja
+korduspäringuid oli null. Tavakatses ühtisid 20 paketi näidud ja väljastati
+ainult soovitus käsitsi ülevaatuseks.
+
+Tõmmise ehitus kasutas võrku. Kõigil katsetel oli ainult kohalik liides.
+Kontrolliti 224 võrdlusproovi ja eemaldati 42 ajutist konteinerit.
+Pilvekatset ei alustatud. Production ja portaali andmebaas jäid muutmata.
+Järgmisena kontrollime ohtlikke ümbersuunamisi sama nelja rolli ja mõõtjaga.
+
+## 29.12.2026 — nelja rolli, alamprotsesside ja lõimede jälgimine
+
+Versioon 5641dc3 läbis kümme katset. [Versioon 0490b99](https://github.com/Taivo17/selqiro/commit/0490b99ee8e01d8b51c9ad0ea3832309c52387af)
+lisas katsed puuduva sulgemiskirje ja puuduva lõppkinnitusega. Kõik
+[12 katset](https://github.com/Taivo17/selqiro/actions/runs/52485734534/job/162371118824) andsid
+oodatud tulemuse. Tõend on failis `docs/continuity/proofs/gateway-processes-20261229.json`.
+
+Tavakatses sulgusid kõik neli rolli, neli kontroll-alamprotsessi ja 23 lõime.
+Avaja andis ühenduse vahendajale, kes edastas selle lüüsile. Vahendaja ja
+lüüs võrdlesid sama pesa tunnust. Näidisserver kinnitas üht GET-päringut.
+Ühenduse tunnust, töötlemata protsessijälgi ega lehe sisu logisse ei kantud.
+
+Üleliigne ühenduskatse peatus enne süsteemikõne täitmist. Puuduv alamprotsessi
+kirje peatas töö enne luba. Puuduv ühenduse sulgemise kirje peatas töö enne
+analüüsi. Puuduv lõppkinnitus jättis sisemise hinnangu kasutamata. Kõigis
+kolmes puuduva kirjega katses kontrolliti 31 lõpetamist. Puuduvat tulemust
+ei taastatud. Ükski tõrge ei käivitanud uut päringut.
+
+Katsete ajal oli ainult kohalik liides. 192 võrdlusproovi läbisid kontrolli.
+Keelatud sihtidesse mõõtmise ajal liiklust ei jõudnud. Kõik 36 ajutist
+konteinerit eemaldati. Rolli jälgijal oli sama kasutajaõigus ja eraldi
+konteineris mõõdeti liidese liiklust. Pilvekatset ei alustatud. Production
+ja portaali andmebaas jäid muutmata. Järgmine kontroll käsitleb loenduri
+lähtestumist ja omistamata liiklust.
+
+## 28.12.2026 — turvalüüsi mõõtja alg- ja lõppkontroll B3
+
+Versiooni 5b81cd5 katse 52289169984 kinnitas kohaliku ühenduse ja keelu
+mõõtmist. Versioon [1a042d7](https://github.com/Taivo17/selqiro/commit/1a042d7d36aeefb8cda8c6c2f16e994462b0b84a)
+lisab mõlemale etapile sünteetilise liidesekontrolli. Mõõtja töötleb
+sama TCP-päist mälus kohaliku sisendina ning võõra liidese sisendi ja
+väljundina. Ainult kohalik näidis suurendab eraldi prooviloendurit.
+Katsejuht nõuab koos tegeliku kontrollühenduse tõendiga kõiki kolme näitu.
+26 ühikukatse alamjuhtu hõlmavad nii kehtivaid kui ka puudulikke näite.
+
+[GitHub Actionsi kaheksa katset](https://github.com/Taivo17/selqiro/actions/runs/52293697914/job/161723210751)
+läbisid kontrolli. Seitsmes alg- ja kahes lõppkontrollis registreeriti
+iga kord üks lubatud ühendus ja üks EACCES. Keelatud pakette oli null.
+Ühes katses puudus algnäit ja töö ei alanud. Ühes puudus lõppnäit ja
+ainsa GET-päringu tulemus jäi väljastamata. Neli korda seiskus mõõtja
+tahtlikult ja lõppnäit jäi teadmata. Ühe loendamata paketi katses ei
+taastanud õnnestunud lõppkontroll tööõigust. Ainult tavakatses väljastati
+soovitus inimese ülevaatuseks. Kõik 24 konteinerit eemaldati.
+
+Tõend on failis `docs/continuity/proofs/gateway-b3-20261228.json`.
+Dokumentatsioon on eraldi harus, et mõõtmise käivitaja failipiirang
+säiliks. Tegelik mõõtepesa jälgis vaid kohalikku liidest. Põhiharu ja
+Production jäid muutmata. Pilvekatset ei alustatud. Järgmiseks tuleb
+jälgida kõigi nelja rolli võrguühendusi algusest lõpuni.
+
 ## 24.12.2026 — sihtlehe vaatluslubade mahu- ja sageduspiirid
 
 Tööharu `work/reklaami-vaatluspiirid-20261224` jätkab versiooni b18b799.
