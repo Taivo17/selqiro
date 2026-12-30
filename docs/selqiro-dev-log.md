@@ -1,3 +1,19 @@
+## 30.12.2026 — turvalüüsi pilvekatse valmisolek
+
+[Võrdlus üheksa tingimusega](continuity/gateway-readiness-20261230.md)
+kasutas versiooni a368d99 [GitHubi logi](https://github.com/Taivo17/selqiro/actions/runs/52701678135/job/163102345941).
+Kontrolliti 758 rea ja 63 lähtefaili räsisid. 30 lüüsikatset ning eraldi
+sundpeatuse katse andsid oodatud tulemuse. Uusi katseid ei tehtud.
+
+Mõõtja enesekontroll toimis kohalikus katses. 24 katses olid olemas mõlemad
+kinnitused, kuues katkestuskatses jäi tulemus kasutamata. Enne masina
+loomist on vaja kinnitada õigused, kulupiir, lõpptõmmised ja võrgureeglid
+ning täiendada protsesside ja võrguliideste mõõtmist.
+
+Pilvekatse jääb ootele. Soovitatud järgmine töö on nelja rolli
+käivituskaitsete ja vigase TLS-i tõrkekatse C2 välisvõrguta konteineris.
+Pilveressursse ei loodud. Põhiharu, Production ja päris andmebaas jäid muutmata.
+
 ## 30.12.2026 — turvalüüsi katsekeskkonna koristus
 
 [Versioon a368d99](https://github.com/Taivo17/selqiro/commit/a368d99cf08bd1d896ab41ade5c3b98131bdf26c)

@@ -1,24 +1,24 @@
 {
   "format": "selqiro_repo_handoff_v1",
-  "recorded_on": "30.12.2026 Europe/Tallinn — turvalüüsi katsekeskkonna koristus",
-  "checkpoint": "Versioon a368d99 läbis 30 välisvõrguta lüüsikatset ja eraldi konteineri sundpeatuse ning taaskäivituse. Kontrollitud asukohtades ei jäänud katseandmeid alles. Pilvekatse on ootel.",
+  "recorded_on": "30.12.2026 Europe/Tallinn — turvalüüsi pilvekatse valmisoleku hinnang",
+  "checkpoint": "Pilvekatse jääb ootele. Kõik üheksa vastuvõtutingimust võrreldi versiooni a368d99 tõenditega. 30 lüüsikatset ja eraldi sundpeatuse katse andsid oodatud tulemuse. Pilves pole ühtegi tingimust veel kontrollitud.",
   "source": {
-    "Katseharu": "work/reklaami-turvaluusi-mootmine-20261228 · a368d99cf08bd1d896ab41ade5c3b98131bdf26c. Eelmine logikontrolli versioon oli 0a3d52d.",
-    "Tööjärg": "work/reklaami-turvaluusi-koristuse-toend-20261230 sisaldab tõendit ja dokumentatsiooni. Katseharu failipiirang säilib.",
+    "Katseharu": "work/reklaami-turvaluusi-mootmine-20261228 · a368d99cf08bd1d896ab41ade5c3b98131bdf26c. Hinnang ei muuda katsekoodi.",
+    "Tööjärg": "work/reklaami-turvaluusi-pilvevalmidus-20261230 · docs/continuity/gateway-readiness-20261230.md.",
     "Katse": "[GitHub Actionsi logi](https://github.com/Taivo17/selqiro/actions/runs/52701678135/job/163102345941) ja docs/continuity/proofs/gateway-cleanup-20261230.json.",
-    "Andmebaas": "Kuuel avariitaastel säilis pooleli juhtum kuni kontrolli lõpuni. Iga lüüsikatse lõpus kontrolliti ajutise PostgreSQL-i, logi, privaatvõtme ja sertifikaatide eemaldamist."
+    "Andmebaas": "Reklaamide ja halduri kinnituste katsed kasutasid ajutist PostgreSQL-i. Algse töö ja kviitungi seose lisad on ainult katsebaasis."
   },
   "local_test": [
-    "Kõik 30 katset kinnitasid tühjad /tmp ja /dev/shm kataloogid enne konteineri eemaldamist. Üheksal varasel väljumisel lisandus võtmete otsene eemaldamine. Kõik 113 protsessijälge, 30 jäljekausta ja nende ühine ajutine kaust eemaldati.",
-    "Eraldi katses peatati töötava andmebaasi ja võtmega konteiner jõuga. Sama konteineri mälukataloogid olid uuel käivitamisel tühjad ilma vahepealse failikoristuseta.",
-    "Kokku eemaldati 91 konteinerit. Eraldi tühja kontrollköite lisandumine ja kadumine kinnitati. Dockeris oli andmeköidete loend alguses ja lõpus sama.",
-    "Läbisid 47 Pythoni testi, JavaScripti kontrollid ja 480 võrdlusproovi. Kõik 30 logikontrolli läbisid. Aruanne avaldati pärast viimast koristuskontrolli."
+    "Kontrolliti 758 tõendirea ja 63 faili räsisid. Uusi katseid ei tehtud. Viimases logis oli 480 võrdlusproovi. Katsejuhendi ühes lõigus on varasem arv 384.",
+    "24 katses olid mõlemad mõõtja kinnitused olemas. Kuues sihilikus tõrkekatses jäi vähemalt üks puudu ja tulemust ei kasutatud. Neljateistkümnes suunamisega katses ei tehtud lisapäringut.",
+    "Enne pilvemasina loomise otsust vajavad kinnitamist vastutajad ja kulupiir, lõpptõmmised, võrgureeglid ning mõõtmise valmisolek. Puuduvad tõendid protsessirühma, algusaja ja kõigi liideste kohta.",
+    "C2 vajab nelja rolli tõrkekatseid. Muud lahtised küsimused on kirjas hinnangus, sealhulgas võistlevad taotlused, ohutu lõpplehe loendur ja juhtumi nähtavus."
   ],
   "production": [
-    "GitHubi main oli 13b9032e5f707b5fab7655f3a4d0894835c065c3. Katseharu Verceli eelvaade valmis. Maci, põhiharu, Productionit ega portaali andmebaasi ei muudetud. Pilveressursse ei loodud.",
-    "Katse ei hõlmanud jooksutaja kadumist, füüsilist ülekirjutamist, ehitusvahemälu ega teenusepakkuja sisearhiive. GitHubi jäi piiratud katsearuanne."
+    "GitHubi main oli 13b9032e5f707b5fab7655f3a4d0894835c065c3. Hindamisel ei muudetud Maci, põhiharu, Productionit ega portaali andmebaasi. Pilveressursse ei loodud.",
+    "Konteinerite eemaldamine ja logikontroll ei tõenda pilvemasina, ketaste ega ajutiste õiguste eemaldamist."
   ],
-  "next_action": "Võrdle viimaseid tõendeid pilvekatse kontrollnimekirjaga ja märgi, millised tingimused vajavad veel kontrolli. Pilveressursse ei looda.",
+  "next_action": "C2. Kontrolli välisvõrguta konteineris nelja rolli ja sõltumatu mõõtjaga, et puuduva kaitse korral ei antaks luba ning vale serverinime või sertifikaadi korral ei saadetaks veebipäringut.",
   "stop_rule": "Ära loo pilveressursse ega ava välislinke. Ära korda varasemaid paigaldusi, Lookup-päringuid ega muutmata katseid. Mõõtevea järel ei anta uut luba ega väljastata tulemust.",
   "archive": {
     "lines": 5573,
@@ -27,6 +27,7 @@
   },
   "read_next": [
     "docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.",
+    "docs/continuity/gateway-readiness-20261230.md — üheksa tingimuse hinnang ja tõendite piirid.",
     "docs/continuity/proofs/gateway-cleanup-20261230.json — koristuse ja sundpeatuse kontroll.",
     "docs/continuity/proofs/gateway-log-privacy-20261229.json — andmebaasi, protsessijälgede ja katsearuande kontrollid.",
     "docs/continuity/proofs/gateway-shared-url-20261229.json — kahe sama aadressiga reklaami kontrollid ja tõendi piirid.",
