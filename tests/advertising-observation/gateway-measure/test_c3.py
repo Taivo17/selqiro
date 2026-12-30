@@ -1,11 +1,14 @@
 """C3 must fail closed even if one of two callers or observers is lost."""
 from pathlib import Path
 import sys
+import contextlib
+import io
 import unittest
 from unittest.mock import Mock, patch
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import driver
+import permit_evidence
 import permit_trial as permit
 from approval_probe import ApprovalStopped
 from handoff_trial import meter_receipt
@@ -23,6 +26,30 @@ class PermitTests(unittest.TestCase):
         t.approval.writer = Mock(consumed=False)
         t.approval.writer.process.poll.return_value = None
         return t
+
+    def test_live_pair_owner_brackets_role_check(self):
+        # Exercise the actual controller and paired SQL receipt handling.
+        # Only the container endpoints are substituted.
+        t = self.ready(permit.PAIR)
+        t.owner = Mock()
+        t.control.return_value = 'AUTH PENDING'
+        watched = 'WATCH_PASS rounds=2 roles=4 child_denied=4 grants=1'
+        t.watch.check_all = Mock(side_effect=lambda *args: print(watched))
+        with patch.object(driver,'send'), patch.object(driver,'expect'), \
+             contextlib.redirect_stdout(io.StringIO()) as events:
+            t.start_request()
+        rows = events.getvalue().splitlines()
+        self.assertEqual(rows, ['APPROVAL_CHECK index=3 action=inspect state=PENDING',
+                                watched, 'APPROVAL_CHECK index=4 action=inspect state=PENDING'])
+        required = list(permit_evidence.expected(permit.PAIR,20,23,6,6))
+        i = required.index('ALL_LOCKED roles=4 traffic_before_grant=0') + 1
+        self.assertEqual(required[i:i+3],rows)
+        original = ('\n'.join(rows)+'\n').encode()
+        swapped = ('\n'.join([rows[1],rows[0],rows[2]])+'\n').encode()
+        report = sample()
+        self.assertEqual(report.count(original),1)
+        with self.assertRaises(ValueError):
+            approved(report.replace(original,swapped),b'',0)
 
     def test_second_grant_and_wrong_channel_fail(self):
         for mode in (permit.PAIR,*permit.CUTS):

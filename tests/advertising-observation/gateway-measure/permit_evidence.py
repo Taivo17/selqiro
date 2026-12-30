@@ -38,9 +38,11 @@ def expected(case, count, threads, pre, post):
     yield watch(1,0)
     yield 'ALL_LOCKED roles=4 traffic_before_grant=0'
     if pair or pending:
-        yield watch(2,1)
+        # start_request checks the owner before M, then verifies all
+        # four in-flight roles, then checks the owner a second time.
         if pair:
             yield check(3,'inspect','PENDING')
+        yield watch(2,1)
         yield check(4,'inspect','PENDING')
     if pair:
         yield 'PREFIX_RECEIVED body=32 declared=59 tls=verified'
