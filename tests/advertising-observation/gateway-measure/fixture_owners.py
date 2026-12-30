@@ -14,7 +14,7 @@ class FixtureOwners:
             require(result == 'LOG_DB_CLEAN', 'missing log evidence')
             return
         if uid == 1000 and len(args) == 3 and args[0] == 'db-check':
-            if args[2] in ('prepare', 'prepare_review', 'recover'):
+            if args[2] in ('prepare', 'prepare_review', 'prepare_pair', 'recover'):
                 require(result.endswith(' PROBED'), 'missing privacy probe')
                 self.log_probes += 1
                 return result.removesuffix(' PROBED')

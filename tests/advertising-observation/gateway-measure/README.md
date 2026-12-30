@@ -2,8 +2,47 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 35 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 40 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Ühekordne ühendusluba (C3)
+
+Viis katset kasutavad sünteetilist kinnitatud reklaami ja ajutise PostgreSQL-i
+tegelikke vaatlusfunktsioone. Sihtlehte asendab kohalik server. Kõik neli rolli
+ja nende alamprotsessid töötavad sõltumatu võrgumõõtja jälgimisel. Iga katse
+nõuab alguses ja lõpus üht lubatud ning üht keelatud võrdluskatset.
+
+| Juhtum | Kontroll | TCP | GET |
+| --- | --- | ---: | ---: |
+| `permit_race` | Kaks broneeringu taotlust, seejärel sama loa kaks kasutajat | 1 | 1 |
+| `permit_cancelled` | Omanik eemaldab konkreetse kehtiva broneeringu | 0 | 0 |
+| `permit_revoked` | Halduri õigus kaob, broneering on alles | 0 | 0 |
+| `permit_handoff` | Vahendaja peatatakse pärast ühenduse üleandmist enne TLS-i | 1 | 0 |
+| `permit_pending` | Lüüs peatatakse pärast serverisse jõudnud päringut enne vastust | 1 | 1 |
+
+Mõlemas võistluses hoiab omanik sama sihtkoha lukku, kuni PostgreSQL näitab
+kaht samal ajal lukku ootavat seanssi ja mõlema seost lukustajaga. Esimeses
+võistluses peab `observation_take` andma ühe broneeringu ja ühe selge keelu.
+Teises võistluses kasutavad kaks värsket seanssi sama broneeringu tunnust.
+Kumbki loeb loa uuesti samas tehingus, milles võitja märgib töö pooleliolevaks.
+Ainult üks tehing võib töö käivitada. Kummagi kliendi viga, ajalõpp või
+puuduv vastus peatab katse. Hilisem uus taotlus peab jääma loata. Loa
+tagasilugemine pärast tavapärast lõpetamist ei anna uut ühendusluba.
+
+Tühistamise katse eemaldab üksnes ajutises baasis ühe täpselt tuvastatud
+broneeringu. Algne kasutuskirje säilib. Teises katses kaotab katsehaldur
+õiguse enne viimast lubamiskontrolli. Mõlemal korral peab varasema loa
+lugemine ja uue küsimine ebaõnnestuma juba enne algset aegumistähtaega.
+See on kontrollitud tõrke tekitamine, portaali tühistamistoimingut ei lisata.
+
+Esimese katkestuse ajaks on lüüs sama ühenduse vastu võtnud ja kinnitanud.
+Mõõtja nõuab mõlema suuna sulgemist andmebaitideta ja server kontrollib
+seda eraldi. Teises katkestuses hoiab server vastust kinni. Mõlemal korral
+lõpetatakse ka poolelioleva töö salvestaja ning käivitatakse sama katsebaas
+pärast sundpeatust uuesti. Kaks uut klienti kontrollivad, et algse loa
+tähtaeg pole möödas, poolelioleva töö märge püsib ja uut luba ei teki.
+Server ja mõõtja jäävad nende kontrollide lõpuni tööle. Kontrollitakse
+katsejuhi ja SQL-i koostööd, tervet pilvemasina taaskäivitust ei tehta.
 
 ## Käivituse ja TLS-i tõrked (C2)
 
@@ -383,10 +422,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kõik 26 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
+Kõik 29 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 35 katse peale 560 võrdluskontrolli, neist 140 DNS-i ja
-140 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 40 katse peale 640 võrdluskontrolli, neist 160 DNS-i ja
+160 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -442,7 +481,7 @@ Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate
 olema üks keeluvoor, `before`, `missing_trace` ja viie C2 katse korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
 `missing_post`, `reset`, `unattributed`, `approval_changed`,
-`approval_restored` ja kaheksas ümbersuunamiskatses on
+`approval_restored` ning kõigis ümbersuunamise ja C3 katsetes on
 seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
@@ -560,7 +599,7 @@ ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
 
 ## Katselogide privaatsus
 
-Kõik 35 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
+Kõik 40 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
 konteineril logide salvestamine välja lülitatud ja seadet kontrollitakse
 enne kasutamist. Protsesside juhtteated peavad vastama protokollile.
 Töötajate veaväljund on suletud logimisele. Nelja vaatleja ajutistes
@@ -568,12 +607,12 @@ jälgedes on Linuxi protsesside ja rollide numbrid, sündmused ja loendurid.
 Jäljed loetakse enne ajutise kataloogi kustutamist uuesti üle. Oodatud
 mõõtmisvead kontrollitakse eraldi. Üle jäänud väljund peatab katse.
 
-Kõigis 17 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
+Kõigis 22 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
 reklaamija, pealkirja, kirjelduse ning omaniku ja profiili tunnuseid.
 Viis tahtlikku vigast päringuparameetrit tekitavad serveris vead.
 Katse nõuab, et iga väärtus oleks andmebaasikliendi saadud veateates.
-Kuues avariitaaste katses korratakse proove pärast taaskäivitamist.
-Kokku peab olema 115 sellist viga. Veateateid ei trükita.
+Kaheksas avariitaaste katses korratakse proove pärast taaskäivitamist.
+Kokku peab olema 150 sellist viga. Veateateid ei trükita.
 
 PostgreSQL-i ühenduste ja avariitaaste tõendid peavad alles jääma.
 SQL-lauseid, parameetreid ja tavapäraste vigade tekste ei logita.
@@ -592,12 +631,12 @@ GitHubi taristu siselogisid ega Productionit.
 
 ## Ajutiste andmete eemaldamine
 
-Igas 35 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
+Igas 40 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
 alguses tühjad mälupõhised failisüsteemid. Enne töötajate käivitamist
 peavad omanikud leidma katsebaasi andmed, pesa, serverilogi, privaatvõtme
 ja sertifikaadi. Õigusi kontrollitakse tavapäraselt. Pärast viimast
 logikontrolli ja omanike koristust loetakse mõlema asukoha sisu uuesti.
-Tühjust nõutakse enne konteineri eemaldamist ka üheksal varase peatuse teel.
+Tühjust nõutakse enne konteineri eemaldamist ka kõigil varase peatuse teedel.
 
 Ajutised protsessijäljed kirjutatakse jooksutaja privaatsesse mälukataloogi.
 Igal jäljefailil peab olema täpselt üks nimi. Pärast failide sulgemist ja
@@ -611,7 +650,7 @@ PostgreSQL ja luuakse katsevõti. Töötav konteiner peatatakse jõuga ilma
 tavapärase failikoristuseta. Nõutud on väljumiskood 137 ja kinnitus, et
 mälu ei lõppenud. Sama konteineri uuel käivitamisel peavad protsessinumber
 ja algusaeg muutuma. Mõlemad mälukataloogid peavad olema tühjad. Selles
-katses ei tehta reklaami- ega veebipäringut. See erineb andmebaasi kuuest
+katses ei tehta reklaami- ega veebipäringut. See erineb andmebaasi kaheksast
 avariitaastest, kus pooleli juhtum peab kuni katse lõpuni säilima.
 
 Ükski katsekonteiner ei kasuta püsivat andmeköidet. Kontrollimiseks luuakse
@@ -633,7 +672,7 @@ loomist.
 Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`
 ühenduse sulgemist. Nendes katsetes ei tohi serveri kirjutatud baitide arv
 pärast kinnitust muutuda. Kõigis väljastatud loaga katsetes jääb server
-kuulama, kuni kõik kliendirollid on lõpetanud. C2 TLS-i tõrgetes on üks
+kuulama, kuni kõik kliendirollid on lõpetanud. C2 TLS-i tõrgetes ja C3 katkestatud ühenduse üleandmisel on üks
 ühendus ja null veebipäringut. Ülejäänud loaga katsetes nõutakse ühte luba,
 ühte ühendust, ühte TLS-seanssi ja ühte kehtivat päringut. Iga rolli jälge kontrollitakse
 ka pärast kõigi järglaste sulgumist.
@@ -648,7 +687,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 35 katset nõuavad POLICY_READY
+katses `normal`. Kõik 40 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

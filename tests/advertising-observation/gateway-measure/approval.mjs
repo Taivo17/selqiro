@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
 import {creative, probeLog} from './private_log.mjs';
+import {takePair,armPair} from './permit_pair.mjs';
+import {verifyWithdrawal} from './permit_withdrawal.mjs';
 import {prepareSecond} from './second_ad.mjs';
 import {arm, settle, verifyPending} from './pending.mjs';
 import {randomUUID as uuid} from 'node:crypto';
@@ -20,7 +22,7 @@ async function one(db, sql, args=[]) {
   return result.rows[0];
 }
 
-async function prepare(db,extended) {
+async function prepare(db,extended,paired) {
   await setup(db);
   for (const path of ['supabase/releases/advertising-lookup-budget-v1/changes.sql',
                       'supabase/releases/advertising-observation-v1/candidate.sql',
@@ -53,7 +55,7 @@ async function prepare(db,extended) {
   assert.equal(claim.job.source, 'lookup');
   await finishLink(db,review,claim.job,{mode:'admin',result:noMatch()});
   const args = [admin.user,admin.identity,review.id,review.version,draft.revision,claim.job.id];
-  const lease = await invoke(db,'observation_take',args);
+  const lease = paired ? await takePair(db,args) : await invoke(db,'observation_take',args);
   assert.equal(lease?.checkedDestinationUrl, original);
   assert.equal(lease.saved.destinationUrl, original);
   assert.equal(lease.lookup.publishable, false);
@@ -179,27 +181,31 @@ export async function runApproval(client, action) {
   assert.equal(client.host,'/tmp/db-owner');
   assert.equal(client.user,'fixture');
   const db = {query:(...args)=>client.query(...args),exec:sql=>client.query(sql)};
-  const setupNeeded = action==='prepare' || action==='prepare_review';
+  const setupNeeded = ['prepare','prepare_review','prepare_pair'].includes(action);
   if (setupNeeded) {
     await db.exec('CREATE ROLE postgres NOLOGIN SUPERUSER; ALTER DATABASE postgres OWNER TO postgres');
   }
   await db.exec('SET ROLE postgres; SET search_path=pg_catalog');
-  if (setupNeeded) await prepare(db,action==='prepare_review');
+  if (setupNeeded) await prepare(db,action==='prepare_review',action==='prepare_pair');
+  else if (['remove_lease','check_removed','revoke_admin','check_revoked'].includes(action)) {
+    return verifyWithdrawal(db,action,{binding,check,one,admin,original,invoke});
+  }
   else if (action.startsWith('review_')) {
     const {runReview} = await import('./review_check.mjs');
     return 'RECHECK '+await runReview(db,action.slice(7));
-  } else assert.ok(['inspect','edit','restore','arm','deny','release','replay','recover','reread'].includes(action));
+  } else assert.ok(['inspect','edit','restore','arm','arm_pair','deny','release','replay','recover','reread'].includes(action));
   const b = await binding(db);
   if (setupNeeded || action==='recover') {
     // Deliberately provoke an error carrying fixture markers in this session.
     // Probe only after confirming the corresponding stored fields and actor.
     assert.equal(await probeLog(client),true);
   }
-  if (action==='arm') {
+  if (action==='arm' || action==='arm_pair') {
     assert.equal(await check(db,b),'CURRENT');
-    await arm(db,b,one);
+    if (action==='arm_pair') await armPair(db,b,one);
+    else await arm(db,b,one);
     assert.equal(await check(db,await binding(db)),'PENDING');
-    return 'AUTH ARMED';
+    return action==='arm_pair' ? 'AUTH PAIRED' : 'AUTH ARMED';
   }
   if (action==='recover' || action==='reread') {
     // The first read after a restart must be closed without any repair.
@@ -216,5 +222,10 @@ export async function runApproval(client, action) {
     const first = await change(db,b,edited);
     if (action==='restore') await change(db,first,original);
   } else if (action==='replay') await replay(db,b);
-  return 'AUTH '+await check(db,await binding(db));
+  const current = await check(db,await binding(db));
+  if (action==='prepare_pair') {
+    assert.equal(current,'CURRENT');
+    return 'AUTH UNIQUE';
+  }
+  return 'AUTH '+current;
 }

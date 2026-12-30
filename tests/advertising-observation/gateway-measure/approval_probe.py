@@ -37,7 +37,7 @@ class Approval:
             require(self.reason is not None and trial.stopped and not trial.handoff,
                     'missing redirect evidence')
         else:
-            require(self.mode == 'normal' and trial.handoff and not trial.stopped,
+            require(self.mode in ('normal','permit_race') and trial.handoff and not trial.stopped,
                     'missing observation')
         deny = self.reason in DENIALS
         state = self.writer.settle(trial, deny, self.interrupt)

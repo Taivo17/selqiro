@@ -23,6 +23,7 @@ python3 -IB "$work/test_log_guard.py"
 python3 -IB "$work/test_cleanup.py"
 python3 -IB "$work/test_storage_restart.py"
 python3 -IB "$work/test_c2.py"
+python3 -IB "$work/test_c3.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
@@ -34,7 +35,7 @@ git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolat
   gateway-startup/{Dockerfile,owner.mjs,build.sh,probe.c,worker.cjs} \
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
   gateway-measure/{redirect_policy.cjs,redirect_evidence.cjs,test_redirect.cjs} \
-  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
+  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,handoff_origin.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 git archive "$base" src/server/advertising-destination/policy.ts \
   src/entities/advertising-draft/model/{protocol,reviewDestination,destination}.ts \
@@ -46,7 +47,7 @@ python3 -IB "$work/stage_approval.py" "$stage/build"
 for file in direct_receipt.sql direct_binding.sql; do
   git show "HEAD:$work/$file" > "$stage/build/approval/$file"
 done
-for module in approval pending restart_owner review_check second_ad shared_url private_log; do
+for module in approval pending permit_pair permit_withdrawal restart_owner review_check second_ad shared_url private_log; do
   git show "HEAD:$work/$module.mjs" > "$stage/build/approval/$module.mjs"
 done
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
@@ -56,6 +57,7 @@ USER root
 COPY --chown=1000:1000 approval/ /opt/approval/
 RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/approval && \
     node --check /opt/approval/private_log.mjs && \
+    node --check /opt/approval/permit_pair.mjs && node --check /opt/approval/permit_withdrawal.mjs && \
     node --check /opt/approval/approval.mjs && node --check /opt/approval/pending.mjs && \
     node --check /opt/approval/second_ad.mjs && node --check /opt/approval/shared_url.mjs && \
     node --check /opt/approval/restart_owner.mjs && node --check /opt/approval/review_check.mjs
@@ -76,7 +78,7 @@ RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/
     /build/gateway-measure/calibration.c -o /opt/calibration && \
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
     /build/gateway-measure/watch.c -o /opt/watch
-COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/tls_origin.mjs gateway-measure/loopback.sh gateway-measure/redirect_evidence.cjs /opt/fixture/
+COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/handoff_origin.mjs gateway-measure/tls_origin.mjs gateway-measure/loopback.sh gateway-measure/redirect_evidence.cjs /opt/fixture/
 RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER

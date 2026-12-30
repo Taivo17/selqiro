@@ -1,0 +1,103 @@
+"""C3 must fail closed even if one of two callers or observers is lost."""
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.append(str(Path(__file__).resolve().parent))
+import driver
+import permit_trial as permit
+from approval_probe import ApprovalStopped
+from handoff_trial import meter_receipt
+from test_log_guard import sample
+from log_guard import approved
+
+
+class PermitTests(unittest.TestCase):
+    def ready(self, mode):
+        t = driver.Trial(Path('.'),mode)
+        t.broker, t.ping, t.control = Mock(), Mock(), Mock()
+        t.boundaries = ['pre']
+        t.checks = 3
+        t.approval.history = ['CURRENT','CURRENT','ARMED']
+        t.approval.writer = Mock(consumed=False)
+        t.approval.writer.process.poll.return_value = None
+        return t
+
+    def test_second_grant_and_wrong_channel_fail(self):
+        for mode in (permit.PAIR,*permit.CUTS):
+            t = self.ready(mode)
+            good = b'H' if mode=='permit_handoff' else b'G'
+            with patch.object(driver, 'send') as send:
+                with self.assertRaises(RuntimeError):
+                    t.advance(b'G' if good==b'H' else b'H')
+                t.advance(good)
+                with self.assertRaises(RuntimeError):
+                    t.advance(good)
+                send.assert_called_once_with(t.broker,good)
+                self.assertEqual(t.grants,1)
+
+    def test_two_access_losses_cannot_reach_broker(self):
+        for mode, (_,_,reason) in permit.WITHDRAW.items():
+            t = self.ready(mode)
+            t.approval.history[2] = reason
+            with patch.object(driver,'send') as send, self.assertRaises(ApprovalStopped):
+                t.advance(b'G')
+            self.assertTrue(t.stopped)
+            self.assertEqual(t.grants,0)
+            send.assert_not_called()
+
+    def test_ordinary_response_is_not_a_pair(self):
+        t = self.ready(permit.PAIR)
+        t.approval.history.clear()
+        t.checks = 0
+        t.control.return_value = 'AUTH CURRENT'
+        with self.assertRaises(RuntimeError):
+            t.approval.check(t)
+        t.checks = 2
+        t.approval.history = ['CURRENT']*2
+        with patch('interruption.Writer.receipt',return_value='AUTH ARMED'), \
+             patch.object(t,'process'), self.assertRaises(RuntimeError):
+            t.approval.check(t)
+        self.assertEqual(t.grants,0)
+
+    def test_cut_requires_dead_writer_and_new_clients(self):
+        for mode in permit.CUTS:
+            for failure in ('writer','hold','recovery','read'):
+                t = self.ready(mode)
+                p = t.approval.writer.process
+                t.stopped = t.watch.complete = True
+                t.checks,t.grants = 5,1
+                t.approval.history.extend(['PENDING']*2)
+                p.wait.return_value = 0 if failure=='writer' else 137
+                p.stdout.read.return_value = p.stderr.read.return_value = b''
+                t.control.side_effect = ['AUTH CURRENT' if failure=='hold' else 'AUTH PENDING',
+                                         RuntimeError() if failure=='recovery' else None,'AUTH CURRENT']
+                with patch('permit_trial.send'), patch('builtins.print'), self.assertRaises(RuntimeError):
+                    t.approval.check(t)
+                    t.checks += 1
+                    t.approval.check(t)
+                self.assertLessEqual(len(t.approval.history),6)
+
+    def test_missing_or_changed_receipts(self):
+        data = sample()
+        for case in permit.CASES:
+            chunk = data.split(('CASE '+case+'\n').encode())[1].split(b'CASE ')[0]
+            for row in chunk.strip().splitlines():
+                with self.subTest(case=case,kind=row.split()[0]), self.assertRaises(ValueError):
+                    approved(data.replace(chunk,chunk.replace(row+b'\n',b'',1),1),b'',0)
+        for before, after in [(b'same_lease_waiters=2',b'same_lease_waiters=1'),
+                              (b'payload=0',b'payload=1'), (b'retries=0',b'retries=1'),
+                              (b'old_lease=0',b'old_lease=1'),(b'arm_denied=1',b'arm_denied=0'),
+                              (b'broker_exit=137',b'broker_exit=0'),(b'gateway_exit=137',b'gateway_exit=0')]:
+            with self.assertRaises(ValueError):
+                approved(data.replace(before,after,1),b'',0)
+
+    def test_transfer_needs_real_matching_packet_counts(self):
+        for pair in ((0,0),(4,4),(7,6),(6,7),(2049,2049)):
+            with self.assertRaises(RuntimeError):
+                meter_receipt(pair)
+
+
+if __name__ == '__main__':
+    unittest.main()

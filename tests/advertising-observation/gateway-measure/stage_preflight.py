@@ -61,7 +61,7 @@ function recordRejection() {
 
 def stage(folder):
     launcher = pinned(folder/'start.c', 'acf74fa41ab21d0ef53d8d56039a7ff5484319027a58cd9206be1767689b0ebd')
-    instrumented = pinned(folder/'worker.cjs', 'd82c6841a419c9af6c1bf634cf16886bde21487826d0a66c2f813aa481801616')
+    instrumented = pinned(folder/'worker.cjs', '2a9b2f7d79aa416ced866cecd5863504aa95024af5426f1ccabe9fddc13aa2dc')
     for case in ('missing_guard', 'bad_env', 'failed_check'):
         start = replace(launcher, '"--max-semi-space-size=16",ROLE_DIR "/worker.cjs"',
                         f'"--max-semi-space-size=16",ROLE_DIR "/{case}/worker.cjs"')

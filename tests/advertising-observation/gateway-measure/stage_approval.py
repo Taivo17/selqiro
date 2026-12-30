@@ -104,12 +104,15 @@ async function database(index,action=process.argv[4]) {"""),
   }
   assert.equal(op,'db-check');"""),
         ('const expected=Number(process.argv[3]);', 'const expected=index??Number(process.argv[3]);'),
+        ('assert.equal(arrivals(),expected+1);',
+         "assert.equal(arrivals(),expected+1+(['prepare_pair','arm_pair'].includes(action)?2:0));"),
         ('  else await database();', r"""  else {
     await database();
-    if(receipt==='AUTH ARMED') {
-      assert.deepEqual(process.argv.slice(2),['db-check','2','arm']);
-      const action=await (await import('/opt/approval/pending.mjs')).awaitDecision();
-      await database(5,action);
+    const paired=receipt==='AUTH PAIRED';
+    if(receipt==='AUTH ARMED'||paired) {
+      assert.deepEqual(process.argv.slice(2),paired?['db-check','4','arm_pair']:['db-check','2','arm']);
+      const action=await (await import('/opt/approval/pending.mjs')).awaitDecision(paired);
+      await database(paired?9:5,action);
       assert.equal(receipt,action==='deny'?'AUTH HELD':'AUTH CURRENT');
       process.stdin.destroy();
     }
@@ -121,9 +124,10 @@ async function database(index,action=process.argv[4]) {"""),
       receipt=await (await import('/opt/approval/approval.mjs')).runApproval(client,action);
       stage='receipt';
       assert.ok(['AUTH CURRENT','AUTH STALE','AUTH HELD','AUTH PENDING','AUTH ARMED',
+        'AUTH UNIQUE','AUTH PAIRED','AUTH REMOVED','AUTH REVOKED',
         'RECHECK EARLY','RECHECK PAIRED_RUNNING','RECHECK FINISHED','RECHECK AWAITING','RECHECK THREAT',
         'RECHECK FAILED','RECHECK CONFIRMED','RECHECK UNPROVEN'].includes(receipt));
-      if(['prepare','prepare_review','recover'].includes(action)) receipt+=' PROBED';
+      if(['prepare','prepare_review','prepare_pair','recover'].includes(action)) receipt+=' PROBED';
       stage='close';
     }"""),
         (r"  process.stdout.write('OK\n');", r"  process.stdout.write(receipt+'\n');"),
@@ -133,7 +137,7 @@ async function database(index,action=process.argv[4]) {"""),
     process.stderr.write('RESTART_STOP line='+line+'\n',()=>process.exit(61));
   } else if(op==='db-check' && process.argv.length>4) {
     const sqlstate=typeof error?.code==='string' && /^[A-Z0-9]{5}$/.test(error.code)?error.code:'none';
-    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|review_check|second_ad|shared_url|private_log)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
+    const line=String(error?.stack??'').match(/\/opt\/approval\/(?:approval|pending|permit_pair|permit_withdrawal|review_check|second_ad|shared_url|private_log)\.mjs:(\d{1,5}):\d+/)?.[1]??'0';
     process.stderr.write('AUTH_STOP stage='+stage+' sqlstate='+sqlstate+' line='+line+'\n',
       ()=>process.exit(61));
   } else process.exit(61);

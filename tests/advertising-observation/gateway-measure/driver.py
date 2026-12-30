@@ -19,6 +19,8 @@ from trace_stream import TraceError
 from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 import c2_trial
+import permit_trial as permit
+import handoff_trial
 from c2_cases import PRECHECK, TLS_ERRORS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
@@ -37,6 +39,8 @@ class Trial(FixtureOwners):
     def __init__(self, path, mode, interrupt=None):
         has_review = mode in EDITS or mode in REDIRECTS or mode == 'normal'
         self.approval = Approval(mode, interrupt) if has_review else None
+        if mode in permit.CASES:
+            self.approval = permit.Permit(mode)
         self.review_case = None
         self.watch = Observation(path)
         self.boundaries = []
@@ -86,6 +90,9 @@ class Trial(FixtureOwners):
         self.positive()
         verify_seeded(self.cid)
         origin = 'waiting.mjs' if observe_close else 'origin.mjs'
+        if self.approval and self.approval.mode == 'permit_handoff':
+            require(not (observe_close or omit_pre or redirect or tls_case), 'handoff fixture')
+            origin = 'handoff_origin.mjs'
         require(redirect is None or redirect in REDIRECTS and not observe_close, 'origin case')
         args = [] if redirect is None else [redirect]
         if tls_case is not None:
@@ -147,7 +154,10 @@ class Trial(FixtureOwners):
         self.cancelled = True
 
     def measure_work(self):
-        require((self.received or (self.tls_rejected and self.stopped and self.origin_verified))
+        pending = (self.approval is not None and self.approval.mode == 'permit_pending'
+                   and self.waiting and self.cancelled and self.stopped and self.origin_verified
+                   and not self.released and not self.received and not self.injected)
+        require((self.received or pending or (self.tls_rejected and self.stopped and self.origin_verified))
                 and not self.handoff and self.sample is None, 'count stage')
         self.sequence += 1
         send(self.sensor, b'V')
@@ -192,7 +202,10 @@ class Trial(FixtureOwners):
     def advance(self, tag):
         self.ping()
         require(all(p.poll() is None for p in self.procs), 'stopped before boundary')
-        if tag == b'G':
+        require(tag in (b'G', b'H', b'M', b'F'), 'unknown broker command')
+        if tag in (b'G', b'H'):
+            require((tag == b'H') == (self.approval is not None and
+                     self.approval.mode == 'permit_handoff'), 'wrong grant channel')
             require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
             if self.approval is not None:
                 self.approval.authorize(self)
@@ -299,6 +312,8 @@ class Trial(FixtureOwners):
         self.positive()
         require(self.checks == 8 and self.grants == 1, 'fixture totals')
         arrivals = review(self, self.review_case) if self.review_case else 8
+        if mode == permit.PAIR:
+            arrivals = 12
         self.cleanup_owners(arrivals)
         if not self.stopped:
             self.ping()
@@ -315,7 +330,7 @@ class Trial(FixtureOwners):
             report(self.review_case)
         print('ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0')
         if mode not in REDIRECTS:
-            print('ROLES_PASS roles=4 checks=12 db_owner=8 key_owner=8 unexpected_db=0 grants=1')
+            print(f'ROLES_PASS roles=4 checks=12 db_owner={arrivals} key_owner=8 unexpected_db=0 grants=1')
 
     def remove(self):
         for cid in reversed(self.ids):
@@ -418,7 +433,7 @@ def run(image, case):
             print('CASE '+case, flush=True)
             interrupted = mode in ('pending', 'partial')
             try:
-                trial.start(image, observe_close=interrupted,
+                trial.start(image, observe_close=interrupted or mode == 'permit_pending',
                             omit_pre=mode == 'missing_pre',
                             redirect=mode if mode in REDIRECTS else None,
                             tls_case=mode if mode in TLS_ERRORS else None)
@@ -434,7 +449,13 @@ def run(image, case):
                 if mode in TLS_ERRORS:
                     c2_trial.tls(trial, mode)
                     return
+                if mode in permit.WITHDRAW:
+                    return permit.withdrawn(trial, mode)
+                if mode == 'permit_handoff':
+                    return handoff_trial.interrupt(trial)
                 trial.start_request()
+                if mode == 'permit_pending':
+                    return handoff_trial.pending(trial)
                 if mode in REDIRECTS:
                     reject_redirect(trial, mode)
                     return
@@ -478,9 +499,9 @@ def run(image, case):
                 else:
                     raise
             else:
-                require(mode == 'normal' and result == 'OBSERVED manual_review_required',
+                require(mode in ('normal',permit.PAIR) and result == 'OBSERVED manual_review_required',
                         'unexpected completed observation')
-                print('SPLIT_PASS body=59 result=manual_review_required')
+                print(permit.PAIR_OK if mode == permit.PAIR else 'SPLIT_PASS body=59 result=manual_review_required')
         finally:
             try:
                 if sys.exc_info()[0] is not None:
@@ -491,7 +512,7 @@ def run(image, case):
                 trial.remove()
 
 
-REGRESSION = (*PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+REGRESSION = (*permit.CASES, *PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
                  *INTERRUPTIONS)
@@ -514,4 +535,5 @@ if __name__ == '__main__':
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
           f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)} '
-          f'review_cases={len(REVIEWS)} startup_stop={len(PRECHECK)} tls_stop={len(TLS_ERRORS)}')
+          f'review_cases={len(REVIEWS)} startup_stop={len(PRECHECK)} tls_stop={len(TLS_ERRORS)} '
+          f'permit_cases={len(permit.CASES)}')

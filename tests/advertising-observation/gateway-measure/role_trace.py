@@ -7,6 +7,8 @@ from measurement_evidence import require
 from c2_cases import PRECHECK
 
 ROLES = (12001, 12002, 12003, 12004)
+HANDOFF_EXITS = {12001:137, 12002:0, 12003:78, 12004:78}
+PENDING_EXITS = {12001:78, 12002:0, 12003:137, 12004:79}
 FAULTS = {'missing_trace':(12003, 'omit'), 'missing_mid':(12003, 'omit_close'),
           'missing_end':(12004, 'omit_end')}
 
@@ -16,7 +18,7 @@ def check(ok, reason):
         raise TraceError(reason)
 
 
-def verify_role(events, uid, rounds, granted, final, code, received, rejected=None):
+def verify_role(events, uid, rounds, granted, final, code, received, rejected=None, in_transfer=False):
     validate_tree(events, final)
     root = events[0][1]
     forks = [value for _, pid, tag, value in events if tag == 'FORK' and pid == root]
@@ -79,7 +81,12 @@ def verify_role(events, uid, rounds, granted, final, code, received, rejected=No
                                 [0] if final and not granted and uid == 12003 and not rejected else []),
           'descriptor receive')
     check(values('COOKIE') == ([0] if granted and uid in (12001, 12003) else []), 'socket identity')
-    if uid == 12003 and granted:
+    if in_transfer:
+        # The gateway has accepted the descriptor but not the instruction
+        # to start TLS. Kernel teardown on exit closes the descriptor.
+        check(granted and not received and rounds == 1 and rejected is None
+              and (not final or code == HANDOFF_EXITS[uid]), 'wrong transfer stop')
+    if uid == 12003 and granted and not in_transfer:
         check(tags['WIRE_TX'] and tags['WIRE_RX'], 'missing TLS traffic')
     else:
         check(not tags['WIRE_TX'] and not tags['WIRE_RX'], 'misattributed TLS')
@@ -123,7 +130,7 @@ class Observation:
         self.snapshots[uid] = events
         return events
 
-    def check_all(self, trial, rounds, final=False, rejected=None):
+    def check_all(self, trial, rounds, final=False, rejected=None, *, in_transfer=False):
         roots, tasks, counts = {}, set(), Counter()
         uid = 0
         try:
@@ -134,7 +141,7 @@ class Observation:
                 check((process.poll() is not None) == final, 'observer lifetime')
                 roots[uid] = verify_role(events, uid, rounds, bool(trial.grants),
                                          final, process.returncode, trial.received or trial.tls_rejected,
-                                         rejected if uid == 12003 else None)
+                                         rejected if uid == 12003 else None, in_transfer)
                 ids = {roots[uid]} | {v for _, _, tag, v in events if tag in ('FORK','THREAD')}
                 check(tasks.isdisjoint(ids), 'reused task id')
                 tasks |= ids
@@ -158,7 +165,7 @@ class Observation:
                 print('TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 '
                       'dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443')
                 print('TRANSFER_PASS opener_rights=1 broker_forward=1 gateway_receive=1 '
-                      'cookie_checks=2 tls_directions=2')
+                      f'cookie_checks=2 tls_directions={0 if in_transfer else 2}')
         else:
             print(f'WATCH_PASS rounds={rounds} roles=4 child_denied=4 grants={trial.grants}')
 

@@ -30,10 +30,11 @@ function command() {
   });
 }
 
-export async function awaitDecision() {
+export async function awaitDecision(paired) {
   assert.ok(authority);
-  writeSync(1,'AUTH ARMED\n');
+  writeSync(1,paired ? 'AUTH PAIRED\n' : 'AUTH ARMED\n');
   const decision = await command();
+  if (decision==='X' && !paired) process.kill(process.pid,'SIGKILL');
   assert.ok(['D','R'].includes(decision));
   return decision==='D' ? 'deny' : 'release';
 }
@@ -65,10 +66,18 @@ async function transaction(db,work) {
 }
 
 export async function arm(db,b,one) {
+  assert.equal(await tryArm(db,b,one),true);
+}
+
+// Losing a race must be an explicit refusal. Never count transaction errors
+// or timeouts. Install authority only after a successful COMMIT.
+export async function tryArm(db,b,one) {
+  let won = false;
   assert.equal(authority,undefined);
   const ticket = randomUUID();
   await transaction(db,async () => {
     const lease = await readLocked(db,b,one);
+    if (lease===null) return;
     assert.equal(lease?.checkedDestinationUrl,b.url);
     assert.equal(lease?.reservationId,b.reservation_id);
     assert.equal(lease.lookup.check.id,b.check_id);
@@ -93,8 +102,12 @@ export async function arm(db,b,one) {
       JOIN advertising_link_safety_private.jobs j USING (destination_sha256)
       JOIN advertising_observation_private.reservations a ON a.check_id=j.id;
       REVOKE ALL ON advertising_observation_private.arm_witness FROM PUBLIC,anon,authenticated,service_role`);
+    won = true;
   });
+  if (!won) return false;
+  assert.equal(authority,undefined);
   authority = {ticket,id:b.reservation_id};
+  return true;
 }
 
 export async function verifyPending(db,b,one,restarted) {

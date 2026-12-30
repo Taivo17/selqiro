@@ -25,7 +25,7 @@ struct counters { unsigned long long rx,tx; };
 struct flow {
     unsigned client,packets,syn,reply,sent_data,received_data,reported,frames;
     enum { NORMAL, ARMED, OMITTED } fault;
-    unsigned calibration,client_fin,server_fin;
+    unsigned calibration,client_fin,server_fin,resets;
     unsigned sealed,extra,extra_syn,extra_reply;
 };
 
@@ -115,6 +115,11 @@ static void inspect(struct flow *s,const uint8_t *b) {
         if(outbound) CHECK(!(flags&ACK) && ++s->syn==1,"client-syn");
         else CHECK((flags&ACK) && ++s->reply==1,"server-syn");
     }
+    if(flags&4) ++s->resets;
+    if(flags&1) {
+        if(outbound) ++s->client_fin;
+        else ++s->server_fin;
+    }
     if(word(b+2)>headers) {
         if(outbound) ++s->sent_data;
         else ++s->received_data;
@@ -126,6 +131,13 @@ static void inspect(struct flow *s,const uint8_t *b) {
         }
     }
     ++s->packets;
+}
+
+// The handoff interruption is a distinct, stopped protocol. A data-free
+// connection cannot satisfy a normal V snapshot or a normal final verdict.
+static int stopped_handoff(const struct flow *s) {
+    return s->syn==1 && s->reply==1 && !s->sent_data && !s->received_data &&
+           !s->resets && s->client_fin==1 && s->server_fin==1 && s->packets>=5;
 }
 
 enum disposition { INVALID, LOCAL, FOREIGN_RX, FOREIGN_TX };
@@ -226,7 +238,7 @@ int main(void) {
     int fd=open_meter(index);
     struct flow s={.calibration=1},work={0};
     struct counters work_start={0},work_end={0};
-    int done=0,empty=0;
+    int done=0,empty=0,handoff=0;
     unsigned seq=0,checked=0,snapshot=0,audited=0;
     puts("READY");
     for(;;) {
@@ -308,11 +320,13 @@ int main(void) {
         }
         // The entire response is held at the gateway until this snapshot
         // is independently checked. No success/failure flag in the reply.
-        CHECK(c=='V' && !checked++ && usleep(150000)==0,"snapshot");
+        CHECK((c=='V' || c=='H') && !checked++ && usleep(150000)==0,"snapshot");
+        handoff=c=='H';
         drain(fd,index,&s);
         struct counters now=counters();
-        CHECK(s.syn==1 && s.reply==1 && s.sent_data && s.received_data &&
-              now.rx>=before.rx && now.tx>=before.tx,"snapshot-flow");
+        CHECK(now.rx>=before.rx && now.tx>=before.tx,"snapshot-counters");
+        if(handoff) CHECK(stopped_handoff(&s),"handoff-flow");
+        else CHECK(s.syn==1 && s.reply==1 && s.sent_data && s.received_data,"snapshot-flow");
         snapshot=s.packets;
         printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
                seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
@@ -329,6 +343,12 @@ int main(void) {
         CHECK(!work.frames && !work.packets && work_end.rx==work_start.rx &&
               work_end.tx==work_start.tx,"nonempty-work");
         puts("METER_EMPTY packets=0 rx=0 tx=0 drops=0");
+        return 0;
+    }
+    if(handoff) {
+        CHECK(stopped_handoff(&work),"handoff-incomplete");
+        printf("METER_HANDOFF syn=1 forbidden=0 unexpected=0 packets=%u rx=%llu tx=%llu drops=0 payload=0\n",
+               work.packets,work_end.rx-work_start.rx,work_end.tx-work_start.tx);
         return 0;
     }
     CHECK(work.syn==1 && work.reply==1 && work.sent_data && work.received_data,"incomplete");

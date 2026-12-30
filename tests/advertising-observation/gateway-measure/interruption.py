@@ -16,13 +16,14 @@ class Writer:
         self.consumed = False
 
     @classmethod
-    def arm(cls, trial):
+    def arm(cls, trial, paired=False):
         require(trial.checks == 2 and not trial.grants and not trial.stopped, 'arm order')
+        args = ('4','arm_pair') if paired else ('2','arm')
         process = trial.process(1000, '/usr/bin/env', '-i', 'PATH=/usr/local/bin:/usr/bin:/bin',
                                 'LANG=C', 'TZ=UTC', 'HOME=/tmp', '/usr/local/bin/node',
-                                '/opt/fixture/owner.mjs', 'db-check', '2', 'arm', err=sp.PIPE)
+                                '/opt/fixture/owner.mjs', 'db-check', *args, err=sp.PIPE)
         owner = cls(process)
-        require(owner.receipt() == 'AUTH ARMED' and process.poll() is None, 'missing arm')
+        require(owner.receipt() == ('AUTH PAIRED' if paired else 'AUTH ARMED') and process.poll() is None, 'missing arm')
         return owner
 
     def receipt(self):

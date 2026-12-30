@@ -26,7 +26,18 @@ HELD_PASS grants valid_get body declared retries final_meter
 HELD_PASS grants valid_get http_bytes retries final_meter
 HELD_PENDING valid_get http_bytes in_flight_checks
 LATE_PASS grants valid_get handoffs retries final_meter
-MEASURE_PASS before_grant_stop pending_stop partial_stop late_stop silent_stop normal missing_pre_stop missing_post_stop missing_trace_stop duplicate_stop missing_mid_stop missing_end_stop reset_stop unattributed_stop redirect_stop approval_edit_stop interrupted_stop review_cases startup_stop tls_stop
+PERMIT_PAIR take_waiters leases take_denied same_lease_waiters armed arm_denied
+PERMIT_PASS grants tcp http usage new_grants retries
+PERMIT_IDLE tcp tls http packets drops
+PERMIT_LOST writer_exit committed
+PERMIT_RECOVERED fresh_clients lease_unexpired old_lease new_grants published
+PERMIT_STOP case grants tcp http old_lease new_grants retries
+HANDOFF_ORIGIN tcp eof bytes
+HANDOFF_STOP broker_exit grants tcp tls http released_results retries
+PENDING_ORIGIN tcp tls valid_get http_bytes retries
+PENDING_STOP gateway_exit grants tcp tls http released_results retries
+METER_HANDOFF syn forbidden unexpected packets rx tx drops payload
+MEASURE_PASS before_grant_stop pending_stop partial_stop late_stop silent_stop normal missing_pre_stop missing_post_stop missing_trace_stop duplicate_stop missing_mid_stop missing_end_stop reset_stop unattributed_stop redirect_stop approval_edit_stop interrupted_stop review_cases startup_stop tls_stop permit_cases
 METER_PASS syn forbidden unexpected packets rx tx drops
 METER_READY target_network observer_shared_net_only
 METER_STOP @missing_ack grants packets requests
@@ -64,9 +75,9 @@ LOG_PASS db restart error_probes traces docker_logs_disabled extra_output
 """.strip().splitlines())
 
 ENUMS = {
-    'action': 'arm deny early edit finish_clean finish_failure finish_threat inspect inspect_check prepare prepare_review read_receipt recover release replay reread restore start_check'.split(),
+    'action': 'arm arm_pair prepare_pair remove_lease check_removed revoke_admin check_revoked deny early edit finish_clean finish_failure finish_threat inspect inspect_check prepare prepare_review read_receipt recover release replay reread restore start_check'.split(),
     'cause': 'missing_guard bad_env failed_check ERR_TLS_CERT_ALTNAME_INVALID DEPTH_ZERO_SELF_SIGNED_CERT'.split(),
-    'case': 'missing_guard bad_env failed_check tls_name tls_cert approval_changed approval_restored duplicate missing_end missing_mid missing_trace redirect_http redirect_local redirect_loop redirect_metadata redirect_network_path redirect_origin redirect_port redirect_relative review_abort review_confirmed review_failure review_threat'.split(),
+    'case': 'permit_cancelled permit_revoked missing_guard bad_env failed_check tls_name tls_cert approval_changed approval_restored duplicate missing_end missing_mid missing_trace redirect_http redirect_local redirect_loop redirect_metadata redirect_network_path redirect_origin redirect_port redirect_relative review_abort review_confirmed review_failure review_threat'.split(),
     'data': 'EACCES'.split(),
     'dns_udp_socket': 'EPERM'.split(),
     'errno': 'EACCES'.split(),
@@ -82,7 +93,7 @@ ENUMS = {
     'port': '18443'.split(),
     'reason': 'counter-reset incomplete invalid_location meter_killed origin_changed redirect_loop sequence trace_required unattributed'.split(),
     'result': 'manual_review_required withheld'.split(),
-    'state': 'ARMED AWAITING CONFIRMED CURRENT EARLY FAILED FINISHED HELD INTERRUPTED PAIRED_RUNNING PENDING STALE THREAT UNPROVEN'.split(),
+    'state': 'REMOVED REVOKED ARMED AWAITING CONFIRMED CURRENT EARLY FAILED FINISHED HELD INTERRUPTED PAIRED_RUNNING PENDING STALE THREAT UNPROVEN'.split(),
     'target_network': 'none'.split(),
     'tls': '0 1 verified'.split(),
     'uid': '12003 12004 12011'.split(),

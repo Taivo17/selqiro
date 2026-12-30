@@ -29,6 +29,18 @@ def edit(name, digest, changes):
 # measurement window after the grant and before the one permitted connection.
 probe = "    await denied({host:'127.0.0.1',family:4,port:5432},'EACCES');\n"
 edit('worker.cjs', '35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f', [
+    # H spends the same single grant as G. It adds a barrier only after
+    # ownership changed and before the gateway receives clearance for TLS.
+    ("  expect(0,'G');", """  const grant=read(0,1)[0];
+  if(grant!==71 && grant!==72) fail();"""),
+    ("  const fd=link.transfer();", """  const fd=link.transfer();
+  send(3,'T');"""),
+    ("  send(4,'D');", r"""  expect(4,'T');
+  if(grant===72) {
+    send(1,'FD_HELD\n');
+    expect(0,'D');
+  }
+  send(4,'D');"""),
     # After validation, require a separate handoff on the existing control
     # input. The test driver issues it only after a fresh meter heartbeat.
     ("  send(4,body);", r"""  send(1,'TAIL_RECEIVED validated=59\n');

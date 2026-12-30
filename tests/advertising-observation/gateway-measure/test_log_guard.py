@@ -10,6 +10,8 @@ from unittest.mock import Mock, patch
 sys.path.append(str(Path(__file__).resolve().parent))
 import log_guard as gate
 import c2_cases as c2
+import permit_trial as permit
+import permit_evidence
 from driver_io import docker
 from fixture_owners import FixtureOwners
 from log_audit import audit_logs
@@ -19,6 +21,10 @@ def sample():
     rows = []
     for case in gate.CASES:
         rows.append('CASE '+case)
+        if case in permit.CASES:
+            rows.extend(permit_evidence.expected(case,12,23,6,6))
+            rows.extend([gate.receipt(case),gate.CLEAN])
+            continue
         if case in c2.CASES:
             tls = case in c2.TLS_ERRORS
             cal = (' allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 '
@@ -39,7 +45,7 @@ def sample():
             rows.append('PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6')
         rows.extend([gate.receipt(case),gate.CLEAN])
     keys = next(s for s in gate.SHAPES if s.startswith('MEASURE_PASS ')).split()[1:]
-    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys[:-2])+' startup_stop=3 tls_stop=2')
+    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys[:-3])+' startup_stop=3 tls_stop=2 permit_cases=5')
     return ('\n'.join(rows)+'\n').encode()
 
 
@@ -47,7 +53,7 @@ class LogGuard(unittest.TestCase):
     def test_complete_report(self):
         data = sample()
         self.assertEqual(gate.approved(data,b'',0),data)
-        self.assertEqual((len(gate.SEEDED),len(gate.RECOVERED)),(17,6))
+        self.assertEqual((len(gate.SEEDED),len(gate.RECOVERED)),(22,8))
 
     def test_no_arbitrary_fields_strings_or_large_ids(self):
         for value in ('https://shop.example.com/offer','QiroLogTitle7','QiroLogCopy7',
