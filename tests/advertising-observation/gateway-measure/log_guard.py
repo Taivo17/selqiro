@@ -10,6 +10,7 @@ from driver import REGRESSION, REVIEWS, EDITS, REDIRECTS, INTERRUPTIONS
 from log_schema import SHAPES, ENUMS
 from cleanup_checks import CLEAN
 from cleanup_run import supervised
+import c2_cases as c2
 
 CASES = (*REGRESSION, *REVIEWS)
 RECOVERED = {*INTERRUPTIONS, *REVIEWS}
@@ -50,6 +51,37 @@ def receipt(case):
             f'traces={traces} docker_logs_disabled=3 extra_output=0')
 
 
+def check_c2(name, block):
+    # A generic failure, a different TLS reason, or a zero inferred from a
+    # missing server observation cannot be published as a successful stop.
+    markers = ('PRECHECK_REJECT ', 'TLS_REJECT ', 'TLS_ORIGIN ', 'ORIGIN_EMPTY ',
+               'METER_EMPTY ', 'C2_STOP ')
+    special = [row for row in block if row.startswith(markers)]
+    if name not in c2.CASES:
+        check(not special)
+        return
+    tls = name in c2.TLS_ERRORS
+    evidence = [c2.TLS_SERVER] if tls else [c2.EMPTY_SERVER, c2.EMPTY_METER]
+    check(special == [c2.rejection(name), *evidence, c2.result(name)])
+    check(block[-3] == c2.result(name))
+    check(not any(row.startswith(('ORIGIN_PASS ', 'SPLIT_PASS ', 'ROLES_PASS ',
+                                  'METER_STOP ', 'CAL_STOP ', 'CAL_UNAVAILABLE ')) for row in block))
+    def one(prefix):
+        matches = [i for i,row in enumerate(block) if row.startswith(prefix)]
+        check(len(matches) == 1)
+        return matches[0]
+    order = [one('CAL_PASS phase=pre allowed=1 denied=1 '), one(c2.rejection(name)),
+             one('TREE_PASS roots=4 children=4 '), one(evidence[0])]
+    if tls:
+        order.append(one('COUNT_CHECK live=1 '))
+    else:
+        check(not any(row.startswith(('COUNT_CHECK ', 'METER_PASS ', 'ALL_LOCKED ')) for row in block))
+    order.extend([one('CAL_PASS phase=post allowed=1 denied=1 '),
+                  one('METER_PASS syn=1 forbidden=0 unexpected=0 ' if tls else c2.EMPTY_METER),
+                  one('CANARY_PASS targets=8 controls=16 arrivals_in_window=0 ')])
+    check(order == sorted(order))
+
+
 def approved(stdout, stderr, status):
     check(status == 0 and stderr == b'' and 0 < len(stdout) <= 262144)
     check(stdout.endswith(b'\n'))
@@ -57,12 +89,13 @@ def approved(stdout, stderr, status):
     for row in rows:
         validate_row(row)
     indexes = [i for i,row in enumerate(rows) if row.startswith('CASE ')]
-    check(len(indexes)==len(CASES)==30 and indexes[0]==0)
-    check(rows[-1].startswith('MEASURE_PASS ') and
+    check(len(indexes)==len(CASES)==35 and indexes[0]==0)
+    check(rows[-1].startswith('MEASURE_PASS ') and rows[-1].endswith(' startup_stop=3 tls_stop=2') and
           sum(row.startswith('MEASURE_PASS ') for row in rows)==1)
     for name,i,end in zip(CASES,indexes,indexes[1:]+[len(rows)-1]):
         block = rows[i:end]
         check(block[0]=='CASE '+name and block[-2:]==[receipt(name),CLEAN])
+        check_c2(name, block)
         check(sum(row.startswith('LOG_PASS ') for row in block)==1)
         check(sum(row.startswith('CLEAN ') for row in block)==1)
         check(sum(row.startswith('PG_RECOVERY ') for row in block)==int(name in RECOVERED))
@@ -77,8 +110,8 @@ def run(image,env=None):
     if result.returncode or result.stderr:
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
-        frames = re.findall(rb'/([a-z_]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
-        allowed = {b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
+        frames = re.findall(rb'/([a-z_0-9]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
+        allowed = {b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
                    b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:

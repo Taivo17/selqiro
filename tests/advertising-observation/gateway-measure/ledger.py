@@ -5,6 +5,7 @@ from calibration import boundary, stray
 from driver_io import expect, line, send
 from measurement_evidence import require, snapshot
 from redirect_cases import REDIRECTS, REDIRECT_EXITS
+from c2_cases import TLS_ERRORS, TLS_EXITS
 
 
 FAULTS = {'reset': 'counter-reset', 'unattributed': 'unattributed'}
@@ -42,7 +43,12 @@ def audit(trial, mode):
         require(len(trial.roles) == 4 and all(p.poll() is not None for p in trial.roles.values())
                 and trial.origin_verified and trial.grants == 1 and trial.boundaries == ['pre'],
                 'premature final measurement')
-        if mode in REDIRECTS:
+        if mode in TLS_ERRORS:
+            require(trial.stopped and trial.tls_rejected and trial.watch.complete
+                    and not trial.received and not trial.handoff and not trial.cancelled
+                    and {uid: p.poll() for uid, p in trial.roles.items()} == TLS_EXITS,
+                    'invalid TLS audit')
+        elif mode in REDIRECTS:
             require(trial.stopped and trial.watch.complete and trial.received
                     and not trial.cancelled and not trial.handoff and
                     {uid: p.poll() for uid, p in trial.roles.items()} == REDIRECT_EXITS,

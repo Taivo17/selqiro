@@ -21,6 +21,7 @@
 #include <unistd.h>
 
 static int uid,omit;
+static const char *rejection_join;
 static pid_t root,probe;
 static unsigned long long netns;
 static unsigned sequence;
@@ -179,7 +180,8 @@ static void launch(int extra) {
     if(waitpid(c,&status,0)!=c || status || extra) _exit(87);
     char path[40];
     snprintf(path,sizeof(path),"/roles/%d/join",uid);
-    execl(path,path,(char *)NULL);
+    const char *join=rejection_join?rejection_join:path;
+    execl(join,join,(char *)NULL);
     _exit(88);
 }
 
@@ -191,7 +193,14 @@ int main(int argc,char **argv) {
     omit=uid==12003 && !strcmp(argv[1],"omit");
     if(uid==12003 && !strcmp(argv[1],"omit_close")) omit=2;
     if(uid==12004 && !strcmp(argv[1],"omit_end")) omit=3;
-    REQUIRE(extra || omit || !strcmp(argv[1],"watch"));
+    // Only the negative fixture for the gateway can have a different join.
+    // These are fixed, read-only artifacts. The observer policy is unchanged.
+    if(uid==12003) {
+        if(!strcmp(argv[1],"missing_guard")) rejection_join="/roles/12003/join_missing_guard";
+        if(!strcmp(argv[1],"bad_env")) rejection_join="/roles/12003/join_bad_env";
+        if(!strcmp(argv[1],"failed_check")) rejection_join="/roles/12003/join_failed_check";
+    }
+    REQUIRE(extra || omit || rejection_join || !strcmp(argv[1],"watch"));
     struct stat ns;
     REQUIRE(stat("/proc/self/ns/net",&ns)==0 && ns.st_ino);
     netns=ns.st_ino;

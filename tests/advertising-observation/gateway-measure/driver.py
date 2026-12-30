@@ -18,6 +18,8 @@ from trace_trials import close_ungranted, stopped_trace, audit_rejection
 from trace_stream import TraceError
 from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
+import c2_trial
+from c2_cases import PRECHECK, TLS_ERRORS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
 from log_audit import audit_logs
@@ -38,7 +40,7 @@ class Trial(FixtureOwners):
         self.review_case = None
         self.watch = Observation(path)
         self.boundaries = []
-        self.origin_verified = False
+        self.origin_verified = self.tls_rejected = False
         self.ids = []
         self.procs = []
         self.log_probes = 0
@@ -48,7 +50,7 @@ class Trial(FixtureOwners):
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False, omit_pre=False, redirect=None):
+    def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
         opts = ['--label', label(), '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
@@ -86,6 +88,10 @@ class Trial(FixtureOwners):
         origin = 'waiting.mjs' if observe_close else 'origin.mjs'
         require(redirect is None or redirect in REDIRECTS and not observe_close, 'origin case')
         args = [] if redirect is None else [redirect]
+        if tls_case is not None:
+            require(tls_case in TLS_ERRORS and not (observe_close or omit_pre or redirect),
+                    'unexpected TLS fixture')
+            origin, args = 'tls_origin.mjs', [tls_case]
         self.server = self.process(12010, 'node', '/opt/fixture/'+origin, *args)
         expect(self.server, 'READY')
         self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
@@ -141,7 +147,8 @@ class Trial(FixtureOwners):
         self.cancelled = True
 
     def measure_work(self):
-        require(self.received and not self.handoff and self.sample is None, 'count stage')
+        require((self.received or (self.tls_rejected and self.stopped and self.origin_verified))
+                and not self.handoff and self.sample is None, 'count stage')
         self.sequence += 1
         send(self.sensor, b'V')
         reply = line(self.sensor, 'packet sample', 2)
@@ -164,15 +171,17 @@ class Trial(FixtureOwners):
         except (OSError, RuntimeError, sp.TimeoutExpired) as exc:
             raise MeterLost('missing acknowledgement') from exc
 
-    def begin(self, mode):
+    def launch_roles(self, fault_uid, action):
         require(not self.stopped and self.boundaries == ['pre'], 'missing start control')
         self.watch.open(self)
-        fault_uid, action = FAULTS.get(mode, (None, 'watch'))
         self.roles = {uid: self.watch.launch(self, uid, action if uid == fault_uid else 'watch')
                       for uid in ROLES}
         for uid, p in self.roles.items():
             expect(p, f'PRE uid={uid} gid={uid} extra_fds=0 peers=3 files=EACCES unix=EACCES')
         self.broker = self.roles[12001]
+
+    def begin(self, mode):
+        self.launch_roles(*FAULTS.get(mode, (None, 'watch')))
         expect(self.broker, 'ALL_LOCKED roles=4')
         self.positive()
         self.ping()
@@ -411,13 +420,20 @@ def run(image, case):
             try:
                 trial.start(image, observe_close=interrupted,
                             omit_pre=mode == 'missing_pre',
-                            redirect=mode if mode in REDIRECTS else None)
+                            redirect=mode if mode in REDIRECTS else None,
+                            tls_case=mode if mode in TLS_ERRORS else None)
+                if mode in PRECHECK:
+                    c2_trial.startup(trial, mode)
+                    return
                 if mode in ('duplicate', 'missing_trace'):
                     stopped_trace(trial, mode)
                     return
                 trial.begin(mode)
                 if mode == 'before':
                     lose_meter(trial)
+                if mode in TLS_ERRORS:
+                    c2_trial.tls(trial, mode)
+                    return
                 trial.start_request()
                 if mode in REDIRECTS:
                     reject_redirect(trial, mode)
@@ -475,7 +491,7 @@ def run(image, case):
                 trial.remove()
 
 
-REGRESSION = ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+REGRESSION = (*PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
                  *INTERRUPTIONS)
@@ -498,4 +514,4 @@ if __name__ == '__main__':
           'silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 '
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
           f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)} '
-          f'review_cases={len(REVIEWS)}')
+          f'review_cases={len(REVIEWS)} startup_stop={len(PRECHECK)} tls_stop={len(TLS_ERRORS)}')

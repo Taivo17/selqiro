@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import log_guard as gate
+import c2_cases as c2
 from driver_io import docker
 from fixture_owners import FixtureOwners
 from log_audit import audit_logs
@@ -18,13 +19,27 @@ def sample():
     rows = []
     for case in gate.CASES:
         rows.append('CASE '+case)
+        if case in c2.CASES:
+            tls = case in c2.TLS_ERRORS
+            cal = (' allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 '
+                   'synthetic_local=1 synthetic_rx=1 synthetic_tx=1')
+            rows.extend(['CAL_PASS phase=pre'+cal, c2.rejection(case),
+                         'TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0',
+                         c2.TLS_SERVER if tls else c2.EMPTY_SERVER])
+            if tls:
+                rows.append('COUNT_CHECK live=1 packets=11 kernel=11 interface=11 drops=0')
+            rows.extend(['CAL_PASS phase=post'+cal,
+                         'METER_PASS syn=1 forbidden=0 unexpected=0 packets=11 rx=11 tx=11 drops=0'
+                         if tls else c2.EMPTY_METER,
+                         'CANARY_PASS targets=8 controls=16 arrivals_in_window=0 dns_tcp=2 dns_udp=2 metadata_http=4',
+                         c2.result(case)])
         if case in gate.SEEDED:
             rows.append('APPROVAL_CHECK index=0 action=prepare state=CURRENT')
         if case in gate.RECOVERED:
             rows.append('PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6')
         rows.extend([gate.receipt(case),gate.CLEAN])
     keys = next(s for s in gate.SHAPES if s.startswith('MEASURE_PASS ')).split()[1:]
-    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys))
+    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys[:-2])+' startup_stop=3 tls_stop=2')
     return ('\n'.join(rows)+'\n').encode()
 
 

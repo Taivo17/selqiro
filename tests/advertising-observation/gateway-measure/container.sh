@@ -22,6 +22,7 @@ python3 -IB "$work/test_review.py"
 python3 -IB "$work/test_log_guard.py"
 python3 -IB "$work/test_cleanup.py"
 python3 -IB "$work/test_storage_restart.py"
+python3 -IB "$work/test_c2.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
@@ -33,13 +34,14 @@ git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolat
   gateway-startup/{Dockerfile,owner.mjs,build.sh,probe.c,worker.cjs} \
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
   gateway-measure/{redirect_policy.cjs,redirect_evidence.cjs,test_redirect.cjs} \
-  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,loopback.sh} | tar -xf - -C "$stage/build"
+  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 git archive "$base" src/server/advertising-destination/policy.ts \
   src/entities/advertising-draft/model/{protocol,reviewDestination,destination}.ts \
   src/entities/advertising-link-safety/model/protocol.ts | tar -xf - -C "$stage/build"
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
+python3 -IB "$work/stage_preflight.py" "$stage/build/gateway-together"
 python3 -IB "$work/stage_approval.py" "$stage/build"
 for file in direct_receipt.sql direct_binding.sql; do
   git show "HEAD:$work/$file" > "$stage/build/approval/$file"
@@ -63,6 +65,7 @@ RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12012 -g 12012 -M -N -d /nonexistent -s /usr/sbin/nologin control
 RUN apt-get update && apt-get install -y --no-install-recommends strace iproute2 && rm -rf /var/lib/apt/lists/*
 RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/build.sh /roles && \
+    bash /build/gateway-together/preflight_build.sh /roles && \
     node /build/gateway-measure/redirect_policy.cjs /build /roles/12003/redirect-policy.cjs && \
     chmod 0444 /roles/12003/redirect-policy.cjs && \
     install -m 0444 /build/gateway-measure/redirect_evidence.cjs /roles/12003/ && \
@@ -73,7 +76,7 @@ RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/
     /build/gateway-measure/calibration.c -o /opt/calibration && \
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
     /build/gateway-measure/watch.c -o /opt/watch
-COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/loopback.sh gateway-measure/redirect_evidence.cjs /opt/fixture/
+COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/tls_origin.mjs gateway-measure/loopback.sh gateway-measure/redirect_evidence.cjs /opt/fixture/
 RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER

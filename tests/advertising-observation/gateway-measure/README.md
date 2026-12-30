@@ -2,8 +2,40 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 30 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 35 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Käivituse ja TLS-i tõrked (C2)
+
+Viis uut katset kasutavad nelja eri kasutajat, töötavat kohalikku serverit
+ja sama sõltumatut mõõtjat koos alg- ja lõppkontrolliga. Igaüks nõuab
+kõigi rollide ja nende järglaste täielikku jälge. Üldine väljumiskood,
+ajalõpp või teine TLS-viga ei kinnita oodatud peatust.
+
+| Juhtum | Kontrollitav põhjus | Lube | TCP | Veebipäringuid |
+| --- | --- | ---: | ---: | ---: |
+| `missing_guard` | Lüüsi käivituskoopias puudub päriselt kaitsemoodul | 0 | 0 | 0 |
+| `bad_env` | Käivitaja annab lüüsile ootamatu ajavööndi | 0 | 0 | 0 |
+| `failed_check` | Enesekontrolli tagastusväärtus muudetakse pärast tegelikke keeluproove veaks | 0 | 0 | 0 |
+| `tls_name` | Usaldatud katsevõtmega allkirjastatud sertifikaadil on vale nimi | 1 | 1 | 0 |
+| `tls_cert` | Nimi on õige, kuid ise allkirjastatud sertifikaati ei usaldata | 1 | 1 | 0 |
+
+Kolm esimest on eraldi kirjutuskaitstud käivituskoopiad. Ainult lüüsi
+katseprotsess saab vastava koopia. Käivitus peab nurjuma enne nelja
+rolli valmisolekut. Vahendaja ei tohi teatada valmisolekut. Server,
+süsteemikõnede jälg ja mõõtja peavad kinnitama tühja töövahemikku.
+Eraldi keeluproovid ega mõõtja kontrollühendused ei kuulu tööliiklusse.
+
+TLS-i katsed kasutavad tavalist lüüsi. Server loob ajutise lisavõtme
+mälus. Lüüs ei saa katse nime ega oodatud viga. Muutmata nime-, usaldus-
+ja sertifikaadikontrolli kõrval väljastatakse ainult konkreetne TLS-i
+veakood enne esimest päringu kirjutamist. Server nõuab õiget TLS-i
+serverinime ja null lahtikrüpteeritud rakendusandmete baiti. Kuulaja
+suletakse pärast kõigi rollide lõpetamist. Eraldi mõõtja tõendab TCP-voogu
+ja loendurite kooskõla. Ükski neist katsetest ei saada lehte analüüsiks.
+
+See kontrollib lüüsi lubamisotsust nendes viies olukorras. Teiste rollide
+kõiki võimalikke puuduvaid kaitseid ega päris pilvekeskkonda ei katsetata.
 
 ## Halduri varasema kinnituse kehtivus
 
@@ -351,10 +383,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kaheksateist loaga katset peavad igaüks andma seitse TCP-keeldu ja ühe täiendava
+Kõik 26 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 24 katse peale 384 võrdluskontrolli, neist 96 DNS-i ja
-96 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 35 katse peale 560 võrdluskontrolli, neist 140 DNS-i ja
+140 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -407,7 +439,7 @@ kontrollib tegelike ühenduste arvu. Proovid lõpevad enne andmete kustutamist.
 Keeldude kontroll ei saada TCP-pakette.
 
 Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate` peab
-olema üks keeluvoor, `before` ja `missing_trace` korral kaks. Vastuse ajal
+olema üks keeluvoor, `before`, `missing_trace` ja viie C2 katse korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
 `missing_post`, `reset`, `unattributed`, `approval_changed`,
 `approval_restored` ja kaheksas ümbersuunamiskatses on
@@ -528,7 +560,7 @@ ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
 
 ## Katselogide privaatsus
 
-Kõik 30 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
+Kõik 35 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
 konteineril logide salvestamine välja lülitatud ja seadet kontrollitakse
 enne kasutamist. Protsesside juhtteated peavad vastama protokollile.
 Töötajate veaväljund on suletud logimisele. Nelja vaatleja ajutistes
@@ -560,7 +592,7 @@ GitHubi taristu siselogisid ega Productionit.
 
 ## Ajutiste andmete eemaldamine
 
-Igas 30 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
+Igas 35 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
 alguses tühjad mälupõhised failisüsteemid. Enne töötajate käivitamist
 peavad omanikud leidma katsebaasi andmed, pesa, serverilogi, privaatvõtme
 ja sertifikaadi. Õigusi kontrollitakse tavapäraselt. Pärast viimast
@@ -601,8 +633,9 @@ loomist.
 Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`
 ühenduse sulgemist. Nendes katsetes ei tohi serveri kirjutatud baitide arv
 pärast kinnitust muutuda. Kõigis väljastatud loaga katsetes jääb server
-kuulama, kuni kõik kliendirollid on lõpetanud. Nõutud on üks luba, üks
-ühendus, üks TLS-seanss ja üks kehtiv päring. Iga rolli jälge kontrollitakse
+kuulama, kuni kõik kliendirollid on lõpetanud. C2 TLS-i tõrgetes on üks
+ühendus ja null veebipäringut. Ülejäänud loaga katsetes nõutakse ühte luba,
+ühte ühendust, ühte TLS-seanssi ja ühte kehtivat päringut. Iga rolli jälge kontrollitakse
 ka pärast kõigi järglaste sulgumist.
 
 Analüsaatori kood 79 tähistab sisendi lõppu esimese dokumendibaidi ootel.
@@ -615,7 +648,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 30 katset nõuavad POLICY_READY
+katses `normal`. Kõik 35 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

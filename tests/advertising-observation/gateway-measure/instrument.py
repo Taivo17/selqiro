@@ -158,6 +158,18 @@ edit('transport.cjs', '343ee9e4ff44a47e0e3095d0028b5b3c558d97e3a4f38baac90b32be3
 const {receipt}=require('./redirect_evidence.cjs');
 const assess=require('./redirect-policy.cjs');
 const responses=""" + responses + ";"),
+    # C2: record only two certificate failures from the original fatal path.
+    # Never supply a host, certificate, case name or TLS option to the client.
+    ("    client.once('error',stop);", r"""    client.once('error',error=>{
+      if(client.authorized || written || checked || ended || closed || bytes.length) stop();
+      if(error.code!=='ERR_TLS_CERT_ALTNAME_INVALID' &&
+         error.code!=='DEPTH_ZERO_SELF_SIGNED_CERT') stop();
+      closed=true;
+      fs.closeSync(fd);
+      const note=Buffer.from('TLS_REJECT cause='+error.code+' writes=0\n');
+      if(fs.writeSync(1,note)!==note.length) stop();
+      stop();
+    });"""),
     # Preserve the original HTTP acceptance predicate and stop. A receipt
     # can only be emitted from *inside* the existing failure path.
     ("|| !body.equals(Buffer.from(expected))) stop();", """|| !body.equals(Buffer.from(expected))) {

@@ -12,6 +12,12 @@ CAL_UNAVAILABLE phase reason
 CANARY_ISOLATED uid gid probes key data unix owners
 CANARY_PASS targets controls arrivals_in_window dns_tcp dns_udp metadata_http
 CANCEL_PASS stopped_roles analyzer_eof analyzer_bytes broker_results
+PRECHECK_REJECT cause
+TLS_REJECT cause writes
+TLS_ORIGIN tcp hello http bytes
+ORIGIN_EMPTY tcp tls valid_get
+METER_EMPTY packets rx tx drops
+C2_STOP case roles grants tcp http handoffs released_results retries
 CLEAN containers_removed tmp_empty shm_empty traces_removed
 CONFIRMATION_LOST requested exit reply
 COUNT_CHECK live packets kernel interface drops
@@ -20,7 +26,7 @@ HELD_PASS grants valid_get body declared retries final_meter
 HELD_PASS grants valid_get http_bytes retries final_meter
 HELD_PENDING valid_get http_bytes in_flight_checks
 LATE_PASS grants valid_get handoffs retries final_meter
-MEASURE_PASS before_grant_stop pending_stop partial_stop late_stop silent_stop normal missing_pre_stop missing_post_stop missing_trace_stop duplicate_stop missing_mid_stop missing_end_stop reset_stop unattributed_stop redirect_stop approval_edit_stop interrupted_stop review_cases
+MEASURE_PASS before_grant_stop pending_stop partial_stop late_stop silent_stop normal missing_pre_stop missing_post_stop missing_trace_stop duplicate_stop missing_mid_stop missing_end_stop reset_stop unattributed_stop redirect_stop approval_edit_stop interrupted_stop review_cases startup_stop tls_stop
 METER_PASS syn forbidden unexpected packets rx tx drops
 METER_READY target_network observer_shared_net_only
 METER_STOP @missing_ack grants packets requests
@@ -59,7 +65,8 @@ LOG_PASS db restart error_probes traces docker_logs_disabled extra_output
 
 ENUMS = {
     'action': 'arm deny early edit finish_clean finish_failure finish_threat inspect inspect_check prepare prepare_review read_receipt recover release replay reread restore start_check'.split(),
-    'case': 'approval_changed approval_restored duplicate missing_end missing_mid missing_trace redirect_http redirect_local redirect_loop redirect_metadata redirect_network_path redirect_origin redirect_port redirect_relative review_abort review_confirmed review_failure review_threat'.split(),
+    'cause': 'missing_guard bad_env failed_check ERR_TLS_CERT_ALTNAME_INVALID DEPTH_ZERO_SELF_SIGNED_CERT'.split(),
+    'case': 'missing_guard bad_env failed_check tls_name tls_cert approval_changed approval_restored duplicate missing_end missing_mid missing_trace redirect_http redirect_local redirect_loop redirect_metadata redirect_network_path redirect_origin redirect_port redirect_relative review_abort review_confirmed review_failure review_threat'.split(),
     'data': 'EACCES'.split(),
     'dns_udp_socket': 'EPERM'.split(),
     'errno': 'EACCES'.split(),

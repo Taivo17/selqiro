@@ -4,6 +4,7 @@ from collections import Counter
 
 from trace_stream import read_events, validate_tree, TraceError
 from measurement_evidence import require
+from c2_cases import PRECHECK
 
 ROLES = (12001, 12002, 12003, 12004)
 FAULTS = {'missing_trace':(12003, 'omit'), 'missing_mid':(12003, 'omit_close'),
@@ -15,7 +16,7 @@ def check(ok, reason):
         raise TraceError(reason)
 
 
-def verify_role(events, uid, rounds, granted, final, code, received):
+def verify_role(events, uid, rounds, granted, final, code, received, rejected=None):
     validate_tree(events, final)
     root = events[0][1]
     forks = [value for _, pid, tag, value in events if tag == 'FORK' and pid == root]
@@ -44,9 +45,14 @@ def verify_role(events, uid, rounds, granted, final, code, received):
     check(all(v in values('IPC') for v in values('RETRY')) and tags['RETRY'] <= 500, 'ipc retry')
     check(tags['LOCAL'] == 1 + tags['BIND'] + tags['IPC'] + tags['RETRY'] +
           values('LOCAL').count(1), 'unix sockets')
-    check(values('GUARD') == ([42, 49, 50, 46, 47] if uid in (12001, 12003) else []),
+    if rejected is not None:
+        check(rejected in PRECHECK and uid == 12003 and not granted and final
+              and code == 78 and rounds == 1 and not received, 'wrong rejection path')
+    before_install = rejected in ('missing_guard', 'bad_env')
+    checks = 0 if before_install else rounds+1
+    check(values('GUARD') == ([42, 49, 50, 46, 47] if not before_install and uid in (12001, 12003) else []),
           'guard checks')
-    check(values('V_SIX') == [1], 'ipv6')
+    check(values('V_SIX') == ([] if before_install else [1]), 'ipv6')
     if uid == 12002:
         check(values('UDP') == [1] * (1 + int(granted)), 'udp denials')
         check(values('TCP') == [0] * (8 if granted else 0), 'opener sockets')
@@ -59,9 +65,9 @@ def verify_role(events, uid, rounds, granted, final, code, received):
                                                            ('DENY', 7), ('ALLOW', 8)]
         check(plan == target, 'opener order')
     else:
-        check(values('TCP') == values('UDP') == [1] * (rounds + 1), 'locked socket checks')
+        check(values('TCP') == values('UDP') == [1] * checks, 'locked socket checks')
         check(not tags['ALLOW'] and not tags['DENY'], 'unexpected attempt')
-    check(values('LOCAL').count(1) == rounds+1, 'unix denials')
+    check(values('LOCAL').count(1) == checks, 'unix denials')
 
     if uid in (12001, 12002):
         check(1 in values('CONTROL') or (uid==12002 and not granted), 'missing control')
@@ -70,7 +76,7 @@ def verify_role(events, uid, rounds, granted, final, code, received):
     check(values('SEND') == ({12001:[4], 12002:[3]}.get(uid, []) if granted else []),
           'descriptor send')
     check(values('RECEIVE') == ([1] if granted and uid == 12003 else
-                                [0] if final and not granted and uid == 12003 else []),
+                                [0] if final and not granted and uid == 12003 and not rejected else []),
           'descriptor receive')
     check(values('COOKIE') == ([0] if granted and uid in (12001, 12003) else []), 'socket identity')
     if uid == 12003 and granted:
@@ -117,7 +123,7 @@ class Observation:
         self.snapshots[uid] = events
         return events
 
-    def check_all(self, trial, rounds, final=False):
+    def check_all(self, trial, rounds, final=False, rejected=None):
         roots, tasks, counts = {}, set(), Counter()
         uid = 0
         try:
@@ -127,7 +133,8 @@ class Observation:
                 process = trial.roles[uid]
                 check((process.poll() is not None) == final, 'observer lifetime')
                 roots[uid] = verify_role(events, uid, rounds, bool(trial.grants),
-                                         final, process.returncode, trial.received)
+                                         final, process.returncode, trial.received or trial.tls_rejected,
+                                         rejected if uid == 12003 else None)
                 ids = {roots[uid]} | {v for _, _, tag, v in events if tag in ('FORK','THREAD')}
                 check(tasks.isdisjoint(ids), 'reused task id')
                 tasks |= ids
