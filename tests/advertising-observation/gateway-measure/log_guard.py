@@ -8,6 +8,8 @@ import sys
 sys.path.append(str(Path(__file__).resolve().parent))
 from driver import REGRESSION, REVIEWS, EDITS, REDIRECTS, INTERRUPTIONS
 from log_schema import SHAPES, ENUMS
+from cleanup_checks import CLEAN
+from cleanup_run import supervised
 
 CASES = (*REGRESSION, *REVIEWS)
 RECOVERED = {*INTERRUPTIONS, *REVIEWS}
@@ -60,7 +62,7 @@ def approved(stdout, stderr, status):
           sum(row.startswith('MEASURE_PASS ') for row in rows)==1)
     for name,i,end in zip(CASES,indexes,indexes[1:]+[len(rows)-1]):
         block = rows[i:end]
-        check(block[0]=='CASE '+name and block[-2:]==[receipt(name),'CLEAN containers_removed=3'])
+        check(block[0]=='CASE '+name and block[-2:]==[receipt(name),CLEAN])
         check(sum(row.startswith('LOG_PASS ') for row in block)==1)
         check(sum(row.startswith('CLEAN ') for row in block)==1)
         check(sum(row.startswith('PG_RECOVERY ') for row in block)==int(name in RECOVERED))
@@ -68,16 +70,16 @@ def approved(stdout, stderr, status):
     return stdout
 
 
-def run(image):
+def run(image,env=None):
     check(re.fullmatch(r'sha256:[a-f0-9]{64}',image))
     result = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image],
-                    stdin=sp.DEVNULL, capture_output=True)
+                    stdin=sp.DEVNULL, capture_output=True, env=env)
     if result.returncode or result.stderr:
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
         frames = re.findall(rb'/([a-z_]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
         allowed = {b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
-                   b'approval_probe',b'interruption',b'role_trace',b'calibration',b'restart_owner'}
+                   b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:
                 print('LOG_STOP source='+name.decode()+' line='+number.decode())
@@ -89,8 +91,15 @@ if __name__=='__main__':
     os.umask(0o077)
     try:
         check(len(sys.argv)==2)
-        report = run(sys.argv[1])
-    except Exception:
+        report = supervised(sys.argv[1],run)
+    except Exception as error:
+        # Keep all exception messages private, including Docker diagnostics.
+        tb = error.__traceback__
+        while tb:
+            source = Path(tb.tb_frame.f_code.co_filename).stem
+            if source in {'cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+                print(f'LOG_STOP source={source} line={tb.tb_lineno}')
+            tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
         sys.exit(1)
     sys.stdout.buffer.write(report)

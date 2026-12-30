@@ -20,6 +20,8 @@ python3 -IB "$work/test_approval.py"
 python3 -IB "$work/test_interruption.py"
 python3 -IB "$work/test_review.py"
 python3 -IB "$work/test_log_guard.py"
+python3 -IB "$work/test_cleanup.py"
+python3 -IB "$work/test_storage_restart.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
@@ -78,5 +80,11 @@ DOCKER
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
+# The build tree contains only source files. Verify it is gone before
+# starting the disposable fixtures and releasing any trial results.
+rm -rf -- "$stage"
+test ! -e "$stage" && test ! -L "$stage" || exit 1
+trap - EXIT
+echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
 python3 -I -B "$work/log_guard.py" "$image"

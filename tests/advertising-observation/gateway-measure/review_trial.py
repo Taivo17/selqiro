@@ -6,6 +6,7 @@ import sys
 import time
 
 from driver_io import expect
+from cleanup_checks import CLEAN
 from measurement_evidence import require
 
 
@@ -93,7 +94,7 @@ def separate_run(image,case):
     run = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image,case],
                  stdin=sp.DEVNULL, stdout=sp.PIPE, stderr=sp.PIPE, text=True)
     require(not run.stderr and run.stdout.startswith('CASE '+case+'\n') and
-            run.stdout.endswith('CLEAN containers_removed=3\n') and run.returncode==0,
+            run.stdout.endswith(CLEAN+'\n') and run.returncode==0,
             'review controller stopped: '+case)
     return run.stdout
 

@@ -4,7 +4,6 @@ import re
 import select
 import subprocess as sp
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -22,6 +21,7 @@ from redirect_cases import REDIRECTS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
 from log_audit import audit_logs
+from cleanup_checks import label, trace_directory, verify_empty, verify_seeded
 from interruption import INTERRUPTIONS
 from review_trial import REVIEWS, review, report, concurrent_reviews
 from approval_probe import Approval, ApprovalStopped, EDITS, close_stale
@@ -49,7 +49,7 @@ class Trial(FixtureOwners):
         self.injected = self.received = self.handoff = False
 
     def start(self, image, observe_close=False, omit_pre=False, redirect=None):
-        opts = ['--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+        opts = ['--label', label(), '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
         self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
                           '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
@@ -78,9 +78,11 @@ class Trial(FixtureOwners):
         require(not docker('ps', '-aq', '--no-trunc', '--filter', 'id='+setup), 'setup cleanup')
         self.ids.pop()
         print('POLICY_READY setup_removed=1 opener=127.0.0.1 port=18443')
+        verify_empty(self.cid)
         require(self.owner('bash', '/opt/fixture/cert.sh') == 'OK', 'fixture certificate')
         self.control(1000, 'db-start')
         self.positive()
+        verify_seeded(self.cid)
         origin = 'waiting.mjs' if observe_close else 'origin.mjs'
         require(redirect is None or redirect in REDIRECTS and not observe_close, 'origin case')
         args = [] if redirect is None else [redirect]
@@ -398,8 +400,8 @@ def run(image, case):
     # All three local 302 trials use exactly the same server and roles.
     interrupt = REVIEWS[case][0] if case in REVIEWS else INTERRUPTIONS.get(case)
     mode = 'redirect_local' if interrupt else case
-    with tempfile.TemporaryDirectory() as tmp:
-        trial = Trial(Path(tmp), mode, interrupt)
+    with trace_directory() as tmp:
+        trial = Trial(tmp, mode, interrupt)
         if case in REVIEWS:
             trial.review_case = case
             trial.approval.extended = True
@@ -471,7 +473,6 @@ def run(image, case):
                     audit_logs(trial, case)
             finally:
                 trial.remove()
-            print('CLEAN containers_removed=3')
 
 
 REGRESSION = ('duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',

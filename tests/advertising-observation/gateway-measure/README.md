@@ -558,6 +558,44 @@ Veaotsinguks saab näidata ainult kindlaid lähtefailide nimetusi ja
 reanumbreid. Katse ei hõlma WAL-i sisu, kõiki võimalikke kodeeringuid,
 GitHubi taristu siselogisid ega Productionit.
 
+## Ajutiste andmete eemaldamine
+
+Igas 30 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
+alguses tühjad mälupõhised failisüsteemid. Enne töötajate käivitamist
+peavad omanikud leidma katsebaasi andmed, pesa, serverilogi, privaatvõtme
+ja sertifikaadi. Õigusi kontrollitakse tavapäraselt. Pärast viimast
+logikontrolli ja omanike koristust loetakse mõlema asukoha sisu uuesti.
+Tühjust nõutakse enne konteineri eemaldamist ka üheksal varase peatuse teel.
+
+Ajutised protsessijäljed kirjutatakse jooksutaja privaatsesse mälukataloogi.
+Igal jäljefailil peab olema täpselt üks nimi. Pärast failide sulgemist ja
+kataloogi kustutamist peab selle asukoha kontroll andma puuduva faili vea.
+Puudulik juurdepääs ega katkine sümbollink ei sobi. Alles siis saab katse
+rea `CLEAN`. Kõigi katsete järel kontrollib eraldi protsess kogu jooksu
+kausta tühjust ja pärast selle eemaldamist ka kausta puudumist.
+
+Lisaks tehakse üks eraldi salvestuskatse. Välisvõrguta konteineris käivitatakse
+PostgreSQL ja luuakse katsevõti. Töötav konteiner peatatakse jõuga ilma
+tavapärase failikoristuseta. Nõutud on väljumiskood 137 ja kinnitus, et
+mälu ei lõppenud. Sama konteineri uuel käivitamisel peavad protsessinumber
+ja algusaeg muutuma. Mõlemad mälukataloogid peavad olema tühjad. Selles
+katses ei tehta reklaami- ega veebipäringut. See erineb andmebaasi kuuest
+avariitaastest, kus pooleli juhtum peab kuni katse lõpuni säilima.
+
+Ükski katsekonteiner ei kasuta püsivat andmeköidet. Kontrollimiseks luuakse
+üks eraldi tühi kohalik Docker-köide, mida ei ühendata ühegi konteineriga.
+Köide peab loendis nähtavale tulema ja pärast eemaldamist kaduma. Enne ja
+pärast katseid peab köidete loend ühtima. Ükski jooksu eristava tähisega
+konteiner ega köide ei tohi alles olla. Võõraid ressursse ei kustutata.
+Ajutine ehituskaust kustutatakse enne katseid. `STORAGE_PASS` väljastatakse
+koos aruandega alles pärast viimast kontrolli.
+
+See tõendab failide ja ressursside puudumist kontrollitud asukohtades.
+Füüsilise andmekandja ülekirjutamist, jooksutaja enda ootamatut kadumist,
+Docker-tõmmise ehitusvahemälu ega teenusepakkuja sisearhiive ei kontrollita.
+GitHubi jääb piiratud kokkuvõte. Tõmmis ehitatakse enne ajutiste andmete
+loomist.
+
 ## Kuidas tulemust hinnata
 
 Kahes veel saatmata või pooleli jäänud vastuse katses jälgib `waiting.mjs`
@@ -579,7 +617,7 @@ olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnit
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
 katses `normal`. Kõik 30 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
-Iga katse kasutab kolme konteinerit. Kõigi eemaldamise
+Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata
 nulliga. Pärast mõõtja kadumist toetub katse avaja, rollide ja serveri
 tõenditele. Usaldame ajutist jooksutajat, Linuxi tuuma ja katsejuhti.

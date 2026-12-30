@@ -56,12 +56,15 @@ class FixtureOwners:
         self.control(1000, 'db-stop', str(arrivals), str(int(recovered)))
         self.log_scanned = True
 
-    def cleanup_owners(self, arrivals=8):
-        require(self.checks == 8, 'owner totals')
-        require(arrivals in (8, 12, 14), 'owner arrivals')
-        self.stop_database(arrivals)
+    def stop_keys(self):
         self.owner('rm', '/tmp/fixture-ca.pem')
         self.control(12010, 'key-stop')
         self.owner('/bin/sh', '-ec', 'test ! -e /tmp/key-owner && test ! -e /tmp/db-owner '
                    '&& test ! -e /tmp/fixture-ca.pem')
+
+    def cleanup_owners(self, arrivals=8):
+        require(self.checks == 8, 'owner totals')
+        require(arrivals in (8, 12, 14), 'owner arrivals')
+        self.stop_database(arrivals)
+        self.stop_keys()
         self.verify_canary(7)

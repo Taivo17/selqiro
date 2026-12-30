@@ -12,7 +12,7 @@ CAL_UNAVAILABLE phase reason
 CANARY_ISOLATED uid gid probes key data unix owners
 CANARY_PASS targets controls arrivals_in_window dns_tcp dns_udp metadata_http
 CANCEL_PASS stopped_roles analyzer_eof analyzer_bytes broker_results
-CLEAN containers_removed
+CLEAN containers_removed tmp_empty shm_empty traces_removed
 CONFIRMATION_LOST requested exit reply
 COUNT_CHECK live packets kernel interface drops
 HELD_PARTIAL valid_get body declared in_flight_checks

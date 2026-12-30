@@ -3,6 +3,7 @@ from driver_io import expect, finish
 from measurement_evidence import require
 from trace_stream import _decode
 from role_trace import ROLES
+from cleanup_checks import check_trace_files, verify_empty
 
 
 def audit_logs(trial, case):
@@ -16,6 +17,7 @@ def audit_logs(trial, case):
     if not trial.log_scanned:
         require(trial.approval is None and trial.checks in (2,3,6), 'missing database audit')
         trial.stop_database(trial.checks)
+        trial.stop_keys()
     restart = int(bool(trial.approval and trial.approval.interrupt))
     expected = int(trial.approval is not None) + restart
     require(trial.log_scanned and trial.log_probes == expected, 'missing private log checks')
@@ -30,8 +32,9 @@ def audit_logs(trial, case):
     # the numeric-only event grammar separately from the sequence checks.
     uids = set() if case=='missing_pre' else {12004} if case=='duplicate' else set(ROLES)
     path = trial.watch.path
-    require({p.name for p in path.iterdir()} == {str(uid) for uid in uids}, 'trace inventory')
+    check_trace_files(path, uids)
     for uid in uids:
         require(sum(1 for _ in _decode(path/str(uid),uid,trial.watch.namespace)) > 0, 'empty trace')
+    verify_empty(trial.cid)
     print(f'LOG_PASS db=1 restart={restart} error_probes={5*expected} '
           f'traces={len(uids)} docker_logs_disabled=3 extra_output=0')

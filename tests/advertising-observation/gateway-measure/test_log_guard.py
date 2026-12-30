@@ -22,7 +22,7 @@ def sample():
             rows.append('APPROVAL_CHECK index=0 action=prepare state=CURRENT')
         if case in gate.RECOVERED:
             rows.append('PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6')
-        rows.extend([gate.receipt(case),'CLEAN containers_removed=3'])
+        rows.extend([gate.receipt(case),gate.CLEAN])
     keys = next(s for s in gate.SHAPES if s.startswith('MEASURE_PASS ')).split()[1:]
     rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys))
     return ('\n'.join(rows)+'\n').encode()
@@ -50,6 +50,7 @@ class LogGuard(unittest.TestCase):
         data = sample()
         receipt = (gate.receipt('normal')+'\n').encode()
         for bad in (data[:-1], data.replace(receipt,b'',1), data.replace(receipt,receipt*2,1),
+                    data.replace(b'tmp_empty=1',b'tmp_empty=0',1),data.replace(b'traces_removed=1',b'traces_removed=0',1),
                     data.replace(b'restart=1',b'restart=0',1),data.replace(b'error_probes=5',b'error_probes=0',1),
                     data+b'EXTRA\n',data+b'\xff\n',data+b'X'*262144):
             with self.assertRaises(ValueError):
