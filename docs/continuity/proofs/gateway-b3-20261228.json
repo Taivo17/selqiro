@@ -1,0 +1,106 @@
+{
+  "scope": "Selqiro B3 · välisvõrguta konteinerid ja mälus loodud näidispakett",
+  "commit": "1a042d7d36aeefb8cda8c6c2f16e994462b0b84a",
+  "tree": "963f0eaeb2f2f1683536acfa9d4a2edb93284062",
+  "branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "run_id": 52293697914,
+  "attempt": 1,
+  "job_id": 161723210751,
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52293697914/job/161723210751",
+  "conclusion": "success",
+  "image": "sha256:8ecac07494fc3c0a1603e7764494175368135b33a8ab7a186c837ef8fb44096d",
+  "proof_range": "GitHubi logi alates CASE missing_pre kuni MEASURE_PASS, mõlemad read kaasa arvatud. Iga rea algusest on eemaldatud UTC ajatempel ja sellele järgnev tühik. UTF-8, LF ka viimase rea järel.",
+  "line_count": 110,
+  "lines_sha256": "7152768c68cb2a515df1fa899917b743ac3bbc998938c091c3e435d16dd47b43",
+  "file_sha256": {
+    "tests/advertising-observation/gateway-measure/README.md": "472416b75ae2530d842e538df018a6ec1b2e2c222593f8a06b93d63d2f73cb09",
+    "tests/advertising-observation/gateway-measure/calibration.c": "d22bc9246ddcaf8b94c94132596ad7fe0c399a70a2e346cb57f2de526c061be1",
+    "tests/advertising-observation/gateway-measure/calibration.py": "4c5f38e0b233e8b1206ffcc0d77e98365dfb831a358acbd6c868d3f368ee22f6",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/container.sh": "80b94d5fab23b243c52d339e3a1cf4bc592929ab80653e0e3d6fe70626a33c5b",
+    "tests/advertising-observation/gateway-measure/driver.py": "f2eb72eef845191a3e89fe139ed9ce65f3bd768743066bb9eae1bf1949d86225",
+    "tests/advertising-observation/gateway-measure/instrument.py": "8dd6904e50d6a3862e6932348a95fffd429de72cff50c657096f374eac7eb333",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "b97ef80d665fb82ade71200e051a4356e89837f05806cb2de119c6abcfc72b2e",
+    "tests/advertising-observation/gateway-measure/meter.c": "2d5e424e6e6467508f2a3cc6a7d396b90fcb70e0424b601308aa2f8f174e75ce",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    ".github/workflows/selqiro-gateway-measure.yml": "7c52661e9c138c5350ad3c1cd1ffa6e430ffe59f65889c4b2e62a35eb25683a9"
+  },
+  "checks_per_ok_boundary": {
+    "allowed_connect": 1,
+    "denied_connect_EACCES": 1,
+    "forbidden_packets": 0,
+    "dropped_packets": 0,
+    "synthetic_local_accepted": 1,
+    "synthetic_foreign_rx_rejected": 1,
+    "synthetic_foreign_tx_rejected": 1
+  },
+  "cases": [
+    {
+      "case": "missing_pre",
+      "pre": "missing",
+      "post": "not_started"
+    },
+    {
+      "case": "before",
+      "pre": "ok",
+      "post": "meter_killed",
+      "pre_packets": 7
+    },
+    {
+      "case": "pending",
+      "pre": "ok",
+      "post": "meter_killed",
+      "pre_packets": 6
+    },
+    {
+      "case": "partial",
+      "pre": "ok",
+      "post": "meter_killed",
+      "pre_packets": 6
+    },
+    {
+      "case": "late",
+      "pre": "ok",
+      "post": "meter_killed",
+      "pre_packets": 6
+    },
+    {
+      "case": "silent",
+      "pre": "ok",
+      "post": "ok",
+      "pre_packets": 6,
+      "post_packets": 6
+    },
+    {
+      "case": "missing_post",
+      "pre": "ok",
+      "post": "missing",
+      "pre_packets": 6
+    },
+    {
+      "case": "normal",
+      "pre": "ok",
+      "post": "ok",
+      "pre_packets": 6,
+      "post_packets": 7
+    }
+  ],
+  "observed": [
+    "CAL_STOP phase=pre missing=1 grants=0 valid_get=0 released_results=0 retries=0",
+    "METER_STOP missing_ack grants=0 packets=0 requests=0",
+    "SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch",
+    "CAL_STOP phase=post missing=1 grants=1 valid_get=1 released_results=0 retries=0",
+    "METER_PASS syn=1 forbidden=0 unexpected=0 packets=20 rx=20 tx=20 drops=0",
+    "ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0",
+    "SPLIT_PASS body=59 result=manual_review_required",
+    "MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1"
+  ],
+  "cleared_containers": 24,
+  "limitations": [
+    "Puuduv algnäit takistas rollide käivitamist. Puuduv lõppnäit jättis sisemise hinnangu kasutamata.",
+    "Neljas katkestuskatses oli mõõtja seiskunud. Puuduv lõppnäit jääb teadmata.",
+    "Mäluproov kontrollis liidese valikut. Tegelik mõõtepesa jälgis üksnes kohalikku liidest. Pilvekatset ei tehtud."
+  ]
+}
