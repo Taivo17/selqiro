@@ -1,4 +1,4 @@
-"""Build three fixed, rejection-only startup fixtures beside the ordinary gateway."""
+"""Build three startup rejections and a fixed direct control for the final host."""
 import hashlib
 from pathlib import Path
 import sys
@@ -62,13 +62,18 @@ function recordRejection() {
 def stage(folder):
     launcher = pinned(folder/'start.c', 'acf74fa41ab21d0ef53d8d56039a7ff5484319027a58cd9206be1767689b0ebd')
     instrumented = pinned(folder/'worker.cjs', '2a9b2f7d79aa416ced866cecd5863504aa95024af5426f1ccabe9fddc13aa2dc')
-    for case in ('missing_guard', 'bad_env', 'failed_check'):
+    transport = pinned(folder/'transport.cjs', '9454e0f575efe58e0c0fe2f18cadcdc4141bb6b762140d0428f0e9ec37ba3b23')
+    # C4 uses the normal TLS verifier, worker, guard and one-socket transport.
+    # Only the constant used for SNI, identity checks and HTTP Host differs.
+    write(folder/'final_transport.cjs', replace(transport, "const host='shop.example.com';",
+                                                "const host='other.example.com';"))
+    for case in ('missing_guard', 'bad_env', 'failed_check', 'final_direct'):
         start = replace(launcher, '"--max-semi-space-size=16",ROLE_DIR "/worker.cjs"',
                         f'"--max-semi-space-size=16",ROLE_DIR "/{case}/worker.cjs"')
         if case == 'bad_env':
             start = replace(start, '"TZ=UTC"', '"TZ=GMT"')
         write(folder/(case+'.c'), start)
-        write(folder/(case+'.cjs'), worker(instrumented, case))
+        write(folder/(case+'.cjs'), instrumented if case == 'final_direct' else worker(instrumented, case))
     write(folder/'preflight_build.sh', BUILD)
 
 
@@ -76,7 +81,7 @@ BUILD = r'''#!/bin/bash
 set -euo pipefail
 dir="$1/12003"
 cd "$(dirname "$0")"
-for case in missing_guard bad_env failed_check; do
+for case in missing_guard bad_env failed_check final_direct; do
   cc -std=c11 -O2 -Wall -Wextra -Werror -Wl,-z,now,-z,relro,-z,noexecstack \
     -DROLE=12003 -fPIE -pie "$case.c" -o "$dir/join_$case"
   chmod 0555 "$dir/join_$case"
@@ -85,7 +90,15 @@ for case in missing_guard bad_env failed_check; do
   node --check "$case.cjs"
   install -m 0444 "$case.cjs" "$sub/worker.cjs"
   ln -s ../link.node "$sub/link.node"
-  ln -s ../transport.cjs "$sub/transport.cjs"
+  if [[ "$case" == final_direct ]]; then
+    cmp "$dir/worker.cjs" "$sub/worker.cjs"
+    node --check final_transport.cjs
+    install -m 0444 final_transport.cjs "$sub/transport.cjs"
+    ln -s ../redirect-policy.cjs "$sub/redirect-policy.cjs"
+    ln -s ../redirect_evidence.cjs "$sub/redirect_evidence.cjs"
+  else
+    ln -s ../transport.cjs "$sub/transport.cjs"
+  fi
   if [[ "$case" == missing_guard ]]; then
     test ! -e "$sub/guard.node" && test ! -L "$sub/guard.node" || exit 1
   else

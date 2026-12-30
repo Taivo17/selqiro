@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 
 const owner = '/tmp/db-owner';
+export const finalTarget = 'https://other.example.com/offer';
+export const independent = 'https://shop.example.com/independent';
 export const creative = Object.freeze({
   advertiserName:'QiroLogSeller7', headline:'QiroLogTitle7', description:'QiroLogCopy7'
 });
@@ -21,9 +23,10 @@ function requireClean(ok) {
   if (!ok) throw new Error('PRIVATE_LOG_STOP');
 }
 
-export async function probeLog(client) {
+export async function probeLog(client, target=probes[0]) {
   try {
     requireClean(client.host===owner && client.user==='fixture' && process.getuid()===1000);
+    requireClean(target===probes[0] || target===finalTarget);
     const {rows} = await client.query(
       'SELECT name,setting FROM pg_catalog.pg_settings WHERE name=ANY($1::text[])',
       [Object.keys(required)]);
@@ -32,7 +35,7 @@ export async function probeLog(client) {
       Object.entries(required).every(([k,v])=>found.get(k)===v));
     // Outside transactions. Each marker reaches the actual server and is
     // present in the client error. Neither the error nor its detail is logged.
-    for (const value of probes) {
+    for (const value of [target,...probes.slice(1)]) {
       let seen = false;
       try {
         await client.query('SELECT $1::integer',[value]);
@@ -49,7 +52,7 @@ export async function probeLog(client) {
 
 // Include complete markers as hex and Base64, and interior Base64 blocks
 // for values embedded at any of the three byte offsets in a larger string.
-const markers = [...probes,'shop.example.com','other.example.com','Local offer',
+const markers = [...probes,finalTarget,independent,'shop.example.com','other.example.com','Local offer',
   ...[1,2,3,101,102,103].map(user).flatMap(id=>[id,id.replaceAll('-','')])];
 const encoded = new Set(markers.flatMap(s=>{
   const data = Buffer.from(s);
@@ -65,7 +68,7 @@ function checkContent(text) {
     if (s===next) break;
     s = next;
   }
-  requireClean(!/https?:|example\.com|\/(?:offer|changed|fixture|next)\b|Local[ +]offer|QiroLog|destinationUrl/i.test(s));
+  requireClean(!/https?:|example\.com|\/(?:offer|changed|fixture|next|independent)\b|Local[ +]offer|QiroLog|destinationUrl/i.test(s));
   requireClean(!/[a-f0-9]{8}-?(?:[a-f0-9]{4}-?){3}[a-f0-9]{12}/i.test(s));
   requireClean(!/\b(?:STATEMENT|PARAMETERS|CONTEXT|DETAIL):/i.test(s));
   const lower = s.toLowerCase();

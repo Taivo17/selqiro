@@ -2,10 +2,11 @@
 // No test selector, URL, identity or credential enters a worker.
 import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
-import {creative, probeLog} from './private_log.mjs';
+import {creative, finalTarget, probeLog} from './private_log.mjs';
 import {takePair,armPair} from './permit_pair.mjs';
 import {verifyWithdrawal} from './permit_withdrawal.mjs';
 import {prepareSecond} from './second_ad.mjs';
+import {prepareDistinct, verifyDistinct} from './distinct_ad.mjs';
 import {arm, settle, verifyPending} from './pending.mjs';
 import {randomUUID as uuid} from 'node:crypto';
 import {setup, source, fields, readyDraft, save, submitV2, decideV2, claimLink,
@@ -22,7 +23,9 @@ async function one(db, sql, args=[]) {
   return result.rows[0];
 }
 
-async function prepare(db,extended,paired) {
+async function prepare(db,action) {
+  const extended = action==='prepare_review', paired = action==='prepare_pair';
+  const target = action==='prepare_final' ? finalTarget : original;
   await setup(db);
   for (const path of ['supabase/releases/advertising-lookup-budget-v1/changes.sql',
                       'supabase/releases/advertising-observation-v1/candidate.sql',
@@ -39,8 +42,8 @@ async function prepare(db,extended,paired) {
     await prepareSecond(db,original);
     // Real same-URL cooldown, before A's lease or the first worker exists.
     await wait(60100);
-  }
-  const draft = await readyDraft(db, {creative:fields({...creative,destinationUrl:original})});
+  } else if (action==='prepare_distinct') await prepareDistinct(db);
+  const draft = await readyDraft(db, {creative:fields({...creative,destinationUrl:target})});
   const pending = (await submitV2(db,draft)).review;
   assert.equal(pending.status, 'pending');
   const requestId = uuid();
@@ -56,17 +59,17 @@ async function prepare(db,extended,paired) {
   await finishLink(db,review,claim.job,{mode:'admin',result:noMatch()});
   const args = [admin.user,admin.identity,review.id,review.version,draft.revision,claim.job.id];
   const lease = paired ? await takePair(db,args) : await invoke(db,'observation_take',args);
-  assert.equal(lease?.checkedDestinationUrl, original);
-  assert.equal(lease.saved.destinationUrl, original);
+  assert.equal(lease?.checkedDestinationUrl, target);
+  assert.equal(lease.saved.destinationUrl, target);
   assert.equal(lease.lookup.publishable, false);
-  // Only ids in this private test record. No saved URL or permission flag.
+  // Only ids and the fixture type. No saved URL or permission flag.
   await db.exec(`CREATE TABLE `+obs+`.prior_decision (
     singleton boolean PRIMARY KEY CHECK(singleton), review_id uuid NOT NULL,
     pending_version uuid NOT NULL, approved_version uuid NOT NULL, revision uuid NOT NULL,
-    check_id uuid NOT NULL, reservation_id uuid NOT NULL);
+    check_id uuid NOT NULL, reservation_id uuid NOT NULL, fixture text NOT NULL);
     REVOKE ALL ON `+obs+`.prior_decision FROM PUBLIC,anon,authenticated,service_role`);
-  await one(db,'INSERT INTO '+obs+'.prior_decision VALUES(true,$1,$2,$3,$4,$5,$6) RETURNING singleton',
-    [review.id,pending.version,requestId,draft.revision,claim.job.id,lease.reservationId]);
+  await one(db,'INSERT INTO '+obs+'.prior_decision VALUES(true,$1,$2,$3,$4,$5,$6,$7) RETURNING singleton',
+    [review.id,pending.version,requestId,draft.revision,claim.job.id,lease.reservationId,action]);
   if (extended) {
     await db.exec(`BEGIN;
       CREATE TABLE advertising_observation_private.direct_plan(
@@ -100,12 +103,14 @@ async function binding(db) {
       AND d.draft_id=r.draft_id AND d.photo_id=r.photo_id
     JOIN advertising_link_safety_private.jobs j ON j.id=p.check_id AND j.review_id=p.review_id
       AND j.draft_revision=p.revision AND j.snapshot_sha256=r.snapshot_sha256
-      AND j.destination_sha256=encode(sha256(convert_to($2::text,'UTF8')),'hex')
+      AND j.destination_sha256=encode(sha256(convert_to(
+        CASE WHEN p.fixture='prepare_final' THEN $6::text ELSE $2::text END,'UTF8')),'hex')
     JOIN advertising_observation_private.reservations a ON a.check_id=j.id
       AND a.reservation_id=p.reservation_id AND a.expires_at>clock_timestamp()
     LEFT JOIN advertising_observation_private.destination_hold h
-      ON h.destination_sha256=j.destination_sha256`,[admin.user,original,JSON.stringify(creative),ids.user,ids.identity]);
+      ON h.destination_sha256=j.destination_sha256`,[admin.user,original,JSON.stringify(creative),ids.user,ids.identity,finalTarget]);
   assert.equal(row.marked,true);
+  assert.equal(row.paired,['prepare_review','prepare_distinct'].includes(row.fixture));
   const ads = row.paired ? 2 : 1;
   assert.deepEqual([row.decisions,row.jobs,row.reservations,row.uses,row.hops], [ads,ads,1,1,0]);
   row.args = [admin.user,admin.identity,row.review_id,row.approved_version,row.revision,row.check_id];
@@ -114,16 +119,18 @@ async function binding(db) {
 
 const leaseArgs = b => [...b.args,b.reservation_id];
 async function check(db,b,restarted=false) {
+  const target = b.fixture==='prepare_final' ? finalTarget : original;
+  if (b.fixture==='prepare_distinct') await verifyDistinct(db,b,one);
   const live = await invoke(db,'observation_read',leaseArgs(b));
   if (live !== null) {
     assert.equal(b.held,false);
     assert.equal(b.current_draft,true);
     assert.equal(b.projected,'approved');
-    assert.equal(b.url,original);
+    assert.equal(b.url,target);
     assert.equal(live.reservationId,b.reservation_id);
     assert.deepEqual(live.saved,{reviewId:b.review_id,reviewVersion:b.approved_version,
-                                draftRevision:b.revision,destinationUrl:original});
-    assert.equal(live.checkedDestinationUrl,original);
+                                draftRevision:b.revision,destinationUrl:target});
+    assert.equal(live.checkedDestinationUrl,target);
     assert.equal(live.lookup.check.id,b.check_id);
     assert.equal(live.lookup.check.result.verdict,'no_known_threats');
     assert.equal(live.lookup.publishable,false);
@@ -132,7 +139,7 @@ async function check(db,b,restarted=false) {
   if (b.held) {
     assert.equal(b.current_draft,true);
     assert.equal(b.projected,'approved');
-    assert.equal(b.url,original);
+    assert.equal(b.url,target);
     const read = await readLink(db,{id:b.review_id,version:b.approved_version},{mode:'admin'});
     assert.equal(read.check.id,b.check_id);
     assert.equal(read.check.state,'stale');
@@ -181,24 +188,24 @@ export async function runApproval(client, action) {
   assert.equal(client.host,'/tmp/db-owner');
   assert.equal(client.user,'fixture');
   const db = {query:(...args)=>client.query(...args),exec:sql=>client.query(sql)};
-  const setupNeeded = ['prepare','prepare_review','prepare_pair'].includes(action);
+  const setupNeeded = ['prepare','prepare_review','prepare_pair','prepare_final','prepare_distinct'].includes(action);
   if (setupNeeded) {
     await db.exec('CREATE ROLE postgres NOLOGIN SUPERUSER; ALTER DATABASE postgres OWNER TO postgres');
   }
   await db.exec('SET ROLE postgres; SET search_path=pg_catalog');
-  if (setupNeeded) await prepare(db,action==='prepare_review',action==='prepare_pair');
+  if (setupNeeded) await prepare(db,action);
   else if (['remove_lease','check_removed','revoke_admin','check_revoked'].includes(action)) {
     return verifyWithdrawal(db,action,{binding,check,one,admin,original,invoke});
   }
   else if (action.startsWith('review_')) {
     const {runReview} = await import('./review_check.mjs');
     return 'RECHECK '+await runReview(db,action.slice(7));
-  } else assert.ok(['inspect','edit','restore','arm','arm_pair','deny','release','replay','recover','reread'].includes(action));
+  } else assert.ok(['inspect','edit','restore','arm','arm_pair','deny','release','replay','recover','reread','check_distinct'].includes(action));
   const b = await binding(db);
   if (setupNeeded || action==='recover') {
     // Deliberately provoke an error carrying fixture markers in this session.
     // Probe only after confirming the corresponding stored fields and actor.
-    assert.equal(await probeLog(client),true);
+    assert.equal(await probeLog(client,b.fixture==='prepare_final' ? finalTarget : original),true);
   }
   if (action==='arm' || action==='arm_pair') {
     assert.equal(await check(db,b),'CURRENT');
@@ -223,6 +230,16 @@ export async function runApproval(client, action) {
     if (action==='restore') await change(db,first,original);
   } else if (action==='replay') await replay(db,b);
   const current = await check(db,await binding(db));
+  if (action==='prepare_final' || action==='prepare_distinct') {
+    assert.equal(b.fixture,action);
+    assert.equal(current,'CURRENT');
+    return action==='prepare_final' ? 'AUTH FINAL' : 'AUTH DISTINCT';
+  }
+  if (action==='check_distinct') {
+    assert.equal(b.fixture,'prepare_distinct');
+    assert.ok(current==='PENDING' || current==='HELD');
+    return 'AUTH DISTINCT_'+current;
+  }
   if (action==='prepare_pair') {
     assert.equal(current,'CURRENT');
     return 'AUTH UNIQUE';

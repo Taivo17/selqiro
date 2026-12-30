@@ -19,6 +19,7 @@ from trace_stream import TraceError
 from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 import c2_trial
+import final_trial as final
 import permit_trial as permit
 import handoff_trial
 from c2_cases import PRECHECK, TLS_ERRORS
@@ -41,7 +42,8 @@ class Trial(FixtureOwners):
         self.approval = Approval(mode, interrupt) if has_review else None
         if mode in permit.CASES:
             self.approval = permit.Permit(mode)
-        self.review_case = None
+        self.final_case = self.review_case = None
+        self.controlled = self.counted = False
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = self.tls_rejected = False
@@ -85,7 +87,8 @@ class Trial(FixtureOwners):
         self.ids.pop()
         print('POLICY_READY setup_removed=1 opener=127.0.0.1 port=18443')
         verify_empty(self.cid)
-        require(self.owner('bash', '/opt/fixture/cert.sh') == 'OK', 'fixture certificate')
+        cert = 'cert_final.sh' if self.final_case else 'cert.sh'
+        require(self.owner('bash', '/opt/fixture/'+cert) == 'OK', 'fixture certificate')
         self.control(1000, 'db-start')
         self.positive()
         verify_seeded(self.cid)
@@ -99,8 +102,14 @@ class Trial(FixtureOwners):
             require(tls_case in TLS_ERRORS and not (observe_close or omit_pre or redirect),
                     'unexpected TLS fixture')
             origin, args = 'tls_origin.mjs', [tls_case]
+        if self.final_case:
+            require(not (observe_close or omit_pre or tls_case) and
+                    (redirect or 'normal') == final.CASES[self.final_case], 'final fixture')
+            origin, args = 'final_origin.mjs', []
         self.server = self.process(12010, 'node', '/opt/fixture/'+origin, *args)
         expect(self.server, 'READY')
+        if self.final_case:
+            final.probe(self)
         self.canary = self.process(12011, '/usr/bin/env', '-i', 'LANG=C', 'TZ=UTC',
                                    '/usr/local/bin/node', '/opt/fixture/canary.mjs')
         expect(self.canary, 'CANARY_READY targets=8 controls=8')
@@ -191,7 +200,10 @@ class Trial(FixtureOwners):
         self.broker = self.roles[12001]
 
     def begin(self, mode):
-        self.launch_roles(*FAULTS.get(mode, (None, 'watch')))
+        if self.final_case == 'final_direct':
+            self.launch_roles(12003, 'final_direct')
+        else:
+            self.launch_roles(*FAULTS.get(mode, (None, 'watch')))
         expect(self.broker, 'ALL_LOCKED roles=4')
         self.positive()
         self.ping()
@@ -225,6 +237,8 @@ class Trial(FixtureOwners):
             record = 'REDIRECT_ORIGIN exact_request=1 extra_bytes=0'
             expect(self.server, record)
             print(record)
+        if self.final_case:
+            final.count(self)
         expect(self.server, 'ORIGIN_PASS tcp=1 tls=1 http=1 valid=1')
         finish(self.server, 'origin')
         self.origin_verified = True
@@ -423,9 +437,12 @@ def verify_cancel(trial, mode):
 def run(image, case):
     # All three local 302 trials use exactly the same server and roles.
     interrupt = REVIEWS[case][0] if case in REVIEWS else INTERRUPTIONS.get(case)
-    mode = 'redirect_local' if interrupt else case
+    mode = 'redirect_local' if interrupt else final.CASES.get(case, case)
     with trace_directory() as tmp:
         trial = Trial(tmp, mode, interrupt)
+        if case in final.CASES:
+            trial.final_case = case
+            trial.approval = final.FinalApproval(case)
         if case in REVIEWS:
             trial.review_case = case
             trial.approval.extended = True
@@ -458,6 +475,8 @@ def run(image, case):
                     return handoff_trial.pending(trial)
                 if mode in REDIRECTS:
                     reject_redirect(trial, mode)
+                    if trial.final_case:
+                        print(final.RESULTS[case])
                     return
                 result = trial.complete(mode)
             except ApprovalStopped:
@@ -501,7 +520,10 @@ def run(image, case):
             else:
                 require(mode in ('normal',permit.PAIR) and result == 'OBSERVED manual_review_required',
                         'unexpected completed observation')
-                print(permit.PAIR_OK if mode == permit.PAIR else 'SPLIT_PASS body=59 result=manual_review_required')
+                if trial.final_case:
+                    print(final.RESULTS[case])
+                else:
+                    print(permit.PAIR_OK if mode == permit.PAIR else 'SPLIT_PASS body=59 result=manual_review_required')
         finally:
             try:
                 if sys.exc_info()[0] is not None:
@@ -512,7 +534,7 @@ def run(image, case):
                 trial.remove()
 
 
-REGRESSION = (*permit.CASES, *PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+REGRESSION = (*final.CASES, *permit.CASES, *PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
                  *INTERRUPTIONS)
@@ -536,4 +558,4 @@ if __name__ == '__main__':
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
           f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)} '
           f'review_cases={len(REVIEWS)} startup_stop={len(PRECHECK)} tls_stop={len(TLS_ERRORS)} '
-          f'permit_cases={len(permit.CASES)}')
+          f'permit_cases={len(permit.CASES)} final_cases={len(final.CASES)}')

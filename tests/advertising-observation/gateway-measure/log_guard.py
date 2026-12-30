@@ -13,10 +13,12 @@ from cleanup_run import supervised
 import c2_cases as c2
 import permit_trial as permit
 import permit_evidence
+import final_trial as final
+import final_evidence
 
 CASES = (*REGRESSION, *REVIEWS)
 RECOVERED = {*INTERRUPTIONS, *REVIEWS, *permit.CUTS}
-SEEDED = {'normal', *permit.CASES, *EDITS, *REDIRECTS, *RECOVERED}
+SEEDED = {'normal', *final.CASES, *permit.CASES, *EDITS, *REDIRECTS, *RECOVERED}
 
 
 def check(condition):
@@ -91,14 +93,15 @@ def approved(stdout, stderr, status):
     for row in rows:
         validate_row(row)
     indexes = [i for i,row in enumerate(rows) if row.startswith('CASE ')]
-    check(len(indexes)==len(CASES)==40 and indexes[0]==0)
-    check(rows[-1].startswith('MEASURE_PASS ') and rows[-1].endswith(' startup_stop=3 tls_stop=2 permit_cases=5') and
+    check(len(indexes)==len(CASES)==42 and indexes[0]==0)
+    check(rows[-1].startswith('MEASURE_PASS ') and rows[-1].endswith(' startup_stop=3 tls_stop=2 permit_cases=5 final_cases=2') and
           sum(row.startswith('MEASURE_PASS ') for row in rows)==1)
     for name,i,end in zip(CASES,indexes,indexes[1:]+[len(rows)-1]):
         block = rows[i:end]
         check(block[0]=='CASE '+name and block[-2:]==[receipt(name),CLEAN])
         check_c2(name, block)
         permit_evidence.validate(name,block,check)
+        final_evidence.validate(name,block,check)
         check(sum(row.startswith('LOG_PASS ') for row in block)==1)
         check(sum(row.startswith('CLEAN ') for row in block)==1)
         check(sum(row.startswith('PG_RECOVERY ') for row in block)==int(name in RECOVERED))
@@ -114,7 +117,7 @@ def run(image,env=None):
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
         frames = re.findall(rb'/([a-z_0-9]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
-        allowed = {b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
+        allowed = {b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
                    b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:
@@ -139,7 +142,7 @@ if __name__=='__main__':
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')

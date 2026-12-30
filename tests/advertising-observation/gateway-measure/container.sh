@@ -24,8 +24,10 @@ python3 -IB "$work/test_cleanup.py"
 python3 -IB "$work/test_storage_restart.py"
 python3 -IB "$work/test_c2.py"
 python3 -IB "$work/test_c3.py"
+python3 -IB "$work/test_c4.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
+node "$work/test_final_counter.mjs"
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)
@@ -35,6 +37,7 @@ git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolat
   gateway-startup/{Dockerfile,owner.mjs,build.sh,probe.c,worker.cjs} \
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
   gateway-measure/{redirect_policy.cjs,redirect_evidence.cjs,test_redirect.cjs} \
+  gateway-measure/{final_origin.mjs,final_probe.mjs,final_counter.mjs} \
   gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,handoff_origin.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 git archive "$base" src/server/advertising-destination/policy.ts \
@@ -43,11 +46,20 @@ git archive "$base" src/server/advertising-destination/policy.ts \
 # Pin every instrumented source. Do not change any guard or launcher.
 python3 -IB "$work/instrument.py" "$stage/build/gateway-together"
 python3 -IB "$work/stage_preflight.py" "$stage/build/gateway-together"
+# C4 alone serves both fixed names. Keep the ordinary single-name helper intact.
+(
+  cd "$stage/build/gateway-together"
+  set -C
+  sha256sum --check --status <<< 'dfd3a1c835801ad752948307fa9b609813efc144334fe86670aac418f61c1ee6  cert.sh'
+  sed 's/subjectAltName=DNS:shop\.example\.com/subjectAltName=DNS:shop.example.com,DNS:other.example.com/' cert.sh > cert_final.sh
+  sha256sum --check --status <<< '7e9fa593802c41b36b6e91ebdb0df058797b7601e97bc356223995af9e3b253b  cert_final.sh'
+  bash -n cert_final.sh
+)
 python3 -IB "$work/stage_approval.py" "$stage/build"
 for file in direct_receipt.sql direct_binding.sql; do
   git show "HEAD:$work/$file" > "$stage/build/approval/$file"
 done
-for module in approval pending permit_pair permit_withdrawal restart_owner review_check second_ad shared_url private_log; do
+for module in approval pending permit_pair permit_withdrawal restart_owner review_check second_ad distinct_ad shared_url private_log; do
   git show "HEAD:$work/$module.mjs" > "$stage/build/approval/$module.mjs"
 done
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
@@ -59,7 +71,8 @@ RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/ap
     node --check /opt/approval/private_log.mjs && \
     node --check /opt/approval/permit_pair.mjs && node --check /opt/approval/permit_withdrawal.mjs && \
     node --check /opt/approval/approval.mjs && node --check /opt/approval/pending.mjs && \
-    node --check /opt/approval/second_ad.mjs && node --check /opt/approval/shared_url.mjs && \
+    node --check /opt/approval/second_ad.mjs && node --check /opt/approval/distinct_ad.mjs && \
+    node --check /opt/approval/shared_url.mjs && \
     node --check /opt/approval/restart_owner.mjs && node --check /opt/approval/review_check.mjs
 RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary && \
@@ -79,7 +92,9 @@ RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/
     cc -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie -Wl,-z,now,-z,relro,-z,noexecstack \
     /build/gateway-measure/watch.c -o /opt/watch
 COPY gateway-together/origin.mjs gateway-together/cert.sh gateway-measure/canary.mjs gateway-measure/waiting.mjs gateway-measure/handoff_origin.mjs gateway-measure/tls_origin.mjs gateway-measure/loopback.sh gateway-measure/redirect_evidence.cjs /opt/fixture/
-RUN --network=none chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
+COPY gateway-together/cert_final.sh gateway-measure/final_origin.mjs gateway-measure/final_probe.mjs gateway-measure/final_counter.mjs /opt/fixture/
+RUN --network=none node --check /opt/fixture/final_origin.mjs && node --check /opt/fixture/final_probe.mjs && \
+    node --check /opt/fixture/final_counter.mjs && chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"

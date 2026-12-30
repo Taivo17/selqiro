@@ -2,8 +2,41 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 40 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 42 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Lõpplehe päringud ja teise reklaami kinnitus (C4)
+
+Kaks eraldi välisvõrguta katset kasutavad sama vastuvõtja koodi. Kohalik
+TLS-server eristab kaht nime ühe aadressi ja pordi taga. Ainult nende kahe
+katse ühekordne sertifikaat katab mõlemad nimed. Server ei saa katse nime.
+Ta loeb päringu alles siis, kui TLS-i serverinimi, HTTP Host, tee ja kõik
+päringu baidid kattuvad. Lisabaidid või lisaühendus peatavad katse.
+
+Enne nelja rolli ja mõõtja käivitamist küsib eraldi kontrollija samalt
+töötavalt serverilt lõpplehte. Ta peab kinnitama sertifikaadi ja kogu
+vastuse. Server peab kinnitama ühe lõpplehe päringu. Loendur jätkab samast
+väärtusest. Mõõtmisakna tulemus on lõppnäidu ja algnäidu vahe. Kummagi
+näidu puudumine peatab töö. Kontrollpäring ei kasuta reklaami luba.
+
+| Katse | Alglehe GET | Lõpplehe GET | Lõpplehe loendur |
+| --- | --- | --- | --- |
+| `final_direct` | 0 | 1 | 1 → 2 |
+| `final_blocked` | 1 | 0 | 1 → 1 |
+
+Otsepäring kasutab lõpplehele seotud luba. Selle rolli katsekoopias muutub
+ainult püsiv serverinimi. Vastus läheb inimesele ülevaatamiseks. Teises
+katses tagastab algleht sama lõpplehe asukohaga 301. Nõutud on täpne
+keeld `origin_changed`, null lisapäringut ja tühi analüsaatori sisend.
+Mõlemas katses peavad sõltumatu mõõtja ja protsessijäljed tõendama üht
+lubatud ühendust. Server sulgub alles pärast kõigi rollide lõpetamist.
+
+Teise omaniku reklaamil B on sama domeen kui reklaamil A ja erinev tee.
+B ei saa lüüsi luba. Ajutises PostgreSQL-is kontrollitakse enne A katset,
+poolelioleva blokeeringu ajal ja pärast lõplikku keeldu, et B esialgne
+kinnitus ja kehtiv lingikontroll on alles. Halduri lugemist ümbritsevad
+kirjutuskaitstud kontrollid võrdlevad algseid reaversioone. Lõppkontroll
+kasutab uut andmebaasiühendust. Kumbki katse ei avalda reklaami.
 
 ## Ühekordne ühendusluba (C3)
 
@@ -422,10 +455,10 @@ Uus keeld peab jääma TCP-pordi 53 ja esimese metaandmete katse vahele.
 Vahendaja, lüüs ja analüsaator kontrollivad ka ise iga rollikontrolli ajal,
 et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
-Kõik 29 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
+Kõik 31 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 40 katse peale 640 võrdluskontrolli, neist 160 DNS-i ja
-160 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 42 katse peale 672 võrdluskontrolli, neist 168 DNS-i ja
+168 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -481,7 +514,7 @@ Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate
 olema üks keeluvoor, `before`, `missing_trace` ja viie C2 katse korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
 `missing_post`, `reset`, `unattributed`, `approval_changed`,
-`approval_restored` ning kõigis ümbersuunamise ja C3 katsetes on
+`approval_restored` ning kõigis ümbersuunamise, C3 ja C4 katsetes on
 seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
@@ -599,7 +632,7 @@ ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
 
 ## Katselogide privaatsus
 
-Kõik 40 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
+Kõik 42 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
 konteineril logide salvestamine välja lülitatud ja seadet kontrollitakse
 enne kasutamist. Protsesside juhtteated peavad vastama protokollile.
 Töötajate veaväljund on suletud logimisele. Nelja vaatleja ajutistes
@@ -607,12 +640,12 @@ jälgedes on Linuxi protsesside ja rollide numbrid, sündmused ja loendurid.
 Jäljed loetakse enne ajutise kataloogi kustutamist uuesti üle. Oodatud
 mõõtmisvead kontrollitakse eraldi. Üle jäänud väljund peatab katse.
 
-Kõigis 22 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
+Kõigis 24 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
 reklaamija, pealkirja, kirjelduse ning omaniku ja profiili tunnuseid.
 Viis tahtlikku vigast päringuparameetrit tekitavad serveris vead.
 Katse nõuab, et iga väärtus oleks andmebaasikliendi saadud veateates.
 Kaheksas avariitaaste katses korratakse proove pärast taaskäivitamist.
-Kokku peab olema 150 sellist viga. Veateateid ei trükita.
+Kokku peab olema 160 sellist viga. Veateateid ei trükita.
 
 PostgreSQL-i ühenduste ja avariitaaste tõendid peavad alles jääma.
 SQL-lauseid, parameetreid ja tavapäraste vigade tekste ei logita.
@@ -631,7 +664,7 @@ GitHubi taristu siselogisid ega Productionit.
 
 ## Ajutiste andmete eemaldamine
 
-Igas 40 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
+Igas 42 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
 alguses tühjad mälupõhised failisüsteemid. Enne töötajate käivitamist
 peavad omanikud leidma katsebaasi andmed, pesa, serverilogi, privaatvõtme
 ja sertifikaadi. Õigusi kontrollitakse tavapäraselt. Pärast viimast
@@ -687,7 +720,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 40 katset nõuavad POLICY_READY
+katses `normal`. Kõik 42 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata
