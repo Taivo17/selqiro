@@ -66,6 +66,25 @@ def safe_name(path):
     return path
 
 
+def finding(captured,reason,path):
+    # Inventory-only diagnostics, no file contents. Identify distribution libraries only.
+    public = 'other'
+    if re.fullmatch(r'usr/lib/x86_64-linux-gnu/lib[A-Za-z0-9._+-]{1,60}\.so(?:\.[0-9]+)*',path):
+        public = path.rsplit('/',1)[1]
+    elif path.startswith('usr/share/doc/'):
+        public = 'documentation'
+    elif path.startswith('usr/local/lib/node_modules/'):
+        public = 'bundled_module'
+    elif path.startswith('usr/local/bin/'):
+        public = 'local_tool'
+    elif path.startswith('usr/bin/'):
+        public = 'distribution_tool'
+    item = (captured['index'],reason,public)
+    if item not in captured['findings']:
+        captured['findings'].add(item)
+        print('A2_FLAG layer=%d category=%s class=%s' % item)
+
+
 def file_hash(stream, name, size, captured):
     need(0 <= size <= 1024**3, 'size')
     keep = name in (STATUS,LOCK,'etc/shadow','etc/shadow-')
@@ -76,7 +95,9 @@ def file_hash(stream, name, size, captured):
     remaining = size
     while remaining:
         block = stream.read(min(remaining, 256*1024))
-        need(block and not PRIVATE.search(previous+block),'key')
+        need(block,'incomplete')
+        if PRIVATE.search(previous+block):
+            finding(captured,'key',name)
         previous = block[-144:]
         sha.update(block)
         if keep:
@@ -111,12 +132,14 @@ def read_layer(src, expected, captured, base=False):
         for item in archive:
             path = safe_name(item.name)
             need(path not in records and len(records)<400000,'duplicate')
-            need(path.split('/')[-1] not in CREDENTIAL, 'credential_path')
+            if path.split('/')[-1] in CREDENTIAL:
+                finding(captured,'credential_path',path)
             need(item.isfile() or item.isdir() or item.islnk() or item.issym(), 'special')
             attrs = {k:v for k,v in item.pax_headers.items() if k not in ('mtime','atime','ctime')}
             if not base:
-                need(not item.mode & 0o6000 and not any('security.capability' in k for k in attrs)
-                     and (item.issym() or not item.mode & 2), 'privilege')
+                if item.mode & 0o6000 or any('security.capability' in k for k in attrs) or (
+                        not item.issym() and item.mode & 2):
+                    finding(captured,'privilege',path)
             sha = ''
             if item.isfile():
                 with archive.extractfile(item) as f:
@@ -160,7 +183,7 @@ def collect(image,root):
     base,ids = layers(parent),layers(obj)
     need(obj['Id']==image and ids[:len(base)]==base and len(ids)==len(base)+12,'ancestry')
     report = dict(runtime=RUNTIME,parent=parent['Id'],base=base,context=context_digest(root))
-    captured, added, summaries = {},[],[]
+    captured, added, summaries = {'findings':set()},[],[]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'image.tar'
         sp.run(['docker','image','save','-o',str(path),image],capture_output=True,timeout=180,check=True)
@@ -170,6 +193,7 @@ def collect(image,root):
             names,report['config'],report['history'] = config_for(archive,paths,image,ids)
             for i,(name,expected) in enumerate(zip(names,ids)):
                 try:
+                    captured['index'] = i+1
                     with archive.extractfile(paths[name]) as raw:
                         reader = gzip.GzipFile(fileobj=raw) if raw.peek(2)[:2]==b'\x1f\x8b' else raw
                         entries = read_layer(reader,expected,captured,i<len(base))

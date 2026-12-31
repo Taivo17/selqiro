@@ -70,6 +70,7 @@ def role_files(added):
 
 def inventory(image, root):
     report,added,captured,ids = collect(image,root)
+    report['flags'] = len(captured['findings'])
     report.update(packages(captured))
     files = role_files(added)
     report.update(files=len(files),files_sha256=fingerprint(files))
@@ -94,6 +95,7 @@ if __name__ == '__main__':
     try:
         report,added,ids = inventory(sys.argv[1],Path(sys.argv[2]))
         print('A2_REVIEW '+json.dumps(report,sort_keys=True,separators=(',',':')))
+        need(not report['flags'],'unresolved_findings')
         print('A2_INVENTORY_ONLY image='+sys.argv[1]+' grants=0 trials=0')
     except Exception as error:
         print(reason(error))
