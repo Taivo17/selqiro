@@ -124,6 +124,14 @@ USER node
 DOCKER
 context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
 docker pull "$runtime" >/dev/null
+if [ "$audit" -eq 1 ]; then
+    python3 -IB "$work/builder_check.py" "$stage" "$context" "$runtime"
+    rm -rf -- "$stage"
+    test ! -e "$stage" && test ! -L "$stage" || exit 1
+    trap - EXIT
+    echo "STAGE_REMOVED build_tree=1"
+    exit 0
+fi
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
@@ -136,12 +144,6 @@ test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
-if [ "$audit" -eq 1 ]; then
-    # End on every diagnostic path, even for an exact catalog match.
-    python3 -IB "$work/layer_audit.py" "$image" "$context"
-    python3 -IB "$work/builder_probe.py"
-    exit 0
-fi
 python3 -IB "$work/image_inventory.py" "$image" "$context"
 report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
 # A zero exit without complete, unique evidence must also fail the job.

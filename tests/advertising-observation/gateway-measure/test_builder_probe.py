@@ -6,16 +6,21 @@ import unittest
 sys.path.append(str(Path(__file__).resolve().parent))
 from builder_probe import ROOT, Stop, classify, short
 from test_layer_origin import regular, directory
+from builder_check import BLOCKED, PROFILE, CONTROL, compare
 
 
 def fixture(kept):
     setup = {ROOT+k:regular(b'same') for k in ('a','b')}
+    setup.update({ROOT+'state':regular(b'start'),ROOT+'x':regular(b'gone'),ROOT+'y':regular(b'gone')})
+    setup.update({ROOT+'prior_'+k:directory() for k in ('a','b')})
     result = [setup,{ROOT+'state':regular(b'control')}]
     for key,folder,old,state in [('a','one','x',b'first'),('b','two','y',b'second')]:
         row = {ROOT+'state':regular(state),ROOT+folder:directory(),ROOT+'.wh.'+old:regular(b'')}
         if kept:
             row[ROOT+key] = regular(b'same')
-            row[ROOT+folder+'/.wh..wh..opq'] = regular(b'')
+            row[ROOT+'prior_'+key] = directory()
+            row[ROOT+'prior_'+key+'/.wh..wh..opq'] = regular(b'')
+        row[ROOT+'.wh.'+old][3] = 0o600 if kept else 0
         result.append(row)
     return result
 
@@ -24,8 +29,9 @@ class Controls(unittest.TestCase):
     def test_two_encodings_are_observable(self):
         for kept in (0,1):
             self.assertEqual(classify(fixture(kept)),
-                             dict(control=[0,0,0],rewrite_a=[kept,kept,1],
-                                  rewrite_b=[kept,kept,1],changed=3,unexpected_peer=0))
+                             dict(control=[0,0,0],rewrite_a=[kept,0,1],
+                                  rewrite_b=[kept,0,1],changed=3,unexpected_peer=0,
+                                  replaced=[kept]*2,delete_mode=[0o600*kept]*2))
 
     def test_unexpected_peer(self):
         for i,k in ((1,'a'),(2,'b'),(3,'a')):
@@ -56,6 +62,66 @@ class Controls(unittest.TestCase):
         for value in (None,'one two','v1\nBUILD_ENV text','a'*73):
             with self.assertRaises(Stop):
                 short(value)
+
+
+class Reproducibility(unittest.TestCase):
+    def setUp(self):
+        self.target = dict(PROFILE,redirect_dir='Y')
+        self.calls = []
+
+    def build(self,stage,context,env,index):
+        self.calls.append(index)
+        return str(index),dict(chain=str(index),inventory='checked')
+
+    def test_require_setup(self):
+        rows = fixture(False)
+        del rows[0][ROOT+'x']
+        with self.assertRaises(Stop):
+            classify(rows)
+
+    def test_reject_incomplete_or_contradictory(self):
+        for key in self.target:
+            env = self.target.copy()
+            del env[key]
+            with self.assertRaises(Stop):
+                compare(None,None,env,CONTROL,self.build)
+        for key in CONTROL:
+            observed = CONTROL.copy()
+            del observed[key]
+            with self.assertRaises(Stop):
+                compare(None,None,self.target,observed,self.build)
+        for key in ('native','kernel','engine','runner','redirect_dir'):
+            with self.assertRaises(Stop):
+                compare(None,None,dict(self.target,**{key:'other'}),CONTROL,self.build)
+        with self.assertRaises(Stop):
+            compare(None,None,self.target,classify(fixture(True)),self.build)
+        self.assertEqual(self.calls,[])
+
+    def test_native_blocked(self):
+        env = dict(BLOCKED,redirect_dir='N')
+        self.assertEqual(compare(None,None,env,classify(fixture(True)),self.build),
+                         ('blocked_native',0))
+        with self.assertRaises(Stop):
+            compare(None,None,env,CONTROL,self.build)
+        self.assertEqual(self.calls,[])
+
+    def test_first_failure_has_no_retry(self):
+        def stop(*args):
+            self.calls.append(args[-1])
+            raise Stop('denied')
+        with self.assertRaises(Stop):
+            compare(None,None,self.target,CONTROL,stop)
+        self.assertEqual(self.calls,[1])
+
+    def test_pair(self):
+        self.assertEqual(compare(None,None,self.target,CONTROL,self.build),('exact_pair',2))
+        self.assertEqual(self.calls,[1,2])
+        for bad in ('image','chain','inventory'):
+            def execute(a,b,c,i):
+                return (1 if bad=='image' else i,
+                        dict(chain=1 if bad=='chain' else i,inventory=i if bad=='inventory' else 1))
+            with self.assertRaises(Stop):
+                compare(None,None,self.target,CONTROL,execute)
 
 
 if __name__=='__main__':

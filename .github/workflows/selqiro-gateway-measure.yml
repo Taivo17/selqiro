@@ -13,15 +13,54 @@ jobs:
     if: github.repository == 'Taivo17/selqiro'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      slot1: ${{ steps.pair.outputs.slot1 }}
+      slot2: ${{ steps.pair.outputs.slot2 }}
+      slot3: ${{ steps.pair.outputs.slot3 }}
+      slot4: ${{ steps.pair.outputs.slot4 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           fetch-depth: 128
       - name: Compare the build only, without starting gateway trials
+        id: pair
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           echo "LAYER_SHA $GITHUB_SHA"
-          bash tests/advertising-observation/gateway-measure/container.sh --layers-only
+          report=$(mktemp)
+          trap 'rm -f -- "$report"' EXIT
+          bash tests/advertising-observation/gateway-measure/container.sh --layers-only | tee "$report"
+          test "$(grep -c '^BUILD_CLASS ' "$report")" -eq 1
+          test "$(grep -cx 'STAGE_REMOVED build_tree=1' "$report")" -eq 1
+          result=$(sed -n 's/^BUILD_CLASS //p' "$report")
+          case "$result" in
+            exact_pair|blocked_native) ;;
+            *) exit 1 ;;
+          esac
+          echo "slot${{ matrix.replica }}=$result" >> "$GITHUB_OUTPUT"
+  evidence:
+    needs: provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require independent matching pairs on at least two runners
+        shell: bash
+        env:
+          RESULTS: ${{ toJSON(needs.provenance.outputs) }}
+        run: |
+          set -euo pipefail
+          python3 -IB - <<'PY'
+          import json, os
+          results = json.loads(os.environ['RESULTS'])
+          if set(results) != {f'slot{i}' for i in range(1,5)}:
+              raise SystemExit('missing observation')
+          if set(results.values()) - {'exact_pair','blocked_native'}:
+              raise SystemExit('unknown observation')
+          pairs = list(results.values()).count('exact_pair')
+          if pairs < 2:
+              raise SystemExit('insufficient matched hosts')
+          print('VERIFIED_PAIRS',pairs,'BLOCKED_HOSTS',4-pairs,'GRANTS',0)
+          PY
