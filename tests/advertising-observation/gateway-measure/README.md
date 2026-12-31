@@ -43,7 +43,8 @@ Veateade kirjeldab katse etappi. Selle põhjal ei saa omistada viga kasutajale.
 | `start_check`, `finish`, `inspect_check` | Uue kontrolli algus, lõpetamine või tulemuse lugemine |
 | `confirmation`, `read_receipt` | Kinnituse katkestus või otsuse tagasilugemine |
 | `interruption`, `meter`, `traffic` | Katkestuse tõend, mõõtja vastus või liikluse arvestus |
-| `setup`, `roles`, `request`, `redirect`, `recovery` | Keskkond, rollid, päring, suunamine või taastamine |
+| `setup`, `roles`, `request`, `redirect` | Keskkond, rollid, päring või suunamine |
+| `approval`, `recovery` | Varasema kinnituse kontroll või salvestaja katkestus ja andmebaasi taastamine |
 | `final_controls`, `log_audit`, `cleanup` | Lõppnäidud, logid või koristus |
 | `launch`, `exit`, `stderr`, `header`, `trailer`, `encoding` | Alamprotsessi käivitus, lõpetamine või väljundi vorm |
 | `unexpected` | Tundmatu tõrge |

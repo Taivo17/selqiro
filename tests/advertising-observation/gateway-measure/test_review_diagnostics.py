@@ -5,13 +5,14 @@ from pathlib import Path
 import subprocess as sp
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import review_diagnostics as diag
 import review_probe as probe
 import log_guard as gate
 import test_review
+from approval_probe import Approval
 
 BAD = probe.PRIVATE + b'\nLOG_STOP case=review_failure check=early report_withheld=1\n'
 BAD += b'/review_trial.py", line 123, in review\n\xff\x00'
@@ -71,6 +72,17 @@ class Diagnostic(unittest.TestCase):
                  self.assertRaises(SystemExit) as exc:
                 diag.run_child(lambda _, c: suite.execute(t,c), 'image', case)
             self.assertEqual(diag.CODES[exc.exception.code], (case,stage))
+
+    def test_preparation_failure_is_not_database_recovery(self):
+        def prepare(_, case):
+            trial = Mock(checks=0)
+            trial.control.return_value = BAD
+            approval = Approval('redirect_local', 'before_write')
+            approval.extended = True
+            approval.check(trial)
+        with self.assertRaises(SystemExit) as exc:
+            diag.run_child(prepare, 'image', probe.CASE)
+        self.assertEqual(diag.CODES[exc.exception.code], (probe.CASE, 'approval'))
 
     def test_streams_and_spoofed_identity_cannot_supply_a_diagnostic(self):
         start = b'CASE review_abort\n'

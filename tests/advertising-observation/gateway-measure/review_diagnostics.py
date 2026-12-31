@@ -16,7 +16,7 @@ REVIEWS = {
 # One short-lived driver per case. Both driver levels use this same table,
 # independent of output bytes, exception messages and database replies.
 CHECKS = (
-    'setup', 'roles', 'request', 'redirect', 'recovery', 'interruption',
+    'setup', 'roles', 'request', 'redirect', 'approval', 'recovery', 'interruption',
     'meter', 'traffic', 'early', 'window', 'start_check', 'finish', 'inspect_check',
     'confirmation', 'read_receipt', 'final_controls', 'log_audit', 'cleanup',
     'launch', 'exit', 'stderr', 'header', 'trailer', 'encoding', 'unexpected',
@@ -46,7 +46,8 @@ def checking(check):
 SITES = {
     ('driver', 'start'): 'setup', ('driver', 'begin'): 'roles',
     ('driver', 'start_request'): 'request', ('redirect_trial', 'reject_redirect'): 'redirect',
-    ('interruption', 'settle'): 'recovery', ('approval_probe', 'check'): 'recovery',
+    ('interruption', 'settle'): 'recovery', ('approval_probe', 'check'): 'approval',
+    ('driver', 'measure_work'): 'meter',
     ('driver', 'close_completed'): 'final_controls', ('log_audit', 'audit_logs'): 'log_audit',
     ('driver', 'remove'): 'cleanup', ('cleanup_checks', 'trace_directory'): 'cleanup',
 }
