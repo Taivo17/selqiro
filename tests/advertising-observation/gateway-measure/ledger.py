@@ -66,7 +66,9 @@ def audit(trial, mode):
                     {uid: p.poll() for uid, p in trial.roles.items()} == REDIRECT_EXITS,
                     'invalid redirect audit')
         elif trial.cancelled:
-            require(mode == 'missing_mid' and trial.stopped and not trial.handoff,
+            require((mode == 'missing_mid' or
+                     (mode == 'identity_late' and trial.watch.complete and trial.received))
+                    and trial.stopped and not trial.handoff,
                     'invalid cancellation audit')
         else:
             require(trial.handoff and all(p.poll() == 0 for p in trial.roles.values()),

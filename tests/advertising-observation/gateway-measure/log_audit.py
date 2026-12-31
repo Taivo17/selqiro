@@ -1,7 +1,7 @@
 """Close and inspect every local sink before publishing a case receipt."""
 from driver_io import expect, finish
 from measurement_evidence import require
-from trace_stream import _decode
+from trace_stream import Snapshot, _decode
 from role_trace import ROLES
 from cleanup_checks import check_trace_files, verify_empty
 
@@ -34,7 +34,11 @@ def audit_logs(trial, case):
     path = trial.watch.path
     check_trace_files(path, uids)
     for uid in uids:
-        require(sum(1 for _ in _decode(path/str(uid),uid,trial.watch.namespace)) > 0, 'empty trace')
+        seen = Snapshot()
+        seen.extend(event for _, event in _decode(path/str(uid), uid, trial.watch.namespace,
+                                                  trial.watch.cgroup, seen.births))
+        old = trial.watch.snapshots.get(uid)
+        require(seen and (old is None or seen.extends(old)), 'inconsistent final trace')
     verify_empty(trial.cid)
     print(f'LOG_PASS db=1 restart={restart} error_probes={5*expected} '
           f'traces={len(uids)} docker_logs_disabled=3 extra_output=0')

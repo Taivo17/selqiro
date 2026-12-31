@@ -416,6 +416,35 @@ Kontroll toimub enne luba, pärast ühenduse üleandmist, enne analüüsi ja
 pärast viimase järglase lõppu. Iga kord peab varem loetud jälg säilima.
 Ajutised jäljed kustutatakse. Logisse jõuavad koondarvud ja vealiigid.
 
+### Algusaeg ja juhtgrupp (B1)
+
+Jälgija loeb peatatud protsessi või lõime algusaja Linuxi faili
+`/proc/<tid>/stat` väljalt 22. Ta kontrollib ka liikmesust privaatses
+cgroup v2 juurgrupis ja selle failisüsteemi kataloogi inode-numbrit.
+Kõik neli rolli kuuluvad samasse katsekonteineri juhtgruppi. Rolli eristab
+ka kasutaja ja protsessipuu. Kaks lõime võivad alata sama kellatakti jooksul.
+
+Algne seos tekib enne esimese käsu lubamist. Järglase loomise sündmus
+sisaldab ka tema algusaega. Jälgitava võrguoperatsiooni eel ja järel loeb
+jälgija seose uuesti. Lõpetanud protsesside lõpuridadel kasutatakse
+salvestatud seost, sest tuum võib protsessikirje juba eemaldada.
+Enne ühendusloa andmist loeb katsejuht nelja põhiprotsessi algusajad ja
+juhtgrupi liikmesuse üle eraldi protsessiga. Katsejuht kontrollib ka varem
+loetud sündmuste muutumatust. Lõpparuande `IDENTITY_PASS` kirjeldab
+tavakatset. `events` loendab jälgija võrgu- ja pesasündmusi, sealhulgas
+kohalikke kanaleid ning keelatud katseid. Pakette arvestab eraldi mõõtja.
+
+Lisaks 44 põhikatsele käivitub neli välisvõrguta veakatset. Igas katses
+muudetakse ühe tegeliku sündmuse privaatset lugemiskoopiat. Jälgija
+algfaili ja Linuxi juhtgruppe ei muudeta. Enne loa andmist eemaldatakse
+vahendaja alamprotsessi sündmuselt algusaeg või analüsaatori kohaliku pesa
+sündmuselt juhtgrupp. Mõlemal korral peab server nägema null päringut.
+Teises kahes katses muudetakse pärast üht päringut avaja protsessi algusaega
+või lüüsi pesa sulgemise juhtgruppi. Analüsaator peab saama null baiti.
+Algseid jälgi kasutatakse pärast peatust üksnes sulgumise kontrolliks.
+`IDENTITY_STOP_PASS` eeldab kõiki nelja peatust ning koristust. Avalikus
+logis pole algusaegu, protsessinumbreid ega juhtgrupi tunnuseid.
+
 Avaja jälgija kontrollib lubatud ühenduse failideskriptorit SCM_RIGHTS-i
 üleandmisel. Vahendaja ja lüüsi jälgijad kontrollivad üleandmise kanalit,
 süsteemikõnede tulemusi ja SO_COOKIE lugemist. Lukustatud rollid võrdlevad

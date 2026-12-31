@@ -9,12 +9,45 @@ class TraceError(RuntimeError):
 
 
 _ROW = re.compile(rb'([1-9][0-9]*) ([1-9][0-9]*) ([1-9][0-9]*) ([1-9][0-9]*) '
-                  rb'([1-9][0-9]*) ([A-Z_]+) (0|[1-9][0-9]*)\n')
+                  rb'([1-9][0-9]*) ([1-9][0-9]*) ([1-9][0-9]*) (0|[1-9][0-9]*) '
+                  rb'([A-Z_]+) (0|[1-9][0-9]*)\n')
 _MAX_ROWS = 8192
-_MAX_BYTES = 120
+_MAX_BYTES = 160
+TRACE_LIMIT = _MAX_ROWS * _MAX_BYTES
 
 
-def _decode(path, uid, netns):
+class Snapshot(list):
+    # Existing role policy consumes four-tuples. Keep their verified task
+    # identities alongside them so an earlier prefix cannot be relabelled.
+    def __init__(self):
+        super().__init__()
+        self.births = {}
+
+    def extends(self, old):
+        return (self[:len(old)] == old and
+                all(self.births.get(pid) == value for pid, value in old.births.items()))
+
+
+def _bind(births, pid, birth, group, child_birth, tag, value, expected):
+    if not (0 < group < 2**64 and group == expected):
+        raise TraceError('cgroup')
+    if not (1 < pid < 2**31 and 0 < birth < 2**64):
+        raise TraceError('birth')
+    if not births and tag == 'START':
+        births[pid] = birth
+    if births.get(pid) != birth:
+        raise TraceError('birth')
+    if tag in ('FORK', 'THREAD'):
+        if not (1 < value < 2**31 and value not in births and birth <= child_birth < 2**64):
+            raise TraceError('child birth')
+        births[value] = child_birth
+    elif child_birth:
+        raise TraceError('child birth')
+
+
+def _decode(path, uid, netns, cgroup, births=None):
+    if births is None:
+        births = {}
     last_time = 0
     count = 0
     try:
@@ -29,7 +62,7 @@ def _decode(path, uid, netns):
                 match = _ROW.fullmatch(row)
                 if not match:
                     raise TraceError('format')
-                seq, when, namespace, owner, pid, tag, value = match.groups()
+                seq, when, namespace, owner, pid, birth, group, spawned, tag, value = match.groups()
                 if int(when) < last_time:
                     raise TraceError('timestamp')
                 if namespace.decode('ascii') != str(netns):
@@ -37,28 +70,30 @@ def _decode(path, uid, netns):
                 if owner.decode('ascii') != str(uid):
                     raise TraceError('uid')
                 last_time = int(when)
-                yield int(seq), (last_time, int(pid), tag.decode('ascii'), int(value))
+                event = (last_time, int(pid), tag.decode('ascii'), int(value))
+                _bind(births, event[1], int(birth), int(group), int(spawned), event[2], event[3], cgroup)
+                yield int(seq), event
     except OSError:
         raise TraceError('source') from None
     if not count:
         raise TraceError('missing')
 
 
-def read_events(path, uid, netns):
+def read_events(path, uid, netns, cgroup):
     """Require a complete, contiguous stream at each sampling barrier."""
-    events = []
-    for seq, event in _decode(path, uid, netns):
+    events = Snapshot()
+    for seq, event in _decode(path, uid, netns, cgroup, events.births):
         if seq != len(events) + 1:
             raise TraceError('sequence')
         events.append(event)
     return events
 
 
-def read_rejected(path, uid, netns):
+def read_rejected(path, uid, netns, cgroup):
     """Audit an already stopped omission trial. Never fill in the missing row."""
-    events = []
+    events = Snapshot()
     missing_index = None
-    for seq, event in _decode(path, uid, netns):
+    for seq, event in _decode(path, uid, netns, cgroup, events.births):
         if not events and event[2:] != ('START', 0):
             raise TraceError('start')
         expected = len(events) + 1 + int(missing_index is not None)

@@ -75,6 +75,7 @@ TAIL_RECEIVED validated meter_exited
 TRACE_PASS tcp_attempts denied errno allowed dns_tcp dns_udp_socket metadata_tcp
 TRANSFER_PASS opener_rights broker_forward gateway_receive cookie_checks tls_directions
 TREE_PASS roots children threads exits child_denied gaps
+IDENTITY_PASS roots children tasks events independent_roots missing conflicts
 WATCH_PASS rounds roles child_denied grants
 WATCH_REJECT uid reason
 WATCH_STOP_PASS case grants packets valid_get released_results retries

@@ -45,6 +45,7 @@ static int address(struct task *t,uintptr_t at,unsigned length) {
         if(t->pid==probe) {
             REQUIRE(ip==hosts[0] && port==ports[0]);
             if(probe_count++) {
+                check_identity(probe,t->id);
                 record(probe,"UNEXPECTED",probe_count);
                 t->pending=0;
                 return 0;
@@ -85,7 +86,7 @@ static int enter(struct task *t,const struct __ptrace_syscall_info *info) {
     if(nr==SYS_clone || nr==SYS_clone3) {
         uint64_t flags=a[0];
         if(nr==SYS_clone3) metadata(t->pid,a[0],&flags,sizeof(flags));
-        REQUIRE(!(flags&(CLONE_UNTRACED|CLONE_NEWNET)));
+        REQUIRE(!(flags&(CLONE_UNTRACED|CLONE_NEWNET|CLONE_NEWCGROUP)));
         if(probe) REQUIRE(flags&CLONE_THREAD);
         return 1;
     }

@@ -2,7 +2,7 @@
 import re
 from collections import Counter
 
-from trace_stream import read_events, validate_tree, TraceError
+from trace_stream import TRACE_LIMIT, read_events, validate_tree, TraceError
 from measurement_evidence import require
 from c2_cases import PRECHECK
 
@@ -107,11 +107,21 @@ class Observation:
         self.path = path
         self.snapshots = {}
         self.complete = False
+        self.roots_verified = False
 
     def open(self, trial):
-        ns = trial.owner('readlink', '/proc/self/ns/net')
-        check(re.fullmatch(r'net:\[([1-9]\d*)\]', ns), 'network namespace')
-        self.namespace = int(ns[5:-1])
+        try:
+            ns = trial.owner('readlink', '/proc/self/ns/net')
+            check(re.fullmatch(r'net:\[([1-9]\d*)\]', ns), 'network namespace')
+            self.namespace = int(ns[5:-1])
+            # Independently pin the target container's unified, private root.
+            group = trial.owner('stat', '-c', '%i', '/sys/fs/cgroup')
+            check(trial.owner('cat', '/proc/self/cgroup') == '0::/' and
+                  re.fullmatch('[1-9][0-9]{0,19}', group) and int(group) < 2**64, 'cgroup')
+            self.cgroup = int(group)
+        except Exception:
+            trial.stopped = True
+            raise TraceError('identity reference') from None
 
     def launch(self, trial, uid, action):
         with (self.path/str(uid)).open('xb') as err:
@@ -120,15 +130,42 @@ class Observation:
     def read(self, uid):
         path = self.path/str(uid)
         # Report only the supervisor's fixed failure location, never raw input.
-        if path.stat().st_size < 983040:
+        if path.stat().st_size < TRACE_LIMIT:
             failure = re.search(rb'^WATCH_STOP (\d{5}) (\d{1,4})$', path.read_bytes(), re.M)
             if failure and int(failure[1]) == uid:
                 raise TraceError('observer stopped at check '+failure[2].decode())
-        events = read_events(path, uid, self.namespace)
-        old = self.snapshots.get(uid, [])
-        check(events[:len(old)] == old, 'changed history')
+        events = read_events(path, uid, self.namespace, self.cgroup)
+        old = self.snapshots.get(uid)
+        check(old is None or events.extends(old), 'changed history')
         self.snapshots[uid] = events
         return events
+
+    def verify_roots(self, trial, roots):
+        # A separate, non-role reader sees the four live roots at the first
+        # barrier. Only numeric ticks leave this command, never process names.
+        files = [f'/proc/{roots[uid]}/{field}' for uid in ROLES for field in ('stat','cgroup')]
+        script = r"""
+            FNR != 1 {exit 1}
+            NR % 2 {
+                if (!sub(/^.*[)] /,"") || $20 !~ /^[1-9][0-9]*$/) exit 1
+                print $20
+                next
+            }
+            $0 != "0::/" {exit 1}
+            END {if (NR != 8) exit 1}
+        """
+        ticks = trial.owner('awk', script, *files).splitlines()
+        check(ticks == [str(self.snapshots[uid].births[roots[uid]]) for uid in ROLES], 'birth')
+        self.roots_verified = True
+
+    def identity_counts(self):
+        check(self.complete and self.roots_verified, 'incomplete identity')
+        tasks = sum(len(events.births) for events in self.snapshots.values())
+        lifecycle = {'START','FORK','THREAD','EXIT','DONE','EXEC'}
+        events = sum(tag not in lifecycle for stream in self.snapshots.values()
+                     for _, _, tag, _ in stream)
+        check(tasks >= 12 and events >= 8, 'identity coverage')
+        return tasks, events
 
     def check_all(self, trial, rounds, final=False, rejected=None, *, in_transfer=False):
         roots, tasks, counts = {}, set(), Counter()
@@ -143,9 +180,12 @@ class Observation:
                                          final, process.returncode, trial.received or trial.tls_rejected,
                                          rejected if uid == 12003 else None, in_transfer)
                 ids = {roots[uid]} | {v for _, _, tag, v in events if tag in ('FORK','THREAD')}
+                check(ids == set(events.births), 'birth')
                 check(tasks.isdisjoint(ids), 'reused task id')
                 tasks |= ids
                 counts.update(tag for _, _, tag, _ in events)
+            if not final and not trial.grants:
+                self.verify_roots(trial, roots)
             if trial.grants:
                 # The sender's syscall may return after its peer wakes. The
                 # connected socket must exist before either cookie is read.
@@ -157,6 +197,9 @@ class Observation:
             trial.stopped = True
             print(f'WATCH_REJECT uid={uid} reason={exc}', flush=True)
             raise
+        except Exception:
+            trial.stopped = True
+            raise TraceError('observation unavailable') from None
         if final:
             self.complete = True
             print(f'TREE_PASS roots=4 children=4 threads={counts["THREAD"]} '
@@ -190,7 +233,7 @@ def diagnose(path):
     # No raw stderr in Actions. Limit this to known counters and check numbers.
     for uid in ROLES:
         p = path/str(uid)
-        if not p.exists() or p.stat().st_size>983040:
+        if not p.exists() or p.stat().st_size>TRACE_LIMIT:
             continue
         data = p.read_bytes()
         stop = re.search(rb'^WATCH_STOP (\d{5}) (\d{1,4})$', data, re.M)

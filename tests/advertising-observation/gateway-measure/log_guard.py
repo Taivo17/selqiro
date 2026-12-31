@@ -12,6 +12,7 @@ from cleanup_checks import CLEAN
 from cleanup_run import supervised
 from review_diagnostics import ReviewStop, review_failure
 import review_probe
+import identity_probe
 import c2_cases as c2
 import permit_trial as permit
 import permit_evidence
@@ -90,6 +91,19 @@ def check_c2(name, block):
     check(order == sorted(order))
 
 
+def check_identity(name, block):
+    markers = [row for row in block if row.startswith('IDENTITY_PASS ')]
+    if name != 'normal':
+        check(not markers)
+        return
+    trees = [row for row in block if row.startswith('TREE_PASS ')]
+    check(len(trees) == len(markers) == 1 and block.index(trees[0]) < block.index(markers[0]))
+    tree = re.fullmatch(r'TREE_PASS roots=4 children=4 threads=([0-9]+) exits=([0-9]+) child_denied=4 gaps=0', trees[0])
+    ids = re.fullmatch(r'IDENTITY_PASS roots=4 children=4 tasks=([0-9]+) events=([0-9]+) independent_roots=4 missing=0 conflicts=0', markers[0])
+    check(tree and ids and 12 <= int(ids[1]) == int(tree[2]) == 8 + int(tree[1]) <= 256
+          and 8 <= int(ids[2]) <= 32768)
+
+
 def approved(stdout, stderr, status):
     check(status == 0 and stderr == b'' and 0 < len(stdout) <= 262144)
     check(stdout.endswith(b'\n'))
@@ -103,6 +117,7 @@ def approved(stdout, stderr, status):
     for name,i,end in zip(CASES,indexes,indexes[1:]+[len(rows)-1]):
         block = rows[i:end]
         check(block[0]=='CASE '+name and block[-2:]==[receipt(name),CLEAN])
+        check_identity(name, block)
         check_c2(name, block)
         permit_evidence.validate(name,block,check)
         final_evidence.validate(name,block,check)
@@ -145,7 +160,9 @@ def release(result):
 def run_with_probe(image, env):
     receipt = review_probe.verify(image, env)
     check(receipt == review_probe.PASS)
-    return receipt + run(image, env)
+    identity = identity_probe.verify(image, env)
+    check(identity == identity_probe.PASS)
+    return receipt + identity + run(image, env)
 
 
 def publish(operation):

@@ -63,7 +63,8 @@ class Trial(FixtureOwners):
     def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
         opts = ['--label', label(), '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
-        self.cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000',
+        self.cid = docker('create', *opts, '--network', 'none', '--cgroupns', 'private',
+                          '--user', '1000:1000',
                           '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
                           '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                           '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
@@ -385,7 +386,7 @@ def interrupt_response(trial, mode):
 
 
 def verify_cancel(trial, mode):
-    late = mode in ('late', 'silent', 'missing_mid')
+    late = mode in ('late', 'silent', 'missing_mid', 'identity_late')
     require(trial.stopped and trial.cancelled and not trial.handoff and trial.grants == 1
             and trial.released == trial.received == late,
             'missing cancellation')
@@ -422,7 +423,7 @@ def verify_cancel(trial, mode):
         require(trial.sensor.wait(timeout=6) == 70 and not trial.sensor.stdout.read(1)
                 and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
                 'unexpected final meter result')
-    if mode == 'missing_mid':
+    if mode in ('missing_mid','identity_late'):
         audit(trial, mode)
         boundary(trial, 'post', False, send, line)
         send(trial.sensor, b'F')
@@ -526,6 +527,10 @@ def run(image, case):
             else:
                 require(mode in ('normal',permit.PAIR) and result == 'OBSERVED manual_review_required',
                         'unexpected completed observation')
+                if case == 'normal':
+                    tasks, events = trial.watch.identity_counts()
+                    print(f'IDENTITY_PASS roots=4 children=4 tasks={tasks} events={events} '
+                          'independent_roots=4 missing=0 conflicts=0')
                 if trial.final_case:
                     print(final.RESULTS[case])
                 else:

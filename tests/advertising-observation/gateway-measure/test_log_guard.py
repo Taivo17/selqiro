@@ -51,6 +51,9 @@ def sample():
                          if tls else c2.EMPTY_METER,
                          'CANARY_PASS targets=8 controls=16 arrivals_in_window=0 dns_tcp=2 dns_udp=2 metadata_http=4',
                          c2.result(case)])
+        if case == 'normal':
+            rows.extend(['TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0',
+                         'IDENTITY_PASS roots=4 children=4 tasks=31 events=129 independent_roots=4 missing=0 conflicts=0'])
         if case in gate.SEEDED:
             rows.append('APPROVAL_CHECK index=0 action=prepare state=CURRENT')
         rows.extend(admin_evidence.held(case))
@@ -83,7 +86,8 @@ class LogGuard(unittest.TestCase):
     def test_missing_duplicate_unexpected_and_late_data(self):
         data = sample()
         receipt = (gate.receipt('normal')+'\n').encode()
-        for bad in (data[:-1], data.replace(receipt,b'',1), data.replace(receipt,receipt*2,1),
+        for bad in (data.replace(b'tasks=31',b'tasks=30'),data.replace(b'conflicts=0',b'conflicts=1'),
+                    data.replace(b'independent_roots=4',b'independent_roots=0'),data[:-1], data.replace(receipt,b'',1), data.replace(receipt,receipt*2,1),
                     data.replace(b'tmp_empty=1',b'tmp_empty=0',1),data.replace(b'traces_removed=1',b'traces_removed=0',1),
                     data.replace(b'restart=1',b'restart=0',1),data.replace(b'error_probes=5',b'error_probes=0',1),
                     data+b'EXTRA\n',data+b'\xff\n',data+b'X'*262144):

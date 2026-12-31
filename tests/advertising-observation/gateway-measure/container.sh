@@ -40,7 +40,7 @@ git archive "HEAD:$scope" gateway/firewall.c gateway-split/opener-guard.c isolat
   gateway-together/{start.c,worker.cjs,link.c,transport.cjs,origin.mjs,cert.sh,build.sh} \
   gateway-measure/{redirect_policy.cjs,redirect_evidence.cjs,test_redirect.cjs} \
   gateway-measure/{final_origin.mjs,final_probe.mjs,final_counter.mjs} \
-  gateway-measure/{watch.c,watch_policy.h,meter.c,calibration.c,canary.mjs,waiting.mjs,handoff_origin.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
+  gateway-measure/{watch.c,watch_policy.h,watch_identity.h,meter.c,calibration.c,canary.mjs,waiting.mjs,handoff_origin.mjs,tls_origin.mjs,loopback.sh} | tar -xf - -C "$stage/build"
 git show "$base:src/server/advertising-destination/landing.ts" > "$stage/build/landing.ts"
 git archive "$base" src/server/advertising-destination/policy.ts \
   src/entities/advertising-draft/model/{protocol,reviewDestination,destination}.ts \

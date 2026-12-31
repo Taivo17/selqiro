@@ -31,19 +31,10 @@ static void stop(int location) {
     _exit(86);
 }
 #define REQUIRE(x) do { if(!(x)) stop(__LINE__+1000*__INCLUDE_LEVEL__); } while(0)
-static void record(pid_t pid,const char *tag,unsigned value) {
-    struct timespec t;
-    REQUIRE(clock_gettime(CLOCK_MONOTONIC,&t)==0 && ++sequence<=8192);
-    // Negative trials drop a real event. Never change the other sequence numbers.
-    if((omit==1 && !strcmp(tag,"PROBE")) || (omit==2 && !strcmp(tag,"WIRE_CLOSE")) ||
-       (omit==3 && !strcmp(tag,"DONE"))) return;
-    char row[120];
-    int n=snprintf(row,sizeof(row),"%u %llu %llu %d %d %s %u\n",sequence,
-        t.tv_sec*1000000000ull+t.tv_nsec,netns,uid,pid,tag,value);
-    REQUIRE(n>0 && n<(int)sizeof(row) && write(2,row,n)==n);
-}
+#include "watch_identity.h"
 
 struct task {
+    struct identity id;
     pid_t pid;
     int ended;
     long pending;
@@ -53,17 +44,42 @@ struct task {
 };
 static struct task tasks[64];
 static int total,live;
-#include "watch_policy.h"
-
 static struct task *find(pid_t pid) {
     for(int i=0;i<total;i++) if(tasks[i].pid==pid) return &tasks[i];
     return NULL;
 }
 static void add(pid_t pid) {
     REQUIRE(pid>1 && !find(pid) && total<64);
-    tasks[total++].pid=pid;
+    struct identity id=task_identity(pid);
+    if(total) REQUIRE(id.group==tasks[0].id.group);
+    tasks[total++]=(struct task){.pid=pid,.id=id};
     ++live;
 }
+
+static void record(pid_t pid,const char *tag,unsigned value) {
+    struct timespec t;
+    REQUIRE(clock_gettime(CLOCK_MONOTONIC,&t)==0 && ++sequence<=8192);
+    // Negative trials drop a real event. Never change the other sequence numbers.
+    if((omit==1 && !strcmp(tag,"PROBE")) || (omit==2 && !strcmp(tag,"WIRE_CLOSE")) ||
+       (omit==3 && !strcmp(tag,"DONE"))) return;
+    struct task *task=find(pid);
+    REQUIRE(task);
+    unsigned long long child_birth=0;
+    if(!strcmp(tag,"FORK") || !strcmp(tag,"THREAD")) {
+        struct task *child=find((pid_t)value);
+        REQUIRE(child && child->id.birth>=task->id.birth && child->id.group==task->id.group);
+        child_birth=child->id.birth;
+    }
+    // EXIT and DONE refer to reaped tasks. Retain the immutable binding
+    // captured before their first resume, never reopen a reused task id.
+    char row[160];
+    int n=snprintf(row,sizeof(row),"%u %llu %llu %d %d %llu %llu %llu %s %u\n",sequence,
+        t.tv_sec*1000000000ull+t.tv_nsec,netns,uid,pid,task->id.birth,
+        task->id.group,child_birth,tag,value);
+    REQUIRE(n>0 && n<(int)sizeof(row) && write(2,row,n)==n);
+}
+
+#include "watch_policy.h"
 
 static void resume(pid_t pid,int sig) {
     REQUIRE(ptrace(PTRACE_SYSCALL,pid,0,sig)==0);
@@ -71,6 +87,7 @@ static void resume(pid_t pid,int sig) {
 
 static void event(struct task *task,int kind) {
     pid_t pid=task->pid;
+    check_identity(pid,task->id);
     if(kind==PTRACE_EVENT_EXEC) {
         REQUIRE(pid==root && probe && find(probe)->ended);
         record(pid,"EXEC",0);
@@ -130,14 +147,21 @@ static int supervise(void) {
             REQUIRE(size>=24 && info.arch==AUDIT_ARCH_X86_64);
             if(info.op==PTRACE_SYSCALL_INFO_ENTRY) {
                 REQUIRE(size>=80 && !t->pending);
-                if(!enter(t,&info)) {
+                int proceed=enter(t,&info);
+                // The task is still stopped. A missing or changed identity
+                // cannot reach the kernel dispatch of a tracked operation.
+                if(t->pending) check_identity(pid,t->id);
+                if(!proceed) {
                     // Unexpected probe: terminate at entry, before dispatch.
                     REQUIRE(pid==probe && kill(pid,SIGKILL)==0);
                     continue;
                 }
             } else {
                 REQUIRE(size>=33 && info.op==PTRACE_SYSCALL_INFO_EXIT);
-                if(t->pending) leave(t,info.exit.rval);
+                if(t->pending) {
+                    check_identity(pid,t->id);
+                    leave(t,info.exit.rval);
+                }
             }
             sig=0;
         } else if(sig==SIGTRAP && (status>>16)) {

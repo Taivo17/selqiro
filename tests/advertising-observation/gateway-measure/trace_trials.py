@@ -37,6 +37,11 @@ def stopped_trace(trial, mode):
         close_ungranted(trial, False)
         audit_rejection(trial, mode)
         checks = 2
+    finish_ungranted(trial, checks)
+    print(f'WATCH_STOP_PASS case={mode} grants=0 packets=0 valid_get=0 released_results=0 retries=0')
+
+
+def finish_ungranted(trial, checks):
     require(trial.stopped and not trial.grants and not trial.handoff and
             trial.counters() == trial.before, 'work after rejection')
     trial.owner('touch', '/tmp/key-owner/idle')
@@ -48,7 +53,6 @@ def stopped_trace(trial, mode):
     expect(trial.sensor, 'METER_EMPTY packets=0 rx=0 tx=0 drops=0')
     finish(trial.sensor, 'empty meter')
     trial.finish_canary()
-    print(f'WATCH_STOP_PASS case={mode} grants=0 packets=0 valid_get=0 released_results=0 retries=0')
 
 
 def audit_rejection(trial, mode):
@@ -69,7 +73,9 @@ def audit_rejection(trial, mode):
             require(events[-1][2:] == ('EXIT', 0) and all(t != 'DONE' for _, _, t, _ in events),
                     'unexpected final evidence')
         else:
-            events, gap = read_rejected(trial.watch.path/str(uid), uid, trial.watch.namespace)
+            events, gap = read_rejected(trial.watch.path/str(uid), uid, trial.watch.namespace, trial.watch.cgroup)
+            old = trial.watch.snapshots.get(uid)
+            require(old is None or events.extends(old), 'changed rejected history')
             validate_tree(events, True)
             if mode == 'missing_trace':
                 require(gap == 3 and events[2][2:] == ('CHILD_TCP', 0) and
