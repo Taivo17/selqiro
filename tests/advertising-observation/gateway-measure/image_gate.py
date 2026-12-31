@@ -84,11 +84,38 @@ def grant_check(trial):
         raise
 
 
+def diagnose_layers(report,added,approved):
+    # Only bounded classifications. Never export a file, account, path or
+    # raw error. Keep comparison exact even if a discrepancy is recognized.
+    for i,layer in enumerate(added,9):
+        expected = approved['layers'][i-1]
+        if report['layers'][i-1]==expected:
+            continue
+        fixed = ('etc','opt','roles','var','usr','home','run','tmp')
+        def group(path):
+            top = path.split('/')[0]
+            return top if top in fixed else 'other'
+        counts = {c:sum(group(p)==c for p in layer) for c in (*fixed,'other')}
+        print('A2_DIFF',i,len(layer),expected['entries'],counts)
+        if i not in (12,15) or len(layer)>64:
+            continue
+        for n,p in enumerate(sorted(layer)):
+            row = layer[p]
+            print('A2_ENTRY',i,n,group(p),row[0],row[1],row[2],oct(row[3]),
+                  row[4],len(row[6]),fingerprint(p)[:12],fingerprint(row)[:12])
+            if len(layer)>expected['entries'] and fingerprint({k:v for k,v in layer.items() if k!=p})==expected['sha256']:
+                print('A2_EXTRA',i,n)
+
+
 def verify(image,context):
     approved = policy()
     need(context==approved['context'],'context')
     report,added,ids = inventory(image,context)
-    compare(report,approved)
+    try:
+        compare(report,approved)
+    except Stop:
+        diagnose_layers(report,added,approved)
+        raise
     controls(report,added,approved)
     entries = sum(layer['entries'] for layer in report['layers'])
     return (f"A2_PASS layers={len(ids)} base={len(report['base'])} entries={entries} "
