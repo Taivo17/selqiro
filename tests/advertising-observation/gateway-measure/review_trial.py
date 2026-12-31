@@ -6,29 +6,24 @@ import sys
 import time
 
 from driver_io import expect
-from cleanup_checks import CLEAN
 from measurement_evidence import require
-
-
-REVIEWS = {
-    'review_confirmed': ('before_commit', 'clean', 'CONFIRMED'),
-    'review_abort': ('before_write', 'clean', 'UNPROVEN'),
-    'review_threat': ('before_commit', 'threat', 'THREAT'),
-    'review_failure': ('before_write', 'failure', 'FAILED'),
-}
+from review_diagnostics import REVIEWS, STATUS, ReviewStop, checking, checked_child
 
 
 def guard(t):
-    require(t.stopped and not t.handoff and t.received and t.origin_verified
-            and t.watch.complete and t.grants == 1 and t.checks == 8
-            and t.approval.reason == 'invalid_location' and t.approval.extended
-            and t.approval.history == ['CURRENT']*2 + ['ARMED','PENDING','PENDING',
-                                                       'INTERRUPTED','PENDING','PENDING']
-            and t.sample and t.sample[0] == t.sample[1] > 3, 'unproved interruption')
-    t._heartbeat()
-    counters = t.counters()
-    require(counters[1]-t.before[1] == counters[9]-t.before[9] == t.sample[0],
-            'additional review traffic')
+    with checking('interruption'):
+        require(t.stopped and not t.handoff and t.received and t.origin_verified
+                and t.watch.complete and t.grants == 1 and t.checks == 8
+                and t.approval.reason == 'invalid_location' and t.approval.extended
+                and t.approval.history == ['CURRENT']*2 + ['ARMED','PENDING','PENDING',
+                                                           'INTERRUPTED','PENDING','PENDING']
+                and t.sample and t.sample[0] == t.sample[1] > 3, 'unproved interruption')
+    with checking('meter'):
+        t._heartbeat()
+    with checking('traffic'):
+        counters = t.counters()
+        require(counters[1]-t.before[1] == counters[9]-t.before[9] == t.sample[0],
+                'additional review traffic')
 
 
 def wait_window(t):
@@ -54,24 +49,28 @@ def lose_confirmation(t, action):
 
 def review(t, case):
     phase, result, outcome = REVIEWS[case]
-    require(t.approval.interrupt == phase, 'wrong interruption')
+    with checking('interruption'):
+        require(t.approval.interrupt == phase, 'wrong interruption')
     def step(index, action, required):
         guard(t)
-        answer = t.control(1000,'db-check',str(index),'review_'+action)
-        expected = 'AWAITING_PRIVATE' if required=='AWAITING' else required
-        require(answer == 'RECHECK '+expected, 'recheck failed at '+action)
+        with checking('finish' if index == 10 else action):
+            answer = t.control(1000,'db-check',str(index),'review_'+action)
+            expected = 'AWAITING_PRIVATE' if required=='AWAITING' else required
+            require(answer == 'RECHECK '+expected, 'recheck failed')
         if required=='AWAITING':
             print('HELD_ACCESS users=2 detail_denied=2 admin_control=1')
         print(f'RECHECK_STEP index={index} action={action} state={required}')
 
     step(8,'early','EARLY')
-    wait_window(t)
+    with checking('window'):
+        wait_window(t)
     step(9,'start_check','PAIRED_RUNNING')
     step(10,'finish_'+result,'FINISHED')
     step(11,'inspect_check','AWAITING' if result=='clean' else outcome)
     if result=='clean':
         guard(t)
-        lose_confirmation(t,'commit_confirmation' if outcome=='CONFIRMED' else 'abort_confirmation')
+        with checking('confirmation'):
+            lose_confirmation(t,'commit_confirmation' if outcome=='CONFIRMED' else 'abort_confirmation')
         # No retry or second write. Both cuts use exactly the same reader.
         step(13,'read_receipt',outcome)
     guard(t)
@@ -94,12 +93,12 @@ def report(case):
 def separate_run(image,case):
     # One fresh Python driver per case. No shared container, route, target
     # filesystem or counter. Keep each complete case log together.
-    run = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image,case],
-                 stdin=sp.DEVNULL, stdout=sp.PIPE, stderr=sp.PIPE, text=True)
-    require(not run.stderr and run.stdout.startswith('CASE '+case+'\n') and
-            run.stdout.endswith(CLEAN+'\n') and run.returncode==0,
-            'review controller stopped: '+case)
-    return run.stdout
+    try:
+        result = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image,case],
+                        stdin=sp.DEVNULL, capture_output=True)
+    except OSError:
+        raise ReviewStop(STATUS[case, 'launch']) from None
+    return checked_child(case, result)
 
 
 def concurrent_reviews(image, regression):

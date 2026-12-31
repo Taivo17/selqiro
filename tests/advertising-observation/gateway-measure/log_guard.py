@@ -10,6 +10,8 @@ from driver import REGRESSION, REVIEWS, EDITS, REDIRECTS, INTERRUPTIONS
 from log_schema import SHAPES, ENUMS
 from cleanup_checks import CLEAN
 from cleanup_run import supervised
+from review_diagnostics import ReviewStop, review_failure
+import review_probe
 import c2_cases as c2
 import permit_trial as permit
 import permit_evidence
@@ -116,6 +118,11 @@ def run(image,env=None):
     check(re.fullmatch(r'sha256:[a-f0-9]{64}',image))
     result = sp.run([sys.executable,'-IB',str(Path(__file__).with_name('driver.py')),image],
                     stdin=sp.DEVNULL, capture_output=True, env=env)
+    return release(result)
+
+
+def release(result):
+    review_failure(result)
     if result.returncode or result.stderr:
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
@@ -135,11 +142,18 @@ def run(image,env=None):
     return approved(result.stdout, result.stderr, result.returncode)
 
 
-if __name__=='__main__':
-    os.umask(0o077)
+def run_with_probe(image, env):
+    receipt = review_probe.verify(image, env)
+    check(receipt == review_probe.PASS)
+    return receipt + run(image, env)
+
+
+def publish(operation):
     try:
-        check(len(sys.argv)==2)
-        report = supervised(sys.argv[1],run)
+        report = operation()
+    except ReviewStop as stop:
+        sys.stdout.buffer.write(stop.public_line())
+        return 1
     except Exception as error:
         # Keep all exception messages private, including Docker diagnostics.
         tb = error.__traceback__
@@ -149,5 +163,16 @@ if __name__=='__main__':
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
-        sys.exit(1)
+        return 1
     sys.stdout.buffer.write(report)
+    return 0
+
+
+def main():
+    check(len(sys.argv)==2)
+    return supervised(sys.argv[1],run_with_probe)
+
+
+if __name__=='__main__':
+    os.umask(0o077)
+    sys.exit(publish(main))

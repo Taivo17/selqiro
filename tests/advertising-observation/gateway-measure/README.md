@@ -28,6 +28,39 @@ puuduv harunimi või muu keskkond lubab ehitamist. Oodatud tulemus on
 Vercelis `Canceled` ja mõõtmisharu puhul GitHubis edukas konteinerikatse.
 Tühistatud ehitus läheb Verceli käivituskvoodi arvestusse.
 
+## Järelkontrolli veateated
+
+Järelkontrolli tõrke korral ilmub näiteks
+`LOG_STOP case=review_abort check=early report_withheld=1`.
+`case` on üks neljast katse nimest. `review_confirmed` ja `review_abort`
+kontrollivad kadunud kinnituse vastust pärast salvestust ja enne salvestust.
+`review_threat` ning `review_failure` kontrollivad ohtu ja kontrolliteenuse viga.
+Veateade kirjeldab katse etappi. Selle põhjal ei saa omistada viga kasutajale.
+
+| `check` | Ebaõnnestunud kontroll |
+| --- | --- |
+| `early`, `window` | Liiga varajase taotluse keeld või ooteaeg |
+| `start_check`, `finish`, `inspect_check` | Uue kontrolli algus, lõpetamine või tulemuse lugemine |
+| `confirmation`, `read_receipt` | Kinnituse katkestus või otsuse tagasilugemine |
+| `interruption`, `meter`, `traffic` | Katkestuse tõend, mõõtja vastus või liikluse arvestus |
+| `setup`, `roles`, `request`, `redirect`, `recovery` | Keskkond, rollid, päring, suunamine või taastamine |
+| `final_controls`, `log_audit`, `cleanup` | Lõppnäidud, logid või koristus |
+| `launch`, `exit`, `stderr`, `header`, `trailer`, `encoding` | Alamprotsessi käivitus, lõpetamine või väljundi vorm |
+| `unexpected` | Tundmatu tõrge |
+
+Katse identiteedi määrab käivitaja. Kahe protsessipiiri vahel liigub
+veakood väljumisolekuna. Avaliku rea tekst koostatakse ainult kohaliku
+tabeli põhjal. Toorväljundit, veatekste ja pooleli jäänud koondit ei avaldata.
+Viga peatab töö ega käivita korduskatset.
+
+Enne 44 põhikatset läbib sama tõmmis eraldi veakatse. Pärast andmebaasi
+taaskäivitamist ja õiget varajast keeldu lisab katse vastusele viis
+sünteetilist väärtust. Nende hulgas on reklaamija nimi, pealkiri, kirjeldus,
+sihtaadress ja kasutajatunnus. Kontroll nõuab täpselt oodatud veateadet,
+tühja veaväljundit, ebaedukat lõpetamist ning ajutiste ressursside eemaldamist.
+`REVIEW_PRIVACY_PASS` on selle tahtliku tõrke kontrolltulemus. Katses ei
+kasutata päris reklaame ega välisvõrku. GitHubi taristu siselogisid ei kontrollita.
+
 ## Halduriõigused ja kadunud otsusevastus (C5)
 
 Kaks katset kasutavad ajutise PostgreSQL-i tegelikke reklaami ülevaatuse
