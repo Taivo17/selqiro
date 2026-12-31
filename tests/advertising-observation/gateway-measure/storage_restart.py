@@ -2,6 +2,7 @@
 import re
 
 from cleanup_checks import verify_empty, verify_seeded
+from runtime_rights import check_container
 from driver_io import docker
 from fixture_owners import FixtureOwners
 from measurement_evidence import require
@@ -27,13 +28,14 @@ def verify_restart(image, label):
             and re.fullmatch(r'selqiro\.offline=[0-9a-f]{32}', label), 'storage control scope')
     cid = docker('create', '--label', label, '--log-driver', 'none', '--read-only',
                  '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--ulimit', 'core=0:0',
-                 '--network', 'none', '--user', '1000:1000',
+                 '--network', 'none', '--cgroupns', 'private', '--user', '1000:1000',
                  '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
                  '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                  '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777',
                  '--entrypoint', '/bin/sleep', image, '180')
     require(re.fullmatch('[0-9a-f]{64}', cid), 'storage control id')
     try:
+        check_container(image, cid, 'storage')
         pid, started = _start(cid, image, label)
         verify_empty(cid)
         owner = FixtureOwners()

@@ -66,27 +66,6 @@ def safe_name(path):
     return path
 
 
-def finding(captured,reason,path):
-    # Inventory-only diagnostics, no file contents. Identify distribution libraries only.
-    public = 'other'
-    if re.fullmatch(r'usr/lib/x86_64-linux-gnu/lib[A-Za-z0-9._+-]{1,60}\.so(?:\.[0-9]+)*',path):
-        public = path.rsplit('/',1)[1]
-    elif path.startswith('usr/share/doc/'):
-        public = 'documentation'
-    elif path.startswith('usr/local/lib/node_modules/'):
-        public = 'bundled_module'
-    elif path.startswith('usr/local/bin/'):
-        public = 'local_tool'
-    elif path.startswith('usr/bin/'):
-        public = 'distribution_tool'
-    if path.startswith(('usr/','opt/')) and re.fullmatch('[a-zA-Z0-9._+/@-]{1,140}',path):
-        public = path
-    item = (captured['index'],reason,public)
-    if item not in captured['findings']:
-        captured['findings'].add(item)
-        print('A2_FLAG layer=%d category=%s class=%s' % item)
-
-
 def file_hash(stream, name, size, captured):
     need(0 <= size <= 1024**3, 'size')
     keep = name in (STATUS,LOCK,'etc/shadow','etc/shadow-')
@@ -96,22 +75,18 @@ def file_hash(stream, name, size, captured):
     previous = b''
     remaining = size
     pem = False
-    elf = False
     while remaining:
         block = stream.read(min(remaining, 256*1024))
         need(block,'incomplete')
         if PRIVATE.search(previous+block):
             pem = True
-        if remaining==size:
-            elf = block.startswith(b'\x7fELF')
         previous = block[-144:]
         sha.update(block)
         if keep:
             data.extend(block)
         remaining -= len(block)
-    if pem or name.endswith('/.npmrc'):
-        finding(captured,'key' if pem else 'npm',name)
-        print(f'A2_FLAG elf={int(elf)} size={size} sha256={sha.hexdigest()}')
+    if pem:
+        captured['findings'].append([captured['index'],name,'key',sha.hexdigest()])
     if name in (STATUS,LOCK):
         captured[name] = bytes(data)
     if name in ('etc/shadow','etc/shadow-'):
@@ -141,18 +116,18 @@ def read_layer(src, expected, captured, base=False):
         for item in archive:
             path = safe_name(item.name)
             need(path not in records and len(records)<400000,'duplicate')
-            if path.split('/')[-1] in CREDENTIAL:
-                finding(captured,'credential_path',path)
             need(item.isfile() or item.isdir() or item.islnk() or item.issym(), 'special')
             attrs = {k:v for k,v in item.pax_headers.items() if k not in ('mtime','atime','ctime')}
             if not base:
                 if item.mode & 0o6000 or any('security.capability' in k for k in attrs) or (
                         not item.issym() and item.mode & 2):
-                    finding(captured,'privilege',path)
+                    raise Stop('privilege')
             sha = ''
             if item.isfile():
                 with archive.extractfile(item) as f:
                     sha = file_hash(f,path,item.size,captured)
+            if path.split('/')[-1] in CREDENTIAL:
+                captured['findings'].append([captured['index'],path,'credential_path',sha])
             records[path] = [item.type.hex(),item.uid,item.gid,item.mode,item.size,item.linkname,attrs,sha]
     while reader.read(256*1024):
         pass
@@ -185,14 +160,14 @@ def config_for(archive, paths, image, ids):
     return names,fingerprint(spec),fingerprint(history)
 
 
-def collect(image,root):
+def collect(image,context):
     need(re.fullmatch(ID,image),'image')
     parent = inspect(RUNTIME)
     obj = inspect(image)
     base,ids = layers(parent),layers(obj)
     need(obj['Id']==image and ids[:len(base)]==base and len(ids)==len(base)+12,'ancestry')
-    report = dict(runtime=RUNTIME,parent=parent['Id'],base=base,context=context_digest(root))
-    captured, added, summaries = {'findings':set()},[],[]
+    report = dict(runtime=RUNTIME,parent=parent['Id'],base=base,context=context,base_rights=[])
+    captured, added, summaries = {'findings':[]},[],[]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'image.tar'
         sp.run(['docker','image','save','-o',str(path),image],capture_output=True,timeout=180,check=True)
@@ -208,10 +183,11 @@ def collect(image,root):
                         entries = read_layer(reader,expected,captured,i<len(base))
                     summaries.append({'entries':len(entries),'sha256':fingerprint(entries)})
                     if i<len(base):
-                        print('A2_FLAG base_rights=%d special=%d writable=%d' % (i+1,
-                              sum(bool(r[3]&0o6000) or any('security.capability' in k for k in r[6]) for r in entries.values()),
-                              sum(r[0]!='32' and bool(r[3]&2) for r in entries.values())))
-                    if i>=len(base):
+                        report['base_rights'].append([
+                            sum(bool(r[3]&0o6000) or any('security.capability' in k for k in r[6])
+                                for r in entries.values()),
+                            sum(r[0]!='32' and bool(r[3]&2) for r in entries.values())])
+                    else:
                         added.append(entries)
                 except Stop as exc:
                     raise Stop('layer_'+str(i+1)+'_'+str(exc)) from None

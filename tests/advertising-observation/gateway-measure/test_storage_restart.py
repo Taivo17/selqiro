@@ -63,19 +63,24 @@ class StorageRestart(unittest.TestCase):
             if fault == name:
                 raise RuntimeError('invalid contents')
 
-        with patch.object(trial,'docker',command), patch('fixture_owners.docker',command), \
+        def rights(image,cid,role):
+            self.assertEqual((image,cid,role),(IMAGE,CID,'storage'))
+            check('rights',cid)
+
+        with patch.object(trial,'check_container',rights), \
+             patch.object(trial,'docker',command), patch('fixture_owners.docker',command), \
              patch.object(trial,'verify_empty',lambda cid:check('empty'+str(self.starts),cid)), \
              patch.object(trial,'verify_seeded',lambda cid:check('seeded',cid)):
             return trial.verify_restart(IMAGE,LABEL)
 
     def test_same_target_without_cleanup_between_boots(self):
         self.assertIs(self.exercise(),True)
-        self.assertEqual(self.events, ['create','start','inspect','empty1','/opt/fixture/cert.sh',
+        self.assertEqual(self.events, ['create','rights','start','inspect','empty1','/opt/fixture/cert.sh',
             'db-start','key-check','db-check','seeded','kill','wait','inspect',
             'start','inspect','empty2','rm','ps'])
 
     def test_reject_incomplete_evidence_and_always_remove(self):
-        for fault in ('empty1','seeded','empty2','oom','same_start','same_pid','replaced',
+        for fault in ('rights','empty1','seeded','empty2','oom','same_start','same_pid','replaced',
                       'mount','clean_exit','leftover'):
             with self.subTest(fault=fault):
                 with self.assertRaises(RuntimeError):

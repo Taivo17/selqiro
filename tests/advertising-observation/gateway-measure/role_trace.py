@@ -5,6 +5,7 @@ from collections import Counter
 from trace_stream import TRACE_LIMIT, read_events, validate_tree, TraceError
 from measurement_evidence import require
 from c2_cases import PRECHECK
+from runtime_rights import RightsError, verify_roles
 
 ROLES = (12001, 12002, 12003, 12004)
 HANDOFF_EXITS = {12001:137, 12002:0, 12003:78, 12004:78}
@@ -156,6 +157,7 @@ class Observation:
         """
         ticks = trial.owner('awk', script, *files).splitlines()
         check(ticks == [str(self.snapshots[uid].births[roots[uid]]) for uid in ROLES], 'birth')
+        verify_roles(trial, roots)
         self.roots_verified = True
 
     def identity_counts(self):
@@ -193,6 +195,9 @@ class Observation:
                 check(all(t >= opened for uid in (12001, 12003)
                           for t, _, tag, _ in self.snapshots[uid] if tag=='COOKIE'), 'handoff time')
             trial.gateway_pid = str(roots[12003])
+        except RightsError:
+            trial.stopped = True
+            raise
         except TraceError as exc:
             trial.stopped = True
             print(f'WATCH_REJECT uid={uid} reason={exc}', flush=True)

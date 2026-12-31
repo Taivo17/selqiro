@@ -27,6 +27,8 @@ from c2_cases import PRECHECK, TLS_ERRORS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
 from interface_ledger import Inventory
+from runtime_rights import check_container
+from image_gate import require_ticket, grant_check
 from management_binding import Attribution
 from management_trial import overlap
 from log_audit import audit_logs
@@ -55,6 +57,7 @@ class Trial(FixtureOwners):
         self.boundaries = []
         self.origin_verified = self.tls_rejected = False
         self.management = Attribution() if mode == "management" else None
+        self.verified_image = None
         self.interfaces = Inventory(self.owner)
         self.quiet_networks = ()
         self.ids = []
@@ -67,15 +70,17 @@ class Trial(FixtureOwners):
         self.injected = self.received = self.handoff = False
 
     def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
-        opts = ['--label', label(), '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+        require_ticket(image)
+        opts = ['--label', label(), '--cgroupns', 'private', '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
-        self.cid = docker('create', *opts, '--network', 'none', '--cgroupns', 'private',
+        self.cid = docker('create', *opts, '--network', 'none',
                           '--user', '1000:1000',
                           '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
                           '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                           '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
         require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
         self.ids.append(self.cid)
+        check_container(image, self.cid, 'target')
         docker('start', self.cid)
         fmt = ('{{.Image}} {{.HostConfig.LogConfig.Type}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}}'
                '{{range .Mounts}}{{if ne .Type "tmpfs"}} extra{{end}}{{end}}')
@@ -88,6 +93,7 @@ class Trial(FixtureOwners):
                        image, '/opt/fixture/loopback.sh')
         require(re.fullmatch('[0-9a-f]{64}', setup), 'setup id')
         self.ids.append(setup)
+        check_container(image, setup, 'setup', self.cid)
         require(docker('inspect', '-f', fmt, setup) == image+' none container:'+self.cid+' true',
                 'setup config')
         require(docker('start', '-a', setup) == 'LOOPBACK_READY', 'address policy')
@@ -132,12 +138,14 @@ class Trial(FixtureOwners):
                           '--pids-limit', '4', '--entrypoint', '/opt/meter', image, *meter_mode)
         require(re.fullmatch('[0-9a-f]{64}', self.mid), 'observer id')
         self.ids.append(self.mid)
+        check_container(image, self.mid, 'meter', self.cid)
         require(docker('inspect', '-f', fmt, self.mid) == image+' none container:'+self.cid+' true',
                 'observer config')
         self.sensor = launch(['start', '-a', '-i', self.mid])
         self.procs.append(self.sensor)
         expect(self.sensor, 'READY')
         print('METER_READY target_network=none observer_shared_net_only=1')
+        self.verified_image = image
         self.before = boundary(self, 'pre', omit_pre, send, line)
         self.ping()
 
@@ -237,6 +245,7 @@ class Trial(FixtureOwners):
             require((tag == b'H') == (self.approval is not None and
                      self.approval.mode == 'permit_handoff'), 'wrong grant channel')
             require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
+            grant_check(self)
             if self.approval is not None:
                 self.approval.authorize(self)
             self.grants += 1

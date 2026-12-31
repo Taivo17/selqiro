@@ -5,6 +5,48 @@ Käivita Linuxi x86-64 Dockeriga hoidla juurest
 ehitus vajab võrku. Kõigis 44 põhikatses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
+## A2. Tõmmis ja õigused enne tööloa andmist
+
+Võrdlusalus on eraldi tööloata ehitustest kinnitatud `image_catalog.json`.
+Kaks ehitust andsid samad 20 kihi sisuräsid, 39 086 kihikirjet, 466 Debiani
+paketti ja 15 testirakenduse npm-paketti. `image_gate.py` nõuab kataloogi
+täpset räsi. Katse ei uuenda võrdlusalust. Tarkvaramuudatus vajab enne
+järgmist katseseeriat uut eraldi ülevaatust.
+
+1. Enne ja pärast ehitust peavad ehitussisendid koos failirežiimidega klappima.
+   Üheksa juurde paigaldatava Debiani paketi versioon on lukustatud.
+2. Enne esimese konteineri käivitamist loeb väline kontrollija Dockerist
+   täpse tõmmise salvestise. Ta võrdleb seadistust, ehitusajalugu, 8 aluskihi
+   tunnuseid, kõigi 20 kihi järjekorda ja lahtipakitud baitide räsi
+   vastava ehituse DiffID-ga. Kihtide kirjete võrdlus hõlmab ka hiljem
+   asendatud faile, linke, sisu, omanikku, rühma, õigusi ja laiendatud atribuute.
+   Ehituste vahel jäetakse kõrvale ajatempleid ning lukustatud katsekontode
+   paroolimuudatuse päeva number. Lisakihtides peatab katse ka uus setuid,
+   setgid, faili eriõigus või kõigile kirjutatav fail või kataloog.
+3. Alustõmmise 14 eriõigustega ja kolm kõigile kirjutatavat kirjet on
+   kihiräsidega fikseeritud. Kaks võtmevormingule vastavat lõiku asuvad
+   GnuTLS-i jagatud ja staatilises teegis. npm-i enda seadistusfail on tühi.
+   Kõik kolm vastet peavad ühtima kihi, tee, tüübi ja täpse räsiga.
+   Neid erandeid ei laiendata muudele failidele.
+4. Enne käivitamist kontrollitakse iga konteineri tegelikku Docker-seadistust.
+   Eraldi lühiajaline seadistaja saab ainult NET_ADMIN-i ja sõltumatu mõõtja
+   ainult NET_RAW. Põhikonteineris on õiguste lisamine keelatud, juurketas
+   kirjutuskaitstud ja võrk isoleeritud. Enne tööluba kontrollib eraldi
+   lugeja nelja põhiprotsessi algusaega, kasutajat, rühmi, viit õiguste
+   maski, uute õiguste keeldu ja süsteemikutsete filtri olemasolu.
+5. Viis veaproovi muudavad mõõtja päris kihikirjete privaatseid koopiaid.
+   Puuduv, muutunud või lisandunud fail, muudetud õigused ja hilisema
+   kihiga varjatud erinevus peavad peatuma õige kihi juures. Eraldi eluskatses
+   eemaldatakse pärast nelja protsessi lukustumist tõmmise kontrolltõend.
+   Tööloa, tööpakettide, ühenduste ja päringute loendurid peavad jääma nulli.
+   Enne ja pärast kontrollitakse sõltumatut mõõtjat, seejärel koristust.
+
+Usalduspiir hõlmab üle vaadatud katsekoodi, kataloogi, Dockerit ja
+GitHubi käivitusmasinat. Sisemine kontrolltõend seob sama tõmmise ühe
+jooksuga. See ei ole sõltumatu allkiri. Kontroll hõlmab käivitatava tõmmise
+kõiki kihte. Ehitaja eraldi vahemälu, masina kogu tarkvara, pakettide
+turvanõrkuste audit ning pilve õigused jäävad sellest välja.
+
 ## Katseharu, tõendid ja Verceli eelvaated
 
 GitHub Actions käivitab töö `Offline gateway meter` iga kord, kui saadad

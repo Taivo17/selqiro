@@ -14,6 +14,7 @@ import ledger
 from calibration import boundary
 from cleanup_checks import CLEAN, label, trace_directory
 from cleanup_run import tagged
+from runtime_rights import check_container
 from driver_io import docker, finish, line, send
 from interface_ledger import InterfaceStop, Inventory
 from log_audit import audit_logs
@@ -54,12 +55,13 @@ server.listen(0, host, () => {
 
 @contextmanager
 def isolated(image):
-    opts = ('--label', label(), '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL',
+    opts = ('--label', label(), '--cgroupns', 'private', '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL',
             '--security-opt', 'no-new-privileges', '--ulimit', 'core=0:0', '--memory', '128m',
             '--pids-limit', '32')
     cid = docker('create', *opts, '--network', 'none', '--user', '1000:1000', image)
     require(re.fullmatch('[a-f0-9]{64}', cid), 'control id')
     try:
+        check_container(image, cid, 'interface')
         docker('start', cid)
         fmt = ('{{.Image}} {{.HostConfig.NetworkMode}} {{.HostConfig.LogConfig.Type}} '
                '{{.HostConfig.ReadonlyRootfs}} {{len .Mounts}}')
@@ -67,10 +69,21 @@ def isolated(image):
 
         def setup(script):
             # No privileged process survives setup. This helper never joins the role network.
-            reply = docker('run', '--rm', *opts, '--network', 'container:'+cid, '--user', '0:0',
-                           '--cap-add', 'NET_ADMIN', '--entrypoint', '/bin/sh', image,
-                           '-eu', '-c', script + '\nprintf OK')
-            require(reply == 'OK', 'control setup')
+            require(script in (CREATE, REMOVE), 'control script')
+            helper = docker('create', *opts, '--network', 'container:'+cid, '--user', '0:0',
+                            '--cap-add', 'NET_ADMIN', '--entrypoint', '/bin/sh', image,
+                            '-eu', '-c', script + '\nprintf OK')
+            require(re.fullmatch('[a-f0-9]{64}', helper), 'control helper id')
+            try:
+                role = 'link_create' if script == CREATE else 'link_remove'
+                check_container(image, helper, role, cid)
+                require(docker('start', '-a', helper) == 'OK', 'control setup')
+                require(docker('inspect', '-f', '{{.State.Status}} {{.State.ExitCode}}', helper)
+                        == 'exited 0', 'control exit')
+            finally:
+                docker('rm', '-fv', helper)
+                require(not docker('ps', '-aq', '--no-trunc', '--filter', 'id='+helper),
+                        'control helper cleanup')
 
         def execute(*args):
             return docker('exec', '--user', '1000:1000', cid, *args)

@@ -6,6 +6,7 @@ from unittest.mock import Mock, call, patch
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import driver
+import image_gate
 from approval_probe import ApprovalStopped
 from interruption import Writer, INTERRUPTIONS
 
@@ -13,6 +14,9 @@ from interruption import Writer, INTERRUPTIONS
 class InterruptionTests(unittest.TestCase):
     def trial(self, phase='before_commit'):
         t = driver.Trial(Path('.'), 'redirect_local', phase)
+        t.control_image = t.verified_image = 'sha256:'+'a'*64
+        t.watch.roots_verified = True
+        self.enterContext(patch.dict('os.environ',{image_gate.TICKET:image_gate.ticket(t.verified_image)}))
         t.control = Mock()
         t.ping = Mock()
         t.broker = Mock()

@@ -11,6 +11,8 @@ from log_schema import SHAPES, ENUMS
 from cleanup_checks import CLEAN
 from cleanup_run import supervised
 from review_diagnostics import ReviewStop, review_failure
+import image_gate
+import image_probe
 import review_probe
 import identity_probe
 import interface_probe
@@ -144,7 +146,7 @@ def release(result):
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
         frames = re.findall(rb'/([a-z_0-9]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
-        allowed = {b'admin_trial',b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
+        allowed = {b'image_gate',b'runtime_rights',b'admin_trial',b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
                    b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'interface_ledger',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:
@@ -181,7 +183,7 @@ def publish(operation):
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','image_probe','runtime_rights','trace_trials','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
@@ -191,8 +193,20 @@ def publish(operation):
 
 
 def main():
-    check(len(sys.argv)==2)
-    return supervised(sys.argv[1],run_with_probe)
+    check(len(sys.argv)==3)
+    try:
+        receipt = image_gate.verify(sys.argv[1],sys.argv[2])
+    except Exception as error:
+        print(image_gate.reason(error))
+        raise
+
+    def checked_run(image,env):
+        env[image_gate.TICKET] = image_gate.ticket(image)
+        check_live = image_probe.verify(image,env)
+        check(check_live == image_probe.PASS)
+        return check_live + run_with_probe(image,env)
+
+    return receipt + supervised(sys.argv[1],checked_run)
 
 
 if __name__=='__main__':

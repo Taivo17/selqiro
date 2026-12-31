@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import re
 
 from cleanup_checks import label
+from runtime_rights import check_container
 from driver_io import docker, expect, finish, launch, line, send
 from management_binding import Evidence, Process, check, reference, tcp
 
@@ -54,6 +55,7 @@ def helper(t):
     check(re.fullmatch('[a-f0-9]{64}',cid), 'container')
     p = None
     try:
+        check_container(t.control_image, cid, 'management', t.cid)
         fmt = ('{{.Image}} {{.HostConfig.NetworkMode}} {{.HostConfig.CgroupnsMode}} '
                '{{.HostConfig.LogConfig.Type}} {{.HostConfig.ReadonlyRootfs}} {{len .Mounts}}')
         check(docker('inspect','-f',fmt,cid) ==

@@ -1,0 +1,174 @@
+{
+  "base": [
+    "sha256:bef60947315b401350e36cb1ee916c0cb8c611b9a897f1dd6fe5a89837400c52",
+    "sha256:7524630667d0cf70ebf13875766dd059b43c1b02e2f9c5623c6698559f5bd645",
+    "sha256:8dffe722b35667f9b142ec64814db650befc3d93650e7dbbc62edef1884f1177",
+    "sha256:e39f07b694e8653d496fafd753e6868badef6ff1bc3c87935bb0280fd08302cf",
+    "sha256:027d28552be25e61b88a38852d2bdcb959de9cd1889d12533f93d2a73cb7d3c3",
+    "sha256:dca110d7cf6f5fc51d47b2f0015f5c439dcf4f9cf3fd2f49a3c4d05e46bccc8c",
+    "sha256:bbc31cf512f4cbe2c3959544d5c8432cd4f3652bf447d8b5811f005dfe3fc050",
+    "sha256:2f4b15577d5f7edb4545bfb7d50cfb84eba90329d5d33ed9f1cbced53053dff8"
+  ],
+  "config": "24f4ed71d590466a760c19879638abe83d2f61a1ff9561b27341c409f1565f3b",
+  "context": "b6f3d222d58ee1053ebb6a583a3072bc535a79e2373d06ca286c7d98797f926a",
+  "deb_count": 466,
+  "deb_sha256": "12afcc37a1d6933e8546aa087b44b7797e6fa1651226e84eee62447621ab462b",
+  "files": 1404,
+  "files_sha256": "e66859a87e86441aaaba935f960d2f8e50599b13bb051a7f47d6372857653cb8",
+  "history": "3d6ce63d68de97adaf60ee328fcb48ce6d230caf55b814eb29ea754afbab4737",
+  "layers": [
+    {
+      "entries": 5451,
+      "sha256": "36c18df925818a5a0f050382ebc96e03d8399014c9e2dc6b07f31960e935123f"
+    },
+    {
+      "entries": 2063,
+      "sha256": "7c8fc203de20ce6646c3523f39a6a52f53706fcd2a0c7ea0ca6727534f147cc2"
+    },
+    {
+      "entries": 6887,
+      "sha256": "cced580d727513530ec9757fcc09f50b7e1ac953899d43e8b9b17281cb41881c"
+    },
+    {
+      "entries": 16810,
+      "sha256": "09e590128be1f9e62ca40e7e99df22223290898bbed50700dcfc2ac8a43a40b5"
+    },
+    {
+      "entries": 18,
+      "sha256": "aad5cc8071a8bbb3cb6a870d90feb32c2df1c61a7df3d80cf5266baee8cece41"
+    },
+    {
+      "entries": 5891,
+      "sha256": "ef63dadd6b40b1094169f125c5e72ea24f3510b938e0e87f12e6dd34da7beba7"
+    },
+    {
+      "entries": 20,
+      "sha256": "72b1efc0434215710f24c8e61889c97cbc017208f9567f5faad017769e2f3a0c"
+    },
+    {
+      "entries": 4,
+      "sha256": "b9bb712ca6e8fbcafb853a799c8cadff06343f5a3e59d88ba2506063baa0925e"
+    },
+    {
+      "entries": 1231,
+      "sha256": "f7c608d7cc6ab41bc73d1253027d020f8204dbf79623a4ff8b54f0ad7bcb2652"
+    },
+    {
+      "entries": 20,
+      "sha256": "2fe2021e405d1498ddbe3adca07966ba6d10e5ae87b58bdb1b1142e57fd5f56b"
+    },
+    {
+      "entries": 3,
+      "sha256": "46c3d60c018bfdbce350b8d250e2e411912a380b1656e192f42e3fa0b0d2a214"
+    },
+    {
+      "entries": 31,
+      "sha256": "1b6ef0713ed500c2e754169abd19dbf308e0dedbe7566f95a7f5da3e625a636f"
+    },
+    {
+      "entries": 103,
+      "sha256": "86de886a5b0f718d796d4ba4790f489c3da2dd658f10830680138b806e252c82"
+    },
+    {
+      "entries": 103,
+      "sha256": "cfe0ea979ba07e7585155c99cbecd7c9878b1baccf1c5b3fc4eb5ce8b206a9cd"
+    },
+    {
+      "entries": 13,
+      "sha256": "94971e7783cd1fecd7e37b9ab23c5574a43c78bbb59cc0161ff78315552861d3"
+    },
+    {
+      "entries": 356,
+      "sha256": "ef63f8d9645f1173e121c6309d0a919722f96fe8f31049e2ce3d4b4ed99e659a"
+    },
+    {
+      "entries": 49,
+      "sha256": "6db48d76ae583a694f5b40d56ad3d2e8bf5c19438dcd2e88b2c22214498c3f09"
+    },
+    {
+      "entries": 10,
+      "sha256": "a2792225b3d4844eaca49fa24359d51214aca15f1c588bf9a56bd1974dc2dfa5"
+    },
+    {
+      "entries": 6,
+      "sha256": "a36088c36a4eab6acd542eb08e4b8822de2ba3aff70d19d1959e12308aae1d56"
+    },
+    {
+      "entries": 17,
+      "sha256": "e68117c944c56fd23ccee6b79f7754387df4bc94c9114953fc2887e7ec58a537"
+    }
+  ],
+  "npm": {
+    "@embedded-postgres/linux-x64": "17.6.0-beta.15",
+    "pg": "8.16.3",
+    "pg-cloudflare": "1.4.1",
+    "pg-connection-string": "2.14.1",
+    "pg-int8": "1.0.1",
+    "pg-pool": "3.14.0",
+    "pg-protocol": "1.16.1",
+    "pg-types": "2.2.0",
+    "pgpass": "1.0.5",
+    "postgres-array": "2.0.0",
+    "postgres-bytea": "1.0.1",
+    "postgres-date": "1.0.7",
+    "postgres-interval": "1.2.0",
+    "split2": "4.2.0",
+    "xtend": "4.0.2"
+  },
+  "parent": "sha256:c4809c639bd8493b9a46f869eb3aa38d2d49a81c5927c034ef804a8de65d8f24",
+  "runtime": "node@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5",
+  "base_markers": [
+    [
+      2,
+      "usr/lib/x86_64-linux-gnu/libgnutls.so.30.40.3",
+      "key",
+      "4b14edde42e7cbeefd8a6d88d035e096f2e6412a535388bb1d073a1c196e2822"
+    ],
+    [
+      4,
+      "usr/lib/x86_64-linux-gnu/libgnutls.a",
+      "key",
+      "8acf2850727689f70cdcd595842cfde578f62dc3730a978095fea9a04dcadd29"
+    ],
+    [
+      6,
+      "usr/local/lib/node_modules/npm/.npmrc",
+      "credential_path",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  ],
+  "base_rights": [
+    [
+      12,
+      3
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}
