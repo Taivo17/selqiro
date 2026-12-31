@@ -8,7 +8,8 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import image_gate
 from image_inventory import packages, role_files, reason
 from image_layers import Stop, collect, fingerprint, need
-from layer_origin import DIRECTORY, FILE, LayerIndex, parents
+from layer_origin import DIRECTORY, FILE, parents
+from layer_witness import witness
 
 # Original failed job 164083843071. Only 12 and 15 had per-entry observations.
 HISTORICAL = '5e216702762ab244e1fbe09bd4a4a34df0dec649514f0582229cda215e085194'
@@ -96,16 +97,32 @@ def examine(report,added,matches,approved):
 def audit(image,context):
     approved = image_gate.policy()
     need(approved['context']==context,'context')
-    index,matches = LayerIndex(),{}
+    layers = []
     def observe(i,rows):
-        matches[i] = index.observe(i,rows)
+        need(i==len(layers)+1,'layer_sequence')
+        layers.append(rows)
     report,added,captured,ids = collect(image,context,observe=observe)
-    need(index.depth==len(ids)==20,'missing_layers')
+    need(len(layers)==len(ids)==20,'missing_layers')
     report['base_markers'] = sorted(captured['findings'])
     report.update(packages(captured))
     files = role_files(added)
     report.update(files=len(files),files_sha256=fingerprint(files))
     original = fingerprint(report)
+    # Even if the lower-layer reader cannot interpret a marker, the
+    # commitments allow two fresh builds to be compared independently.
+    if report!=approved:
+        try:
+            image_gate.compare(report,approved)
+        except Stop as exc:
+            need(str(exc)=='layer_12','first_difference')
+        else:
+            raise Stop('unexpected_acceptance')
+        need(sample(added)==HISTORICAL and all(
+            Counter(k.split('/')[0] for k in added[i-9])==COUNTS[i]
+            for i in DELTA),'sample')
+    print('RAW_REVIEW',original,int(report==approved),int(sample(added)==HISTORICAL),
+          int(all(report[k]==approved[k] for k in approved if k!='layers')))
+    matches = witness(layers,report['layers'])
     conclusion = examine(report,added,matches,approved)
     need(fingerprint(report)==original,'inventory_mutated')
     return dict(conclusion,catalog=image_gate.PIN,inventory=original,

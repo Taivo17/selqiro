@@ -34,7 +34,9 @@ class LayerIndex:
                  and not any(p.startswith('.wh.') for p in parts[:-1]),'ambiguous_path')
             if marker(key):
                 scope,_,name = key.rpartition('/')
-                need(row[0]==FILE and row[4]==0 and not row[5] and row[7]==digest(b''),'whiteout')
+                # Both POSIX regular-file encodings must contain exactly zero bytes.
+                need(row[0] in (FILE,'00') and row[4]==0 and not row[5]
+                     and row[7]==digest(b''),'whiteout')
                 if name=='.wh..wh..opq':
                     opaque.add(scope)
                 else:

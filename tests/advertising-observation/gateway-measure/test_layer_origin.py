@@ -118,6 +118,19 @@ class LayerOriginTests(unittest.TestCase):
                 self.assertEqual(index.observe(2,{'a/child':regular(),'a':ancestor}),{})
                 self.assertEqual(index.observe(3,{'a/child':regular()}),{})
 
+    def test_alt_regular_marker_still_requires_empty_content(self):
+        for body in (b'',b'bad'):
+            index = LayerIndex()
+            index.observe(1,{'test':regular()})
+            row = regular(body)
+            row[0] = '00'
+            if body:
+                with self.assertRaises(Stop):
+                    index.observe(2,{'.wh.test':row})
+            else:
+                index.observe(2,{'.wh.test':row})
+                self.assertEqual(index.observe(3,{'test':regular()}),{})
+
     def test_bad_whiteout_targets_cannot_be_interpreted_as_deletions(self):
         for path in ('a/.wh.','a/.wh..','a/.wh...','a/.wh..wh.other','a/.wh.hidden/sub'):
             with self.subTest(path=path),self.assertRaises(Stop):
