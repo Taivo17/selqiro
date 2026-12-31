@@ -95,6 +95,25 @@ def compare_observer(previous,candidate,root):
     from image_gate import policy,compare,context_digest
     approved = policy()
     before,old,_ = inventory(previous,approved['context'])
+    # Report only fixed categories and metadata counts on a mismatch.
+    # No path or file contents are logged. Never accept a different baseline.
+    for i,(a,b) in enumerate(zip(before['layers'],approved['layers']),1):
+        if a==b or i<9:
+            continue
+        rows = old[i-9]
+        classes = ('etc','opt','roles','var','usr','home','run','tmp')
+        def category(p):
+            first = p.split('/')[0]
+            return first if first in classes else 'other'
+        groups = {c:sum(category(p)==c for p in rows) for c in (*classes,'other')}
+        print('INHERIT_DIFF',i,len(rows),b['entries'],groups)
+        if len(rows)<100:
+            for n,p in enumerate(sorted(rows)):
+                row = rows[p]
+                print('INHERIT_ENTRY',i,n,category(p),row[0],row[1],row[2],oct(row[3]),
+                      row[4],len(row[6]),fingerprint(p)[:12],fingerprint(row)[:12])
+                if len(rows)>b['entries'] and fingerprint({k:v for k,v in rows.items() if k!=p})==b['sha256']:
+                    print('INHERIT_EXTRA',i,n)
     compare(before,approved)
     current,new,_ = inventory(candidate,context_digest(root))
     allowed = {'layers','context','files_sha256'}
