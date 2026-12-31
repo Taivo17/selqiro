@@ -67,7 +67,8 @@ def audit(trial, mode):
                     'invalid redirect audit')
         elif trial.cancelled:
             require((mode == 'missing_mid' or
-                     (mode == 'identity_late' and trial.watch.complete and trial.received))
+                     (mode in ('identity_late','management_late') and
+                      trial.watch.complete and trial.received))
                     and trial.stopped and not trial.handoff,
                     'invalid cancellation audit')
         else:
@@ -91,6 +92,8 @@ def audit(trial, mode):
         after = trial.counters()
         require(trial.sensor.poll() is None, 'observer lost before final count')
         reconcile(row, trial.sequence, sealed, trial.before, after)
+        if mode in ('management','management_late'):
+            trial.management.verify(trial, final=True)
     except RejectedLedger:
         trial.stopped = True
         print(f'WORK_REJECTED floor={sealed[0]} interface={after[1]-trial.before[1]} ' + row)

@@ -536,6 +536,40 @@ rollide enda võrguruumi. Liideste seis on tõendatud lugemishetkedel.
 Lugemiste vahele jäävat lühiajalist muudatust ja pilvemasina haldusliiklust
 see katse ei välista.
 
+### Masina haldusliikluse eristamine näidisühendusega
+
+Neljas lisakatses jagavad neli rolli ja eraldi katseprotsess sama
+välisvõrguta võrguruumi ja liidest `lo`. Katseprotsessil on oma konteiner,
+eraldi juhtgrupp ja protsessiruum. Ta kasutab võrdlusproovide kasutajat
+12012 ja ühte kohalikku TCP-ühendust. Mõlemad ühendusotsad kuuluvad
+sellele protsessile. Ühendus ei edasta rakendusandmeid.
+
+Katsejuht avab mõõtjas eraldi kontrollivahemiku alles pärast lüüsi
+HTTPS-päringut. Haldusühendus püsib lahti, kuni lüüs saab vastuse
+esimese osa. Mõlema voo aktiivseid pesi kontrollitakse enne ja pärast
+selle osa vastuvõtmist.
+
+- Mõõtja loeb voogude paketid eraldi ja kontrollib ka nende summat
+  koos tuuma ning liidese loenduritega. Ta aktsepteerib kontrollivoona
+  ainult ühte andmeteta TCP-kätlust ja selle sulgemist.
+- Katsejuht seob mõlema voo ühendusotsad tuuma pesatabeliga. Ta võrdleb
+  haldusprotsessi algusaega, võrguruumi, juhtgruppi ja mõlema avatud
+  pesa tunnuseid sõltumatu lugemisega. Lüüsi ühenduse lõi avaja.
+  Pesa üleandmist lüüsile kontrollivad sama tuuma pesa tunnus ja
+  nelja rolli sündmused.
+- Enne analüüsi ja pärast nelja rolli lõppu peavad mõõtja mõlema voo
+  näidud ning seosed klappima. Puuduv pesakirje või ekslikult lüüsi
+  juhtgruppi määratud haldusprotsess peab jätma analüsaatori sisendita.
+  Pärast nelja edukat lõpetamist vahetatud pesatunnused peavad takistama
+  tulemuse väljastamist. Vead tekitatakse ainult lugemiskoopias.
+  Pakettide koguarv jääb igas veakatses õigeks.
+
+`MANAGEMENT_PASS` sisaldab veatu katse pakettide arve ja kõigi nelja
+katse koondtulemust. Protsesside ja pesade tunnused jäävad privaatsesse
+kontrolli. Igal katsel on oma alg- ja lõppkontroll ning koristus.
+Tavakatsed ei luba lisaühendust. Pärast töö sulgemist jääb iga lisapakett
+tõrkeks. Katse ei jälgi tegelikku pilvemasina haldusühendust.
+
 ### Võõra liidese kontroll mälus
 
 Enne kummagi etapi vastust katsetab mõõtja sama funktsiooni `frame`,

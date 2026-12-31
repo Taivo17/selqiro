@@ -14,6 +14,7 @@ from review_diagnostics import ReviewStop, review_failure
 import review_probe
 import identity_probe
 import interface_probe
+import management_probe
 import c2_cases as c2
 import permit_trial as permit
 import permit_evidence
@@ -165,7 +166,8 @@ def run_with_probe(image, env):
     check(identity == identity_probe.PASS)
     interfaces = interface_probe.verify(image, env)
     check(interfaces == interface_probe.PASS)
-    return receipt + identity + interfaces + run(image, env)
+    management = management_probe.validate(management_probe.verify(image, env))
+    return receipt + identity + interfaces + management + run(image, env)
 
 
 def publish(operation):

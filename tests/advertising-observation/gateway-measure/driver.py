@@ -27,6 +27,8 @@ from c2_cases import PRECHECK, TLS_ERRORS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
 from interface_ledger import Inventory
+from management_binding import Attribution
+from management_trial import overlap
 from log_audit import audit_logs
 from cleanup_checks import label, trace_directory, verify_empty, verify_seeded
 from interruption import INTERRUPTIONS
@@ -52,6 +54,7 @@ class Trial(FixtureOwners):
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = self.tls_rejected = False
+        self.management = Attribution() if mode == "management" else None
         self.interfaces = Inventory(self.owner)
         self.quiet_networks = ()
         self.ids = []
@@ -122,9 +125,11 @@ class Trial(FixtureOwners):
                                    '/usr/local/bin/node', '/opt/fixture/canary.mjs')
         expect(self.canary, 'CANARY_READY targets=8 controls=8')
         self.positive()
+        self.control_image = image
+        meter_mode = ['management'] if self.management is not None else []
         self.mid = docker('create', '-i', *opts, '--user', '0:0', '--cap-add', 'NET_RAW',
                           '--network', 'container:'+self.cid, '--memory', '64m',
-                          '--pids-limit', '4', '--entrypoint', '/opt/meter', image)
+                          '--pids-limit', '4', '--entrypoint', '/opt/meter', image, *meter_mode)
         require(re.fullmatch('[0-9a-f]{64}', self.mid), 'observer id')
         self.ids.append(self.mid)
         require(docker('inspect', '-f', fmt, self.mid) == image+' none container:'+self.cid+' true',
@@ -296,6 +301,8 @@ class Trial(FixtureOwners):
         self.ping(reconcile=True)
         require(not self.handoff and not self.stopped, 'handoff state')
         self.watch.check_all(self, 2)
+        if self.management is not None:
+            self.management.verify(self)
         self.handoff = True
         send(gateway, b'C')
 
@@ -311,7 +318,9 @@ class Trial(FixtureOwners):
         self.positive()
 
     def complete(self, mode):
-        if mode != 'pending':
+        if self.management is not None:
+            overlap(self)
+        elif mode != 'pending':
             self.receive_prefix()
         if mode in ('pending', 'partial'):
             interrupt_response(self, mode)
@@ -394,7 +403,7 @@ def interrupt_response(trial, mode):
 
 
 def verify_cancel(trial, mode):
-    late = mode in ('late', 'silent', 'missing_mid', 'identity_late')
+    late = mode in ('late', 'silent', 'missing_mid', 'identity_late', 'management_late')
     require(trial.stopped and trial.cancelled and not trial.handoff and trial.grants == 1
             and trial.released == trial.received == late,
             'missing cancellation')
@@ -431,7 +440,7 @@ def verify_cancel(trial, mode):
         require(trial.sensor.wait(timeout=6) == 70 and not trial.sensor.stdout.read(1)
                 and trial.sensor.stderr.read() == b'METER_STOP counter-mismatch\n',
                 'unexpected final meter result')
-    if mode in ('missing_mid','identity_late'):
+    if mode in ('missing_mid','identity_late','management_late'):
         audit(trial, mode)
         boundary(trial, 'post', False, send, line)
         send(trial.sensor, b'F')

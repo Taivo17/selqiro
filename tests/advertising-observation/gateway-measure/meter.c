@@ -21,8 +21,10 @@
 
 #define CHECK(test,tag) do { if (!(test)) { fprintf(stderr,"METER_STOP %s\n",tag); _exit(70); } } while (0)
 enum { HEADER=40, ORIGIN=18443, SYN=2, ACK=16 };
+#include "management.h"
 struct counters { unsigned long long rx,tx; };
 struct flow {
+    struct split split;
     unsigned client,packets,syn,reply,sent_data,received_data,reported,frames;
     enum { NORMAL, ARMED, OMITTED } fault;
     unsigned calibration,client_fin,server_fin,resets;
@@ -105,6 +107,10 @@ static void inspect(struct flow *s,const uint8_t *b) {
         if(flags==(SYN|ACK)) ++s->extra_reply;
         return;
     }
+    if(management_frame(&s->split,src,dst,flags,word(b+2)-headers)) {
+        ++s->packets;
+        return;
+    }
     if(!s->client) {
         CHECK(dst==ORIGIN && src>1023 && src!=ORIGIN && (flags&(SYN|ACK))==SYN,"first-syn");
         s->client=src;
@@ -130,6 +136,7 @@ static void inspect(struct flow *s,const uint8_t *b) {
             return;
         }
     }
+    ++s->split.gateway;
     ++s->packets;
 }
 
@@ -230,7 +237,9 @@ static void receipt(int fd,int index,struct flow *s,struct counters *base,int om
     *s=(struct flow){0};
 }
 
-int main(void) {
+int main(int argc,char **argv) {
+    int management=argc==2 && !strcmp(argv[1],"management");
+    CHECK(management || argc==1,"mode");
     alarm(150);
     CHECK(setvbuf(stdout,NULL,_IONBF,0)==0,"output");
     struct counters before=counters();
@@ -264,6 +273,23 @@ int main(void) {
             CHECK(c=='F',"finish-only");
             break;
         }
+        if(c=='J' || c=='Y') {
+            CHECK(management && !checked && s.fault==NORMAL && ++seq<=10000,"management-mode");
+            barrier(fd,index,&s,before);
+            CHECK(s.syn==1 && s.reply==1 && s.sent_data && s.received_data &&
+                  !s.resets && !s.client_fin && !s.server_fin,"management-overlap");
+            if(c=='J') {
+                CHECK(!s.split.armed && s.split.gateway==s.frames,"management-order");
+                s.split.armed=1;
+                printf("WINDOW %u %u\n",seq,s.client);
+            } else {
+                CHECK(!s.split.closed,"management-duplicate");
+                split_check(&s.split,s.frames);
+                s.split.closed=1;
+                printf("CLOSED %u\n",seq);
+            }
+            continue;
+        }
         if(c=='L') {
             CHECK(checked && !s.sealed && s.fault==NORMAL && ++seq<=10000,"seal-order");
             struct counters now=barrier(fd,index,&s,before);
@@ -287,6 +313,7 @@ int main(void) {
             printf("LEDGER %u packets=%u kernel=%u rx=%llu tx=%llu drops=0 "
                    "extra=%u syn=%u reply=%u\n",seq,s.packets,s.reported,
                    now.rx-before.rx,now.tx-before.tx,s.extra,s.extra_syn,s.extra_reply);
+            if(management) split_receipt(&s.split,seq,s.frames,s.client,index);
             continue;
         }
         if(c=='E' || c=='N') {
@@ -322,6 +349,7 @@ int main(void) {
         // is independently checked. No success/failure flag in the reply.
         CHECK((c=='V' || c=='H') && !checked++ && usleep(150000)==0,"snapshot");
         handoff=c=='H';
+        CHECK(!management || (!handoff && s.split.closed),"management-required");
         drain(fd,index,&s);
         struct counters now=counters();
         CHECK(now.rx>=before.rx && now.tx>=before.tx,"snapshot-counters");
@@ -330,6 +358,7 @@ int main(void) {
         snapshot=s.packets;
         printf("COUNT %u packets=%u kernel=%u rx=%llu tx=%llu drops=0\n",
                seq,s.packets,s.reported,now.rx-before.rx,now.tx-before.tx);
+        if(management) split_receipt(&s.split,seq,s.frames,s.client,index);
     }
     // Do not admit any packet after the final control.
     barrier(fd,index,&s,before);
@@ -339,6 +368,10 @@ int main(void) {
     CHECK(work.packets==work.reported && work_end.rx-work_start.rx==work.packets &&
           work_end.tx-work_start.tx==work.packets,"counter-mismatch");
     CHECK(work.fault==NORMAL,"unexpected-injection");
+    if(management) {
+        CHECK(!empty && work.split.closed,"management-final");
+        split_check(&work.split,work.frames);
+    }
     if(empty) {
         CHECK(!work.frames && !work.packets && work_end.rx==work_start.rx &&
               work_end.tx==work_start.tx,"nonempty-work");
