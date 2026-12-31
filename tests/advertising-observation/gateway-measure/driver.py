@@ -26,6 +26,7 @@ import handoff_trial
 from c2_cases import PRECHECK, TLS_ERRORS
 from redirect_trial import reject_redirect
 from fixture_owners import FixtureOwners
+from interface_ledger import Inventory
 from log_audit import audit_logs
 from cleanup_checks import label, trace_directory, verify_empty, verify_seeded
 from interruption import INTERRUPTIONS
@@ -51,6 +52,8 @@ class Trial(FixtureOwners):
         self.watch = Observation(path)
         self.boundaries = []
         self.origin_verified = self.tls_rejected = False
+        self.interfaces = Inventory(self.owner)
+        self.quiet_networks = ()
         self.ids = []
         self.procs = []
         self.log_probes = 0
@@ -137,9 +140,14 @@ class Trial(FixtureOwners):
         return docker('exec', '--user', '12010:12010', self.cid, *args)
 
     def counters(self):
-        rows = self.owner('cat', '/proc/net/dev').splitlines()[2:]
-        require(len(rows) == 1 and rows[0].strip().startswith('lo:'), 'network inventory')
-        return [int(i) for i in rows[0].split(':')[1].split()]
+        try:
+            counters = self.interfaces.read()
+            for network in self.quiet_networks:
+                network.read()
+            return counters
+        except Exception:
+            self.stopped = True
+            raise
 
     def process(self, uid, *args, err=None):
         p = launch(['exec', '-i', '--user', f'{uid}:{uid}', self.cid, *args], err)

@@ -2,7 +2,7 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 44 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 44 põhikatses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
 ## Katseharu, tõendid ja Verceli eelvaated
@@ -503,6 +503,39 @@ Puudulik tõend, vale faas või muu tõrge ei anna edukat katsetulemust.
 - **missing_post** annab ühe loa ja ühe GET-päringu. Analüsaatori esialgne
   hinnang jääb katsejuhi sisse. Väljastatud tulemusi ja kordusi on null.
 
+### Kõigi liideste arvestus (B2)
+
+Igal mõõtmishetkel loeb katsejuht samast võrguruumist `/proc/net/dev` kõik
+16 loendurit ning võrdleb liideste nimekirja, tunnuseid ja mõlema suuna
+paketi- ja baidinäite `/sys/class/net` kaudu. Iga liidest võrreldakse selle
+viimase kinnitatud näiduga. Puuduv, lisandunud või asendatud liides, puuduv
+väärtus, vastuolu või loenduri langus peatab töö. Liideste näite ei summeerita.
+Rollide ainsal liidesel `lo` jääb jõusse eraldi paketi- ja pesamõõtmine.
+
+Neli lisakatset kasutavad paralleelselt teist välisvõrguta konteinerit.
+Selle `lo` ja samas võrguruumis loodud aadressideta, väljalülitatud
+virtuaalliideste paar peavad pärast algnäitu püsima liikluseta. Paaril
+puudub ühendus hostiga. Lühiajaline seadistaja saab NET_ADMIN õiguse ainult
+selles teises võrguruumis. Nelja rolli õigused ja võrgupiirid ei muutu.
+
+Veatu kontroll peab läbima kaheksa lugemist mõlemas võrguruumis.
+Ülejäänud kolmel korral oodatakse enne vea tekitamist nelja nullkoodiga
+väljumist, ühte kinnitatud kohalikku veebipäringut ja mõõtja lõppnäitu.
+
+- Eemaldatakse teise konteineri tegelik liidesepaar.
+- Nullitakse teise konteineri kohaliku liidese varem kasvanud loendurid
+  ühes lugemiskoopias. Tuuma loendureid ei kirjutata.
+- Teise konteineri kohalikul liidesel luuakse üks täiendav TCP-ühendus.
+  See ei saada veebipäringut.
+
+Iga tõrge peab andma just oodatud vealiigi. Sisemine vaatlus on selleks
+ajaks valmis. Katsejuht peab tulemuse kinni ja jätab uue loa andmata ka
+pärast korras järelproovi. `INTERFACE_PASS` on lubatud pärast nelja katse
+logikontrolli ja koristust. Senised B6 veakatsed kontrollivad eraldi
+rollide enda võrguruumi. Liideste seis on tõendatud lugemishetkedel.
+Lugemiste vahele jäävat lühiajalist muudatust ja pilvemasina haldusliiklust
+see katse ei välista.
+
 ### Võõra liidese kontroll mälus
 
 Enne kummagi etapi vastust katsetab mõõtja sama funktsiooni `frame`,
@@ -842,7 +875,7 @@ olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnit
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
 katses `normal`. Kõik 44 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
-Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
+Iga põhikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata
 nulliga. Pärast mõõtja kadumist toetub katse avaja, rollide ja serveri
 tõenditele. Usaldame ajutist jooksutajat, Linuxi tuuma ja katsejuhti.

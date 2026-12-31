@@ -13,6 +13,7 @@ from cleanup_run import supervised
 from review_diagnostics import ReviewStop, review_failure
 import review_probe
 import identity_probe
+import interface_probe
 import c2_cases as c2
 import permit_trial as permit
 import permit_evidence
@@ -143,7 +144,7 @@ def release(result):
         # reflected input, trace or rejected output reaches the action log.
         frames = re.findall(rb'/([a-z_0-9]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
         allowed = {b'admin_trial',b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
-                   b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'calibration',b'restart_owner'}
+                   b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'interface_ledger',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:
                 print('LOG_STOP source='+name.decode()+' line='+number.decode())
@@ -162,7 +163,9 @@ def run_with_probe(image, env):
     check(receipt == review_probe.PASS)
     identity = identity_probe.verify(image, env)
     check(identity == identity_probe.PASS)
-    return receipt + identity + run(image, env)
+    interfaces = interface_probe.verify(image, env)
+    check(interfaces == interface_probe.PASS)
+    return receipt + identity + interfaces + run(image, env)
 
 
 def publish(operation):
