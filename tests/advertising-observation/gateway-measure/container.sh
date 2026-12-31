@@ -1,8 +1,11 @@
 #!/bin/bash
 # Test-only build. No project checkout, credentials or Docker socket are mounted.
 set -euo pipefail
-# The measurement branch is build-only during this checkpoint.
-[[ $# == 1 && ${1-} == --layers-only && ! -v SELQIRO_CHECKED_IMAGE ]] || exit 2
+[[ $# == 1 && ! -v SELQIRO_CHECKED_IMAGE ]] || exit 2
+case "$1" in
+  --layers-only|--measure) ;;
+  *) exit 2 ;;
+esac
 cd "$(git rev-parse --show-toplevel)"
 umask 077
 base=58c8ca412f1577c7345b7296f3df9b983dc8a214
@@ -13,6 +16,11 @@ git merge-base --is-ancestor "$base" HEAD
 git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/selqiro-gateway-measure.yml'
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
+# Measurement obtains its own fresh --layers-only result via a private pipe.
+if [[ $1 == --measure ]]; then
+    exec python3 -IB "$work/log_guard.py" --measure
+fi
+python3 -IB "$work/test_launch_binding.py"
 python3 -IB "$work/test_builder_probe.py"
 python3 -IB "$work/test_builder_receipt.py"
 python3 -IB "$work/test_layer_origin.py"
@@ -118,9 +126,22 @@ USER node
 DOCKER
 context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
 docker pull "$runtime" >/dev/null
+echo "BUILD_STREAM"
 python3 -IB "$work/builder_check.py" "$stage" "$context" "$runtime" | tee "$stage/receipt"
 result=$(python3 -IB "$work/builder_receipt.py" "$stage/receipt") || { echo "BUILD_STOP receipt"; exit 1; }
 [[ $result == exact_pair || $result == blocked_native ]] || exit 1
+after=$(python3 -IB "$work/image_gate.py" "$stage/build")
+test "$after" = "$context"
+if [[ $result == exact_pair ]]; then
+    [[ -f $stage/build-2 && ! -L $stage/build-2 ]] || exit 1
+    target=$(cat "$stage/build-2")
+    [[ $target =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+    echo "BUILD_TARGET $target"
+else
+    for name in build-1 build-2; do
+        [[ ! -e $stage/$name && ! -L $stage/$name ]] || exit 1
+    done
+fi
 rm -rf -- "$stage"
 test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT

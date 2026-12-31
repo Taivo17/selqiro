@@ -190,7 +190,7 @@ def publish(operation):
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','inheritance','inheritance_probe','route_policy','route_probe','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','launch_binding','builder_receipt','inheritance','inheritance_probe','route_policy','route_probe','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
@@ -199,15 +199,9 @@ def publish(operation):
     return 0
 
 
-def main():
-    check(len(sys.argv)==3)
-    try:
-        receipt = image_gate.verify(sys.argv[1],sys.argv[2])
-    except Exception as error:
-        print(image_gate.reason(error))
-        raise
-
+def _verified_trial(selected,receipt):
     def checked_run(image,env):
+        check(image==selected and image_gate.TICKET not in env)
         env[image_gate.TICKET] = image_gate.ticket(image)
         check_live = image_probe.verify(image,env)
         check(check_live == image_probe.PASS)
@@ -217,7 +211,13 @@ def main():
         check(inherited == inheritance_probe.PASS)
         return check_live + routes + inherited + run_with_probe(image,env)
 
-    return receipt + supervised(sys.argv[1],checked_run)
+    return receipt + supervised(selected,checked_run)
+
+
+def main():
+    import launch_binding
+    check(sys.argv[1:]==['--measure'])
+    return launch_binding.execute(_verified_trial)
 
 
 if __name__=='__main__':

@@ -9,6 +9,8 @@ from measurement_evidence import require
 
 
 def docker(*args, timeout=20):
+    if args[:1]==('create',):
+        args = ('create','--pull=never',*args[1:])
     run = sp.run(['docker', *args], capture_output=True, timeout=timeout)
     if run.returncode and args[:2] == ('start', '-a'):
         stage = re.search(rb'^LOOPBACK_STOP line=[0-9]+$', run.stderr, re.M)

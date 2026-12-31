@@ -64,3 +64,28 @@ jobs:
               raise SystemExit('insufficient matched hosts')
           print('VERIFIED_PAIRS',pairs,'BLOCKED_HOSTS',4-pairs,'GRANTS',0)
           PY
+  measure:
+    needs: evidence
+    if: github.repository == 'Taivo17/selqiro'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 128
+      - name: Bind a fresh local image and check all 44 offline cases once
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "MEASURE_SHA $GITHUB_SHA"
+          report=$(mktemp)
+          trap 'rm -f -- "$report"' EXIT
+          bash tests/advertising-observation/gateway-measure/container.sh --measure | tee "$report"
+          for event in BIND_CONTROLS BIND_PAIR STAGE_REMOVED A2_PASS STORAGE_PASS A2_LIVE A3_LIVE INHERIT_LIVE MEASURE_PASS; do
+            test "$(grep -c "^$event " "$report")" -eq 1 || { echo "INCOMPLETE_REPORT $event"; exit 1; }
+          done
+          for event in CASE CLEAN LOG_PASS; do
+            test "$(grep -c "^$event " "$report")" -eq 44 || { echo "INCOMPLETE_REPORT $event"; exit 1; }
+          done

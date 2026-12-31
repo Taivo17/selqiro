@@ -21,7 +21,7 @@ def unique(pairs):
     return row
 
 
-def verify(text):
+def read_pair(text):
     need(0<len(text)<=65536 and text.isascii() and text.endswith('\n'),'length')
     lines = iter(text[:-1].split('\n'))
 
@@ -46,13 +46,13 @@ def verify(text):
     expect('BUILD_ENV',env)
     allowed = select(env,control,sample)
     count,outcome = (2,'exact_pair') if allowed else (0,'blocked_native')
-    images,chains = set(),set()
+    images,chains = [],[]
     for _ in range(count):
         expect('BUILD_ENV',env)
         expect('BUILD_ENV',env)
         image = raw('MEASURE_IMAGE')
         need(re.fullmatch(ID,image) and image not in images,'image')
-        images.add(image)
+        images.append(image)
         need(raw('RAW_REVIEW')==inventory+' 1 0 1','review')
         evidence = [next(lines,'') for _ in range(15)]
         need(fingerprint(sorted(evidence))==WITNESS,'witness')
@@ -60,7 +60,7 @@ def verify(text):
         chain = report.pop('chain',None)
         need(type(chain) is str and re.fullmatch('[a-f0-9]{64}',chain)
              and chain not in chains,'chain')
-        chains.add(chain)
+        chains.append(chain)
         need(fingerprint(report.pop('visible',None))==VISIBLE,'visible')
         expected = dict(raw='exact',inventory=inventory,catalog=image_gate.PIN,
                         entries=sum(r['entries'] for r in catalog['layers']),
@@ -72,7 +72,11 @@ def verify(text):
     expect('BUILD_RESULT',dict(outcome=outcome,builds=count,context=catalog['context'],
                                rejection_checks=count*5,grants=0,role_starts=0))
     need(next(lines,None) is None,'trailing')
-    return outcome
+    return outcome,tuple(zip(images,chains))
+
+
+def verify(text):
+    return read_pair(text)[0]
 
 
 if __name__=='__main__':

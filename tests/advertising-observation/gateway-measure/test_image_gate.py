@@ -15,6 +15,7 @@ import driver
 import image_gate as gate
 import image_layers as layers
 import log_guard
+import launch_binding
 
 
 IMAGE = 'sha256:'+'1'*64
@@ -58,7 +59,9 @@ class ImageChecks(unittest.TestCase):
             bad[field] = [] if field!='layers' else bad[field][::-1]
             with self.subTest(field=field), patch.object(gate,'inventory',return_value=(bad,[],[])), \
                     patch.object(log_guard,'supervised') as start, \
-                    patch.object(sys,'argv',['log_guard',IMAGE,expected['context']]), \
+                    patch.object(sys,'argv',['log_guard','--measure']), \
+                    patch.object(launch_binding,'fresh',return_value=(launch_binding.Proof( \
+                        'sha256:'+'2'*64,IMAGE,'3'*64),IMAGE)), \
                     contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(gate.Stop):
                 log_guard.main()
             start.assert_not_called()

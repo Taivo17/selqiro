@@ -2,11 +2,10 @@
 
 ## Mõõtmisharu tööloata ehitus
 
-Praegune kontroll käivitub käsuga
+Tööloata eelkontroll käivitub käsuga
 `bash tests/advertising-observation/gateway-measure/container.sh --layers-only`.
-Puuduv või muu argument ning päritud tööloatõend peatavad käsu enne Dockeri
+Puuduv või tundmatu argument ning päritud tööloatõend peatavad käsu enne Dockeri
 kasutamist. Selles etapis ei käivitata lüüsi, andmebaasi ega veebikatseid.
-Allpool kirjeldatud 44 põhikatset ootavad eraldi käivitusetappi.
 
 1. Senised eraldiseisvad testid ja ehituse sisendite kontroll peavad õnnestuma.
    Kinnitatud alustõmmise ja sõltuvuste hankimiseks on vaja võrku.
@@ -23,6 +22,26 @@ Allpool kirjeldatud 44 põhikatset ootavad eraldi käivitusetappi.
 4. GitHubi koondkontroll nõuab nelja tulemust ja vähemalt kahte sobivat
    masinat. Tööloata ehituse õnnestumine ei anna ühelegi tõmmisele tööluba.
    Uue ehituskeskkonna korral tuleb selle sobivust esmalt eraldi tõendada.
+
+## Kontrollitud tõmmise sidumine käivitusega
+
+GitHubis käivitub mõõtmine alles pärast nelja masina koondkontrolli.
+Käsk `bash tests/advertising-observation/gateway-measure/container.sh --measure`
+teeb mõõtmismasinal oma värske eelkontrolli. Teise masina tulemus, varasema
+jooksu fail ega käsurealt antud tõmmis ei saa asendada selle jooksu tõendit.
+
+Kontrollija loeb oma alamprotsessi väljundit otse torust. Ta kontrollib ka
+ehituskausta eemaldamist ning võrdleb teise ehituse tunnusefailist loetud
+väärtust sama ehituse kontrollitud tunnusega. Enne esimest katsekonteinerit
+peab sama kontroll keelduma nii puuduva tõendi kui ka esimese tõmmise
+puhul, kuigi ka see vastab kinnitatud loendile. Kummagi veaproovi ajal
+ei tohi käivituda isegi salvestuskatse.
+
+Seejärel loetakse valitud tõmmise kõik kihid uuesti üle ja võrreldakse
+teise ehituse tegelikku kihiräside ahelat. Docker saab ainult täpse kohaliku
+tunnuse. Puuduva tõmmise allalaadimine loomise ajal on keelatud.
+Kõik 44 põhikatset töötavad ilma välisvõrguta sünteetiliste andmetega.
+Ebaõnnestunud mõõtmist automaatselt ei korrata.
 
 ## A2. Tõmmis ja õigused enne tööloa andmist
 
