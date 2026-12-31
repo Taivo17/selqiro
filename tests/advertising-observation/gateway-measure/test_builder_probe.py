@@ -4,7 +4,8 @@ import sys
 import unittest
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from builder_probe import ROOT, Stop, classify, short
+from builder_probe import ROOT, classify, short
+from image_layers import Stop
 from test_layer_origin import regular, directory
 from builder_check import BLOCKED, PROFILE, CONTROL, compare
 
@@ -22,6 +23,9 @@ def fixture(kept):
             row[ROOT+'prior_'+key+'/.wh..wh..opq'] = regular(b'')
         row[ROOT+'.wh.'+old][3] = 0o600 if kept else 0
         result.append(row)
+    if kept:
+        for layer in result:
+            layer['etc'] = directory()
     return result
 
 
@@ -31,7 +35,8 @@ class Controls(unittest.TestCase):
             self.assertEqual(classify(fixture(kept)),
                              dict(control=[0,0,0],rewrite_a=[kept,0,1],
                                   rewrite_b=[kept,0,1],changed=3,unexpected_peer=0,
-                                  replaced=[kept]*2,delete_mode=[0o600*kept]*2))
+                                  replaced=[kept]*2,delete_mode=[0o600*kept]*2,
+                                  etc_layers=list(range(4)) if kept else []))
 
     def test_unexpected_peer(self):
         for i,k in ((1,'a'),(2,'b'),(3,'a')):
@@ -95,6 +100,19 @@ class Reproducibility(unittest.TestCase):
                 compare(None,None,dict(self.target,**{key:'other'}),CONTROL,self.build)
         with self.assertRaises(Stop):
             compare(None,None,self.target,classify(fixture(True)),self.build)
+        self.assertEqual(self.calls,[])
+
+    def test_parent_copy_can_never_start_a_build(self):
+        rows = fixture(False)
+        rows[1]['etc'] = directory()
+        with self.assertRaises(Stop):
+            compare(None,None,self.target,classify(rows),self.build)
+        rows[1]['etc'][3] = 0o700
+        with self.assertRaises(Stop):
+            classify(rows)
+        rows[1] = {ROOT+'state':regular(b'control'),'surprise':regular()}
+        with self.assertRaises(Stop):
+            classify(rows)
         self.assertEqual(self.calls,[])
 
     def test_native_blocked(self):

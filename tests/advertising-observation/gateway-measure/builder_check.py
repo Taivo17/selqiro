@@ -16,21 +16,19 @@ from layer_audit import audit
 PROFILE = dict(driver='overlay2',backing='extfs',dtype='true',metacopy='false',
                snapshotter=None,userxattr='false',engine='28.0.4',client='28.0.4',
                buildx='v0.39.1',kit='v0.20.2',runner='20261129.29.1',
-               kernel='7.0.0-1020-azure',native='false')
-BLOCKED = dict(PROFILE,kernel='7.0.0-1018-aws',native='true')
+               kernel='7.0.0-1020-azure',native='false',redirect_dir='Y')
+BLOCKED = dict(PROFILE,kernel='7.0.0-1018-aws',native='true',redirect_dir='N')
 CONTROL = dict(control=[0,0,0],rewrite_a=[0,0,1],rewrite_b=[0,0,1],
-               changed=3,unexpected_peer=0,replaced=[0,0],delete_mode=[0,0])
+               changed=3,unexpected_peer=0,replaced=[0,0],delete_mode=[0,0],etc_layers=[])
+NATIVE = dict(CONTROL,rewrite_a=[1,0,1],rewrite_b=[1,0,1],
+              replaced=[1,1],delete_mode=[0o600,0o600],etc_layers=[0,1,2,3])
 
 
 def select(env,observed):
-    settings = env.copy()
-    need(settings.pop('redirect_dir',None) in ('Y','N'),'kernel_parameter')
-    if settings==BLOCKED:
-        need(observed['rewrite_a']==observed['rewrite_b']==[1,0,1] and
-             observed['changed']==3 and observed['unexpected_peer']==0 and
-             observed['control']==[0,0,0],'blocked_probe')
+    if env==BLOCKED:
+        need(fingerprint(observed)==fingerprint(NATIVE),'blocked_probe')
         return False
-    need(settings==PROFILE,'builder')
+    need(env==PROFILE,'builder')
     need(fingerprint(observed)==fingerprint(CONTROL),'storage_control')
     return True
 

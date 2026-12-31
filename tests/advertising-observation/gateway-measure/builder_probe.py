@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from image_layers import RUNTIME, ID, Stop, digest, inspect, layers, need, read_layer, safe_name
+from image_layers import RUNTIME, ID, digest, fingerprint, inspect, layers, need, read_layer, safe_name
 
 FIELDS = {'Backing Filesystem':'backing','Native Overlay Diff':'native',
           'Using metacopy':'metacopy','userxattr':'userxattr',
@@ -74,11 +74,25 @@ def environment():
     return env
 
 
+def check_names(layer,allowed,stage,*,exact=False):
+    extra = set(layer)-allowed-{'etc','opt',ROOT.rstrip('/')}
+    need(not extra and (not exact or allowed<=set(layer)),stage)
+
+
 def classify(rows):
     need(len(rows)==4,'stages')
     setup = rows[0]
+    # Account for the exact parent-directory copy previously identified in
+    # the denied inventory. Never permit this evidence on a selected builder.
+    copies = []
+    for i,layer in enumerate(rows):
+        if 'etc' in layer:
+            need(fingerprint(['etc',layer['etc']])==
+                 '998bceb22b802b0c968d81444ec6dfaa6bdc2ecf70cd42b7bbc348028f938ede',
+                 'etc_metadata')
+            copies.append(i)
     expected = {ROOT+k for k in ('a','b','state','x','y','prior_a','prior_b')}
-    need(set(setup)-{'opt',ROOT.rstrip('/')}==expected,'probe_setup')
+    check_names(setup,expected,'probe_setup',exact=True)
     for key,value in (('state',b'start'),('x',b'gone'),('y',b'gone')):
         item = setup[ROOT+key]
         need(item[0]=='30' and item[7]==digest(value),'seed')
@@ -119,10 +133,10 @@ def classify(rows):
             replaced.append(int(tomb in layer))
             allowed.update({ROOT+selected,ROOT+folder,ROOT+'.wh.'+old,
                             ROOT+folder+'/.wh..wh..opq',previous,tomb})
-        need(all(p in allowed or p in ('opt',ROOT.rstrip('/')) for p in layer),'unexpected')
+        check_names(layer,allowed,'unexpected')
         result.append([int(bool(selected) and ROOT+selected in layer),opaque,deleted])
     return dict(control=result[0],rewrite_a=result[1],rewrite_b=result[2],
-                changed=3,unexpected_peer=0,replaced=replaced,delete_mode=modes)
+                changed=3,unexpected_peer=0,replaced=replaced,delete_mode=modes,etc_layers=copies)
 
 
 def inspect_probe(path,base,image):
@@ -144,7 +158,14 @@ def inspect_probe(path,base,image):
             with tar.extractfile(files[names[i]]) as src:
                 source = gzip.GzipFile(fileobj=src) if src.peek(2)[:2]==b'\x1f\x8b' else src
                 rows.append(read_layer(source,ids[i],{'findings':[],'index':i}))
-        return classify(rows)
+        print('BUILD_SAMPLE',fingerprint(rows),flush=True)
+        try:
+            return classify(rows)
+        except Exception:
+            for i,layer in enumerate(rows):
+                print('BUILD_RECORDS',i,len(layer),sorted(fingerprint([p,r])
+                      for p,r in layer.items())[:16])
+            raise
 
 
 def probe():
