@@ -1,0 +1,238 @@
+{
+  "scope": "Selqiro · B6 · loenduri lähtestamine ja lisaliiklus pärast nelja rolli edukat lõppu",
+  "commit": "ef4096fc20d823b27773141e5cd499c1f1d4761d",
+  "tree": "c0ad87e5b651d6b779070ab5007f2f3a05e4facd",
+  "branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "run_id": 52488066189,
+  "attempt": 1,
+  "job_id": 162378981739,
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52488066189/job/162378981739",
+  "conclusion": "success",
+  "image": "sha256:32a423b5c8ce0f9a6894fbe6cb0124c1b0e859b525ecfa851cdb78af47304533",
+  "proof_range": "CASE duplicate kuni MEASURE_PASS koos mõlema reaga. Iga rea algusest on eemaldatud UTC ajatempel ja sellele järgnev tühik. UTF-8 ja LF ka viimase rea järel.",
+  "line_count": 242,
+  "lines_sha256": "ad962c43743563524cddeb6309133d7117c26c58cbfc3f976b252c99211b837b",
+  "file_sha256": {
+    "tests/advertising-observation/gateway-measure/README.md": "32c786b9d0a059ee80b7dbb8ac78599f3678e18673d5e33e87551fa17e880a40",
+    "tests/advertising-observation/gateway-measure/calibration.c": "cadba3ce39b30a6d8be310e5ef63787df2886863a2a445f3f0eccb7322543379",
+    "tests/advertising-observation/gateway-measure/calibration.py": "ab39b1b9eb3177502a5f730c2d5db3663f0f3691186ca202356b31caddd275b3",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/container.sh": "e226aeb2b8eeac8518c87e9a0f7c8cfe3ecd135a56454cb3401dfd11731bf006",
+    "tests/advertising-observation/gateway-measure/driver.py": "3f8ee16880e30d463af1b63922f8fa1c320bcededbe24e8779e8cc58eafeb403",
+    "tests/advertising-observation/gateway-measure/driver_io.py": "18c2c8c9392f29cdda43293fa5f354861a46cfcb0af4acc54d5063c087ecf186",
+    "tests/advertising-observation/gateway-measure/instrument.py": "e1ca0c00e31b53601e259068a9e07ca7abcb345ab2ca79040fc96b86e86a2edc",
+    "tests/advertising-observation/gateway-measure/ledger.py": "c3d22c913e72874aa350896a3fd462a6ce7632360bf3fce80236abfcadbddbff",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "a03bebfa2bd4b5950cb47d680aebc9f7f2ac86c52de44af8b161966375f14513",
+    "tests/advertising-observation/gateway-measure/meter.c": "7d7a675c09ce8c33d04783bead39388b022fb9497242307d4094f5b74263be63",
+    "tests/advertising-observation/gateway-measure/role_trace.py": "8b9c84390c757c57459dc9c2c55aa4bc45e4b05384f7a1f32846d53fbd5968f2",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    "tests/advertising-observation/gateway-measure/test_ledger.py": "5c273fd65e999bc9b46055c41f1ecd4887501e8811c2b64e0541a911699fd8f1",
+    "tests/advertising-observation/gateway-measure/test_trace_stream.py": "f2095df5cc28ca336deb3f679bc8134cc51488f4dcb4cd7fe4e7dc3fa9db65b2",
+    "tests/advertising-observation/gateway-measure/trace_stream.py": "a5f5b6765df637d1b399e133ee1190244949cdced9ca299a1fcc7f0230857197",
+    "tests/advertising-observation/gateway-measure/trace_trials.py": "fdba95407525194b011228d855b5ab270cd93eadb94acef5eb2ca2db1d7e59a3",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/watch.c": "1e15777d01eeeea74709c6915a9b24ffd807d8b4eda9b6b3b37ef639bdddfdd6",
+    "tests/advertising-observation/gateway-measure/watch_policy.h": "f9bdf2070c38b9f5f94892165d4bcf577849df9c42eb5187e5787850e8bbb759",
+    ".github/workflows/selqiro-gateway-measure.yml": "7c52661e9c138c5350ad3c1cd1ffa6e430ffe59f65889c4b2e62a35eb25683a9"
+  },
+  "cases": [
+    {
+      "case": "duplicate",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=duplicate grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "missing_trace",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_trace grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_trace roles=4 exits=31 missing=1 result=withheld",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "missing_mid",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_mid grants=1 valid_get=1 handoffs=0 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_mid roles=4 exits=31 missing=1 result=withheld",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "missing_end",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_end grants=1 valid_get=1 handoffs=1 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_end roles=4 exits=31 missing=1 result=withheld",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "normal",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "get": 1,
+      "released": 1,
+      "result": "SPLIT_PASS body=59 result=manual_review_required",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=20 rx=20 tx=20 drops=0"
+    },
+    {
+      "case": "missing_pre",
+      "pre": "missing",
+      "post": "not_started",
+      "stop": "CAL_STOP phase=pre missing=1 grants=0 valid_get=0 released_results=0 retries=0",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "before",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 0,
+      "released": 0,
+      "stop": "METER_STOP missing_ack grants=0 packets=0 requests=0"
+    },
+    {
+      "case": "pending",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0,
+      "stop": "HELD_PASS grants=1 valid_get=1 http_bytes=0 retries=0 final_meter=unavailable"
+    },
+    {
+      "case": "partial",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0,
+      "stop": "HELD_PASS grants=1 valid_get=1 body=32 declared=59 retries=0 final_meter=unavailable"
+    },
+    {
+      "case": "late",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0,
+      "stop": "LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable"
+    },
+    {
+      "case": "silent",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "before_analysis": {
+        "packets": 19,
+        "kernel": 20,
+        "interface": 20
+      },
+      "get": 1,
+      "released": 0,
+      "stop": "SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch"
+    },
+    {
+      "case": "missing_post",
+      "pre": "ok",
+      "post": "missing",
+      "stop": "CAL_STOP phase=post missing=1 grants=1 valid_get=1 released_results=0 retries=0",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "reset",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "final_measurement": {
+        "baseline": 20,
+        "packets": 0,
+        "kernel": 20,
+        "rx": 20,
+        "tx": 20,
+        "interface": 20,
+        "extra": 0,
+        "syn": 0,
+        "reply": 0,
+        "drops": 0
+      },
+      "stop": "B6_STOP reason=counter-reset observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "unattributed",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "before_analysis": {
+        "packets": 20,
+        "kernel": 20,
+        "interface": 20
+      },
+      "final_measurement": {
+        "baseline": 20,
+        "packets": 26,
+        "kernel": 26,
+        "rx": 26,
+        "tx": 26,
+        "interface": 26,
+        "extra": 6,
+        "syn": 1,
+        "reply": 1,
+        "drops": 0
+      },
+      "stop": "B6_STOP reason=unattributed observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "get": 1,
+      "released": 0
+    }
+  ],
+  "containers_removed": 42,
+  "canary_controls": 224,
+  "canary_arrivals": 0,
+  "limitations": [
+    "Tõmmise ehituseks kasutati võrku. Rollide töö ajal oli ainult kohalik liides.",
+    "Alamprotsessid olid fikseeritud kontrolliprotsessid. Jälgijad ja protsessid töötasid sama kasutaja õigustega.",
+    "Süsteemikõnede ja paketiloendurite võrdlus ei anna üksikule paketile protsessi tunnust. Päris pilvekeskkonda ei kontrollitud.",
+    "Lähtestati mõõtja jooksev paketisumma. Linuxi võrguloendureid ei lähtestatud.",
+    "Lisaliiklus koosnes eraldi kontrolliprotsessi ühest andmeteta kohalikust TCP-ühendusest pärast rollide lõppu ja enne B3 järelkontrolli."
+  ],
+  "unit_tests": 13,
+  "aggregate": "MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1",
+  "acceptance": "Mõlemas B6 katses peavad esmalt lõpetama kõik rollid koodiga 0. Mõõtja ja katsejuht peavad kumbki tuvastama sama vea. Nõutud on mõlemad B3 kontrollid ja tulemuse kinnipidamine ka pärast edukat järelkontrolli."
+}
