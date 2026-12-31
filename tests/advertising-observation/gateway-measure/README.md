@@ -15,6 +15,8 @@ järgmist katseseeriat uut eraldi ülevaatust.
 
 1. Enne ja pärast ehitust peavad ehitussisendid koos failirežiimidega klappima.
    Üheksa juurde paigaldatava Debiani paketi versioon on lukustatud.
+   Paketipaigalduse /tmp on eraldi ajutine mäluketas. Sinna kirjutamine
+   ei tohi lisada kihile uut kõigile kirjutatavat kataloogikirjet.
 2. Enne esimese konteineri käivitamist loeb väline kontrollija Dockerist
    täpse tõmmise salvestise. Ta võrdleb seadistust, ehitusajalugu, 8 aluskihi
    tunnuseid, kõigi 20 kihi järjekorda ja lahtipakitud baitide räsi

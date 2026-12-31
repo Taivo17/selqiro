@@ -109,9 +109,18 @@ RUN --network=none node --check /opt/fixture/final_origin.mjs && node --check /o
     node --check /opt/fixture/final_counter.mjs && chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER
+context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
 docker pull "$runtime" >/dev/null
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
-# Inventory only. No admission, trial or automatic catalog update.
-python3 -IB "$work/image_inventory.py" "$image" "$stage/build"
+after=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$after"; exit 1; }
+test "$after" = "$context"
+# The build tree contains only source files. Verify it is gone before
+# starting the disposable fixtures and releasing any trial results.
+rm -rf -- "$stage"
+test ! -e "$stage" && test ! -L "$stage" || exit 1
+trap - EXIT
+echo "STAGE_REMOVED build_tree=1"
+echo "MEASURE_IMAGE $image"
+python3 -I -B "$work/log_guard.py" "$image" "$context"

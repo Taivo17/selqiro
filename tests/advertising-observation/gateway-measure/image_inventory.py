@@ -89,24 +89,3 @@ def reason(error):
     if not re.fullmatch('[a-zA-Z0-9_]{1,64}',name):
         name='invalid'
     return f'A2_STOP stage={stage} check={name} grants=0'
-
-if __name__ == '__main__':
-    try:
-        from image_layers import context_digest, digest
-        from image_gate import policy
-        report,added,ids = inventory(sys.argv[1],context_digest(Path(sys.argv[2])))
-        approved = policy()
-        # A change in the build command impacts the context and its history.
-        # Report only fixed field labels and digests, never untrusted values.
-        for key in sorted(approved):
-            if approved[key]!=report[key]:
-                print('A2_FLAG different='+key+' fingerprint='+fingerprint(report[key]))
-        for n,(old,new) in enumerate(zip(approved['layers'],report['layers']),1):
-            if old!=new:
-                print('A2_FLAG changed_layer='+str(n)+' rows='+str(new['entries']))
-        need(all(report[k]==v for k,v in approved.items() if k not in ('context','history')),'software')
-        print('A2_REVIEW '+json.dumps(report,sort_keys=True,separators=(',',':')))
-        print('A2_INVENTORY_ONLY image='+sys.argv[1]+' grants=0 trials=0')
-    except Exception as error:
-        print(reason(error))
-        sys.exit(1)

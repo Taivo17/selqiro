@@ -92,6 +92,15 @@ class ImageChecks(unittest.TestCase):
             with self.assertRaises(gate.Stop):
                 scan(archive(items))
 
+    def test_package_scratch_directory_must_not_enter_the_image(self):
+        data = io.BytesIO()
+        with tarfile.open(fileobj=data,mode='w') as stream:
+            info = tarfile.TarInfo('tmp')
+            info.type,info.mode = tarfile.DIRTYPE,0o1777
+            stream.addfile(info)
+        with self.assertRaisesRegex(gate.Stop,'writable_tmp_1777'):
+            scan(data.getvalue())
+
     def test_context_is_required_before_inventory(self):
         with patch.object(gate,'inventory') as inspect:
             with self.assertRaises(gate.Stop):
