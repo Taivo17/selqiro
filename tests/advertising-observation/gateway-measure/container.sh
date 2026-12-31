@@ -17,6 +17,7 @@ git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/s
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
 if [ "$audit" -eq 1 ]; then
+  python3 -IB "$work/test_builder_probe.py"
   python3 -IB "$work/test_layer_origin.py"
   python3 -IB "$work/test_layer_audit.py"
   python3 -IB "$work/test_image_gate.py"
@@ -138,6 +139,7 @@ echo "MEASURE_IMAGE $image"
 if [ "$audit" -eq 1 ]; then
     # End on every diagnostic path, even for an exact catalog match.
     python3 -IB "$work/layer_audit.py" "$image" "$context"
+    python3 -IB "$work/builder_probe.py"
     exit 0
 fi
 python3 -IB "$work/image_inventory.py" "$image" "$context"
