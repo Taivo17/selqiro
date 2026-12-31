@@ -5,6 +5,29 @@ Käivita Linuxi x86-64 Dockeriga hoidla juurest
 ehitus vajab võrku. Kõigis 44 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
 
+## Katseharu, tõendid ja Verceli eelvaated
+
+GitHub Actions käivitab töö `Offline gateway meter` iga kord, kui saadad
+muudatusi harusse `work/reklaami-turvaluusi-mootmine-20261228`.
+Hoia koondid eraldi tõendiharul,
+sest katse kontrollib lubatud failide piire. Uue katseharu nimi üksi ei
+käivita seda töövoogu.
+
+Selqiro Verceli projekt jätab automaatse eelvaate ehitamata järgmiste
+harunimede puhul. Kuupäev on kaheksakohaline ja teema koosneb väikestest
+ladina tähtedest, numbritest ning sidekriipsudest.
+
+- Katsete jaoks kasuta `work/reklaami-turvaluusi-katse-YYYYMMDD`. Reegel
+  hõlmab ka seniseid nimesid, kus sõna `katse` asemel on `mootmine`,
+  `eraldus`, `kaivitus`, `konteiner`, `koostoo` või `pilvevalmidus`.
+- Tõendite jaoks kasuta `work/reklaami-turvaluusi-<teema>-toend-YYYYMMDD`.
+
+Hoia portaali muudatused eraldi arendusharul. Verceli projektiseade
+`Ignored Build Step` kontrollib ainult keskkonda `preview`. Muu haru,
+puuduv harunimi või muu keskkond lubab ehitamist. Oodatud tulemus on
+Vercelis `Canceled` ja mõõtmisharu puhul GitHubis edukas konteinerikatse.
+Tühistatud ehitus läheb Verceli käivituskvoodi arvestusse.
+
 ## Halduriõigused ja kadunud otsusevastus (C5)
 
 Kaks katset kasutavad ajutise PostgreSQL-i tegelikke reklaami ülevaatuse
