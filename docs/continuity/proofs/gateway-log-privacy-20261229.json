@@ -1,0 +1,610 @@
+{
+  "scope": "Selqiro · sihtaadresside, reklaamisisu ja kasutajatunnuste puudumine kontrollitud katselogides",
+  "commit": "0a3d52db67cc4dee0193c9132dde16b20611749f",
+  "tree": "0bd9d85fbf457536c694df7c9eb6cb830a68aabb",
+  "branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "run_id": 52511411895,
+  "attempt": 1,
+  "job_id": 162457846342,
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52511411895/job/162457846342",
+  "conclusion": "success",
+  "image": "sha256:99f774e53f7a3e769a26be209e441d20a9925e7d8f7fb1368188ddf2678b9b45",
+  "proof_range": "CASE duplicate kuni MEASURE_PASS koos mõlema reaga. Iga rea algusest on eemaldatud UTC ajatempel ja sellele järgnev tühik. UTF-8 ja LF ka viimase rea järel.",
+  "line_count": 755,
+  "lines_sha256": "4e78ec17b68fa3711d1aaf79e8f70634d73301f709679f97f1347e4348ca1833",
+  "file_sha256": {
+    "tests/advertising-observation/gateway-measure/README.md": "9559e4ce8cf598ee70f411f106f7f04f8760fdd0a1decfab759f57011acb774b",
+    "tests/advertising-observation/gateway-measure/approval.mjs": "84a538b1dc9fa6129ca9da0a6b74e790a7e07c9b934b7410235346f328a61e84",
+    "tests/advertising-observation/gateway-measure/approval_probe.py": "1bbbfd48e78d5ed9775565aaff0c965ca884f5446cc8339e87e4f383ec77296f",
+    "tests/advertising-observation/gateway-measure/calibration.c": "cadba3ce39b30a6d8be310e5ef63787df2886863a2a445f3f0eccb7322543379",
+    "tests/advertising-observation/gateway-measure/calibration.py": "ab39b1b9eb3177502a5f730c2d5db3663f0f3691186ca202356b31caddd275b3",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/container.sh": "79644f100ff77eaf92687ff642a4d32607ffa389b06a725efb9763b4281d7bf9",
+    "tests/advertising-observation/gateway-measure/direct_binding.sql": "c4e7f18fb73bb518c7d78d27623199d221129a474a7e87c44f730c0b220e76b1",
+    "tests/advertising-observation/gateway-measure/direct_receipt.sql": "3da9bb48c67aca13c8415608a3f2bf196ad761758f30393bf93804c4c83a8ebb",
+    "tests/advertising-observation/gateway-measure/driver.py": "505939acbb0adafe62f880b0e92d11f1e49a6e4922982843fea6b3b73ef31941",
+    "tests/advertising-observation/gateway-measure/driver_io.py": "31ca3b7d5c9b791e0c6ae6c10e76c2cc7fb51f054bb78a0469cb791372328aa9",
+    "tests/advertising-observation/gateway-measure/fixture_owners.py": "5e47eb0cd0028cdedca9806684263d11935613de8fc96fcd0bc48682512f4937",
+    "tests/advertising-observation/gateway-measure/instrument.py": "16a5615eb0e510f35699e610361fc5c9d7bbb146129f3a2bfbbbfe577f551fee",
+    "tests/advertising-observation/gateway-measure/interruption.py": "f5bab098c65eb00e7aef1e722430d4b3aa70172c44db6859cc765de516c9ff0b",
+    "tests/advertising-observation/gateway-measure/ledger.py": "1292f2c03c2a408e7406bd9ee84e7d2ebf45ae4d5796c865132171cefe6750e0",
+    "tests/advertising-observation/gateway-measure/log_audit.py": "3eeb7443c46e8e459d1e9207e623303e79fcef03451764ab87d06ef456802e9c",
+    "tests/advertising-observation/gateway-measure/log_guard.py": "95d313ee93e422ff761fe187f9c8280ba615bbcacd7d7ad356f2d995965ca62f",
+    "tests/advertising-observation/gateway-measure/log_schema.py": "6c31b61fa5d4bc5b294e96dc808f81f73f0979af83d5752e2a321aea2b483b34",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "a03bebfa2bd4b5950cb47d680aebc9f7f2ac86c52de44af8b161966375f14513",
+    "tests/advertising-observation/gateway-measure/meter.c": "7d7a675c09ce8c33d04783bead39388b022fb9497242307d4094f5b74263be63",
+    "tests/advertising-observation/gateway-measure/pending.mjs": "ffa8d5a0507b2aa4493038714da6977787703b5dc299fa60cdd933f24f0d5f22",
+    "tests/advertising-observation/gateway-measure/private_log.mjs": "10def8c58c714a6b62a888b1b41df17ef41651bd5232a5ff98edd2fb6859787f",
+    "tests/advertising-observation/gateway-measure/redirect_cases.py": "829c0168959fd8d508b1cc144d2065bc2e4a3e0963ee917047cbc1dcad3fcd80",
+    "tests/advertising-observation/gateway-measure/redirect_evidence.cjs": "248223375fad75e10157750e1501e9c6431ab6d13094bb21612907b108b8a997",
+    "tests/advertising-observation/gateway-measure/redirect_policy.cjs": "81722f0a8b80658cfab457f75d1da5b98b7623a67443e2ad0acfc29142cde956",
+    "tests/advertising-observation/gateway-measure/redirect_trial.py": "9a098924dd984c588964efb84ed7d283fd1c94b28f9174d63ece0db630c02d0b",
+    "tests/advertising-observation/gateway-measure/restart_owner.mjs": "3884d204e00f774356ce514a30d8b9ae8ea3003ea15668e4312853b8eee5673a",
+    "tests/advertising-observation/gateway-measure/review_check.mjs": "921ed7a96f70a9be6ec317dc05bdfb19cff44e321ac522a2bc632dfffdd4276a",
+    "tests/advertising-observation/gateway-measure/review_trial.py": "40d0a26efd089db0d5d871dfad0f9c4671d5e78a26b3eed82d61377f6e6002aa",
+    "tests/advertising-observation/gateway-measure/role_trace.py": "8b9c84390c757c57459dc9c2c55aa4bc45e4b05384f7a1f32846d53fbd5968f2",
+    "tests/advertising-observation/gateway-measure/second_ad.mjs": "3e9eca9887665509cf875b53b6213ec445f024e3e418e1e366256146f3cc1206",
+    "tests/advertising-observation/gateway-measure/shared_url.mjs": "8fc10ba69315a4b2c3209c14e52193d500b5979f6023eabbd99cbf0c546d80d6",
+    "tests/advertising-observation/gateway-measure/stage_approval.py": "450760d6322160d7520da59b9d6ab1bfbfc67887e3f5c01a71c2254995b6bf52",
+    "tests/advertising-observation/gateway-measure/stage_review.py": "7aaab8d8ff95710e7ad4c996523bb16351bee7f8a42f3b560aaf3de9921deb94",
+    "tests/advertising-observation/gateway-measure/test_approval.py": "7b0f22a80cc5907b31b2795f18b2159b90850a20aecfa8f5e720ddb2941c04e0",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    "tests/advertising-observation/gateway-measure/test_interruption.py": "f236902d4512e6cb0d6d59eca487d1982390f91372dabc441fa66ba98cb7771d",
+    "tests/advertising-observation/gateway-measure/test_ledger.py": "5c273fd65e999bc9b46055c41f1ecd4887501e8811c2b64e0541a911699fd8f1",
+    "tests/advertising-observation/gateway-measure/test_log_guard.py": "6910490407315ead98044bffdd03cc73c3526883716dac5b95e96c1410dfc1db",
+    "tests/advertising-observation/gateway-measure/test_private_log.mjs": "acd3d904aab0bd14e008a48d95cee2c78ebbb0e1120a2664862453ae7d50164a",
+    "tests/advertising-observation/gateway-measure/test_redirect.cjs": "ef2a03bf5f825bf039971da352d8eff07bac252128f6768b8b3aff6542a54178",
+    "tests/advertising-observation/gateway-measure/test_redirect.py": "3f73bc548cb853ba63f35022d135311a5221663968c127abdcbf981ad35c5d95",
+    "tests/advertising-observation/gateway-measure/test_restart_owner.mjs": "db52a5aec7d72da82c34c9b5ec9fe2b4540d403d0c941d36f952ae755f254704",
+    "tests/advertising-observation/gateway-measure/test_review.py": "e2ecf649aedac6d03f4b0ed30dfb0bd33978d491bde3bb4fab1804cc0cc40a4b",
+    "tests/advertising-observation/gateway-measure/test_trace_stream.py": "f2095df5cc28ca336deb3f679bc8134cc51488f4dcb4cd7fe4e7dc3fa9db65b2",
+    "tests/advertising-observation/gateway-measure/trace_stream.py": "a5f5b6765df637d1b399e133ee1190244949cdced9ca299a1fcc7f0230857197",
+    "tests/advertising-observation/gateway-measure/trace_trials.py": "fdba95407525194b011228d855b5ab270cd93eadb94acef5eb2ca2db1d7e59a3",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/watch.c": "1e15777d01eeeea74709c6915a9b24ffd807d8b4eda9b6b3b37ef639bdddfdd6",
+    "tests/advertising-observation/gateway-measure/watch_policy.h": "f9bdf2070c38b9f5f94892165d4bcf577849df9c42eb5187e5787850e8bbb759",
+    "tests/advertising-observation/gateway-startup/owner.mjs": "9b4289095d8eb4ddd3199b429dadb360d023f4b040c8da3c24022942ccf2da76",
+    ".github/workflows/selqiro-gateway-measure.yml": "7c52661e9c138c5350ad3c1cd1ffa6e430ffe59f65889c4b2e62a35eb25683a9",
+    "src/server/advertising-destination/policy.ts": "5d5ba121c4295b4df90bd5b1c16f32d3264a2301d582f0176b49bf22c08dae37",
+    "src/entities/advertising-draft/model/reviewDestination.ts": "9d720004e3c0c05982dd6544df9e4d28386183a2d13f03cf06233f578bfa2dff",
+    "src/entities/advertising-draft/model/destination.ts": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871",
+    "src/entities/advertising-draft/model/protocol.ts": "a672e9f665fb5aeaf7a33fbdfdc8a6cd7a268920a313c40ec38f3d905121a94f",
+    "src/entities/advertising-link-safety/model/protocol.ts": "ec79d08fc311f0daffb07f43578558255a42d23d0f2fd6b935edb12e921df28d"
+  },
+  "approval_fixture_source": "58c8ca412f1577c7345b7296f3df9b983dc8a214",
+  "cases": [
+    {
+      "case": "duplicate",
+      "outcome": "WATCH_STOP_PASS case=duplicate grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=1 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "missing_trace",
+      "outcome": "WATCH_STOP_PASS case=missing_trace grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "missing_mid",
+      "outcome": "WATCH_STOP_PASS case=missing_mid grants=1 valid_get=1 handoffs=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "missing_end",
+      "outcome": "WATCH_STOP_PASS case=missing_end grants=1 valid_get=1 handoffs=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "normal",
+      "outcome": "SPLIT_PASS body=59 result=manual_review_required",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "approval": "APPROVAL_PASS state=CURRENT decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=20 rx=20 tx=20 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=release state=CURRENT",
+        "APPROVAL_CHECK index=6 action=replay state=CURRENT",
+        "APPROVAL_CHECK index=7 action=inspect state=CURRENT"
+      ]
+    },
+    {
+      "case": "missing_pre",
+      "outcome": "CAL_STOP phase=pre missing=1 grants=0 valid_get=0 released_results=0 retries=0",
+      "pre": "missing",
+      "post": "not_started",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=0 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "before",
+      "outcome": "METER_STOP missing_ack grants=0 packets=0 requests=0",
+      "pre": "ok",
+      "post": "meter_killed",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "pending",
+      "outcome": "HELD_PASS grants=1 valid_get=1 http_bytes=0 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "partial",
+      "outcome": "HELD_PASS grants=1 valid_get=1 body=32 declared=59 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "late",
+      "outcome": "LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "silent",
+      "outcome": "SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "missing_post",
+      "outcome": "CAL_STOP phase=post missing=1 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "missing",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "reset",
+      "outcome": "B6_STOP reason=counter-reset observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "unattributed",
+      "outcome": "B6_STOP reason=unattributed observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=0 traces=4 docker_logs_disabled=3 extra_output=0"
+    },
+    {
+      "case": "redirect_origin",
+      "outcome": "REDIRECT_STOP case=redirect_origin status=301 reason=origin_changed grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_origin status=301 reason=origin_changed publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_local",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_http",
+      "outcome": "REDIRECT_STOP case=redirect_http status=303 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_http status=303 reason=invalid_location publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_metadata",
+      "outcome": "REDIRECT_STOP case=redirect_metadata status=307 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_metadata status=307 reason=invalid_location publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_loop",
+      "outcome": "REDIRECT_STOP case=redirect_loop status=308 reason=redirect_loop grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_loop status=308 reason=redirect_loop publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_network_path",
+      "outcome": "REDIRECT_STOP case=redirect_network_path status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_network_path status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_port",
+      "outcome": "REDIRECT_STOP case=redirect_port status=307 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_port status=307 reason=invalid_location publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ]
+    },
+    {
+      "case": "redirect_relative",
+      "outcome": "REDIRECT_STOP case=redirect_relative status=302 reason=trace_required grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_relative status=302 reason=trace_required publishable=0 can_navigate=0",
+      "approval": "APPROVAL_PASS state=CURRENT decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=release state=CURRENT",
+        "APPROVAL_CHECK index=6 action=replay state=CURRENT",
+        "APPROVAL_CHECK index=7 action=inspect state=CURRENT"
+      ]
+    },
+    {
+      "case": "approval_changed",
+      "outcome": "APPROVAL_STOP case=approval_changed grants=0 tcp=0 tls=0 valid_get=0 packets=0 handoffs=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "approval": "APPROVAL_PASS state=STALE decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=edit state=STALE",
+        "APPROVAL_CHECK index=4 action=inspect state=STALE",
+        "APPROVAL_CHECK index=5 action=inspect state=STALE",
+        "APPROVAL_CHECK index=6 action=replay state=STALE",
+        "APPROVAL_CHECK index=7 action=inspect state=STALE"
+      ]
+    },
+    {
+      "case": "approval_restored",
+      "outcome": "APPROVAL_STOP case=approval_restored grants=0 tcp=0 tls=0 valid_get=0 packets=0 handoffs=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=0 error_probes=5 traces=4 docker_logs_disabled=3 extra_output=0",
+      "approval": "APPROVAL_PASS state=STALE decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=restore state=STALE",
+        "APPROVAL_CHECK index=4 action=inspect state=STALE",
+        "APPROVAL_CHECK index=5 action=inspect state=STALE",
+        "APPROVAL_CHECK index=6 action=replay state=STALE",
+        "APPROVAL_CHECK index=7 action=inspect state=STALE"
+      ]
+    },
+    {
+      "case": "interrupt_before_write",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_write exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_write fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "approval": "APPROVAL_PASS state=PENDING decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ]
+    },
+    {
+      "case": "interrupt_before_commit",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_commit exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_commit fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "approval": "APPROVAL_PASS state=PENDING decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ]
+    },
+    {
+      "case": "review_confirmed",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_commit exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_commit fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "review": "RECHECK_PASS case=review_confirmed outcome=CONFIRMED fresh_lookup=1 simulated=1 held_until_confirm=1 held_final=0 admin_commands=1 readonly_checks=1 retries=0 new_grants=0 extra_requests=0 published=0",
+      "approval": "PRE_RECHECK state=PENDING decisions=2 lookup_jobs=2 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "count_check": "COUNT_CHECK live=1 packets=17 kernel=17 interface=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare_review state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ],
+      "review_steps": [
+        "RECHECK_STEP index=8 action=early state=EARLY",
+        "RECHECK_STEP index=9 action=start_check state=PAIRED_RUNNING",
+        "RECHECK_STEP index=10 action=finish_clean state=FINISHED",
+        "RECHECK_STEP index=11 action=inspect_check state=AWAITING",
+        "CONFIRMATION_LOST requested=1 exit=137 reply=0",
+        "RECHECK_STEP index=13 action=read_receipt state=CONFIRMED"
+      ],
+      "trace": "TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443",
+      "requests": "ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0",
+      "calibration": [
+        "CAL_PASS phase=pre allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1",
+        "CAL_PASS phase=post allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1"
+      ],
+      "pair": "SHARED_URL_PASS case=review_confirmed reviews=2 owners=2 admins=1 same_url=1 prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 substituted_origin=0 old_result_on_fresh_job=0 cross_confirmations=0 hold_unchanged=1 old_results_retired=2 cross_receipts_tested=4 cross_receipts=0"
+    },
+    {
+      "case": "review_abort",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_write exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_write fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "review": "RECHECK_PASS case=review_abort outcome=UNPROVEN fresh_lookup=1 simulated=1 held_until_confirm=1 held_final=1 admin_commands=1 readonly_checks=1 retries=0 new_grants=0 extra_requests=0 published=0",
+      "approval": "PRE_RECHECK state=PENDING decisions=2 lookup_jobs=2 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "count_check": "COUNT_CHECK live=1 packets=17 kernel=17 interface=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare_review state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ],
+      "review_steps": [
+        "RECHECK_STEP index=8 action=early state=EARLY",
+        "RECHECK_STEP index=9 action=start_check state=PAIRED_RUNNING",
+        "RECHECK_STEP index=10 action=finish_clean state=FINISHED",
+        "RECHECK_STEP index=11 action=inspect_check state=AWAITING",
+        "CONFIRMATION_LOST requested=1 exit=137 reply=0",
+        "RECHECK_STEP index=13 action=read_receipt state=UNPROVEN"
+      ],
+      "trace": "TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443",
+      "requests": "ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0",
+      "calibration": [
+        "CAL_PASS phase=pre allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1",
+        "CAL_PASS phase=post allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1"
+      ],
+      "pair": "SHARED_URL_PASS case=review_abort reviews=2 owners=2 admins=1 same_url=1 prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 substituted_origin=0 old_result_on_fresh_job=0 cross_confirmations=0 hold_unchanged=1 old_results_retired=2 cross_receipts_tested=4 cross_receipts=0"
+    },
+    {
+      "case": "review_threat",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_commit exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_commit fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "review": "RECHECK_PASS case=review_threat outcome=THREAT fresh_lookup=1 simulated=1 held_until_confirm=1 held_final=1 admin_commands=0 readonly_checks=0 retries=0 new_grants=0 extra_requests=0 published=0",
+      "approval": "PRE_RECHECK state=PENDING decisions=2 lookup_jobs=2 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "count_check": "COUNT_CHECK live=1 packets=17 kernel=17 interface=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare_review state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ],
+      "review_steps": [
+        "RECHECK_STEP index=8 action=early state=EARLY",
+        "RECHECK_STEP index=9 action=start_check state=PAIRED_RUNNING",
+        "RECHECK_STEP index=10 action=finish_threat state=FINISHED",
+        "RECHECK_STEP index=11 action=inspect_check state=THREAT"
+      ],
+      "trace": "TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443",
+      "requests": "ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0",
+      "calibration": [
+        "CAL_PASS phase=pre allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1",
+        "CAL_PASS phase=post allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1"
+      ],
+      "pair": "SHARED_URL_PASS case=review_threat reviews=2 owners=2 admins=1 same_url=1 prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 substituted_origin=0 old_result_on_fresh_job=0 cross_confirmations=0 hold_unchanged=1 old_results_retired=2 cross_receipts_tested=0 cross_receipts=0"
+    },
+    {
+      "case": "review_failure",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "privacy": "LOG_PASS db=1 restart=1 error_probes=10 traces=4 docker_logs_disabled=3 extra_output=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "origin": "REDIRECT_SENT case=redirect_local status=302 body=59",
+      "stop": "WRITER_STOP phase=before_write exit=137 committed=0",
+      "restart": "PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6",
+      "recovery": "RECOVERY_PASS phase=before_write fresh_clients=2 lease_unexpired=1 raw_clear=1 masked=1 old_lease=0 new_grants=0 replays=0 published=0",
+      "review": "RECHECK_PASS case=review_failure outcome=FAILED fresh_lookup=1 simulated=1 held_until_confirm=1 held_final=1 admin_commands=0 readonly_checks=0 retries=0 new_grants=0 extra_requests=0 published=0",
+      "approval": "PRE_RECHECK state=PENDING decisions=2 lookup_jobs=2 reservations=1 new_grants=0 replayed=0 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0",
+      "count_check": "COUNT_CHECK live=1 packets=17 kernel=17 interface=17 drops=0",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare_review state=CURRENT",
+        "APPROVAL_CHECK index=2 action=arm state=ARMED",
+        "APPROVAL_CHECK index=4 action=inspect state=PENDING",
+        "APPROVAL_CHECK index=5 action=deny state=INTERRUPTED",
+        "APPROVAL_CHECK index=6 action=recover state=PENDING",
+        "APPROVAL_CHECK index=7 action=reread state=PENDING"
+      ],
+      "review_steps": [
+        "RECHECK_STEP index=8 action=early state=EARLY",
+        "RECHECK_STEP index=9 action=start_check state=PAIRED_RUNNING",
+        "RECHECK_STEP index=10 action=finish_failure state=FINISHED",
+        "RECHECK_STEP index=11 action=inspect_check state=FAILED"
+      ],
+      "trace": "TRACE_PASS tcp_attempts=8 denied=7 errno=EACCES allowed=1 dns_tcp=53 dns_udp_socket=EPERM metadata_tcp=80,18443",
+      "requests": "ORIGIN_PASS tcp=1 tls=1 valid_get=1 canary_controls=16 canary_arrivals=0",
+      "calibration": [
+        "CAL_PASS phase=pre allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1",
+        "CAL_PASS phase=post allowed=1 denied=1 error=EACCES packets=6 forbidden=0 drops=0 synthetic_local=1 synthetic_rx=1 synthetic_tx=1"
+      ],
+      "pair": "SHARED_URL_PASS case=review_failure reviews=2 owners=2 admins=1 same_url=1 prior_rule_accepted_b=1 recheck_b=0 approval_replay_b=1 result_masked_b=1 substituted_origin=0 old_result_on_fresh_job=0 cross_confirmations=0 hold_unchanged=1 old_results_retired=2 cross_receipts_tested=0 cross_receipts=0"
+    }
+  ],
+  "aggregate": "MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 redirect_stop=8 approval_edit_stop=2 interrupted_stop=2 review_cases=4",
+  "python_tests": 37,
+  "js_check": "REDIRECT_UNIT_PASS policy=1 malformed=9 invalid_decisions=6 stream=1",
+  "restart_check": "RESTART_UNIT_PASS invalid=16",
+  "containers_removed": 90,
+  "canary_controls": 480,
+  "canary_arrivals": 0,
+  "acceptance": {
+    "scope": "Kõik 30 katset nõudsid oma andmebaasilogi kontrolli enne kustutamist. Reklaamiandmed olid 17 katses, sh tavapärane töö, lingi muutmine, ohtlikud ümbersuunamised ning kuus kirjutuskatkestust koos avariitaastega. Ülejäänud 13 katses ei olnud reklaami kirjet.",
+    "probes": "Kontrolliti salvestatud sihtaadressi, reklaamija nime, pealkirja, kirjeldust, omaniku ja profiili tunnuseid. Iga viieprooviline seeria tekitas PostgreSQL-is tahtlikult vigase sisendi vead. Klient pidi iga kord saama koodi 22P02 ja täpse prooviväärtuse. Reklaamiga katsetes tehti 85 proovi enne võimalikku avariid ja 30 lisaproovi pärast taaskäivitamist. Ühtki veateksti ei väljastatud.",
+    "database": "Mõlemal käivitamisel piirati logitavaid andmeid. Kontrolliti PostgreSQL-i tegelikke seadeid ja taaskäivitamisel senise faili ning selle alguse säilimist. Faili omanik kontrollis pärast lõplikku seiskamist kogu logi koos käivituse, ühenduste, avariitaaste ja seiskamise sündmustega. Puuduv või vigane logi ei tõenda edu.",
+    "streams": "Kõigil 90 konteineril kontrolliti enne kasutamist, et Docker ei salvestaks protsessiväljundit. Töötajate veaväljund suunati tühiseadmesse. Katsejuht kontrollis protokolliteateid, oodatud veaväljundeid ja lisaväljundi puudumist. 113 ajutise protsessijälje vorming kontrolliti uuesti. Üks katse peatus enne protsesse, teine kasutas üht protsessi.",
+    "release": "Aruanne läbis mälus lubatud ridade, väljade, sõnaliste väärtuste, piiratud pikkusega arvude ja igale katsele vastavate kontrolltulemuste kontrolli. Vea korral jääb aruanne väljastamata. Täielikust allalaaditud GitHubi töölogist otsiti eraldi sünteetilisi aadresse, sisu ja kasutajatunnuseid koos valitud kodeeritud kujudega. Vasteid ei leitud.",
+    "regression": "Säilisid sõltumatu võrgumõõtmise, katkestuste, ümbersuunamiste, kahele sama aadressiga reklaamile kuuluvate otsuste ja järelkontrollide varasemad oodatud tulemused. Kõigi 90 konteineri eemaldamine kinnitati."
+  },
+  "limitations": [
+    "Katsed kasutasid ainult kohalikku võrguliidest, sünteetilisi kontosid, reklaame, sihtaadresse ja vastuseid. Tõmmise ehituseks kasutati võrku. Päriskasutajate andmeid ega portaali andmebaasi ei kasutatud.",
+    "Kontroll hõlmas selle versiooni katselogisid ja ette antud tunnuseid ning valitud kodeeringuid. See ei tõenda, et kõik võimalikud andmekujud või tulevased vead on kaetud. Andmebaasi veateade sisaldas proovi ainult kliendi mälus.",
+    "Logides olevad rollinumbrid on Linuxi katsesüsteemi kasutajad. Need ei ole portaali kasutajate tunnused. Andmebaasi andmefaile, tehingulogi sisu, jooksutaja ja teenusepakkujate siselogisid ega Productionit ei auditeeritud. Konteinerite eemaldamine ei tõenda eraldi kõigi ajutiste koopiate kadumist."
+  ],
+  "privacy_check": "PRIVATE_LOG_UNIT_PASS invalid=67",
+  "privacy": {
+    "database_logs": 30,
+    "seeded": 17,
+    "recoveries": 6,
+    "error_probes": 115,
+    "role_files": 113,
+    "logging_disabled": 90,
+    "unexpected_output": 0,
+    "job_log_marker_hits": {
+      "address": 0,
+      "creative": 0,
+      "identity": 0
+    }
+  }
+}
