@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        replica: [1, 2, 3, 4]
+        replica: [1, 2, 3, 4, 5, 6]
     if: github.repository == 'Taivo17/selqiro'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -18,6 +18,8 @@ jobs:
       slot2: ${{ steps.pair.outputs.slot2 }}
       slot3: ${{ steps.pair.outputs.slot3 }}
       slot4: ${{ steps.pair.outputs.slot4 }}
+      slot5: ${{ steps.pair.outputs.slot5 }}
+      slot6: ${{ steps.pair.outputs.slot6 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -55,14 +57,14 @@ jobs:
           python3 -IB - <<'PY'
           import json, os
           results = json.loads(os.environ['RESULTS'])
-          if set(results) != {f'slot{i}' for i in range(1,5)}:
+          if set(results) != {f'slot{i}' for i in range(1,7)}:
               raise SystemExit('missing observation')
           if set(results.values()) - {'exact_pair','blocked_native'}:
               raise SystemExit('unknown observation')
           pairs = list(results.values()).count('exact_pair')
           if pairs < 2:
               raise SystemExit('insufficient matched hosts')
-          print('VERIFIED_PAIRS',pairs,'BLOCKED_HOSTS',4-pairs,'GRANTS',0)
+          print('VERIFIED_PAIRS',pairs,'BLOCKED_HOSTS',len(results)-pairs,'GRANTS',0)
           PY
   measure:
     needs: evidence

@@ -19,13 +19,13 @@ kasutamist. Selles etapis ei käivitata lüüsi, andmebaasi ega veebikatseid.
    Tõmmiste tunnused ning tegelike kihiräside ahelad peavad olema erinevad.
    Mõõtmistulemuste järjestust ja täielikkust kontrollitakse enne ajutiste
    failide eemaldamist. Alles seejärel väljastatakse ehituse tulemus.
-4. GitHubi koondkontroll nõuab nelja tulemust ja vähemalt kahte sobivat
+4. GitHubi koondkontroll nõuab kuut tulemust ja vähemalt kahte sobivat
    masinat. Tööloata ehituse õnnestumine ei anna ühelegi tõmmisele tööluba.
    Uue ehituskeskkonna korral tuleb selle sobivust esmalt eraldi tõendada.
 
 ## Kontrollitud tõmmise sidumine käivitusega
 
-GitHubis käivitub mõõtmine alles pärast nelja masina koondkontrolli.
+GitHubis käivitub mõõtmine alles pärast kuue masina koondkontrolli.
 Käsk `bash tests/advertising-observation/gateway-measure/container.sh --measure`
 teeb mõõtmismasinal oma värske eelkontrolli. Teise masina tulemus, varasema
 jooksu fail ega käsurealt antud tõmmis ei saa asendada selle jooksu tõendit.
