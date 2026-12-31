@@ -1,55 +1,83 @@
-"""Independent, content-free comparison across ephemeral builds. Never a grant."""
+"""Non-authoritative comparison of layer entries and declared removal targets."""
+from collections import Counter
 import json
+
 from image_layers import fingerprint, need, digest
-from layer_origin import marker, LayerIndex, FILE, DIRECTORY
-
-# These lengths come from the historical failure, not from the measured input.
-SIZES = {12:32,14:104,15:14,16:376,17:50,20:19}
+from layer_origin import marker, LayerIndex, FILE, DIRECTORY, NORMALIZED, parents
+from layer_reference import COMMON, DELETIONS, OPAQUE, ORDINARY
 
 
-def emit_membership(number, rows):
-    # A name commitment and a commitment to the whole entry. No names,
-    # account records, raw data, link targets or other strings from the tar.
-    need(len(rows)<=SIZES[number], 'witness_size')
-    tokens = [fingerprint(p)+fingerprint([p,rows[p]]) for p in sorted(rows)]
-    for start in range(0,len(tokens),16):
-        print('ENTRY_SET',number,start,''.join(tokens[start:start+16]))
-
-
-def marker_evidence(n,rows,lower):
-    for p,r in rows.items():
-        if not marker(p):
+def deletion_scope(n,rows,lower,drift):
+    ordinary,opaque = [],[]
+    headers = Counter()
+    # This map is only for tracking the scope of deletions. The real rows,
+    # including every link field, remain untouched in the raw comparison.
+    scope = rows.copy()
+    for path,row in rows.items():
+        if not marker(path):
             continue
-        directory,_,key = p.rpartition('/')
-        opaque = key=='.wh..wh..opq'
-        target = directory if opaque else p[:-len(key)]+key[4:]
-        old = lower.get(target)
-        data = dict(layer=n,kind=r[0],bytes=r[4],opaque=opaque,link=bool(r[5]),
-                    empty=r[7]==digest(b''),entry=fingerprint(p),
-                    previous=old[0] if old else 0,
-                    previous_kind=old[1][0] if old else None,
-                    prior_children=sum(k.startswith(target+'/') for k in lower),
-                    replaced=target in rows)
-        print('MARKER_CHECK',json.dumps(data,sort_keys=True,separators=(',',':')))
+        need(n==16 and row[0] in (FILE,'00') and row[4]==0 and row[7]==digest(b''),'marker_bytes')
+        folder,_,base = path.rpartition('/')
+        if base=='.wh..wh..opq':
+            need(drift and folder and folder in rows and rows[folder][0]==DIRECTORY
+                 and folder not in lower and not any(p.startswith(folder+'/') for p in lower),
+                 'hidden_lower')
+            opaque.append(fingerprint(path))
+        else:
+            target = path[:-len(base)]+base[4:]
+            need(target in lower and target not in rows,'delete_target')
+            ordinary.append(fingerprint(path))
+        headers[(row[0],row[1],row[2],row[3],bool(row[5]),len(row[6]))] += 1
+        # No link is followed. Only the marker name defines a removal
+        # target for this separate in-memory projection. No archive is applied.
+        scope[path] = [FILE,0,0,0,0,'',{},digest(b'')]
+    if n==16:
+        need(len(ordinary)==12 and fingerprint(sorted(ordinary))==DELETIONS,'deletion_set')
+        need((len(opaque)==12 and fingerprint(sorted(opaque))==OPAQUE) if drift
+             else not opaque,'opaque_set')
+        print('MARKER_SCOPE',json.dumps(dict(deletions=len(ordinary),opaque=len(opaque),
+            prior_hidden=0,headers=sorted(headers.items())),separators=(',',':')))
+    return scope,len(opaque)
 
 
-def witness(layers,commitments):
+def copies(n,rows,lower,drift):
+    candidates = set(ORDINARY[n]) if drift else set()
+    extra = {p for p in rows if fingerprint(p) in candidates}
+    need(len(extra)==len(candidates),'additional_paths')
+    common = sorted(fingerprint(p)+fingerprint([p,v]) for p,v in rows.items()
+                    if not marker(p) and p not in extra)
+    need(fingerprint(common)==COMMON[n],'common_records')
+    result = []
+    fields = ('kind','uid','gid','mode','size','link','attributes','content')
+    for p in sorted(extra):
+        row = rows[p]
+        need(not marker(p) and p not in NORMALIZED and row[0] in (FILE,DIRECTORY)
+             and not row[5] and not any(x in lower and lower[x][1][0]!=DIRECTORY
+             for x in parents(p)),'comparison_type')
+        prior,old = lower.get(p,(0,None))
+        changes = [k for k,a,b in zip(fields,old,row) if a!=b] if old else ['new']
+        result.append(dict(layer=n,kind='file' if row[0]==FILE else 'dir',lower=prior,
+                           size=row[4],differences=changes,entry=fingerprint(p),
+                           binding=fingerprint([p,prior,old,row])))
+    return result
+
+
+def witness(layers,commitments,drift):
     need(len(layers)==len(commitments)==20,'witness_length')
-    for n in SIZES:
-        rows = layers[n-1]
-        need(fingerprint(rows)==commitments[n-1]['sha256'],'witness_binding')
-        emit_membership(n,rows)
-    index,matches = LayerIndex(),{}
+    index,entries,scopes,visible = LayerIndex(),[],{},{}
     for n,rows in enumerate(layers,1):
-        if n in SIZES:
-            marker_evidence(n,rows,index.visible)
-        matches[n] = index.observe(n,rows)
-        if n in SIZES:
-            visible = {k:v for k,(_,v) in index.visible.items()}
-            print('VISIBLE_CHECK',n,len(visible),fingerprint(visible))
-            ordinary = [fingerprint(k) for k in matches[n] if rows[k][0]==FILE]
-            directories = [fingerprint(k) for k in matches[n] if rows[k][0]==DIRECTORY]
-            for field,items in (('files',ordinary),('dirs',directories)):
-                for start in range(0,len(items),32):
-                    print('LOWER_MATCH',n,field,start,''.join(sorted(items)[start:start+32]))
-    return matches
+        need(fingerprint(rows)==commitments[n-1]['sha256'],'witness_binding')
+        if n in COMMON:
+            current = copies(n,rows,index.visible,drift)
+            entries.extend(current)
+            for x in current:
+                print('ORIGIN_ROW',json.dumps(x,sort_keys=True,separators=(',',':')))
+            scope,opaque = deletion_scope(n,rows,index.visible,drift)
+            matches = index.observe(n,scope)
+            need(all(x['differences'] or x['entry'] in {fingerprint(k) for k in matches}
+                     for x in current),'invisible_copy')
+            scopes[n] = opaque
+            visible[n] = fingerprint({k:v for k,(_,v) in index.visible.items()})
+        else:
+            index.observe(n,rows)
+    return entries,scopes,visible

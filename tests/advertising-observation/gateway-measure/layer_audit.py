@@ -8,7 +8,6 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import image_gate
 from image_inventory import packages, role_files, reason
 from image_layers import Stop, collect, fingerprint, need
-from layer_origin import DIRECTORY, FILE, parents
 from layer_witness import witness
 
 # Original failed job 164083843071. Only 12 and 15 had per-entry observations.
@@ -31,67 +30,41 @@ def sample(added):
                         for i,p in enumerate(sorted(layer))])
 
 
-def extra_entries(layer, matches, expected):
-    # Propose only lower-identical ordinary leaves and their redundant
-    # directories. Never remove the parent of an unexplained entry.
-    required = set(layer)-matches.keys()
-    ancestors = {p for k in required for p in parents(k)}
-    extra = matches.keys()-ancestors
-    kept = {p:v for p,v in layer.items() if p not in extra}
-    result = summary(kept)
-    return extra,result,result==expected
-
-
-def details(i,rows,extra,matches):
-    files = sum(rows[p][0]==FILE for p in extra)
-    dirs = sum(rows[p][0]==DIRECTORY for p in extra)
-    need(files+dirs==len(extra) and all(0<matches[p]<i for p in extra),'scope')
-    return dict(layer=i,files=files,dirs=dirs,bytes=sum(rows[p][4] for p in extra),
-                lower=sorted(Counter(matches[p] for p in extra).items()),
-                distinct_groups=sorted(Counter(p.split('/')[0] for p in extra).items()),
-                evidence=fingerprint([[p,rows[p],matches[p]] for p in sorted(extra)]))
-
-
-def examine(report,added,matches,approved):
+def check_raw(report,added,approved):
     need(len(added)==12 and len(report['layers'])==20,'length')
     need([summary(v) for v in added]==report['layers'][8:],'unbound')
     if report==approved:
         image_gate.compare(report,approved)
-        return dict(state='clean',extra=0,raw='exact',layers=[])
-    # Confirm the complete, untouched inventory fails the ordinary check.
+        return False
     try:
         image_gate.compare(report,approved)
     except Stop as exc:
-        need(str(exc)=='layer_12','different_drift')
+        need(str(exc)=='layer_12','first_difference')
     else:
         raise Stop('unexpected_acceptance')
     changes = {i:x['entries']-y['entries'] for i,(x,y) in
                enumerate(zip(report['layers'],approved['layers']),1) if x!=y}
     need(changes==DELTA,'different_pattern')
     need(sample(added)==HISTORICAL,'different_sample')
-    reduced = dict(report,layers=report['layers'].copy())
-    layers = []
-    unique = set()
-    for i,delta in DELTA.items():
-        rows = added[i-9]
-        need(Counter(k.split('/')[0] for k in rows)==COUNTS[i],'different_groups')
-        extra,kept,restored = extra_entries(rows,matches[i],approved['layers'][i-1])
-        print('LAYER_CHECK',i,len(rows),delta,len(matches[i]),len(extra),int(restored))
-        if not restored:
-            # Hashes only, for comparing build records. No file names or data.
-            for path in sorted(extra):
-                print('LAYER_CANDIDATE',i,matches[i][path],rows[path][0],
-                      fingerprint(path)[:16],fingerprint(rows[path])[:16])
-        item = details(i,rows,extra,matches[i])
-        unique.update(extra)
-        layers.append(dict(item,raw=report['layers'][i-1],kept=kept))
-        reduced['layers'][i-1] = kept
-    # A diagnostic reconstruction is useful only if all 20 layer commitments,
-    # package sets, configuration, history, file counts and findings agree.
-    image_gate.compare(reduced,approved)
-    need(report!=approved and sum(x['files']+x['dirs'] for x in layers)==26,'not_denied')
-    return dict(state='repeated',extra=26,raw='denied',layers=layers,
-                distinct_paths=len(unique),historical_sample=HISTORICAL)
+    need(all(Counter(k.split('/')[0] for k in added[i-9])==COUNTS[i]
+             for i in DELTA),'different_groups')
+    need({k:v for k,v in report.items() if k!='layers'}==
+         {k:v for k,v in approved.items() if k!='layers'},'inventory')
+    return True
+
+
+def explain(drift,entries,scopes,visible):
+    need(set(scopes)==set(visible)==set(DELTA),'evidence')
+    counts = Counter(e['layer'] for e in entries)
+    need(all(counts[n]+scopes[n]==(delta if drift else 0)
+             for n,delta in DELTA.items()),'unaccounted')
+    need(len(entries)==(14 if drift else 0) and sum(scopes.values())==(12 if drift else 0),
+         'coverage')
+    changes = sum(bool(x['differences']) for x in entries)
+    return dict(raw='denied' if drift else 'exact',extra=len(entries)+sum(scopes.values()),
+                repeated=len(entries)-changes,different=changes,opaque=sum(scopes.values()),
+                common_deletions=12,visible=visible,
+                historical_sample=HISTORICAL if drift else None)
 
 
 def audit(image,context):
@@ -108,22 +81,16 @@ def audit(image,context):
     files = role_files(added)
     report.update(files=len(files),files_sha256=fingerprint(files))
     original = fingerprint(report)
-    # Even if the lower-layer reader cannot interpret a marker, the
-    # commitments allow two fresh builds to be compared independently.
-    if report!=approved:
+    drift = check_raw(report,added,approved)
+    print('RAW_REVIEW',original,int(not drift),int(sample(added)==HISTORICAL),1)
+    conclusion = explain(drift,*witness(layers,report['layers'],drift))
+    if drift:
+        image_gate_denied = False
         try:
             image_gate.compare(report,approved)
         except Stop as exc:
-            need(str(exc)=='layer_12','first_difference')
-        else:
-            raise Stop('unexpected_acceptance')
-        need(sample(added)==HISTORICAL and all(
-            Counter(k.split('/')[0] for k in added[i-9])==COUNTS[i]
-            for i in DELTA),'sample')
-    print('RAW_REVIEW',original,int(report==approved),int(sample(added)==HISTORICAL),
-          int(all(report[k]==approved[k] for k in approved if k!='layers')))
-    matches = witness(layers,report['layers'])
-    conclusion = examine(report,added,matches,approved)
+            image_gate_denied = str(exc)=='layer_12'
+        need(image_gate_denied,'raw_changed')
     need(fingerprint(report)==original,'inventory_mutated')
     return dict(conclusion,catalog=image_gate.PIN,inventory=original,
                 chain=fingerprint(ids),entries=sum(x['entries'] for x in report['layers']),

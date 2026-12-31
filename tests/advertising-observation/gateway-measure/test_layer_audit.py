@@ -10,7 +10,8 @@ from unittest.mock import patch
 sys.path.append(str(Path(__file__).resolve().parent))
 import image_gate
 import layer_audit as audit
-from layer_origin import LayerIndex
+import layer_witness as provenance
+from image_layers import fingerprint
 from test_layer_origin import regular,directory
 
 
@@ -35,39 +36,77 @@ class Comparison(unittest.TestCase):
         self.enterContext(redirect_stdout(io.StringIO()))
 
     def check_raw(self):
-        index = LayerIndex()
-        matches = {n:index.observe(n,r) for n,r in enumerate(self.rows,1)}
-        return audit.examine(self.raw,self.added,matches,self.expected)
+        return audit.check_raw(self.raw,self.added,self.expected)
 
-    def test_denial_does_not_change_with_a_complete_explanation(self):
+    def test_denial_unchanged(self):
         before = deepcopy(self.raw)
-        result = self.check_raw()
+        self.assertTrue(self.check_raw())
         self.assertEqual(self.raw,before)
-        self.assertEqual((result['state'],result['raw'],result['extra']),('repeated','denied',26))
-        self.assertEqual(sum(r['files']+r['dirs'] for r in result['layers']),26)
         with self.assertRaisesRegex(image_gate.Stop,'layer_12'):
             image_gate.compare(self.raw,self.expected)
 
-    def test_clean_build_cannot_explain_earlier_drift(self):
+    def test_exact_still_compares_every_layer(self):
         added = [{k:v for k,v in row.items() if not k.startswith('opt/repeat')}
                  for row in self.added]
-        result = audit.examine(self.expected,added,{},self.expected)
-        self.assertEqual((result['state'],result['extra']),('clean',0))
+        self.assertFalse(audit.check_raw(self.expected,added,self.expected))
+        added[0]['x']=regular()
+        with self.assertRaises(image_gate.Stop):
+            audit.check_raw(self.expected,added,self.expected)
 
-    def test_same_size_change_and_changed_rights_fail(self):
-        original = deepcopy(self.rows[15])
-        for column,value in ((3,0o600),(7,regular(b'two')[7])):
-            self.rows[15]['opt/repeat16_0'][column] = value
-            self.raw['layers'][15] = audit.summary(self.rows[15])
-            with self.assertRaises(image_gate.Stop):
-                self.check_raw()
-            self.rows[15].update(deepcopy(original))
+    def test_summary_cannot_silently_drop_a_change(self):
+        vis = dict.fromkeys(audit.DELTA, 'test')
+        scopes = {i:12 if i==16 else 0 for i in audit.DELTA}
+        entries = [dict(layer=i,differences=[]) for i,v in audit.DELTA.items()
+                   for _ in range(v-scopes[i])]
+        entries[0]['differences']=['new']
+        result = audit.explain(True,entries,scopes,vis)
+        self.assertEqual((result['raw'],result['different'],result['repeated']),('denied',1,13))
+        with self.assertRaisesRegex(image_gate.Stop,'unaccounted'):
+            audit.explain(True,entries[:-1],scopes,vis)
 
-    def test_matching_extras_cannot_conceal_another_change(self):
-        self.rows[15]['opt/keep16'] = regular(b'two')
-        self.raw['layers'][15] = audit.summary(self.rows[15])
-        with self.assertRaisesRegex(image_gate.Stop,'layer_16'):
-            self.check_raw()
+    def test_complete_row_comparison_and_fixed_common_set(self):
+        p = 'opt/file'
+        common = 'opt/other'
+        rows = {p:regular(),common:regular()}
+        self.enterContext(patch.dict(provenance.ORDINARY,{12:[fingerprint(p)]}))
+        self.enterContext(patch.dict(provenance.COMMON,{12:fingerprint(
+            [fingerprint(common)+fingerprint([common,rows[common]])])}))
+        def diff(lower):
+            return provenance.copies(12,rows,lower,True)[0]['differences']
+        self.assertEqual(diff({}),['new'])
+        self.assertEqual(diff({p:(10,regular())}),[])
+        self.assertEqual(diff({p:(10,regular(b'two'))}),['content'])
+        other = regular()
+        other[3] = 0o400
+        self.assertEqual(diff({p:(10,other)}),['mode'])
+        rows[common] = regular(b'two')
+        with self.assertRaisesRegex(image_gate.Stop,'common_records'):
+            diff({p:(10,regular())})
+
+    def test_projection_cannot_hide_a_lower_file_or_alter_headers(self):
+        targets = ['files/item'+str(i) for i in range(12)]
+        newdirs = ['usr/new'+str(i) for i in range(12)]
+        deletions = ['files/.wh.'+p.split('/')[1] for p in targets]
+        opaque = [p+'/.wh..wh..opq' for p in newdirs]
+        rows = {p:regular(b'') for p in deletions+opaque}
+        rows.update({p:directory() for p in newdirs})
+        rows[deletions[0]][5] = 'unused'
+        original = deepcopy(rows)
+        lower = {p:(1,regular()) for p in targets}
+        self.enterContext(patch.object(provenance,'DELETIONS',
+                          fingerprint(sorted(map(fingerprint,deletions)))))
+        self.enterContext(patch.object(provenance,'OPAQUE',
+                          fingerprint(sorted(map(fingerprint,opaque)))))
+        scope,num = provenance.deletion_scope(16,rows,lower,True)
+        self.assertEqual(rows,original)
+        self.assertEqual(num,12)
+        self.assertNotEqual(scope,original)
+        for key in [newdirs[0],newdirs[0]+'/hidden']:
+            with self.assertRaisesRegex(image_gate.Stop,'hidden_lower'):
+                provenance.deletion_scope(16,rows,{**lower,key:(1,regular())},True)
+        rows[deletions[0]] = regular(b'new')
+        with self.assertRaisesRegex(image_gate.Stop,'marker_bytes'):
+            provenance.deletion_scope(16,rows,lower,True)
 
     def test_configuration_must_match_too(self):
         self.raw['history'] = 'another'
