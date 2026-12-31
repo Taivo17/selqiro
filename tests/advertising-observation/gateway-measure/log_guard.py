@@ -200,15 +200,6 @@ def main():
         print(image_gate.reason(error))
         raise
 
-    def checked_run(image,env):
-        env[image_gate.TICKET] = image_gate.ticket(image)
-        check_live = image_probe.verify(image,env)
-        check(check_live == image_probe.PASS)
-        return check_live + run_with_probe(image,env)
-
-    return receipt + supervised(sys.argv[1],checked_run)
-
-
-if __name__=='__main__':
-    os.umask(0o077)
-    sys.exit(publish(main))
+    # Standalone A3 inventory. Never create roles or issue a grant.
+    from route_policy import inventory_only
+    return receipt + inventory_only(sys.argv[1])

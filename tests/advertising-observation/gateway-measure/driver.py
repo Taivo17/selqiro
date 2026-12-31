@@ -69,7 +69,7 @@ class Trial(FixtureOwners):
         self.stopped = self.released = self.waiting = self.cancelled = False
         self.injected = self.received = self.handoff = False
 
-    def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
+    def prepare_network(self, image):
         require_ticket(image)
         opts = ['--label', label(), '--cgroupns', 'private', '--log-driver', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '--ulimit', 'core=0:0']
@@ -103,6 +103,9 @@ class Trial(FixtureOwners):
         require(not docker('ps', '-aq', '--no-trunc', '--filter', 'id='+setup), 'setup cleanup')
         self.ids.pop()
         print('POLICY_READY setup_removed=1 opener=127.0.0.1 port=18443')
+
+    def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
+        self.prepare_network(image)
         verify_empty(self.cid)
         cert = 'cert_final.sh' if self.final_case else 'cert.sh'
         require(self.owner('bash', '/opt/fixture/'+cert) == 'OK', 'fixture certificate')
