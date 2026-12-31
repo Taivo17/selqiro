@@ -87,7 +87,7 @@ static int enter(struct task *t,const struct __ptrace_syscall_info *info) {
         uint64_t flags=a[0];
         if(nr==SYS_clone3) metadata(t->pid,a[0],&flags,sizeof(flags));
         REQUIRE(!(flags&(CLONE_UNTRACED|CLONE_NEWNET|CLONE_NEWCGROUP)));
-        if(probe) REQUIRE(flags&CLONE_THREAD);
+        if(probe) REQUIRE((flags&(CLONE_THREAD|CLONE_FILES))==(CLONE_THREAD|CLONE_FILES));
         return 1;
     }
     REQUIRE(nr!=SYS_setns && nr!=SYS_unshare && nr!=SYS_io_uring_enter &&

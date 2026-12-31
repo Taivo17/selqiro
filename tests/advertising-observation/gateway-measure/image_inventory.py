@@ -89,3 +89,37 @@ def reason(error):
     if not re.fullmatch('[a-zA-Z0-9_]{1,64}',name):
         name='invalid'
     return f'A2_STOP stage={stage} check={name} grants=0'
+
+
+def compare_observer(previous,candidate,root):
+    from image_gate import policy,compare,context_digest
+    approved = policy()
+    before,old,_ = inventory(previous,approved['context'])
+    compare(before,approved)
+    current,new,_ = inventory(candidate,context_digest(root))
+    allowed = {'layers','context','files_sha256'}
+    need(current.keys()==approved.keys() and
+         all(current[k]==v for k,v in approved.items() if k not in allowed),'metadata')
+    need(len(new)==len(old)==12 and len(current['layers'])==20,'layer_count')
+    changed = {}
+    hashes = set()
+    for i,(a,b) in enumerate(zip(old,new),9):
+        if a==b:
+            continue
+        need(a.keys()==b.keys() and [p for p in a if a[p]!=b[p]]==['opt/watch'],'scope')
+        x,y = a['opt/watch'],b['opt/watch']
+        need(x[:4]==y[:4] and x[5:7]==y[5:7] and 0<y[4]<200000 and
+             x[7]!=y[7] and re.fullmatch('[a-f0-9]{64}',y[7]),'rights')
+        hashes.add(y[7])
+        changed[i] = current['layers'][i-1]['sha256']
+    need(set(changed)=={17,20} and len(hashes)==1,'observer')
+    print('INHERIT_INVENTORY '+json.dumps(dict(grants=0,context=current['context'],
+          files_sha256=current['files_sha256'],layers=changed,watch=hashes.pop()),sort_keys=True))
+
+
+if __name__=='__main__':
+    try:
+        compare_observer(sys.argv[1],sys.argv[2],Path(sys.argv[3]))
+    except Exception as error:
+        print(reason(error))
+        sys.exit(1)

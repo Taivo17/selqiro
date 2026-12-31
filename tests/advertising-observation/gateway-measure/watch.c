@@ -79,6 +79,7 @@ static void record(pid_t pid,const char *tag,unsigned value) {
     REQUIRE(n>0 && n<(int)sizeof(row) && write(2,row,n)==n);
 }
 
+#include "watch_fds.h"
 #include "watch_policy.h"
 
 static void resume(pid_t pid,int sig) {
@@ -104,6 +105,7 @@ static void event(struct task *task,int kind) {
     } else REQUIRE(kind==PTRACE_EVENT_CLONE && probe && find(probe)->ended);
     add((pid_t)id);
     record(pid,kind==PTRACE_EVENT_FORK?"FORK":"THREAD",(unsigned)id);
+    if(kind==PTRACE_EVENT_FORK) witness(probe);
 }
 
 static int supervise(void) {
@@ -114,6 +116,7 @@ static int supervise(void) {
     REQUIRE(ptrace(PTRACE_SETOPTIONS,root,0,options)==0);
     add(root);
     record(root,"START",0);
+    witness(root);
     resume(root,0);
     // An auto-attached task's initial SIGSTOP can precede its parent's event.
     // Keep it stopped until its parent edge has been accounted for.
@@ -190,6 +193,7 @@ static void launch(int extra) {
     pid_t c=fork();
     if(c<0) _exit(82);
     if(c==0) {
+        child_access();
         const struct sockaddr_in addr={.sin_family=AF_INET,.sin_port=htons(18443),
                                        .sin_addr.s_addr=htonl(0x7f000002)};
         int fd=socket(AF_INET,SOCK_STREAM|SOCK_CLOEXEC,0);
@@ -213,6 +217,8 @@ int main(int argc,char **argv) {
     uid=(int)getuid();
     REQUIRE(uid>=12001 && uid<=12004 && getgid()==(unsigned)uid &&
             prctl(PR_GET_NO_NEW_PRIVS,0,0,0,0)==1 && argc==2);
+    REQUIRE(inherited(getpid())==CLEAN);
+    if(!strcmp(argv[1],"inheritance")) return controls();
     int extra=uid==12004 && !strcmp(argv[1],"duplicate");
     omit=uid==12003 && !strcmp(argv[1],"omit");
     if(uid==12003 && !strcmp(argv[1],"omit_close")) omit=2;
