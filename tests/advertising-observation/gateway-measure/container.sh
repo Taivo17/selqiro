@@ -110,12 +110,25 @@ RUN --network=none node --check /opt/fixture/final_origin.mjs && node --check /o
 USER node
 DOCKER
 context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
+# Inventory only. Keep the approved source tree unchanged and mount
+# compiler scratch space in memory in the external recipe.
+sed 's/^RUN --network=none --mount=type=bind,target=\/build /RUN --network=none --mount=type=tmpfs,target=\/tmp --mount=type=bind,target=\/build /' \
+    "$stage/build/Dockerfile" > "$stage/isolated.Dockerfile"
+test "$(grep -c 'type=tmpfs,target=/tmp' "$stage/isolated.Dockerfile")" -eq 2
 docker pull "$runtime" >/dev/null
-docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
+docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/isolated.Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
 after=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$after"; exit 1; }
 test "$after" = "$context"
+cp "$stage/isolated.Dockerfile" "$stage/build/Dockerfile"
+python3 -IB - "$work" "$stage/build" <<'PY'
+import sys
+from pathlib import Path
+sys.path.append(sys.argv[1])
+from image_layers import context_digest
+print('A3_CONTEXT '+context_digest(Path(sys.argv[2])))
+PY
 # The build tree contains only source files. Verify it is gone before
 # starting the disposable fixtures and releasing any trial results.
 rm -rf -- "$stage"
