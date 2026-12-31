@@ -1,7 +1,11 @@
 #!/bin/bash
 # Test-only build. No project checkout, credentials or Docker socket are mounted.
 set -euo pipefail
-test "$#" = 0
+case "$#:$*" in
+  0:) audit=0 ;;
+  1:--layers-only) audit=1 ;;
+  *) exit 2 ;;
+esac
 cd "$(git rev-parse --show-toplevel)"
 umask 077
 base=58c8ca412f1577c7345b7296f3df9b983dc8a214
@@ -12,6 +16,11 @@ git merge-base --is-ancestor "$base" HEAD
 git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/selqiro-gateway-measure.yml'
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
+if [ "$audit" -eq 1 ]; then
+  python3 -IB "$work/test_layer_origin.py"
+  python3 -IB "$work/test_layer_audit.py"
+  python3 -IB "$work/test_image_gate.py"
+else
 python3 -IB "$work/test_calibration.py"
 python3 -IB "$work/test_trace_stream.py"
 python3 -IB "$work/test_ledger.py"
@@ -36,6 +45,7 @@ python3 -IB "$work/test_c5.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 node "$work/test_final_counter.mjs"
+fi
 runtime=$(git show "$base:$scope/gateway-start/Dockerfile" | awk '/^FROM node@sha256:/ {print $2}')
 [[ $runtime =~ ^node@sha256:[0-9a-f]{64}$ ]]
 stage=$(mktemp -d)
@@ -125,6 +135,11 @@ test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
+if [ "$audit" -eq 1 ]; then
+    # End on every diagnostic path, even for an exact catalog match.
+    python3 -IB "$work/layer_audit.py" "$image" "$context"
+    exit 0
+fi
 python3 -IB "$work/image_inventory.py" "$image" "$context"
 report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
 # A zero exit without complete, unique evidence must also fail the job.

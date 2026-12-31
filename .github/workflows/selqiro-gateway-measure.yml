@@ -1,11 +1,15 @@
-name: Offline gateway meter
+name: Offline layer provenance
 on:
   push:
-    branches: [work/reklaami-turvaluusi-mootmine-20261228]
+    branches: [work/reklaami-turvaluusi-katse-20261231]
 permissions:
   contents: read
 jobs:
-  measure:
+  provenance:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3]
     if: github.repository == 'Taivo17/selqiro'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -14,10 +18,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 64
-      - name: Verify the independent observer and the lost-meter stop
+      - name: Compare the build only, without starting gateway trials
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo "MEASURE_SHA $GITHUB_SHA"
-          bash tests/advertising-observation/gateway-measure/container.sh
+          echo "LAYER_SHA $GITHUB_SHA"
+          bash tests/advertising-observation/gateway-measure/container.sh --layers-only
