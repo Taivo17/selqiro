@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {rejectTakeover, rejectOldResult, rejectCrossConfirmation, secondReceiptChecks} from './shared_url.mjs';
+import {blockedDetail} from './admin_access.mjs';
 import {writeSync} from 'node:fs';
 import {admin, ids, invoke, noMatch, match, readLink, claimLink}
   from './tests/advertising-review-hardening/sql/fixture.mjs';
@@ -148,7 +149,8 @@ async function inspect(db,b) {
     // only after it has read back the independent, committed result.
     await one(db,`UPDATE advertising_observation_private.direct_plan
       SET operation=gen_random_uuid() WHERE operation IS NULL RETURNING true`);
-    result='AWAITING';
+    await blockedDetail(db,b);
+    result='AWAITING_PRIVATE';
   } else {
     assert.equal(await invoke(db,'observation_confirm',request(b)),false);
     assert.equal(j.recorded,false);

@@ -25,6 +25,7 @@ python3 -IB "$work/test_storage_restart.py"
 python3 -IB "$work/test_c2.py"
 python3 -IB "$work/test_c3.py"
 python3 -IB "$work/test_c4.py"
+python3 -IB "$work/test_c5.py"
 node -e 'import("./"+process.argv[1]).catch(()=>process.exit(1))' "$work/test_private_log.mjs"
 node "$work/test_restart_owner.mjs"
 node "$work/test_final_counter.mjs"
@@ -59,7 +60,7 @@ python3 -IB "$work/stage_approval.py" "$stage/build"
 for file in direct_receipt.sql direct_binding.sql; do
   git show "HEAD:$work/$file" > "$stage/build/approval/$file"
 done
-for module in approval pending permit_pair permit_withdrawal restart_owner review_check second_ad distinct_ad shared_url private_log; do
+for module in approval admin_access admin_decision pending permit_pair permit_withdrawal restart_owner review_check second_ad distinct_ad shared_url private_log; do
   git show "HEAD:$work/$module.mjs" > "$stage/build/approval/$module.mjs"
 done
 cp "$stage/build/gateway-startup/Dockerfile" "$stage/build/Dockerfile"
@@ -69,6 +70,7 @@ USER root
 COPY --chown=1000:1000 approval/ /opt/approval/
 RUN --network=none chown -R 1000:1000 /opt/approval && chmod -R u=rX,go= /opt/approval && \
     node --check /opt/approval/private_log.mjs && \
+    node --check /opt/approval/admin_access.mjs && node --check /opt/approval/admin_decision.mjs && \
     node --check /opt/approval/permit_pair.mjs && node --check /opt/approval/permit_withdrawal.mjs && \
     node --check /opt/approval/approval.mjs && node --check /opt/approval/pending.mjs && \
     node --check /opt/approval/second_ad.mjs && node --check /opt/approval/distinct_ad.mjs && \

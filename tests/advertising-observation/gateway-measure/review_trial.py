@@ -58,7 +58,10 @@ def review(t, case):
     def step(index, action, required):
         guard(t)
         answer = t.control(1000,'db-check',str(index),'review_'+action)
-        require(answer == 'RECHECK '+required, 'recheck failed at '+action)
+        expected = 'AWAITING_PRIVATE' if required=='AWAITING' else required
+        require(answer == 'RECHECK '+expected, 'recheck failed at '+action)
+        if required=='AWAITING':
+            print('HELD_ACCESS users=2 detail_denied=2 admin_control=1')
         print(f'RECHECK_STEP index={index} action={action} state={required}')
 
     step(8,'early','EARLY')

@@ -20,6 +20,7 @@ from driver_io import docker, launch, line, expect, send, finish
 from redirect_cases import REDIRECTS
 import c2_trial
 import final_trial as final
+import admin_trial as admin
 import permit_trial as permit
 import handoff_trial
 from c2_cases import PRECHECK, TLS_ERRORS
@@ -40,6 +41,8 @@ class Trial(FixtureOwners):
     def __init__(self, path, mode, interrupt=None):
         has_review = mode in EDITS or mode in REDIRECTS or mode == 'normal'
         self.approval = Approval(mode, interrupt) if has_review else None
+        if mode in admin.CASES:
+            self.approval = admin.Decision(mode)
         if mode in permit.CASES:
             self.approval = permit.Permit(mode)
         self.final_case = self.review_case = None
@@ -461,6 +464,8 @@ def run(image, case):
                     stopped_trace(trial, mode)
                     return
                 trial.begin(mode)
+                if case in admin.CASES:
+                    return admin.exercise(trial, case)
                 if mode == 'before':
                     lose_meter(trial)
                 if mode in TLS_ERRORS:
@@ -534,7 +539,7 @@ def run(image, case):
                 trial.remove()
 
 
-REGRESSION = (*final.CASES, *permit.CASES, *PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
+REGRESSION = (*admin.CASES, *final.CASES, *permit.CASES, *PRECHECK, *TLS_ERRORS, 'duplicate', 'missing_trace', 'missing_mid', 'missing_end', 'normal',
                  'missing_pre', 'before', 'pending',
                  'partial', 'late', 'silent', 'missing_post', 'reset', 'unattributed', *REDIRECTS, *EDITS,
                  *INTERRUPTIONS)
@@ -558,4 +563,4 @@ if __name__ == '__main__':
           'missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 '
           f'redirect_stop={len(REDIRECTS)} approval_edit_stop={len(EDITS)} interrupted_stop={len(INTERRUPTIONS)} '
           f'review_cases={len(REVIEWS)} startup_stop={len(PRECHECK)} tls_stop={len(TLS_ERRORS)} '
-          f'permit_cases={len(permit.CASES)} final_cases={len(final.CASES)}')
+          f'permit_cases={len(permit.CASES)} final_cases={len(final.CASES)} admin_cases={len(admin.CASES)}')

@@ -14,6 +14,8 @@ import permit_trial as permit
 import permit_evidence
 import final_trial as final
 import final_evidence
+import admin_trial as admin
+import admin_evidence
 from driver_io import docker
 from fixture_owners import FixtureOwners
 from log_audit import audit_logs
@@ -23,6 +25,10 @@ def sample():
     rows = []
     for case in gate.CASES:
         rows.append('CASE '+case)
+        if case in admin.CASES:
+            rows.extend(admin_evidence.expected(case,23,7,6))
+            rows.extend([gate.receipt(case),gate.CLEAN])
+            continue
         if case in final.CASES:
             rows.extend(final_evidence.expected(case,17,23,7,6))
             rows.extend([gate.receipt(case),gate.CLEAN])
@@ -47,11 +53,12 @@ def sample():
                          c2.result(case)])
         if case in gate.SEEDED:
             rows.append('APPROVAL_CHECK index=0 action=prepare state=CURRENT')
+        rows.extend(admin_evidence.held(case))
         if case in gate.RECOVERED:
             rows.append('PG_RECOVERY immediate=1 same_data=1 new_pid=1 redo=1 connections=6')
         rows.extend([gate.receipt(case),gate.CLEAN])
     keys = next(s for s in gate.SHAPES if s.startswith('MEASURE_PASS ')).split()[1:]
-    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys[:-4])+' startup_stop=3 tls_stop=2 permit_cases=5 final_cases=2')
+    rows.append('MEASURE_PASS '+' '.join(key+'=1' for key in keys[:-5])+' startup_stop=3 tls_stop=2 permit_cases=5 final_cases=2 admin_cases=2')
     return ('\n'.join(rows)+'\n').encode()
 
 
@@ -59,7 +66,7 @@ class LogGuard(unittest.TestCase):
     def test_complete_report(self):
         data = sample()
         self.assertEqual(gate.approved(data,b'',0),data)
-        self.assertEqual((len(gate.SEEDED),len(gate.RECOVERED)),(24,8))
+        self.assertEqual((len(gate.SEEDED),len(gate.RECOVERED)),(26,8))
 
     def test_no_arbitrary_fields_strings_or_large_ids(self):
         for value in ('https://shop.example.com/offer','QiroLogTitle7','QiroLogCopy7',

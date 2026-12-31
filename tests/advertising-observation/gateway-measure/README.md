@@ -2,8 +2,42 @@
 
 Käivita Linuxi x86-64 Dockeriga hoidla juurest
 `bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 42 katses on olemas ainult kohalik võrguliides.
+ehitus vajab võrku. Kõigis 44 katses on olemas ainult kohalik võrguliides.
 Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+
+## Halduriõigused ja kadunud otsusevastus (C5)
+
+Kaks katset kasutavad ajutise PostgreSQL-i tegelikke reklaami ülevaatuse
+funktsioone. Nelja rolli ja nende järglasi jälgitakse kogu otsustamise ajal.
+Kontrollija teeb nii enne kui ka pärast tööd lubatud ja keelatud võrguproovi.
+Kummaski katses ei anta lüüsile võrguühenduse luba. Server peab kinnitama
+null ühendust ning sõltumatu mõõtja ja kohalik liides null tööpaketti.
+
+Reklaami omanik ja teine aktiivne kasutaja proovivad sama ootel reklaami puhul
+avada halduri järjekorda, juhtumi täisvaadet, fotoviidet, AI tulemust ning
+lingikontrolli andmeid. Mõlemad proovivad juhtumit kinnitada kehtiva versiooniga.
+Iga keeld peab tulema halduri õiguskontrollist. Üldine viga peatab katse.
+Lisaks kontrollitakse kahe brauserirolli otsese andmebaasipöördumise keeldu.
+Omanik näeb oma piiratud olekuvaadet. Teine kasutaja ei näe tema reklaami.
+Tegelik haldur peab saama sama juhtumi avada enne katseid ja pärast keelde.
+
+| Katse | Kinnitaja katkestus | Uue kliendi lugemise nõue |
+| --- | --- | --- |
+| `admin_saved` | Pärast salvestust, enne vastust | Algne kinnitatud versioon ja täpselt üks otsusekirje |
+| `admin_aborted` | Enne salvestust | Algne ootel versioon, otsusekirjeid pole |
+
+Kasutatakse üht ette salvestatud toimingutunnust ja üht halduri kinnitamiskutset.
+Kinnitaja protsess lõpetatakse jõuga. Kutsuja ei saa otsuse vastust. Värske
+klient saab teha ainult ühe detaililugemise. Halduri lugemisfunktsioon kasutab
+realukke. Selle mõlemal poolel kontrollitakse kirjutuskaitstud tehingus algseid
+versioone, otsust, toimingut ja võrguloa puudumist. Teine uus klient kontrollib
+tulemust ainult lugemisega. Pooleli jäänud otsust automaatselt ei korrata.
+
+Lisaks kontrollivad `review_confirmed` ja `review_abort` halduri täisvaate
+kaitset juba blokeeritud sihi puhul. Sama sihiga reklaamide omanikud ei saa
+juhtumit halduri vaates lugeda. Lingiblokeeringu kinnituse tagasilugemine
+ja reklaami sisuotsuse tagasilugemine on eraldi toimingud. Katse ei hõlma
+portaali kasutajaliidest, päris kontosid ega reklaami avaldamist.
 
 ## Lõpplehe päringud ja teise reklaami kinnitus (C4)
 
@@ -457,8 +491,8 @@ et nii TCP- kui ka UDP-pesa loomine oleks keelatud.
 
 Kõik 31 loaga katset peavad andma igaüks seitse TCP-keeldu ja ühe täiendava
 UDP-keelu ning ühe lubatud ühenduse. Loata katsetes ei tee avaja ühtegi sihiproovi.
-Kuulajad läbivad 42 katse peale 672 võrdluskontrolli, neist 168 DNS-i ja
-168 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
+Kuulajad läbivad 44 katse peale 704 võrdluskontrolli, neist 176 DNS-i ja
+176 metaandmete kontrolli. Need jäävad mõõtja kontrollidest eraldi. Katsed ei tõenda pilvevõrgu ega päris
 metaandmeteenuse seadistust.
 
 ## Millist liiklust arvestatakse?
@@ -514,7 +548,7 @@ Iga katse nõuab üht rida CANARY_ISOLATED. Katsetes `missing_pre` ja `duplicate
 olema üks keeluvoor, `before`, `missing_trace` ja viie C2 katse korral kaks. Vastuse ajal
 katkestatud viies katses on viis vooru. Katsetes `normal`, `missing_end`,
 `missing_post`, `reset`, `unattributed`, `approval_changed`,
-`approval_restored` ning kõigis ümbersuunamise, C3 ja C4 katsetes on
+`approval_restored` ning kõigis ümbersuunamise ning C3–C5 katsetes on
 seitse vooru. Need arvud ei sisalda portide toimimise kontrolle.
 Katse hõlmab ainult ajutisi näidisandmeid selles konteineris.
 
@@ -632,7 +666,7 @@ ajalõpp või muu viga katset ei kinnita. Kummaski katses ei tohi olla
 
 ## Katselogide privaatsus
 
-Kõik 42 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
+Kõik 44 katset käivad läbi `log_guard.py`. Dockeris on kõigil kolmel
 konteineril logide salvestamine välja lülitatud ja seadet kontrollitakse
 enne kasutamist. Protsesside juhtteated peavad vastama protokollile.
 Töötajate veaväljund on suletud logimisele. Nelja vaatleja ajutistes
@@ -640,12 +674,12 @@ jälgedes on Linuxi protsesside ja rollide numbrid, sündmused ja loendurid.
 Jäljed loetakse enne ajutise kataloogi kustutamist uuesti üle. Oodatud
 mõõtmisvead kontrollitakse eraldi. Üle jäänud väljund peatab katse.
 
-Kõigis 24 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
+Kõigis 26 reklaamiga katses kontrollitakse salvestatud sihtaadressi,
 reklaamija, pealkirja, kirjelduse ning omaniku ja profiili tunnuseid.
 Viis tahtlikku vigast päringuparameetrit tekitavad serveris vead.
 Katse nõuab, et iga väärtus oleks andmebaasikliendi saadud veateates.
 Kaheksas avariitaaste katses korratakse proove pärast taaskäivitamist.
-Kokku peab olema 160 sellist viga. Veateateid ei trükita.
+Kokku peab olema 170 sellist viga. Veateateid ei trükita.
 
 PostgreSQL-i ühenduste ja avariitaaste tõendid peavad alles jääma.
 SQL-lauseid, parameetreid ja tavapäraste vigade tekste ei logita.
@@ -664,7 +698,7 @@ GitHubi taristu siselogisid ega Productionit.
 
 ## Ajutiste andmete eemaldamine
 
-Igas 42 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
+Igas 44 katses kontrollitakse, et konteineri `/tmp` ja `/dev/shm` oleksid
 alguses tühjad mälupõhised failisüsteemid. Enne töötajate käivitamist
 peavad omanikud leidma katsebaasi andmed, pesa, serverilogi, privaatvõtme
 ja sertifikaadi. Õigusi kontrollitakse tavapäraselt. Pärast viimast
@@ -720,7 +754,7 @@ Katses `late` kontrolli järjekorras ridu TAIL_QUEUED, TAIL_METER_STOP,
 TAIL_RECEIVED, TRACE_PASS, CANCEL_PASS ja LATE_PASS. Katses `silent` peavad
 olema OMISSION_ARMED, COUNT_CHECK, CANCEL_PASS ja SILENT_PASS. METER_PASS kinnitab pakettide arvestust ka katsetes `missing_mid` ja
 `missing_end`, kus protsessijälg on puudulik. SPLIT_PASS on lubatud vaid
-katses `normal`. Kõik 42 katset nõuavad POLICY_READY
+katses `normal`. Kõik 44 katset nõuavad POLICY_READY
 ja CANARY_PASS ridu.
 Iga lüüsikatse kasutab kolme konteinerit. Kõigi eemaldamise
 järel peab lõpus olema MEASURE_PASS. Puuduvat mõõtetulemust ei asendata

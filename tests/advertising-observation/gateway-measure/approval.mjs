@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
 import {creative, finalTarget, probeLog} from './private_log.mjs';
+import {planDecision,runAdmin} from './admin_decision.mjs';
 import {takePair,armPair} from './permit_pair.mjs';
 import {verifyWithdrawal} from './permit_withdrawal.mjs';
 import {prepareSecond} from './second_ad.mjs';
@@ -46,6 +47,7 @@ async function prepare(db,action) {
   const draft = await readyDraft(db, {creative:fields({...creative,destinationUrl:target})});
   const pending = (await submitV2(db,draft)).review;
   assert.equal(pending.status, 'pending');
+  if (action==='prepare_admin') return planDecision(db,draft,pending);
   const requestId = uuid();
   const decision = await decideV2(db,pending,{requestId});
   assert.equal(decision.outcome, 'applied');
@@ -188,13 +190,17 @@ export async function runApproval(client, action) {
   assert.equal(client.host,'/tmp/db-owner');
   assert.equal(client.user,'fixture');
   const db = {query:(...args)=>client.query(...args),exec:sql=>client.query(sql)};
-  const setupNeeded = ['prepare','prepare_review','prepare_pair','prepare_final','prepare_distinct'].includes(action);
+  const setupNeeded = ['prepare_admin','prepare','prepare_review','prepare_pair','prepare_final','prepare_distinct'].includes(action);
   if (setupNeeded) {
     await db.exec('CREATE ROLE postgres NOLOGIN SUPERUSER; ALTER DATABASE postgres OWNER TO postgres');
   }
   await db.exec('SET ROLE postgres; SET search_path=pg_catalog');
-  if (setupNeeded) await prepare(db,action);
-  else if (['remove_lease','check_removed','revoke_admin','check_revoked'].includes(action)) {
+  if (setupNeeded) {
+    await prepare(db,action);
+    if (action==='prepare_admin') return runAdmin(db,client,action);
+  } else if (action.startsWith('admin_')) {
+    return runAdmin(db,client,action);
+  } else if (['remove_lease','check_removed','revoke_admin','check_revoked'].includes(action)) {
     return verifyWithdrawal(db,action,{binding,check,one,admin,original,invoke});
   }
   else if (action.startsWith('review_')) {

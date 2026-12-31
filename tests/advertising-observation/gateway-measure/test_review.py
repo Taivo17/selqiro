@@ -22,7 +22,7 @@ class ReviewControl(unittest.TestCase):
                                                'INTERRUPTED','PENDING','PENDING']
         steps = ['EARLY','PAIRED_RUNNING','FINISHED']
         if result == 'clean':
-            steps.append('AWAITING')
+            steps.append('AWAITING_PRIVATE')
         t.answers = ['RECHECK '+x for x in steps+[outcome]]
         t.control.side_effect = lambda *a: t.answers.pop(0)
         return t
@@ -56,7 +56,7 @@ class ReviewControl(unittest.TestCase):
 
     def test_partial_or_mismatched_results_stop_before_confirmation(self):
         for index in range(4):
-            for bad in (None,'AUTH CURRENT','RECHECK CONFIRMED','RECHECK THREAT'):
+            for bad in (None,'AUTH CURRENT','RECHECK CONFIRMED','RECHECK THREAT','RECHECK AWAITING'):
                 t = self.trial('review_confirmed')
                 t.answers[index] = bad
                 with patch.object(flow,'lose_confirmation') as decide:
