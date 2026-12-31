@@ -167,7 +167,7 @@ def config_for(archive, paths, image, ids):
     return names,fingerprint(spec),fingerprint(history)
 
 
-def collect(image,context):
+def collect(image,context,*,observe=None):
     need(re.fullmatch(ID,image),'image')
     parent = inspect(RUNTIME)
     obj = inspect(image)
@@ -190,6 +190,8 @@ def collect(image,context):
                         reader = gzip.GzipFile(fileobj=raw) if raw.peek(2)[:2]==b'\x1f\x8b' else raw
                         entries = read_layer(reader,expected,captured,i<len(base))
                     summaries.append({'entries':len(entries),'sha256':fingerprint(entries)})
+                    if observe is not None:
+                        observe(i+1,entries)
                     if i>=len(base):
                         same = {k for k,v in entries.items() if v==lower.get(k)}
                         captured.setdefault('same',{})[i+1] = same

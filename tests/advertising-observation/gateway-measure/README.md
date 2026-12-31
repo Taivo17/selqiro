@@ -1,9 +1,28 @@
 # Turvalüüsi sõltumatu võrgumõõtja katse
 
-Käivita Linuxi x86-64 Dockeriga hoidla juurest
-`bash tests/advertising-observation/gateway-measure/container.sh`. Tõmmise
-ehitus vajab võrku. Kõigis 44 põhikatses on olemas ainult kohalik võrguliides.
-Katse ei vaja päris andmeid, võtmeid ega välist veebilehte.
+## Mõõtmisharu tööloata ehitus
+
+Praegune kontroll käivitub käsuga
+`bash tests/advertising-observation/gateway-measure/container.sh --layers-only`.
+Puuduv või muu argument ning päritud tööloatõend peatavad käsu enne Dockeri
+kasutamist. Selles etapis ei käivitata lüüsi, andmebaasi ega veebikatseid.
+Allpool kirjeldatud 44 põhikatset ootavad eraldi käivitusetappi.
+
+1. Senised eraldiseisvad testid ja ehituse sisendite kontroll peavad õnnestuma.
+   Kinnitatud alustõmmise ja sõltuvuste hankimiseks on vaja võrku.
+2. Võrguta prooviehitus mõõdab Dockeri salvestusviisi. Masina andmed,
+   kogu neljakihilise proovi räsi ja üksiktulemused peavad vastama samale
+   [varem mõõdetud variandile](https://github.com/Taivo17/selqiro/actions/runs/53001211667).
+   Tuntud sobimatu tulemus `blocked_native` lõpetab töö enne Selqiro ehitamist.
+   Puuduv, tundmatu või vastuoluline näit lõpetab töö veaga.
+3. Sobival masinal tehakse kaks vahemäluta ehitust. Mõlemad peavad eraldi
+   vastama muutmata 20 kihi loendile ja läbima viis keelukontrolli.
+   Tõmmiste tunnused ning tegelike kihiräside ahelad peavad olema erinevad.
+   Mõõtmistulemuste järjestust ja täielikkust kontrollitakse enne ajutiste
+   failide eemaldamist. Alles seejärel väljastatakse ehituse tulemus.
+4. GitHubi koondkontroll nõuab nelja tulemust ja vähemalt kahte sobivat
+   masinat. Tööloata ehituse õnnestumine ei anna ühelegi tõmmisele tööluba.
+   Uue ehituskeskkonna korral tuleb selle sobivust esmalt eraldi tõendada.
 
 ## A2. Tõmmis ja õigused enne tööloa andmist
 

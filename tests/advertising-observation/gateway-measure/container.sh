@@ -1,7 +1,8 @@
 #!/bin/bash
 # Test-only build. No project checkout, credentials or Docker socket are mounted.
 set -euo pipefail
-test "$#" = 0
+# The measurement branch is build-only during this checkpoint.
+[[ $# == 1 && ${1-} == --layers-only && ! -v SELQIRO_CHECKED_IMAGE ]] || exit 2
 cd "$(git rev-parse --show-toplevel)"
 umask 077
 base=58c8ca412f1577c7345b7296f3df9b983dc8a214
@@ -12,6 +13,10 @@ git merge-base --is-ancestor "$base" HEAD
 git diff --exit-code --quiet "$base" HEAD -- . ":!$work/" ':!.github/workflows/selqiro-gateway-measure.yml'
 git diff --check "$base" HEAD
 test -z "$(git status --porcelain --untracked-files=all)"
+python3 -IB "$work/test_builder_probe.py"
+python3 -IB "$work/test_builder_receipt.py"
+python3 -IB "$work/test_layer_origin.py"
+python3 -IB "$work/test_layer_audit.py"
 python3 -IB "$work/test_calibration.py"
 python3 -IB "$work/test_trace_stream.py"
 python3 -IB "$work/test_ledger.py"
@@ -113,22 +118,11 @@ USER node
 DOCKER
 context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
 docker pull "$runtime" >/dev/null
-docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
-image=$(cat "$stage/image")
-[[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
-after=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$after"; exit 1; }
-test "$after" = "$context"
-# The build tree contains only source files. Verify it is gone before
-# starting the disposable fixtures and releasing any trial results.
+python3 -IB "$work/builder_check.py" "$stage" "$context" "$runtime" | tee "$stage/receipt"
+result=$(python3 -IB "$work/builder_receipt.py" "$stage/receipt") || { echo "BUILD_STOP receipt"; exit 1; }
+[[ $result == exact_pair || $result == blocked_native ]] || exit 1
 rm -rf -- "$stage"
 test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
-echo "MEASURE_IMAGE $image"
-python3 -IB "$work/image_inventory.py" "$image" "$context"
-report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
-# A zero exit without complete, unique evidence must also fail the job.
-for event in A2_PASS A2_LIVE A3_LIVE INHERIT_LIVE MEASURE_PASS; do
-    test "$(grep -c "^$event " <<< "$report")" -eq 1 || { echo "INCOMPLETE_REPORT $event"; exit 1; }
-done
-printf '%s\n' "$report"
+echo "BUILD_CLASS $result"
