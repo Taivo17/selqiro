@@ -33,7 +33,7 @@ PROFILES = {
     'management': ('12012:12012','/opt/calibration', (['management'],), [],64,16),
     **{kind: ('0:0','/bin/sh', (['-eu','-c',digest],), ['NET_ADMIN'],128,32)
        for kind,digest in SETUP_HASH.items()},
-    'setup': ('0:0','/bin/bash', (['/opt/fixture/loopback.sh'],), ['NET_ADMIN'],64,16),
+    'setup': ('0:0','/bin/bash', (['-ec','6c51074ccb6ed48df5c3c170e2d17ddeef4e2f6485cc8c68f97d5fae25f7f80b'],), ['NET_ADMIN'],64,16),
     'meter': ('0:0','/opt/meter', ([],['management']), ['NET_RAW'],64,4),
 }
 
@@ -42,6 +42,9 @@ def _container(record, image, cid, role, target):
     ident, digest, state, user, path, args, mounts, host = record
     expected, executable, allowed, caps, mib, pids = PROFILES[role]
     check((ident,digest,state) == (cid,image,'created'), 'container identity')
+    if role == 'setup':
+        check(isinstance(args,list) and len(args)==2,'namespace setup')
+        args = [args[0],hashlib.sha256(args[1].encode()).hexdigest()]
     if role in SETUP_HASH:
         check(isinstance(args,list) and len(args)==3,'setup arguments')
         args = [*args[:2],hashlib.sha256(args[2].encode()).hexdigest()]
@@ -71,8 +74,11 @@ def _container(record, image, cid, role, target):
           and all(m['Type']=='tmpfs' and m['Destination']=='/tmp' for m in mounts), 'mounts')
     tmp = host.get('Tmpfs')
     if role in ('target','storage'):
+        sysctls = {'net.ipv4.ip_unprivileged_port_start':'53'}
+        if role=='target':
+            sysctls.update({'net.ipv4.ip_forward':'0','net.ipv6.conf.all.forwarding':'0'})
         check(host['ShmSize'] == 128*1024*1024
-              and host['Sysctls'] == {'net.ipv4.ip_unprivileged_port_start':'53'}
+              and host['Sysctls'] == sysctls
               and set(tmp) == {'/tmp'} and sorted(tmp['/tmp'].split(',')) ==
               sorted('rw,noexec,nosuid,nodev,size=384m,mode=1777'.split(',')), 'temporary storage')
     else:

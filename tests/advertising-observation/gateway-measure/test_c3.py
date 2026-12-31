@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 sys.path.append(str(Path(__file__).resolve().parent))
 import driver
 import image_gate
+from test_route_policy import verified_network
 import permit_evidence
 import permit_trial as permit
 from approval_probe import ApprovalStopped
@@ -22,6 +23,7 @@ class PermitTests(unittest.TestCase):
         t = driver.Trial(Path('.'),mode)
         t.control_image = t.verified_image = 'sha256:'+'a'*64
         t.watch.roots_verified = True
+        verified_network(self,t)
         self.enterContext(patch.dict('os.environ',{image_gate.TICKET:image_gate.ticket(t.verified_image)}))
         t.broker, t.ping, t.control = Mock(), Mock(), Mock()
         t.boundaries = ['pre']

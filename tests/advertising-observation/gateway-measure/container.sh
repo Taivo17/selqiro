@@ -18,6 +18,7 @@ python3 -IB "$work/test_ledger.py"
 python3 -IB "$work/test_interfaces.py"
 python3 -IB "$work/test_management.py"
 python3 -IB "$work/test_runtime_rights.py"
+python3 -IB "$work/test_route_policy.py"
 python3 -IB "$work/test_image_gate.py"
 python3 -IB "$work/test_redirect.py"
 python3 -IB "$work/test_approval.py"
@@ -91,7 +92,7 @@ RUN --mount=type=tmpfs,target=/tmp apt-get update && apt-get install -y --no-ins
     libcap2-bin=1:2.75-10+deb13u1+b3 libunwind8=1.8.1-0.1 && \
     rm -rf /var/lib/apt/lists/* && rm -f /var/log/apt/history.log /var/log/apt/term.log \
     /var/log/apt/eipp.log.xz /var/log/dpkg.log /var/log/alternatives.log /var/cache/ldconfig/aux-cache
-RUN --network=none --mount=type=bind,target=/build bash /build/gateway-together/build.sh /roles && \
+RUN --network=none --mount=type=tmpfs,target=/tmp --mount=type=bind,target=/build bash /build/gateway-together/build.sh /roles && \
     bash /build/gateway-together/preflight_build.sh /roles && \
     node /build/gateway-measure/redirect_policy.cjs /build /roles/12003/redirect-policy.cjs && \
     chmod 0444 /roles/12003/redirect-policy.cjs && \
@@ -110,25 +111,12 @@ RUN --network=none node --check /opt/fixture/final_origin.mjs && node --check /o
 USER node
 DOCKER
 context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
-# Inventory only. Keep the approved source tree unchanged and mount
-# compiler scratch space in memory in the external recipe.
-sed 's/^RUN --network=none --mount=type=bind,target=\/build /RUN --network=none --mount=type=tmpfs,target=\/tmp --mount=type=bind,target=\/build /' \
-    "$stage/build/Dockerfile" > "$stage/isolated.Dockerfile"
-test "$(grep -c 'type=tmpfs,target=/tmp' "$stage/isolated.Dockerfile")" -eq 2
 docker pull "$runtime" >/dev/null
-docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/isolated.Dockerfile" "$stage/build"
+docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
 after=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$after"; exit 1; }
 test "$after" = "$context"
-cp "$stage/isolated.Dockerfile" "$stage/build/Dockerfile"
-python3 -IB - "$work" "$stage/build" <<'PY'
-import sys
-from pathlib import Path
-sys.path.append(sys.argv[1])
-from image_layers import context_digest
-print('A3_CONTEXT '+context_digest(Path(sys.argv[2])))
-PY
 # The build tree contains only source files. Verify it is gone before
 # starting the disposable fixtures and releasing any trial results.
 rm -rf -- "$stage"
@@ -137,5 +125,8 @@ trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
 report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
-grep -q '^A3_INVENTORY grants=0 roles=0 fixtures=0 clean=1 ' <<< "$report"
+# A zero exit without complete, unique evidence must also fail the job.
+for event in A2_PASS A2_LIVE A3_LIVE MEASURE_PASS; do
+    test "$(grep -c "^$event " <<< "$report")" -eq 1 || { echo "INCOMPLETE_REPORT $event"; exit 1; }
+done
 printf '%s\n' "$report"

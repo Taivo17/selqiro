@@ -13,6 +13,8 @@ from cleanup_run import supervised
 from review_diagnostics import ReviewStop, review_failure
 import image_gate
 import image_probe
+import route_probe
+import route_policy
 import review_probe
 import identity_probe
 import interface_probe
@@ -146,7 +148,7 @@ def release(result):
         # Only known source locations. No raw exception, command, argument,
         # reflected input, trace or rejected output reaches the action log.
         frames = re.findall(rb'/([a-z_0-9]+)\.py", line ([1-9][0-9]{0,2}), in ',result.stderr)
-        allowed = {b'image_gate',b'runtime_rights',b'admin_trial',b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
+        allowed = {b'route_policy',b'image_gate',b'runtime_rights',b'admin_trial',b'final_trial',b'permit_trial',b'handoff_trial',b'c2_trial',b'ledger',b'measurement_evidence',b'driver',b'driver_io',b'log_audit',b'review_trial',b'fixture_owners',
                    b'cleanup_checks',b'approval_probe',b'interruption',b'role_trace',b'interface_ledger',b'calibration',b'restart_owner'}
         for name,number in frames[-6:]:
             if name in allowed:
@@ -179,11 +181,15 @@ def publish(operation):
         sys.stdout.buffer.write(stop.public_line())
         return 1
     except Exception as error:
+        if isinstance(error,route_policy.RouteStop) and str(error) in (
+                *route_policy.COMMANDS,'setup','fields','state','namespace','binding',
+                'replay','target','read','filter_namespace',*('setup_'+str(n) for n in range(70,105))):
+            print('A3_STOP section='+str(error)+' report_withheld=1')
         # Keep all exception messages private, including Docker diagnostics.
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','route_policy','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','route_policy','route_probe','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
@@ -200,9 +206,15 @@ def main():
         print(image_gate.reason(error))
         raise
 
-    # Standalone A3 inventory. Never create roles or issue a grant.
-    from route_policy import inventory_only
-    return receipt + inventory_only(sys.argv[1])
+    def checked_run(image,env):
+        env[image_gate.TICKET] = image_gate.ticket(image)
+        check_live = image_probe.verify(image,env)
+        check(check_live == image_probe.PASS)
+        routes = route_probe.verify(image,env)
+        check(routes == route_probe.PASS)
+        return check_live + routes + run_with_probe(image,env)
+
+    return receipt + supervised(sys.argv[1],checked_run)
 
 
 if __name__=='__main__':

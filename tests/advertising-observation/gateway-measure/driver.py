@@ -29,6 +29,8 @@ from fixture_owners import FixtureOwners
 from interface_ledger import Inventory
 from runtime_rights import check_container
 from image_gate import require_ticket, grant_check
+import route_policy
+from network_setup import SETUP
 from management_binding import Attribution
 from management_trial import overlap
 from log_audit import audit_logs
@@ -58,6 +60,7 @@ class Trial(FixtureOwners):
         self.origin_verified = self.tls_rejected = False
         self.management = Attribution() if mode == "management" else None
         self.verified_image = None
+        self.network_reference = None
         self.interfaces = Inventory(self.owner)
         self.quiet_networks = ()
         self.ids = []
@@ -76,6 +79,8 @@ class Trial(FixtureOwners):
         self.cid = docker('create', *opts, '--network', 'none',
                           '--user', '1000:1000',
                           '--sysctl', 'net.ipv4.ip_unprivileged_port_start=53',
+                          '--sysctl', 'net.ipv4.ip_forward=0',
+                          '--sysctl', 'net.ipv6.conf.all.forwarding=0',
                           '--memory', '1g', '--pids-limit', '128', '--shm-size', '128m',
                           '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777', image)
         require(re.fullmatch('[0-9a-f]{64}', self.cid), 'target id')
@@ -90,13 +95,20 @@ class Trial(FixtureOwners):
         setup = docker('create', *opts, '--user', '0:0', '--cap-add', 'NET_ADMIN',
                        '--network', 'container:'+self.cid, '--memory', '64m',
                        '--pids-limit', '16', '--entrypoint', '/bin/bash',
-                       image, '/opt/fixture/loopback.sh')
+                       image, '-ec', SETUP)
         require(re.fullmatch('[0-9a-f]{64}', setup), 'setup id')
         self.ids.append(setup)
         check_container(image, setup, 'setup', self.cid)
         require(docker('inspect', '-f', fmt, setup) == image+' none container:'+self.cid+' true',
                 'setup config')
-        require(docker('start', '-a', setup) == 'LOOPBACK_READY', 'address policy')
+        try:
+            self.filter_namespace = route_policy.setup_receipt(docker('start', '-a', setup))
+        except Exception:
+            self.stopped = True
+            code = docker('inspect','-f','{{.State.ExitCode}}',setup)
+            if code in {str(n) for n in range(70,105)}:
+                raise route_policy.RouteStop('setup_'+code) from None
+            raise route_policy.RouteStop('setup') from None
         require(docker('inspect', '-f', '{{.State.Status}} {{.State.ExitCode}}', setup)
                 == 'exited 0', 'setup did not exit cleanly')
         docker('rm', '-v', setup)
@@ -106,6 +118,7 @@ class Trial(FixtureOwners):
 
     def start(self, image, observe_close=False, omit_pre=False, redirect=None, tls_case=None):
         self.prepare_network(image)
+        route_policy.record(self)
         verify_empty(self.cid)
         cert = 'cert_final.sh' if self.final_case else 'cert.sh'
         require(self.owner('bash', '/opt/fixture/'+cert) == 'OK', 'fixture certificate')
@@ -249,6 +262,7 @@ class Trial(FixtureOwners):
                      self.approval.mode == 'permit_handoff'), 'wrong grant channel')
             require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
             grant_check(self)
+            route_policy.before_grant(self)
             if self.approval is not None:
                 self.approval.authorize(self)
             self.grants += 1

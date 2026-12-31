@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 sys.path.append(str(Path(__file__).resolve().parent))
 import runtime_rights as rr
+from network_setup import SETUP
 import interface_probe as interface
 import management_trial as management
 
@@ -29,7 +30,7 @@ def record(role):
         'management': ('12012:12012','/opt/calibration',['management'],[],64,16),
         'link_create': ('0:0','/bin/sh',['-eu','-c',interface.CREATE+'\nprintf OK'],['NET_ADMIN'],128,32),
         'link_remove': ('0:0','/bin/sh',['-eu','-c',interface.REMOVE+'\nprintf OK'],['NET_ADMIN'],128,32),
-        'setup': ('0:0','/bin/bash',['/opt/fixture/loopback.sh'],['NET_ADMIN'],64,16),
+        'setup': ('0:0','/bin/bash',['-ec',SETUP],['NET_ADMIN'],64,16),
         'meter': ('0:0','/opt/meter',[],['NET_RAW'],64,4)
     }[role]
     host = dict(NetworkMode='none' if target else 'container:'+TARGET,LogConfig={'Type':'none'},
@@ -40,6 +41,8 @@ def record(role):
     if role in ('target','storage'):
         host.update(ShmSize=128*1024*1024,Sysctls={'net.ipv4.ip_unprivileged_port_start':'53'},
                     Tmpfs={'/tmp':'rw,noexec,nosuid,nodev,size=384m,mode=1777'})
+    if role=='target':
+        host['Sysctls'].update({'net.ipv4.ip_forward':'0','net.ipv6.conf.all.forwarding':'0'})
     return [CID,IMAGE,'created',user,executable,arguments,[],host]
 
 
@@ -86,6 +89,17 @@ class RuntimeTests(unittest.TestCase):
         data[6] = None
         data[-1]['CapAdd'] = ['CAP_NET_RAW']
         inspect('meter',data)
+
+    def test_exact_setup_script_and_forwarding(self):
+        for changed in ('setup','net.ipv4.ip_forward','net.ipv6.conf.all.forwarding'):
+            role = 'setup' if changed=='setup' else 'target'
+            data = record(role)
+            if role=='setup':
+                data[5][-1]+='\ntrue'
+            else:
+                data[-1]['Sysctls'][changed]='1'
+            with self.assertRaises(rr.RightsError):
+                inspect(role,data)
 
     def test_only_pinned_link_scripts(self):
         for role,other in [('link_create','link_remove'), ('link_remove','link_create')]:

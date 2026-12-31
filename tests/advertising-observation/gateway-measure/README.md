@@ -49,6 +49,42 @@ jooksuga. See ei ole sõltumatu allkiri. Kontroll hõlmab käivitatava tõmmise
 kõiki kihte. Ehitaja eraldi vahemälu, masina kogu tarkvara, pakettide
 turvanõrkuste audit ning pilve õigused jäävad sellest välja.
 
+## A3. Võrgureeglid ja marsruudid enne tööluba
+
+Põhikonteineris on ainus liides lo. IPv4 ja IPv6 edastus on välja lülitatud.
+IPv4 marsruuditabelis on neli kohalikku kirjet, sealhulgas ainult selles
+võrguruumis kasutatav katseaadress. IPv6 ainus marsruut on ::1. Ühegi
+tabeli kaudu ei ole lubatud välisteed. Seitse IPv4 ja neli IPv6 reeglit
+peavad vastama täpselt kinnitatud järjekorrale, sihtidele ja kasutajatele.
+
+- Ajutine seadistaja kontrollib IPv4 luba kohalikule avajale ja eraldi
+  kontrollprotsessile. Ta keelab nelja rolli ja kontrollprotsessi IPv6
+  marsruudivaliku isegi kohaliku aadressi korral. Enne keelukatseid
+  peab eraldi kasutaja saama samale kohalikule aadressile marsruudi.
+  Marsruudi küsimine tuumalt ei saada veebipäringut.
+- Enne seadistaja eemaldamist peab kogu nftablesi tabelite loend olema
+  tõendatult tühi. Mõlema protokolli vanade filtritabelite register peab
+  olema tühi või mooduli puudumine eraldi kinnitatud. Kontroll eeldab
+  lühiajalise seadistaja olemasolevat NET_ADMIN õigust. Rollid ja hilisem
+  lugeja seda õigust ei saa. Aktiivse töö ajal filtritabeleid ei loeta.
+- Pärast seadistaja eemaldamist ja enne katsevõtmeid ning baasi loetakse
+  aadressid, edastus, mõlema protokolli reeglid ning kõigi tabelite
+  marsruudid. Sama tehakse uuesti enne kummagi tööloa saatmist (G ja H).
+  Mõlemad lugemised peavad kuuluma samale konteinerile ja võrguruumile.
+  Teist lugemist võrreldakse ka rollide sõltumatu jälgija andmetega.
+- Kuus veaproovi muudavad ühe värske lugemise privaatset koopiat vahetult
+  enne tööluba. Mõlema protokolli korral proovitakse välisteed, lubamatut
+  kõrgema prioriteediga reeglit ja puuduvat reegliloendit. Mõõtja,
+  näidisserver ja nelja rolli lõpetamine peavad kinnitama null tööluba,
+  tööpaketti, ühendust ja päringut. Kõik proovid nõuavad alg- ja
+  lõppkontrolli, logide kontrolli ja koristust. Katsevõrku ei lisata
+  veaproovide jaoks ühtki uut liidest ega marsruuti.
+
+A2 kogemuse põhjal on ka kompilaatori ajutised failid ehituse ajal
+mälukettal. Kihiräsid ei muutu. Jooks nõuab nii A2, A3 kui ka kogu
+katsekomplekti lõpetamise tõendit. Konteineri kontroll ei tõenda
+pilvemasina tulemüüri, teenusepakkuja võrgureegleid ega püsivat seiret.
+
 ## Katseharu, tõendid ja Verceli eelvaated
 
 GitHub Actions käivitab töö `Offline gateway meter` iga kord, kui saadad

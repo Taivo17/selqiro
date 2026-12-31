@@ -10,7 +10,7 @@ from image_inventory import inventory, reason
 from image_layers import ID, Stop, context_digest, digest, fingerprint, need
 
 
-PIN = '8eacdd433bd150a7a9c406b1030f4f8a02ee6da3cffff07f235dee4374c030ac'
+PIN = '8633c68229769064dffd0d2d569aed718cc33b82971c2d51e04b1dd281e13289'
 CATALOG = Path(__file__).with_name('image_catalog.json')
 TICKET = 'SELQIRO_CHECKED_IMAGE'
 
