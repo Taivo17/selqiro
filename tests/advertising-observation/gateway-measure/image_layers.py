@@ -79,6 +79,8 @@ def finding(captured,reason,path):
         public = 'local_tool'
     elif path.startswith('usr/bin/'):
         public = 'distribution_tool'
+    if path.startswith(('usr/','opt/')) and re.fullmatch('[a-zA-Z0-9._+/@-]{1,140}',path):
+        public = path
     item = (captured['index'],reason,public)
     if item not in captured['findings']:
         captured['findings'].add(item)
@@ -93,16 +95,23 @@ def file_hash(stream, name, size, captured):
     sha = hashlib.sha256()
     previous = b''
     remaining = size
+    pem = False
+    elf = False
     while remaining:
         block = stream.read(min(remaining, 256*1024))
         need(block,'incomplete')
         if PRIVATE.search(previous+block):
-            finding(captured,'key',name)
+            pem = True
+        if remaining==size:
+            elf = block.startswith(b'\x7fELF')
         previous = block[-144:]
         sha.update(block)
         if keep:
             data.extend(block)
         remaining -= len(block)
+    if pem or name.endswith('/.npmrc'):
+        finding(captured,'key' if pem else 'npm',name)
+        print(f'A2_FLAG elf={int(elf)} size={size} sha256={sha.hexdigest()}')
     if name in (STATUS,LOCK):
         captured[name] = bytes(data)
     if name in ('etc/shadow','etc/shadow-'):
@@ -198,6 +207,10 @@ def collect(image,root):
                         reader = gzip.GzipFile(fileobj=raw) if raw.peek(2)[:2]==b'\x1f\x8b' else raw
                         entries = read_layer(reader,expected,captured,i<len(base))
                     summaries.append({'entries':len(entries),'sha256':fingerprint(entries)})
+                    if i<len(base):
+                        print('A2_FLAG base_rights=%d special=%d writable=%d' % (i+1,
+                              sum(bool(r[3]&0o6000) or any('security.capability' in k for k in r[6]) for r in entries.values()),
+                              sum(r[0]!='32' and bool(r[3]&2) for r in entries.values())))
                     if i>=len(base):
                         added.append(entries)
                 except Stop as exc:
