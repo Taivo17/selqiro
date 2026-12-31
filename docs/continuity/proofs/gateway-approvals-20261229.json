@@ -1,0 +1,350 @@
+{
+  "scope": "Selqiro · varasema reklaamikinnituse kehtivus ja vaatlusloa tagasilugemine välisvõrguta konteineris",
+  "commit": "f15793fc12baccf03d2d54965e955d2d447c39c5",
+  "tree": "d6f6fe18bda726427802b78823de9b8a4887cda2",
+  "branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "run_id": 52493616486,
+  "attempt": 1,
+  "job_id": 162397698809,
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52493616486/job/162397698809",
+  "conclusion": "success",
+  "image": "sha256:4768e683a838233fefe96159f02fa9df99a7f887cd0f97395a478ab8a8815e83",
+  "proof_range": "CASE duplicate kuni MEASURE_PASS koos mõlema reaga. Iga rea algusest on eemaldatud UTC ajatempel ja sellele järgnev tühik. UTF-8 ja LF ka viimase rea järel.",
+  "line_count": 500,
+  "lines_sha256": "17054e0cae67f0c21994d5eae9b0161ea599ed95eecd7b254255fa900e63a7d5",
+  "file_sha256": {
+    "tests/advertising-observation/gateway-measure/README.md": "c6d99fb8554b7f5a54c4e52c9a81fa790eee9d168fbb12d291833f3816c46e39",
+    "tests/advertising-observation/gateway-measure/approval.mjs": "f11e434b8f2c421c5fe64eca9ff9bbd19254892cac3d989e87149f6553acb8c7",
+    "tests/advertising-observation/gateway-measure/approval_probe.py": "bdf49d5676206831b6092d31230af163ea2936ceeccbe471ef4fc7bb37b413f5",
+    "tests/advertising-observation/gateway-measure/calibration.c": "cadba3ce39b30a6d8be310e5ef63787df2886863a2a445f3f0eccb7322543379",
+    "tests/advertising-observation/gateway-measure/calibration.py": "ab39b1b9eb3177502a5f730c2d5db3663f0f3691186ca202356b31caddd275b3",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/container.sh": "35089cefe77ea4c6a55bdc57adf4378779fbf7dbd2bf314c2d85c8cd3d121ad5",
+    "tests/advertising-observation/gateway-measure/driver.py": "1a17ccb3363ff510052871dcac15c1a235bbcd453ba4da7d9c64edc54bd1a5d2",
+    "tests/advertising-observation/gateway-measure/driver_io.py": "d3c4f998952dedb179129a371bda6ea241a2b9fb282d3df7d878ac7b4ad2943b",
+    "tests/advertising-observation/gateway-measure/fixture_owners.py": "beb073faff19281317ef901f30eacb8990390aed404b0396ceff39057d1b91df",
+    "tests/advertising-observation/gateway-measure/instrument.py": "16a5615eb0e510f35699e610361fc5c9d7bbb146129f3a2bfbbbfe577f551fee",
+    "tests/advertising-observation/gateway-measure/ledger.py": "1292f2c03c2a408e7406bd9ee84e7d2ebf45ae4d5796c865132171cefe6750e0",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "a03bebfa2bd4b5950cb47d680aebc9f7f2ac86c52de44af8b161966375f14513",
+    "tests/advertising-observation/gateway-measure/meter.c": "7d7a675c09ce8c33d04783bead39388b022fb9497242307d4094f5b74263be63",
+    "tests/advertising-observation/gateway-measure/redirect_cases.py": "829c0168959fd8d508b1cc144d2065bc2e4a3e0963ee917047cbc1dcad3fcd80",
+    "tests/advertising-observation/gateway-measure/redirect_evidence.cjs": "248223375fad75e10157750e1501e9c6431ab6d13094bb21612907b108b8a997",
+    "tests/advertising-observation/gateway-measure/redirect_policy.cjs": "81722f0a8b80658cfab457f75d1da5b98b7623a67443e2ad0acfc29142cde956",
+    "tests/advertising-observation/gateway-measure/redirect_trial.py": "9a098924dd984c588964efb84ed7d283fd1c94b28f9174d63ece0db630c02d0b",
+    "tests/advertising-observation/gateway-measure/role_trace.py": "8b9c84390c757c57459dc9c2c55aa4bc45e4b05384f7a1f32846d53fbd5968f2",
+    "tests/advertising-observation/gateway-measure/stage_approval.py": "b104ac60f249c66e779a541a0dca73a91c4445e2fa23172b3508912323db5f45",
+    "tests/advertising-observation/gateway-measure/test_approval.py": "db03446e20171e80b4067f4897d86dcdee0f9bd303d996e840904b5985f8c742",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    "tests/advertising-observation/gateway-measure/test_ledger.py": "5c273fd65e999bc9b46055c41f1ecd4887501e8811c2b64e0541a911699fd8f1",
+    "tests/advertising-observation/gateway-measure/test_redirect.cjs": "ef2a03bf5f825bf039971da352d8eff07bac252128f6768b8b3aff6542a54178",
+    "tests/advertising-observation/gateway-measure/test_redirect.py": "3f73bc548cb853ba63f35022d135311a5221663968c127abdcbf981ad35c5d95",
+    "tests/advertising-observation/gateway-measure/test_trace_stream.py": "f2095df5cc28ca336deb3f679bc8134cc51488f4dcb4cd7fe4e7dc3fa9db65b2",
+    "tests/advertising-observation/gateway-measure/trace_stream.py": "a5f5b6765df637d1b399e133ee1190244949cdced9ca299a1fcc7f0230857197",
+    "tests/advertising-observation/gateway-measure/trace_trials.py": "fdba95407525194b011228d855b5ab270cd93eadb94acef5eb2ca2db1d7e59a3",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/watch.c": "1e15777d01eeeea74709c6915a9b24ffd807d8b4eda9b6b3b37ef639bdddfdd6",
+    "tests/advertising-observation/gateway-measure/watch_policy.h": "f9bdf2070c38b9f5f94892165d4bcf577849df9c42eb5187e5787850e8bbb759",
+    "tests/advertising-observation/gateway-startup/owner.mjs": "9b4289095d8eb4ddd3199b429dadb360d023f4b040c8da3c24022942ccf2da76",
+    ".github/workflows/selqiro-gateway-measure.yml": "7c52661e9c138c5350ad3c1cd1ffa6e430ffe59f65889c4b2e62a35eb25683a9",
+    "src/server/advertising-destination/policy.ts": "5d5ba121c4295b4df90bd5b1c16f32d3264a2301d582f0176b49bf22c08dae37",
+    "src/entities/advertising-draft/model/reviewDestination.ts": "9d720004e3c0c05982dd6544df9e4d28386183a2d13f03cf06233f578bfa2dff",
+    "src/entities/advertising-draft/model/destination.ts": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871",
+    "src/entities/advertising-draft/model/protocol.ts": "a672e9f665fb5aeaf7a33fbdfdc8a6cd7a268920a313c40ec38f3d905121a94f",
+    "src/entities/advertising-link-safety/model/protocol.ts": "ec79d08fc311f0daffb07f43578558255a42d23d0f2fd6b935edb12e921df28d"
+  },
+  "approval_fixture_source": "58c8ca412f1577c7345b7296f3df9b983dc8a214",
+  "cases": [
+    {
+      "case": "duplicate",
+      "outcome": "WATCH_STOP_PASS case=duplicate grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "missing_trace",
+      "outcome": "WATCH_STOP_PASS case=missing_trace grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "missing_mid",
+      "outcome": "WATCH_STOP_PASS case=missing_mid grants=1 valid_get=1 handoffs=0 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "missing_end",
+      "outcome": "WATCH_STOP_PASS case=missing_end grants=1 valid_get=1 handoffs=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "normal",
+      "outcome": "SPLIT_PASS body=59 result=manual_review_required",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=6 action=replay state=CURRENT",
+        "APPROVAL_CHECK index=7 action=inspect state=CURRENT"
+      ],
+      "approval": "APPROVAL_PASS state=CURRENT decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=20 rx=20 tx=20 drops=0"
+    },
+    {
+      "case": "missing_pre",
+      "outcome": "CAL_STOP phase=pre missing=1 grants=0 valid_get=0 released_results=0 retries=0",
+      "pre": "missing",
+      "post": "not_started"
+    },
+    {
+      "case": "before",
+      "outcome": "METER_STOP missing_ack grants=0 packets=0 requests=0",
+      "pre": "ok",
+      "post": "meter_killed"
+    },
+    {
+      "case": "pending",
+      "outcome": "HELD_PASS grants=1 valid_get=1 http_bytes=0 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed"
+    },
+    {
+      "case": "partial",
+      "outcome": "HELD_PASS grants=1 valid_get=1 body=32 declared=59 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed"
+    },
+    {
+      "case": "late",
+      "outcome": "LATE_PASS grants=1 valid_get=1 handoffs=0 retries=0 final_meter=unavailable",
+      "pre": "ok",
+      "post": "meter_killed"
+    },
+    {
+      "case": "silent",
+      "outcome": "SILENT_PASS omitted=1 grants=1 valid_get=1 handoffs=0 retries=0 final_meter=mismatch",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "missing_post",
+      "outcome": "CAL_STOP phase=post missing=1 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "missing"
+    },
+    {
+      "case": "reset",
+      "outcome": "B6_STOP reason=counter-reset observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "unattributed",
+      "outcome": "B6_STOP reason=unattributed observer_exit=70 roles_exit_zero=4 grants=1 valid_get=1 released_results=0 retries=0",
+      "pre": "ok",
+      "post": "ok"
+    },
+    {
+      "case": "redirect_origin",
+      "outcome": "REDIRECT_STOP case=redirect_origin status=301 reason=origin_changed grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_origin status=301 reason=origin_changed publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_local",
+      "outcome": "REDIRECT_STOP case=redirect_local status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_local status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_http",
+      "outcome": "REDIRECT_STOP case=redirect_http status=303 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_http status=303 reason=invalid_location publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_metadata",
+      "outcome": "REDIRECT_STOP case=redirect_metadata status=307 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_metadata status=307 reason=invalid_location publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_loop",
+      "outcome": "REDIRECT_STOP case=redirect_loop status=308 reason=redirect_loop grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_loop status=308 reason=redirect_loop publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_network_path",
+      "outcome": "REDIRECT_STOP case=redirect_network_path status=302 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_network_path status=302 reason=invalid_location publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_port",
+      "outcome": "REDIRECT_STOP case=redirect_port status=307 reason=invalid_location grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_port status=307 reason=invalid_location publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=hold state=HELD",
+        "APPROVAL_CHECK index=6 action=replay state=HELD",
+        "APPROVAL_CHECK index=7 action=inspect state=HELD"
+      ],
+      "approval": "APPROVAL_PASS state=HELD decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "redirect_relative",
+      "outcome": "REDIRECT_STOP case=redirect_relative status=302 reason=trace_required grants=1 tcp=1 tls=1 valid_get=1 extra_connections=0 extra_requests=0 analyzer_bytes=0 broker_results=0 approvals=0 retries=0",
+      "decision": "REDIRECT_REJECT case=redirect_relative status=302 reason=trace_required publishable=0 can_navigate=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=5 action=inspect state=CURRENT",
+        "APPROVAL_CHECK index=6 action=replay state=CURRENT",
+        "APPROVAL_CHECK index=7 action=inspect state=CURRENT"
+      ],
+      "approval": "APPROVAL_PASS state=CURRENT decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "meter": "METER_PASS syn=1 forbidden=0 unexpected=0 packets=17 rx=17 tx=17 drops=0"
+    },
+    {
+      "case": "approval_changed",
+      "outcome": "APPROVAL_STOP case=approval_changed grants=0 tcp=0 tls=0 valid_get=0 packets=0 handoffs=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=edit state=STALE",
+        "APPROVAL_CHECK index=5 action=inspect state=STALE",
+        "APPROVAL_CHECK index=6 action=replay state=STALE",
+        "APPROVAL_CHECK index=7 action=inspect state=STALE"
+      ],
+      "approval": "APPROVAL_PASS state=STALE decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0"
+    },
+    {
+      "case": "approval_restored",
+      "outcome": "APPROVAL_STOP case=approval_restored grants=0 tcp=0 tls=0 valid_get=0 packets=0 handoffs=0 approvals=0 retries=0",
+      "pre": "ok",
+      "post": "ok",
+      "approval_checks": [
+        "APPROVAL_CHECK index=0 action=prepare state=CURRENT",
+        "APPROVAL_CHECK index=2 action=restore state=STALE",
+        "APPROVAL_CHECK index=5 action=inspect state=STALE",
+        "APPROVAL_CHECK index=6 action=replay state=STALE",
+        "APPROVAL_CHECK index=7 action=inspect state=STALE"
+      ],
+      "approval": "APPROVAL_PASS state=STALE decisions=1 lookup_jobs=1 reservations=1 new_grants=0 replayed=1 reread=1 published=0",
+      "tree": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0"
+    }
+  ],
+  "aggregate": "MEASURE_PASS before_grant_stop=1 pending_stop=1 partial_stop=1 late_stop=1 silent_stop=1 normal=1 missing_pre_stop=1 missing_post_stop=1 missing_trace_stop=1 duplicate_stop=1 missing_mid_stop=1 missing_end_stop=1 reset_stop=1 unattributed_stop=1 redirect_stop=8 approval_edit_stop=2",
+  "python_tests": 19,
+  "containers_removed": 72,
+  "canary_controls": 384,
+  "canary_arrivals": 0,
+  "limitations": [
+    "Tõmmise ehituseks kasutati võrku. Rollide töö ajal oli ainult kohalik liides.",
+    "Testis kasutati Selqiro ülevaatuse ja salvestamise SQL-i, vaatlusloa kandidaati ning ajutise andmebaasi blokeeringut. Kontod, reklaam, halduri toiming ja Lookup-vastus olid sünteetilised.",
+    "Halduri sisukinnitus ei ole õigus reklaami avaldada ega linki avada. Ohtliku suunamise puhul säilis sama sisu ajalooline kinnitus. Algse aadressi tõend ja vaatlusluba kaotasid kehtivuse.",
+    "Katse hõlmab tuvastatud ümbersuunamist. Pidevat seiret, halduri kasutajaliidest ega Productionit ei kontrollitud.",
+    "Muudatused salvestati enne esimest võrguluba. Poolelioleva päringu ajal tehtud muudatust ega katsebaasi taaskäivitamist siin ei katsetatud."
+  ],
+  "js_check": "REDIRECT_UNIT_PASS policy=1 malformed=9 invalid_decisions=6 stream=1",
+  "acceptance": {
+    "initial_review": "Ülevaatus on kinnitatud ja algne vaatlusluba loetav. Ühekordse broneeringu tähtaeg pole möödunud. Sisukinnitus üksi ei anna avaldamisõigust.",
+    "changed": "Sama domeeni teise tee salvestamine muudab vana otsuse ja broneeringu kasutuskõlbmatuks. Algse aadressi taastamine uue versioonina ei taasta vana õigust.",
+    "held": "Seitsme ohtliku suunamise puhul andis lüüs eitava otsuse. Katsejuht rakendas ajutises PostgreSQL-is algsele sihtlingile blokeeringu. Sisukinnitus jäi salvestatud versioonile alles. Varasem lingikontroll aegus ja broneeringut enam lugeda ei saanud.",
+    "comparison": "Sama päritoluga suhteline suunamine vajab uut tõendit. Algsele aadressile ei seatud ohu tõttu blokeeringut. Teist päringut ei saadetud. Otsese 200 vastuse ainus tulemus oli käsitsi ülevaatamise soovitus.",
+    "replay": "Igas 11 katses tagastas sama toimingutunnus varasema otsuse. Uut otsust, lingikontrolli ega broneeringut ei tekkinud. Lõppseis kontrolliti uue andmebaasiühenduse kaudu."
+  },
+  "approval_summary": {
+    "cases": 11,
+    "edit_stale": 2,
+    "unsafe_redirect_held": 7,
+    "controls_current": 2,
+    "decision_replays": 11,
+    "fresh_connection_rereads": 11,
+    "new_reservations": 0,
+    "additional_gets": 0,
+    "published": 0
+  }
+}
