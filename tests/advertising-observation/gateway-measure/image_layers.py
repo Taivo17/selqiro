@@ -119,9 +119,16 @@ def read_layer(src, expected, captured, base=False):
             need(item.isfile() or item.isdir() or item.islnk() or item.issym(), 'special')
             attrs = {k:v for k,v in item.pax_headers.items() if k not in ('mtime','atime','ctime')}
             if not base:
-                if item.mode & 0o6000 or any('security.capability' in k for k in attrs) or (
-                        not item.issym() and item.mode & 2):
-                    raise Stop('privilege')
+                # Fixed diagnostics only. Never publish paths from the archive.
+                if item.mode & 0o6000:
+                    raise Stop('special_mode')
+                if any('security.capability' in k for k in attrs):
+                    raise Stop('capability')
+                if not item.issym() and item.mode & 2:
+                    kind = 'directory' if item.isdir() else 'file'
+                    if path in ('tmp','var/tmp','var/lock','run/lock') and item.isdir():
+                        kind = path.replace('/','_')
+                    raise Stop('writable_'+kind+'_'+format(item.mode,'o'))
             sha = ''
             if item.isfile():
                 with archive.extractfile(item) as f:

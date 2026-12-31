@@ -183,7 +183,7 @@ def publish(operation):
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','image_probe','runtime_rights','trace_trials','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
