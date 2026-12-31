@@ -132,6 +132,15 @@ class LayerOriginTests(unittest.TestCase):
                 with self.assertRaises(Stop):
                     index.observe(sequence[-1],{'b':regular()})
 
+    def test_archive_root_is_never_an_extra_file(self):
+        index = LayerIndex()
+        layer = {'.':directory(),'item':regular()}
+        self.assertEqual(index.observe(1,layer),{})
+        self.assertEqual(index.observe(2,layer),{'item':1})
+        self.assertIn('.',layer)
+        with self.assertRaises(Stop):
+            index.observe(3,{'.':regular()})
+
     def test_paths_must_be_unambiguous(self):
         for path in ('a//b','a/./b','a/../b','/a','a/'):
             with self.subTest(path=path),self.assertRaises(Stop):

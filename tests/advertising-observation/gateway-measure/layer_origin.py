@@ -24,6 +24,11 @@ class LayerIndex:
         need(number==self.depth+1, 'layer_order')
         removed, opaque, leaves = set(),set(),set()
         for key,row in rows.items():
+            # A tar archive may describe its own root. It remains in the
+            # raw commitment, but can never count as a duplicate path.
+            if key=='.':
+                need(row[0]==DIRECTORY and not row[5], 'root_type')
+                continue
             parts = key.split('/')
             need(not any(p in ('','.','..') for p in parts)
                  and not any(p.startswith('.wh.') for p in parts[:-1]),'ambiguous_path')
@@ -51,7 +56,7 @@ class LayerIndex:
 
         matches,store = {},{}
         for key,row in rows.items():
-            if marker(key) or any(p in leaves or (p not in rows and p in lower
+            if key=='.' or marker(key) or any(p in leaves or (p not in rows and p in lower
                                   and lower[p][1][0]!=DIRECTORY) for p in parents(key)):
                 continue
             store[key] = (number,row)
