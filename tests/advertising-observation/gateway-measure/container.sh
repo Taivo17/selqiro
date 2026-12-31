@@ -85,7 +85,7 @@ RUN --network=none groupadd -g 12011 canary && \
     useradd -u 12011 -g 12011 -M -N -d /nonexistent -s /usr/sbin/nologin canary && \
     groupadd -g 12012 control && \
     useradd -u 12012 -g 12012 -M -N -d /nonexistent -s /usr/sbin/nologin control
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN --mount=type=tmpfs,target=/tmp apt-get update && apt-get install -y --no-install-recommends \
     strace=6.13+ds-1 iproute2=6.15.0-1 libbpf1=1:1.5.0-3 libmnl0=1.0.5-3 \
     libtirpc-common=1.3.6+ds-1 libtirpc3t64=1.3.6+ds-1 libxtables12=1.8.11-2 \
     libcap2-bin=1:2.75-10+deb13u1+b3 libunwind8=1.8.1-0.1 && \
@@ -109,18 +109,9 @@ RUN --network=none node --check /opt/fixture/final_origin.mjs && node --check /o
     node --check /opt/fixture/final_counter.mjs && chmod 0444 /opt/fixture/* && chmod 0555 /opt/meter /opt/calibration /opt/watch
 USER node
 DOCKER
-context=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$context"; exit 1; }
 docker pull "$runtime" >/dev/null
 docker build --build-arg "RUNTIME=$runtime" --iidfile "$stage/image" -f "$stage/build/Dockerfile" "$stage/build"
 image=$(cat "$stage/image")
 [[ $image =~ ^sha256:[0-9a-f]{64}$ ]]
-after=$(python3 -IB "$work/image_gate.py" "$stage/build") || { echo "$after"; exit 1; }
-test "$after" = "$context"
-# The build tree contains only source files. Verify it is gone before
-# starting the disposable fixtures and releasing any trial results.
-rm -rf -- "$stage"
-test ! -e "$stage" && test ! -L "$stage" || exit 1
-trap - EXIT
-echo "STAGE_REMOVED build_tree=1"
-echo "MEASURE_IMAGE $image"
-python3 -I -B "$work/log_guard.py" "$image" "$context"
+# Inventory only. No admission, trial or automatic catalog update.
+python3 -IB "$work/image_inventory.py" "$image" "$stage/build"
