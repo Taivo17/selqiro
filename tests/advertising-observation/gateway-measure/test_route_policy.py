@@ -14,6 +14,7 @@ from network_setup import SETUP
 import route_policy as policy
 import route_probe
 from route_policy import RouteStop
+from test_inheritance import verified_inheritance
 
 
 def tables():
@@ -35,6 +36,7 @@ def verified_network(case,t):
     t.filter_namespace = t.watch.namespace = 727
     read = case.enterContext(patch.object(policy,'read_tables',side_effect=lambda trial:tables()))
     policy.record(t)
+    verified_inheritance(case,t)
     return read
 
 

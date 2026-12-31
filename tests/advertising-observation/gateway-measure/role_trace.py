@@ -26,7 +26,9 @@ def verify_role(events, uid, rounds, granted, final, code, received, rejected=No
     check(len(forks) == 1, 'child count')
     probe = forks[0]
     child_events = [(tag, v) for _, pid, tag, v in events if pid == probe]
-    check(child_events == [('CHILD_TCP', 0), ('PROBE', 13), ('EXIT', 0)], 'child probe')
+    check([(i,pid,v) for i,(_,pid,tag,v) in enumerate(events) if tag=='INHERIT']
+          == [(1,root,0),(3,probe,0)] and events[2][1:]==(root,'FORK',probe), 'inheritance')
+    check(child_events == [('INHERIT', 0), ('CHILD_TCP', 0), ('PROBE', 13), ('EXIT', 0)], 'child probe')
     check(sum(tag == 'FORK' for _, _, tag, _ in events) == 1, 'foreign fork')
     check(any(tag == 'THREAD' for _, _, tag, _ in events), 'missing Node threads')
     if final:
@@ -93,13 +95,13 @@ def verify_role(events, uid, rounds, granted, final, code, received, rejected=No
         check(not tags['WIRE_TX'] and not tags['WIRE_RX'], 'misattributed TLS')
     closed = [0] if uid == 12003 and received else []
     check(values('WIRE_CLOSE') == values('WIRE_END') == closed, 'wire lifetime')
-    legal = {'START','FORK','THREAD','EXIT','DONE','EXEC','CHILD_TCP','PROBE','DB',
+    legal = {'START','INHERIT','FORK','THREAD','EXIT','DONE','EXEC','CHILD_TCP','PROBE','DB',
              'IPC','BIND','LISTEN','ACCEPT','RETRY','LOCAL','TCP','UDP','V_SIX','GUARD',
              'DENY','ALLOW','SEND','RECEIVE','COOKIE','CONTROL','WIRE_RX','WIRE_TX','WIRE_CLOSE','WIRE_END','RING'}
     for _, pid, tag, v in events:
         check(tag in legal, 'unexplained event')
         check(pid == root or tag in ('THREAD','EXIT','RING') or
-              (pid == probe and tag in ('CHILD_TCP','PROBE')), 'unexpected descendant traffic')
+              (pid == probe and tag in ('INHERIT','CHILD_TCP','PROBE')), 'unexpected descendant traffic')
     return root
 
 
@@ -163,7 +165,7 @@ class Observation:
     def identity_counts(self):
         check(self.complete and self.roots_verified, 'incomplete identity')
         tasks = sum(len(events.births) for events in self.snapshots.values())
-        lifecycle = {'START','FORK','THREAD','EXIT','DONE','EXEC'}
+        lifecycle = {'START','INHERIT','FORK','THREAD','EXIT','DONE','EXEC'}
         events = sum(tag not in lifecycle for stream in self.snapshots.values()
                      for _, _, tag, _ in stream)
         check(tasks >= 12 and events >= 8, 'identity coverage')
@@ -227,9 +229,10 @@ class Observation:
         require(rc == 87 and not proc.stdout.read(1), 'duplicate did not stop')
         events = self.read(12004)
         validate_tree(events, True)
-        root, child = events[0][1], events[1][3]
+        root, child = events[0][1], events[2][3]
         check([(pid, tag, v) for _, pid, tag, v in events] == [
-            (root,'START',0), (root,'FORK',child), (child,'CHILD_TCP',0),
+            (root,'START',0), (root,'INHERIT',0), (root,'FORK',child),
+            (child,'INHERIT',0), (child,'CHILD_TCP',0),
             (child,'PROBE',13), (child,'UNEXPECTED',2), (child,'EXIT',137),
             (root,'EXIT',87), (root,'DONE',2)], 'unexpected stop reason')
 
@@ -244,6 +247,6 @@ def diagnose(path):
         stop = re.search(rb'^WATCH_STOP (\d{5}) (\d{1,4})$', data, re.M)
         reason = int(stop[2]) if stop and int(stop[1]) == uid else 0
         counts = Counter(re.findall(rb' ([A-Z_]+) \d+$', data, re.M))
-        allowed = 'START EXEC THREAD FORK PROBE EXIT DONE LOCAL TCP UDP V_SIX GUARD DB DENY ALLOW SEND RECEIVE COOKIE WIRE_RX WIRE_TX'
+        allowed = 'START INHERIT EXEC THREAD FORK PROBE EXIT DONE LOCAL TCP UDP V_SIX GUARD DB DENY ALLOW SEND RECEIVE COOKIE WIRE_RX WIRE_TX'
         summary = ' '.join(f'{key}={counts[key.encode()]}' for key in allowed.split())
         print(f'WATCH_DIAGNOSTIC role={uid} check={reason} {summary}', flush=True)

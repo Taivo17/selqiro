@@ -14,6 +14,7 @@ from review_diagnostics import ReviewStop, review_failure
 import image_gate
 import image_probe
 import route_probe
+import inheritance_probe
 import route_policy
 import review_probe
 import identity_probe
@@ -189,7 +190,7 @@ def publish(operation):
         tb = error.__traceback__
         while tb:
             source = Path(tb.tb_frame.f_code.co_filename).stem
-            if source in {'log_guard','route_policy','route_probe','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
+            if source in {'log_guard','inheritance','inheritance_probe','route_policy','route_probe','image_probe','runtime_rights','trace_trials','driver_io','fixture_owners','calibration','role_trace','driver','admin_evidence','final_evidence','permit_evidence','cleanup_checks','storage_restart','cleanup_run','fixture_owners'}:
                 print(f'LOG_STOP source={source} line={tb.tb_lineno}')
             tb = tb.tb_next
         print('LOG_STOP report_withheld=1')
@@ -212,7 +213,9 @@ def main():
         check(check_live == image_probe.PASS)
         routes = route_probe.verify(image,env)
         check(routes == route_probe.PASS)
-        return check_live + routes + run_with_probe(image,env)
+        inherited = inheritance_probe.verify(image,env)
+        check(inherited == inheritance_probe.PASS)
+        return check_live + routes + inherited + run_with_probe(image,env)
 
     return receipt + supervised(sys.argv[1],checked_run)
 

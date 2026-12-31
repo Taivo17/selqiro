@@ -82,6 +82,7 @@ class InterruptionTests(unittest.TestCase):
             with self.subTest(condition=condition), patch.object(driver,'send') as send:
                 t = self.trial()
                 t.stopped = False
+                t.watch.complete = False
                 t.procs.clear()
                 t.boundaries = ['pre']
                 t.checks, t.grants = 3, 0

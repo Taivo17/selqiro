@@ -30,6 +30,7 @@ from interface_ledger import Inventory
 from runtime_rights import check_container
 from image_gate import require_ticket, grant_check
 import route_policy
+import inheritance
 from network_setup import SETUP
 from management_binding import Attribution
 from management_trial import overlap
@@ -260,6 +261,7 @@ class Trial(FixtureOwners):
             require(self.grants == 0 and self.boundaries == ['pre'], 'invalid grant')
             grant_check(self)
             route_policy.before_grant(self)
+            inheritance.before_grant(self)
             if self.approval is not None:
                 self.approval.authorize(self)
             self.grants += 1

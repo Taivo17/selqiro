@@ -49,6 +49,36 @@ jooksuga. See ei ole sõltumatu allkiri. Kontroll hõlmab käivitatava tõmmise
 kõiki kihte. Ehitaja eraldi vahemälu, masina kogu tarkvara, pakettide
 turvanõrkuste audit ning pilve õigused jäävad sellest välja.
 
+### Pärandatud failid ja ühendused
+
+Enne rolli loomist lubab `watch` endal ainult kolme eraldi toru. Pärast
+veavoo suunamist seadmesse `/dev/null` kontrollib vaatleja peatatud rolli
+ja tema ühte tegelikku alamprotsessi enne kummagi esimest jätkamist.
+Kontroll hõlmab kõiki avatud deskriptoreid, ka neid, mis alles programmi
+vahetusel sulguksid. Sisend ja väljund peavad vastama vaatleja samadele
+torudele. Lisafail, sokkel, puuduv kirje või lugemisviga lõpetab vaatluse.
+
+Alamprotsess peab saama keeldu tähistava `EACCES` tulemuse võtme, andmekausta
+ja `PG_VERSION` avamisel ning andmebaasi kohaliku sokli kirjutusõiguse
+kontrollimisel. Põhiprotsess kontrollib ka tegeliku kohaliku ühenduse keeldu.
+Katse ei loe võtme ega andmebaasi sisu. Rollide omavahelised kanalid luuakse
+alles pärast alamprotsessi lõppu. Hiljem lubatakse ainult sama avatud failide
+tabelit jagavaid lõimi.
+
+Enne mõlemat loa andmise teed loeb `inheritance.py` nelja vaatleja jäljed
+uuesti. Iga rolli ja alamprotsessi tõend peab sobima algusaja, juhtgrupi,
+võrguruumi ja senise sündmuste järjekorraga. Vastuolu peatab töö enne
+kinnitust ja loasõnumit. Varasem korras tulemus ei asenda puuduvat lugemist.
+
+Eraldi võrdlusproovides pärib iga katsekonto alamprotsess kord tavalise
+kahjutu faili ja kord kohaliku sokli. Sama kontrollija peab need mõlemad
+tuvastama ning lubatud algseisu ära tundma. Kahes nelja rolliga veakatses
+eemaldatakse värske jälje koopiast üks alamprotsessi tõend või muudetakse
+ühe põhiprotsessi tulemust. Algjälgi kasutatakse sulgumise kontrolliks.
+`INHERIT_LIVE` eeldab mõlemal korral null tööluba, tööpaketti ja päringut,
+mõõtja eel- ja järelkontrolli ning koristust. Need proovid hõlmavad ainult
+selle välisvõrguta katse fikseeritud protsessipuud.
+
 ## A3. Võrgureeglid ja marsruudid enne tööluba
 
 Põhikonteineris on ainus liides lo. IPv4 ja IPv6 edastus on välja lülitatud.

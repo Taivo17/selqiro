@@ -78,8 +78,8 @@ def audit_rejection(trial, mode):
             require(old is None or events.extends(old), 'changed rejected history')
             validate_tree(events, True)
             if mode == 'missing_trace':
-                require(gap == 3 and events[2][2:] == ('CHILD_TCP', 0) and
-                        events[gap][2:] == ('EXIT', 0) and events[2][1] == events[gap][1],
+                require(gap == 5 and events[4][2:] == ('CHILD_TCP', 0) and
+                        events[gap][2:] == ('EXIT', 0) and events[4][1] == events[gap][1],
                         'wrong child loss')
             else:
                 require(events[gap][2:] == ('WIRE_END', 0) and events[gap][1]==events[0][1]
