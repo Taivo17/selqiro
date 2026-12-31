@@ -62,6 +62,28 @@ def copies(n,rows,lower,drift):
     return result
 
 
+def replay(n,lower,reference):
+    # Compare observed extra entries to the last visible object at that
+    # same path, even if this build did not repeat the record. Never
+    # construct a layer from a witness or count an absent path as equal.
+    matched = set()
+    for path,(prior,row) in lower.items():
+        key = fingerprint(path)
+        if key not in reference:
+            continue
+        need(key not in matched and prior<n and path not in NORMALIZED and not marker(path)
+             and row[0] in (FILE,DIRECTORY) and not row[5] and
+             not any(p in lower and lower[p][1][0]!=DIRECTORY for p in parents(path)),'prior')
+        result = dict(layer=n,kind='file' if row[0]==FILE else 'dir',lower=prior,
+                      size=row[4],entry=key,record=fingerprint([path,row]))
+        result['identical'] = result['record']==reference[key]
+        print('REPLAY_ROW',json.dumps(result,sort_keys=True,separators=(',',':')))
+        if result['identical']:
+            matched.add(key)
+    need(matched==reference.keys(),'prior_missing_or_changed')
+    return len(matched)
+
+
 def witness(layers,commitments,drift):
     need(len(layers)==len(commitments)==20,'witness_length')
     index,entries,scopes,visible = LayerIndex(),[],{},{}
@@ -73,6 +95,7 @@ def witness(layers,commitments,drift):
             for x in current:
                 print('ORIGIN_ROW',json.dumps(x,sort_keys=True,separators=(',',':')))
             scope,opaque = deletion_scope(n,rows,index.visible,drift)
+            need(replay(n,index.visible,ORDINARY[n])==len(ORDINARY[n]),'replay')
             matches = index.observe(n,scope)
             need(all(x['differences'] or x['entry'] in {fingerprint(k) for k in matches}
                      for x in current),'invisible_copy')

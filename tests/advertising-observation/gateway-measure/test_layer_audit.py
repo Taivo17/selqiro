@@ -53,6 +53,16 @@ class Comparison(unittest.TestCase):
         with self.assertRaises(image_gate.Stop):
             audit.check_raw(self.expected,added,self.expected)
 
+    def test_a_clean_build_can_verify_only_the_same_path_and_record(self):
+        path = 'test'
+        expected = {fingerprint(path):fingerprint([path,regular()])}
+        lower = {path:(1,regular())}
+        self.assertEqual(provenance.replay(2,lower,expected),1)
+        for previous in [{},{'else':(1,regular())},{path:(1,regular(b'two'))},
+                         {path:(2,regular())}]:
+            with self.assertRaises(image_gate.Stop):
+                provenance.replay(2,previous,expected)
+
     def test_summary_cannot_silently_drop_a_change(self):
         vis = dict.fromkeys(audit.DELTA, 'test')
         scopes = {i:12 if i==16 else 0 for i in audit.DELTA}
