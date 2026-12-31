@@ -1,47 +1,58 @@
 <!-- GENERATED from docs/continuity/CURRENT_STATE.json; do not edit independently. -->
 # Selqiro — praegune tööüleandmine
 
-Seisukirje: 24.12.2026 Europe/Tallinn — reklaami sihtlehe vaatluslubade piirid
+Seisukirje: 31.12.2026 Europe/Tallinn — mõõtmisharu ehituse eelkontroll
 
 ## Praegune checkpoint
 
-74b7117 on Productionis. Ühekordsele sihtlehe vaatlusloale lisandusid tööharus reklaamija, hosti ja portaali mahu- ning sageduspiirid. Arvestus läbis kohaliku PostgreSQL-i katsed. Portaal seda veel ei kasuta.
+Ehitaja eelkontroll on mõõtmisharus. Sobimatu masin peatus enne Selqiro ehitamist. Praegune käsk kontrollib ainult ehitust.
 
 ## Lähtekood ja tõendi piir
 
-- **Paigaldatud commit:** 74b711759bb5ccea4715cbef556b4a432df8e724, puu 593588174d15d6c0b4e6d0097c35daa034ef837a.
-- **Vastuvõtt:** docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json
-- **Tööharu:** work/reklaami-vaatluspiirid-20261224 jätkab b18b799e2fce9a52a7a07421bdf841e27ddf92a0. Uus advertising-observation-v1 on paigaldamata.
-- **Andmebaas:** advertising-lookup-budget-v1 on kinnitatud. 500 broneeringut UTC päevas kõigi reklaamide peale kokku. Kustutamine kohta tagasi ei anna. 20 piir konto kohta kasutab seniseid tööde andmeid.
-- **Katsepiirid:** Reklaamija 1 luba minutis ja 10 viimase 24 tunni jooksul, sama host 1 luba 5 minutis ja 20 viimase 24 tunni jooksul, portaal 10 luba minutis ja 200 viimase 24 tunni jooksul. Kõik piirid on libisevad.
+- **Mõõtmisharu:** work/reklaami-turvaluusi-mootmine-20261228 · c2822e017f25d953fe416583cb6c3b2fdc19a1fa.
+- **Alus:** de3c48995361762a6ad56132797ac4ba1824c8a5 ja katseharu võrdlus 7247f7ca86f9476ec991e0d38b7c7449f2fc875c.
+- **Tööjärg:** work/reklaami-turvaluusi-ehitaja-mootmine-toend-20261231.
+- **Katse:** [Tööloata eelkontroll](https://github.com/Taivo17/selqiro/actions/runs/53002895264/job/164114481511) ja docs/continuity/proofs/gateway-measure-builder-20261231.json.
 
 ## Tegelik kohalik katse
 
-- Maci 190/190 testi, üleandmiskontroll ja värske Next.js 16.4.6 build läbisid. Kinnitatud on üks SQL-kirjutus ning eraldi ainult lugemisega tagasilugemine. Kõik kolm SQL-käsku vastasid väljastatud paki mallidele.
-- b18b799 kontrollija ja ühekordse loa katsed läbisid varem 72/72. Eraldi 4 klienditesti kinnitasid, et värskendamine ja aegumine uut kontrolli ei alusta.
-- Uus arvestus läbis 35/35 isoleeritud PostgreSQL-i testi ja testifailide ESLinti. 12 sõltumatust taotlusest said loa 10, sama hosti neljast üks ja ühe konto kahest profiilist üks. Kustutamine kohta ei vabastanud. Piir peatas kontrollija enne DNS-i. Matkitud võrk, välispäringuid ei tehtud.
+- GitHubis sobis 3 masinat. Kõigi 6 vahemäluta ehituse 20 kihti ja 39 086 kirjet vastasid kinnitatud loendile. Peatatud masinaid oli 1.
+- Läbisid 191 Pythoni testi, kolm Node’i kontrolli ja 20 kohalikku koondkontrolli juhtu. Lüüsi käivitusi ja töölube oli null. Varasemad 44 põhikatset selles etapis ei käivitunud.
 
 ## Production / kasutajaliides
 
-- 74b7117 on põhiharus ja Vercelis Ready / Production. 24.12 kasutaja kolmel pildil olid „Sisu heaks kiidetud“, „Sihtlink vajab uut kontrolli“ ning eraldi kontrolli- ja värskendamisnupud. Nähtav seis sobib. Pildid ei tõenda klikke, võrgupäringute arvu ega kulu.
-- 22.12 õnnestus teadaolevate ohtude kontroll ja sisu heakskiit. Lingikontrolli tulemus on aegunud. Reklaami „Pilt ja tekst“ sobituse vastavus ülevaataja vaates, andmebaasi CPU ja logide järelkontroll on kinnitamata.
-- Vaatluslubade SQL-i ei paigaldatud. Päris sihtlehe vaatlust, suunamiste lisakontrolle, avalikku reklaami ja makseid pole avatud. Ühendamata on eraldatud käituskeskkond ja töövahendus.
+- GitHubi main ja Verceli Production jäid versioonile 13b9032e5f707b5fab7655f3a4d0894835c065c3. Production oli Ready. Katseharu eelvaade jäi ehitamata. Mac ja Selqiro andmebaas jäid muutmata. Pilveressursse ei loodud.
 
 ## Üks järgmine töö
 
-Katseta kontrollija käivitamist eraldatud protsessis kohalike näidisandmetega. Veendu, et protsess ei saa portaali saladusi ega võtta ühendust väljaspool lubatud katsekeskkonda.
+Seo mõõtmisharus kontrollitud tõmmise tunnus käivitusega. Kontrolli enne 44 välisvõrguta põhikatset, et vahetatud tõmmise või puuduva tõendi korral lüüs ei käivitu. Pilvekatset ei alustata.
 
-**Peatumisel:** Ära korda 74b7117 paigaldust ega Lookup-päringut. Uus tööharu pole paigalduskäsk. Ära anna portaali serverile reklaamijate veebilehtede avamise õigust.
+**Peatumisel:** Ära loo pilveressursse ega ava välislinke. Ära korda varasemaid paigaldusi, Lookup-päringuid ega muutmata katseid. Mõõtevea järel ei anta uut luba ega väljastata tulemust.
 
 ## Loe ainult vajalikku
 
-- docs/continuity/CURRENT_STATE.json — tööjärje ainus seisukirje.
+- docs/continuity/proofs/gateway-measure-builder-20261231.json — eelkontroll. docs/continuity/proofs/gateway-builder-20261231.json — ehitaja. docs/continuity/proofs/gateway-layer-origin-20261231.json — kihid. docs/continuity/proofs/gateway-inheritance-20261231.json — päritud õigused. docs/continuity/proofs/gateway-a3-20261231.json — võrk. docs/continuity/proofs/gateway-a2-20261231.json — tõmmis ja õigused. docs/continuity/proofs/gateway-management-20261231.json ja docs/continuity/proofs/gateway-b2-20261231.json — haldusliiklus ja liideste arvestus. docs/continuity/proofs/gateway-b1-20261231.json — algusajad ja juhtgrupp.
+- docs/continuity/proofs/gateway-review-diagnostics-20261231.json — vea tuvastamine ja logide privaatsus.
+- docs/continuity/proofs/gateway-previews-20261231.json — Verceli piirang ja turvakatse.
+- docs/continuity/proofs/gateway-c5-20261231.json — õigused ja kadunud kinnituse tagasilugemine.
+- docs/continuity/proofs/gateway-c4-20261230.json — lõpplehe loendur ja teise reklaami kinnitus.
+- docs/continuity/proofs/gateway-c3-20261230.json — sama loa kasutamine, tühistamine ja katkestused.
+- docs/continuity/proofs/gateway-c2-20261230.json — lüüsi käivituse ja TLS-i tõrked.
+- docs/continuity/gateway-readiness-20261230.md — üheksa tingimuse hinnang enne C2–C5 katseid.
+- docs/continuity/proofs/gateway-cleanup-20261230.json — koristuse ja sundpeatuse kontroll.
+- docs/continuity/proofs/gateway-log-privacy-20261229.json — andmebaasi, protsessijälgede ja katsearuande kontrollid.
+- docs/continuity/proofs/gateway-shared-url-20261229.json — kahe sama aadressiga reklaami kontrollid ja tõendi piirid.
+- docs/continuity/proofs/gateway-recheck-20261229.json — nelja järelkontrolli tulemused ja kinnituse tagasilugemine.
+- docs/continuity/proofs/gateway-interruption-20261229.json — kaks katkestuskohta ja avariitaaste tõend.
+- docs/continuity/proofs/gateway-approvals-20261229.json — sisukinnituse ja vaatlusloa katsed ning mõõtetulemused.
+- docs/continuity/proofs/gateway-redirects-20261229.json — ümbersuunamiste otsused, loendurid ja logi.
+- docs/continuity/proofs/gateway-ledger-20261229.json — B6 katseversioon, logi ja lõppnäidud.
+- docs/continuity/proofs/gateway-processes-20261229.json — nelja rolli ja nende järglaste jälgimine.
+- tests/advertising-observation/gateway-measure/README.md — vaatlus ja tõendi piirid.
+- docs/continuity/proofs/gateway-b3-20261228.json — mõõtja alg- ja lõppkontroll.
 - docs/continuity/proofs/advertising-lookup-budget-accepted-20261224.json — eraldi vastuvõtutõendid.
 - supabase/releases/advertising-observation-v1/README.md — vaatluslubade arvestus, piirid ja kohalikud katsed.
 - docs/architecture/advertising-observation-20261224.md — sihtlehe kontrollija ja järgmise etapi piirid.
-- docs/architecture/advertising-destination-20261224.md — otselingi ja ümbersuunamiste reeglid.
-- supabase/releases/advertising-lookup-budget-v1/README.md — päevane päringupiir.
-- docs/continuity/proofs/advertising-link-safety-checked-20261224.md — senine kasutuskatse.
 
 ## Säilivad piirid
 
@@ -79,7 +90,7 @@ Katseta kontrollija käivitamist eraldatud protsessis kohalike näidisandmetega.
 
 ## Keskkond
 
-- Web Risk kasutab privaatseid serveriseadeid GOOGLE_WEB_RISK_API_KEY ja SELQIRO_AD_LINK_CHECK_ENABLED=1. 24.12 ei loetud ega muudetud nende väärtusi. Arveldust ja teenuse tegelikku kulu ei kontrollitud Google’i kontol.
+- Prooviehitus toimus võrguta. Aluse ja sõltuvuste hankimiseks oli vaja võrku. Pilve õigusi ja võrku ei kontrollitud.
 
 ## Ajalugu (mitte praegused käsud)
 

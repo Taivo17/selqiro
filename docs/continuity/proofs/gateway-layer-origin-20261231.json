@@ -1,0 +1,659 @@
+{
+  "scope": "Selqiro · kuue tõmmisekihi 26 lisakirje päritolu",
+  "date": "2026-12-31 Europe/Tallinn",
+  "previous_evidence": "7b3636d6e0a862efca27cd44818878499ffc5b9f",
+  "baseline": "de3c48995361762a6ad56132797ac4ba1824c8a5",
+  "baseline_branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "commit": "f518f9861969899a18c8b5bec73a3a59404c62aa",
+  "tree": "b8eb99a93df2a0d28d5d978d145a6f32fcd0072d",
+  "branch": "work/reklaami-turvaluusi-katse-20261231",
+  "changed": [
+    ".github/workflows/selqiro-gateway-measure.yml",
+    "tests/advertising-observation/gateway-measure/container.sh",
+    "tests/advertising-observation/gateway-measure/image_layers.py",
+    "tests/advertising-observation/gateway-measure/layer_audit.py",
+    "tests/advertising-observation/gateway-measure/layer_origin.py",
+    "tests/advertising-observation/gateway-measure/layer_reference.py",
+    "tests/advertising-observation/gateway-measure/layer_witness.py",
+    "tests/advertising-observation/gateway-measure/test_layer_audit.py",
+    "tests/advertising-observation/gateway-measure/test_layer_origin.py"
+  ],
+  "workflow_base": "58c8ca412f1577c7345b7296f3df9b983dc8a214",
+  "checkout_depth": 64,
+  "run_id": 52998536015,
+  "run_url": "https://github.com/Taivo17/selqiro/actions/runs/52998536015",
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52998536015/job/164098612623",
+  "conclusion": "success",
+  "grants": 0,
+  "role_starts": 0,
+  "python_tests_per_build": 34,
+  "builds": 3,
+  "raw_exact": 2,
+  "raw_denied": 1,
+  "finding": "Kinnitatud loendiga võrreldes sisaldas üks lõppehitus 26 lisakirjet. Tuvastati kuus faili- ja kaheksa kataloogikordust ning 12 uue kataloogi märki, mis ei varjanud varasemaid kirjeid. Tarkvarakomponentide lisandumist, kadumist ega muutumist võrdluses ei leitud.",
+  "counts": {
+    "expected": 39086,
+    "observed": 39112,
+    "extra": 26,
+    "file_copies": 6,
+    "directory_copies": 8,
+    "opaque_markers": 12,
+    "hidden_entries": 0,
+    "unchanged_common_records": 557,
+    "common_deletions_with_header_differences": 12
+  },
+  "layers": [
+    {
+      "layer": 12,
+      "reference": 31,
+      "observed": 32,
+      "missing": 0,
+      "changed_deletion_headers": 0,
+      "extra": 1,
+      "file_copies": 1,
+      "directory_copies": 0,
+      "extra_opaque_markers": 0
+    },
+    {
+      "layer": 14,
+      "reference": 103,
+      "observed": 104,
+      "missing": 0,
+      "changed_deletion_headers": 0,
+      "extra": 1,
+      "file_copies": 0,
+      "directory_copies": 1,
+      "extra_opaque_markers": 0
+    },
+    {
+      "layer": 15,
+      "reference": 13,
+      "observed": 14,
+      "missing": 0,
+      "changed_deletion_headers": 0,
+      "extra": 1,
+      "file_copies": 1,
+      "directory_copies": 0,
+      "extra_opaque_markers": 0
+    },
+    {
+      "layer": 16,
+      "reference": 356,
+      "observed": 376,
+      "missing": 0,
+      "changed_deletion_headers": 12,
+      "extra": 20,
+      "file_copies": 3,
+      "directory_copies": 5,
+      "extra_opaque_markers": 12
+    },
+    {
+      "layer": 17,
+      "reference": 49,
+      "observed": 50,
+      "missing": 0,
+      "changed_deletion_headers": 0,
+      "extra": 1,
+      "file_copies": 0,
+      "directory_copies": 1,
+      "extra_opaque_markers": 0
+    },
+    {
+      "layer": 20,
+      "reference": 17,
+      "observed": 19,
+      "missing": 0,
+      "changed_deletion_headers": 0,
+      "extra": 2,
+      "file_copies": 1,
+      "directory_copies": 1,
+      "extra_opaque_markers": 0
+    }
+  ],
+  "catalog": {
+    "path": "tests/advertising-observation/gateway-measure/image_catalog.json",
+    "sha256": "d4cbc264c43b4f612d75fa27672d481bbeb16033e89529819f63014653a96406",
+    "changed": false,
+    "raw_gate_changed": false
+  },
+  "original": {
+    "commit": "a7c2d681df2a97084881996ad2673bfe2c594df9",
+    "job": 164083843071,
+    "link": "https://github.com/Taivo17/selqiro/actions/runs/52994126112/job/164083843071",
+    "conclusion": "failure",
+    "archive_available": false,
+    "observed_entry_pairs": 46,
+    "pair_fingerprint": "5e216702762ab244e1fbe09bd4a4a34df0dec649514f0582229cda215e085194",
+    "source_limits": "Algne tõmmis polnud säilinud. Kõigi kuue kihi loendurid ja jaotus ülemiste kataloogide vahel kattusid. 12. ja 15. kihi 46 lühendatud tee- ja kirjeräsi paari kattusid. Täielik võrdlus puudutab uuesti ehitatud tõmmiseid."
+  },
+  "jobs": [
+    {
+      "job": 164098611987,
+      "link": "https://github.com/Taivo17/selqiro/actions/runs/52998536015/job/164098611987",
+      "started": "2026-12-31T16:20:56Z",
+      "ended": "2026-12-31T16:21:57Z",
+      "conclusion": "success",
+      "image": "sha256:2b1477c0e8735ef2b8bce8b8c5eefb2976d4c4eaf6ca710a10b7589855f7e073",
+      "catalog": "d4cbc264c43b4f612d75fa27672d481bbeb16033e89529819f63014653a96406",
+      "chain": "e74979e2a3ce56793287f92f5afada1cec66c0b13648590af61149db10db28a8",
+      "common_deletions": 12,
+      "different": 0,
+      "entries": 39086,
+      "extra": 0,
+      "grants": 0,
+      "historical_sample": null,
+      "inventory": "923b5cf73c6414250d16c00baa959f4501fa55f21d40e178e6ce194eb4d6c1a1",
+      "opaque": 0,
+      "raw": "exact",
+      "repeated": 0,
+      "role_starts": 0,
+      "visible": {
+        "12": "4f59ff5a7d3c0598d2851ce74d6aa8a19d1921c457172639a4b1a1ecb68a8e0b",
+        "14": "8cffcf7671d2174ffcafd1515d7668728068692d612d5769dfcc1ae228ef6d80",
+        "15": "101d1259c45918ef5633b7038d7e390183595bba548a74e889b156ed700197a3",
+        "16": "c828caec3d21790a6479d1ea1c4b212c30a49c4ae9e6d094f0d0530368c9193f",
+        "17": "1d3b7cc29d902fbabbbb8cc05da8e5a568c43eae4014a5d858ace8e45d62080c",
+        "20": "9aaa1749cf9695f5d6b19ffb17502c481ec2980a9ca1b5ce3f0954e03cb34405"
+      },
+      "marker_check": {
+        "deletions": 12,
+        "opaque": 0,
+        "prior_hidden": 0,
+        "headers": [
+          [
+            [
+              "30",
+              0,
+              0,
+              0,
+              false,
+              0
+            ],
+            12
+          ]
+        ]
+      },
+      "replay_matches": 14,
+      "log_marker_hits": {
+        "creative": 0,
+        "address": 0,
+        "identity": 0
+      }
+    },
+    {
+      "job": 164098612373,
+      "link": "https://github.com/Taivo17/selqiro/actions/runs/52998536015/job/164098612373",
+      "started": "2026-12-31T16:20:57Z",
+      "ended": "2026-12-31T16:21:57Z",
+      "conclusion": "success",
+      "image": "sha256:5021a1c126a77a164d5f780b6e49263fbc7aa9c2d2f07ac1e9a1403e4dd67627",
+      "catalog": "d4cbc264c43b4f612d75fa27672d481bbeb16033e89529819f63014653a96406",
+      "chain": "56a344cc47f614e946cc417a4ff3d94a3e885e582e6dc795abd8769158bb062a",
+      "common_deletions": 12,
+      "different": 0,
+      "entries": 39086,
+      "extra": 0,
+      "grants": 0,
+      "historical_sample": null,
+      "inventory": "923b5cf73c6414250d16c00baa959f4501fa55f21d40e178e6ce194eb4d6c1a1",
+      "opaque": 0,
+      "raw": "exact",
+      "repeated": 0,
+      "role_starts": 0,
+      "visible": {
+        "12": "4f59ff5a7d3c0598d2851ce74d6aa8a19d1921c457172639a4b1a1ecb68a8e0b",
+        "14": "8cffcf7671d2174ffcafd1515d7668728068692d612d5769dfcc1ae228ef6d80",
+        "15": "101d1259c45918ef5633b7038d7e390183595bba548a74e889b156ed700197a3",
+        "16": "c828caec3d21790a6479d1ea1c4b212c30a49c4ae9e6d094f0d0530368c9193f",
+        "17": "1d3b7cc29d902fbabbbb8cc05da8e5a568c43eae4014a5d858ace8e45d62080c",
+        "20": "9aaa1749cf9695f5d6b19ffb17502c481ec2980a9ca1b5ce3f0954e03cb34405"
+      },
+      "marker_check": {
+        "deletions": 12,
+        "opaque": 0,
+        "prior_hidden": 0,
+        "headers": [
+          [
+            [
+              "30",
+              0,
+              0,
+              0,
+              false,
+              0
+            ],
+            12
+          ]
+        ]
+      },
+      "replay_matches": 14,
+      "log_marker_hits": {
+        "creative": 0,
+        "address": 0,
+        "identity": 0
+      }
+    },
+    {
+      "job": 164098612623,
+      "link": "https://github.com/Taivo17/selqiro/actions/runs/52998536015/job/164098612623",
+      "started": "2026-12-31T16:20:56Z",
+      "ended": "2026-12-31T16:21:44Z",
+      "conclusion": "success",
+      "image": "sha256:d1dc9036cc27c9bb984ce24066e21d1d37721c61799c82d35cf8ef2de61ca848",
+      "catalog": "d4cbc264c43b4f612d75fa27672d481bbeb16033e89529819f63014653a96406",
+      "chain": "afce1d5cef1d185e7c3d13565f8eed215e8440fd7ef73054df6833e1bd42c47d",
+      "common_deletions": 12,
+      "different": 0,
+      "entries": 39112,
+      "extra": 26,
+      "grants": 0,
+      "historical_sample": "5e216702762ab244e1fbe09bd4a4a34df0dec649514f0582229cda215e085194",
+      "inventory": "87f0cb10cd9a484bef6c7b2afb1f0b59770696c9916a3af1fbbe9c56ea7f998a",
+      "opaque": 12,
+      "raw": "denied",
+      "repeated": 14,
+      "role_starts": 0,
+      "visible": {
+        "12": "4f59ff5a7d3c0598d2851ce74d6aa8a19d1921c457172639a4b1a1ecb68a8e0b",
+        "14": "8cffcf7671d2174ffcafd1515d7668728068692d612d5769dfcc1ae228ef6d80",
+        "15": "101d1259c45918ef5633b7038d7e390183595bba548a74e889b156ed700197a3",
+        "16": "c828caec3d21790a6479d1ea1c4b212c30a49c4ae9e6d094f0d0530368c9193f",
+        "17": "1d3b7cc29d902fbabbbb8cc05da8e5a568c43eae4014a5d858ace8e45d62080c",
+        "20": "9aaa1749cf9695f5d6b19ffb17502c481ec2980a9ca1b5ce3f0954e03cb34405"
+      },
+      "marker_check": {
+        "deletions": 12,
+        "opaque": 12,
+        "prior_hidden": 0,
+        "headers": [
+          [
+            [
+              "30",
+              0,
+              0,
+              384,
+              false,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              "30",
+              0,
+              0,
+              384,
+              true,
+              0
+            ],
+            11
+          ],
+          [
+            [
+              "30",
+              0,
+              0,
+              493,
+              false,
+              0
+            ],
+            12
+          ]
+        ]
+      },
+      "replay_matches": 14,
+      "log_marker_hits": {
+        "creative": 0,
+        "address": 0,
+        "identity": 0
+      }
+    }
+  ],
+  "method": [
+    "Kolm eraldi GitHubi käivitusmasinat ehitasid sama sisendi ja sama retseptiga. Töövoog käivitas ainult ehituse ja tõmmise lugemise. Käivitustõendit ei väljastatud. Diagnostika edukus sisaldab nõuet, et kinnitamata tõmmise töötlemine tavakontrollis peatub.",
+    "Kõigi 20 kihi baitide räsi kontrolliti vastava ehituse DiffID vastu. Kihtide võrdluses kasutati kinnitatud sisuloendit. Kõigi 466 Debiani ja 15 katserakenduse npm-paketi loendid, seaded, ehitusajalugu ning rollide ja abiprogrammide failide koond kattusid.",
+    "Võrdlusaluse kuues kihis oli 569 kirjet. Kõigi 557 ühise tavalise kirje asukoht ja kirjeräsi kattusid. Ülejäänud 12 olid samade sihtidega kustutusmärgid, mille päiseandmed erinesid. Neid 12 ei liidetud lisakirjetele.",
+    "Iga tavalise lisakirje teed ja täielikku kirjet võrreldi sama tee viimase nähtava alumise kirjega. Kontrolliti tüüpi, omanikku, rühma, õigusi, suurust, lingivälja, laiendatud atribuute ja faili sisu. Neliteist vastet kinnitati kõigis kolmes lõppehituses, ka siis, kui lisakirjet ennast uuesti ei tekkinud.",
+    "12 lisandunud läbipaistmatuse märki asusid uutes kataloogides. Samal teel ega selle all ei olnud alumises kihis ühtki kirjet. Kustutamise mõju hinnati eraldi mälus, ühtegi linki ei järgitud. Kuue kihi järel arvutatud nähtavate kirjete räsid kattusid kõigis kolmes ehituses.",
+    "Algsed kontrollandmed jäid muutmata. 39 112 kirjega tõmmis sai enne ja pärast võrdlust sama keelu 12. kihi juures. Käivitusloendisse ei lisatud erandit."
+  ],
+  "historical_reproduction": {
+    "sources": [
+      "https://github.com/Taivo17/selqiro/actions/runs/52997616838/job/164095545554",
+      "https://github.com/Taivo17/selqiro/actions/runs/52997616838/job/164095545989",
+      "https://github.com/Taivo17/selqiro/actions/runs/52997616838/job/164095546059"
+    ],
+    "common_entry_fingerprints": {
+      "12": "38fc5e80ddf89d2574d7b92541182f456981317b8490e9e28220f7c079d68498",
+      "14": "065953e785d12413c8810ee22de2b4fc8ad06edf9fac6c7f3a08abb8f7637a0b",
+      "15": "c64bef0dab07a6114916628a23f5889d0fb449f119a9e137546678096e3a360a",
+      "16": "ce21a146870a6c996ccdfcdad9b24c7651dd12c781b9df9135e5ed907e97edaf",
+      "17": "9cf5523fdd44c3388726bf6291e2e1c63312d069c9e28d1d7d89be683d830eee",
+      "20": "dbbeea1cd3311337b248157d83f4dba42acd59e131801276ad6574feab921e9f"
+    },
+    "target_set_fingerprints": {
+      "deleted": "f477e1af86be5956662c0b7d93763a6be157b81f72aa3590a0e9ee21ef0aa2f0",
+      "opaque": "b0cf499d9be85b033394a5ccfcd9d1d914d96b9b7221fa05cc5fa9fb6e2a5d79"
+    },
+    "raw_reference": "923b5cf73c6414250d16c00baa959f4501fa55f21d40e178e6ce194eb4d6c1a1",
+    "raw_variant": "87f0cb10cd9a484bef6c7b2afb1f0b59770696c9916a3af1fbbe9c56ea7f998a"
+  },
+  "extra_entries": [
+    {
+      "entry": "30ccd2e25c891f8a8be5e237247a16545a288ec57f197761a98a70b0e36072e0",
+      "identical": true,
+      "kind": "file",
+      "layer": 12,
+      "lower": 1,
+      "record": "158b33186a326f977fbf61cc9f14936981e4e75820f9ad426020df2b062be835",
+      "size": 0
+    },
+    {
+      "entry": "9f5f0c94c6d779193fafbb0ae644379e70f056f522db890994017a1b759616d2",
+      "identical": true,
+      "kind": "dir",
+      "layer": 14,
+      "lower": 12,
+      "record": "998bceb22b802b0c968d81444ec6dfaa6bdc2ecf70cd42b7bbc348028f938ede",
+      "size": 0
+    },
+    {
+      "entry": "30ccd2e25c891f8a8be5e237247a16545a288ec57f197761a98a70b0e36072e0",
+      "identical": true,
+      "kind": "file",
+      "layer": 15,
+      "lower": 12,
+      "record": "158b33186a326f977fbf61cc9f14936981e4e75820f9ad426020df2b062be835",
+      "size": 0
+    },
+    {
+      "entry": "cc1f969c511dd031816acb3abc3db856538e9529171db4f17b95e007169dcadf",
+      "identical": true,
+      "kind": "dir",
+      "layer": 16,
+      "lower": 2,
+      "record": "df5c24aaba124ae296531609d4cacd0195172653e4d6505883343d2e41670a36",
+      "size": 0
+    },
+    {
+      "entry": "d471c79e51fa10357a946f1f220bb56bbc0bd7286e22f70ecb21f5daddbdf3c5",
+      "identical": true,
+      "kind": "file",
+      "layer": 16,
+      "lower": 1,
+      "record": "d62356a9c64de5dcbb12deefc71874668628b576a5203cab980c07f714dc5457",
+      "size": 0
+    },
+    {
+      "entry": "fdd97ea0d38595ea0db7b36eae56294279762902306a30115926b90ad4e14120",
+      "identical": true,
+      "kind": "dir",
+      "layer": 16,
+      "lower": 1,
+      "record": "6157f871fed94d737b39f9344e57da08b766168cab1a70b785f3e703ef0bc73c",
+      "size": 0
+    },
+    {
+      "entry": "345219a160d6d4c41ba34b898d1c1db438d3e948e87150338c4c1c904f90f97e",
+      "identical": true,
+      "kind": "file",
+      "layer": 16,
+      "lower": 1,
+      "record": "3b2b1ecb9493f8f917f4c099ed88152c68eadf025f572275e7b89d4b679e3db0",
+      "size": 0
+    },
+    {
+      "entry": "0fcb3db9e4d47a55f42ce3ab875d3591ee50808fd6eeddcc171a4fed639f6437",
+      "identical": true,
+      "kind": "dir",
+      "layer": 16,
+      "lower": 1,
+      "record": "554d43aac96c4fb56f2a18f118cfa5512315af56845129ab5c20559090317c6e",
+      "size": 0
+    },
+    {
+      "entry": "195ddc4dd5bdeaa8c4fcd6a97d3daffd6707dd23e74f446cfdc93650ae4e212e",
+      "identical": true,
+      "kind": "dir",
+      "layer": 16,
+      "lower": 2,
+      "record": "04247d9ad2b0aebbffcc3d0b09cef70727c0bb50c5cb46a14910268ddf7d2eaf",
+      "size": 0
+    },
+    {
+      "entry": "ada9b59f8bf96be206a523fd383af705717087cfce538ba23f8c84b380b720ad",
+      "identical": true,
+      "kind": "file",
+      "layer": 16,
+      "lower": 2,
+      "record": "392def19843802a83d8c6adba653a030e5418c806b23b3fc0767a9277632ee8f",
+      "size": 0
+    },
+    {
+      "entry": "d055e88e925b0a726ab53a82cc39581b1b474d0b147c08ce075df6304228be8c",
+      "identical": true,
+      "kind": "dir",
+      "layer": 16,
+      "lower": 2,
+      "record": "b6b3614cfe7db79b2438d0f48e65d19ef3801f7de79b67a472e3a458164b3a64",
+      "size": 0
+    },
+    {
+      "entry": "9f5f0c94c6d779193fafbb0ae644379e70f056f522db890994017a1b759616d2",
+      "identical": true,
+      "kind": "dir",
+      "layer": 17,
+      "lower": 16,
+      "record": "998bceb22b802b0c968d81444ec6dfaa6bdc2ecf70cd42b7bbc348028f938ede",
+      "size": 0
+    },
+    {
+      "entry": "9f5f0c94c6d779193fafbb0ae644379e70f056f522db890994017a1b759616d2",
+      "identical": true,
+      "kind": "dir",
+      "layer": 20,
+      "lower": 17,
+      "record": "998bceb22b802b0c968d81444ec6dfaa6bdc2ecf70cd42b7bbc348028f938ede",
+      "size": 0
+    },
+    {
+      "entry": "381d3ea9e66ac7d1ad77968211568a8eb312d8fabe3d10d2c5951c5eed0935cf",
+      "identical": true,
+      "kind": "file",
+      "layer": 20,
+      "lower": 12,
+      "record": "a92e7c5075c8571580895fe77af79d185c67a00de1724f3eaa3f858642f37e66",
+      "size": 7002
+    }
+  ],
+  "prior_attempts": [
+    {
+      "commit": "1596e5a62b5f1cd2fec9f13e32f30b23155ed8ef",
+      "run": "https://github.com/Taivo17/selqiro/actions/runs/52996857541",
+      "conclusion": "failure",
+      "description": "Kolm ehitust peatusid arhiivi juurkataloogi märgi juures. Eraldi test kinnitas, et juurkirje säilib toorvõrdluses ja seda ei arvestata lisakirjena.",
+      "grants": 0
+    },
+    {
+      "commit": "d3111c510c2880589d16ff0786d6d8b11574d825",
+      "run": "https://github.com/Taivo17/selqiro/actions/runs/52997125228",
+      "conclusion": "failure",
+      "description": "Kaks tõmmist vastasid loendile. Kolmandas peatus alumise kihi lugeja 16. kihi kustutusmärgi päise juures.",
+      "grants": 0
+    },
+    {
+      "commit": "76f210a6c8fb38e47358c39a749303999a190105",
+      "run": "https://github.com/Taivo17/selqiro/actions/runs/52997616838",
+      "conclusion": "failure",
+      "description": "Kahe kinnitatud ehituse kirjete räsid kattusid. Kolmandas kordus varasem muster. Selle töö käivituskontroll keeldus ja märgipäise kontroll peatus. Enne peatust jäädvustatud kirjete räsid võimaldasid teha võrdluse ülejäänud kahe ehitusega.",
+      "grants": 0
+    },
+    {
+      "commit": "fc9e55ad1f9f5bac3e9e2dc264d9747227c466bd",
+      "run": "https://github.com/Taivo17/selqiro/actions/runs/52998196934",
+      "conclusion": "success",
+      "description": "Kõik kolm ehitust vastasid loendile. Ilma kõrvalekalde kordumiseta ei saanud veel kõiki 14 kirjet selle töö põhjal liigitada. Lisati varasema kirje võrdlus ka täpse vastavusega ehituses.",
+      "grants": 0
+    }
+  ],
+  "limitations": [
+    "Ajatemplid ja lukustatud katsekontode paroolimuudatuse päeva number jäävad senise võrdluse järgi kõrvale. Neid kontofaile ei liigitatud kordusteks.",
+    "Tulemus käsitleb arhiivikirjeid ja kustutusmärkide sihte. Tõmmiseid ei käivitatud ega rakendatud töötava failisüsteemina. Märgipäiste erinevuse täpset ehitajapoolset põhjust pole tõendatud.",
+    "Katseharu ja selle töövoog on eraldi. Varasem nelja rolliga katseharu jäi muutmata. Pilvekatset ei alustatud. Production, Mac ja Selqiro andmebaas jäid muutmata."
+  ],
+  "vercel": {
+    "main": "13b9032e5f707b5fab7655f3a4d0894835c065c3",
+    "production": "13b9032e5f707b5fab7655f3a4d0894835c065c3",
+    "state": "READY",
+    "preview": [
+      [
+        "CANCELED",
+        "f518f9861969899a18c8b5bec73a3a59404c62aa"
+      ]
+    ],
+    "vercel": [
+      "success",
+      "Canceled by Ignored Build Step"
+    ]
+  },
+  "file_sha256": {
+    ".github/workflows/selqiro-gateway-measure.yml": "fa4445e1eb569c54406f271afeb539f3f4f38f6e28926af1eed6cbb98a1588b0",
+    "src/entities/advertising-draft/model/destination.ts": "597aca2d3311c66b6474f9f9f1b083214210cc4a111e535f20671a9ab00ca871",
+    "src/entities/advertising-draft/model/protocol.ts": "a672e9f665fb5aeaf7a33fbdfdc8a6cd7a268920a313c40ec38f3d905121a94f",
+    "src/entities/advertising-draft/model/reviewDestination.ts": "9d720004e3c0c05982dd6544df9e4d28386183a2d13f03cf06233f578bfa2dff",
+    "src/entities/advertising-link-safety/model/protocol.ts": "ec79d08fc311f0daffb07f43578558255a42d23d0f2fd6b935edb12e921df28d",
+    "src/server/advertising-destination/policy.ts": "5d5ba121c4295b4df90bd5b1c16f32d3264a2301d582f0176b49bf22c08dae37",
+    "tests/advertising-observation/gateway-measure/README.md": "f2a598ce57afb26e3e5b59f85485a8bcc99be7cd3f052e4e09aa6d5b1356ee60",
+    "tests/advertising-observation/gateway-measure/admin_access.mjs": "8735d9907c68b90e0404e63af246bf99b2780dbcf17bd16a34629077d98b05a2",
+    "tests/advertising-observation/gateway-measure/admin_decision.mjs": "d25971da0d9f17a959497d7ce1ecf18faad4bc3ac8134ab45edbd6f9975f6351",
+    "tests/advertising-observation/gateway-measure/admin_evidence.py": "3047b426dfbae9581c3e64ebe63d500fe3c337fc27c3ad2af0abc0160c83430e",
+    "tests/advertising-observation/gateway-measure/admin_trial.py": "8f404cf50ea3fed32af25cfb43ee8a415bb7c5612a22f5d1cb35cbcd5607a4fb",
+    "tests/advertising-observation/gateway-measure/approval.mjs": "23a5e82b8b1abe86818e70275c0def5490f8df48e367fb273fccbae768d4ca0d",
+    "tests/advertising-observation/gateway-measure/approval_probe.py": "daa7edfb26d220d5fc2dd06b6c6ae5501cd2f67d1ceeb63aa719048d043d1a41",
+    "tests/advertising-observation/gateway-measure/c2_cases.py": "9a7ed1f68b0aabfb49b64144b9475a7703d31ae46db737c8f525149d835c6017",
+    "tests/advertising-observation/gateway-measure/c2_trial.py": "29a00842b256de8e0f43856cf4341b5b6fe238ea1ae96f1d7e819615a859d8bc",
+    "tests/advertising-observation/gateway-measure/calibration.c": "f28b10183a75b517f4071b3b2107b522ceed4c204943ab22292f8689ed72794b",
+    "tests/advertising-observation/gateway-measure/calibration.py": "ab39b1b9eb3177502a5f730c2d5db3663f0f3691186ca202356b31caddd275b3",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/cleanup_checks.py": "fafacbc6351a06599389aeff042af91dd3749617dbd6e59eda47f6a926d9ced6",
+    "tests/advertising-observation/gateway-measure/cleanup_run.py": "7452032b529161cb3cb31f27c71114672092a9c21cbc513bcfa18faaecb80588",
+    "tests/advertising-observation/gateway-measure/container.sh": "ff0a98ce3625c8d643454c416b8b573b48be7f847b9fe04f6703bdf5fa8cf89e",
+    "tests/advertising-observation/gateway-measure/direct_binding.sql": "c4e7f18fb73bb518c7d78d27623199d221129a474a7e87c44f730c0b220e76b1",
+    "tests/advertising-observation/gateway-measure/direct_receipt.sql": "3da9bb48c67aca13c8415608a3f2bf196ad761758f30393bf93804c4c83a8ebb",
+    "tests/advertising-observation/gateway-measure/distinct_ad.mjs": "482fbecd92577ae36156963f6edaf70977b529406101242ca88d50e5925e66fb",
+    "tests/advertising-observation/gateway-measure/driver.py": "8655f896ce36c7d2c02a526e948b0cb2e774cf7c93cca25c4b5810aad0b1c6cb",
+    "tests/advertising-observation/gateway-measure/driver_io.py": "31ca3b7d5c9b791e0c6ae6c10e76c2cc7fb51f054bb78a0469cb791372328aa9",
+    "tests/advertising-observation/gateway-measure/final_counter.mjs": "eedd9c3ab2cce6ec4d08d25850e4e1aeaabc893cc273b4e42b9b22429901380d",
+    "tests/advertising-observation/gateway-measure/final_evidence.py": "96a563f1d0400d259e395b5391ee286e719f6351451838d68470586568c441ee",
+    "tests/advertising-observation/gateway-measure/final_origin.mjs": "b069016c73041e207011144f07b277056cb4cbd0d0406621cc77c44a36126198",
+    "tests/advertising-observation/gateway-measure/final_probe.mjs": "af307128086cb09e184189c18a6b50dfabd0df8e85d397bbc149ec99d422e8c2",
+    "tests/advertising-observation/gateway-measure/final_trial.py": "2d66f766c588151ebdecde9b74e3089a9ed60c52db174e4e928cdd48eb1fdec5",
+    "tests/advertising-observation/gateway-measure/fixture_owners.py": "f06e374ce97b2a6621467b3e41f9107b6ea4503f8847b8679e1b6435f533e1a9",
+    "tests/advertising-observation/gateway-measure/handoff_origin.mjs": "de91497fc1c3030203db7769cafb1ee400b6f920ca35e731611601090a23fe9d",
+    "tests/advertising-observation/gateway-measure/handoff_trial.py": "76005ba5ef085985536c63dc692bd39f3f70485490ab23dc025dbf05084f99f6",
+    "tests/advertising-observation/gateway-measure/identity_probe.py": "efd4833a71ea90c065cb43c12a1d505af29ae328fa95082ebe61f672806706a3",
+    "tests/advertising-observation/gateway-measure/image_catalog.json": "d4cbc264c43b4f612d75fa27672d481bbeb16033e89529819f63014653a96406",
+    "tests/advertising-observation/gateway-measure/image_gate.py": "ce21aa781b2c897571d37c410ac68866641894a85ba24d32d6b8eaa8d54b74f7",
+    "tests/advertising-observation/gateway-measure/image_inventory.py": "bf1f47c9b572f6dd1ac6b193bbefe88333d65c19e0287ce99e65717757d15acf",
+    "tests/advertising-observation/gateway-measure/image_layers.py": "5fe536f9b50ee94fcd3d0a3f8e5d2b3115eb2940c5233b3a0b55d748df1cc2b7",
+    "tests/advertising-observation/gateway-measure/image_probe.py": "f439b36de9cd1d66439f83171f54ae3ddf0aeedb71bed0877657c8d893724b10",
+    "tests/advertising-observation/gateway-measure/inheritance.py": "3fcc496eef1c5e002bc0addb52065b37d6d5f993ebc6d377c616a63d8d676d63",
+    "tests/advertising-observation/gateway-measure/inheritance_probe.py": "e7bb0745e08318f4b98e67bd68ef7ba7d72ac322224cb60e575e5773e38ed0d1",
+    "tests/advertising-observation/gateway-measure/instrument.py": "7182d0b277294860d96b509c511a69ad9991770dd55275aab421d94dd720fcf9",
+    "tests/advertising-observation/gateway-measure/interface_ledger.py": "13df89a9de468e39eec9c323d948d5e92f71733f2aeed15be3d608811eb30213",
+    "tests/advertising-observation/gateway-measure/interface_probe.py": "f33a08c0ab6d5cc09275ca258bfd43cd29a622f9f698cb051281184a96d6f932",
+    "tests/advertising-observation/gateway-measure/interruption.py": "2915094300f87df5dae7ae65f2db93cab91193280737f2b7b74f0409b9cfc211",
+    "tests/advertising-observation/gateway-measure/layer_audit.py": "f3dcbfe4a53d50094502b8a8c7e2beb97be5197092d4e48eaf0879c2e5393e42",
+    "tests/advertising-observation/gateway-measure/layer_origin.py": "9d1d67986733d65ef50bf671d8ea913cdcd785ac50699da809c36e5c9aca8c86",
+    "tests/advertising-observation/gateway-measure/layer_reference.py": "9c05480b2a933e9372e286f6c9f8c2c1d628744120ebc5599f32e058414b6bd0",
+    "tests/advertising-observation/gateway-measure/layer_witness.py": "561a81306d1589608ad2a7f63f8a9446c296a3e06746c487d5ed24ee3f556334",
+    "tests/advertising-observation/gateway-measure/ledger.py": "1451276a47f3710abd57cbdb1a63b6bd9f0cbc6909d70a2082bf567716dd41f6",
+    "tests/advertising-observation/gateway-measure/log_audit.py": "ae73a4395e8a2e5759cabe96b81998735961c0b418a3e2b306fe5dff70f104d7",
+    "tests/advertising-observation/gateway-measure/log_guard.py": "4b6d03712db6b4acaaf645c8ea3751dea74e3a9fa4075b9dec7579061c6051c9",
+    "tests/advertising-observation/gateway-measure/log_schema.py": "e62324fdfc041931d087af39851983ba61ecb266fcf6b9080370aff5f79c89cf",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/management.h": "874acec7350d32996dedbd22f4cf2f83c43c4ca7704aa3be23e12c4319717bbc",
+    "tests/advertising-observation/gateway-measure/management_binding.py": "d69527e8e0c017fa859a928e5cfc67a2e7c696e1c6339ecec7cb85ded3f50495",
+    "tests/advertising-observation/gateway-measure/management_probe.py": "9f7c851fd9d51cfb3f6628eaa24a5c8b05c0d67db39e998448e40658a2525f67",
+    "tests/advertising-observation/gateway-measure/management_trial.py": "39e722de0df900df43a80ed3a75953138e57987b4cee9eea8abdb2ddfe56323b",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "a03bebfa2bd4b5950cb47d680aebc9f7f2ac86c52de44af8b161966375f14513",
+    "tests/advertising-observation/gateway-measure/meter.c": "ab7c213c1f42ebd84c9572995b1154299ddc00d0c1b034bd8d38b8bb127911c0",
+    "tests/advertising-observation/gateway-measure/network_setup.py": "0f7f9b72e5ad420e8183687cb699c99c102526a3ed4e8f573490f4971fef05ea",
+    "tests/advertising-observation/gateway-measure/pending.mjs": "aba7dd64e33c73ce7a026c1b0dae9acae96eab2abca94265026ed62cc6772102",
+    "tests/advertising-observation/gateway-measure/permit_evidence.py": "dd1fb37630529a8d4f3d13ddcf291c2bc774f09798fcbd62fdd2f8976ca3daee",
+    "tests/advertising-observation/gateway-measure/permit_pair.mjs": "f225ea369462ecc00bfa6aaa1c07bfeed637900a4ac56faad53f4953a9ce1fb9",
+    "tests/advertising-observation/gateway-measure/permit_trial.py": "30ee1703730fefb14f20979b347449a9a233e0c30826db7aecea6d3536b86cff",
+    "tests/advertising-observation/gateway-measure/permit_withdrawal.mjs": "f6a740589b2ade94627115bf1073de7bdb743abab1eaafaeeecbfbc04137ff6f",
+    "tests/advertising-observation/gateway-measure/private_log.mjs": "9591df8aa82e11d70efadca1fa9d39154953e91a35cf80e26b3ff82cbd542792",
+    "tests/advertising-observation/gateway-measure/redirect_cases.py": "829c0168959fd8d508b1cc144d2065bc2e4a3e0963ee917047cbc1dcad3fcd80",
+    "tests/advertising-observation/gateway-measure/redirect_evidence.cjs": "248223375fad75e10157750e1501e9c6431ab6d13094bb21612907b108b8a997",
+    "tests/advertising-observation/gateway-measure/redirect_policy.cjs": "81722f0a8b80658cfab457f75d1da5b98b7623a67443e2ad0acfc29142cde956",
+    "tests/advertising-observation/gateway-measure/redirect_trial.py": "9a098924dd984c588964efb84ed7d283fd1c94b28f9174d63ece0db630c02d0b",
+    "tests/advertising-observation/gateway-measure/restart_owner.mjs": "3884d204e00f774356ce514a30d8b9ae8ea3003ea15668e4312853b8eee5673a",
+    "tests/advertising-observation/gateway-measure/review_check.mjs": "b8b5ad7e0e4dbc95e2475c21a776c9a190e68346ee9d79610b9b4a2d0ed9e732",
+    "tests/advertising-observation/gateway-measure/review_diagnostics.py": "227e75e6ff2169c52f880cd3ee0452fbe53aa827edeb2a161e1926f1d91fa8f2",
+    "tests/advertising-observation/gateway-measure/review_probe.py": "0d679f9b80dc841f5cbc47e4d0dd598cf50ef45695a5cae1b2b5599a9848a01c",
+    "tests/advertising-observation/gateway-measure/review_trial.py": "1ba758be582e3216cfc671c8793024b4a82f887bc3ff249c036129316f4fc857",
+    "tests/advertising-observation/gateway-measure/role_trace.py": "c281e7678c81fa1be7be4ed07de5e6ab01e1ca9cd4f020fe1b0dcce207d371b4",
+    "tests/advertising-observation/gateway-measure/route_policy.py": "6f1cba07badf0bfc2eba0b8e7e9497c4cb758c4a8263f0c6d1a930eb5f8db1ad",
+    "tests/advertising-observation/gateway-measure/route_probe.py": "e69a533b03a89bd34290b5184a3709244998dd7e6bf46e624bf1f1b199960bc5",
+    "tests/advertising-observation/gateway-measure/runtime_rights.py": "bd4e49d42955b11c9014a480092325913cf2a6fe08bea99bf19560d838ae044d",
+    "tests/advertising-observation/gateway-measure/second_ad.mjs": "9ff604e904830ac3918557218a5a1df75e21d0f033936c03b874163537faf7b6",
+    "tests/advertising-observation/gateway-measure/shared_url.mjs": "8fc10ba69315a4b2c3209c14e52193d500b5979f6023eabbd99cbf0c546d80d6",
+    "tests/advertising-observation/gateway-measure/stage_approval.py": "c2d291e60565580fce262b94dcf360d1ec01ce233db6c1d15b42a1430a69a9ef",
+    "tests/advertising-observation/gateway-measure/stage_preflight.py": "78edb657f6a4fe6d0407b3f4b66fe971cc01c696e59f67fe360079f2417cda76",
+    "tests/advertising-observation/gateway-measure/stage_review.py": "7aaab8d8ff95710e7ad4c996523bb16351bee7f8a42f3b560aaf3de9921deb94",
+    "tests/advertising-observation/gateway-measure/storage_restart.py": "3dad53ed88c4708a2263547d1b5c236fcaeb2f7b36245e7fee800e0213caf445",
+    "tests/advertising-observation/gateway-measure/test_admin_evidence.py": "b759b9958f4279ae70728bfe382ead4f4d10e588baabb12be1fc88a15dd2bc4b",
+    "tests/advertising-observation/gateway-measure/test_approval.py": "bae42e482875c66fa9a2cbfb711c5c46b88100f11cd90441e89e52c80039bd05",
+    "tests/advertising-observation/gateway-measure/test_c2.py": "b5a67c64613c9dfa52b004cab807849ce46f27a4e18f7834119d61969ed932fd",
+    "tests/advertising-observation/gateway-measure/test_c3.py": "f45f2768f54afeb7d5e2d6f0fd20f8f419a1c0808c27d7b567a79a26a625a1c9",
+    "tests/advertising-observation/gateway-measure/test_c4.py": "b94fcf334c6cbd9cae3e7b9dacc1d21e44221499da729537db1508e78f4ab449",
+    "tests/advertising-observation/gateway-measure/test_c5.py": "6d85ba653f961b0dec0ffebc0fef349ee6866374487865d4b999d5b979b7bce0",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    "tests/advertising-observation/gateway-measure/test_cleanup.py": "5ad3ccd5bf0a8377315297f9a3bb35e0f6c2176f49b4541d7d20fbc73cabbcf9",
+    "tests/advertising-observation/gateway-measure/test_final_counter.mjs": "e5bb6b59aa2d88ea86333190c3609044afd6e19371d50d2e8e6d656489ccd0cf",
+    "tests/advertising-observation/gateway-measure/test_final_evidence.py": "0231a0cde8b3357d7f1a471e029ec86b1794713657441041e06f7784adcbb086",
+    "tests/advertising-observation/gateway-measure/test_image_gate.py": "c381d09a3cf30837e8bc74bc4029ab47f89126959f3f0b5e8022b6a3b4039c80",
+    "tests/advertising-observation/gateway-measure/test_inheritance.py": "e58eba689fd7bfc61df70da20d58fd53af6d99e2962a363fea190bc099f13f51",
+    "tests/advertising-observation/gateway-measure/test_interfaces.py": "ca9f13d07ec1d2633a3002b6cacaf964675d58ffb852cd1eb5593fb4d805d3b1",
+    "tests/advertising-observation/gateway-measure/test_interruption.py": "3923b58e88424eb8dc127f7a1bd53844ee5f07618c00dfb6e4f2e0d558c71546",
+    "tests/advertising-observation/gateway-measure/test_layer_audit.py": "40736bc338ac5745d8789570b77659fae46d216085a16b316e1df333087b2414",
+    "tests/advertising-observation/gateway-measure/test_layer_origin.py": "98b1c39677152e800ca9ffda52225117dd70f942e086aa0c3417250a120baa6d",
+    "tests/advertising-observation/gateway-measure/test_ledger.py": "5c273fd65e999bc9b46055c41f1ecd4887501e8811c2b64e0541a911699fd8f1",
+    "tests/advertising-observation/gateway-measure/test_log_guard.py": "a360b477ce29011fffeeb9716113d3837d2f7ff9f907d5f1d5272d31c60305d3",
+    "tests/advertising-observation/gateway-measure/test_management.py": "4775b91a01f0e7c5a1f64d79146a28b5c5fbe78ac21fe1956d01d39a9746fd20",
+    "tests/advertising-observation/gateway-measure/test_private_log.mjs": "acd3d904aab0bd14e008a48d95cee2c78ebbb0e1120a2664862453ae7d50164a",
+    "tests/advertising-observation/gateway-measure/test_redirect.cjs": "ef2a03bf5f825bf039971da352d8eff07bac252128f6768b8b3aff6542a54178",
+    "tests/advertising-observation/gateway-measure/test_redirect.py": "3f73bc548cb853ba63f35022d135311a5221663968c127abdcbf981ad35c5d95",
+    "tests/advertising-observation/gateway-measure/test_restart_owner.mjs": "db52a5aec7d72da82c34c9b5ec9fe2b4540d403d0c941d36f952ae755f254704",
+    "tests/advertising-observation/gateway-measure/test_review.py": "71ce582c830c0d2eb19faaa790b73471db3a491dc6943f7a4bd48e5381e4101b",
+    "tests/advertising-observation/gateway-measure/test_review_diagnostics.py": "0d48eba7085eee7dd2980c6f0759660b66ec423cad607bcd5b65a08fb4ee7fb9",
+    "tests/advertising-observation/gateway-measure/test_route_policy.py": "fe9b3dc6d9623d505f5db294d97b3f19ef758eb2517caa8df5f3d73342c3409e",
+    "tests/advertising-observation/gateway-measure/test_runtime_rights.py": "a3edcc9360f825ec0ec61b914c7101d99f0605f8000eed11727058c2a68c2a96",
+    "tests/advertising-observation/gateway-measure/test_storage_restart.py": "29a5ae1adf8ea4485e2feecc147bc68d713da095b164bf0980c42fcdc7088f7f",
+    "tests/advertising-observation/gateway-measure/test_trace_stream.py": "3fa71809f89d2c779102c3406437c51792dd73a4027d20cc3267a7b6178e37d2",
+    "tests/advertising-observation/gateway-measure/tls_origin.mjs": "f5f0852819bbc166d5d559bdcba775910ae68c2320d34f3cdeb32fcfbe26bfce",
+    "tests/advertising-observation/gateway-measure/trace_stream.py": "ef1b2fb41040cb3a45087368815d73e86cdd691021bec545ac4de86db061a84a",
+    "tests/advertising-observation/gateway-measure/trace_trials.py": "4379c55d4c36cb92925600c48bb964b284b07424815d66e6ba5407d680f7a22a",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/watch.c": "d5996ce3fbc7f74b38a86065d6ec08e49ff04c10a74099b4dc0ba5597db579d5",
+    "tests/advertising-observation/gateway-measure/watch_fds.h": "b3b1fff4e254e7f48268b8460c059959d6d55af4d179882036c8318cf6614706",
+    "tests/advertising-observation/gateway-measure/watch_identity.h": "5fcf832a8183c4f77d1d220836f298da7cde63ef7e846fc7360ddd2144cdedd4",
+    "tests/advertising-observation/gateway-measure/watch_policy.h": "9037d8c099855084cae0fd3f9934162e8197b851924f3d2f7b77fcd32cfa21c2",
+    "tests/advertising-observation/gateway-split/opener-guard.c": "508fca8367470cef1627c60afe880ba6e318883a2e4565b15faa60aaf784cb99",
+    "tests/advertising-observation/gateway-startup/Dockerfile": "affb05e67ccdfb781de22ada5c3ebf465b2595403019fc0746ab7a054a5f3b40",
+    "tests/advertising-observation/gateway-startup/build.sh": "1df81297dac38c5c3fe8556e8e25ae986149dfb2f85163b09b43afb9956a089d",
+    "tests/advertising-observation/gateway-startup/owner.mjs": "9b4289095d8eb4ddd3199b429dadb360d023f4b040c8da3c24022942ccf2da76",
+    "tests/advertising-observation/gateway-startup/probe.c": "3ced102d6c587a8a809ec285d746d52874d9275ab16be669d53ec44a8822d3b2",
+    "tests/advertising-observation/gateway-together/build.sh": "17eba47b8923622009dd104dcb874fe156eece9ae7826ea7b1b7bdfc5a2b416e",
+    "tests/advertising-observation/gateway-together/cert.sh": "dfd3a1c835801ad752948307fa9b609813efc144334fe86670aac418f61c1ee6",
+    "tests/advertising-observation/gateway-together/link.c": "4b7bf2d433d49df6874942cb31f31a3bd49f42ca7181ffdfc1204a8f67058447",
+    "tests/advertising-observation/gateway-together/origin.mjs": "8fe9092ff1c10ca3f6416a60a8817fa2c9491642edddc17e1cbcbfb26afc6b79",
+    "tests/advertising-observation/gateway-together/start.c": "acf74fa41ab21d0ef53d8d56039a7ff5484319027a58cd9206be1767689b0ebd",
+    "tests/advertising-observation/gateway-together/transport.cjs": "343ee9e4ff44a47e0e3095d0028b5b3c558d97e3a4f38baac90b32be33d6fc5c",
+    "tests/advertising-observation/gateway-together/worker.cjs": "35a9b7eb64d51e6ca3ac91a213d188c187658a106ac50cf09ec7d10ae4fb572f",
+    "tests/advertising-observation/gateway/firewall.c": "93fd94f10264bc98c4462913adf1bcbc2537211d72b4b0cedf28dc1315878212",
+    "tests/advertising-observation/isolation/lockdown.c": "0905a055311c5b820219b187280a512eb3be77d9a913d3088b401c3fd2774e16"
+  }
+}

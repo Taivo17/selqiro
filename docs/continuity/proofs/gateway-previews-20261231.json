@@ -1,0 +1,114 @@
+{
+  "scope": "Selqiro · turvalüüsi katse- ja tõendiharude automaatsed eelvaated",
+  "date": "2026-12-31 Europe/Tallinn",
+  "previous_evidence": "5e73ef36ef32edc2140ec143bba08adac8b65f9a",
+  "test_parent": "6132163cc5ed7d2b7da9b2115cf0392bb29ec02f",
+  "test_tree": "3bbebc8567eafcd44a212a631d2c4d6fe415c27b",
+  "test_diff": [
+    "tests/advertising-observation/gateway-measure/README.md"
+  ],
+  "project": "taivos-projects/selqiro",
+  "setting": {
+    "source_event": "project-ignored-build-step-updated",
+    "changed_utc": "2026-12-31T10:15:00.766Z",
+    "previous": {},
+    "commandForIgnoringBuildStep": "[ \"$VERCEL_ENV\" = preview ] && printf '%s\\n' \"$VERCEL_GIT_COMMIT_REF\" | LC_ALL=C grep -Eq '^work/reklaami-turvaluusi-(eraldus|kaivitus|konteiner|koostoo|mootmine|pilvevalmidus|katse|[a-z0-9-]+-toend)-[0-9]{8}$'",
+    "readback": "Verceli projektisündmus ja katseharu ehituslogi kattusid käsuga."
+  },
+  "local": {
+    "shell": "/bin/sh",
+    "branches": 105,
+    "skip_preview": 20,
+    "allow_preview": 85,
+    "allow_production": 105,
+    "extra_cases": 17,
+    "checks": 227,
+    "extras": "Uus tõendiharu, tulevased katseharud, osalised vasted, muud keskkonnad ning puuduvad väärtused.",
+    "preview_exclusions": [
+      "work/reklaami-turvaluusi-b3-toend-20261228",
+      "work/reklaami-turvaluusi-b6-toend-20261229",
+      "work/reklaami-turvaluusi-eraldus-20261228",
+      "work/reklaami-turvaluusi-haldurioiguste-toend-20261231",
+      "work/reklaami-turvaluusi-jalgimise-toend-20261229",
+      "work/reklaami-turvaluusi-jarelkontrolli-toend-20261229",
+      "work/reklaami-turvaluusi-kahe-reklaami-toend-20261229",
+      "work/reklaami-turvaluusi-kaitsete-toend-20261230",
+      "work/reklaami-turvaluusi-kaivitus-20261227",
+      "work/reklaami-turvaluusi-katkestuse-toend-20261229",
+      "work/reklaami-turvaluusi-kinnituste-toend-20261229",
+      "work/reklaami-turvaluusi-konteiner-20261227",
+      "work/reklaami-turvaluusi-koostoo-20261228",
+      "work/reklaami-turvaluusi-koristuse-toend-20261230",
+      "work/reklaami-turvaluusi-logide-toend-20261229",
+      "work/reklaami-turvaluusi-lopplehe-toend-20261230",
+      "work/reklaami-turvaluusi-mootmine-20261228",
+      "work/reklaami-turvaluusi-pilvevalmidus-20261230",
+      "work/reklaami-turvaluusi-suunamiste-toend-20261229",
+      "work/reklaami-turvaluusi-uhekordse-loa-toend-20261230"
+    ]
+  },
+  "gateway_push": {
+    "sha": "5c1e083096c787f072a235cabfc3505507f3b7b2",
+    "ref": "work/reklaami-turvaluusi-mootmine-20261228",
+    "vercel": "CANCELED",
+    "github_vercel_status": "success",
+    "reason": "Canceled by Ignored Build Step",
+    "exit_code": 0,
+    "exact_command": true
+  },
+  "first_attempt": {
+    "attempt": 1,
+    "job": 163925057207,
+    "url": "https://github.com/Taivo17/selqiro/actions/runs/52946433828/job/163925057207",
+    "started": "2026-12-31T10:16:17Z",
+    "completed": "2026-12-31T10:21:24Z",
+    "conclusion": "failure",
+    "diagnostics": [
+      "LOG_STOP source=review_trial line=113",
+      "LOG_STOP source=review_trial line=99",
+      "LOG_STOP source=measurement_evidence line=7",
+      "LOG_STOP source=log_guard line=142",
+      "LOG_STOP source=cleanup_run line=80",
+      "LOG_STOP source=log_guard line=134",
+      "LOG_STOP report_withheld=1"
+    ],
+    "cause": "Järelkontrolli alamprotsessi tulemus ei läbinud kontrolli. Logi ei erista konkreetset katset ega põhjust. Aruannet ei avaldatud.",
+    "followup": "Sama versiooni sama töö teine käivitus toimus GitHubis eraldi. Kontrollide sisu ei muudetud."
+  },
+  "github_actions": {
+    "attempt": 2,
+    "name": "Offline gateway meter",
+    "event": "push",
+    "workflow": ".github/workflows/selqiro-gateway-measure.yml",
+    "workflow_changed": false,
+    "job": 163927657535,
+    "run": 52946433828,
+    "url": "https://github.com/Taivo17/selqiro/actions/runs/52946433828/job/163927657535",
+    "conclusion": "success",
+    "started": "2026-12-31T10:21:52Z",
+    "completed": "2026-12-31T10:26:59Z",
+    "log_range": "STAGE_REMOVED kuni MEASURE_PASS koos mõlema reaga. Ilma UTC ajatemplita, LF iga rea järel.",
+    "cases": 44,
+    "cleanup": 44,
+    "log_validations": 44,
+    "storage_control": true,
+    "c5_receipts": 2,
+    "aggregate_matches_c5": true,
+    "lines": 1065,
+    "sha256": "15892be7d511ccb61eeaa03104a8c9df80cef3bd5251cf5103c192bbe17a485e",
+    "python_tests": 77
+  },
+  "retained": {
+    "main": "13b9032e5f707b5fab7655f3a4d0894835c065c3",
+    "production": "READY",
+    "existing_preview": "work/reklaami-sisu-20261226",
+    "preview_state": "READY",
+    "same_deployment_ids": true
+  },
+  "evidence_branch": "work/reklaami-turvaluusi-eelvaadete-toend-20261231",
+  "limitations": [
+    "Tõendiharu enda ehituse olekut saab kontrollida pärast selle kirje avaldamist.",
+    "Tavaliste arendusharude ja Productioni puhul kontrolliti reegli väljumiskoodi ning olemasolevaid paigaldusi. Uut portaali versiooni ei avaldatud.",
+    "Tühistatud ehitus läheb Verceli käivituskvoodi arvestusse. Seniseid versioone ei kustutatud ja Function Storage’i kasutust uuesti ei mõõdetud."
+  ]
+}
