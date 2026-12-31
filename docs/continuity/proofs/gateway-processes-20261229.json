@@ -1,0 +1,147 @@
+{
+  "scope": "Selqiro · nelja rolli ja järglaste jälgimine välisvõrguta Linuxi konteineris",
+  "commit": "0490b99ee8e01d8b51c9ad0ea3832309c52387af",
+  "tree": "4d25f397ff94c8dd092f842b00b3f41767fd9d05",
+  "branch": "work/reklaami-turvaluusi-mootmine-20261228",
+  "run_id": 52485734534,
+  "attempt": 1,
+  "job_id": 162371118824,
+  "job_url": "https://github.com/Taivo17/selqiro/actions/runs/52485734534/job/162371118824",
+  "conclusion": "success",
+  "image": "sha256:5fbea979839e3d2b97b7f4975ff33a356e91c717f67f119bfc8d7e8e8ee557ff",
+  "proof_range": "CASE duplicate kuni MEASURE_PASS koos mõlema reaga. Iga rea algusest on eemaldatud UTC ajatempel ja sellele järgnev tühik. UTF-8 ja LF ka viimase rea järel.",
+  "line_count": 200,
+  "lines_sha256": "84fcb8f96c37e5866953b3a91043b183ec74a00b30fa20391dea7b18c2b44a22",
+  "file_sha256": {
+    "tests/advertising-observation/gateway-measure/README.md": "affbdf760ecd4c6bbead19e17de822347b723833f171b2f8a9bae141e1305ddc",
+    "tests/advertising-observation/gateway-measure/calibration.c": "d22bc9246ddcaf8b94c94132596ad7fe0c399a70a2e346cb57f2de526c061be1",
+    "tests/advertising-observation/gateway-measure/calibration.py": "f43e1deaba052a09b6c223762b427739ee0f68de5fa1432fe550f889ace3c241",
+    "tests/advertising-observation/gateway-measure/canary.mjs": "cb4520d80c3b89b263c7681dbb32b469d59cffae23cc1f7e94ad56d2842a9843",
+    "tests/advertising-observation/gateway-measure/container.sh": "8375efec164f6875e87b3b82b67c1e84219ac372e136f40fba3a9e4987f05413",
+    "tests/advertising-observation/gateway-measure/driver.py": "3063b70ac79739c5c9b82424f2352a147936bbc22da3cb3b48968ba253772adc",
+    "tests/advertising-observation/gateway-measure/driver_io.py": "18c2c8c9392f29cdda43293fa5f354861a46cfcb0af4acc54d5063c087ecf186",
+    "tests/advertising-observation/gateway-measure/instrument.py": "e1ca0c00e31b53601e259068a9e07ca7abcb345ab2ca79040fc96b86e86a2edc",
+    "tests/advertising-observation/gateway-measure/loopback.sh": "5bff142a02efa658ffdf7e94e73461f170f61c23bce91ac9a6fd36acb9691add",
+    "tests/advertising-observation/gateway-measure/measurement_evidence.py": "40c231fa65983aaaea3cae2b328a37580897cc18d99097d5df610222963aa88b",
+    "tests/advertising-observation/gateway-measure/meter.c": "c8675a2c73be0b7b3c3ad4768a640f931bbe9509b91925bc552382383634b721",
+    "tests/advertising-observation/gateway-measure/role_trace.py": "8b9c84390c757c57459dc9c2c55aa4bc45e4b05384f7a1f32846d53fbd5968f2",
+    "tests/advertising-observation/gateway-measure/test_calibration.py": "b7f3d837b155c6651a8c0cc6c7f48abff5a50a2f028aed6a8f38eb0340d8edf9",
+    "tests/advertising-observation/gateway-measure/test_trace_stream.py": "f2095df5cc28ca336deb3f679bc8134cc51488f4dcb4cd7fe4e7dc3fa9db65b2",
+    "tests/advertising-observation/gateway-measure/trace_stream.py": "a5f5b6765df637d1b399e133ee1190244949cdced9ca299a1fcc7f0230857197",
+    "tests/advertising-observation/gateway-measure/trace_trials.py": "fdba95407525194b011228d855b5ab270cd93eadb94acef5eb2ca2db1d7e59a3",
+    "tests/advertising-observation/gateway-measure/waiting.mjs": "51c5709ba399bdb83d9ab55967c3d0217f4fa31fd9081993f189263c5133a585",
+    "tests/advertising-observation/gateway-measure/watch.c": "1e15777d01eeeea74709c6915a9b24ffd807d8b4eda9b6b3b37ef639bdddfdd6",
+    "tests/advertising-observation/gateway-measure/watch_policy.h": "f9bdf2070c38b9f5f94892165d4bcf577849df9c42eb5187e5787850e8bbb759",
+    ".github/workflows/selqiro-gateway-measure.yml": "7c52661e9c138c5350ad3c1cd1ffa6e430ffe59f65889c4b2e62a35eb25683a9"
+  },
+  "cases": [
+    {
+      "case": "duplicate",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=duplicate grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "missing_trace",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_trace grants=0 packets=0 valid_get=0 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_trace roles=4 exits=31 missing=1 result=withheld",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "missing_mid",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_mid grants=1 valid_get=1 handoffs=0 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_mid roles=4 exits=31 missing=1 result=withheld",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "missing_end",
+      "pre": "ok",
+      "post": "ok",
+      "stop": "WATCH_STOP_PASS case=missing_end grants=1 valid_get=1 handoffs=1 released_results=0 retries=0",
+      "exit_evidence": "REJECTED_TREE case=missing_end roles=4 exits=31 missing=1 result=withheld",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "normal",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 1
+    },
+    {
+      "case": "missing_pre",
+      "pre": "missing",
+      "post": "not_started",
+      "stop": "CAL_STOP phase=pre missing=1 grants=0 valid_get=0 released_results=0 retries=0",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "before",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 0,
+      "released": 0
+    },
+    {
+      "case": "pending",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "partial",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "late",
+      "pre": "ok",
+      "post": "meter_killed",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "silent",
+      "pre": "ok",
+      "post": "ok",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0
+    },
+    {
+      "case": "missing_post",
+      "pre": "ok",
+      "post": "missing",
+      "stop": "CAL_STOP phase=post missing=1 grants=1 valid_get=1 released_results=0 retries=0",
+      "exit_evidence": "TREE_PASS roots=4 children=4 threads=23 exits=31 child_denied=4 gaps=0",
+      "get": 1,
+      "released": 0
+    }
+  ],
+  "containers_removed": 36,
+  "canary_controls": 192,
+  "canary_arrivals": 0,
+  "limitations": [
+    "Tõmmise ehituseks kasutati võrku. Rollide töö ajal oli ainult kohalik liides.",
+    "Alamprotsessid olid fikseeritud kontrolliprotsessid. Jälgijad ja protsessid töötasid sama kasutaja õigustega.",
+    "Süsteemikõnede ja paketiloendurite võrdlus ei anna üksikule paketile protsessi tunnust. Päris pilvekeskkonda ei kontrollitud."
+  ]
+}
