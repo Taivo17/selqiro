@@ -167,6 +167,39 @@ class RouteTests(unittest.TestCase):
                 send.assert_not_called()
                 t.approval.authorize.assert_not_called()
 
+    def test_start_passes_restrictions_to_all_three_containers(self):
+        image = 'sha256:'+'1'*64
+        cid,setup,meter = [c*64 for c in 'abc']
+        created = []
+        def docker(verb,*args):
+            if verb=='create':
+                created.append(args)
+                return (cid,setup,meter)[len(created)-1]
+            if verb=='inspect':
+                if args[1]=='{{.State.Status}} {{.State.ExitCode}}':
+                    return 'exited 0'
+                network = 'none' if args[-1]==cid else 'container:'+cid
+                return image+' none '+network+' true'
+            if verb=='start' and args[-1]==setup:
+                return 'LOOPBACK_READY\nFILTER_EMPTY net:[727]'
+            return ''
+        t = driver.Trial(Path('.'),'routes')
+        t.process,t.control,t.positive,t.ping = Mock(),Mock(),Mock(),Mock()
+        t.owner = Mock(return_value='OK')
+        self.enterContext(patch.dict(os.environ,{image_gate.TICKET:image_gate.ticket(image)}))
+        self.enterContext(patch.object(policy,'read_tables',return_value=tables()))
+        for name in ('check_container','label','verify_empty','verify_seeded','expect','launch','boundary'):
+            self.enterContext(patch.object(driver,name))
+        with patch.object(driver,'docker',docker),patch('builtins.print'):
+            t.start(image)
+        self.assertEqual(len(created),3)
+        for args in created:
+            self.assertIn('--read-only',args)
+            self.assertEqual(args[args.index('--cap-drop')+1],'ALL')
+            self.assertEqual(args[args.index('--security-opt')+1],'no-new-privileges')
+        self.assertEqual(created[2][created[2].index('--cap-add')+1],'NET_RAW')
+        self.assertEqual(t.network_reference,(cid,727))
+
     def test_failed_initial_read_is_final(self):
         t = driver.Trial(Path('.'),'normal')
         t.cid,t.filter_namespace = 'c'*64,727
