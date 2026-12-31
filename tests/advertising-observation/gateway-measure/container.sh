@@ -123,4 +123,6 @@ test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
-python3 -I -B "$work/log_guard.py" "$image" "$context"
+report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
+grep -q '^A3_INVENTORY grants=0 roles=0 fixtures=0 clean=1 ' <<< "$report"
+printf '%s\n' "$report"

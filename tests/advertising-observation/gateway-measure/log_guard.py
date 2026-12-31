@@ -203,3 +203,8 @@ def main():
     # Standalone A3 inventory. Never create roles or issue a grant.
     from route_policy import inventory_only
     return receipt + inventory_only(sys.argv[1])
+
+
+if __name__=='__main__':
+    os.umask(0o077)
+    sys.exit(publish(main))
