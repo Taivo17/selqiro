@@ -125,6 +125,7 @@ test ! -e "$stage" && test ! -L "$stage" || exit 1
 trap - EXIT
 echo "STAGE_REMOVED build_tree=1"
 echo "MEASURE_IMAGE $image"
+python3 -IB "$work/image_inventory.py" "$image" "$context"
 report=$(python3 -I -B "$work/log_guard.py" "$image" "$context") || { echo "$report"; exit 1; }
 # A zero exit without complete, unique evidence must also fail the job.
 for event in A2_PASS A2_LIVE A3_LIVE INHERIT_LIVE MEASURE_PASS; do

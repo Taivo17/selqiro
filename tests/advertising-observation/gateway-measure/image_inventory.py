@@ -74,6 +74,8 @@ def inventory(image, context):
     report.update(packages(captured))
     files = role_files(added)
     report.update(files=len(files),files_sha256=fingerprint(files))
+    if __name__=='__main__':
+        repeated(report,added,captured['same'])
     return report,added,ids
 
 
@@ -89,3 +91,39 @@ def reason(error):
     if not re.fullmatch('[a-zA-Z0-9_]{1,64}',name):
         name='invalid'
     return f'A2_STOP stage={stage} check={name} grants=0'
+
+
+def repeated(report,added,identical):
+    from image_gate import policy,compare
+    approved = policy()
+    check = dict(report,layers=report['layers'].copy())
+    changes = {}
+    for i,layer in enumerate(added,9):
+        expected = approved['layers'][i-1]
+        got = report['layers'][i-1]
+        if got==expected:
+            continue
+        same = identical[i]
+        required = set(layer)-same
+        parents = {p.as_posix() for k in required for p in Path(k).parents}
+        extra = same-parents
+        kept = {k:v for k,v in layer.items() if k not in extra}
+        diag = dict(entries=len(kept),sha256=fingerprint(kept))
+        print('REPEAT_DIFF',i,len(layer),len(same),len(extra),len(kept),int(diag==expected))
+        for k in sorted(extra):
+            row = layer[k]
+            print('REPEAT_ITEM',i,fingerprint(k)[:14],row[0],row[1],row[2],oct(row[3]),row[4])
+        check['layers'][i-1] = diag
+        changes[str(i)] = dict(**got,extra=len(extra))
+    compare(check,approved)
+    print('REPEAT_PROOF '+json.dumps(changes,separators=(',',':'),sort_keys=True))
+
+
+if __name__=='__main__':
+    from image_gate import policy
+    try:
+        result,_,_=inventory(sys.argv[1],sys.argv[2])
+        need(result==policy(),'raw_inventory_changed')
+    except Exception as error:
+        print(reason(error))
+        sys.exit(1)

@@ -175,6 +175,7 @@ def collect(image,context):
     need(obj['Id']==image and ids[:len(base)]==base and len(ids)==len(base)+12,'ancestry')
     report = dict(runtime=RUNTIME,parent=parent['Id'],base=base,context=context,base_rights=[])
     captured, added, summaries = {'findings':[]},[],[]
+    lower = {}
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'image.tar'
         sp.run(['docker','image','save','-o',str(path),image],capture_output=True,timeout=180,check=True)
@@ -189,6 +190,14 @@ def collect(image,context):
                         reader = gzip.GzipFile(fileobj=raw) if raw.peek(2)[:2]==b'\x1f\x8b' else raw
                         entries = read_layer(reader,expected,captured,i<len(base))
                     summaries.append({'entries':len(entries),'sha256':fingerprint(entries)})
+                    if i>=len(base):
+                        same = {k for k,v in entries.items() if v==lower.get(k)}
+                        captured.setdefault('same',{})[i+1] = same
+                    for k,v in entries.items():
+                        if k.split('/')[-1].startswith('.wh.'):
+                            lower.clear()  # No inference across a deletion.
+                        else:
+                            lower[k] = v
                     if i<len(base):
                         report['base_rights'].append([
                             sum(bool(r[3]&0o6000) or any('security.capability' in k for k in r[6])
