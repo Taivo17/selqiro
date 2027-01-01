@@ -49,9 +49,11 @@ export default function ListingSaveButton({ state, compact = false }: {
       {phase === "failed" && <p className="mt-2 text-neutral-700">{t("failed")}</p>}
       {phase === "ready" && saved && <p className="mt-2 text-emerald-900">
         <span className="sr-only">{t("saved")}. </span>
-        <Link prefetch={false} href="/v2/my-area#my-area-saved" className="font-bold underline underline-offset-4">
+        {/* After a reload the client router can append the saved fragment twice.
+            Let the browser resolve this cross-page anchor from its exact href. */}
+        <a href="/v2/my-area#my-area-saved" className="font-bold underline underline-offset-4">
           {t("open")}
-        </Link>
+        </a>
       </p>}
     </div>
   </div>;

@@ -137,6 +137,28 @@ await withDatabase(async ({db,connect})=>{
     await imageReady(desk.page);
     await capture(desk.page,"computer");
     console.log("PASS direct link and desktop navigation");
+    // Reloading a deep link used to leave its fragment in the router cache.
+    // Opening the item and returning must still expand the list only once.
+    for (const screen of [desk, phone]) {
+      target=screen.page;
+      const before=writes.length;
+      await screen.go(area+"#my-area-saved");
+      await imageReady(target);
+      await target.reload({waitUntil:"domcontentloaded"});
+      await imageReady(target);
+      for (let visit=0;visit<2;visit++) {
+        await screen.press(row(target));
+        await both(target,true);
+        await screen.press(target.getByRole("link",{name:"Vaata salvestatud kuulutusi"}));
+        await panel(target).waitFor();
+        assert.equal(target.url(),origin+area+"#my-area-saved");
+        await imageReady(target);
+        assert.equal(await row(target).count(),1);
+      }
+      assert.equal(writes.length,before);
+      console.log("PASS repeated saved link after reload, width",target.viewportSize().width);
+    }
+    target=desk.page;
     const switchProfile=async identity=>{
       await db.query("UPDATE public.profiles SET active_identity_id=$1 WHERE id=$2",[identity,ids.user]);
       active=identity;

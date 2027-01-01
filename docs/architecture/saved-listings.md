@@ -15,6 +15,13 @@ kuulutused on uuemad ees, kuni 12 korraga. Loend näitab kuulutuse praegust
 pealkirja, hinda, esimest fotot ja salvestuse kehtivust. Pildita pakkumist
 saab samuti salvestada. Sama kontoga teises seadmes vali sama profiil.
 
+Kuulutuselt nimekirja naasmiseks kasutatakse tavalist veebilehe linki.
+Pärast otsetee värskendamist võis rakendusesisene navigeerimine lisada
+aadressile teist korda `#my-area-saved` ja jätta loendi suletuks.
+Brauserikatse värskendab otseteed ning avab kaardi ja loendi kaks korda
+nii arvuti- kui ka puutevaates. Aadressil peab säilima üks jaotise tunnus,
+loendis üks kaart ja andmebaasi ei tohi teha uut salvestust.
+
 Nimekiri on tasuta ja kuulub ainult sisselogitud kontole selle aktiivse
 profiili raames. Ka sama ettevõtte teised liikmed ei päri loendit. Müüjale
 ei lähe teadet. Teenuseid, tööpakkumisi, eraldi hobusepakkumisi, jälgimist
