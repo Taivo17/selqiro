@@ -4,6 +4,8 @@ import { HOSTED_PORTAL_ORIGIN, HOSTED_PORTAL_PROJECT_REF } from "../../shared/co
 import type { ShareImageKind } from "../../shared/sharing/shareImageLink";
 import type { UploadFetch } from "../../entities/listing/api/privateUploadHttp";
 
+export const listingPhotoSize = 630;
+
 const storage = "https://" + HOSTED_PORTAL_PROJECT_REF + ".supabase.co/storage/v1/object/public/";
 const limit = 2 * 1024 * 1024;
 const media = /^\/api\/v2\/(listing|horse|service)-media\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/[0-9]$/;
@@ -65,8 +67,9 @@ export async function readCardPhoto(kind: ShareImageKind, value: string | null, 
     if (info.format !== image.expected || (info.pages ?? 1) !== 1 || info.width < 32 || info.height < 32) return null;
     // The full subject must survive wide, square and upright photos, including EXIF rotation.
     const logo = kind === "job";
+    const [width, height] = logo ? [360,280] : kind === "listing" ? [listingPhotoSize,listingPhotoSize] : [700,566];
     return await picture.timeout({seconds: 3}).autoOrient()
-      .resize(logo ? 360 : 700, logo ? 280 : 566, {fit: logo ? "contain" : "inside", background: "#ffffff"})
+      .resize(width, height, {fit: logo ? "contain" : "inside", background: "#ffffff"})
       .flatten({background: "#ffffff"}).png().toBuffer();
   } catch { return null; } // A failed photo never replaces the public-data check.
 }

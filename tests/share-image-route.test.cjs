@@ -148,10 +148,12 @@ for (const [kind,w,h,orientation] of [
   const {width,height}=await sharp(photo).metadata();
   const aspect=orientation===1?w/h:h/w;
   assert.ok(Math.abs(width/height/aspect-1)<0.01);
-  assert.ok(width<=700&&height<=566);
+  if(kind==="listing") assert.equal(Math.max(width,height),630);
+  else assert.ok(width<=700&&height<=566);
   const bytes=await renderShareCard(kind,{title:"Näidispakkumine",region:"Eesti",price:"8 900 €"},photo);
   const area=await sharp(bytes).removeAlpha().raw().toBuffer();
-  const left=1168-Math.max(width,478)+Math.floor((Math.max(width,478)-width)/2);
+  const left=kind==="listing" ? Math.floor((1200-width)/2)
+    : 1168-Math.max(width,478)+Math.floor((Math.max(width,478)-width)/2);
   const top=Math.floor((630-height)/2);
   const corners=orientation===1 ? [0,1,2,3] : orientation===6 ? [2,0,3,1] : [1,3,0,2];
   for(let i=0;i<4;i++){
@@ -161,6 +163,33 @@ for (const [kind,w,h,orientation] of [
   }
   const meta=await sharp(bytes).metadata();
   assert.equal(meta.exif,undefined);assert.equal(meta.orientation,undefined);
+});
+
+// Check every pixel, including the edges and any padding behind a non-square photo.
+for (const [width,height] of [[960,540],[540,960],[720,720]]) {
+  test("listing "+width+"×"+height+" fills the centred square with just the photo",async()=>{
+    const input=await sharp({create:{width,height,channels:3,background:"#00ff00"}}).png().toBuffer();
+    const photo=await readCardPhoto("listing",logo,new AbortController().signal,async()=>photoResponse(input,"image/png"));
+    assert.ok(photo);
+    const expected=Buffer.alloc(630*630*3,Buffer.from([0,255,0]));
+    const details={title:"Jalgratas",price:"250 €",region:"Eesti"};
+    for (const preview of [details,{title:"Õunapuu & õunad ".repeat(10),price:"1 250 € kuus",region:"Pärnu piirkond"}]) {
+      const card=await renderShareCard("listing",preview,photo);
+      const square=await sharp(card).extract({left:285,top:0,width:630,height:630}).removeAlpha().raw().toBuffer();
+      assert.ok(square.equals(expected),"the centre crop must contain only the supplied photo colour");
+    }
+  });
+}
+
+test("the wide listing card still shows the title on the left and price on the right",async()=>{
+  const photo=await sharp({create:{width:630,height:630,channels:3,background:"#426371"}}).png().toBuffer();
+  const preview={title:"Jalgratas",price:"250 €",region:"Eesti"};
+  const panel=(card,left)=>sharp(card).extract({left,top:0,width:285,height:630}).raw().toBuffer();
+  const original=await renderShareCard("listing",preview,photo);
+  const renamed=await renderShareCard("listing",{...preview,title:"Paat"},photo);
+  const repriced=await renderShareCard("listing",{...preview,price:"375 €"},photo);
+  assert.ok(!(await panel(original,0)).equals(await panel(renamed,0)),"missing title");
+  assert.ok(!(await panel(original,915)).equals(await panel(repriced,915)),"missing price");
 });
 
 // An inconsistent old cover field must never override the first public gallery photo.
@@ -222,4 +251,17 @@ test("a price change while the preview renders withholds the previous amount",as
   assert.equal(reads,2);
   assert.equal(result.status,404);
   assert.equal(result.body,null);
+});
+
+test("wrapping a listing budget preserves the last digit of every group and the full rental unit",async()=>{
+  const photo=await sharp({create:{width:630,height:630,channels:3,background:"#fefefe"}}).png().toBuffer();
+  const panel=async price=>{
+    const bytes=await renderShareCard("listing",{title:"Näide",price},photo);
+    return sharp(bytes).extract({left:915,top:140,width:285,height:350}).removeAlpha().raw().toBuffer();
+  };
+  const expected=await panel("Eelarve kuni 290 000 €");
+  for (const price of ["Eelarve kuni 291 000 €","Eelarve kuni 290 001 €","Eelarve kuni 290 000 USD"]) {
+    assert.ok(!expected.equals(await panel(price)),"a digit or currency disappeared from "+price);
+  }
+  assert.ok(!(await panel("400 000 € nädalas")).equals(await panel("400 000 € aastas")));
 });

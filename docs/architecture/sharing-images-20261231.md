@@ -22,12 +22,18 @@ Kuulutuse esimene foto on avaliku galerii avapilt. Kasutame sama funktsiooni `li
 
 Leht annab jagamisteenustele Open Graphi ja Twitteri pildi aadressi. Server joonistab 1200 × 630 PNG nõudmisel. Üksnes lehe kuvamiseks brauser pilditeenust ei kutsu. Pilt tekib siis, kui teenus küsib pildi aadressi. Vastuvõttev rakendus otsustab, kas ja millal ta lingi eelvaate kuvab. Jagamisnupp PNG-faili kaasa ei saada. Poes viib ankur kuulutusteni. Server näeb sama lehte nii ankruga kui ka ankruta, mistõttu avalike kuulutustega profiili lingil on sama poe eelvaade. Tühja poe puhul säilivad profiili senised vaikeandmed.
 
+## Kuulutuse ruudukujuline pisipilt
+
+Fotoga kuulutuse 1200 × 630 jagamispildi keskmine ruut hõlmab püstsuunas kogu kõrgust ning rõhtsuunas piksleid 285–914. Pealkiri ja Selqiro nimi jäävad vasakule, hind, piirkond ja liik paremale. Ruudu täidab esimene avalik foto. Püst- ja rõhtfoto vabadele servadele jääb sama foto hägustatud taust. Esiplaanil säilivad foto kuvasuhe ja kõik neli nurka. Selqiro ei lisa ruudu sisse teksti. Fotol endal olev tekst jääb nähtavale.
+
+Lingi pealkiri, hind ja aadress säilivad. Kui vastuvõttev rakendus valib teistsuguse kärpe või kasutab varem salvestatud pilti, võib kuva erineda. Fotota kuulutuse illustratsioon ja teiste pakkumiste kujundus säilivad.
+
 ## Milliseid andmeid kasutatakse
 
 - Pilt kasutab avaliku külastaja andmeid. Kontroll toimub enne joonistamist ning uuesti vahetult enne väljastamist. Sisu muutus, kadumine või puuduv avalik kinnitus peatab väljastamise.
 - Aluseks on rakenduse senine HOSTED_PORTAL_ORIGIN. Päringu saatja host, sisselogimisandmed, tagasitee ja lisaparameetrid ei vali pildi sisu. Pildi aadressis on ainult liik ja avalik tunnus.
 - Avaliku foto allikad on kontrollitud meediatee kindel suurus või sama projekti avalik salvestusruum. Päring ei edasta kasutaja küpsiseid, võtmeid ega suunaja andmeid. Ümbersuunamised ei ole lubatud. Seadistatud ülempiir on 2 MiB ja 4096 × 4096 pikslit sisendile. Failitüübi, sisu ja mõõtude kontrollile järgneb uus kodeerimine. Metaandmeid kaasa ei kopeerita.
-- Foto puudumisel või laadimisvea puhul kuvatakse liigile vastav illustratsioon. Tööandja logo mahutatakse tervena. Muud fotod pööratakse vajaduse järgi ja mahutatakse kuvasuhet säilitades kuni 700 × 566 piksli suurusele alale. Tekstiveeru laius kohandub. Teenus ei taasta sellist osa fotost, mille meediateenus on juba varem eemaldanud. Korraga töötab protsessi kohta kuni kaks joonistust ning kuni kuus päringut võivad oodata. Püsivat pilti ega eraldi andmebaasikirjet ei looda.
+- Foto puudumisel või laadimisvea puhul kuvatakse liigile vastav illustratsioon. Tööandja logo mahutatakse tervena. Kuulutuse esimene foto mahub tervenisti 630 × 630 ruutu. Muud fotod mahutatakse kuvasuhet säilitades kuni 700 × 566 piksli suurusele alale. Enne mahutamist arvestatakse foto suunda. Teenus ei taasta sellist osa fotost, mille meediateenus on juba varem eemaldanud. Korraga töötab protsessi kohta kuni kaks joonistust ning kuni kuus päringut võivad oodata. Püsivat pilti ega eraldi andmebaasikirjet ei looda.
 - Hinnad pärinevad struktureeritud väljadest. Liiga pikk summa jäetakse tervikuna välja. Telefoninumbreid, täpseid aadresse, koordinaate ega kirjeldust ei võeta pildile eraldi väljadelt. Asukoha aluseks sobib täpne vaste 26 Eesti linna nimega, mujal ainult tuvastatud riik. Avalikule fotole või pealkirja kirjutatud isikuandmed võivad siiski nähtavale jääda. Enne jagamist vaata üle kuulutuse esimene foto ja pealkiri.
 - Juhtnupud on eesti ja inglise keeles. Esimeses versioonis on pildile lisatud üldtekstid eesti keeles. Kujundus kasutab Manrope Boldi. Fondi litsents asub faili kõrval kaustas `src/server/sharing/fonts`.
 
