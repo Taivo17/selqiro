@@ -9,12 +9,13 @@ function load(relative) {
  assert(file.startsWith(root + path.sep));
  if (name === 'src/entities/listing/api/getListingActivityActor.ts') return {getListingActivityActor() {throw Error('Live actor forbidden');}};
  if (name === 'src/entities/listing/api/publicationJourneyClient.ts') return {publicationJourneyRequest() {throw Error('Live transport forbidden');}};
+ if (name.endsWith('.json')) return {default: JSON.parse(fs.readFileSync(file, 'utf8'))};
  if (cache.has(file)) return cache.get(file).exports;
  const mod = {exports: {}}; cache.set(file, mod);
  const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), {fileName: file,
   compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS}}).outputText;
  const localRequire = spec => {assert(spec.startsWith('.'), 'unexpected external dependency ' + spec);
-  return load(path.resolve(path.dirname(file), spec) + '.ts');};
+  return load(path.resolve(path.dirname(file), spec) + (spec.endsWith('.json') ? '' : '.ts'));};
  vm.runInNewContext(code, {module: mod, exports: mod.exports, require: localRequire, AbortController, URLSearchParams,
   setTimeout, clearTimeout, TextEncoder, Intl, JSON, Object, Array, String, Number, Map, Set, Error, Promise}, {filename: file});
  return mod.exports;

@@ -1,3 +1,4 @@
+import { CATEGORY_TREE } from "../../../../lib/categories";
 import { editRecord, validateListingEditKey, validEditUuid,
   type ListingEditKey, type ListingEditProblem } from "./listingEditSnapshot";
 import { listingDetailFields, validListingDetailText } from "./listingDetailFields";
@@ -27,9 +28,14 @@ export function parseListingDetailsSnapshot(value: unknown, key: ListingEditKey)
     "fields", "location", "country", "city"]);
   ensure(row.schema_version === 1 && row.listing_id === key.listingId && row.identity_id === key.identityId
     && typeof row.baseline === "string" && /^[a-f0-9]{64}$/.test(row.baseline));
-  ensure(Array.isArray(row.category_path) && row.category_path.length <= 3
-    && row.category_path.every(part => typeof part === "string" && /^[a-z0-9_]{1,100}$/.test(part)));
-  const category_path = Object.freeze([...(row.category_path as string[])]);
+  const raw = row.category_path;
+  if (!Array.isArray(raw)) throw new ListingDetailsError("unknown");
+  // The details RPC includes an empty subcategory for a top-level leaf.
+  // Never remove gaps in a longer path or change the server's baseline.
+  const path = raw.length === 2 && raw[1] === ""
+    && CATEGORY_TREE.some(node => node.value === raw[0] && !node.children?.length) ? [raw[0]] : raw;
+  ensure(path.length <= 3 && path.every(part => typeof part === "string" && /^[a-z0-9_]{1,100}$/.test(part)));
+  const category_path: readonly string[] = Object.freeze([...path]);
   const fieldNames = listingDetailFields(category_path).map(field => field.key);
   const fields = editRecord(row.fields, fieldNames);
   ensure(Object.values(fields).every(value => typeof value === "string" && value.length <= 65536));

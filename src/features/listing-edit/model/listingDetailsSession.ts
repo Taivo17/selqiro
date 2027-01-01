@@ -8,7 +8,7 @@ import { listingDetailsCommand, listingDetailsDirty, listingDetailsDraft, type L
 export type ListingDetailsState = Readonly<{
   snapshot: ListingDetailsSnapshot | null; draft: ListingDetailsDraft | null; reviewed: ListingDetailsSnapshot | null;
   work: "idle" | "loading" | "saving" | "reviewing"; closed: boolean; ready: boolean;
-  problem: ListingDetailsProblem | null; message: "saved" | "reviewed" | "usingReviewed" | "readFailed" | null;
+  problem: ListingDetailsProblem | "loadFailed" | null; message: "saved" | "reviewed" | "usingReviewed" | "readFailed" | null;
 }>;
 /** A mounted actor/listing owns one draft. Unknown writes require a read-only
  * review; neither refresh nor a later identity response rebases local edits. */
@@ -55,7 +55,13 @@ export class ListingDetailsSession {
       if (review) this.set({reviewed: snapshot, message: "reviewed"});
       else this.set({snapshot, draft: listingDetailsDraft(snapshot), problem: null});
     } catch (error) {
-      if (this.current(epoch)) this.set({message: "readFailed", ...(review ? {} : {problem: classifyListingDetailsError(error).code})});
+      if (!this.current(epoch)) return;
+      // Only a review can have a local draft or an unresolved save to preserve.
+      if (review) this.set({message: "readFailed"});
+      else {
+        const code = classifyListingDetailsError(error).code;
+        this.set({problem: code === "context" || code === "forbidden" || code === "unavailable" ? code : "loadFailed"});
+      }
     } finally { if (this.current(epoch)) { this.controller = null; this.set({work: "idle"}); } }
   }
   useReviewed() {
