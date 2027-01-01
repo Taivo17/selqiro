@@ -1,5 +1,7 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { useV2Translation } from "../../../shared/i18n/V2LanguageProvider";
+import ShareOfferButton from "../../../shared/sharing/ShareOfferButton";
 import { getOfferSectionClass } from "../../../shared/marketplace/offerTheme";
 import { publicUiMessages } from "../../../../lib/i18n/catalogs/publicUi";
 import type { PublicProfile } from "../../../entities/profile/model/types";
@@ -14,12 +16,20 @@ export default function PublicProfileListingsSection({profile, showAll, onShowAl
 }) {
   const {t} = useV2Translation(publicUiMessages);
   const view = usePublicProfileListingView(profile, showAll, onShowAllChange);
-  const {results, loading, categories} = view;
+  const {results, loading, categories, horizontalScrollRef} = view;
+  const store = useRef<HTMLElement>(null);
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (!loading && !scrolled.current && location.hash === "#store" && store.current) {
+      scrolled.current = true;
+      store.current.scrollIntoView({block:"start"});
+    }
+  }, [loading]);
   if (!loading && !results.error && view.selectedCategoryId === null && results.page?.totalCount === "0") return null;
   const total = results.page?.totalCount ?? "0";
   const canExpand = showAll || categories.loading || !!categories.error || BigInt(total) > BigInt(PROFILE_LISTING_PREVIEW_SIZE) || categories.categories.length > 0;
-  return <section data-profile-marketplace aria-busy={loading}
-    className={`${getOfferSectionClass("listing")} p-5 sm:p-6`}>
+  return <section id="store" ref={store} data-profile-marketplace aria-busy={loading}
+    className={`${getOfferSectionClass("listing")} scroll-mt-24 p-5 sm:p-6`}>
     <header className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="inline-flex rounded-full border border-amber-200 bg-amber-100 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-amber-800">{t("listings")}</p>
@@ -29,6 +39,9 @@ export default function PublicProfileListingsSection({profile, showAll, onShowAl
         {showAll ? t("view_less") : results.page ? t("view_all_count", {count: total}) : t("view_details")}
       </button> : null}
     </header>
+    {!loading && !results.error && view.visibleItems.length > 0 && <div className="mb-5 w-full sm:max-w-sm">
+      <ShareOfferButton key={profile.identityId} kind="shop" id={profile.slug} title={profile.identityType === "business" ? profile.displayName : "Selqiro"} />
+    </div>}
     {showAll ? <PublicProfileStoreCategoryFilter categories={categories.categories}
       loading={categories.loading} error={categories.error} selectedCategoryId={view.selectedCategoryId}
       expandedRootId={view.expandedRootId} onSelectAll={view.selectAll}
@@ -42,7 +55,7 @@ export default function PublicProfileListingsSection({profile, showAll, onShowAl
       <h3 className="font-black">{t("no_active_listings_in_this_category")}</h3>
       <p className="mt-2 text-sm leading-6 text-neutral-500">{t("choose_another_category_or_show_all_listings")}</p>
     </div> : null}
-    {!loading && !results.error && view.visibleItems.length > 0 ? <div ref={view.horizontalScrollRef}
+    {!loading && !results.error && view.visibleItems.length > 0 ? <div ref={horizontalScrollRef}
       className={showAll ? "grid min-w-0 gap-4 sm:grid-cols-2" : "flex w-full max-w-full gap-4 overflow-x-auto overscroll-x-contain px-1 pb-2"}>
       {view.visibleItems.map(item => <PublicProfileListingCard key={`${item.contentType}:${item.id}`}
         item={item} expanded={showAll} onOpen={view.openListing} />)}

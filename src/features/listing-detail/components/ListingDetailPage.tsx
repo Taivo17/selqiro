@@ -21,6 +21,7 @@ import { useListingDetail } from "../model/useListingDetail";
 import { buildDetailRows } from "../model/listingDetailRows";
 import { listingDetailMessages } from "../model/listingDetailMessages";
 import ListingReturnBackButton from "../../listing-navigation/components/ListingReturnBackButton";
+import { listingSharePrice, listingShareTitle } from "../../../shared/sharing/listingShareTitle";
 import ShareOfferButton from "../../../shared/sharing/ShareOfferButton";
 
 function PlaceholderImage({ className = "" }: { className?: string }) {
@@ -187,7 +188,8 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                   {t("contact_seller")} </button>}
                 <button className="rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-black">
                   {t("save_listing")} </button>
-                {v2IntegrationEnabled() && <ShareOfferButton kind="listing" id={listing.id} title={listing.title || t("untitled_listing")} />}
+                {v2IntegrationEnabled() && <ShareOfferButton kind="listing" id={listing.id}
+                  title={listingShareTitle(listing.title || t("untitled_listing"), listingSharePrice(listing))} />}
               </div>
             </div>
 

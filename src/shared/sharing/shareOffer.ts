@@ -1,7 +1,6 @@
-import type { OfferKind } from "../marketplace/offerTheme";
-import { publicOfferUrl } from "./offerLink";
+import { publicShareUrl, type ShareImageKind } from "./shareImageLink";
 
-export type ShareOfferInput = Readonly<{ kind: OfferKind; id: string; title: string }>;
+export type ShareOfferInput = Readonly<{ kind: ShareImageKind; id: string; title: string }>;
 export type ShareOutcome = "shared" | "copied" | "manual" | "cancelled";
 export type ShareTransport = Readonly<{
   share?: (payload: Readonly<{ title: string; url: string }>) => Promise<void>;
@@ -10,12 +9,13 @@ export type ShareTransport = Readonly<{
 
 /** Called only from a user action. A resolved native share means handoff to the
  * chosen app, never proof that a social post was published. */
-export async function shareOfferLink(input: ShareOfferInput, transport: ShareTransport): Promise<ShareOutcome> {
-  const url = publicOfferUrl(input.kind, input.id);
+export async function shareOfferLink(input: ShareOfferInput, transport: ShareTransport,
+  action: "share" | "copy" = "share"): Promise<ShareOutcome> {
+  const url = publicShareUrl(input.kind, input.id);
   if (!url) throw new Error("invalid_public_offer_link");
-  const title = (typeof input.title === "string" ? input.title : "")
-    .replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200) || "Selqiro";
-  if (transport.share) {
+  if (action === "share" && transport.share) {
+    const title = (typeof input.title === "string" ? input.title : "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200) || "Selqiro";
     try { await transport.share({title, url}); return "shared"; }
     catch (error) {
       if (error && typeof error === "object" && "name" in error && error.name === "AbortError") return "cancelled";

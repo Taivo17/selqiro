@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-01",
+  "base": "13b9032e5f707b5fab7655f3a4d0894835c065c3",
+  "scope": "Sharing release based on main, prior to publication.",
+  "builds": {
+    "next": "16.4.6",
+    "node": "24.24.0",
+    "npm_run_build": "pass",
+    "typescript": "pass",
+    "static_routes": 37,
+    "live_credentials": false,
+    "image_font_in_trace": true,
+    "scope": "Local full application build using test configuration."
+  },
+  "tests": {
+    "node": 60,
+    "browser_component": 51,
+    "browser": "Chromium 158.0.8127.0",
+    "isolated_widths": [
+      1366,
+      375,
+      320
+    ],
+    "full_page_widths": [
+      1366,
+      390
+    ],
+    "full_page_data": "Local Next.js build with synthetic service readiness, replayed public listing and first photo. All browser requests routed locally.",
+    "full_page_clipboard": "When native share is unavailable: one copy button, real Chromium write, read and paste into local draft. Same listing opened in separate tab on desktop and emulated touch.",
+    "native_share": "Emulated touch. One native share action and no parallel copy button. Verified title, URL, trusted gesture and untouched clipboard.",
+    "facebook": "Local HTML checked with Facebook crawler user agent only. No draft or post sent to Facebook.",
+    "card": "1200 x 630 PNG matching first photo and structured price. Checked rendered bytes against prior reference.",
+    "live_read_only": "Public structured fixed price and currency matched displayed price. Deployed metadata lacked the price.",
+    "physical_phone": false,
+    "live_facebook_group_preview": false
+  },
+  "source_sha256": {
+    "app/api/v2/share-image/[kind]/[id]/route.ts": "d3ec149092473fd595a0dd61c839fc313b2746f60689ac42cd2ae41560c12207",
+    "app/v2/profile/[slug]/page.tsx": "26f8e3b22dcbcdd6029a3e6fba7c6c298d753da5ec281677f13e0d7ef5808d19",
+    "next.config.ts": "4235a8a557df3d4e886adc302f897c53bc9ae497ee40bc3da5aff3b25e512307",
+    "src/features/listing-detail/components/ListingDetailPage.tsx": "8a483d95d7c97e5bb91c7359424fb7f75f754c175f5c22bb8cac287db688ea87",
+    "src/features/public-profile/components/PublicProfileListingsSection.tsx": "9201587a9838324c8f061169f0bcba45a55c1ee8e657a4df23170c4a60c8f9e1",
+    "src/server/sharing/anonymousOfferPreview.ts": "530e49e3d07c52fa4d3815ef6632244794a61c8fbe844060ed918b5dec7b30e1",
+    "src/server/sharing/anonymousShopPreview.ts": "ade49b799818d34199215790110d599a653b86022b2b387377373f9ba93b116b",
+    "src/server/sharing/cardArtwork.ts": "0b69d9d56ce3c7d9c97acb69bfb9546b25ca8f843e0b63b9c8daf7e27c80c197",
+    "src/server/sharing/fonts/Manrope_700Bold.ttf": "42f1d9457585365aff770da0605923d5adceb8a390761c031a60ae076e93b0db",
+    "src/server/sharing/fonts/OFL.txt": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac",
+    "src/server/sharing/offerImageFacts.ts": "39872dacdf3eb44043ab89b7504cd4d7be3264d56d472d596ccae0f85bbe32e6",
+    "src/server/sharing/offerMetadata.ts": "2e8848f8e5e7f1a323ffe5367395b4f059787354c6b6c642c3f5e392abc806db",
+    "src/server/sharing/renderShareCard.ts": "ac86dff6b84d4e6aac9f05361b662f5e128d5c2e7321e966f4cbb972f9ee20f8",
+    "src/server/sharing/shareImageResponse.ts": "c3a79c39a8861b4fac58a8bcaf19e83c1ae65a722d20712b8a5d20656e6a9a47",
+    "src/server/sharing/sharePhoto.ts": "e7c23a95c95224febbf81448bdc4c3bf704cbb64ff0c57a6e12fe209d5a0909e",
+    "src/server/sharing/sharePreview.ts": "cb747c1ba18a451c63e5fd518ea2a2c6fd998afac949b099ca9a88798e72840e",
+    "src/shared/sharing/ShareOfferButton.tsx": "0cfa640936c5d6ad7287ebb26e73173ff47e36b0bf5239b35553e165ec2d994c",
+    "src/shared/sharing/listingShareTitle.ts": "5d4775ccb5ed6e3f3146afb2e37a9715386ba164e49d530636fc688281dc91ff",
+    "src/shared/sharing/readShareImage.ts": "97c2dc3265a93ba189890c82b85f78e7ff10366d014260a2b5da56333e865b89",
+    "src/shared/sharing/shareImageLink.ts": "3166afc84a2e43acad667651da86109f7a98b416af3726594069951dc9e9f4ab",
+    "src/shared/sharing/shareMessages.ts": "6a738b9b6cc333d9e56d344a4480fd89d876b46f1db22c44ae8935d3d0f4913c",
+    "src/shared/sharing/shareMoney.ts": "58b26ce55054dc046e83321ef3183abb4add6fa8825136b2908d5dc26fb71359",
+    "src/shared/sharing/shareOffer.ts": "b8cefc069d4fdc58d31e2f77432614217f1e33e85c768ee469781d8fd6c6f0ee",
+    "tests/offer-sharing.test.cjs": "f6e24960d3699dc65a9663e84f2e13f358ccb6188e2a75084422870ee232a004",
+    "tests/share-image-client.test.cjs": "d197e52d35594113d3ce7b18995cfa696df21815b11b2565560fcc6c798cc226",
+    "tests/share-image-facts.test.cjs": "6911997f49bf9cbc8771788c87ac46c15749d58d5a304bc0e6af17ba252c6efc",
+    "tests/share-image-route.test.cjs": "b10b72ea33a4083dcf6f1192436e72f17fcc778101d50d124bb60ecb1ddce286",
+    "tests/shop-preview.test.cjs": "eb5641529a94e70d8e3bb77708dce49172bbd62b7256bf43885dd4398ec7b48b"
+  }
+}

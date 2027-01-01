@@ -79,10 +79,10 @@ test('private keys, wrong projects, missing records and closed or expired jobs p
 });
 
 test('ordinary listing, horse and service previews reuse their public DTOs, not an owner table read',async()=>{
-  const listing={schema_version:1,content_scope:'public_ordinary_listing_detail',requested_id:'123',item:{content_type:'listing',content_id:'123',
+  const listing={schema_version:2,content_scope:'public_ordinary_listing_detail',requested_id:'123',item:{content_type:'listing',content_id:'123',
     title:'Public bike',description:'Ready to ride',title_truncated:false,description_truncated:false,
     price:{version:1,kind:'fixed',amount:'10',currency:'EUR',legacy_text:null,legacy_amount:null},
-    category:null,subcategory:null,detail_category:null,condition:null,country:'EE',city:'Paide',image_url:null,images:[],
+    terms:null,category:null,subcategory:null,detail_category:null,condition:null,country:'EE',city:'Paide',image_url:null,images:[],
     images_has_more:false,details:[],details_truncated:false,seller_name:'Public seller',seller_slug:'seller',seller_avatar_url:null,
     seller_type:'private',created_at:'2026-11-16T08:00:00Z',active_until:'2099-12-16T08:00:00Z'}};
   const horse={schema_version:1,content_type:'horse_offer',content_id:J,offer_type:'sale',title:'Public horse',description:'A calm horse',
@@ -112,7 +112,9 @@ test('preview images are public bounded URLs; signed, private, query and third-p
   const result=await preview('job',J,config,async()=>jsonResponse(job({employer:{name:'Public employer',slug:'public-employer',logo_url:'https://tracker.invalid/private.png'}})));
   assert.equal(result.image,null);assert.equal(result.title,'Test engineer');
   const meta=offerMetadata('job',J,result);assert.equal(meta.alternates.canonical,`${origin}/v2/job/${J}`);
-  assert.equal(meta.twitter.card,'summary');assert.deepEqual(meta.openGraph.images,[]);
+  assert.equal(meta.twitter.card,'summary_large_image');
+  assert.deepEqual(meta.openGraph.images,[{url:origin+'/api/v2/share-image/job/'+J,alt:'Test engineer',type:'image/png',width:1200,height:630}]);
+  assert.doesNotMatch(JSON.stringify(meta),/tracker.invalid/);
 });
 
 test('metadata has bounded public text, no raw errors, no cross-ID metadata and no unbounded response',async()=>{

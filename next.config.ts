@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
   // The publication sanitizer deliberately uses native createRequire and a
   // child process, so Next cannot discover these runtime files statically.
   outputFileTracingIncludes: {
+    "/api/v2/share-image/*/*": ["./src/server/sharing/fonts/Manrope_700Bold.ttf", ...nativeImageFiles],
     "/api/v2/publication/*": publicationImageFiles,
     "/api/v2/horse-publication/*": publicationImageFiles,
     "/api/v2/service-publication/*": publicationImageFiles,
