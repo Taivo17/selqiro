@@ -1,0 +1,62 @@
+{
+  "format": "selqiro-saved-listings-local-v1",
+  "tested": "2027-01-01 Europe/Tallinn",
+  "base": "aa65758aad39b3abc8af080ccf0d79c7609e0738",
+  "scope": "ordinary listing / active account and identity",
+  "ttl_hours": 2160,
+  "app_and_sharing_tests": 72,
+  "postgresql_tests_including_suites": 42,
+  "chromium_widths": [
+    1366,
+    390,
+    320
+  ],
+  "observations": [
+    "desktop initial status",
+    "save and synchronized controls",
+    "phone sees desktop save, date, photo and price",
+    "mobile heart removes, desktop empty",
+    "lost write response read back, no double submit",
+    "direct link and desktop navigation",
+    "switch A → B → A",
+    "read failure, retry, remove in My Area",
+    "sold listing disappears and does not return on renewal",
+    "guest sign-in and return path at 320px",
+    "320px touch page 1 → 2 → 1, thirteen long titles",
+    "uncertain removal, one write followed by a read",
+    "earlier listing deadline removes a row from the open panel"
+  ],
+  "limits": [
+    "Isolated PostgreSQL 17 with synthetic accounts and a simulated scheduler protocol.",
+    "Local production build with simulated Auth and transport.",
+    "No physical device, production deployment or hosted database result."
+  ],
+  "source_blobs": {
+    "components/v2/my-area/V2MyAreaPage.tsx": "8992aa8336519a5c25eae4a62f0a07f2aadb41aa",
+    "docs/architecture/saved-listings.md": "3fdfe519a249e81ddfd46bcc874675c69e02791a",
+    "src/features/listing-conversation/components/ListingContactButton.tsx": "7c94509db04cb3d2516156970846f1b85c77780a",
+    "src/features/listing-detail/components/ListingDetailPage.tsx": "a93eb864bd2dff11759b3dd5445b6048cc4d16fc",
+    "src/features/my-area/model/useMyAreaIdentity.ts": "ad9b48a928d76c6998cfad49aea408d007666120",
+    "src/features/saved-listings/api/savedListings.ts": "f01e5c86cd98e8725e734707ce52698147e5e2ba",
+    "src/features/saved-listings/components/ListingSaveButton.tsx": "efb3bb7b437cf09110f05f8476c3c8a000a6f584",
+    "src/features/saved-listings/components/SavedListingsPanel.tsx": "619d274d99b425395582472c7c4f612ca1444792",
+    "src/features/saved-listings/model/contract.ts": "58b6ee29b6df13ef51efcdc6ce32dac880e7a751",
+    "src/features/saved-listings/model/panelMessages.ts": "ad5104f6db8a8e6f957ac8794e77ebb0652f1694",
+    "src/features/saved-listings/model/useListingSave.ts": "79abb5b15f98bdaf23d73d5845a488a7ac594fbd",
+    "src/features/saved-listings/model/useSavedListings.ts": "befa57bfaf9fd355e6843b40619d21392e014cfc",
+    "supabase/releases/saved-listings-v1/README.md": "a0e8b1f2ceba5489f95e8b30e08c70394e96edea",
+    "supabase/releases/saved-listings-v1/preflight.sql": "73edf5c72bcb134ad24d027cc5c9454471657272",
+    "supabase/releases/saved-listings-v1/release.sql": "115062e4c1d3037f56d2a809356b0606c2a13233",
+    "supabase/releases/saved-listings-v1/source/body.sql": "dc8c308dab8fbc6e5b55a9c21bb12c1062232674",
+    "supabase/releases/saved-listings-v1/source/checks.sql": "489e07bb506ed4aad7c3f0c8c8c283dc0c81229f",
+    "supabase/releases/saved-listings-v1/source/generate.py": "f12c54f9aaf05b25ba3d7a658d06f188ece3e800",
+    "supabase/releases/saved-listings-v1/verify.sql": "2f5271bb24451a12f0f3c4bc1f4af4becbd387f1",
+    "tests/saved-listings-area/panel.test.mjs": "e60bf50b1c6cb432a0d11a80fb1cbc5f7bd9c39b",
+    "tests/saved-listings-db/fixture.mjs": "9bf4d420d97c2ade2e57ede50df8a787af33ffcb",
+    "tests/saved-listings-db/native.mjs": "f85e286dfeb510c2686c29e4f6ecd1cc15faa805",
+    "tests/saved-listings/app.mjs": "a877cea11ef452a7252985886717feb2fe986e5b",
+    "tests/saved-listings/browser.mjs": "887a7bc9b8266613fdd38edbdca7eaf362bb0cbc",
+    "tests/saved-listings/contract.test.mjs": "6523f77f3a1350dbbda3b3edc32259f29f6f9785",
+    "tests/saved-listings/narrow.mjs": "7b8271e731d0ebcbc0be6d66b67f16ed6f24a2ca"
+  }
+}

@@ -11,6 +11,7 @@ import { accountUiMessages } from "@/lib/i18n/catalogs/accountUi";
 import Link from "next/link";
 import { useEnergySummary } from "../../../src/features/energy-wallet/model/useEnergySummary";
 import MyAreaListingsSection from "../../../src/features/my-area/components/MyAreaListingsSection";
+import SavedListingsPanel, { SavedListingsLink } from "../../../src/features/saved-listings/components/SavedListingsPanel";
 import { useMyAreaIdentity } from "../../../src/features/my-area/model/useMyAreaIdentity";
 import MyAreaServicesSection from "../../../src/features/service-editor/components/MyAreaServicesSection";
 import { serviceEditorMessages } from "../../../src/features/service-editor/model/serviceEditorMessages";
@@ -88,6 +89,7 @@ export default function V2MyAreaPage() {
       <aside className="hidden lg:block">
         <nav aria-label={t("my_area")} className="sticky top-28 space-y-1 rounded-[30px] border border-black/5 bg-white p-4 shadow-sm">
           <a href="#my-area-listings" className={navClass}>{t("listings")}</a>
+          {integrated && <SavedListingsLink className={navClass} />}
           <a href="#my-area-services" className={navClass}>{t("services")}</a>
           <a href="#my-area-jobs" className={navClass}>{jobText("myJobs")}</a>
           <a href="#my-area-announcements" className={navClass}>{announcementText("announcements")}</a>
@@ -118,6 +120,7 @@ export default function V2MyAreaPage() {
                 <Link href="/v2/services/new" className={`${offerButtonLayout} ${getOfferTheme("service").button}`}>{serviceText("addService")}</Link>
                 <Link href="/v2/my-area/jobs/new" className={`${offerButtonLayout} ${getOfferTheme("job").button}`}>{jobText("addJob")}</Link>
                 <Link href="/v2/my-area/announcements/new" className={announcementButton}>{announcementText("add")}</Link>
+                {integrated && <SavedListingsLink className={`${actionClass} lg:hidden`} />}
                 <a href="#my-area-categories" className={actionClass}>{t("store_categories")}</a>
                 <a href="#my-area-provider-controls" className={actionClass}>{providerText("management")}</a>
                 <Link href={messagesHref} className={actionClass}>{t("open_messages")}</Link>
@@ -143,6 +146,7 @@ export default function V2MyAreaPage() {
         </section>
 
         <FeaturedManagementNotice />
+        {integrated && <SavedListingsPanel actor={actor} loading={loading} onRetry={refresh} />}
         <div id="my-area-listings" className="min-w-0 scroll-mt-28"><MyAreaListingsSection /></div>
         <div id="my-area-services" className="min-w-0 scroll-mt-28"><MyAreaServicesSection /></div>
         <MyJobsSection identity={identity} actor={actor} loading={loading} error={error}/>

@@ -9,26 +9,27 @@ import { messagesUiMessages } from "@/lib/i18n/catalogs/messagesUi";
 
 import type { ListingOfferTerms } from "../../../entities/listing/model/listingOfferTerms";
 import { listingContactLabels } from "../../../entities/listing/model/listingOfferPresentation";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 import { contactListingSeller } from "../../../entities/conversation/api/managedConversationClient";
 import { isConversationId, ListingContactError, type ListingContactCommand } from "../../../entities/conversation/model/listingContact";
 import { contactDiagnostic, formatContactDiagnostic } from "../../../entities/conversation/model/contactDiagnostic";
-import { useConversationActor } from "../model/useConversationActor";
+import type { useConversationActor } from "../model/useConversationActor";
 import { offerConversationHref } from "../model/listingConversationNavigation";
 
-type Props = { listingId: string; className?: string; terms?: ListingOfferTerms | null };
+type Props = { context: ReturnType<typeof useConversationActor>; listingId: string; className?: string; terms?: ListingOfferTerms | null };
 export default function ListingContactButton(props: Props) {
   return v2IntegrationEnabled() ? <EnabledListingContactButton {...props} /> : null;
 }
-function EnabledListingContactButton({ listingId, className, terms }: Props) {
+function EnabledListingContactButton({ context, listingId, className, terms }: Props) {
   const { language: uiLanguage, t } = useV2Translation(messagesUiMessages);
 
   const labels = listingContactLabels(terms, uiLanguage);
-  const router = useRouter(), context = useConversationActor();
-  const pending = useRef<ListingContactCommand | null>(null), inFlight = useRef(false), target = useRef(listingId); target.current = listingId;
+  const router = useRouter();
+  const pending = useRef<ListingContactCommand | null>(null), inFlight = useRef(false), target = useRef(listingId);
+  useLayoutEffect(() => { target.current = listingId; }, [listingId]);
   const [busy, setBusy] = useState(false), [problem, setProblem] = useState<{ generation: number; text: string } | null>(null);
   async function contact() {
     const actor = context.actor;

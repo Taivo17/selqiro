@@ -8,7 +8,10 @@ import type { IdentitySummary } from "../../../entities/identity/model/types";
 import type { PublicationActor } from "../../../entities/listing/model/publicationJourney";
 import { getListingActivityActor } from "../../../entities/listing/api/getListingActivityActor";
 import { supabaseBrowserClient } from "../../../shared/supabase/browserClient";
-import { ACTIVE_IDENTITY_CHANGED_EVENT } from "../../v2-shell/model/useV2IdentitySwitcher";
+import {
+  ACTIVE_IDENTITY_CHANGED_EVENT, ACTIVE_IDENTITY_CHANGING_EVENT, ACTIVE_IDENTITY_STORAGE_KEY,
+  identityChangePending,
+} from "../../v2-shell/model/identityEvents";
 
 type MyAreaIdentityState = {
   identity: IdentitySummary | null;
@@ -37,7 +40,7 @@ export function useMyAreaIdentity() {
   }, []);
 
   const load = useCallback(async (version: number) => {
-    const current = () => live.current && version === generation.current;
+    const current = () => live.current && version === generation.current && !identityChangePending(null);
     if (!current()) return;
     try {
       const { data, error } = await supabaseBrowserClient.auth.getSession();
@@ -83,14 +86,22 @@ export function useMyAreaIdentity() {
       }
       scheduled.current = setTimeout(() => { void load(version); }, 0);
     });
+    // Hide the previous profile's private panels as soon as switching starts.
+    const storage = (event: StorageEvent) => {
+      if (event.key === null || event.key === ACTIVE_IDENTITY_STORAGE_KEY) refresh();
+    };
+    window.addEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, invalidate);
     window.addEventListener(ACTIVE_IDENTITY_CHANGED_EVENT, refresh);
+    window.addEventListener("storage", storage);
     window.addEventListener("focus", refresh);
     refresh();
     return () => {
       live.current = false;
       invalidate();
       subscription.unsubscribe();
+      window.removeEventListener(ACTIVE_IDENTITY_CHANGING_EVENT, invalidate);
       window.removeEventListener(ACTIVE_IDENTITY_CHANGED_EVENT, refresh);
+      window.removeEventListener("storage", storage);
       window.removeEventListener("focus", refresh);
     };
   }, [invalidate, load, refresh]);

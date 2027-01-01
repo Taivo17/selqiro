@@ -10,6 +10,10 @@ import { publicUiMessages } from "@/lib/i18n/catalogs/publicUi";
 
 import { listingTransactionKindLabel, listingContactLabels } from "../../../entities/listing/model/listingOfferPresentation";
 import ListingPrice from "../../../entities/listing/ui/ListingPrice";
+import type { ProductListingDetail } from "../../../entities/listing/model/types";
+import { useConversationActor } from "../../listing-conversation/model/useConversationActor";
+import { useListingSave } from "../../saved-listings/model/useListingSave";
+import ListingSaveButton from "../../saved-listings/components/ListingSaveButton";
 import ListingContactButton from "../../listing-conversation/components/ListingContactButton";
 import { v2IntegrationEnabled } from "../../../shared/config/v2Integration";
 
@@ -107,10 +111,6 @@ function EmptyState({
 }
 
 export default function ListingDetailPage({ listingId }: { listingId: string }) {
-  const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
-  const { t: detailText } = useV2Translation(listingDetailMessages);
-
-  const [showMore, setShowMore] = useState(false);
   const { listing, loading, error } = useListingDetail(listingId);
 
   if (loading) return <LoadingState />;
@@ -131,6 +131,18 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
     );
   }
 
+  if (listing.id !== listingId) return <LoadingState />;
+  return <LoadedListing key={listing.id} listing={listing} />;
+}
+
+function LoadedListing({ listing }: { listing: ProductListingDetail }) {
+  const listingId = listing.id;
+  const context = useConversationActor();
+  const save = useListingSave(listingId, context);
+  const { language: uiLanguage, t } = useV2Translation(publicUiMessages);
+  const { t: detailText } = useV2Translation(listingDetailMessages);
+
+  const [showMore, setShowMore] = useState(false);
   const contact = listingContactLabels(listing.terms, uiLanguage);
   const galleryPhotos = listingGalleryPhotos(listing.images, listing.imageUrl);
 
@@ -161,14 +173,12 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">
                     {listing.terms ? listingTransactionKindLabel(listing.terms.transaction_kind, uiLanguage) : t("listing_2")} </p>
-                  <h1 className="mt-3 text-3xl font-black tracking-tight">
+                  <h1 className="mt-3 [overflow-wrap:anywhere] text-3xl font-black tracking-tight">
                     {listing.title || t("untitled_listing")}
                   </h1>
                 </div>
 
-                <button className="rounded-full border border-neutral-200 bg-white px-3 py-2 text-sm font-bold">
-                  ♡
-                </button>
+                <ListingSaveButton state={save} compact />
               </div>
 
               <ListingPrice price={listing} terms={listing.terms} className="mt-5" labelClassName="text-4xl" />
@@ -184,10 +194,9 @@ export default function ListingDetailPage({ listingId }: { listingId: string }) 
               </div>
 
               <div className="mt-5 grid gap-3">
-                {v2IntegrationEnabled() ? <ListingContactButton listingId={listing.id} terms={listing.terms} className="w-full rounded-full bg-black px-5 py-3 text-sm font-black text-white disabled:opacity-50" /> : <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white">
+                {v2IntegrationEnabled() ? <ListingContactButton context={context} listingId={listing.id} terms={listing.terms} className="w-full rounded-full bg-black px-5 py-3 text-sm font-black text-white disabled:opacity-50" /> : <button className="rounded-full bg-black px-5 py-3 text-sm font-black text-white">
                   {t("contact_seller")} </button>}
-                <button className="rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-black">
-                  {t("save_listing")} </button>
+                <ListingSaveButton state={save} />
                 {v2IntegrationEnabled() && <ShareOfferButton kind="listing" id={listing.id}
                   title={listingShareTitle(listing.title || t("untitled_listing"), listingSharePrice(listing))} />}
               </div>
