@@ -44,6 +44,19 @@ uuesti avamisel. Reaalajas tõuketeavitust pole. Aegunud kirjete füüsiline
 koristus on kirjeldatud andmebaasilepingus. Püsivalt ei kopeerita kuulutuse
 sisu ega hoita loendit brauseri kohalikus salvestusruumis.
 
+## Esimese lugemise tõrge
+
+Esimesel avamisel täheldati üksikut laadimistõrget, mille täpne põhjus jäi
+selgusetuks. Loendi ja salvestuse oleku lugemine võib ühenduse katkemisel
+või HTTP 408, 500, 502, 503 või 504 korral 400 ms pärast ühe korra korduda.
+Algne ajapiir säilib. Konto ja profiili kontroll jääb mõlemale lugemisele.
+Keeld, vigane vastus ja HTTP 429 ei käivita korduskatset. Püsitõrkel
+saab kasutaja ise uuesti proovida. Salvestamist ega eemaldamist ei korrata.
+
+Brauser võib CORS-i puhul näidata pakitud vastuse pikkust ja jätta kodeeringu
+päise peitu. Ainult salvestuste lugemisel arvestab klient sellega. Mõlemad
+mahupiirid, range UTF-8, JSON-i ja vastuse väljade kontroll säilivad.
+
 ## Kood ja kontrollid
 
 - src/features/saved-listings eraldab andmevahetuse, vastuste kontrolli,

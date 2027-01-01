@@ -35,6 +35,7 @@ await withDatabase(async ({db,connect})=>{
   };
   async function device(width,guest=false) {
     const mobile=width<700;
+    const reads={status:0,list:0};
     const context=await browser.newContext({hasTouch:mobile,isMobile:mobile,locale:"et-EE",serviceWorkers:"block",
       viewport:{width,height:mobile?844:920},storageState:{cookies:[],origins:guest?[]:[{origin,localStorage:[{name:key,value:JSON.stringify(session)}]}]}});
     const page=await context.newPage();
@@ -66,6 +67,8 @@ await withDatabase(async ({db,connect})=>{
           errors.push("session mismatch"); return respond({},403);
         }
         const body = req.postDataJSON();
+        if(body.p_action==="status" && ++reads.status===1 && width===1366) return route.abort("failed");
+        if(body.p_action==="list" && ++reads.list===1 && width===390) return respond({},503);
         if(failRead && body.p_action==="list"){return respond({},503);}
         try {
           const result = await rpc(body);
@@ -77,7 +80,7 @@ await withDatabase(async ({db,connect})=>{
     });
     const go=async path=>page.goto(origin+path,{waitUntil:"domcontentloaded"});
     const press=async loc=>mobile?loc.tap():loc.click();
-    return {page,go,press,context};
+    return {page,go,press,context,reads};
   }
   const both = (page,state) => page.waitForFunction(value=>document.querySelectorAll('button[aria-pressed="'+value+'"][aria-label="'+
     (value==="true"?"Eemalda salvestatutest":"Salvesta kuulutus")+'"]:enabled').length===2,String(state));
@@ -104,6 +107,9 @@ await withDatabase(async ({db,connect})=>{
     target=desk.page;
     await desk.go(listing);
     await both(desk.page,false);
+    assert.equal(desk.reads.status,2);
+    assert.deepEqual(writes,[]);
+    console.log("PASS first desktop status network error, automatic recovery in two reads, no write");
     console.log("PASS desktop initial status");
     await desk.press(desk.page.getByRole("button",{name:"Salvesta kuulutus",exact:true}).nth(1));
     await both(desk.page,true);
@@ -113,6 +119,10 @@ await withDatabase(async ({db,connect})=>{
     await phone.go(area);
     await phone.press(phone.page.getByRole("link",{name:"Salvestatud",exact:true}).filter({visible:true}).first());
     await imageReady(phone.page);
+    assert.equal(phone.reads.list,2);
+    assert.deepEqual(writes,["save"]);
+    assert.equal(await row(phone.page).count(),1);
+    console.log("PASS first phone list HTTP 503, automatic recovery in two reads, no extra write");
     await capture(phone.page,"phone");
     console.log("PASS phone sees desktop save, date, photo and price");
     await phone.press(row(phone.page));

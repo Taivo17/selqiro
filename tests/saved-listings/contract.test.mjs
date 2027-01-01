@@ -56,3 +56,87 @@ test("a save pins both IDs, omits cookies, denies redirects and never retries a 
   await assert.rejects(api.listSaved(I,null,AbortSignal.abort(),U));
   assert.equal(calls.length,2);
 });
+
+function readClient(t, reply) {
+  process.env.NEXT_PUBLIC_SUPABASE_URL=project;
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY=jwt("anon");
+  const calls=[];
+  const state={owner:U,pending:false};
+  const api=loader({
+    "src/shared/supabase/browserClient.ts": {supabaseBrowserClient:{auth:{getSession:async()=>({
+      data:{session:{user:{id:state.owner},access_token:jwt("authenticated")}},error:null})}}},
+    "src/shared/config/v2Integration.ts":{v2IntegrationEnabled:()=>true},
+    "src/features/v2-shell/model/identityEvents.ts":{identityChangePending:()=>state.pending},
+  })("src/features/saved-listings/api/savedListings.ts");
+  t.mock.method(globalThis,"fetch",async (_,init)=>{
+    calls.push(JSON.parse(init.body));
+    return reply(calls.length,state);
+  });
+  return {api,calls};
+}
+
+test("a second failed read stops, preserving the original profile and page cursor",async t=>{
+  const {api,calls}=readClient(t,()=>new Response(null,{status:503}));
+  await assert.rejects(api.listSaved(I,"cursor",undefined,U));
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[0],calls[1]);
+  assert.equal(calls[1].p_action,"list");
+  assert.equal(calls[1].p_cursor,"cursor");
+});
+
+test("permissions, bad input, rate limits and invalid responses never retry",async t=>{
+  const queue=[400,401,403,404,429,200,200];
+  const {api,calls}=readClient(t,n=>new Response(n===6?"{":"{}",{status:queue[n-1]}));
+  for (const [i] of queue.entries()) {
+    await assert.rejects(api.savedStatus(I,"206",U));
+    assert.equal(calls.length,i+1);
+  }
+});
+
+test("no request for the previous profile or user after the first connection failure",async t=>{
+  const {api,calls}=readClient(t,(n,state)=>{
+    if (n===1) state.pending=true;
+    throw new TypeError("disconnected");
+  });
+  await assert.rejects(api.listSaved(I,null,undefined,U));
+  assert.equal(calls.length,1);
+});
+
+test("a second attempt revalidates the signed-in user",async t=>{
+  const {api,calls}=readClient(t,(_,state)=>{
+    state.owner=J;
+    return new Response(null,{status:502});
+  });
+  await assert.rejects(api.savedStatus(I,"206",U));
+  assert.equal(calls.length,1);
+});
+
+test("leaving the panel cancels the scheduled read",async t=>{
+  const controller=new AbortController();
+  const {api,calls}=readClient(t,()=>{
+    setTimeout(()=>controller.abort(),30);
+    return new Response(null,{status:503});
+  });
+  await assert.rejects(api.listSaved(I,null,controller.signal,U));
+  assert.equal(calls.length,1);
+});
+
+test("lost save and remove responses do not replay writes",async t=>{
+  const {api,calls}=readClient(t,()=>{throw new TypeError("disconnected")});
+  for (const value of [true,false]) await assert.rejects(api.setSaved(I,"206",value,U));
+  assert.deepEqual(calls.map(x=>x.p_action),["save","remove"]);
+});
+
+test("encoded CORS reads keep byte and schema limits, other consumers stay strict",async t=>{
+  const cors=(data,length)=>Object.defineProperty(new Response(data,{headers:{"content-length":String(length)}}),"type",{value:"cors"});
+  const json=JSON.stringify({...ok,action:"status"});
+  const {api,calls}=readClient(t,n=>[
+    cors(json,33),cors(json,1025),cors(json+" ".repeat(1100),33),cors("{}",21),
+    new Response(json,{headers:{"content-length":"33"}})
+  ][n-1]);
+  assert.equal((await api.savedStatus(I,"206",U)).saved,true);
+  for (let i=0;i<4;i++) await assert.rejects(api.savedStatus(I,"206",U));
+  assert.equal(calls.length,5);
+  const {serviceOwnerPageHttp}=loader()("src/entities/service/api/serviceOwnerPageHttp.ts");
+  await assert.rejects(serviceOwnerPageHttp(async()=>cors(json,33),project,{}));
+});
